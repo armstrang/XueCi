@@ -235,6 +235,34 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   ~0.7 s after the end (a crash is repaired at the next start); ring/notification streams are left alone on purpose
   (they share the ringer on many phones). Unverified on Josh's phone until he tests an alpha.
 
+## Android release build
+
+- **R8 minification & resource shrinking** (`mobile/android/app/build.gradle.kts`, `mobile/android/gradle.properties`):
+  release builds enable `isMinifyEnabled = true`, `isShrinkResources = true`, and `android.enableR8.fullMode=true`.
+  All keep / suppress rules live in `mobile/android/app/proguard-rules.pro`:
+  - `io.flutter.**`: Flutter Android embedding & plugin entrypoints (JNI + method channel `"xueci/native"`).
+  - `-dontwarn com.google.android.play.core.{splitcompat,splitinstall,tasks}.**`: silences missing-class errors from
+    Flutter's optional deferred-components embedding without adding a Play Core dependency.
+  - `MainActivity`, `XueciWidget`, `XueciWordWidget`, `ReminderReceiver`: OS-instantiated manifest components.
+  - `-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod` + `-keepclasseswithmembers` for
+    `@android.webkit.JavascriptInterface`: keeps the anonymous `XcLegacy` bridge class and `done(String)` used by
+    `assets/legacy.html` under R8 `fullMode`.
+  - `com.android.billingclient.api.**`: Google Play Billing 8 client (`Donate.kt`; AAR also bundles consumer rules).
+  - `com.k2fsa.sherpa.onnx.**` + `native <methods>`: JNI classes, constructors, fields, and native methods read by name
+    from `libsherpa-onnx-jni.so` (`NeuralTts.kt`, `NeuralAsr.kt`).
+- **Reading R8 failures:** locally inspect `mobile/build/app/outputs/mapping/release/missing_rules.txt` after a failed
+  release build; in CI check the `"Build signed APK"` step of `.github/workflows/build-apk.yml` or `build.txt` on branch
+  `ci-out/main` (pushed by `.github/workflows/flutter.yml`).
+- **Offline speech runtime & models (`mobile/tool/fetch_sherpa.py`):** downloads `sherpa-onnx-2.0.3.aar` (~30 MB),
+  `vits-icefall-zh-aishell3` Mandarin TTS (~32 MB), and `sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23` int8
+  streaming ASR (~16 MB) — all Apache-2.0 (notices in `mobile/assets/legal/licenses.txt`). Gitignored and never
+  committed; cached in CI with `actions/cache` keyed on `hashFiles('mobile/tool/fetch_sherpa.py')`.
+- **ABI splits (`XC_ABIS`):** sideload/alpha APKs build `arm64-v8a` only (`XC_ABIS=arm64-v8a`); Play AABs build
+  `arm64-v8a,armeabi-v7a` (`XC_ABIS=arm64-v8a,armeabi-v7a`).
+- **Speech & ASR source order (`MainActivity.kt`):** bundled offline `NeuralTts` and `NeuralAsr` run first on-device
+  (with zero internet); phone system `SpeechEngine` (TTS) and `Listen` (`SpeechRecognizer`) serve as automatic fallbacks
+  or user-selected system voice.
+
 ## CI
 
 - **Work happens on `main`** (only branch). `.github/workflows/flutter.yml` (every push): assets → analyze → tests → APK;

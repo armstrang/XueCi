@@ -1,4 +1,4 @@
-# Keep Flutter engine & embedding entrypoints
+# Keep Flutter engine & embedding entrypoints (called via JNI from libflutter.so and Dart method channels)
 -keep class io.flutter.app.** { *; }
 -keep class io.flutter.plugin.** { *; }
 -keep class io.flutter.util.** { *; }
@@ -6,20 +6,32 @@
 -keep class io.flutter.** { *; }
 -keep class io.flutter.plugins.** { *; }
 
-# Keep Android components declared in AndroidManifest.xml
+# Flutter's Android embedding references optional Play Core deferred-components classes
+# (PlayStoreDeferredComponentManager / FlutterPlayStoreSplitApplication).
+# XueCi does not use deferred components; suppress R8 missing-class errors without adding Play Core.
+-dontwarn com.google.android.play.core.splitcompat.**
+-dontwarn com.google.android.play.core.splitinstall.**
+-dontwarn com.google.android.play.core.tasks.**
+
+# Keep Android components declared in AndroidManifest.xml (instantiated by the OS via reflection)
 -keep class com.armstrang.xueci.MainActivity { *; }
 -keep class com.armstrang.xueci.XueciWidget { *; }
 -keep class com.armstrang.xueci.XueciWordWidget { *; }
 -keep class com.armstrang.xueci.ReminderReceiver { *; }
 
-# Keep @JavascriptInterface methods used by legacy v1.x WebView migration
--keepattributes *Annotation*
--keepclassmembers class * {
+# Keep @JavascriptInterface bridge class & method used by legacy v1.x WebView migration
+# (assets/legacy.html -> XcLegacy.done). -keepclasseswithmembers keeps the anonymous object class
+# itself under R8 fullMode; Signature/InnerClasses/EnclosingMethod prevent fullMode reflection stripping.
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-keepclasseswithmembers class * {
     @android.webkit.JavascriptInterface <methods>;
 }
 
-# Keep Google Play Billing client classes
+# Keep Google Play Billing client API classes (Donate.kt uses billing:8.0.0; AAR also bundles consumer rules)
 -keep class com.android.billingclient.api.** { *; }
 
-# Keep sherpa-onnx JNI bindings and data classes
+# Keep sherpa-onnx JNI classes, constructors, fields, and native methods accessed by name from libsherpa-onnx-jni.so
 -keep class com.k2fsa.sherpa.onnx.** { *; }
+-keepclasseswithmembernames,includedescriptorclasses class * {
+    native <methods>;
+}
