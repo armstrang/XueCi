@@ -53,6 +53,17 @@ jobs:
         working-directory: mobile
         run: flutter test --update-goldens
 
+      - name: Cache offline speech models
+        uses: actions/cache@v4
+        with:
+          path: |
+            mobile/android/app/libs/sherpa-onnx.aar
+            mobile/android/app/src/main/assets/sherpa
+          key: sherpa-${{ hashFiles('mobile/tool/fetch_sherpa.py') }}
+
+      - name: Fetch offline speech runtime & models
+        run: python3 mobile/tool/fetch_sherpa.py
+
       - name: Build Play bundle (AAB)
         working-directory: mobile
         env:
@@ -67,7 +78,7 @@ jobs:
           fi
           echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
           export XC_UPLOAD_KEYSTORE="$RUNNER_TEMP/upload.jks"
-          XC_PLAY=1 flutter build appbundle --release --build-number=$CODE --build-name=$VER
+          XC_PLAY=1 XC_ABIS=arm64-v8a,armeabi-v7a flutter build appbundle --release --target-platform android-arm64,android-arm --build-number=$CODE --build-name=$VER
           cp build/app/outputs/bundle/release/app-release.aab "../XueCiMandarin-$VER.aab"
           rm -f "$RUNNER_TEMP/upload.jks"
           echo "### Play test bundle $VER (versionCode $CODE)" >> "$GITHUB_STEP_SUMMARY"

@@ -20,3 +20,6 @@
 
 # Keep Google Play Billing client classes
 -keep class com.android.billingclient.api.** { *; }
+
+# Keep sherpa-onnx JNI bindings and data classes
+-keep class com.k2fsa.sherpa.onnx.** { *; }

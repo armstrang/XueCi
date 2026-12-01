@@ -115,6 +115,15 @@ def main():
         shutil.copyfile(os.path.join(ROOT, 'content', 'bct', 'words.json'), os.path.join(OUT_DATA, 'bct_words.json'))
     # the talk engine's small classifier (Bicara BCT; trained by make_talk_model.py, kept in content/talk/model/)
     shutil.copyfile(os.path.join(ROOT, 'content', 'talk', 'model', 'talk_model.json'), os.path.join(OUT_DATA, 'talk_model.json'))
+    # Hanzi stroke order data (MakeMeAHanzi / Arphic Public License): HSK 1–6 + BCT public, HSK 7–9-only sealed
+    st_pub = os.path.join(ROOT, 'content', 'strokes', 'public.z')
+    st_seal = os.path.join(ROOT, 'content', 'strokes', 'sealed.z')
+    if os.path.exists(st_pub):
+        shutil.copyfile(st_pub, os.path.join(OUT_DATA, 'strokes.bin'))
+    if os.path.exists(st_seal):
+        with open(st_seal, 'rb') as fh:
+            sealed_strokes = json.loads(zlib.decompress(fh.read()).decode('utf8'))
+        write(os.path.join(OUT_DATA, 's-strokes.bin'), seal(sealed_strokes, 's-strokes.bin', material))
     # the speaking bank (HSKK practice and mock tests): make_speak.py
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import make_speak

@@ -83,13 +83,24 @@ jobs:
           last=$(gh api "repos/${{ github.repository }}/releases?per_page=100" --jq '.[].tag_name' | sed -n 's/^v1\.0-alpha-\([0-9]\+\)$/\1/p' | sort -n | tail -1)
           echo "ALPHA=$(( ${last:-0} + 1 ))" >> "$GITHUB_ENV"
 
+      - name: Cache offline speech models
+        uses: actions/cache@v4
+        with:
+          path: |
+            mobile/android/app/libs/sherpa-onnx.aar
+            mobile/android/app/src/main/assets/sherpa
+          key: sherpa-${{ hashFiles('mobile/tool/fetch_sherpa.py') }}
+
+      - name: Fetch offline speech runtime & models
+        run: python3 mobile/tool/fetch_sherpa.py >> ci-out/assets.txt 2>&1
+
       - name: Build APK
         id: apk
         if: hashFiles('mobile/pubspec.yaml') != ''
         continue-on-error: true
         working-directory: mobile
         run: |
-          flutter build apk --release --build-number=$((1000 + GITHUB_RUN_NUMBER)) --build-name=1.0.0-alpha.${ALPHA} > ../ci-out/build.txt 2>&1
+          XC_ABIS=arm64-v8a flutter build apk --release --target-platform android-arm64 --build-number=$((1000 + GITHUB_RUN_NUMBER)) --build-name=1.0.0-alpha.${ALPHA} > ../ci-out/build.txt 2>&1
           ls -la build/app/outputs/flutter-apk/ >> ../ci-out/build.txt 2>&1
           cp build/app/outputs/flutter-apk/app-release.apk ../ci-out/xueci-dev.apk || true
 

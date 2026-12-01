@@ -20,6 +20,7 @@ import 'sheet.dart';
 import 'shell.dart' show navKey;
 import 'theme.dart';
 import 'widgets.dart';
+import 'write_sheet.dart' show WriteBtn;
 
 final _braceRe = RegExp(r'\{([^}]*)\}');
 final _braceStripRe = RegExp(r'[{}]');
@@ -215,7 +216,7 @@ class LevelLine extends StatelessWidget {
   }
 }
 
-/// the head of a word: hanzi, pinyin, speaker
+/// the head of a word: hanzi, pinyin, speaker, writing practice
 class WordHead extends StatelessWidget {
   final Word d;
   final double hz;
@@ -229,6 +230,7 @@ class WordHead extends StatelessWidget {
       Hz(d, size: hz, weight: FontWeight.w900, family: F.hz),
       Py(d, size: 14, weight: FontWeight.w700),
       Spk(d.h, pinyin: d.p),
+      WriteBtn(d.h, pinyin: d.p, meaning: app.m1(d)),
     ],
   );
 }

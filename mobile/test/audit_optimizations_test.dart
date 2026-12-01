@@ -5,12 +5,14 @@ import 'dart:convert';
 import 'dart:io' show ZLibCodec;
 import 'dart:math' as math;
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xueci/app/app.dart';
 import 'package:xueci/app/backup.dart';
 import 'package:xueci/app/bct_engine.dart';
 import 'package:xueci/app/bct_prog.dart';
 import 'package:xueci/app/hskk.dart';
+import 'package:xueci/app/native.dart';
 import 'package:xueci/app/speech.dart';
 import 'package:xueci/app/talk/coach.dart';
 import 'package:xueci/app/talk/delivery.dart';
@@ -19,10 +21,13 @@ import 'package:xueci/app/talk/nlu.dart';
 import 'package:xueci/data/bct.dart';
 import 'package:xueci/data/pinyin.dart';
 import 'package:xueci/data/store.dart';
+import 'package:xueci/data/strokes.dart';
 import 'package:xueci/data/words.dart';
 import 'package:xueci/engine/fsrs.dart' as fsrs;
 import 'package:xueci/engine/js.dart';
 import 'package:xueci/engine/learn.dart';
+import 'package:xueci/ui/shell.dart';
+import 'package:xueci/ui/write_sheet.dart';
 
 import 'screens_test.dart' show bootApp;
 
@@ -318,6 +323,103 @@ void main() {
       final bomb = 'XUECI1:${base64Url.encode(deflated).replaceAll('=', '')}';
       final bad = await readCode(app, bomb);
       expect(bad, isNull);
+    });
+  });
+
+  group('Wave 2: Hanzi strokes, 田字格 writing sheet & offline neural voices', () {
+    test('StrokeBank covers all public + sealed Hanzi and parseStrokeSvg/matchStroke behave accurately', () async {
+      await bootApp({}, lang: 'id');
+      final bank = await app.loadStrokes();
+      expect(bank.length, greaterThanOrEqualTo(1970));
+
+      final xue = bank['学'];
+      expect(xue, isNotNull);
+      expect(xue!.count, 8);
+      for (var i = 0; i < xue.count; i++) {
+        final path = xue.buildPath(i, 240);
+        final bounds = path.getBounds();
+        expect(bounds.width, greaterThan(0));
+        expect(bounds.height, greaterThan(0));
+      }
+
+      // Forward stroke matches; reversed stroke and far-off stroke are rejected.
+      final horiz = bank['一']!;
+      expect(horiz.count, 1);
+      final med = horiz.medians.first;
+      expect(matchStroke(med, med), isTrue);
+      expect(matchStroke(med.reversed.toList(), med), isFalse);
+      expect(
+        matchStroke([for (final p in med) Offset(p.dx, (p.dy + 0.4).clamp(0.0, 1.0))], med),
+        isFalse,
+      );
+
+      // Dot stroke tolerance (e.g. first stroke of 学).
+      final dotMed = xue.medians.first;
+      expect(matchStroke(dotMed, dotMed), isTrue);
+
+      // Unlocking the band loads the remaining sealed characters seamlessly.
+      await app.openBand();
+      expect(bank.length, greaterThanOrEqualTo(3100));
+    });
+
+    testWidgets('openWriteSheet renders 田字格, character tabs, controls, and guided stroke progress', (tester) async {
+      await tester.runAsync(() async {
+        await bootApp({'xc_onb': '1'}, lang: 'id');
+        await app.loadStrokes();
+      });
+
+      await tester.pumpWidget(const XueCiApp());
+      await tester.pump(const Duration(milliseconds: 500));
+
+      final ctx = navKey.currentContext!;
+      final fut = openWriteSheet(ctx, hanzi: '一二', pinyin: 'yī èr', meaning: 'satu dua');
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(find.textContaining('Latihan tulis'), findsOneWidget);
+      expect(find.text('Putar'), findsOneWidget);
+      expect(find.text('Bayangan'), findsOneWidget);
+      expect(find.text('Ulang'), findsOneWidget);
+      expect(find.text('Goresan 1 dari 1'), findsOneWidget);
+
+      // Toggle Bayangan & Putar safely.
+      await tester.tap(find.text('Bayangan'));
+      await tester.pump();
+      await tester.tap(find.text('Putar'));
+      await tester.pump(const Duration(milliseconds: 120));
+      await tester.tap(find.text('Ulang'));
+      await tester.pump();
+
+      // Switch to second character tab ('二', 2 strokes).
+      await tester.tap(find.text('二'));
+      await tester.pump();
+      expect(find.text('Goresan 1 dari 2'), findsOneWidget);
+
+      // Close cleanly and drain startTasks 6s timer.
+      Navigator.of(ctx).pop();
+      await tester.pump(const Duration(milliseconds: 400));
+      await fut;
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 8));
+    });
+
+    test('Neural voice presets format cleanly in ID/EN and persist via saveUI', () async {
+      await bootApp({}, lang: 'id');
+      app.ttsVoices = const [
+        TtsVoiceInfo(name: 'neural:f1', locale: 'zh-CN', quality: 500, offline: true, active: true, builtin: true),
+        TtsVoiceInfo(name: 'neural:f2', locale: 'zh-CN', quality: 500, offline: true, active: false, builtin: true),
+        TtsVoiceInfo(name: 'neural:m1', locale: 'zh-CN', quality: 500, offline: true, active: false, builtin: true),
+        TtsVoiceInfo(name: 'neural:m2', locale: 'zh-CN', quality: 500, offline: true, active: false, builtin: true),
+      ];
+      expect(app.hasBuiltinTts, isTrue);
+      expect(app.ttsVoiceLabel(null), 'Perempuan 1 (offline)');
+      expect(app.ttsVoiceLabel('neural:m1'), 'Laki-laki 1 (offline)');
+      expect(app.ttsVoiceLabel('system'), 'Suara bawaan HP');
+
+      await app.setTtsVoice('neural:m2', silent: true);
+      expect(app.ttsVoice, 'neural:m2');
+      await app.setLang('en', silent: true);
+      expect(app.ttsVoiceLabel('neural:m2'), 'Male 2 (offline)');
+      expect(app.ttsVoiceLabel('system'), 'Phone system voice');
     });
   });
 }

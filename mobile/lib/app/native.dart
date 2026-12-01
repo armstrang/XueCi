@@ -14,13 +14,14 @@ import 'package:flutter/services.dart';
 class TtsVoiceInfo {
   final String name, locale;
   final int quality;
-  final bool offline, active;
+  final bool offline, active, builtin;
   const TtsVoiceInfo({
     required this.name,
     required this.locale,
     required this.quality,
     required this.offline,
     required this.active,
+    this.builtin = false,
   });
 }
 
@@ -124,6 +125,7 @@ class Native {
             quality: (e['quality'] as num?)?.toInt() ?? 0,
             offline: e['offline'] == true,
             active: e['active'] == true,
+            builtin: e['builtin'] == true,
           ),
       ];
     } catch (_) {

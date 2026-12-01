@@ -3,6 +3,8 @@
 /// sentence's pieces in order. Answers are judged at once; progress per point lives in xc_gram (app/grammar.dart).
 library;
 
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../app/app.dart';
@@ -128,8 +130,25 @@ class _GrammarState extends State<GrammarScreen> {
         if (_scroll.hasClients) _scroll.animateTo(0, duration: motion(context, 280), curve: Curves.easeOutCubic);
       });
     }
-    final bottom = MediaQuery.paddingOf(context).bottom + 96;
+    final pad = MediaQuery.paddingOf(context);
+    final bottom = pad.bottom + 96;
+    final hp = math.max(16.0, (MediaQuery.sizeOf(context).width - 680) / 2);
     final title = run != null ? (review ? t.gram : run![0].p.title(app.vocab.lang)) : (pt?.title(app.vocab.lang) ?? t.gram);
+    final capsule = Capsule(
+      title: title,
+      onBack: () {
+        if (!_back()) backFrom(context);
+      },
+      lead: run == null && pt == null && b != null ? [_lvPill(context)] : const [],
+    );
+    if (b != null && run == null && pt == null) {
+      return Stack(
+        children: [
+          _listView(context, b, capsule, EdgeInsets.fromLTRB(hp, pad.top + 10, hp, bottom)),
+          FloatTitle(controller: _scroll, title: title),
+        ],
+      );
+    }
     final String bodyKey;
     Widget body;
     if (b == null) {
@@ -141,40 +160,26 @@ class _GrammarState extends State<GrammarScreen> {
     } else if (run != null) {
       bodyKey = 'run:$i:${i >= run!.length}';
       body = _run(context);
-    } else if (pt != null) {
+    } else {
       bodyKey = 'pt:${pt!.id}';
       body = _point(context, pt!);
-    } else {
-      bodyKey = 'list:${app.gramBook}:$lv';
-      body = _list(context, b);
     }
     return Stack(
       children: [
         SingleChildScrollView(
           controller: _scroll,
-          padding: EdgeInsets.fromLTRB(16, MediaQuery.paddingOf(context).top + 10, 16, bottom),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 680),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Capsule(
-                    title: title,
-                    onBack: () {
-                      if (!_back()) backFrom(context);
-                    },
-                    lead: run == null && pt == null && b != null ? [_lvPill(context)] : const [],
-                  ),
-                  AnimatedSwitcher(
-                    duration: motion(context, 200),
-                    reverseDuration: Duration.zero,
-                    layoutBuilder: (cur, prev) => cur ?? const SizedBox.shrink(),
-                    child: KeyedSubtree(key: ValueKey(bodyKey), child: body),
-                  ),
-                ],
+          padding: EdgeInsets.fromLTRB(hp, pad.top + 10, hp, bottom),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              capsule,
+              AnimatedSwitcher(
+                duration: motion(context, 200),
+                reverseDuration: Duration.zero,
+                layoutBuilder: (cur, prev) => cur ?? const SizedBox.shrink(),
+                child: KeyedSubtree(key: ValueKey(bodyKey), child: body),
               ),
-            ),
+            ],
           ),
         ),
         FloatTitle(controller: _scroll, title: title),
@@ -246,8 +251,8 @@ class _GrammarState extends State<GrammarScreen> {
     );
   }
 
-  // ------------------------------------------------------------------ the level's list
-  Widget _list(BuildContext context, GBook b) {
+  // ------------------------------------------------------------------ the level's list (lazy)
+  Widget _listView(BuildContext context, GBook b, Widget capsule, EdgeInsets padding) {
     final th = Th.of(context);
     final p = th.p;
     final t = app.t;
@@ -259,12 +264,13 @@ class _GrammarState extends State<GrammarScreen> {
     final pts = b.inBook(bk, lv);
     final held = pts.where((x) => app.gprog.held(x.id)).length;
     final canMix = pts.any((x) => x.practisable);
-    // v1.8 (Josh: not jumbled): grouped by learning stage, from sentence basics to tone and expressions
-    final groups = <Widget>[];
+    // v1.8 (Josh: not jumbled): grouped by learning stage, built lazily so opening a 60+ point level never stalls frame 1
+    final entries = <Object>[]; // String = stage heading, GPoint = point row
     for (var st = 1; st <= 10; st++) {
       final inSt = pts.where((x) => x.t == st).toList();
       if (inSt.isEmpty) continue;
-      groups.add(SGroup('${app.t.gramStage['$st'] ?? st}', [for (final x in inSt) _row(context, x)]));
+      entries.add('${app.t.gramStage['$st'] ?? st}');
+      entries.addAll(inSt);
     }
     final sub = switch (bk) {
       'h2' => t.gramSubH2('$lv'),
@@ -272,62 +278,92 @@ class _GrammarState extends State<GrammarScreen> {
       'yct' => t.gramSubYct('$lv'),
       _ => t.gramSub(gramLvName(lv).substring(4)),
     };
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (books.length > 1)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(0, 2, 0, 10),
-            child: Seg(
-              options: [for (final g in books) (g, gramBookName(g), null)],
-              value: bk,
-              label: t.gram,
-              onPick: (g) {
-                if (g == app.gramBook) return;
-                app.gramBook = g;
-                app.saveUI();
-                setState(() => lv = _near(app.gramLvBy[g] ?? lv));
-                app.gramLvBy[g] = lv;
-                _keep = 0;
-                _top();
-              },
-            ),
-          ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(4, 4, 4, 12),
-          child: Text(sub, style: F.s(13.5, c: p.soft, h: 1.4)),
-        ),
-        Glass(
-          radius: 22,
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-          child: Column(
+    return ListView.builder(
+      controller: _scroll,
+      padding: padding,
+      itemCount: entries.length + 1,
+      itemBuilder: (c, idx) {
+        if (idx == 0) {
+          return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      t.gramHeld(held, pts.length),
-                      style: F.s(14.5, w: FontWeight.w700, c: p.fg),
-                    ),
+              capsule,
+              if (books.length > 1)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(0, 2, 0, 10),
+                  child: Seg(
+                    options: [for (final g in books) (g, gramBookName(g), null)],
+                    value: bk,
+                    label: t.gram,
+                    onPick: (g) {
+                      if (g == app.gramBook) return;
+                      app.gramBook = g;
+                      app.saveUI();
+                      setState(() => lv = _near(app.gramLvBy[g] ?? lv));
+                      app.gramLvBy[g] = lv;
+                      _keep = 0;
+                      _top();
+                    },
                   ),
-                  Text(
-                    app.pctTxt(pts.isEmpty ? 0 : held / pts.length),
-                    style: F.s(14.5, w: FontWeight.w800, c: p.fg, feat: F.tab),
-                  ),
-                ],
+                ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 4, 4, 12),
+                child: Text(sub, style: F.s(13.5, c: p.soft, h: 1.4)),
               ),
-              const SizedBox(height: 8),
-              StackBar([(pts.isEmpty ? 0.0 : (held / pts.length).clamp(0.0, 1.0), p.l(lv))], height: 7),
-              if (canMix) ...[
-                const SizedBox(height: 12),
-                MainBtn(t.gramReview, wide: true, icon: I.quiz, onTap: () => _start(app.gpr.review(app.gramBook, lv, app.gprog), mixed: true)),
-              ],
+              Glass(
+                radius: 22,
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            t.gramHeld(held, pts.length),
+                            style: F.s(14.5, w: FontWeight.w700, c: p.fg),
+                          ),
+                        ),
+                        Text(
+                          app.pctTxt(pts.isEmpty ? 0 : held / pts.length),
+                          style: F.s(14.5, w: FontWeight.w800, c: p.fg, feat: F.tab),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    StackBar([(pts.isEmpty ? 0.0 : (held / pts.length).clamp(0.0, 1.0), p.l(lv))], height: 7),
+                    if (canMix) ...[
+                      const SizedBox(height: 12),
+                      MainBtn(t.gramReview, wide: true, icon: I.quiz, onTap: () => _start(app.gpr.review(app.gramBook, lv, app.gprog), mixed: true)),
+                    ],
+                  ],
+                ),
+              ),
             ],
+          );
+        }
+        final item = entries[idx - 1];
+        if (item is String) {
+          return Padding(
+            padding: const EdgeInsets.only(top: 14, left: 4, bottom: 6),
+            child: Semantics(
+              header: true,
+              child: Text(
+                item.toUpperCase(),
+                style: F.s(12, w: FontWeight.w800, c: p.soft, ls: .7),
+              ),
+            ),
+          );
+        }
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 7),
+          child: Glass(
+            radius: 18,
+            solid: true,
+            child: _row(c, item as GPoint),
           ),
-        ),
-        ...groups,
-      ],
+        );
+      },
     );
   }
 

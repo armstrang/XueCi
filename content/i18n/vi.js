@@ -1197,6 +1197,22 @@ I18N.vi = {
   talkSpeakLive: 'Nói trực tiếp',
   talkContradict: 'Khoan đã — câu này mâu thuẫn với điều bạn đã hứa trước đó.',
   talkListeningRec: 'Đang ghi âm… chạm lần nữa để dừng',
+  wrBtn: 'Viết',
+  wrTitle: 'Luyện viết',
+  wrPlay: 'Phát',
+  wrOutline: 'Nét mờ',
+  wrClear: 'Viết lại',
+  wrStep: (i, n) => `Nét ${i} / ${n}`,
+  wrDone: 'Tốt lắm! Đúng thứ tự nét.',
+  wrHint: 'Kéo theo chiều mũi tên cho nét này.',
+  wrNone: 'Chưa có dữ liệu nét viết cho chữ này.',
+  ttsVoiceF1: 'Nữ 1 (ngoại tuyến)',
+  ttsVoiceF2: 'Nữ 2 (ngoại tuyến)',
+  ttsVoiceM1: 'Nam 1 (ngoại tuyến)',
+  ttsVoiceM2: 'Nam 2 (ngoại tuyến)',
+  ttsVoiceSys: 'Giọng mặc định của máy',
+  ttsBuiltinOk: 'Đã bật giọng tiếng Trung tích hợp (ngoại tuyến)',
+  asrOffline: 'Đã bật nhận giọng ngoại tuyến',
 };
 
 /*<seal>*/
