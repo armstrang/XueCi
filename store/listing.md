@@ -1,14 +1,16 @@
 # XueCi Mandarin — isi halaman Google Play
 
 Salin teks di bawah ke **Play Console → Grow → Store presence → Main store listing**.
-Bahasa utama: **Indonesia**; tambahkan **English** sebagai terjemahan.
-Gambar dibuat dari aplikasi baru: screenshot `STORE=1 flutter test --no-pub --update-goldens test/store_shots_test.dart`, lalu banner `python3 art/make_banner.py`.
+Bahasa utama: **Indonesia**; tambahkan **English**, **ไทย** dan **Tiếng Việt** sebagai terjemahan.
+Diperbarui 25 Nov 2026 untuk v1.13.1 (Bicara BCT, BCT 4.579 kata, buku tata bahasa, HSKK, widget kata, suara alam).
 
 | Bagian | File / isi |
 |---|---|
 | Ikon aplikasi (512 × 512) | `art/play-icon-512.png` |
-| Feature graphic (1024 × 500) | `store/feature-id.png`, `store/feature-en.png` |
-| Screenshot ponsel (1080 × 1920) | `store/shots/id/`, `store/shots/en/` (12 layar; Play menerima maks. 8: pakai 1–5, 8, 9, 10) |
+| Feature graphic (1024 × 500) | `store/feature-id.png`, `store/feature-en.png`, `store/feature-th.png`, `store/feature-vi.png` |
+| Screenshot ponsel (1080 × 2160) | `store/device/s26-id/`, `s26-en/`, `s26-th/`, `s26-vi/` (8 gambar per bahasa, urutan 1–8) |
+
+Angka yang dipakai (dihitung dari repo, 25 Nov 2026): 5.334 kata HSK 1–6; 451 pola tata bahasa HSK 3.0; BCT 4.579 kata (A 579 + B 4.000) dan 1.100 kalimat; 150 pertanyaan HSKK. Ubah teks ini kalau angkanya berubah.
 
 ---
 
@@ -17,48 +19,54 @@ Gambar dibuat dari aplikasi baru: screenshot `STORE=1 flutter test --no-pub --up
 **Nama aplikasi** (maks. 30): XueCi Mandarin
 
 **Deskripsi singkat** (maks. 80):
-Hafal 5.334 kata HSK sambil naik ranah, dari 凡人 sampai 飞升.
+Hafal 5.334 kata HSK, naik ranah 凡人 sampai 飞升, plus Mandarin bisnis.
 
 **Deskripsi lengkap** (maks. 4.000):
 
-XueCi Mandarin (学词, "belajar kata") membantu kamu menghafal semua kosakata HSK 1 sampai 6 dari silabus HSK 3.0: 5.334 kata, lengkap dengan pinyin, arti, dan contoh kalimat berpinyin.
+XueCi Mandarin (学词, "belajar kata") membantu kamu menghafal semua kosakata HSK 1 sampai 6 dari silabus HSK 3.0: 5.334 kata, lengkap dengan pinyin, arti, dan contoh kalimat berpinyin. Ada juga jalur Mandarin bisnis (BCT) dan latihan bicara.
 
 Kenapa kata yang kamu hafal minggu lalu bisa hilang? Karena cara mengulangnya. XueCi dibangun dari riset tentang ingatan: kamu mengulang dengan jeda, bukan sekaligus. Kamu diminta mengingat, bukan sekadar membaca ulang. Dan aplikasi tahu kapan sebaiknya kamu berhenti dan tidur.
 
 LATIHAN SETIAP HARI
-Buka aplikasi, ketuk Mulai. Isinya kata yang hampir kamu lupa, beberapa kata baru, dan latihan untuk kelemahanmu. Jadwalnya memakai FSRS dan menyesuaikan diri dengan cara kamu mengingat. Pilih tujuanmu: naik level sebelum tanggal tertentu, siap ujian HSK, atau santai tanpa target. Aplikasi memberi tahu kalau targetmu terlalu berat. Tidak punya banyak waktu? Ada latihan 2 menit.
+Buka aplikasi, ketuk Mulai. Isinya kata yang hampir kamu lupa, beberapa kata baru, dan latihan untuk kelemahanmu. Jadwalnya memakai FSRS dan menyesuaikan diri dengan cara kamu mengingat. Pilih tujuanmu: naik level sebelum tanggal tertentu, siap ujian HSK, atau santai tanpa target. Tidak punya banyak waktu? Ada latihan 2 menit.
 
 NAIK RANAH SEPERTI PENDEKAR
-Levelmu adalah ranah kultivasi, dari 凡人 sampai 飞升. Ranah hanya naik kalau ingatanmu benar-benar menguat. Kuatkan kata di levelmu sampai tahap 圆满, lalu hadapi 雷劫: lima sambaran yang menguji arti, pinyin, pendengaran, kalimat, dan kecepatan. Mulai dari tes penempatan 50 soal yang menyesuaikan diri dengan jawabanmu.
+Levelmu adalah ranah kultivasi, dari 凡人 sampai 飞升. Ranah hanya naik kalau ingatanmu benar-benar menguat. Kuatkan kata di levelmu sampai tahap 圆满, lalu hadapi 雷劫: sambaran yang menguji arti, pinyin, pendengaran, kalimat, tata bahasa, dan kecepatan. Mulai dari tes penempatan yang menyesuaikan diri dengan jawabanmu.
 
 LAUTAN JIWA
 Semua kata yang sudah kamu pelajari tampil sebagai satu bola cahaya. Kata yang masih kamu ingat bersinar terang. Di sekelilingnya ada lima elemen yang menunjukkan sisi belajarmu yang kuat dan yang perlu dilatih.
 
-KARTU YANG MENGUJI
-Geser ke kanan untuk "Saya tahu", ke kiri untuk "Belum tahu". Bilang tahu? Buktikan dulu. Yakin tapi keliru membuat kata itu cepat kembali.
+KARTU DAN KUIS
+Geser ke kanan untuk "Saya tahu", ke kiri untuk "Belum tahu". Bilang tahu? Buktikan dulu. Kuis melatih arti, hanzi, nada, pendengaran, isi kalimat, ketik pinyin, dan terjemahan. Soal isi kalimat memberi bantuan sesuai level, jadi pemula tidak langsung menyerah.
 
-UCAPKAN DAN LIHAT
-Ucapkan kata atau contoh kalimat, dan tiap hanzi jadi hijau atau merah. Kamu langsung tahu bunyi mana yang meleset. Aplikasi mendengar langsung lewat pengenal suara bawaan HP; tidak ada rekaman yang disimpan. Pilih tingkat ketelitiannya: Mudah, Normal, atau Sulit.
+BUKU TATA BAHASA
+451 pola tata bahasa HSK 3.0, diurutkan seperti kamu mempelajarinya. Tiap pola punya rumus berwarna, contoh kalimat, kapan dipakai, dan latihan isi celah serta menyusun kalimat.
 
-KUIS DAN SIMULASI HSK
-Kenali arti, ingat hanzi, nada, dengar, isi kalimat, ketik pinyin, dan terjemahan. Soal isi kalimat memberi bantuan sesuai level, jadi pemula tidak langsung menyerah. Simulasi HSK mengikuti susunan ujian HSK 3.0, dengan waktu per bagian dan pembahasan setiap soal di akhir.
+UJIAN: HSK DAN HSKK
+Simulasi HSK mengikuti susunan HSK 3.0, dengan waktu per bagian dan pembahasan setiap soal di akhir. Latihan HSKK melatih mengulang kalimat, membaca keras, dan menjawab pertanyaan. Skornya hanya panduan, bukan nilai penguji.
+
+BICARA DAN LIHAT
+Ucapkan kata atau kalimat, dan tiap hanzi jadi hijau atau merah. Kamu langsung tahu bunyi mana yang meleset. Aplikasi mendengar lewat pengenal suara bawaan HP. Pilih ketelitiannya: Mudah, Normal, atau Sulit.
 
 MANDARIN BISNIS (BCT)
-Latihan bergaya BCT untuk Mandarin kerja: 1.100 kalimat tentang surel, rapat, kontrak, dan pembayaran, plus 465 kosakata bisnis dengan pinyin dan arti. Ini latihan mandiri, bukan soal resmi.
+Jalur BCT A dan B berisi 4.579 kosakata bisnis dengan pinyin, arti, dan contoh kalimat, ditambah 1.100 kalimat latihan tentang surel, rapat, kontrak, dan pembayaran. Ada daftar kata, kartu, kuis, jadwal ulang tujuh hari, dan peringkat BCT dari 实习 sampai 董事.
+
+BICARA BCT: KLIEN YANG MARAH
+Latihan percakapan dengan suara, bukan ketikan. Seorang klien bisnis sedang kesal, dan kamu menenangkannya dalam bahasa Mandarin. Rekam jawabanmu, periksa tulisannya, lalu kirim. Tiap jawaban dinilai dari sepuluh, dan di akhir ada laporan nilai serta saran kosakata. Penilaiannya jalan di HP. Satu rekaman bersifat sementara (maks. 30 detik) dan dihapus setelah kamu kirim atau keluar.
 
 ISTIRAHAT JUGA BELAJAR
-Kalau kamu mulai lelah, aplikasi mengajak jeda 5 menit. Pilih hari meditasi tanpa latihan dan tanpa pengingat, dan hitungan harimu tetap jalan.
+Kalau kamu mulai lelah, aplikasi mengajak jeda 5 menit. Pilih hari meditasi tanpa latihan dan tanpa pengingat, dan hitungan harimu tetap jalan. Ada suara alam yang tenang di latar (angin, bambu, sungai, hujan), bisa kamu matikan.
 
-WARNA NADA
-Hanzi dan pinyin diwarnai sesuai nadanya, jadi nada ikut teringat bersama katanya.
+WIDGET KATA
+Hafalkan kata dari layar utama: satu kata per tampilan, dengan hanzi, pinyin berwarna nada, dan arti.
 
 GRATIS DAN PRIBADI
-Tanpa iklan, tanpa akun, bisa dipakai offline. Kalau mau, kamu bisa berdonasi sebagai 护法, tapi tidak ada fitur yang dikunci. Progresmu hanya tersimpan di HP dan bisa dipindah ke HP lain dengan kode cadangan. Tersedia dalam bahasa Indonesia, English, ไทย, dan Tiếng Việt.
+Tanpa iklan, tanpa akun. Belajar dan latihan jalan tanpa internet. Kalau mau, kamu bisa berdonasi sebagai 护法, tapi tidak ada fitur yang dikunci. Progresmu hanya tersimpan di HP dan bisa dipindah ke HP lain dengan kode cadangan. Tersedia dalam bahasa Indonesia, English, ไทย, dan Tiếng Việt.
 
-Daftar kata dan pinyin berdasarkan data terbuka hsk30. XueCi Mandarin adalah aplikasi independen dan tidak berafiliasi dengan penyelenggara ujian HSK.
+Daftar kata dan pinyin berdasarkan data terbuka hsk30. XueCi Mandarin adalah aplikasi independen dan tidak berafiliasi dengan penyelenggara ujian HSK atau BCT. Latihan BCT bukan soal resmi.
 
-**Catatan rilis pertama** (maks. 500):
-Rilis pertama XueCi Mandarin: 5.334 kata HSK 1–6, ranah kultivasi dan Lautan Jiwa, tes penempatan, rencana harian sesuai tujuan, jeda istirahat, pengingat harian, kartu dengan cek kilat, kuis (arti, hanzi, nada, dengar, kalimat, ketik pinyin, terjemahan), latihan bicara, simulasi HSK, wawasan belajar, warna nada, 4 bahasa, dan tema terang/gelap/hitam pekat. Semua berjalan offline di HP.
+**Catatan rilis** (maks. 500):
+v1.13.1: Bicara BCT, latihan percakapan dengan suara melawan klien yang marah, dengan nilai tiap jawaban dan laporan akhir. Daftar kata BCT A dan B (4.579 kata) dengan kartu, kuis, dan jadwal ulang. Tulisan label tab dan penanda tes lebih jelas terbaca. Semua belajar tetap berjalan tanpa internet.
 
 ---
 
@@ -67,60 +75,179 @@ Rilis pertama XueCi Mandarin: 5.334 kata HSK 1–6, ranah kultivasi dan Lautan J
 **App name** (max 30): XueCi Mandarin
 
 **Short description** (max 80):
-Learn 5,334 HSK words and rise through the realms, from 凡人 to 飞升.
+Learn 5,334 HSK words, rise from 凡人 to 飞升, plus business Chinese.
 
 **Full description** (max 4,000):
 
-XueCi Mandarin (学词, "learn words") helps you learn every HSK 1 to 6 word from the HSK 3.0 syllabus: 5,334 words, each with pinyin, a meaning and an example sentence with pinyin.
+XueCi Mandarin (学词, "learn words") helps you learn every HSK 1 to 6 word from the HSK 3.0 syllabus: 5,334 words, each with pinyin, a meaning and an example sentence with pinyin. It also has a business Chinese track (BCT) and speaking practice.
 
 Why do the words you learned last week slip away? It's how you review them. XueCi is built on memory research: you review with gaps, not all at once. You're asked to recall, not just reread. And the app knows when it's time to stop and sleep.
 
 A LITTLE EVERY DAY
-Open the app and tap Start. You get the words you're about to forget, a few new ones, and practice on your weak spots. Reviews are scheduled with FSRS and adapt to how you remember. Pick a goal: a level by a date, the HSK exam, or no target at all. The app tells you if your target is too much. Short on time? There's a 2-minute practice.
+Open the app and tap Start. You get the words you're about to forget, a few new ones, and practice on your weak spots. Reviews are scheduled with FSRS and adapt to how you remember. Pick a goal: a level by a date, the HSK exam, or no target at all. Short on time? There's a 2-minute practice.
 
 RISE LIKE A CULTIVATOR
-Your level is a cultivation realm, from 凡人 to 飞升. A realm only rises when your memory really gets stronger. Make your level's words solid until the 圆满 stage, then face the 雷劫: five strikes that test meaning, pinyin, listening, sentences and speed. Start with a 50-question placement test that adapts to your answers.
+Your level is a cultivation realm, from 凡人 to 飞升. A realm only rises when your memory really gets stronger. Make your level's words solid until the 圆满 stage, then face the 雷劫: strikes that test meaning, pinyin, listening, sentences, grammar and speed. Start with a placement test that adapts to your answers.
 
 THE SEA OF CONSCIOUSNESS
 Every word you've learned becomes one orb of light. The words you still remember shine brightest. Around it, five elements show which side of your learning is strong and which needs work.
 
-CARDS THAT CHECK YOU
-Swipe right for "I know it", left for "Don't know". Say you know it? Prove it first. Being sure but wrong brings the word back sooner.
+CARDS AND QUIZ
+Swipe right for "I know it", left for "Don't know". Say you know it? Prove it first. The quiz covers meanings, hanzi, tones, listening, sentence gaps, typed pinyin and translation. Sentence questions give help by level, so beginners don't give up.
+
+GRAMMAR BOOK
+451 patterns from HSK 3.0, in the order you learn them. Each has a coloured formula, example sentences, when to use it, and practice: fill the gap and put the sentence in order.
+
+EXAMS: HSK AND HSKK
+The HSK mock exam follows the HSK 3.0 paper, with a clock for each section and every question explained at the end. HSKK practice trains repeating sentences, reading aloud and answering questions. Scores are a guide, not an examiner's mark.
 
 SPEAK AND SEE
-Say a word or an example sentence out loud and every hanzi turns green or red, so you see exactly which sound slipped. It listens right in the app with your phone's own speech recognizer; nothing is recorded or kept. Choose how strict it is: Easy, Normal or Hard.
-
-QUIZ AND HSK MOCK EXAM
-Recognise meanings, recall hanzi, tones, listening, sentence gaps, typed pinyin and translation. Sentence questions give help by level, so beginners don't give up. The mock exam follows the HSK 3.0 paper, with a clock for each section and every question explained at the end.
+Say a word or a sentence out loud and every hanzi turns green or red, so you see exactly which sound slipped. It listens with your phone's own speech recognizer. Choose how strict it is: Easy, Normal or Hard.
 
 BUSINESS CHINESE (BCT)
-BCT-style practice for working Mandarin: 1,100 sentences about emails, meetings, contracts and payments, plus 465 business words with pinyin and meaning. Independent practice, not official exam questions.
+BCT A and B hold 4,579 business words with pinyin, meaning and an example sentence, plus 1,100 practice sentences about emails, meetings, contracts and payments. There is a word list, flashcards, a quiz, a seven-day review schedule and a BCT rank from 实习 to 董事.
+
+SPEAK BCT: THE ANGRY CLIENT
+Conversation practice by voice, not by typing. A business client is upset, and you calm them down in Mandarin. Record your answer, check the transcript, then send. Each answer is scored out of ten, and a final report gives your total and vocabulary tips. The scoring runs on your phone. One recording is temporary (up to 30 seconds) and is deleted after you send it or leave.
 
 REST IS PART OF LEARNING
-When you start to tire, the app suggests a 5-minute break. Pick meditation days with no practice and no reminder, and your streak keeps going.
+When you start to tire, the app suggests a 5-minute break. Pick meditation days with no practice and no reminder, and your streak keeps going. Calm nature sounds play in the background (wind, bamboo, a stream, rain), and you can turn them off.
 
-TONE COLOURS
-Hanzi and pinyin are coloured by tone, so you remember the tone with the word.
+WORD WIDGET
+Memorise from your home screen: one word at a time, with the hanzi, pinyin in tone colours and the meaning.
 
 FREE AND PRIVATE
-No ads, no account, works offline. You can donate as a 护法 if you like, but nothing is ever locked. Your progress stays on your phone and moves to a new one with a backup code. Available in Indonesian, English, Thai and Vietnamese.
+No ads, no account. Learning and practice work without internet. You can donate as a 护法 if you like, but nothing is ever locked. Your progress stays on your phone and moves to a new one with a backup code. Available in Indonesian, English, Thai and Vietnamese.
 
-Word list and pinyin based on the open hsk30 data. XueCi Mandarin is an independent app and is not affiliated with the organisers of the HSK exam.
+Word list and pinyin based on the open hsk30 data. XueCi Mandarin is an independent app and is not affiliated with the organisers of the HSK or BCT exams. BCT practice is not official exam material.
 
-**First release notes** (max 500):
-First release of XueCi Mandarin: 5,334 HSK 1–6 words, cultivation realms and the Sea of Consciousness, a placement test, a daily plan built from your goal, rest breaks, daily reminders, flashcards with a quick check, a quiz (meaning, hanzi, tones, listening, sentences, typed pinyin, translation), speaking practice, an HSK mock exam, learning insights, tone colours, 4 languages, and light/dark/true black themes. Everything runs offline on your phone.
+**Release notes** (max 500):
+v1.13.1: Speak BCT, voice conversation practice with an angry client, with a score for each answer and a final report. BCT A and B word lists (4,579 words) with flashcards, a quiz and a review schedule. Clearer Study tab labels and test markers. All learning still works without internet.
+
+---
+
+## ไทย
+
+**ชื่อแอป** (สูงสุด 30): XueCi Mandarin
+
+**คำอธิบายสั้น** (สูงสุด 80):
+ท่องศัพท์ HSK 5,334 คำ ไต่ระดับจาก 凡人 ถึง 飞升 พร้อมจีนธุรกิจ
+
+**คำอธิบายฉบับเต็ม** (สูงสุด 4,000):
+
+XueCi Mandarin (学词 แปลว่า "เรียนคำศัพท์") ช่วยให้คุณท่องคำศัพท์ HSK ระดับ 1 ถึง 6 ตามหลักสูตร HSK 3.0 ครบทั้ง 5,334 คำ พร้อมพินอิน ความหมาย และประโยคตัวอย่างที่มีพินอิน และมีเส้นทางภาษาจีนธุรกิจ (BCT) กับการฝึกพูดด้วย
+
+ทำไมคำที่ท่องเมื่อสัปดาห์ก่อนถึงหายไป? เพราะวิธีทบทวน XueCi สร้างจากงานวิจัยเรื่องความจำ คุณทบทวนแบบเว้นช่วง ไม่ใช่อัดทีเดียว ต้องนึกให้ออก ไม่ใช่แค่อ่านซ้ำ และแอปรู้ว่าเมื่อไรควรหยุดไปนอน
+
+ฝึกทุกวัน
+เปิดแอปแล้วแตะ เริ่ม จะได้คำที่ใกล้ลืม คำใหม่ไม่กี่คำ และแบบฝึกจุดอ่อน ตารางทบทวนใช้ FSRS และปรับตามวิธีจำของคุณ เลือกเป้าหมายได้: ขึ้นระดับก่อนวันที่กำหนด สอบ HSK หรือเรียนสบาย ๆ ไม่มีเป้า เวลาน้อย? มีแบบฝึก 2 นาที
+
+ไต่ระดับแบบจอมยุทธ์
+ระดับของคุณคือภูมิบำเพ็ญ ตั้งแต่ 凡人 ถึง 飞升 ภูมิจะขึ้นก็ต่อเมื่อความจำแข็งแรงขึ้นจริง ทำคำศัพท์ในระดับให้แน่นจนถึงขั้น 圆满 แล้วฝ่า 雷劫 ที่ทดสอบความหมาย พินอิน การฟัง ประโยค ไวยากรณ์ และความเร็ว เริ่มจากแบบทดสอบวัดระดับที่ปรับตามคำตอบของคุณ
+
+ทะเลวิญญาณ
+คำที่เรียนแล้วทุกคำกลายเป็นลูกแสงลูกเดียว คำที่ยังจำได้จะสว่างที่สุด รอบ ๆ มีธาตุทั้งห้าที่บอกว่าด้านไหนของการเรียนแข็งแรง ด้านไหนต้องฝึกเพิ่ม
+
+การ์ดและควิซ
+ปัดขวาคือ "รู้แล้ว" ปัดซ้ายคือ "ยังไม่รู้" บอกว่ารู้? พิสูจน์ก่อน ควิซฝึกความหมาย ตัวอักษรจีน เสียงวรรณยุกต์ การฟัง เติมประโยค พิมพ์พินอิน และแปล โจทย์เติมประโยคมีตัวช่วยตามระดับ มือใหม่จะได้ไม่ท้อ
+
+คลังไวยากรณ์
+ไวยากรณ์ HSK 3.0 จำนวน 451 รูปแบบ เรียงตามลำดับที่ควรเรียน แต่ละรูปแบบมีสูตรสีสัน ประโยคตัวอย่าง วิธีใช้ และแบบฝึกเติมคำกับเรียงประโยค
+
+สอบ: HSK และ HSKK
+ข้อสอบจำลอง HSK ตามรูปแบบ HSK 3.0 มีนาฬิกาแยกแต่ละส่วน และมีเฉลยทุกข้อตอนท้าย การฝึก HSKK ฝึกพูดตามประโยค อ่านออกเสียง และตอบคำถาม คะแนนเป็นแค่แนวทาง ไม่ใช่คะแนนจากผู้ตรวจ
+
+พูดแล้วดูผล
+พูดคำหรือประโยค ตัวอักษรแต่ละตัวจะเป็นสีเขียวหรือแดง เห็นทันทีว่าเสียงไหนพลาด แอปฟังด้วยระบบรู้จำเสียงพูดในโทรศัพท์ของคุณ เลือกความเข้มงวดได้: ง่าย ปกติ หรือยาก
+
+จีนธุรกิจ (BCT)
+BCT A และ B มีคำศัพท์ธุรกิจ 4,579 คำ พร้อมพินอิน ความหมาย และประโยคตัวอย่าง กับประโยคฝึก 1,100 ประโยคเรื่องอีเมล ประชุม สัญญา และการชำระเงิน มีรายการคำ การ์ด ควิซ ตารางทบทวนเจ็ดวัน และระดับ BCT ตั้งแต่ 实习 ถึง 董事
+
+พูด BCT: ลูกค้าที่โกรธ
+ฝึกสนทนาด้วยเสียง ไม่ใช่การพิมพ์ ลูกค้าธุรกิจกำลังไม่พอใจ และคุณต้องปลอบเป็นภาษาจีน บันทึกคำตอบ ตรวจข้อความ แล้วส่ง คำตอบแต่ละข้อได้คะแนนเต็มสิบ และตอนจบมีรายงานคะแนนรวมกับคำแนะนำคำศัพท์ การให้คะแนนทำงานในเครื่องของคุณ เสียงที่บันทึกเป็นแบบชั่วคราว (ไม่เกิน 30 วินาที) และถูกลบหลังส่งหรือออกจากหน้า
+
+พักก็คือการเรียน
+เมื่อเริ่มเหนื่อย แอปจะชวนพัก 5 นาที เลือกวันสมาธิที่ไม่มีแบบฝึกและไม่มีแจ้งเตือน แล้วจำนวนวันต่อเนื่องก็ไม่ขาด มีเสียงธรรมชาติเบา ๆ เป็นพื้นหลัง (ลม ไผ่ ลำธาร ฝน) ปิดได้
+
+วิดเจ็ตคำศัพท์
+ท่องจากหน้าจอหลัก ครั้งละหนึ่งคำ พร้อมตัวอักษรจีน พินอินสีตามเสียงวรรณยุกต์ และความหมาย
+
+ฟรีและเป็นส่วนตัว
+ไม่มีโฆษณา ไม่ต้องสมัครบัญชี เรียนและฝึกได้โดยไม่ต้องใช้อินเทอร์เน็ต หากต้องการ คุณบริจาคเป็น 护法 ได้ แต่ไม่มีฟีเจอร์ใดถูกล็อก ความคืบหน้าเก็บอยู่ในโทรศัพท์ของคุณ และย้ายไปเครื่องใหม่ได้ด้วยรหัสสำรอง มีภาษาอินโดนีเซีย อังกฤษ ไทย และเวียดนาม
+
+รายการคำและพินอินอิงจากข้อมูลเปิด hsk30 XueCi Mandarin เป็นแอปอิสระ ไม่เกี่ยวข้องกับผู้จัดสอบ HSK หรือ BCT แบบฝึก BCT ไม่ใช่ข้อสอบจริง
+
+**บันทึกการอัปเดต** (สูงสุด 500):
+v1.13.1: พูด BCT ฝึกสนทนาด้วยเสียงกับลูกค้าที่โกรธ ได้คะแนนทุกคำตอบและรายงานสรุป รายการคำ BCT A และ B (4,579 คำ) พร้อมการ์ด ควิซ และตารางทบทวน ป้ายแท็บและเครื่องหมายแบบทดสอบอ่านง่ายขึ้น การเรียนทั้งหมดยังใช้ได้โดยไม่ต้องมีอินเทอร์เน็ต
+
+---
+
+## Tiếng Việt
+
+**Tên ứng dụng** (tối đa 30): XueCi Mandarin
+
+**Mô tả ngắn** (tối đa 80):
+Học 5.334 từ HSK, lên cảnh giới từ 凡人 đến 飞升, kèm tiếng Trung thương mại.
+
+**Mô tả đầy đủ** (tối đa 4.000):
+
+XueCi Mandarin (学词, "học từ") giúp bạn ghi nhớ toàn bộ từ vựng HSK 1 đến 6 theo giáo trình HSK 3.0: 5.334 từ, có pinyin, nghĩa và câu ví dụ có pinyin. Ứng dụng còn có lộ trình tiếng Trung thương mại (BCT) và luyện nói.
+
+Vì sao từ bạn học tuần trước lại quên? Do cách ôn. XueCi dựa trên nghiên cứu về trí nhớ: bạn ôn cách quãng chứ không dồn một lần. Bạn được yêu cầu nhớ lại, không chỉ đọc lại. Và ứng dụng biết khi nào nên dừng để đi ngủ.
+
+HỌC MỘT CHÚT MỖI NGÀY
+Mở ứng dụng và chạm Bắt đầu. Bạn nhận những từ sắp quên, vài từ mới và bài tập cho điểm yếu. Lịch ôn dùng FSRS và thích nghi theo cách bạn ghi nhớ. Chọn mục tiêu: lên cấp trước một ngày, thi HSK, hoặc học thong thả không đặt mục tiêu. Ít thời gian? Có bài luyện 2 phút.
+
+LÊN CẢNH GIỚI NHƯ TU TIÊN
+Cấp độ của bạn là một cảnh giới tu luyện, từ 凡人 đến 飞升. Cảnh giới chỉ tăng khi trí nhớ thật sự vững hơn. Làm chắc từ vựng của cấp mình đến giai đoạn 圆满, rồi vượt 雷劫: những đòn thử nghĩa, pinyin, nghe, câu, ngữ pháp và tốc độ. Bắt đầu bằng bài kiểm tra xếp trình độ thích nghi theo câu trả lời của bạn.
+
+BIỂN HỒN
+Mọi từ bạn đã học trở thành một quả cầu ánh sáng. Từ bạn còn nhớ sáng nhất. Xung quanh là ngũ hành cho thấy mặt nào của việc học đang mạnh và mặt nào cần luyện thêm.
+
+THẺ VÀ TRẮC NGHIỆM
+Vuốt phải là "Tôi biết", vuốt trái là "Chưa biết". Nói biết ư? Chứng minh trước đã. Trắc nghiệm luyện nghĩa, chữ Hán, thanh điệu, nghe, điền câu, gõ pinyin và dịch. Câu điền chỗ trống có gợi ý theo cấp độ nên người mới không nản.
+
+SÁCH NGỮ PHÁP
+451 mẫu ngữ pháp HSK 3.0, xếp theo thứ tự nên học. Mỗi mẫu có công thức tô màu, câu ví dụ, khi nào dùng và bài tập điền chỗ trống, sắp xếp câu.
+
+THI: HSK VÀ HSKK
+Thi thử HSK theo đề HSK 3.0, có đồng hồ riêng cho từng phần và giải thích từng câu ở cuối. Luyện HSKK gồm nhắc lại câu, đọc to và trả lời câu hỏi. Điểm chỉ mang tính tham khảo, không phải điểm của giám khảo.
+
+NÓI VÀ XEM KẾT QUẢ
+Nói một từ hoặc một câu, mỗi chữ Hán hiện xanh hoặc đỏ nên bạn biết ngay âm nào sai. Ứng dụng nghe bằng bộ nhận dạng giọng nói có sẵn trên điện thoại. Chọn mức khắt khe: Dễ, Thường hoặc Khó.
+
+TIẾNG TRUNG THƯƠNG MẠI (BCT)
+BCT A và B có 4.579 từ thương mại kèm pinyin, nghĩa và câu ví dụ, cùng 1.100 câu luyện về email, họp, hợp đồng và thanh toán. Có danh sách từ, thẻ, trắc nghiệm, lịch ôn bảy ngày và bậc BCT từ 实习 đến 董事.
+
+NÓI BCT: KHÁCH HÀNG ĐANG GIẬN
+Luyện hội thoại bằng giọng nói, không phải gõ phím. Một khách hàng doanh nghiệp đang bực, và bạn xoa dịu họ bằng tiếng Trung. Ghi âm câu trả lời, xem lại chữ, rồi gửi. Mỗi câu được chấm trên mười, và cuối buổi có báo cáo tổng điểm cùng gợi ý từ vựng. Việc chấm điểm chạy ngay trên điện thoại. Bản ghi âm chỉ là tạm thời (tối đa 30 giây) và bị xóa sau khi gửi hoặc khi thoát.
+
+NGHỈ NGƠI CŨNG LÀ HỌC
+Khi bạn bắt đầu mệt, ứng dụng gợi ý nghỉ 5 phút. Chọn ngày thiền không bài tập, không nhắc nhở mà chuỗi ngày vẫn giữ. Có âm thanh thiên nhiên nhẹ ở nền (gió, tre, suối, mưa), tắt được.
+
+WIDGET TỪ VỰNG
+Học ngay từ màn hình chính: mỗi lần một từ, kèm chữ Hán, pinyin màu theo thanh điệu và nghĩa.
+
+MIỄN PHÍ VÀ RIÊNG TƯ
+Không quảng cáo, không cần tài khoản. Học và luyện tập không cần Internet. Nếu muốn, bạn có thể ủng hộ với tư cách 护法, nhưng không có tính năng nào bị khóa. Tiến trình chỉ lưu trên điện thoại và chuyển sang máy mới bằng mã sao lưu. Có tiếng Indonesia, English, ไทย và Tiếng Việt.
+
+Danh sách từ và pinyin dựa trên dữ liệu mở hsk30. XueCi Mandarin là ứng dụng độc lập, không liên kết với đơn vị tổ chức kỳ thi HSK hay BCT. Bài luyện BCT không phải đề thi chính thức.
+
+**Ghi chú phát hành** (tối đa 500):
+v1.13.1: Nói BCT, luyện hội thoại bằng giọng nói với khách hàng đang giận, có điểm từng câu và báo cáo cuối buổi. Danh sách từ BCT A và B (4.579 từ) kèm thẻ, trắc nghiệm và lịch ôn. Nhãn tab và dấu bài thi dễ đọc hơn. Mọi việc học vẫn chạy không cần Internet.
 
 ---
 
 ## Isian lain di Play Console
 
 - **Kategori:** Aplikasi → Pendidikan (Education). Tag yang cocok: bahasa, kosakata, flashcard.
-- **Kontak:** Play Console mewajibkan email kontak yang tampil di halaman toko (bisa email khusus aplikasi). Situs: https://github.com/armstrang/XueCi
-- **Kebijakan privasi:** https://armstrang.github.io/XueCi/privacy/ (aktifkan GitHub Pages dulu, lihat `docs/play-store.md`).
+- **Kontak:** Play Console mewajibkan email kontak yang tampil di halaman toko. Isi di Play Console saja; jangan tulis di aplikasi atau repo. Situs: https://github.com/armstrang/XueCi
+- **Kebijakan privasi:** https://armstrang.github.io/XueCi/privacy/
+- **Ketentuan layanan (trader):** https://armstrang.github.io/XueCi/terms/
 - **Akses aplikasi:** semua fitur bisa dipakai tanpa login.
 - **Iklan:** tidak ada.
-- **Pembelian dalam aplikasi:** ya, hanya donasi sukarela 护法 (tiga produk sekali bayar yang bisa dibeli berulang: `dukung_teh` Rp15.000, `dukung_makan` Rp39.000, `dukung_traktir` Rp99.000). Tidak membuka fitur apa pun. Halaman toko akan menampilkan "Pembelian dalam aplikasi".
-- **Izin aplikasi:** notifikasi (pengingat harian, Android 13+ meminta izin), mulai saat HP dinyalakan (memasang ulang jadwal pengingat), getar, mikrofon (latihan bicara, diminta saat pertama dipakai).
-- **Data safety:** tidak mengumpulkan data, tidak membagikan data. Riwayat jawaban dan rekomendasi belajar diproses di perangkat saja; menurut definisi Play, data yang tidak keluar dari perangkat tidak termasuk "dikumpulkan".
-- **Rating konten (IARC):** kuesioner dijawab "tidak" untuk kekerasan, konten seksual, bahasa kasar, obat-obatan, judi, interaksi pengguna, dan pembelian. Hasilnya biasanya rating untuk semua umur.
-- **Target usia:** 13 tahun ke atas (memilih di bawah 13 tahun membuat aturan Families berlaku).
+- **Pembelian dalam aplikasi:** ya, hanya donasi sukarela 护法 (tiga produk sekali bayar yang bisa dibeli berulang: `dukung_teh` Rp15.000, `dukung_makan` Rp39.000, `dukung_traktir` Rp99.000). Tidak membuka fitur apa pun.
+- **Izin aplikasi:** notifikasi (pengingat harian), mulai saat HP dinyalakan (memasang ulang pengingat), getar, mikrofon (latihan bicara dan Bicara BCT, diminta saat pertama dipakai), ubah pengaturan audio (menurunkan suara saat mengenali ucapan), internet dan penagihan Google Play (hanya halaman donasi).
+- **Data safety:** tidak mengumpulkan data, tidak membagikan data, tidak ada data yang keluar dari perangkat. Ucapan diubah jadi teks oleh pengenal suara bawaan HP; teks dan skor tidak disimpan. Satu rekaman Bicara BCT (maks. 30 detik) hanya sementara di perangkat dan dihapus setelah dikirim, saat merekam lagi, atau saat keluar; tidak masuk cadangan. Pengenal suara HP bisa memakai layanan penyedianya kalau paket bahasa offline belum terpasang, seperti tertulis di kebijakan privasi. Kalau Play Console menanyakan, jawab sesuai kebijakan privasi, jangan lebih longgar.
+- **Rating konten (IARC):** kuesioner dijawab "tidak" untuk kekerasan, konten seksual, bahasa kasar, obat-obatan, judi, interaksi pengguna. Hasilnya biasanya rating untuk semua umur.
+- **Target usia:** 13 tahun ke atas.
