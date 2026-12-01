@@ -18,10 +18,18 @@ List<BoxShadow>? sh(List<BoxShadow>? s) => noBlur ? null : s;
 MaskFilter? blur(BlurStyle st, double sigma) =>
     noBlur ? const MaskFilter.blur(BlurStyle.normal, 0.01) : MaskFilter.blur(st, sigma);
 
+/// Motion duration helper respecting OS "Remove animations".
+Duration motion(BuildContext context, int ms) =>
+    (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ? Duration.zero : Duration(milliseconds: ms);
+
+enum ThAspect { theme, state }
+
 /// The palette and accent of the moment, for every widget below the shell.
-class Th extends InheritedWidget {
+/// Pure visual/leaf widgets call [Th.themeOf] so they only rebuild on palette/accent/effects/text-scale changes,
+/// while screens reading mutable app state call [Th.of] / [Th.pal].
+class Th extends InheritedModel<ThAspect> {
   final Pal p;
-  final Color acc; // the chosen HSK level's colour
+  final Color acc; // the chosen HSK level's colour (or BCT gold in BCT mode)
   final Color rc; // the realm's colour
   final bool low; // visual effects: low (no blur, no glow)
   final bool full;
@@ -39,15 +47,25 @@ class Th extends InheritedWidget {
     required super.child,
   });
 
-  static Th of(BuildContext c) => c.dependOnInheritedWidgetOfExactType<Th>()!;
+  static Th of(BuildContext c) => InheritedModel.inheritFrom<Th>(c, aspect: ThAspect.state)!;
+  static Th themeOf(BuildContext c) => InheritedModel.inheritFrom<Th>(c, aspect: ThAspect.theme)!;
   static Pal pal(BuildContext c) => of(c).p;
+  static Pal themePal(BuildContext c) => themeOf(c).p;
 
   /// display text grows half as much as body text (the web app's --fsd)
   double get fsd => 1 + (fs - 1) / 2;
 
+  bool _themeChanged(Th o) => o.p != p || o.acc != acc || o.rc != rc || o.low != low || o.full != full || o.fs != fs;
+
   @override
-  bool updateShouldNotify(Th o) =>
-      o.p != p || o.acc != acc || o.rc != rc || o.low != low || o.full != full || o.fs != fs || o.tick != tick;
+  bool updateShouldNotify(Th o) => _themeChanged(o) || o.tick != tick;
+
+  @override
+  bool updateShouldNotifyDependent(Th o, Set<ThAspect> deps) {
+    if (_themeChanged(o)) return true;
+    if (o.tick != tick && deps.contains(ThAspect.state)) return true;
+    return false;
+  }
 }
 
 /// How deep a glass layer sits: 0 = on the background, 1+ = inside a panel or a sheet.
@@ -80,8 +98,8 @@ void paintGlass(Canvas c, Path path, Rect b, Pal p, GK k, {Color? tint, bool low
   if (w <= 0 || h <= 0) return;
   void draw(Paint pt) => rr != null ? c.drawRRect(rr, pt) : c.drawPath(path, pt);
   void clip() => rr != null ? c.clipRRect(rr) : c.clipPath(path);
-  if (p.dark && !low) {
-    _darkGlass(c, b, p, k, tint, rim, draw, clip);
+  if (p.dark) {
+    _darkGlass(c, b, p, k, tint, low, rim, draw, clip);
     return;
   }
   final fill = switch (k) {
@@ -89,13 +107,13 @@ void paintGlass(Canvas c, Path path, Rect b, Pal p, GK k, {Color? tint, bool low
     GK.inner => [p.innerA, p.innerB],
     // without blur (low effects) the floating layers still let the aurora through a little
     GK.frost => [
-      low ? p.surface.withValues(alpha: p.dark ? .92 : .9) : p.frostC,
-      low ? p.surface.withValues(alpha: p.dark ? .92 : .86) : p.frostC,
+      low ? p.surface.withValues(alpha: .9) : p.frostC,
+      low ? p.surface.withValues(alpha: .86) : p.frostC,
     ],
-    GK.lens => [Colors.white.withValues(alpha: p.dark ? .05 : .34), Colors.white.withValues(alpha: p.dark ? .02 : .16)],
+    GK.lens => [Colors.white.withValues(alpha: .34), Colors.white.withValues(alpha: .16)],
   };
   // without effects the glass needs body to read on the background
-  final lowBoost = low && k != GK.frost && k != GK.lens ? (p.dark ? .05 : .22) : 0.0;
+  final lowBoost = low && k != GK.frost && k != GK.lens ? .22 : 0.0;
   draw(
     Paint()
       ..shader = ui.Gradient.linear(b.topLeft, b.bottomRight, [
@@ -107,10 +125,8 @@ void paintGlass(Canvas c, Path path, Rect b, Pal p, GK k, {Color? tint, bool low
   c.save();
   clip();
   // the light from the top left
-  // small pieces (chips, pills) stay clear: less light inside them, so their text keeps its contrast
-  final small = k == GK.inner && p.dark ? ((h - 24) / 64).clamp(.1, 1.0) : 1.0;
-  final sheen = k == GK.lens ? (p.dark ? .22 : .6) : (k == GK.inner ? p.sheen * .6 * small : (k == GK.frost ? p.sheen * .3 : p.sheen));
-  if (sheen > 0) {
+  final sheen = k == GK.lens ? .6 : (k == GK.inner ? p.sheen * .6 : (k == GK.frost ? p.sheen * .3 : p.sheen));
+  if (sheen > 0 && !low) {
     final ctr = Offset(b.left + w * .15, b.top - h * .35);
     final rx = math.max(w, h) * 1.2;
     c.save();
@@ -131,8 +147,6 @@ void paintGlass(Canvas c, Path path, Rect b, Pal p, GK k, {Color? tint, bool low
   }
   // the glow inside the edge: strokes of growing width, so the light is strongest at the rim and fades inwards
   if (!low) {
-    // the glow hugs the edge: on small pieces (buttons, chips, pills) it stays a thin line, so they read as clear glass
-    // instead of a white tablet
     final reach = math.min(
       switch (k) {
         GK.panel => 16.0,
@@ -143,25 +157,22 @@ void paintGlass(Canvas c, Path path, Rect b, Pal p, GK k, {Color? tint, bool low
       math.max(3.0, math.min(w, h) * .14),
     );
     final a = switch (k) {
-      GK.lens => p.dark ? .22 : 1.0,
-      GK.inner => p.glowIn * (p.dark ? .5 * small : .75),
+      GK.lens => 1.0,
+      GK.inner => p.glowIn * .75,
       GK.frost => p.glowIn * .45,
       _ => p.glowIn,
     };
     const n = 4;
-    // on dark glass the light comes from above: the glow is strong along the top and fades towards the bottom
     final gp = Paint()
       ..style = PaintingStyle.stroke
       ..shader = ui.Gradient.linear(b.topCenter, Offset(b.center.dx, b.top + math.min(h * .55, 160.0)), [
         Colors.white.withValues(alpha: a / n),
-        Colors.white.withValues(alpha: p.dark ? a / n * .12 : a / n * .8),
+        Colors.white.withValues(alpha: a / n * .8),
       ]);
     for (var i = 1; i <= n; i++) {
       draw(gp..strokeWidth = 2 * reach * i / n);
     }
-    // volume (Liquid Glass): the lower edge bends the light away and darkens a little, so a clear piece still reads
-    // as a thick drop of glass on a pale background instead of a flat white tablet
-    if (!p.dark && k != GK.panel) {
+    if (k != GK.panel) {
       final e = math.max(2.0, math.min(reach, 6.0));
       draw(
         Paint()
@@ -173,8 +184,6 @@ void paintGlass(Canvas c, Path path, Rect b, Pal p, GK k, {Color? tint, bool low
           ]),
       );
     }
-  }
-  if (!p.dark && !low) {
     draw(
       Paint()
         ..style = PaintingStyle.stroke
@@ -187,8 +196,7 @@ void paintGlass(Canvas c, Path path, Rect b, Pal p, GK k, {Color? tint, bool low
   }
   c.restore();
   if (rim) {
-    final hi = k == GK.lens ? 1.0 : p.rimHi, lo = k == GK.lens ? (p.dark ? .2 : .5) : p.rimLo;
-    // the light falls from above: the rim shines along the top, fades down the sides and glints again at the bottom
+    final hi = k == GK.lens ? 1.0 : p.rimHi, lo = k == GK.lens ? .5 : p.rimLo;
     final top = b.top, span = math.min(b.height * .6, 90.0);
     draw(
       Paint()
@@ -205,7 +213,7 @@ void paintGlass(Canvas c, Path path, Rect b, Pal p, GK k, {Color? tint, bool low
           const [0, .35, 1],
         ),
     );
-    if (b.height > 24) {
+    if (b.height > 24 && !low) {
       draw(
         Paint()
           ..style = PaintingStyle.stroke
@@ -221,34 +229,46 @@ void paintGlass(Canvas c, Path path, Rect b, Pal p, GK k, {Color? tint, bool low
 
 /// Dark and true black (the mockup Josh chose, iOS dark glass): a thin veil of white over the blurred page (brighter
 /// at the top), one even hairline all round, a bright line along the top edge and a dark one along the bottom; no
-/// milky glow, so the glass stays clear and the text crisp.
-void _darkGlass(Canvas c, Rect b, Pal p, GK k, Color? tint, bool rim, void Function(Paint) draw, void Function() clip) {
-  final (a0, a1) = switch (k) {
-    GK.panel => (.075, .035),
-    GK.inner => (.06, .025),
-    GK.frost => (.085, .045),
-    GK.lens => (.12, .07),
+/// milky glow, so the glass stays clear and the text crisp — including in low-effects mode without jumping styles.
+void _darkGlass(
+  Canvas c,
+  Rect b,
+  Pal p,
+  GK k,
+  Color? tint,
+  bool low,
+  bool rim,
+  void Function(Paint) draw,
+  void Function() clip,
+) {
+  final (Color c0, Color c1) = switch (k) {
+    GK.panel => (p.glassA, p.glassB),
+    GK.inner => (p.innerA, p.innerB),
+    GK.frost => (Colors.white.withValues(alpha: .085), Colors.white.withValues(alpha: .045)),
+    GK.lens => (Colors.white.withValues(alpha: .12), Colors.white.withValues(alpha: .07)),
   };
-  if (k == GK.frost) draw(Paint()..color = p.frostC);
+  if (k == GK.frost) {
+    draw(Paint()..color = low ? p.surface.withValues(alpha: .94) : p.frostC);
+  }
+  final boost = low && k != GK.frost && k != GK.lens ? .025 : 0.0;
   draw(
     Paint()
       ..shader = ui.Gradient.linear(b.topCenter, b.bottomCenter, [
-        Colors.white.withValues(alpha: a0),
-        Colors.white.withValues(alpha: a1),
+        c0.withValues(alpha: (c0.a + boost).clamp(0, 1)),
+        c1.withValues(alpha: (c1.a + boost).clamp(0, 1)),
       ]),
   );
   if (tint != null) draw(Paint()..color = tint);
   if (!rim) return;
-  // the hairline all round
   draw(
     Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1
       ..color = Colors.white.withValues(alpha: k == GK.lens ? .2 : (k == GK.inner ? .12 : .15)),
   );
+  if (low) return;
   c.save();
   clip();
-  // light on the top edge, shade on the bottom edge (inset 0 1px)
   final top = Paint()
     ..style = PaintingStyle.stroke
     ..strokeWidth = 2.2
@@ -299,7 +319,7 @@ class Glass extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
     final p = th.p;
     final depth = GlassDepth.of(context);
     final br = borderRadius ?? BorderRadius.circular(radius);
@@ -326,7 +346,7 @@ class Glass extends StatelessWidget {
       ),
     );
     if (frost && !th.low) {
-      // the floating layers of a screen (tab bar, header) share one backdrop read (BackdropGroup in the shell)
+      // the floating layers of a screen (tab bar, header, sheets) share one backdrop read (BackdropGroup in MaterialApp)
       final f = ui.ImageFilter.blur(sigmaX: 16, sigmaY: 16, tileMode: TileMode.clamp);
       box = ClipRRect(
         borderRadius: br,
@@ -374,8 +394,17 @@ class _GlassPainter extends CustomPainter {
       o.p != p || o.k != k || o.br != br || o.tint != tint || o.low != low || o.rim != rim || o.solid != solid;
 }
 
+bool _sameShadows(List<BoxShadow> a, List<BoxShadow> b) {
+  if (identical(a, b)) return true;
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
+}
+
 /// A shadow drawn only outside a shape (CSS box-shadow): Flutter's BoxShadow also paints under the box, which shows
-/// through translucent glass and makes it look murky.
+/// through translucent glass and makes it look murky. Uses an O(1) even-odd hole path instead of Path.combine CSG.
 class OuterShadow extends CustomPainter {
   final List<BoxShadow> shadows;
   final double radius;
@@ -385,26 +414,39 @@ class OuterShadow extends CustomPainter {
   OuterShadow(this.shadows, this.radius, {this.shape, this.br, this.clip = true});
   @override
   void paint(Canvas c, Size s) {
+    if (shadows.isEmpty || noBlur || s.width <= 0 || s.height <= 0) return;
+    final bounds = Offset.zero & s;
     RRect rr(Rect r) => br != null ? br!.toRRect(r) : RRect.fromRectAndRadius(r, Radius.circular(radius));
-    final path = shape != null ? shape!(s) : (Path()..addRRect(rr(Offset.zero & s)));
+    final customPath = shape?.call(s);
     c.save();
-    if (clip) c.clipPath(Path.combine(PathOperation.difference, Path()..addRect((Offset.zero & s).inflate(400)), path));
+    if (clip) {
+      final outer = bounds.inflate(400);
+      if (customPath != null) {
+        c.clipPath(Path.combine(PathOperation.difference, Path()..addRect(outer), customPath));
+      } else {
+        final hole = Path()
+          ..fillType = PathFillType.evenOdd
+          ..addRect(outer)
+          ..addRRect(rr(bounds));
+        c.clipPath(hole);
+      }
+    }
     for (final b in shadows) {
       final paint = Paint()
         ..color = b.color
         ..maskFilter = b.blurRadius > 0 ? MaskFilter.blur(BlurStyle.normal, b.blurSigma) : null;
-      if (shape == null) {
-        // a blurred rounded rectangle is drawn analytically (cheap); a blurred path needs an offscreen pass
-        c.drawRRect(rr(Offset.zero & s).inflate(b.spreadRadius).shift(b.offset), paint);
+      if (customPath == null) {
+        c.drawRRect(rr(bounds).inflate(b.spreadRadius).shift(b.offset), paint);
       } else {
-        c.drawPath(path.shift(b.offset), paint);
+        c.drawPath(customPath.shift(b.offset), paint);
       }
     }
     c.restore();
   }
 
   @override
-  bool shouldRepaint(OuterShadow o) => o.shadows != shadows || o.radius != radius || o.br != br;
+  bool shouldRepaint(OuterShadow o) =>
+      o.radius != radius || o.br != br || o.clip != clip || !_sameShadows(o.shadows, shadows);
 }
 
 /// the thin bright rim of glass: 135°, bright at the top-left and bottom-right corners
@@ -434,7 +476,7 @@ class GlassRim extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(GlassRim o) => o.p != p || o.radius != radius;
+  bool shouldRepaint(GlassRim o) => o.p != p || o.radius != radius || o.width != width;
 }
 
 /// a tap target that springs (transform only): shrinks a little while pressed
@@ -467,11 +509,12 @@ class _PressState extends State<Press> {
   @override
   Widget build(BuildContext context) {
     final on = widget.onTap != null;
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     // the spring repaints only this piece, not the whole screen around it
     Widget w = RepaintBoundary(
       child: AnimatedScale(
-        scale: _down ? widget.scale : 1,
-        duration: Duration(milliseconds: _down ? 120 : 260),
+        scale: _down && !reduce ? widget.scale : 1,
+        duration: reduce ? Duration.zero : Duration(milliseconds: _down ? 120 : 260),
         curve: _down ? Curves.easeOut : const Cubic(.34, 1.4, .64, 1),
         child: widget.child,
       ),
@@ -508,11 +551,11 @@ class GlowBackground extends StatelessWidget {
   const GlowBackground({super.key, required this.tone});
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
     return RepaintBoundary(
       child: TweenAnimationBuilder<Color?>(
         tween: ColorTween(end: tone),
-        duration: const Duration(milliseconds: 600),
+        duration: motion(context, 600),
         builder: (c, col, _) =>
             CustomPaint(painter: _BgPainter(th.p, col ?? tone, th.low), size: Size.infinite, isComplex: true),
       ),
@@ -552,10 +595,6 @@ class _BgPainter extends CustomPainter {
     }
 
     if (p.dark) {
-      // dark and true black (the mockup Josh chose): the level's tone high on the left, violet on the right, a
-      // low warm light at the bottom, over near-black
-      // sized after the mockup's CSS (radial gradients fading out by ~70 % of 400 px on a 412×892 phone): small
-      // pools of light in the corners, most of the screen stays near-black
       blob(Offset(0, s.height * .08), vmax * .40, tone, p.auroraTone, sy: .9);
       blob(Offset(s.width, s.height * .55), vmax * .40, p.auroraCool, p.auroraCool.a, sy: 1.1);
       if (!low) blob(Offset(s.width * .3, s.height), vmax * .38, p.auroraWarm, p.auroraWarm.a, sy: .85);
@@ -587,7 +626,7 @@ class Compact extends StatelessWidget {
   const Compact({super.key, required this.child, this.max = 99});
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
     final f = th.fsd < max ? th.fsd : max;
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(f)),

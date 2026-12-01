@@ -8,8 +8,9 @@ import 'focus.dart';
 import 'glass.dart';
 import 'icons.dart';
 import 'sheet.dart';
-import 'word_ui.dart' show Spk;
 import 'theme.dart';
+import 'widgets.dart';
+import 'word_ui.dart' show Spk;
 
 void openBctWords(BuildContext context, [String book = 'b']) =>
     openSheet(context, name: 'bctwords', (c) => BctWordsPage(book));
@@ -24,8 +25,11 @@ class BctWordsPage extends StatefulWidget {
 
 class _WordsState extends State<BctWordsPage> {
   final q = TextEditingController();
+  final _scroll = ScrollController();
   String topic = '';
   late String book = widget.book;
+  int _limit = 120;
+  int _top = app.scrollTop;
 
   Widget _picker(
     Th th,
@@ -34,30 +38,80 @@ class _WordsState extends State<BctWordsPage> {
     ValueChanged<String> change, {
     bool expand = false,
   }) {
-    return Glass(
-      radius: 999,
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<String>(
-          isExpanded: expand,
-          value: value,
-          dropdownColor: th.p.bg,
-          menuMaxHeight: 360,
-          style: F.s(14, w: FontWeight.w700, c: th.p.fg),
-          icon: Icon(
-            Icons.keyboard_arrow_down_rounded,
-            size: 18,
-            color: th.p.soft,
-          ),
-          onChanged: (next) {
-            if (next != null) change(next);
-          },
-          items: [
-            for (final entry in choices.entries)
-              DropdownMenuItem(
-                value: entry.key,
-                child: Text(entry.value, overflow: TextOverflow.ellipsis),
+    final p = th.p;
+    final label = choices[value] ?? '';
+    return Press(
+      label: label,
+      scale: .97,
+      onTap: () async {
+        app.menuOpen = true;
+        app.changed();
+        try {
+          final picked = await openMenu<String>(
+            context,
+            (c) => SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (final entry in choices.entries)
+                    Press(
+                      label: entry.value,
+                      selected: entry.key == value,
+                      scale: .97,
+                      onTap: () => Navigator.pop(c, entry.key),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(14),
+                          color: entry.key == value ? Th.of(c).acc.withValues(alpha: .14) : null,
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                entry.value,
+                                style: F.s(14.5, w: entry.key == value ? FontWeight.w800 : FontWeight.w600, c: p.fg),
+                              ),
+                            ),
+                            if (entry.key == value) Icon2(I.check, size: 16, color: Th.of(c).acc),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
               ),
+            ),
+          );
+          if (mounted && picked != null && picked != value) change(picked);
+        } finally {
+          app.menuOpen = false;
+          app.changed();
+        }
+      },
+      child: Glass(
+        radius: 999,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+        child: Row(
+          mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+          children: [
+            if (expand)
+              Expanded(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: F.s(14, w: FontWeight.w700, c: p.fg),
+                ),
+              )
+            else
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: F.s(14, w: FontWeight.w700, c: p.fg),
+              ),
+            const SizedBox(width: 6),
+            Icon2(I.chev, size: 12, color: p.soft),
           ],
         ),
       ),
@@ -67,6 +121,7 @@ class _WordsState extends State<BctWordsPage> {
   @override
   void dispose() {
     q.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
@@ -77,6 +132,14 @@ class _WordsState extends State<BctWordsPage> {
     final th = Th.of(context);
     final p = th.p;
     final t = app.t;
+    if (_top != app.scrollTop) {
+      _top = app.scrollTop;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (_scroll.hasClients) {
+          _scroll.animateTo(0, duration: motion(context, 280), curve: Curves.easeOutCubic);
+        }
+      });
+    }
     final all = app.lm.bct?.wordsOf(book) ?? const <BctW>[];
     final topics = {
       for (final w in all)
@@ -92,27 +155,48 @@ class _WordsState extends State<BctWordsPage> {
                 _m(w).toLowerCase().contains(query)))
           w,
     ];
-    final cap = shown.length > 120 ? 120 : shown.length;
+    final cap = shown.length > _limit ? _limit : shown.length;
     final onBack = widget.onBack;
     final title = '${t.exBctW} · BCT ${book.toUpperCase()}';
-    final search = TextField(
-      controller: q,
-      autocorrect: false,
-      enableSuggestions: false,
-      style: F.s(15, c: p.fg),
-      decoration: InputDecoration(
-        border: InputBorder.none,
-        prefixIcon: onBack == null
-            ? null
-            : Icon(Icons.search, size: 20, color: p.mute),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 14,
-          vertical: 12,
+    final search = Row(
+      children: [
+        if (onBack != null)
+          Padding(
+            padding: const EdgeInsets.only(left: 14),
+            child: Icon2(I.search, size: 18, color: p.mute),
+          ),
+        Expanded(
+          child: TextField(
+            controller: q,
+            autocorrect: false,
+            enableSuggestions: false,
+            style: F.s(15, c: p.fg),
+            decoration: InputDecoration(
+              border: InputBorder.none,
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: onBack != null ? 10 : 14,
+                vertical: 12,
+              ),
+              hintText: t.bwSearch,
+              hintStyle: F.s(15, c: p.mute),
+            ),
+            onChanged: (_) => setState(() => _limit = 120),
+          ),
         ),
-        hintText: t.bwSearch,
-        hintStyle: F.s(15, c: p.mute),
-      ),
-      onChanged: (_) => setState(() {}),
+        if (q.text.isNotEmpty)
+          Press(
+            label: t.close,
+            onTap: () {
+              q.clear();
+              setState(() => _limit = 120);
+            },
+            child: SizedBox(
+              width: 40,
+              height: 40,
+              child: Center(child: Icon2(I.close, size: 16, color: p.soft)),
+            ),
+          ),
+      ],
     );
     final controls = <Widget>[
       if (onBack != null) ...[
@@ -127,6 +211,7 @@ class _WordsState extends State<BctWordsPage> {
               (next) => setState(() {
                 book = next;
                 topic = '';
+                _limit = 120;
               }),
             );
             if (topics.isEmpty) {
@@ -138,7 +223,10 @@ class _WordsState extends State<BctWordsPage> {
                 th,
                 topic,
                 {'': t.bwAll, for (final name in topics) name: name},
-                (next) => setState(() => topic = next),
+                (next) => setState(() {
+                  topic = next;
+                  _limit = 120;
+                }),
                 expand: true,
               ),
             );
@@ -185,36 +273,15 @@ class _WordsState extends State<BctWordsPage> {
         Glass(radius: 999, child: search),
       const SizedBox(height: 10),
       if (onBack == null && topics.isNotEmpty)
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14),
-          decoration: BoxDecoration(
-            color: p.sunk,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: p.gEdge),
-          ),
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<String>(
-              isExpanded: true,
-              value: topic,
-              dropdownColor: p.bg,
-              style: F.s(14, w: FontWeight.w700, c: p.fg),
-              icon: RotatedBox(
-                quarterTurns: 1,
-                child: Icon2(I.chev, size: 16, color: p.soft, width: 2),
-              ),
-              onChanged: (value) {
-                if (value != null) setState(() => topic = value);
-              },
-              items: [
-                DropdownMenuItem(value: '', child: Text(t.bwAll)),
-                for (final name in topics)
-                  DropdownMenuItem(
-                    value: name,
-                    child: Text(name, overflow: TextOverflow.ellipsis),
-                  ),
-              ],
-            ),
-          ),
+        _picker(
+          th,
+          topic,
+          {'': t.bwAll, for (final name in topics) name: name},
+          (value) => setState(() {
+            topic = value;
+            _limit = 120;
+          }),
+          expand: true,
         ),
       Padding(
         padding: const EdgeInsets.fromLTRB(2, 12, 2, 6),
@@ -246,6 +313,7 @@ class _WordsState extends State<BctWordsPage> {
                     children: [
                       Text(
                         word.h,
+                        locale: const Locale('zh', 'CN'),
                         style: F.s(
                           24,
                           family: F.hz,
@@ -289,8 +357,18 @@ class _WordsState extends State<BctWordsPage> {
           ...controls,
           if (cap == 0)
             empty
-          else
+          else ...[
             for (final word in shown.take(cap)) card(word),
+            if (shown.length > cap)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: GhostBtn(
+                  t.bsMore(app.fmt(shown.length - cap)),
+                  wide: true,
+                  onTap: () => setState(() => _limit += 120),
+                ),
+              ),
+          ],
         ],
       );
     }
@@ -300,6 +378,7 @@ class _WordsState extends State<BctWordsPage> {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 640),
         child: ListView.builder(
+          controller: _scroll,
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           padding: EdgeInsets.fromLTRB(
             16,
@@ -323,6 +402,8 @@ class _WordsState extends State<BctWordsPage> {
   }
 }
 
+final _braceRe = RegExp('[{}]');
+
 /// the example sentence of a BCT word: the sentence (the word in the accent colour), its pinyin and the
 /// translation in the study language, with a speaker
 class BctExample extends StatelessWidget {
@@ -339,7 +420,7 @@ class BctExample extends StatelessWidget {
     final i = z.indexOf(w.h);
     final tr = w.x?[app.lang] ?? w.x?['en'] ?? w.x?['id'] ?? '';
     final zs = small ? 15.0 : 19.0;
-    final base = F.s(zs, family: F.hz, w: FontWeight.w600, c: p.fg, h: 1.45);
+    final base = F.s(zs, family: F.zh, w: FontWeight.w600, c: p.fg, h: 1.45);
     return Column(
       crossAxisAlignment: small
           ? CrossAxisAlignment.start
@@ -365,6 +446,7 @@ class BctExample extends StatelessWidget {
                     if (i >= 0) TextSpan(text: z.substring(i + w.h.length)),
                   ],
                 ),
+                locale: const Locale('zh', 'CN'),
                 textAlign: small ? TextAlign.start : TextAlign.center,
                 style: base,
               ),
@@ -376,7 +458,7 @@ class BctExample extends StatelessWidget {
         if (w.zp != null) ...[
           const SizedBox(height: 2),
           Text(
-            w.zp!.replaceAll(RegExp('[{}]'), ''),
+            w.zp!.replaceAll(_braceRe, ''),
             textAlign: small ? TextAlign.start : TextAlign.center,
             style: F.s(small ? 12 : 13.5, c: p.mute, h: 1.35),
           ),

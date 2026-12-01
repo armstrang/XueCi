@@ -17,11 +17,15 @@ class _Interpretation {
   _Interpretation._(this.reading, this.tentative, this.commitments, this.relevant);
 
   factory _Interpretation(String text, TalkNlu nlu, TalkDialog dialog) {
+    if (dialog.sc.practice != null) {
+      final commitments = dialog.commitments(text, const [], contextualized: true);
+      return _Interpretation._((text: text, frames: const []), const [], commitments, commitments.isNotEmpty);
+    }
     final found = dialog.contextualFrames(text, nlu.parse([text]));
     final accepted = found.where((f) => f.conf >= TalkNlu.ok).toList(growable: false);
     final tentative = found.where((f) => f.conf >= TalkNlu.ask && f.conf < TalkNlu.ok).toList()
       ..sort((a, b) => b.conf.compareTo(a.conf));
-    final commitments = dialog.commitments(text, accepted);
+    final commitments = dialog.commitments(text, accepted, contextualized: true);
     const social = {'greet', 'thanks', 'closing'};
     final relevant = commitments.isNotEmpty || accepted.any((f) => !social.contains(f.act));
     return _Interpretation._((text: text, frames: accepted), tentative, commitments, relevant);

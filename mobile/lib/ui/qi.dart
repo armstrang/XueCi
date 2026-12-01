@@ -19,8 +19,14 @@ import 'fx.dart';
 import 'glass.dart';
 import 'theme.dart';
 
-/// the clock, in seconds
+/// the ambient clock, in seconds (30 fps for mist/motes/drift glow)
 final qiT = ValueNotifier<double>(0);
+
+/// native-refresh clock for foreground micro-motion (QiSpin, QiAura), driven by the same single ticker
+final qiFastT = ValueNotifier<double>(0);
+
+/// dedicated notifier for QiOver sweep (0 idle repaints when no screen transition is running)
+final _sweepT = ValueNotifier<double>(0);
 
 /// false in the tests that measure pictures (contrast, secrets, speed)
 bool qiOn = true;
@@ -38,7 +44,10 @@ _Sweep? _sweep;
 
 /// Ink washes across as a new screen comes in.
 void qiSweep(Color color) {
-  if (_running) _sweep = _Sweep(qiT.value, color);
+  if (_running) {
+    _sweep = _Sweep(qiFastT.value, color);
+    _sweepT.value = qiFastT.value;
+  }
 }
 
 double _h(int i, int k) {
@@ -73,18 +82,27 @@ class _QiFieldState extends State<QiField> with SingleTickerProviderStateMixin {
     _wake();
   }
 
-  bool get _may => qiOn && mounted && !Th.of(context).low && !(MediaQuery.maybeDisableAnimationsOf(context) ?? false);
+  bool get _may {
+    if (!qiOn || !mounted) return false;
+    if (Th.themeOf(context).low) return false;
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return false;
+    if (ModalRoute.of(context)?.isCurrent == false) return false;
+    return true;
+  }
 
   void _wake() {
     if (!_may) {
       if (_ticker.isActive) _ticker.stop();
       _running = false;
-      _sweep = null;
+      if (_sweep != null) {
+        _sweep = null;
+        _sweepT.value = -1;
+      }
       return;
     }
-    _awake = qiT.value + 90;
+    _awake = qiFastT.value + 90;
     if (!_ticker.isActive) {
-      _base = qiT.value;
+      _base = qiFastT.value;
       _from = Duration.zero;
       _last = -1;
       _ticker.start();
@@ -93,13 +111,23 @@ class _QiFieldState extends State<QiField> with SingleTickerProviderStateMixin {
   }
 
   void _tick(Duration d) {
+    if (!_may) {
+      _ticker.stop();
+      _running = false;
+      return;
+    }
     if (_from == Duration.zero) _from = d;
     final now = _base + (d - _from).inMicroseconds / 1e6;
+    qiFastT.value = now;
     if (_sweep case final sweep?) {
-      if (now - sweep.t0 > _Sweep.duration) _sweep = null;
-      qiT.value = now;
-      _last = now;
-    } else if (now - _last >= 1 / 30) {
+      if (now - sweep.t0 > _Sweep.duration) {
+        _sweep = null;
+        _sweepT.value = -1;
+      } else {
+        _sweepT.value = now;
+      }
+    }
+    if (now - _last >= 1 / 30) {
       qiT.value = now;
       _last = now;
     }
@@ -119,7 +147,7 @@ class _QiFieldState extends State<QiField> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
     return IgnorePointer(
       child: RepaintBoundary(
         child: CustomPaint(painter: _AirPainter(th.p, th.rc, widget.storm, th.low), size: Size.infinite),
@@ -132,6 +160,9 @@ class _AirPainter extends CustomPainter {
   final Pal p;
   final Color rc;
   final bool storm, low;
+  final Paint _mistPaint = Paint();
+  final Paint _corePaint = Paint();
+  final Paint _haloPaint = Paint();
   _AirPainter(this.p, this.rc, this.storm, this.low) : super(repaint: qiT);
 
   @override
@@ -154,25 +185,22 @@ class _AirPainter extends CustomPainter {
       c.save();
       c.translate(ctr.dx, ctr.dy);
       c.scale(1, storm ? .42 : .26);
-      c.drawCircle(
-        Offset.zero,
-        rad,
-        Paint()
-          ..shader = ui.Gradient.radial(Offset.zero, rad, [
-            mistC.withValues(alpha: mistA),
-            mistC.withValues(alpha: mistA * .5),
-            mistC.withValues(alpha: 0),
-          ], const [0, .5, 1]),
-      );
+      _mistPaint.shader = ui.Gradient.radial(Offset.zero, rad, [
+        mistC.withValues(alpha: mistA),
+        mistC.withValues(alpha: mistA * .5),
+        mistC.withValues(alpha: 0),
+      ], const [0, .5, 1]);
+      c.drawCircle(Offset.zero, rad, _mistPaint);
       c.restore();
     }
     // motes of qi: they rise (in a storm they are driven slantwise), sway and glimmer
     final gold = p.dark ? p.gold : const Color(0xffb07a1e);
     final own = p.dark ? Color.lerp(rc, Colors.white, .35)! : Color.lerp(rc, Colors.black, .12)!;
     final spark = storm ? (p.dark ? const Color(0xffbcd4ff) : const Color(0xff4a63a8)) : gold;
-    final count = 14; // Josh, Nov 2026: calm, not busy
-    final core = Paint()..blendMode = p.dark ? BlendMode.plus : BlendMode.srcOver;
-    final halo = Paint()..blendMode = p.dark ? BlendMode.plus : BlendMode.srcOver;
+    const count = 14; // Josh, Nov 2026: calm, not busy
+    final mode = p.dark ? BlendMode.plus : BlendMode.srcOver;
+    _corePaint.blendMode = mode;
+    _haloPaint.blendMode = mode;
     for (var i = 0; i < count; i++) {
       final sp = .011 * (.5 + _h(i, 5));
       final u = (_h(i, 6) + t * sp) % 1; // 0 at the bottom, 1 at the top
@@ -184,10 +212,10 @@ class _AirPainter extends CustomPainter {
       final a = (p.dark ? .5 : .32) * tw * edge * (i % 3 == 0 ? 1 : .6);
       final r = (1.0 + 1.5 * _h(i, 11)) * (i % 7 == 0 ? 1.5 : 1);
       final col = i % 4 == 1 ? own : spark;
-      halo.color = col.withValues(alpha: a * .16);
-      c.drawCircle(Offset(x, y), r * 3.6, halo);
-      core.color = col.withValues(alpha: a);
-      c.drawCircle(Offset(x, y), r, core);
+      _haloPaint.color = col.withValues(alpha: a * .16);
+      c.drawCircle(Offset(x, y), r * 3.6, _haloPaint);
+      _corePaint.color = col.withValues(alpha: a);
+      c.drawCircle(Offset(x, y), r, _corePaint);
     }
   }
 
@@ -195,7 +223,7 @@ class _AirPainter extends CustomPainter {
   bool shouldRepaint(_AirPainter o) => o.p != p || o.rc != rc || o.storm != storm || o.low != low;
 }
 
-/// The transition wash sits above the screen.
+/// The transition wash sits above the screen; repaints only while a sweep is active.
 class QiOver extends StatelessWidget {
   const QiOver({super.key});
   @override
@@ -204,27 +232,25 @@ class QiOver extends StatelessWidget {
 }
 
 class _OverPainter extends CustomPainter {
-  _OverPainter() : super(repaint: qiT);
+  final Paint _paint = Paint();
+  _OverPainter() : super(repaint: _sweepT);
   @override
   void paint(Canvas c, Size s) {
     final sweep = _sweep;
     if (sweep == null) return;
-    final u = ((qiT.value - sweep.t0) / _Sweep.duration).clamp(0.0, 1.0);
+    final u = ((qiFastT.value - sweep.t0) / _Sweep.duration).clamp(0.0, 1.0);
     final x = (-.5 + 2.0 * _eo(u)) * s.width;
     final alpha = math.sin(u * math.pi) * .1;
     c.save();
     c.translate(x, 0);
     c.transform(Matrix4.skewX(-.32).storage);
-    c.drawRect(
-      Rect.fromLTWH(-s.width * .45, -20, s.width * .9, s.height + 40),
-      Paint()
-        ..shader = ui.Gradient.linear(Offset(-s.width * .45, 0), Offset(s.width * .45, 0), [
-          sweep.color.withValues(alpha: 0),
-          sweep.color.withValues(alpha: alpha),
-          sweep.color.withValues(alpha: alpha * .5),
-          sweep.color.withValues(alpha: 0),
-        ], const [0, .55, .8, 1]),
-    );
+    _paint.shader = ui.Gradient.linear(Offset(-s.width * .45, 0), Offset(s.width * .45, 0), [
+      sweep.color.withValues(alpha: 0),
+      sweep.color.withValues(alpha: alpha),
+      sweep.color.withValues(alpha: alpha * .5),
+      sweep.color.withValues(alpha: 0),
+    ], const [0, .55, .8, 1]);
+    c.drawRect(Rect.fromLTWH(-s.width * .45, -20, s.width * .9, s.height + 40), _paint);
     c.restore();
   }
 
@@ -242,8 +268,11 @@ class QiAura extends StatelessWidget {
   const QiAura({super.key, required this.color, required this.child, this.strong = false, this.dim = false});
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
-    return CustomPaint(painter: th.low || !qiOn ? null : _AuraPainter(th.p, color, strong, dim), child: child);
+    final th = Th.themeOf(context);
+    final off = th.low || !qiOn || (MediaQuery.maybeDisableAnimationsOf(context) ?? false);
+    return RepaintBoundary(
+      child: CustomPaint(painter: off ? null : _AuraPainter(th.p, color, strong, dim), child: child),
+    );
   }
 }
 
@@ -251,10 +280,16 @@ class _AuraPainter extends CustomPainter {
   final Pal p;
   final Color lc;
   final bool strong, dim;
-  _AuraPainter(this.p, this.lc, this.strong, this.dim) : super(repaint: qiT);
+  final Paint _haloPaint = Paint();
+  final Paint _arcPaint = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeCap = StrokeCap.round
+    ..strokeWidth = 1.3;
+  final Paint _dotPaint = Paint();
+  _AuraPainter(this.p, this.lc, this.strong, this.dim) : super(repaint: qiFastT);
   @override
   void paint(Canvas c, Size s) {
-    final t = qiT.value;
+    final t = qiFastT.value;
     final o = s.center(Offset.zero);
     final R = s.width / 2;
     final breath = .5 + .5 * math.sin(t * math.pi * 2 / 6.0); // a calm breath
@@ -264,34 +299,27 @@ class _AuraPainter extends CustomPainter {
     final plus = p.dark ? BlendMode.plus : BlendMode.srcOver;
     // the halo
     final hr = R * (1.28 + .12 * breath);
-    c.drawCircle(
-      o,
-      hr,
-      Paint()
-        ..blendMode = plus
-        ..shader = ui.Gradient.radial(o, hr, [
-          col.withValues(alpha: 0),
-          col.withValues(alpha: (p.dark ? .30 : .22) * k * (.55 + .45 * breath)),
-          col.withValues(alpha: 0),
-        ], const [.62, .8, 1]),
-    );
+    _haloPaint
+      ..blendMode = plus
+      ..shader = ui.Gradient.radial(o, hr, [
+        col.withValues(alpha: 0),
+        col.withValues(alpha: (p.dark ? .30 : .22) * k * (.55 + .45 * breath)),
+        col.withValues(alpha: 0),
+      ], const [.62, .8, 1]);
+    c.drawCircle(o, hr, _haloPaint);
     if (dim) return;
     // two arcs turning against each other
-    final arc = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = 1.3;
     for (var i = 0; i < 2; i++) {
       final rr = R * (1.13 + .11 * i);
       final a0 = t * (i == 0 ? .12 : -.08) + i * 1.3;
-      arc.color = (i == 0 ? gold : col).withValues(alpha: (p.dark ? .55 : .5) * (.6 + .4 * breath));
+      _arcPaint.color = (i == 0 ? gold : col).withValues(alpha: (p.dark ? .55 : .5) * (.6 + .4 * breath));
       for (var j = 0; j < 3; j++) {
-        c.drawArc(Rect.fromCircle(center: o, radius: rr), a0 + j * math.pi * 2 / 3, .5 - .12 * i, false, arc);
+        c.drawArc(Rect.fromCircle(center: o, radius: rr), a0 + j * math.pi * 2 / 3, .5 - .12 * i, false, _arcPaint);
       }
     }
     // qi drawn in along three spiral arms
-    final dot = Paint()..blendMode = plus;
-    final sp = .08;
+    _dotPaint.blendMode = plus;
+    const sp = .08;
     for (var arm = 0; arm < 3; arm++) {
       for (var j = 0; j < 3; j++) {
         final u = (t * sp + j / 3 + arm * .11) % 1;
@@ -301,8 +329,8 @@ class _AuraPainter extends CustomPainter {
         final r = 1.1 + 1.5 * (1 - u);
         for (var tail = 0; tail < 3; tail++) {
           final at = o + Offset(math.cos(ang - tail * .07), math.sin(ang - tail * .07)) * (rad + tail * 1.6);
-          dot.color = (j.isEven ? gold : col).withValues(alpha: a * (1 - tail * .34));
-          c.drawCircle(at, r * (1 - tail * .22), dot);
+          _dotPaint.color = (j.isEven ? gold : col).withValues(alpha: a * (1 - tail * .34));
+          c.drawCircle(at, r * (1 - tail * .22), _dotPaint);
         }
       }
     }
@@ -318,13 +346,18 @@ class QiShimmer extends StatelessWidget {
   final Widget child;
   const QiShimmer({super.key, required this.child, this.radius = 999});
   @override
-  Widget build(BuildContext context) => RepaintBoundary(
-    child: CustomPaint(foregroundPainter: Th.of(context).low ? null : _ShimmerPainter(radius), child: child),
-  );
+  Widget build(BuildContext context) {
+    final th = Th.themeOf(context);
+    final off = th.low || !qiOn || (MediaQuery.maybeDisableAnimationsOf(context) ?? false);
+    return RepaintBoundary(
+      child: CustomPaint(foregroundPainter: off ? null : _ShimmerPainter(radius), child: child),
+    );
+  }
 }
 
 class _ShimmerPainter extends CustomPainter {
   final double radius;
+  final Paint _paint = Paint()..blendMode = BlendMode.plus;
   _ShimmerPainter(this.radius) : super(repaint: qiT);
   @override
   void paint(Canvas c, Size s) {
@@ -336,21 +369,17 @@ class _ShimmerPainter extends CustomPainter {
     c.save();
     c.clipRRect(RRect.fromRectAndRadius(Offset.zero & s, Radius.circular(math.min(radius, s.height / 2))));
     c.transform(Matrix4.skewX(-.4).storage);
-    c.drawRect(
-      Rect.fromLTWH(x, 0, bw, s.height),
-      Paint()
-        ..blendMode = BlendMode.plus
-        ..shader = ui.Gradient.linear(Offset(x, 0), Offset(x + bw, 0), [
-          const Color(0x00ffffff),
-          Colors.white.withValues(alpha: .28 * math.sin(k * math.pi)),
-          const Color(0x00ffffff),
-        ], const [0, .5, 1]),
-    );
+    _paint.shader = ui.Gradient.linear(Offset(x, 0), Offset(x + bw, 0), [
+      const Color(0x00ffffff),
+      Colors.white.withValues(alpha: .28 * math.sin(k * math.pi)),
+      const Color(0x00ffffff),
+    ], const [0, .5, 1]);
+    c.drawRect(Rect.fromLTWH(x, 0, bw, s.height), _paint);
     c.restore();
   }
 
   @override
-  bool shouldRepaint(_ShimmerPainter o) => false;
+  bool shouldRepaint(_ShimmerPainter o) => o.radius != radius;
 }
 
 /// smoke curling up from the lit incense (drawn above its box)
@@ -358,12 +387,21 @@ class QiSmoke extends StatelessWidget {
   final double size;
   const QiSmoke({super.key, required this.size});
   @override
-  Widget build(BuildContext context) =>
-      IgnorePointer(child: CustomPaint(size: Size.square(size), painter: _SmokePainter(Th.pal(context).dark)));
+  Widget build(BuildContext context) {
+    final th = Th.themeOf(context);
+    final off = th.low || !qiOn || (MediaQuery.maybeDisableAnimationsOf(context) ?? false);
+    if (off) return SizedBox.square(dimension: size);
+    return IgnorePointer(
+      child: RepaintBoundary(
+        child: CustomPaint(size: Size.square(size), painter: _SmokePainter(th.p.dark)),
+      ),
+    );
+  }
 }
 
 class _SmokePainter extends CustomPainter {
   final bool dark;
+  final Paint _paint = Paint();
   _SmokePainter(this.dark) : super(repaint: qiT);
   @override
   void paint(Canvas c, Size s) {
@@ -374,7 +412,8 @@ class _SmokePainter extends CustomPainter {
       final u = (t * .28 + i / 5) % 1;
       final x = s.width * .5 + math.sin(u * 5 + i + t * .6) * s.width * .16 * u;
       final y = s.height * .12 - u * s.height * .62;
-      c.drawCircle(Offset(x, y), 1.2 + 2.6 * u, Paint()..color = col.withValues(alpha: .34 * math.sin(u * math.pi) * (1 - u * .4)));
+      _paint.color = col.withValues(alpha: .34 * math.sin(u * math.pi) * (1 - u * .4));
+      c.drawCircle(Offset(x, y), 1.2 + 2.6 * u, _paint);
     }
   }
 
@@ -389,13 +428,14 @@ class QiSpin extends StatelessWidget {
   final Widget child;
   const QiSpin({super.key, required this.child, this.on = true, this.secs = 14});
   @override
-  Widget build(BuildContext context) => !on
-      ? child
-      : RepaintBoundary(
-          child: AnimatedBuilder(
-            animation: qiT,
-            child: child,
-            builder: (c, child) => Transform.rotate(angle: qiT.value * math.pi * 2 / secs, child: child),
-          ),
-        );
+  Widget build(BuildContext context) {
+    final th = Th.themeOf(context);
+    if (!on || th.low || !qiOn || (MediaQuery.maybeDisableAnimationsOf(context) ?? false)) return child;
+    // RepaintBoundary INSIDE Transform.rotate caches the vector child once and lets the GPU rotate the layer.
+    return AnimatedBuilder(
+      animation: qiFastT,
+      child: RepaintBoundary(child: child),
+      builder: (c, child) => Transform.rotate(angle: qiFastT.value * math.pi * 2 / secs, child: child),
+    );
+  }
 }

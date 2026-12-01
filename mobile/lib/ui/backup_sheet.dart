@@ -135,7 +135,7 @@ class _BackupState extends State<_Backup> {
                 ],
               ),
             ),
-            Text('›', style: F.s(18, c: p.mute)),
+            Icon2(I.chevRight, size: 15, color: p.mute),
           ],
         ),
       ),
@@ -223,33 +223,13 @@ class _BackupState extends State<_Backup> {
                       pending = null;
                       msg = '';
                     })),
-                    _Danger(t.bkApply, onTap: apply),
+                    MainBtn(t.bkApply, color: p.bad, radius: 16, onTap: apply),
                   ]
                 : [GhostBtn(t.bkPaste, onTap: paste), GhostBtn(t.bkCheck, pri: true, onTap: check)],
           ),
         ],
       ],
     ),
-    );
-  }
-}
-
-class _Danger extends StatelessWidget {
-  final String label;
-  final VoidCallback onTap;
-  const _Danger(this.label, {required this.onTap});
-  @override
-  Widget build(BuildContext context) {
-    final p = Th.pal(context);
-    return Press(
-      onTap: onTap,
-      scale: 1.04,
-      label: label,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(color: p.bad, borderRadius: BorderRadius.circular(16)),
-        child: Text(label, style: F.s(14, w: FontWeight.w800, c: p.onAcc)),
-      ),
     );
   }
 }

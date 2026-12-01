@@ -180,39 +180,44 @@ class CapBtn extends StatelessWidget {
   );
 }
 
-/// a glass menu that drops from the top right, under the capsule
+/// a glass menu that drops from under the capsule
 Future<T?> openMenu<T>(BuildContext context, Widget Function(BuildContext) body, {double width = 440}) {
   final th = Th.of(context);
   final top = Capsule.menuTop(context);
+  final dur = motion(context, 240);
   return showGeneralDialog<T>(
     context: context,
     barrierDismissible: true,
     barrierLabel: app.t.close,
     barrierColor: Colors.transparent,
-    transitionDuration: const Duration(milliseconds: 260),
-    pageBuilder: (c, a1, a2) => Th(
-      p: th.p,
-      acc: th.acc,
-      rc: th.rc,
-      low: th.low,
-      full: th.full,
-      fs: th.fs,
-      child: Align(
-        alignment: Alignment.topLeft,
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(16, top, 16, 16),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: width, maxHeight: MediaQuery.sizeOf(c).height - top - 24),
-            child: Material(type: MaterialType.transparency, child: _MenuBox(child: Builder(builder: body))),
+    transitionDuration: dur,
+    pageBuilder: (c, a1, a2) {
+      final sw = MediaQuery.sizeOf(c).width;
+      final leftPad = sw > 680 ? ((sw - 640) / 2).clamp(16.0, sw / 3) : 16.0;
+      return Th(
+        p: th.p,
+        acc: th.acc,
+        rc: th.rc,
+        low: th.low,
+        full: th.full,
+        fs: th.fs,
+        child: Align(
+          alignment: Alignment.topLeft,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(leftPad, top, 16, 16),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: width, maxHeight: MediaQuery.sizeOf(c).height - top - 24),
+              child: Material(type: MaterialType.transparency, child: _MenuBox(child: Builder(builder: body))),
+            ),
           ),
         ),
-      ),
-    ),
+      );
+    },
     transitionBuilder: (c, a, _, child) => FadeTransition(
       opacity: a,
       child: ScaleTransition(
         alignment: Alignment.topLeft,
-        scale: Tween(begin: .88, end: 1.0).animate(CurvedAnimation(parent: a, curve: const Cubic(.2, .9, .3, 1.15))),
+        scale: Tween(begin: .9, end: 1.0).animate(CurvedAnimation(parent: a, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic)),
         child: child,
       ),
     ),
@@ -224,14 +229,14 @@ class _MenuBox extends StatelessWidget {
   const _MenuBox({required this.child});
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
     final r = BorderRadius.circular(22);
     return Glass(
       frost: true,
       borderRadius: r,
       radius: 22,
       padding: const EdgeInsets.all(6),
-      shadow: th.low ? const [] : const [BoxShadow(color: Color.fromRGBO(22, 26, 34, .28), offset: Offset(0, 18), blurRadius: 50)],
+      shadow: th.low ? const [] : (sh(const [BoxShadow(color: Color.fromRGBO(22, 26, 34, .28), offset: Offset(0, 18), blurRadius: 50)]) ?? const []),
       child: child,
     );
   }
@@ -244,7 +249,7 @@ class MiniBar extends StatelessWidget {
   const MiniBar(this.s, {super.key, this.width = 76});
   @override
   Widget build(BuildContext context) {
-    final p = Th.pal(context);
+    final p = Th.themePal(context);
     return SizedBox(
       width: width,
       height: 6,
@@ -326,7 +331,7 @@ void openLevelMenu(BuildContext context) {
               child: Row(
                 children: [
                   Expanded(child: Text(t.fullStats, style: F.s(14, w: FontWeight.w700, c: Th.of(c).acc))),
-                  Text('›', style: F.s(16, c: Th.of(c).acc)),
+                  Icon2(I.chevRight, size: 14, color: Th.of(c).acc),
                 ],
               ),
             ),
@@ -344,6 +349,8 @@ void openUnitMenu(BuildContext context) {
     final L = app.level;
     final sa = app.summary(app.by(L));
     final units = app.vocab.units[L] ?? 1;
+    final scale = MediaQuery.textScalerOf(c).scale(1).clamp(1.0, 1.8);
+    final cols = scale >= 1.3 ? 3 : 4;
     Widget cell(int u, {bool all = false}) {
       final s = all ? sa : app.summary(app.unitItems(u));
       final on = app.unit == u;
@@ -358,12 +365,17 @@ void openUnitMenu(BuildContext context) {
         child: Glass(
           solid: true,
           radius: 15,
-          padding: const EdgeInsets.fromLTRB(10, 8, 10, 9),
+          padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
           color: on ? Th.of(c).acc.withValues(alpha: .16) : null,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(all ? t.allU : '${t.uS}${u.toString().padLeft(2, '0')}', style: F.s(14, w: FontWeight.w800, c: p.fg)),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(all ? t.allU : '${t.uS}${u.toString().padLeft(2, '0')}', maxLines: 1, style: F.s(14, w: FontWeight.w800, c: p.fg)),
+              ),
               Text(
                 all ? '${t.words(app.fmt(s.n))} · ${app.pctTxt(s.p)} · ${plainText(t.matureOf(app.fmt(s.mature), app.fmt(s.n)))}' : app.pctTxt(s.p),
                 maxLines: 1,
@@ -386,12 +398,12 @@ void openUnitMenu(BuildContext context) {
           cell(0, all: true),
           const SizedBox(height: 6),
           GridView.count(
-            crossAxisCount: 4,
+            crossAxisCount: cols,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             mainAxisSpacing: 6,
             crossAxisSpacing: 6,
-            childAspectRatio: 1.25,
+            childAspectRatio: (1.25 / scale).clamp(.72, 1.25),
             children: [for (var u = 1; u <= units; u++) cell(u)],
           ),
         ],
@@ -426,10 +438,13 @@ class _ListScreenState extends State<ListScreen> {
     final th = Th.of(context);
     final p = th.p;
     final t = app.t;
+    if (_q.text != app.q) {
+      _q.value = TextEditingValue(text: app.q, selection: TextSelection.collapsed(offset: app.q.length));
+    }
     if (_top != app.scrollTop) {
       _top = app.scrollTop;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (_scroll.hasClients) _scroll.animateTo(0, duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+        if (_scroll.hasClients) _scroll.animateTo(0, duration: motion(context, 300), curve: Curves.easeOut);
       });
     }
     final q = app.q.trim().toLowerCase();
@@ -462,29 +477,53 @@ class _ListScreenState extends State<ListScreen> {
                   runSpacing: 8,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    SizedBox(
-                      height: 42,
-                      width: MediaQuery.sizeOf(context).width > 520 ? 320 : double.infinity,
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: 42,
+                        maxWidth: MediaQuery.sizeOf(context).width > 520 ? 320 : double.infinity,
+                      ),
                       child: Glass(
                         radius: 999,
-                        child: TextField(
-                          controller: _q,
-                          onChanged: (v) {
-                            app.q = v;
-                            app.shown = 60;
-                            app.changed();
-                          },
-                          style: F.s(14, c: p.fg),
-                          textInputAction: TextInputAction.search,
-                          decoration: InputDecoration(
-                            isDense: true,
-                            border: InputBorder.none,
-                            hintText: t.search,
-                            hintStyle: F.s(14, c: p.mute),
-                            prefixIcon: Padding(padding: const EdgeInsets.all(13), child: Icon2(I.search, size: 15, color: p.mute)),
-                            prefixIconConstraints: const BoxConstraints(minWidth: 40),
-                            contentPadding: const EdgeInsets.symmetric(vertical: 12),
-                          ),
+                        child: Row(
+                          children: [
+                            Padding(padding: const EdgeInsets.only(left: 14, right: 6), child: Icon2(I.search, size: 15, color: p.mute)),
+                            Expanded(
+                              child: TextField(
+                                controller: _q,
+                                onChanged: (v) {
+                                  app.q = v;
+                                  app.shown = 60;
+                                  app.changed();
+                                },
+                                style: F.s(14, c: p.fg),
+                                textInputAction: TextInputAction.search,
+                                decoration: InputDecoration(
+                                  isDense: true,
+                                  border: InputBorder.none,
+                                  hintText: t.search,
+                                  hintStyle: F.s(14, c: p.mute),
+                                  contentPadding: const EdgeInsets.symmetric(vertical: 11),
+                                ),
+                              ),
+                            ),
+                            if (app.q.isNotEmpty)
+                              Press(
+                                label: t.close,
+                                onTap: () {
+                                  _q.clear();
+                                  app.q = '';
+                                  app.shown = 60;
+                                  app.changed();
+                                },
+                                child: SizedBox(
+                                  width: 38,
+                                  height: 38,
+                                  child: Center(child: Icon2(I.close, size: 15, color: p.soft)),
+                                ),
+                              )
+                            else
+                              const SizedBox(width: 12),
+                          ],
                         ),
                       ),
                     ),
@@ -689,8 +728,8 @@ class WordChips extends StatelessWidget {
 
 String langLabel(String l) => L10.text(app.texts[l]!.name);
 
-/// iOS: once the large title has scrolled away, a small title fades in on a frosted bar at the top (with the back
-/// chevron); only this bar redraws while scrolling
+/// iOS: once the large title has scrolled away, a small title fades in on a bar at the top (with the back
+/// chevron); avoids Opacity over BackdropFilter by only engaging blur once fully opaque
 class FloatTitle extends StatelessWidget {
   final ScrollController controller;
   final String title;
@@ -698,7 +737,7 @@ class FloatTitle extends StatelessWidget {
   const FloatTitle({super.key, required this.controller, required this.title, this.onBack});
   @override
   Widget build(BuildContext context) {
-    final p = Th.pal(context);
+    final p = Th.themePal(context);
     final top = MediaQuery.paddingOf(context).top;
     return Positioned(
       left: 0,
@@ -710,39 +749,43 @@ class FloatTitle extends StatelessWidget {
           builder: (c, _) {
             final off = controller.hasClients && controller.positions.length == 1 ? controller.offset : 0.0;
             final k = ((off - 44) / 28).clamp(0.0, 1.0);
-            if (k == 0) return const SizedBox.shrink();
-            return IgnorePointer(
-              ignoring: k < .5,
-              child: Opacity(
-                opacity: k,
-                child: Glass(
-                  frost: true,
-                  radius: 0,
-                  borderRadius: BorderRadius.zero,
-                  rim: false,
-                  shadow: const [],
-                  child: SizedBox(
-                    height: top + 48,
-                    child: Padding(
-                      padding: EdgeInsets.only(top: top),
-                      child: Row(
-                        children: [
-                          Press(
-                            onTap: onBack ?? () => backFrom(context),
-                            scale: .9,
-                            label: app.t.back,
-                            child: SizedBox(width: 52, height: 48, child: Center(child: Icon2(I.back, size: 22, color: p.fg, width: 2.4))),
-                          ),
-                          Expanded(
-                            child: Text(title, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: F.s(17, w: FontWeight.w800, c: p.fg)),
-                          ),
-                          const SizedBox(width: 52),
-                        ],
-                      ),
+            if (k <= 0.01) return const SizedBox.shrink();
+            final fg = p.fg.withValues(alpha: k);
+            final row = SizedBox(
+              height: top + 48,
+              child: Padding(
+                padding: EdgeInsets.only(top: top),
+                child: Row(
+                  children: [
+                    Press(
+                      onTap: onBack ?? () => backFrom(context),
+                      scale: .9,
+                      label: app.t.back,
+                      child: SizedBox(width: 52, height: 48, child: Center(child: Icon2(I.back, size: 22, color: fg, width: 2.4))),
                     ),
-                  ),
+                    Expanded(
+                      child: Text(title, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: F.s(17, w: FontWeight.w800, c: fg)),
+                    ),
+                    const SizedBox(width: 52),
+                  ],
                 ),
               ),
+            );
+            return IgnorePointer(
+              ignoring: k < .5,
+              child: k >= .99
+                  ? Glass(
+                      frost: true,
+                      radius: 0,
+                      borderRadius: BorderRadius.zero,
+                      rim: false,
+                      shadow: const [],
+                      child: row,
+                    )
+                  : DecoratedBox(
+                      decoration: BoxDecoration(color: p.surface.withValues(alpha: (p.dark ? .86 : .9) * k)),
+                      child: row,
+                    ),
             );
           },
         ),

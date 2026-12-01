@@ -11,7 +11,10 @@ import '../data/words.dart';
 import '../i18n/l10.dart';
 import 'glass.dart';
 import 'icons.dart';
+import 'splash.dart' show splashPlaying;
 import 'theme.dart';
+
+final _pyAposRe = RegExp(r'^[aeoāáǎàēéěèōóǒò]');
 
 /// text with `<b>` from the interface texts
 class Rich extends StatelessWidget {
@@ -44,7 +47,7 @@ class Hz extends StatelessWidget {
   const Hz(this.d, {super.key, this.size = 28, this.weight = FontWeight.w700, this.family = F.zh, this.tones = true});
   @override
   Widget build(BuildContext context) {
-    final p = Th.pal(context);
+    final p = Th.themePal(context);
     final ch = d.h.runes.map(String.fromCharCode).toList();
     final style = F.s(size, w: weight, family: family, h: 1.15, c: p.fg);
     if (!tones || ch.length != d.s.length) return Text(d.h, style: style, locale: const Locale('zh', 'CN'));
@@ -69,13 +72,13 @@ class Py extends StatelessWidget {
   const Py(this.d, {super.key, this.size = 15, this.weight = FontWeight.w600});
   @override
   Widget build(BuildContext context) {
-    final p = Th.pal(context);
+    final p = Th.themePal(context);
     final st = F.s(size, w: weight, c: p.fg);
     return Text.rich(
       TextSpan(
         children: [
           for (var i = 0; i < d.s.length; i++) ...[
-            if (i > 0 && RegExp(r'^[aeoāáǎàēéěèōóǒò]').hasMatch(d.s[i])) TextSpan(text: "'", style: st),
+            if (i > 0 && _pyAposRe.hasMatch(d.s[i])) TextSpan(text: "'", style: st),
             TextSpan(text: d.s[i], style: st.copyWith(color: p.t(tone(d.s[i])))),
           ],
         ],
@@ -138,50 +141,50 @@ class MainBtn extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
     final c = color ?? th.acc;
     final padding = big ? const EdgeInsets.symmetric(horizontal: 20, vertical: 16) : this.padding;
     final fontSize = big ? 17.0 : this.fontSize;
     final on = onTap != null;
     final fg = th.p.dark ? th.p.fg : th.p.onAcc; // on dark, the tinted glass stays deep: light text
+    final drop = th.low
+        ? null
+        : sh([BoxShadow(color: c.withValues(alpha: .38), offset: const Offset(0, 10), blurRadius: 24, spreadRadius: -10)]);
+    Widget body = Glass(
+      inner: true,
+      radius: radius,
+      width: wide ? double.infinity : null,
+      padding: padding,
+      shadow: const [],
+      color: tintFill(th, c),
+      child: Row(
+        mainAxisSize: wide ? MainAxisSize.max : MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (icon != null) ...[Icon2(icon!, size: 15, color: fg), const SizedBox(width: 7)],
+          ?lead,
+          Flexible(
+            child: Text(
+              label,
+              style: F.s(fontSize, w: FontWeight.w800, c: fg),
+              overflow: TextOverflow.ellipsis,
+              maxLines: 2,
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ],
+      ),
+    );
+    if (drop != null && drop.isNotEmpty) {
+      body = CustomPaint(painter: OuterShadow(drop, radius), child: body);
+    }
     return Opacity(
       opacity: on ? 1 : .45,
       child: Press(
         onTap: onTap,
         scale: .97,
         label: semantics ?? label,
-        // tinted liquid glass: the colour stays, the background still shows through, a bright rim on top
-        child: CustomPaint(
-          painter: OuterShadow(
-            th.low ? const [] : [BoxShadow(color: c.withValues(alpha: .38), offset: const Offset(0, 10), blurRadius: 24, spreadRadius: -10)],
-            radius,
-          ),
-          child: Glass(
-          inner: true,
-          radius: radius,
-          width: wide ? double.infinity : null,
-          padding: padding,
-          shadow: const [],
-          color: tintFill(Th.of(context), c),
-          child: Row(
-            mainAxisSize: wide ? MainAxisSize.max : MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (icon != null) ...[Icon2(icon!, size: 15, color: fg), const SizedBox(width: 7)],
-              ?lead,
-              Flexible(
-                child: Text(
-                  label,
-                  style: F.s(fontSize, w: FontWeight.w800, c: fg),
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 2,
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            ],
-          ),
-          ),
-        ),
+        child: body,
       ),
     );
   }
@@ -193,6 +196,7 @@ class GhostBtn extends StatelessWidget {
   final VoidCallback? onTap;
   final bool wide;
   final bool pri;
+  final bool big;
   final Widget? lead;
   final double fontSize;
   final EdgeInsets padding;
@@ -202,14 +206,18 @@ class GhostBtn extends StatelessWidget {
     this.onTap,
     this.wide = false,
     this.pri = false,
+    this.big = false,
     this.lead,
     this.fontSize = 14,
     this.padding = const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
   });
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
     final on = onTap != null;
+    final pad = big ? const EdgeInsets.symmetric(horizontal: 20, vertical: 16) : padding;
+    final fs = big ? 17.0 : fontSize;
+    final fg = pri ? (th.p.dark ? th.p.fg : th.p.onAcc) : th.p.fg;
     final child = Row(
       mainAxisSize: wide ? MainAxisSize.max : MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
@@ -219,7 +227,7 @@ class GhostBtn extends StatelessWidget {
           child: Text(
             label,
             textAlign: TextAlign.center,
-            style: F.s(fontSize, w: FontWeight.w800, c: pri ? th.p.onAcc : th.p.fg),
+            style: F.s(fs, w: FontWeight.w800, c: fg),
           ),
         ),
       ],
@@ -231,13 +239,16 @@ class GhostBtn extends StatelessWidget {
         scale: wide ? .98 : 1.04,
         label: label,
         child: pri
-            ? Container(
+            ? Glass(
+                inner: true,
+                radius: big ? 20 : 16,
+                padding: pad,
                 width: wide ? double.infinity : null,
-                padding: padding,
-                decoration: BoxDecoration(color: th.acc, borderRadius: BorderRadius.circular(16)),
+                shadow: const [],
+                color: tintFill(th, th.acc),
                 child: child,
               )
-            : Glass(radius: wide ? 16 : 999, padding: padding, width: wide ? double.infinity : null, child: child),
+            : Glass(radius: big ? 20 : (wide ? 16 : 999), padding: pad, width: wide ? double.infinity : null, child: child),
       ),
     );
   }
@@ -255,9 +266,9 @@ class GChip extends StatelessWidget {
     onTap: onTap,
     scale: 1.05,
     label: label,
-        child: Builder(
+    child: Builder(
       builder: (c) {
-        final th = Th.of(c);
+        final th = Th.themeOf(c);
         return Glass(
           inner: true,
           radius: 999,
@@ -317,7 +328,7 @@ class Shd extends StatelessWidget {
   const Shd(this.hz, this.py, this.t, {super.key, this.top = 14});
   @override
   Widget build(BuildContext context) {
-    final p = Th.pal(context);
+    final p = Th.themePal(context);
     return Padding(
       padding: EdgeInsets.only(top: top, bottom: 8),
       child: Text.rich(
@@ -343,28 +354,31 @@ class StackBar extends StatelessWidget {
   const StackBar(this.parts, {super.key, this.height = 8, this.gap = 2, this.track});
   @override
   Widget build(BuildContext context) {
-    final p = Th.pal(context);
+    final p = Th.themePal(context);
     return ClipRRect(
       borderRadius: BorderRadius.circular(height),
       child: Container(
         height: height,
         color: track ?? p.fgA(.09),
-        // the bar grows in when it first appears
-        child: TweenAnimationBuilder<double>(
-          tween: Tween(begin: 0, end: 1),
-          duration: MediaQuery.of(context).disableAnimations ? Duration.zero : const Duration(milliseconds: 520),
-          curve: Curves.easeOutCubic,
-          builder: (c, k, _) => LayoutBuilder(
-            builder: (c, bc) => Row(
-              children: [
-                for (final (s, col) in parts)
-                  if (s > 0)
-                    Container(
-                      width: (bc.maxWidth * s * k - gap).clamp(0, bc.maxWidth),
-                      margin: EdgeInsets.only(right: gap),
-                      color: col,
-                    ),
-              ],
+        // wait until splash finishes so the bar visibly sweeps in on cold start
+        child: ValueListenableBuilder<bool>(
+          valueListenable: splashPlaying,
+          builder: (c, playing, _) => TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: playing ? 0.0 : 1.0),
+            duration: playing ? Duration.zero : motion(c, 520),
+            curve: Curves.easeOutCubic,
+            builder: (c, k, _) => LayoutBuilder(
+              builder: (c, bc) => Row(
+                children: [
+                  for (final (s, col) in parts)
+                    if (s > 0)
+                      Container(
+                        width: (bc.maxWidth * s * k - gap).clamp(0, bc.maxWidth),
+                        margin: EdgeInsets.only(right: gap),
+                        color: col,
+                      ),
+                ],
+              ),
             ),
           ),
         ),
@@ -384,7 +398,7 @@ class SkRow extends StatelessWidget {
   const SkRow({super.key, required this.label, required this.frac, required this.color, required this.value, this.valueW = 44, this.valueColor});
   @override
   Widget build(BuildContext context) {
-    final p = Th.pal(context);
+    final p = Th.themePal(context);
     return Row(
       children: [
         label,

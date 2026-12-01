@@ -2,19 +2,22 @@
 /// Extra practice only: progress is kept in `xc_bct` (app/bct_prog.dart) and never changes the realm or the plan.
 library;
 
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
 import '../app/app.dart';
+import '../app/bct_engine.dart';
 import '../data/bct.dart';
+import '../data/pinyin.dart';
 import 'bct_stats.dart';
 import 'bct_words.dart';
 import 'focus.dart';
 import 'glass.dart';
 import 'home.dart' show HomeHeader;
 import 'icons.dart';
-import 'run_view.dart' show OptBtn, qtIcon;
+import 'run_view.dart' show CardFlip, CardSwipe, OptBtn, qtIcon;
 import 'splash.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -31,12 +34,15 @@ class StudyPick extends StatelessWidget {
   Widget build(BuildContext context) {
     final th = Th.of(context);
     final p = th.p;
+    final dur = motion(context, 220);
     Widget seg(String label, bool on, VoidCallback f) => Press(
       onTap: on ? () {} : f,
       scale: .95,
       selected: on,
       label: label,
-      child: Container(
+      child: AnimatedContainer(
+        duration: dur,
+        curve: Curves.easeOutCubic,
         padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
         decoration: BoxDecoration(
           color: on ? th.acc.withValues(alpha: .2) : Colors.transparent,
@@ -79,29 +85,22 @@ class BctStudyScreen extends StatefulWidget {
   State<BctStudyScreen> createState() => _BctStudyState();
 }
 
-enum _QuizKind { meaning, recall, listen, tone, sentence }
-
-class _Q {
-  final BctW w;
-  final _QuizKind kind;
-  final List<String> opts;
-  final int ans;
-  int? pick;
-  _Q(this.w, this.kind, this.opts, this.ans);
-}
-
 class _BctStudyState extends State<BctStudyScreen> {
+  final _scroll = ScrollController();
+  int _top = app.scrollTop;
   String mode = 'home'; // home | cards | quiz | done
   List<BctW> deck = [];
   int i = 0, right = 0;
-  _Q? _cardCheck;
+  BctCardCheck? _cardCheck;
   String? _cardResult;
   bool _cardHeard = false;
+  List<num>? _cardPrevProg;
   final Set<String> _requeued = {};
-  List<_Q> qs = [];
+  List<BctQuizItem> qs = [];
   String kind = 'cards';
-  _QuizKind? _quizKind;
+  BctQuizKind? _quizKind;
   final _rnd = math.Random(bctStudySeed);
+  Timer? _listenAuto;
 
   @override
   void initState() {
@@ -122,6 +121,8 @@ class _BctStudyState extends State<BctStudyScreen> {
 
   @override
   void dispose() {
+    _listenAuto?.cancel();
+    _scroll.dispose();
     if (app.backHook == _back) app.backHook = null;
     super.dispose();
   }
@@ -134,6 +135,7 @@ class _BctStudyState extends State<BctStudyScreen> {
   }
 
   bool _back() {
+    _listenAuto?.cancel();
     if (mode == 'words') {
       setState(() => mode = _beforeWords);
       return true;
@@ -145,41 +147,15 @@ class _BctStudyState extends State<BctStudyScreen> {
     return false;
   }
 
-  String _m(BctW w) => w.t[app.lang] ?? w.t['en'] ?? w.t['id'] ?? '';
+  String _m(BctW w) => BctEngine.meaningOf(w, app.lang);
   String _id(BctW w) => w.h;
   List<BctW> get _words => app.lm.bct?.wordsOf(app.bctBook) ?? const [];
 
-  /// 12 words: the ones that have faded most first, then new ones
-  List<BctW> _pick(int n) {
-    final all = [..._words]..shuffle(_rnd);
-    final seen = all.where((w) => app.bprog.seen(_id(w))).toList()
-      ..sort(
-        (a, b) => app.bprog.recall(_id(a)).compareTo(app.bprog.recall(_id(b))),
-      );
-    final fresh = all.where((w) => !app.bprog.seen(_id(w))).toList();
-    final due = seen.where((w) => app.bprog.due(_id(w))).toList();
-    final out = <BctW>[...due.take(n)];
-    for (final w in fresh) {
-      if (out.length >= n) break;
-      out.add(w);
-    }
-    for (final w in seen) {
-      if (out.length >= n) break;
-      if (!out.contains(w)) out.add(w);
-    }
-    return out..shuffle(_rnd);
-  }
+  void _startCards() =>
+      _openCards(BctEngine.pickDeck(_words, app.bprog, _rnd, count: 12), 'cards');
 
-  void _startCards() => _openCards(_pick(12), 'cards');
-
-  void _startReview() {
-    final due = [
-      for (final word in _words)
-        if (app.bprog.reviewAt(_id(word)) case final minute?)
-          if (minute <= app.lm.now()) (word, minute),
-    ]..sort((a, b) => a.$2.compareTo(b.$2));
-    _openCards([for (final (word, _) in due) word], 'review');
-  }
+  void _startReview() =>
+      _openCards(BctEngine.reviewDeck(_words, app.bprog), 'review');
 
   void _openCards(List<BctW> words, String type) {
     deck = words;
@@ -191,48 +167,28 @@ class _BctStudyState extends State<BctStudyScreen> {
     setState(() => mode = deck.isEmpty ? 'home' : 'cards');
   }
 
-  List<String> _toneChoices(String pinyin) {
-    for (var i = 0; i < pinyin.length; i++) {
-      for (final row in const [
-        'āáǎà',
-        'ēéěè',
-        'īíǐì',
-        'ōóǒò',
-        'ūúǔù',
-        'ǖǘǚǜ',
-        'ĀÁǍÀ',
-        'ĒÉĚÈ',
-        'ĪÍǏÌ',
-        'ŌÓǑÒ',
-        'ŪÚǓÙ',
-        'ǕǗǙǛ',
-      ]) {
-        if (row.contains(pinyin[i])) {
-          return [
-            for (final mark in row.split(''))
-              pinyin.replaceRange(i, i + 1, mark),
-          ];
-        }
-      }
-    }
-    return const [];
-  }
-
-  bool _supports(BctW word, _QuizKind kind) => switch (kind) {
-    _QuizKind.tone => _toneChoices(word.p).isNotEmpty,
-    _QuizKind.sentence => word.z?.contains(word.h) ?? false,
-    _QuizKind.meaning => _m(word).isNotEmpty,
-    _ => true,
-  };
-
-  List<_QuizKind> get _available => [
-    _QuizKind.meaning,
-    _QuizKind.recall,
-    if (app.canSpeak()) _QuizKind.listen,
-    if (_words.any((word) => _supports(word, _QuizKind.tone))) _QuizKind.tone,
-    if (_words.any((word) => _supports(word, _QuizKind.sentence)))
-      _QuizKind.sentence,
+  List<BctQuizKind> get _available => [
+    BctQuizKind.meaning,
+    BctQuizKind.recall,
+    if (app.ttsOK) BctQuizKind.listen,
+    if (_words.any((w) => BctEngine.supports(w, BctQuizKind.tone, app.lang)))
+      BctQuizKind.tone,
+    if (_words.any((w) => BctEngine.supports(w, BctQuizKind.sentence, app.lang)))
+      BctQuizKind.sentence,
   ];
+
+  void _scheduleQuizListen() {
+    _listenAuto?.cancel();
+    if (mode != 'quiz' || i >= qs.length || !app.ttsOK) return;
+    final q = qs[i];
+    if (q.kind == BctQuizKind.listen && q.pick == null) {
+      _listenAuto = Timer(const Duration(milliseconds: 250), () {
+        if (mounted && mode == 'quiz' && i < qs.length && qs[i] == q && q.pick == null) {
+          speak(q.w.h, pinyin: q.w.p);
+        }
+      });
+    }
+  }
 
   void _startQuiz() {
     final available = _available;
@@ -240,65 +196,35 @@ class _BctStudyState extends State<BctStudyScreen> {
     final modes = selected != null && available.contains(selected)
         ? [selected]
         : available;
-    final preferred = _pick(10);
-    final pool = [..._words]..shuffle(_rnd);
-    final remaining = [
-      ...preferred,
-      ...pool.where((word) => !preferred.contains(word)),
-    ];
-    final planned = List.generate(
-      preferred.length,
-      (index) => modes[index % modes.length],
-    )..shuffle(_rnd);
-    qs = [];
-    for (final kind in planned) {
-      final index = remaining.indexWhere((word) => _supports(word, kind));
-      if (index == -1) continue;
-      final word = remaining.removeAt(index);
-      final meaning = kind == _QuizKind.meaning;
-      final answer = kind == _QuizKind.tone
-          ? word.p
-          : meaning
-          ? _m(word)
-          : word.h;
-      final choices = kind == _QuizKind.tone
-          ? _toneChoices(word.p)
-          : [
-              answer,
-              ...pool
-                  .map((other) => meaning ? _m(other) : other.h)
-                  .where((value) => value.isNotEmpty && value != answer)
-                  .toSet()
-                  .take(3),
-            ];
-      choices.shuffle(_rnd);
-      qs.add(_Q(word, kind, choices, choices.indexOf(answer)));
-    }
+    qs = BctEngine.buildQuiz(
+      words: _words,
+      modes: modes,
+      prog: app.bprog,
+      lang: app.lang,
+      rnd: _rnd,
+      count: 10,
+    );
     i = 0;
     right = 0;
     kind = 'quiz';
     setState(() => mode = qs.isEmpty ? 'home' : 'quiz');
+    _scheduleQuizListen();
   }
 
-  String _label(_QuizKind? kind) => switch (kind) {
-    null => switch (app.lang) {
-      'id' => 'Campuran',
-      'th' => 'รวม',
-      'vi' => 'Hỗn hợp',
-      _ => 'Mixed',
-    },
-    _QuizKind.meaning => app.t.tMean,
-    _QuizKind.recall => app.t.tHz,
-    _QuizKind.listen => app.t.tListen,
-    _QuizKind.tone => app.t.tTone,
-    _QuizKind.sentence => app.t.tCloze,
+  String _label(BctQuizKind? kind) => switch (kind) {
+    null => app.t.bsMixed,
+    BctQuizKind.meaning => app.t.tMean,
+    BctQuizKind.recall => app.t.tHz,
+    BctQuizKind.listen => app.t.tListen,
+    BctQuizKind.tone => app.t.tTone,
+    BctQuizKind.sentence => app.t.tCloze,
   };
 
-  String _icon(_QuizKind? kind) => switch (kind) {
-    _QuizKind.recall => 'f',
-    _QuizKind.listen => 'l',
-    _QuizKind.tone => 's',
-    _QuizKind.sentence => 'c',
+  String _icon(BctQuizKind? kind) => switch (kind) {
+    BctQuizKind.recall => 'f',
+    BctQuizKind.listen => 'l',
+    BctQuizKind.tone => 's',
+    BctQuizKind.sentence => 'c',
     _ => 'm',
   };
 
@@ -308,22 +234,46 @@ class _BctStudyState extends State<BctStudyScreen> {
       app.menuOpen = true;
       app.changed();
       try {
-        final result = await openMenu<(_QuizKind?,)>(
+        final result = await openMenu<(BctQuizKind?,)>(
           context,
           (menu) => SingleChildScrollView(
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 for (final type in [null, ..._available])
                   Press(
                     label: _label(type),
                     selected: type == _quizKind,
+                    scale: .97,
                     onTap: () => Navigator.pop(menu, (type,)),
-                    child: ListTile(
-                      title: Text(_label(type), style: F.s(14, c: th.p.fg)),
-                      leading: qtIcon(_icon(type), th.p.fg),
-                      trailing: type == _quizKind
-                          ? Icon2(I.check, size: 18, color: th.acc)
-                          : null,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(15),
+                        color: type == _quizKind ? Th.of(menu).acc.withValues(alpha: .14) : null,
+                      ),
+                      child: Row(
+                        children: [
+                          SizedBox(
+                            width: 34,
+                            child: Center(
+                              child: qtIcon(
+                                _icon(type),
+                                type == _quizKind ? Th.of(menu).acc : th.p.fg,
+                                size: 22,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              _label(type),
+                              style: F.s(14.5, w: type == _quizKind ? FontWeight.w800 : FontWeight.w600, c: th.p.fg),
+                            ),
+                          ),
+                          if (type == _quizKind) Icon2(I.check, size: 16, color: Th.of(menu).acc),
+                        ],
+                      ),
                     ),
                   ),
               ],
@@ -358,35 +308,21 @@ class _BctStudyState extends State<BctStudyScreen> {
     _cardCheck = null;
     _cardResult = null;
     _cardHeard = false;
+    _cardPrevProg = null;
   }
 
   void _claimCard(BctW word) {
     final seen = app.bprog.seen(_id(word));
     if (_rnd.nextDouble() < (seen ? .35 : .65)) {
-      final tones = _cardHeard ? <String>[] : _toneChoices(word.p);
-      final tone = tones.isNotEmpty && _rnd.nextBool();
-      final answer = tone ? word.p : _m(word);
-      final pool = [..._words]..shuffle(_rnd);
-      final choices = tone
-          ? tones
-          : [
-              answer,
-              ...pool
-                  .map(_m)
-                  .where((x) => x.isNotEmpty && x != answer)
-                  .toSet()
-                  .take(3),
-            ];
-      if (answer.isNotEmpty && choices.length > 1) {
-        choices.shuffle(_rnd);
-        setState(
-          () => _cardCheck = _Q(
-            word,
-            tone ? _QuizKind.tone : _QuizKind.meaning,
-            choices,
-            choices.indexOf(answer),
-          ),
-        );
+      final check = BctEngine.buildCardCheck(
+        word: word,
+        pool: _words,
+        lang: app.lang,
+        heard: _cardHeard,
+        rnd: _rnd,
+      );
+      if (check != null) {
+        setState(() => _cardCheck = check);
         return;
       }
     }
@@ -396,13 +332,31 @@ class _BctStudyState extends State<BctStudyScreen> {
   void _cardAnswer(String result) {
     if (_cardResult != null) return;
     final word = deck[i];
+    final id = _id(word);
     final ok = result == 'ok' || result == 'trust';
-    app.bprog.answer(_id(word), ok, verified: result != 'trust');
+    _cardPrevProg = app.bprog.j[id] == null ? null : List<num>.of(app.bprog.j[id]!);
+    app.bprog.answer(id, ok, verified: result != 'trust');
+    app.runner.studied();
     setState(() {
       _cardResult = result;
       if (ok) {
         right++;
-      } else if (_requeued.add(_id(word))) {
+      } else if (_requeued.add(id)) {
+        deck.insert(math.min(i + 5, deck.length), word);
+      }
+    });
+  }
+
+  void _cardOops() {
+    if (_cardResult != 'trust') return;
+    final word = deck[i];
+    final id = _id(word);
+    app.bprog.undoToMiss(id, _cardPrevProg);
+    app.runner.studied();
+    setState(() {
+      _cardResult = 'over';
+      if (right > 0) right--;
+      if (_requeued.add(id)) {
         deck.insert(math.min(i + 5, deck.length), word);
       }
     });
@@ -424,6 +378,7 @@ class _BctStudyState extends State<BctStudyScreen> {
     if (q.pick != null) return;
     final ok = k == q.ans;
     app.bprog.answer(_id(q.w), ok);
+    app.runner.studied();
     if (ok) right++;
     setState(() => q.pick = k);
   }
@@ -433,7 +388,48 @@ class _BctStudyState extends State<BctStudyScreen> {
       setState(() => mode = 'done');
     } else {
       setState(() => i++);
+      _scheduleQuizListen();
     }
+  }
+
+  Widget _toneHz(BctW w, Pal p, {required double size}) {
+    final syls = BctEngine.splitSyllables(w);
+    final chars = w.h.runes.map(String.fromCharCode).toList();
+    if (syls.length != chars.length) {
+      return Text(
+        w.h,
+        locale: const Locale('zh', 'CN'),
+        style: F.s(size, family: F.hz, w: FontWeight.w900, c: p.fg, h: 1.05),
+      );
+    }
+    return Text.rich(
+      TextSpan(
+        children: [
+          for (var k = 0; k < chars.length; k++)
+            TextSpan(text: chars[k], style: TextStyle(color: p.t(tone(syls[k])))),
+        ],
+      ),
+      locale: const Locale('zh', 'CN'),
+      style: F.s(size, family: F.hz, w: FontWeight.w900, h: 1.05),
+    );
+  }
+
+  Widget _tonePy(BctW w, Pal p, {double size = 16}) {
+    final syls = BctEngine.splitSyllables(w);
+    if (syls.isEmpty) {
+      return Text(w.p, style: F.s(size, w: FontWeight.w700, c: p.soft));
+    }
+    return Text.rich(
+      TextSpan(
+        children: [
+          for (var k = 0; k < syls.length; k++) ...[
+            if (k > 0) const TextSpan(text: ' '),
+            TextSpan(text: syls[k], style: TextStyle(color: p.t(tone(syls[k])))),
+          ],
+        ],
+      ),
+      style: F.s(size, w: FontWeight.w700),
+    );
   }
 
   @override
@@ -442,6 +438,14 @@ class _BctStudyState extends State<BctStudyScreen> {
     final p = th.p;
     final t = app.t;
     app.backHook = _back;
+    if (_top != app.scrollTop) {
+      _top = app.scrollTop;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (_scroll.hasClients) {
+          _scroll.animateTo(0, duration: motion(context, 280), curve: Curves.easeOutCubic);
+        }
+      });
+    }
     if (mode == 'words') {
       return BctWordsPage(app.bctBook, onBack: _back);
     }
@@ -453,6 +457,7 @@ class _BctStudyState extends State<BctStudyScreen> {
       _ => _home(th),
     };
     return SingleChildScrollView(
+      controller: _scroll,
       padding: EdgeInsets.fromLTRB(
         16,
         MediaQuery.paddingOf(context).top + 10,
@@ -498,10 +503,24 @@ class _BctStudyState extends State<BctStudyScreen> {
                         ),
                       ),
                   ],
-                  onBack: () => setState(() => mode = 'home'),
+                  onBack: () {
+                    _listenAuto?.cancel();
+                    setState(() => mode = 'home');
+                  },
                 ),
               const SizedBox(height: 14),
-              if (mode == 'home') Rise(2, child: body) else body,
+              if (mode == 'home')
+                Rise(2, child: body)
+              else
+                AnimatedSwitcher(
+                  duration: motion(context, 200),
+                  reverseDuration: Duration.zero,
+                  layoutBuilder: (cur, prev) => cur ?? const SizedBox.shrink(),
+                  child: KeyedSubtree(
+                    key: ValueKey('$mode:$i:${qs.length}:${deck.length}'),
+                    child: body,
+                  ),
+                ),
             ],
           ),
         ),
@@ -519,39 +538,7 @@ class _BctStudyState extends State<BctStudyScreen> {
         .length;
     final counts = app.bprog.reviewDays(ids);
     final n = app.fmt(ready);
-    final reviewLabel = switch (app.lang) {
-      'id' => 'Ulangi $n kata',
-      'th' => 'ทบทวน $n คำ',
-      'vi' => 'Ôn $n từ',
-      _ => 'Review $n ${ready == 1 ? 'word' : 'words'}',
-    };
     final highest = counts.fold<int>(0, math.max);
-    final (title, today, tomorrow, empty) = switch (app.lang) {
-      'id' => (
-        'Jadwal ulang',
-        'Hari ini',
-        'Besok',
-        'Belum ada kata yang dijadwalkan dalam 7 hari.',
-      ),
-      'th' => (
-        'กำหนดทบทวน',
-        'วันนี้',
-        'พรุ่งนี้',
-        'ไม่มีคำที่กำหนดให้ทบทวนใน 7 วัน',
-      ),
-      'vi' => (
-        'Lịch ôn tập',
-        'Hôm nay',
-        'Ngày mai',
-        'Chưa có từ cần ôn trong 7 ngày tới.',
-      ),
-      _ => (
-        'Review forecast',
-        'Today',
-        'Tomorrow',
-        'No reviews scheduled in the next 7 days.',
-      ),
-    };
     final p = th.p;
     return Glass(
       radius: 22,
@@ -560,24 +547,24 @@ class _BctStudyState extends State<BctStudyScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            title,
+            t.bsSchedT,
             style: F.s(16, w: FontWeight.w800, c: p.fg),
           ),
           const SizedBox(height: 8),
           Text(
-            '${t.bsReadyNow} · ${app.fmt(ready)}',
+            '${t.bsReadyNow} · $n',
             style: F.s(13, c: p.soft),
           ),
           const SizedBox(height: 6),
           if (highest > 0) ...[
             Text(
-              '${t.bsScheduled} · $today ${app.fmt(counts[0])} · $tomorrow ${app.fmt(counts[1])}',
+              '${t.bsScheduled} · ${t.bsToday} ${app.fmt(counts[0])} · ${t.bsTomorrow} ${app.fmt(counts[1])}',
               style: F.s(12.5, c: p.soft),
             ),
             const SizedBox(height: 8),
           ],
           if (highest == 0)
-            Text(empty, style: F.s(12.5, c: p.mute))
+            Text(t.bsSchedEmpty, style: F.s(12.5, c: p.mute))
           else
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -587,13 +574,13 @@ class _BctStudyState extends State<BctStudyScreen> {
                     child: Semantics(
                       label:
                           '${day == 0
-                              ? today
+                              ? t.bsToday
                               : day == 1
-                              ? tomorrow
+                              ? t.bsTomorrow
                               : '+$day'} · $count',
                       child: Column(
                         children: [
-                          Text(app.fmt(count), style: F.s(11, c: p.soft)),
+                          Text(app.fmt(count), style: F.s(11, c: p.soft, feat: F.tab)),
                           const SizedBox(height: 4),
                           Container(
                             width: 10,
@@ -606,7 +593,7 @@ class _BctStudyState extends State<BctStudyScreen> {
                           const SizedBox(height: 4),
                           Text(
                             day == 0 ? '0' : '+$day',
-                            style: F.s(11, c: p.mute),
+                            style: F.s(11, c: p.mute, feat: F.tab),
                           ),
                         ],
                       ),
@@ -616,7 +603,7 @@ class _BctStudyState extends State<BctStudyScreen> {
             ),
           if (ready > 0) ...[
             const SizedBox(height: 12),
-            MainBtn(reviewLabel, wide: true, radius: 16, onTap: _startReview),
+            MainBtn(t.bsReviewN(n), wide: true, radius: 16, onTap: _startReview),
           ],
         ],
       ),
@@ -759,15 +746,7 @@ class _BctStudyState extends State<BctStudyScreen> {
     child: Row(
       children: [
         Expanded(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(99),
-            child: LinearProgressIndicator(
-              value: total == 0 ? 0 : n / total,
-              minHeight: 6,
-              backgroundColor: th.p.sunk,
-              valueColor: AlwaysStoppedAnimation(th.acc),
-            ),
-          ),
+          child: StackBar([(total == 0 ? 0.0 : (n / total).clamp(0.0, 1.0), th.acc)], height: 6),
         ),
         const SizedBox(width: 10),
         Text(
@@ -803,98 +782,103 @@ class _BctStudyState extends State<BctStudyScreen> {
       'over' => p.bad,
       _ => p.soft,
     };
+    final frontFace = Glass(
+      solid: true,
+      radius: 32,
+      padding: const EdgeInsets.all(22),
+      child: Stack(
+        children: [
+          if (!app.bprog.seen(_id(word)))
+            Align(
+              alignment: Alignment.topRight,
+              child: Text(
+                t.newWord,
+                style: F.s(12.5, w: FontWeight.w800, c: th.acc),
+              ),
+            ),
+          Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    word.h,
+                    locale: const Locale('zh', 'CN'),
+                    style: F.s(
+                      word.h.length > 2 ? 82 : 120,
+                      family: F.hz,
+                      w: FontWeight.w900,
+                      h: 1,
+                      c: p.fg,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Spk(
+                  word.h,
+                  pinyin: word.p,
+                  size: 46,
+                  onSpoken: () => _cardHeard = true,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+    final backFace = Glass(
+      solid: true,
+      radius: 32,
+      padding: const EdgeInsets.all(22),
+      child: Center(
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  _toneHz(word, p, size: 52),
+                  _tonePy(word, p, size: 16),
+                  Spk(word.h, pinyin: word.p, size: 34),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(
+                _m(word),
+                style: F.s(20, w: FontWeight.w800, c: p.fg),
+              ),
+              if (word.z != null) ...[
+                const SizedBox(height: 10),
+                Divider(height: 1, color: p.line),
+                const SizedBox(height: 12),
+                BctExample(word, small: true),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _count(th, i, deck.length),
         AnimatedContainer(
-          duration: const Duration(milliseconds: 260),
+          duration: motion(context, 260),
           curve: Curves.easeOutCubic,
           height: height,
-          child: Glass(
-            solid: true,
-            radius: 32,
-            padding: const EdgeInsets.all(22),
-            child: result == null
-                ? Stack(
-                    children: [
-                      if (!app.bprog.seen(_id(word)))
-                        Align(
-                          alignment: Alignment.topRight,
-                          child: Text(
-                            t.newWord,
-                            style: F.s(12.5, w: FontWeight.w800, c: th.acc),
-                          ),
-                        ),
-                      Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                word.h,
-                                locale: const Locale('zh', 'CN'),
-                                style: F.s(
-                                  word.h.length > 2 ? 82 : 120,
-                                  family: F.hz,
-                                  w: FontWeight.w900,
-                                  h: 1,
-                                  c: p.fg,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            Spk(
-                              word.h,
-                              size: 46,
-                              onSpoken: () => _cardHeard = true,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  )
-                : Center(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Wrap(
-                            spacing: 8,
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            children: [
-                              Text(
-                                word.h,
-                                style: F.s(
-                                  52,
-                                  family: F.hz,
-                                  w: FontWeight.w900,
-                                  c: th.acc,
-                                ),
-                              ),
-                              Text(
-                                word.p,
-                                style: F.s(16, w: FontWeight.w700, c: p.soft),
-                              ),
-                              Spk(word.h, size: 34),
-                            ],
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            _m(word),
-                            style: F.s(20, w: FontWeight.w800, c: p.fg),
-                          ),
-                          if (word.z != null) ...[
-                            const SizedBox(height: 10),
-                            Divider(height: 1, color: p.line),
-                            const SizedBox(height: 12),
-                            BctExample(word, small: true),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ),
+          child: CardSwipe(
+            enabled: result == null && check == null,
+            onLeft: () => _cardAnswer('no'),
+            onRight: () => _claimCard(word),
+            child: CardFlip(
+              on: result != null,
+              front: frontFace,
+              back: backFace,
+            ),
           ),
         ),
         const SizedBox(height: 12),
@@ -912,7 +896,24 @@ class _BctStudyState extends State<BctStudyScreen> {
             ),
           ),
           const SizedBox(height: 10),
-          MainBtn(t.next, wide: true, big: true, onTap: _cardNext),
+          Row(
+            children: [
+              if (result == 'trust') ...[
+                Expanded(
+                  child: GhostBtn(
+                    t.oops,
+                    wide: true,
+                    big: true,
+                    onTap: _cardOops,
+                  ),
+                ),
+                const SizedBox(width: 10),
+              ],
+              Expanded(
+                child: MainBtn(t.next, wide: true, big: true, onTap: _cardNext),
+              ),
+            ],
+          ),
         ] else if (check != null)
           Glass(
             radius: 22,
@@ -921,15 +922,18 @@ class _BctStudyState extends State<BctStudyScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  check.kind == _QuizKind.tone ? t.chkTone : t.chkMean,
+                  check.kind == BctQuizKind.tone ? t.chkTone : t.chkMean,
                   textAlign: TextAlign.center,
                   style: F.s(13, w: FontWeight.w800, c: th.acc),
                 ),
                 for (final (index, option) in check.opts.indexed) ...[
                   const SizedBox(height: 8),
                   OptBtn(
-                    n: index,
-                    label: Text(option),
+                    n: index + 1,
+                    label: Text(
+                      option,
+                      style: F.s(15, w: FontWeight.w600, c: p.fg),
+                    ),
                     onTap: () =>
                         _cardAnswer(index == check.ans ? 'ok' : 'over'),
                   ),
@@ -950,6 +954,7 @@ class _BctStudyState extends State<BctStudyScreen> {
                 child: GhostBtn(
                   t.fcDont,
                   wide: true,
+                  big: true,
                   onTap: () => _cardAnswer('no'),
                 ),
               ),
@@ -977,22 +982,29 @@ class _BctStudyState extends State<BctStudyScreen> {
     final done = q.pick != null;
     final tile =
         q.opts.length == 4 &&
-        q.kind != _QuizKind.meaning &&
-        q.kind != _QuizKind.sentence;
+        q.kind != BctQuizKind.meaning &&
+        q.kind != BctQuizKind.sentence;
     Widget opt(int index) => OptBtn(
       key: ValueKey('bct-quiz-option-$index'),
       n: index + 1,
       tile: tile,
-      label: Text(
-        q.opts[index],
-        textAlign: tile ? TextAlign.center : TextAlign.start,
-        style: F.s(
-          tile ? 22 : 16,
-          family: q.kind == _QuizKind.meaning || q.kind == _QuizKind.tone
-              ? F.ui
-              : F.hz,
-          w: FontWeight.w700,
-          c: p.fg,
+      label: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: tile ? Alignment.center : Alignment.centerLeft,
+        child: Text(
+          q.opts[index],
+          textAlign: tile ? TextAlign.center : TextAlign.start,
+          locale: q.kind == BctQuizKind.meaning || q.kind == BctQuizKind.tone
+              ? null
+              : const Locale('zh', 'CN'),
+          style: F.s(
+            tile ? 22 : 16,
+            family: q.kind == BctQuizKind.meaning || q.kind == BctQuizKind.tone
+                ? F.ui
+                : F.hz,
+            w: FontWeight.w700,
+            c: p.fg,
+          ),
         ),
       ),
       state: !done
@@ -1006,11 +1018,11 @@ class _BctStudyState extends State<BctStudyScreen> {
       onTap: done ? null : () => _quizPick(index),
     );
     final prompt = switch (q.kind) {
-      _QuizKind.meaning => t.bsQM,
-      _QuizKind.recall => t.bsQH,
-      _QuizKind.listen => t.listen,
-      _QuizKind.tone => t.qTone,
-      _QuizKind.sentence => t.tCloze,
+      BctQuizKind.meaning => t.bsQM,
+      BctQuizKind.recall => t.bsQH,
+      BctQuizKind.listen => t.listen,
+      BctQuizKind.tone => t.qTone,
+      BctQuizKind.sentence => t.tCloze,
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1027,23 +1039,31 @@ class _BctStudyState extends State<BctStudyScreen> {
                 style: F.s(13, w: FontWeight.w700, c: p.mute),
               ),
               const SizedBox(height: 10),
-              if (q.kind == _QuizKind.meaning || q.kind == _QuizKind.tone) ...[
-                Text(
-                  q.w.h,
-                  textAlign: TextAlign.center,
-                  style: F.s(39, family: F.hz, c: p.fg),
-                ),
-                if (q.kind == _QuizKind.meaning || done)
-                  Text(q.w.p, style: F.s(16, c: p.soft)),
-                if (q.kind == _QuizKind.meaning) Spk(q.w.h, size: 36),
-              ] else if (q.kind == _QuizKind.listen)
-                Spk(q.w.h, size: 42)
+              if (q.kind == BctQuizKind.meaning || q.kind == BctQuizKind.tone) ...[
+                if (done)
+                  _toneHz(q.w, p, size: 39)
+                else
+                  Text(
+                    q.w.h,
+                    textAlign: TextAlign.center,
+                    locale: const Locale('zh', 'CN'),
+                    style: F.s(39, family: F.hz, c: p.fg),
+                  ),
+                if (q.kind == BctQuizKind.meaning || done) _tonePy(q.w, p, size: 16),
+                if (q.kind == BctQuizKind.meaning || done)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Spk(q.w.h, pinyin: q.w.p, size: 36),
+                  ),
+              ] else if (q.kind == BctQuizKind.listen)
+                Spk(q.w.h, pinyin: q.w.p, size: 54)
               else ...[
-                if (q.kind == _QuizKind.sentence) ...[
+                if (q.kind == BctQuizKind.sentence) ...[
                   Text(
                     q.w.z!.replaceAll(q.w.h, '＿＿'),
                     textAlign: TextAlign.center,
-                    style: F.s(23, family: F.hz, c: p.fg),
+                    locale: const Locale('zh', 'CN'),
+                    style: F.s(22, family: F.zh, c: p.fg, h: 1.45),
                   ),
                   const SizedBox(height: 8),
                 ],
@@ -1063,7 +1083,7 @@ class _BctStudyState extends State<BctStudyScreen> {
               children: [
                 Expanded(child: opt(k)),
                 const SizedBox(width: 10),
-                Expanded(child: opt(k + 1)),
+                if (k + 1 < q.opts.length) Expanded(child: opt(k + 1)) else const Expanded(child: SizedBox()),
               ],
             ),
             const SizedBox(height: 10),
@@ -1073,7 +1093,15 @@ class _BctStudyState extends State<BctStudyScreen> {
             opt(k),
             const SizedBox(height: 10),
           ],
-        if (done)
+        if (done) ...[
+          if (app.canSpeak() && q.kind != BctQuizKind.meaning && q.kind != BctQuizKind.tone)
+            Center(
+              child: TextButton.icon(
+                onPressed: () => speak(q.w.h, pinyin: q.w.p),
+                icon: Icon2(I.speaker, size: 20, color: th.acc),
+                label: Text('${q.w.h} · ${q.w.p}', style: F.s(14.5, c: p.soft)),
+              ),
+            ),
           MainBtn(
             t.bsNext,
             wide: true,
@@ -1081,6 +1109,7 @@ class _BctStudyState extends State<BctStudyScreen> {
             big: true,
             onTap: _quizNext,
           ),
+        ],
       ],
     );
   }

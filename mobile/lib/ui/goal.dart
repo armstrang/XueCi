@@ -315,11 +315,22 @@ class _GoalState extends State<_Goal> {
                 children: [
                   Rich(t.remNote, style: F.s(13.5, c: p.soft, h: 1.45)),
                   if (app.rem['on'] == true && rem['on'] == true && !notifOK)
-                    GestureDetector(
-                      onTap: Native.I.openNotifSettings,
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 4, top: 3, bottom: 3),
-                        child: Text(t.remOpen, style: F.s(12, w: FontWeight.w800, c: th.acc).copyWith(decoration: TextDecoration.underline, decorationColor: th.acc)),
+                    Semantics(
+                      button: true,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: Native.I.openNotifSettings,
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(minHeight: 44),
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            widthFactor: 1,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
+                              child: Text(t.remOpen, style: F.s(12.5, w: FontWeight.w800, c: th.acc).copyWith(decoration: TextDecoration.underline, decorationColor: th.acc)),
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                 ],
@@ -330,22 +341,18 @@ class _GoalState extends State<_Goal> {
           row([
             for (final w in App.wk)
               Expanded(
-                child: Semantics(
-                  label: app.wkName(w, long: true),
-                  child: ExcludeSemantics(
-                    child: _GSeg(
-                      label: app.wkName(w),
-                      on: rest.contains(w),
-                      onTap: () => setState(() {
-                        if (rest.contains(w)) {
-                          rest.remove(w);
-                        } else {
-                          rest.add(w);
-                          if (rest.length > 2) rest.removeAt(0);
-                        }
-                      }),
-                    ),
-                  ),
+                child: _GSeg(
+                  label: app.wkName(w),
+                  semanticLabel: app.wkName(w, long: true),
+                  on: rest.contains(w),
+                  onTap: () => setState(() {
+                    if (rest.contains(w)) {
+                      rest.remove(w);
+                    } else {
+                      rest.add(w);
+                      if (rest.length > 2) rest.removeAt(0);
+                    }
+                  }),
                 ),
               ),
           ]),
@@ -367,27 +374,35 @@ class _GoalState extends State<_Goal> {
 
 class _GSeg extends StatelessWidget {
   final String label;
+  final String? semanticLabel;
   final bool on;
   final Color? color;
   final bool pill;
   final VoidCallback? onTap;
-  const _GSeg({required this.label, required this.on, this.color, this.pill = false, this.onTap});
+  const _GSeg({required this.label, this.semanticLabel, required this.on, this.color, this.pill = false, this.onTap});
   @override
   Widget build(BuildContext context) {
     final th = Th.of(context);
     final p = th.p;
     final c = color ?? th.acc;
+    final fg = on ? Pal.on(c) : p.fg;
+    final text = Text(
+      label,
+      maxLines: pill ? 1 : 2,
+      textAlign: TextAlign.center,
+      style: F.s(13, w: on ? FontWeight.w800 : FontWeight.w700, c: fg, h: 1.2),
+    );
     return Semantics(
       button: true,
       selected: on,
-      label: label,
+      label: semanticLabel ?? label,
       child: Press(
         onTap: onTap,
         scale: .96,
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          constraints: const BoxConstraints(minHeight: 40),
-          padding: pill ? const EdgeInsets.symmetric(horizontal: 12, vertical: 7) : const EdgeInsets.symmetric(horizontal: 4, vertical: 9),
+          duration: motion(context, 200),
+          constraints: const BoxConstraints(minHeight: 44),
+          padding: pill ? const EdgeInsets.symmetric(horizontal: 12, vertical: 8) : const EdgeInsets.symmetric(horizontal: 4, vertical: 9),
           alignment: pill ? null : Alignment.center,
           decoration: BoxDecoration(
             color: on ? c : p.surface.withValues(alpha: p.dark ? .5 : .75),
@@ -395,11 +410,7 @@ class _GSeg extends StatelessWidget {
             border: Border.all(color: on ? Colors.transparent : p.gEdge),
           ),
           child: ExcludeSemantics(
-            child: Text(
-              label,
-              textAlign: TextAlign.center,
-              style: F.s(13, w: FontWeight.w700, c: on ? p.onAcc : p.fg, h: 1.25),
-            ),
+            child: pill ? text : FittedBox(fit: BoxFit.scaleDown, child: text),
           ),
         ),
       ),

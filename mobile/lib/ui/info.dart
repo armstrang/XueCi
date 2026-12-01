@@ -131,7 +131,7 @@ class _InfoState extends State<_Info> {
                           ],
                         ),
                       ),
-                      Text(L10.text(row[2]), style: F.s(12, c: p.soft, style: FontStyle.italic)),
+                      Text(L10.text(row[2]), style: F.s(12, c: p.soft, style: app.lang == 'th' ? FontStyle.normal : FontStyle.italic)),
                     ],
                   ),
                 ),
@@ -161,17 +161,20 @@ class _InfoState extends State<_Info> {
                           child: GestureDetector(
                             behavior: HitTestBehavior.opaque,
                             onTap: () => setState(() => on ? open.remove(k) : open.add(k)),
-                            child: Padding(
-                              padding: const EdgeInsets.fromLTRB(13, 11, 13, 11),
-                              child: Row(
-                                children: [
-                                  Expanded(child: Text(L10.text(e[1]), style: F.s(14, w: FontWeight.w800, c: p.fg, h: 1.35))),
-                                  AnimatedRotation(
-                                    turns: on ? .5 : 0,
-                                    duration: const Duration(milliseconds: 200),
-                                    child: Icon2(I.chev, size: 14, color: p.mute),
-                                  ),
-                                ],
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(minHeight: 46),
+                              child: Padding(
+                                padding: const EdgeInsets.fromLTRB(13, 11, 13, 11),
+                                child: Row(
+                                  children: [
+                                    Expanded(child: Text(L10.text(e[1]), style: F.s(14, w: FontWeight.w800, c: p.fg, h: 1.35))),
+                                    AnimatedRotation(
+                                      turns: on ? .5 : 0,
+                                      duration: motion(context, 200),
+                                      child: Icon2(I.chev, size: 14, color: p.mute),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
@@ -193,7 +196,8 @@ class _InfoState extends State<_Info> {
             scale: .98,
             label: 'github.com/armstrang',
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              constraints: const BoxConstraints(minHeight: 48),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               decoration: BoxDecoration(color: p.fg, borderRadius: BorderRadius.circular(16)),
               child: Row(
                 children: [
@@ -213,7 +217,7 @@ class _InfoState extends State<_Info> {
             child: Glass(
               solid: true,
               radius: 16,
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
               child: Row(
                 children: [
                   Expanded(child: Text(t.privacy, style: F.s(14, w: FontWeight.w700, c: p.fg))),
@@ -230,7 +234,7 @@ class _InfoState extends State<_Info> {
             child: Glass(
               solid: true,
               radius: 16,
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
               child: Row(
                 children: [
                   Expanded(child: Text(t.terms, style: F.s(14, w: FontWeight.w700, c: p.fg))),
@@ -251,13 +255,13 @@ class _InfoState extends State<_Info> {
             child: Glass(
               solid: true,
               radius: 16,
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
               child: Row(
                 children: [
                   Expanded(child: Text(t.licT, style: F.s(14, w: FontWeight.w700, c: p.fg))),
                   AnimatedRotation(
                     turns: licText != null ? .5 : 0,
-                    duration: const Duration(milliseconds: 200),
+                    duration: motion(context, 200),
                     child: Icon2(I.chev, size: 14, color: p.mute),
                   ),
                 ],
@@ -278,11 +282,17 @@ class _InfoState extends State<_Info> {
                   TextSpan(text: cred[0]),
                   if (cred.length > 1) ...[
                     WidgetSpan(
-                      alignment: PlaceholderAlignment.baseline,
-                      baseline: TextBaseline.alphabetic,
-                      child: GestureDetector(
-                        onTap: () => Native.I.openUrl('https://github.com/harukicoder/hsk30'),
-                        child: Text('hsk30', style: F.s(11.5, c: p.soft).copyWith(decoration: TextDecoration.underline, decorationColor: p.soft)),
+                      alignment: PlaceholderAlignment.middle,
+                      child: Semantics(
+                        link: true,
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () => Native.I.openUrl('https://github.com/harukicoder/hsk30'),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 3),
+                            child: Text('hsk30', style: F.s(11.5, c: p.soft).copyWith(decoration: TextDecoration.underline, decorationColor: p.soft)),
+                          ),
+                        ),
                       ),
                     ),
                     TextSpan(text: cred[1]),

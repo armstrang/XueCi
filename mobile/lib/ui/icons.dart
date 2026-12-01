@@ -3,19 +3,21 @@ library;
 
 import 'package:flutter/widgets.dart';
 
+final _svgTokRe = RegExp(
+  r'([MmLlHhVvCcSsQqTtAaZz])|(-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)',
+);
+final _svgAlphaRe = RegExp(r'^[A-Za-z]$');
+
 /// SVG path data → a Flutter Path (M L H V C S Q T A Z, absolute and relative)
 Path svgPath(String d) {
   final p = Path();
-  final re = RegExp(
-    r'([MmLlHhVvCcSsQqTtAaZz])|(-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)',
-  );
-  final toks = re.allMatches(d).map((m) => m.group(0)!).toList();
+  final toks = _svgTokRe.allMatches(d).map((m) => m.group(0)!).toList();
   var i = 0;
   var cmd = '';
   double x = 0, y = 0, sx = 0, sy = 0; // current point, subpath start
   double? cx2, cy2; // last control point (for S/T)
   String last = '';
-  bool isNum(String t) => !RegExp(r'^[A-Za-z]$').hasMatch(t);
+  bool isNum(String t) => !_svgAlphaRe.hasMatch(t);
   double n() => double.parse(toks[i++]);
   bool flag() {
     // flags may be written without separators ("0 1 1" or "011"); our data always separates them
@@ -291,12 +293,29 @@ class I {
     circles: [(12, 12, 3)],
   );
   static const back = Ic(stroke: ['M15 5l-7 7 7 7'], width: 2.4);
+  static const chevRight = Ic(stroke: ['M9 5l7 7-7 7'], width: 2.4);
   static const chev = Ic(stroke: ['m6 9 6 6 6-6'], width: 2.4);
   static const check = Ic(stroke: ['m5 12.5 4.5 4.5L19 7.5'], width: 2.6);
   static const play = Ic(
     fill: [
       'M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z',
     ],
+  );
+  static const pause = Ic(
+    fill: ['M6.5 5h3.5v14H6.5z', 'M14 5h3.5v14H14z'],
+  );
+  static const replay = Ic(
+    stroke: ['M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 8.8', 'M4.5 4.5v4.3h4.3'],
+    width: 2.2,
+  );
+  static const send = Ic(
+    stroke: ['M20.5 3.5 10.5 13.5', 'M20.5 3.5 14 20.5l-3.5-7-7-3.5z'],
+    width: 2.0,
+  );
+  static const speed = Ic(
+    stroke: ['M4 16a8 8 0 1 1 16 0', 'M12 16l4-5'],
+    dots: [(12, 16, 1.3)],
+    width: 2.0,
   );
   static const share = Ic(
     stroke: [

@@ -59,6 +59,12 @@ class XueciWidget : AppWidgetProvider() {
                 return v
             }
             v.setTextViewText(R.id.w_realm, o.optString("r", "凡人"))
+            val col = o.optString("c", "")
+            if (col.startsWith("#")) {
+                runCatching { android.graphics.Color.parseColor(col) }.getOrNull()?.let {
+                    v.setTextColor(R.id.w_realm, it)
+                }
+            }
             v.setTextViewText(R.id.w_py, o.optString("py", ""))
             v.setTextViewText(R.id.w_mean, o.optString("m", ""))
             v.setTextViewText(R.id.w_stage, o.optString("s", ""))

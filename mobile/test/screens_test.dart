@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart' show Icons;
 import 'dart:math' as math;
 // The screens drawn with the real fonts and data, at phone sizes, in each theme: screenshots for review
 // (test/goldens/*.png, written with --update-goldens) and a check that nothing overflows.
@@ -357,7 +356,7 @@ void runs() {
       };
       await t.tap(find.text('Bicara'));
       await t.pump(const Duration(milliseconds: 400));
-      await t.tap(find.byIcon(Icons.send_outlined));
+      await t.tap(find.text(app.t.talkSend));
       await t.pump(const Duration(milliseconds: 400));
     }
 

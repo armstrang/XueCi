@@ -6,6 +6,9 @@ library;
 import 'dart:convert';
 import 'dart:math';
 
+import 'nlu.dart';
+import 'sound.g.dart';
+
 class TalkModel {
   final List<String> labels;
   final List<double> bias, scale;
@@ -32,13 +35,19 @@ class TalkModel {
       }
       w[g] = flat;
     });
-    final a = foldFrom.runes.toList(), b = foldTo.runes.toList();
+    final Map<int, int> foldMap;
+    if (foldFrom == soundFrom && foldTo == soundTo) {
+      foldMap = TalkNlu.foldMap;
+    } else {
+      final a = foldFrom.runes.toList(), b = foldTo.runes.toList();
+      foldMap = {for (var i = 0; i < a.length; i++) a[i]: b[i]};
+    }
     return TalkModel._(
       [for (final l in m['labels'] as List) l as String],
       [for (final x in m['bias'] as List) (x as num).toDouble()],
       [for (final x in m['scale'] as List) (x as num).toDouble()],
       w,
-      {for (var i = 0; i < a.length; i++) a[i]: b[i]},
+      foldMap,
       {
         for (final e in ((m['stack'] ?? <String, dynamic>{}) as Map<String, dynamic>).entries)
           e.key: [for (final x in e.value as List) (x as num).toDouble()]
@@ -48,11 +57,19 @@ class TalkModel {
     );
   }
 
-  static final _keep = RegExp('[一-鿿0-9]');
   static final _scope = RegExp(r'不是不|不会不|不能不|不可能|没有|并非|并无|没法|无法|不能|不会|不再|不确定|会不会|能不能|能否|可不可以|是否|想|考虑|如果|假如|要是|确认|决定|保证|承诺|说|问');
   static final _clauseDelimiters = RegExp(r'[，。！？；：,.!?;:、…\s]+|但是|不过|而是|然而|否则|然后|另外');
 
-  static String _clean(String text) => _keep.allMatches(text).map((m) => m[0]!).join();
+  static String _clean(String text) {
+    final buf = StringBuffer();
+    for (var i = 0; i < text.length; i++) {
+      final cu = text.codeUnitAt(i);
+      if ((cu >= 0x4E00 && cu <= 0x9FFF) || (cu >= 0x30 && cu <= 0x39)) {
+        buf.writeCharCode(cu);
+      }
+    }
+    return buf.toString();
+  }
 
   // Keep this feature extraction in sync with make_talk_model.py.
   static void _addScopeFeatures(Set<String> features, String text) {

@@ -11,8 +11,21 @@ import 'icons.dart';
 import 'splash.dart';
 import 'theme.dart';
 
-class ExamScreen extends StatelessWidget {
+class ExamScreen extends StatefulWidget {
   const ExamScreen({super.key});
+  @override
+  State<ExamScreen> createState() => _ExamScreenState();
+}
+
+class _ExamScreenState extends State<ExamScreen> {
+  final _scroll = ScrollController();
+  int _top = app.scrollTop;
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -20,6 +33,12 @@ class ExamScreen extends StatelessWidget {
     final p = th.p;
     final t = app.t;
     final lm = app.lm;
+    if (_top != app.scrollTop) {
+      _top = app.scrollTop;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (_scroll.hasClients) _scroll.animateTo(0, duration: motion(context, 280), curve: Curves.easeOutCubic);
+      });
+    }
     final bottom = MediaQuery.paddingOf(context).bottom + 10 + 64 + 18;
     // the last written simulation at this level, and the last HSKK mock
     final hsk = [
@@ -30,6 +49,9 @@ class ExamScreen extends StatelessWidget {
     final hk = app.spkLog.mocks;
     final hkLast = hk.isEmpty ? null : '${hk.last[2]}/100';
     final r = lm.realm();
+    final hasBct =
+        (app.lm.bct?.of('a').length ?? 0) >= 70 ||
+        (app.lm.bct?.of('b').length ?? 0) >= 150;
     // the latest results of both mock tests together, newest first
     final recent = <({num at, String name, String score})>[
       for (final m in lm.mocks)
@@ -55,134 +77,135 @@ class ExamScreen extends StatelessWidget {
         style: F.s(15, w: FontWeight.w800, c: p.fg),
       ),
     );
+    final hskCard = _ExamCard(
+      seal: '考',
+      title: t.exHsk,
+      sub: '${t.exHskD} · HSK ${app.level}',
+      foot: hskLast == null ? t.exNone : t.hkLast(hskLast),
+      color: app.bctMode ? p.l(app.level) : th.acc,
+      onTap: () {
+        app.mockMode = true;
+        app.mockPick = 'hsk';
+        app.go('quiz');
+      },
+    );
+    final hskkCard = _ExamCard(
+      seal: '说',
+      title: t.exHskk,
+      sub: '${t.exHskkD} · ${_hkName(app.hkLv)} (${hkBand(app.hkLv)})',
+      foot: hkLast == null ? t.exNone : t.hkLast(hkLast),
+      color: p.warm,
+      onTap: () => app.startHk(app.hkLv.clamp(1, app.hkOpenTo), mock: true),
+    );
+    final bctCard = _ExamCard(
+      seal: '商',
+      title: t.exBct,
+      sub: t.exBctD,
+      foot: _bctLast() ?? t.exNone,
+      color: app.bctMode ? th.acc : p.good,
+      onTap: () {
+        app.mockMode = true;
+        app.mockPick = 'bct';
+        app.mockSec = null;
+        app.go('quiz');
+      },
+    );
+    final practiceCards = app.bctMode && hasBct
+        ? [bctCard, hskCard, hskkCard]
+        : [hskCard, hskkCard, if (hasBct) bctCard];
     return SafeArea(
       bottom: false,
-      child: ListView(
+      child: SingleChildScrollView(
+        controller: _scroll,
         padding: EdgeInsets.fromLTRB(16, 14, 16, bottom),
-        children: [
-          Semantics(
-            header: true,
-            child: Text(
-              t.exTitle,
-              style: F.s(31, w: FontWeight.w800, c: p.fg, ls: -.6),
-            ),
-          ),
-          const SizedBox(height: 18),
-          section(t.exPracticeGroup),
-          const SizedBox(height: 8),
-          Rise(
-            1,
-            child: _ExamCard(
-              seal: '考',
-              title: t.exHsk,
-              sub: '${t.exHskD} · HSK ${app.level}',
-              foot: hskLast == null ? t.exNone : t.hkLast(hskLast),
-              color: th.acc,
-              onTap: () {
-                app.mockMode = true;
-                app.mockPick = 'hsk';
-                app.go('quiz');
-              },
-            ),
-          ),
-          const SizedBox(height: 12),
-          Rise(
-            2,
-            child: _ExamCard(
-              seal: '说',
-              title: t.exHskk,
-              sub: '${t.exHskkD} · ${_hkName(app.hkLv)} (${hkBand(app.hkLv)})',
-              foot: hkLast == null ? t.exNone : t.hkLast(hkLast),
-              color: p.warm,
-              onTap: () =>
-                  app.startHk(app.hkLv.clamp(1, app.hkOpenTo), mock: true),
-            ),
-          ),
-          if ((app.lm.bct?.of('a').length ?? 0) >= 70 ||
-              (app.lm.bct?.of('b').length ?? 0) >= 150) ...[
-            const SizedBox(height: 12),
-            Rise(
-              3,
-              child: _ExamCard(
-                seal: '商',
-                title: t.exBct,
-                sub: t.exBctD,
-                foot: _bctLast() ?? t.exNone,
-                color: p.good,
-                onTap: () {
-                  app.mockMode = true;
-                  app.mockPick = 'bct';
-                  app.mockSec = null;
-                  app.go('quiz');
-                },
-              ),
-            ),
-          ],
-          const SizedBox(height: 18),
-          section(t.exRealmGroup),
-          const SizedBox(height: 8),
-          Rise(
-            4,
-            child: _ExamCard(
-              seal: '境',
-              title: t.exRealm,
-              sub: t.exRealmD,
-              foot: app.rn[r],
-              color: th.rc,
-              onTap: () => app.openRealm?.call(context),
-            ),
-          ),
-          if (recent.isNotEmpty) ...[
-            const SizedBox(height: 22),
-            Text(
-              t.exHist.toUpperCase(),
-              style: F.s(12.5, w: FontWeight.w800, c: p.mute, ls: 1.2),
-            ),
-            const SizedBox(height: 8),
-            Glass(
-              radius: 22,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-              child: Column(
-                children: [
-                  for (var i = 0; i < recent.length && i < 5; i++) ...[
-                    if (i > 0) Divider(height: 1, thickness: 1, color: p.line),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 680),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(
+                    t.exTitle,
+                    style: F.s(31, w: FontWeight.w800, c: p.fg, ls: -.6),
+                  ),
+                ),
+                const SizedBox(height: 18),
+                section(t.exPracticeGroup),
+                const SizedBox(height: 8),
+                for (var i = 0; i < practiceCards.length; i++) ...[
+                  if (i > 0) const SizedBox(height: 12),
+                  Rise(i + 1, child: practiceCards[i]),
+                ],
+                const SizedBox(height: 18),
+                section(t.exRealmGroup),
+                const SizedBox(height: 8),
+                Rise(
+                  4,
+                  child: _ExamCard(
+                    seal: '境',
+                    title: t.exRealm,
+                    sub: t.exRealmD,
+                    foot: app.rn[r],
+                    color: th.rc,
+                    onTap: () => app.openRealm?.call(context),
+                  ),
+                ),
+                if (recent.isNotEmpty) ...[
+                  const SizedBox(height: 22),
+                  Text(
+                    t.exHist.toUpperCase(),
+                    style: F.s(12.5, w: FontWeight.w800, c: p.mute, ls: 1.2),
+                  ),
+                  const SizedBox(height: 8),
+                  Glass(
+                    radius: 22,
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                    child: Column(
+                      children: [
+                        for (var i = 0; i < recent.length && i < 5; i++) ...[
+                          if (i > 0) Divider(height: 1, thickness: 1, color: p.line),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            child: Row(
                               children: [
-                                Text(
-                                  recent[i].name,
-                                  style: F.s(14.5, w: FontWeight.w700, c: p.fg),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        recent[i].name,
+                                        style: F.s(14.5, w: FontWeight.w700, c: p.fg),
+                                      ),
+                                      Text(
+                                        app.dateS(app.tDate(recent[i].at)),
+                                        style: F.s(12.5, c: p.mute),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                                 Text(
-                                  app.dateS(app.tDate(recent[i].at)),
-                                  style: F.s(12.5, c: p.mute),
+                                  recent[i].score,
+                                  style: F.s(
+                                    16,
+                                    w: FontWeight.w800,
+                                    c: p.fg,
+                                    feat: F.tab,
+                                  ),
                                 ),
                               ],
                             ),
                           ),
-                          Text(
-                            recent[i].score,
-                            style: F.s(
-                              16,
-                              w: FontWeight.w800,
-                              c: p.fg,
-                              feat: F.tab,
-                            ),
-                          ),
                         ],
-                      ),
+                      ],
                     ),
-                  ],
+                  ),
                 ],
-              ),
+              ],
             ),
-          ],
-        ],
+          ),
+        ),
       ),
     );
   }
@@ -261,10 +284,7 @@ class _ExamCard extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 6),
-            RotatedBox(
-              quarterTurns: 3,
-              child: Icon2(I.chev, size: 16, color: p.mute, width: 2.2),
-            ),
+            Icon2(I.chevRight, size: 16, color: p.mute, width: 2.2),
           ],
         ),
       ),

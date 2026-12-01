@@ -164,14 +164,50 @@ int charLen(String s) => s.runes.length;
 /// JSON.stringify: numbers as JS writes them (3 not 3.0), no spaces
 String jsJson(Object? v) => json.encode(_jsNums(v));
 
+bool _sameJsVal(Object? a, Object? b) => identical(a, b) || (a is double && b is double && a == b);
+
 Object? _jsNums(Object? v) {
   if (v is double) {
     if (v.isFinite && v == v.truncateToDouble() && v.abs() < 9007199254740992) return v.toInt();
     if (!v.isFinite) return null;
     return v;
   }
-  if (v is List) return v.map(_jsNums).toList();
-  if (v is Map) return v.map((k, x) => MapEntry(k.toString(), _jsNums(x)));
+  if (v is List) {
+    List<Object?>? out;
+    for (var i = 0; i < v.length; i++) {
+      final orig = v[i];
+      final conv = _jsNums(orig);
+      if (out != null) {
+        out.add(conv);
+      } else if (!_sameJsVal(conv, orig)) {
+        out = [for (var j = 0; j < i; j++) v[j], conv];
+      }
+    }
+    return out ?? v;
+  }
+  if (v is Map) {
+    Map<String, Object?>? out;
+    var idx = 0;
+    for (final e in v.entries) {
+      final k = e.key;
+      final ks = k is String ? k : k.toString();
+      final orig = e.value;
+      final conv = _jsNums(orig);
+      if (out != null) {
+        out[ks] = conv;
+      } else if (k is! String || !_sameJsVal(conv, orig)) {
+        out = <String, Object?>{};
+        var j = 0;
+        for (final prev in v.entries) {
+          if (j++ >= idx) break;
+          out[prev.key as String] = prev.value;
+        }
+        out[ks] = conv;
+      }
+      idx++;
+    }
+    return out ?? v;
+  }
   return v;
 }
 

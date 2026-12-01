@@ -6,6 +6,7 @@ import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.AudioManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -15,7 +16,6 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.speech.RecognizerIntent
 import android.speech.tts.TextToSpeech
-import android.speech.tts.UtteranceProgressListener
 import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -33,43 +33,61 @@ import io.flutter.plugin.common.MethodChannel
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
-import java.util.Locale
+import java.util.concurrent.Executors
 
 /**
- * The Flutter app's Android side: the services the WebView app (v1.x) reached through its MMAndroid bridge, on the
- * method channel "xueci/native" — speech, the daily reminder, sharing, the home-screen widget, donations (Donate.kt) —
- * plus the one-time move
- * of v1.x progress (read by a hidden WebView on v1.x's origin, see assets/legacy.html).
+ * The Flutter app's Android side: method channel "xueci/native" — speech ([SpeechEngine]),
+ * speaking recognition ([Listen]), disposable BCT recording ([TalkRecording]), daily reminder,
+ * sharing, home-screen widgets, donations ([Donate]), plus one-time v1.x progress migration.
  */
 class MainActivity : FlutterActivity() {
     private lateinit var channel: MethodChannel
-    private var tts: TextToSpeech? = null
-    @Volatile private var ttsState = "init" // init | ready | missing | unsupported | none
-    private var pendingText: String? = null
-    private var pendingRate = 1f
-    private var utterance = 0
     @Volatile private var ready = false
     private var startedAt = 0L
     private var legacyView: WebView? = null
     private val main = Handler(Looper.getMainLooper())
+    private val widgetIo = Executors.newSingleThreadExecutor()
     private var donate: Donate? = null
     private var listenResult: MethodChannel.Result? = null
     private var micResult: MethodChannel.Result? = null
     private var talkMicResult: MethodChannel.Result? = null
-    private val talkRecording by lazy { TalkRecording(applicationContext) }
-    /** a word the word widget asked to open ("<level>:<hanzi>"), until the app takes it */
     private var widgetWord: String? = null
     private var listenLimit = Listen.LIMIT_MS
     private var listenConversation = false
-    private val listener: Listen by lazy { Listen(this) { ev -> main.post { channel.invokeMethod("listenEv", ev) } } }
 
-    /** Google Play Billing, connected the first time the donation sheet asks */
+    private val speech: SpeechEngine by lazy {
+        SpeechEngine(
+            context = this,
+            onState = { st -> invokeUi("ttsReady", st) },
+            onEvent = { ev -> invokeUi("ttsEv", ev) },
+            onLegacyDone = { invokeUi("ttsDone", null) },
+        )
+    }
+
+    private val talkRecording: TalkRecording by lazy {
+        TalkRecording(
+            context = applicationContext,
+            onEvent = { ev -> invokeUi("talkRecEv", ev) },
+            onDone = { invokeUi("talkAudioDone", null) },
+        )
+    }
+
+    private val listener: Listen by lazy {
+        Listen(this) { ev -> invokeUi("listenEv", ev) }
+    }
+
+    private fun invokeUi(method: String, arg: Any?) {
+        main.post {
+            if (::channel.isInitialized && !isDestroyed) {
+                runCatching { channel.invokeMethod(method, arg) }
+            }
+        }
+    }
+
     private fun don(): Donate = donate ?: Donate(this).also { donate = it }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         startedAt = SystemClock.uptimeMillis()
-        // the system splash is only the app's background (no icon: the opening is drawn by the app), kept until the
-        // first frame is on screen (Native.ready), 2.5 s at most, then it fades into the app's own opening
         installSplashScreen().apply {
             setKeepOnScreenCondition { !ready && SystemClock.uptimeMillis() - startedAt < 2500 }
             setOnExitAnimationListener { v ->
@@ -77,9 +95,12 @@ class MainActivity : FlutterActivity() {
             }
         }
         super.onCreate(savedInstanceState)
+        volumeControlStream = AudioManager.STREAM_MUSIC
         widgetWord = intent?.getStringExtra(XueciWordWidget.EXTRA_WORD)
+        TalkRecording.cleanupStaleCache(applicationContext)
         listener.recover()
-        startTts()
+        listener.probeOnDeviceSupport()
+        speech.start()
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -90,18 +111,36 @@ class MainActivity : FlutterActivity() {
                 "filesDir" -> result.success(filesDir.absolutePath)
                 "legacy" -> readLegacy { result.success(it) }
                 "ready" -> { ready = true; result.success(null) }
-                "ttsStatus" -> result.success(ttsState)
+                "ttsStatus" -> {
+                    val force = call.arguments == true
+                    if (force || speech.state != "ready") speech.refresh(forceRebind = force)
+                    result.success(speech.state)
+                }
+                "ttsVoices" -> result.success(speech.voicesJson())
+                "ttsSetVoice" -> {
+                    speech.setPreferredVoice(call.arguments as? String)
+                    result.success(null)
+                }
                 "speak" -> {
                     val text = call.argument<String>("text") ?: ""
                     val rate = (call.argument<Double>("rate") ?: 0.9).toFloat()
-                    when (ttsState) {
-                        "ready" -> speakNow(text, rate)
-                        "init" -> { pendingText = text; pendingRate = rate }
-                    }
+                    listener.unmuteNow()
+                    talkRecording.pause()
+                    speech.speak(text, rate)
                     result.success(null)
                 }
-                "stopSpeaking" -> { tts?.stop(); result.success(null) }
-                "openTtsSettings" -> { openTtsSettings(); result.success(null) }
+                "speakSegments" -> {
+                    val raw = call.argument<List<*>>("segments") ?: emptyList<Any>()
+                    val segments = raw.mapNotNull { it as? String }
+                    val rate = (call.argument<Double>("rate") ?: 0.9).toFloat()
+                    val pauseMs = (call.argument<Number>("pauseMs")?.toLong() ?: 280L).coerceIn(0L, 1200L)
+                    listener.unmuteNow()
+                    talkRecording.pause()
+                    speech.speakSegments(segments, rate, pauseMs)
+                    result.success(null)
+                }
+                "stopSpeaking" -> { speech.stop(); result.success(null) }
+                "openTtsSettings" -> result.success(openTtsSettings())
                 "setReminder" -> {
                     val o = JSONObject(call.arguments as String)
                     Reminder.save(
@@ -126,7 +165,7 @@ class MainActivity : FlutterActivity() {
                 "setWidget" -> { XueciWidget.save(applicationContext, call.arguments as String); result.success(null) }
                 "setWords" -> {
                     val data = call.arguments as String
-                    Thread { XueciWordWidget.save(applicationContext, data) }.start()
+                    widgetIo.execute { XueciWordWidget.save(applicationContext, data) }
                     result.success(null)
                 }
                 "takeWord" -> { result.success(widgetWord); widgetWord = null }
@@ -141,10 +180,10 @@ class MainActivity : FlutterActivity() {
                     val args = call.arguments as? Map<*, *>
                     listenLimit = ((args?.get("limitMs") ?: call.arguments) as? Number)?.toLong() ?: Listen.LIMIT_MS
                     listenConversation = args?.get("conversation") == true
-                    if (listenConversation) {
-                        pendingText = null
-                        tts?.stop()
-                    }
+                    // Stop any active TTS or BCT recording before opening the speech recognizer.
+                    speech.stop()
+                    talkRecording.stop()
+                    talkRecording.pause()
                     if (micGranted()) {
                         listener.start(listenLimit, listenConversation) { main.post { result.success(it) } }
                     } else {
@@ -153,7 +192,10 @@ class MainActivity : FlutterActivity() {
                         ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), REQ_MIC)
                     }
                 }
-                "talkAudioSupported" -> result.success(listener.canTranscribeRecording())
+                "talkAudioSupported" -> {
+                    listener.probeOnDeviceSupport { ok -> result.success(ok) }
+                }
+                "talkDownloadOnDevice" -> result.success(listener.triggerOnDeviceDownload())
                 "talkRecord" -> {
                     if (micGranted()) recordTalk(result)
                     else if (talkMicResult == null) {
@@ -162,16 +204,28 @@ class MainActivity : FlutterActivity() {
                     } else result.success(null)
                 }
                 "talkRecordStop" -> { talkRecording.stop(); result.success(null) }
-                "talkAudioPlay" -> result.success(talkRecording.play())
+                "talkAudioPlay" -> {
+                    listener.unmuteNow()
+                    speech.stop()
+                    talkRecording.play { ok -> main.post { result.success(ok) } }
+                }
                 "talkAudioPause" -> { talkRecording.pause(); result.success(null) }
                 "talkAudioSeek" -> { talkRecording.seek((call.arguments as? Number)?.toInt() ?: 0); result.success(null) }
                 "talkAudioPosition" -> result.success(talkRecording.position())
                 "talkAudioClear" -> { clearTalkAudio(); result.success(null) }
                 "talkAudioSend" -> {
                     talkRecording.pause()
-                    val audio = runCatching { talkRecording.raw() }.getOrNull()
-                    if (audio == null) result.success(null)
-                    else listener.start(30_000, conversation = true, audio = audio) { result.success(it) }
+                    val recMs = (call.arguments as? Number)?.toLong() ?: 30_000L
+                    talkRecording.rawAsync { audio ->
+                        if (audio == null) {
+                            main.post { result.success(null) }
+                        } else {
+                            val timeout = (recMs * 2L + 15_000L).coerceIn(30_000L, 90_000L)
+                            listener.start(timeout, conversation = true, audio = audio) { ans ->
+                                main.post { result.success(ans) }
+                            }
+                        }
+                    }
                 }
                 "listenStop" -> { listener.stop(); result.success(null) }
                 "openAppSettings" -> {
@@ -189,9 +243,10 @@ class MainActivity : FlutterActivity() {
 
     // ---------------------------------------------------------------- speaking practice
     private fun recordTalk(result: MethodChannel.Result) {
-        pendingText = null
-        tts?.stop()
-        talkRecording.start { result.success(it) }
+        speech.stop()
+        listener.end()
+        listener.unmuteNow()
+        talkRecording.start { out -> main.post { result.success(out) } }
     }
 
     private fun clearTalkAudio() {
@@ -216,8 +271,6 @@ class MainActivity : FlutterActivity() {
     private fun canListen(): Boolean =
         recognizeIntent("").resolveActivity(packageManager) != null
 
-    /** the phone's recognizer in its own window; answers the heard texts as a JSON list, "[]" when nothing was heard,
-     *  "!" when the phone has no recognizer, null when it was closed */
     private fun listen(prompt: String, result: MethodChannel.Result) {
         listenResult?.success(null)
         listenResult = result
@@ -246,11 +299,6 @@ class MainActivity : FlutterActivity() {
     }
 
     // ---------------------------------------------------------------- v1.x progress
-    /**
-     * v1.x kept its progress in the WebView storage of https://appassets.androidplatform.net (IndexedDB and
-     * localStorage). A hidden WebView on that same origin reads it once and hands it over as JSON (key → text).
-     * No WebView data on the phone (a new install): nothing to read, answered at once.
-     */
     @SuppressLint("SetJavaScriptEnabled")
     private fun readLegacy(done: (String?) -> Unit) {
         val data = File(applicationInfo.dataDir, "app_webview")
@@ -291,61 +339,27 @@ class MainActivity : FlutterActivity() {
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
             }
             w.loadUrl("https://$host/assets/legacy.html")
-            main.postDelayed({ answer("!") }, 8000) // failed: the app tries again at the next start
+            main.postDelayed({ answer("!") }, 8000)
         } catch (e: Exception) {
             answer("!")
         }
     }
 
-    // ---------------------------------------------------------------- speech
-    private fun startTts() {
-        tts = TextToSpeech(this) { status ->
-            val t = tts
-            if (status != TextToSpeech.SUCCESS || t == null) {
-                ttsState = "none"
-                return@TextToSpeech
-            }
-            ttsState = when (t.setLanguage(Locale.SIMPLIFIED_CHINESE)) {
-                TextToSpeech.LANG_MISSING_DATA -> "missing"
-                TextToSpeech.LANG_NOT_SUPPORTED -> "unsupported"
-                else -> "ready"
-            }
-            // HSKK needs to know when the current prompt has finished.
-            t.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-                override fun onStart(utteranceId: String?) {}
-                override fun onDone(utteranceId: String?) {
-                    main.post {
-                        if (utteranceId == "xc$utterance") {
-                            if (::channel.isInitialized) channel.invokeMethod("ttsDone", null) // an HSKK text has been read out
-                        }
-                    }
-                }
-                override fun onError(utteranceId: String?) {}
-            })
-            if (ttsState == "ready") {
-                pendingText?.let { speakNow(it, pendingRate) }
-                pendingText = null
-            }
-            main.post { if (::channel.isInitialized) channel.invokeMethod("ttsReady", ttsState) }
-        }
-    }
-
-
-    private fun speakNow(text: String, rate: Float) {
-        val t = tts ?: return
-        t.setSpeechRate(rate)
-        t.speak(text, TextToSpeech.QUEUE_FLUSH, null, "xc" + (++utterance))
-    }
-
-    private fun openTtsSettings() {
-        try {
-            startActivity(Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        } catch (e: ActivityNotFoundException) {
+    private fun openTtsSettings(): Boolean {
+        val intents = listOf(
+            Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA),
+            Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS),
+            Intent(Settings.ACTION_SETTINGS),
+        )
+        for (i in intents) {
             try {
-                startActivity(Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA))
+                startActivity(i)
+                return true
             } catch (_: ActivityNotFoundException) {
             }
         }
+        return false
     }
 
     // ---------------------------------------------------------------- notifications
@@ -355,7 +369,7 @@ class MainActivity : FlutterActivity() {
         return permitted && NotificationManagerCompat.from(this).areNotificationsEnabled()
     }
 
-    private fun notifResult(allowed: Boolean) = channel.invokeMethod("notifResult", allowed)
+    private fun notifResult(allowed: Boolean) = invokeUi("notifResult", allowed)
 
     private fun requestNotifications() {
         if (notificationsAllowed()) {
@@ -376,7 +390,7 @@ class MainActivity : FlutterActivity() {
         if (requestCode == REQ_TALK_MIC) {
             val pending = talkMicResult ?: return
             talkMicResult = null
-            if (micGranted()) recordTalk(pending) else pending.success(null)
+            if (micGranted()) recordTalk(pending) else pending.success(mapOf("denied" to true))
         }
         if (requestCode == REQ_MIC) {
             val r = micResult ?: return
@@ -408,7 +422,6 @@ class MainActivity : FlutterActivity() {
         }
     }
 
-    /** the share card: written to the cache (share/xueci-card.png) and offered through the share sheet */
     private fun shareImage(png: ByteArray?, text: String): Boolean {
         if (png == null) return false
         return try {
@@ -441,31 +454,30 @@ class MainActivity : FlutterActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         val w = intent.getStringExtra(XueciWordWidget.EXTRA_WORD) ?: return
-        if (::channel.isInitialized) channel.invokeMethod("openWord", w) else widgetWord = w
+        if (::channel.isInitialized) invokeUi("openWord", w) else widgetWord = w
     }
 
     override fun onResume() {
         super.onResume()
-        Reminder.schedule(this) // keeps the daily reminder alarm in place (no-op when reminders are off)
+        Reminder.schedule(this)
+        speech.refresh()
+        listener.probeOnDeviceSupport()
     }
 
     override fun onPause() {
-        tts?.stop()
-        listener.end() // never listen in the background
+        speech.stop()
+        listener.end()
+        talkRecording.stop()
+        talkRecording.pause()
         super.onPause()
     }
 
-    override fun onStop() {
-        clearTalkAudio()
-        super.onStop()
-    }
-
     override fun onDestroy() {
-        clearTalkAudio()
+        main.removeCallbacksAndMessages(null)
+        widgetIo.shutdownNow()
+        talkRecording.release()
         listener.release()
-        tts?.stop()
-        tts?.shutdown()
-        tts = null
+        speech.release()
         legacyView?.destroy()
         legacyView = null
         donate?.end()

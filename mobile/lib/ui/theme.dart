@@ -7,25 +7,34 @@ import 'package:flutter/material.dart';
 Color _c(int v) => Color(v);
 Color _w(double a) => Color.fromRGBO(255, 255, 255, a);
 
+class Rad {
+  static const sm = 14.0;
+  static const md = 20.0;
+  static const lg = 24.0;
+  static const xl = 28.0;
+  static const sheet = 32.0;
+  static const pill = 999.0;
+}
+
 class Pal {
+  static const sealRedA = Color(0xFFD9432F);
+  static const sealRedB = Color(0xFFB3261E);
+  static const sealGoldA = Color(0xFF9A6410);
+  static const sealGoldB = Color(0xFF724608);
+  static const sealInk = Color(0xFFFFF4EA);
+
   final Brightness brightness;
   final bool black;
   final Color bg, surface, sunk, line, fg, soft, mute, mark, onAcc;
   final Color bgTop, bgBot;
-  final double glowO;
   final List<Color> lv; // HSK 1–9 (index 0 = HSK 1)
   final List<Color> tone; // tones 1–5
   final Color sRed, sYellow, sGreen, sNone, good, bad, gold;
   final Color elWood, elFire, elEarth, elMetal, elWater;
-  // glass
-  final double gFillTop, gFillA, gFillB, gFillC; // radial highlight, then the 135° gradient stops
-  final double gSolidTop, gSolid;
-  final Color gHead, gBar, gEdge;
-  final double f0, f1, r0, r1, r2, card;
+  final Color gEdge;
   final Color warm;
-  final Color cardC; // the content cards' colour (One UI): the glass fills are this colour at gFill* / gSolid
+  final Color cardC; // the content cards' colour (One UI)
   final List<BoxShadow> drop;
-  final double insetTop; // the bright line inside the top edge
   // the glass material (Galaxy-style milky glass + Liquid Glass rims): panels on the background, elements inside a
   // panel, floating frosted layers; each with a soft white glow inside its edge and a bright rim
   final Color glassA, glassB; // panel fill, top-left → bottom-right
@@ -53,7 +62,6 @@ class Pal {
     required this.onAcc,
     required this.bgTop,
     required this.bgBot,
-    required this.glowO,
     required this.lv,
     required this.tone,
     required this.sRed,
@@ -68,25 +76,10 @@ class Pal {
     required this.elEarth,
     required this.elMetal,
     required this.elWater,
-    required this.gFillTop,
-    required this.gFillA,
-    required this.gFillB,
-    required this.gFillC,
-    required this.gSolidTop,
-    required this.gSolid,
-    required this.gHead,
-    required this.gBar,
     required this.gEdge,
-    required this.f0,
-    required this.f1,
-    required this.r0,
-    required this.r1,
-    required this.r2,
-    required this.card,
     required this.warm,
     required this.cardC,
     required this.drop,
-    required this.insetTop,
     required this.glassA,
     required this.glassB,
     required this.innerA,
@@ -103,6 +96,7 @@ class Pal {
   });
 
   bool get dark => brightness == Brightness.dark;
+  Color get bctAccent => gold;
 
   /// the colour of an HSK level (1–9)
   Color l(int level) => lv[(level.clamp(1, 9)) - 1];
@@ -151,7 +145,6 @@ class Pal {
     onAcc: _c(0xffffffff),
     bgTop: _c(0xfff6eee7),
     bgBot: _c(0xffe8e4f3),
-    glowO: .30,
     lv: [
       _c(0xff236a3a), _c(0xff0c6b74), _c(0xff1c6ea5), _c(0xff3c4fb8), _c(0xff7a46b8), _c(0xffa3386f), //
       _c(0xff8c600c), _c(0xffb23a2a), _c(0xff3d4766),
@@ -169,28 +162,13 @@ class Pal {
     elEarth: _c(0xff7e5c16),
     elMetal: _c(0xff4f5866),
     elWater: _c(0xff1f5c9c),
-    gFillTop: .55,
-    gFillA: .86,
-    gFillB: .76,
-    gFillC: .80,
-    gSolidTop: .5,
-    gSolid: .84,
-    gHead: const Color.fromRGBO(248, 249, 251, .74),
-    gBar: _w(.58),
     gEdge: _w(.45),
-    f0: .90,
-    f1: .80,
-    r0: .98,
-    r1: .22,
-    r2: .75,
-    card: .96,
     warm: const Color.fromRGBO(255, 190, 140, .26),
     cardC: const Color(0xffffffff),
     drop: const [
       BoxShadow(color: Color.fromRGBO(60, 40, 90, .20), offset: Offset(0, 18), blurRadius: 40, spreadRadius: -14),
       BoxShadow(color: Color.fromRGBO(60, 40, 90, .06), offset: Offset(0, 2), blurRadius: 6, spreadRadius: -2),
     ],
-    insetTop: .95,
     glassA: _w(.28),
     glassB: _w(.14),
     innerA: _w(.38),
@@ -215,13 +193,12 @@ class Pal {
     sunk: _c(0xff353840),
     line: _c(0xff3a3e46),
     fg: _c(0xffeceef2),
-    soft: _c(0xffd6dae0),
-    mute: _c(0xffc6cad2),
+    soft: _c(0xffcfd4dc),
+    mute: _c(0xffaeb5c0),
     mark: _c(0xff5a4515),
     onAcc: _c(0xff0f1218),
     bgTop: _c(0xff0f1118),
     bgBot: _c(0xff0b0c11),
-    glowO: .32,
     lv: [
       _c(0xff85d7a0), _c(0xff74d0d6), _c(0xff83c5ed), _c(0xffa4b1f6), _c(0xffc9a9f2), _c(0xffef9ec7), //
       _c(0xffebc770), _c(0xffffa08c), _c(0xffb4bfe1),
@@ -239,31 +216,16 @@ class Pal {
     elEarth: _c(0xffe2b75a),
     elMetal: _c(0xffc3cad6),
     elWater: _c(0xff74b0f4),
-    gFillTop: .10,
-    gFillA: .86,
-    gFillB: .80,
-    gFillC: .84,
-    gSolidTop: .08,
-    gSolid: .88,
-    gHead: const Color.fromRGBO(38, 41, 48, .76),
-    gBar: const Color.fromRGBO(52, 55, 63, .56),
     gEdge: _w(.07),
-    f0: .88,
-    f1: .82,
-    r0: .4,
-    r1: .05,
-    r2: .2,
-    card: .06,
     warm: _c(0xffebc277).withValues(alpha: .12),
     cardC: const Color(0xff2a2d35),
     drop: const [
       BoxShadow(color: Color.fromRGBO(0, 0, 0, .55), offset: Offset(0, 20), blurRadius: 44, spreadRadius: -16),
     ],
-    insetTop: .18,
-    glassA: _w(.065),
-    glassB: _w(.03),
-    innerA: _w(.035),
-    innerB: _w(.01),
+    glassA: _w(.075),
+    glassB: _w(.035),
+    innerA: _w(.06),
+    innerB: _w(.025),
     frostC: const Color.fromRGBO(14, 16, 22, .38),
     glowIn: .09,
     rimHi: .5,
@@ -285,13 +247,12 @@ class Pal {
     sunk: _c(0xff1a1a1d),
     line: _c(0xff26262a),
     fg: _c(0xfff4f4f6),
-    soft: _c(0xffc4c4cb),
-    mute: _c(0xffbdbdc4),
+    soft: _c(0xffc2c5ce),
+    mute: _c(0xffa6abb5),
     mark: _c(0xff4a3a10),
     onAcc: _c(0xff000000),
     bgTop: _c(0xff050608),
     bgBot: _c(0xff030304),
-    glowO: .34,
     lv: darkP.lv,
     tone: darkP.tone,
     sRed: darkP.sRed,
@@ -306,31 +267,16 @@ class Pal {
     elEarth: darkP.elEarth,
     elMetal: darkP.elMetal,
     elWater: darkP.elWater,
-    gFillTop: .08,
-    gFillA: .92,
-    gFillB: .88,
-    gFillC: .90,
-    gSolidTop: .06,
-    gSolid: .92,
-    gHead: const Color.fromRGBO(0, 0, 0, .6),
-    gBar: const Color.fromRGBO(30, 30, 33, .62),
     gEdge: _w(.06),
-    f0: .94,
-    f1: .90,
-    r0: .34,
-    r1: .04,
-    r2: .16,
-    card: .06,
     warm: _c(0xffebc277).withValues(alpha: .10),
     cardC: const Color(0xff141417),
     drop: const [
       BoxShadow(color: Color.fromRGBO(0, 0, 0, .9), offset: Offset(0, 20), blurRadius: 40, spreadRadius: -18),
     ],
-    insetTop: .14,
     glassA: _w(.085),
     glassB: _w(.035),
-    innerA: _w(.05),
-    innerB: _w(.015),
+    innerA: _w(.06),
+    innerB: _w(.02),
     frostC: const Color.fromRGBO(6, 7, 10, .42),
     glowIn: .09,
     rimHi: .45,
@@ -362,7 +308,7 @@ class F {
     List<FontFeature>? feat,
   }) => TextStyle(
     fontFamily: family,
-    fontFamilyFallback: family == ui ? fallback : const ['NotoSansSC', 'Jakarta'],
+    fontFamilyFallback: family == ui ? fallback : const ['NotoSansSC', 'NotoSansThai', 'Jakarta'],
     fontSize: size,
     fontWeight: w,
     color: c,

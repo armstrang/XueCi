@@ -481,7 +481,7 @@ class TestBtns extends StatelessWidget {
                   wide: true,
                   lead: Padding(
                     padding: const EdgeInsets.only(right: 10),
-                    child: Text('试炼稳固', style: F.s(15, w: FontWeight.w900, family: F.hz, c: p.onAcc)),
+                    child: Text('试炼稳固', style: F.s(15, w: FontWeight.w900, family: F.hz, c: p.dark ? p.fg : p.onAcc)),
                   ),
                   semantics: '试炼稳固 ${t.stabGo}',
                   onTap: () => act(stabRun),
@@ -548,7 +548,9 @@ class BtButton extends StatelessWidget {
   const BtButton({super.key, required this.hz, required this.label, required this.lc, required this.acc, this.onTap});
   @override
   Widget build(BuildContext context) {
-    final p = Th.pal(context);
+    final p = Th.themePal(context);
+    final endC = Color.lerp(lc, p.gold, .7)!;
+    final fg = Pal.on(Color.lerp(acc, endC, .5)!);
     return Opacity(
       opacity: onTap == null ? .45 : 1,
       child: Press(
@@ -562,17 +564,17 @@ class BtButton extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [acc, Color.lerp(lc, p.gold, .7)!],
+              colors: [acc, endC],
             ),
             boxShadow: sh([BoxShadow(color: p.gold.withValues(alpha: .4), offset: const Offset(0, 10), blurRadius: 22, spreadRadius: -10)]),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(hz, style: F.s(17, w: FontWeight.w900, family: F.hz, c: p.onAcc, ls: 1)),
+              Text(hz, style: F.s(17, w: FontWeight.w900, family: F.hz, c: fg, ls: 1)),
               const SizedBox(width: 10),
               Flexible(
-                child: Text(label, textAlign: TextAlign.center, style: F.s(15, w: FontWeight.w800, c: p.onAcc)),
+                child: Text(label, textAlign: TextAlign.center, style: F.s(15, w: FontWeight.w800, c: fg)),
               ),
             ],
           ),

@@ -68,7 +68,15 @@ BctRankInfo bctRankInfo(BProg bp, BctBank? bank, List<List<dynamic>> mocks) {
   bool passed(String book, double cut) {
     final lv = bctLevel(book);
     for (final m in mocks) {
-      if (m.length > 3 && m[1] == lv && (m[3] as num) > 0 && (m[2] as num) / (m[3] as num) >= cut) return true;
+      if (m.length <= 3 || m[1] != lv) continue;
+      final isShort = m.length > 6 && m[6] == 1;
+      if (isShort) continue;
+      final parts = m.length > 4 && m[4] is List ? (m[4] as List) : null;
+      final nonNullParts = parts == null ? 0 : parts.where((x) => x != null).length;
+      if (nonNullParts == 1) continue;
+      final maxScore = (m[3] as num).toDouble();
+      if (maxScore <= 0) continue;
+      if ((m[2] as num).toDouble() / maxScore >= cut) return true;
     }
     return false;
   }

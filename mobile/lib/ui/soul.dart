@@ -116,31 +116,32 @@ class WheelPainter extends CustomPainter {
         ..close();
     }
 
+    final fillPaint = Paint();
+    final strokePaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeJoin = StrokeJoin.round;
     for (var i = 0; i < 5; i++) {
       final e = elWheel[i];
       final ec = elColor(p, e.$1);
       final v = s[e.$3] as num?;
       final a0 = -90 + i * 72 + gap, mid = a0 + span / 2;
       final trk = sector(a0, a0 + span);
-      canvas.drawPath(trk, Paint()..color = ec.withValues(alpha: .13));
+      fillPaint.color = ec.withValues(alpha: .13);
+      canvas.drawPath(trk, fillPaint);
       if (v == null) {
-        final dash = Paint()
+        strokePaint
           ..color = ec.withValues(alpha: .45)
-          ..style = PaintingStyle.stroke
           ..strokeWidth = 1;
-        _dashPath(canvas, trk, dash, 3, 3);
+        _dashPath(canvas, trk, strokePaint, 3, 3);
       }
       if (v != null && v > 0) {
         final val = sector(a0, a0 + span * math.max(.03, v / 100));
-        canvas.drawPath(val, Paint()..color = ec.withValues(alpha: .82));
-        canvas.drawPath(
-          val,
-          Paint()
-            ..color = ec
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 1.2
-            ..strokeJoin = StrokeJoin.round,
-        );
+        fillPaint.color = ec.withValues(alpha: .82);
+        canvas.drawPath(val, fillPaint);
+        strokePaint
+          ..color = ec
+          ..strokeWidth = 1.2;
+        canvas.drawPath(val, strokePaint);
       }
       final at = pt(mid, r);
       final txt = v == null ? '–' : '$v';
@@ -162,6 +163,8 @@ class WheelPainter extends CustomPainter {
       final o = at - Offset(fill.width / 2, fill.height / 2);
       outline.paint(canvas, o);
       fill.paint(canvas, o);
+      outline.dispose();
+      fill.dispose();
     }
     for (var i = 0; i < 5; i++) {
       final e = elWheel[i];
@@ -169,15 +172,15 @@ class WheelPainter extends CustomPainter {
       final at = pt(-90.0 + i * 72, r);
       final weak = e.$3 == lo, strong = e.$3 == hi;
       final fillC = strong ? ec : (weak ? Color.alphaBlend(ec.withValues(alpha: .14), p.surface) : p.bg.withValues(alpha: .8));
-      canvas.drawCircle(at, gr, Paint()..color = fillC);
-      final stroke = Paint()
+      fillPaint.color = fillC;
+      canvas.drawCircle(at, gr, fillPaint);
+      strokePaint
         ..color = ec
-        ..style = PaintingStyle.stroke
         ..strokeWidth = weak ? 2.2 : 1.5;
       if (weak) {
-        _dashPath(canvas, Path()..addOval(Rect.fromCircle(center: at, radius: gr)), stroke, 3, 2.5);
+        _dashPath(canvas, Path()..addOval(Rect.fromCircle(center: at, radius: gr)), strokePaint, 3, 2.5);
       } else {
-        canvas.drawCircle(at, gr, stroke);
+        canvas.drawCircle(at, gr, strokePaint);
       }
       final tp = TextPainter(
         text: TextSpan(
@@ -187,6 +190,7 @@ class WheelPainter extends CustomPainter {
         textDirection: TextDirection.ltr,
       )..layout();
       tp.paint(canvas, at - Offset(tp.width / 2, tp.height / 2));
+      tp.dispose();
     }
   }
 
@@ -239,6 +243,8 @@ class _SoulOrbState extends State<SoulOrb> with SingleTickerProviderStateMixin {
   final repaint = ValueNotifier<int>(0);
   List<_Node> nodes = [];
   late Float32List x, y, z, px, py, pz;
+  Float32List alphaBuf = Float32List(0);
+  Float32List edgeBuf = Float32List(0);
   Int32List edges = Int32List(0);
   double rot = 0, tilt = .38, vel = base, flash = 0;
   double? last;
@@ -246,9 +252,6 @@ class _SoulOrbState extends State<SoulOrb> with SingleTickerProviderStateMixin {
   bool dragging = false, moved = false;
   double vx = 0, lt = 0;
   double time = 0;
-  List<Offset>? bolt;
-  double boltUntil = 0;
-  final rnd = math.Random();
   bool low = false;
   int built = -1;
 
@@ -274,6 +277,7 @@ class _SoulOrbState extends State<SoulOrb> with SingleTickerProviderStateMixin {
     px = Float32List(n);
     py = Float32List(n);
     pz = Float32List(n);
+    alphaBuf = Float32List(n);
     nodes = [];
     for (var i = 0; i < n; i++) {
       final (d, e) = keep[i];
@@ -317,6 +321,7 @@ class _SoulOrbState extends State<SoulOrb> with SingleTickerProviderStateMixin {
       }
     }
     edges = Int32List.fromList(e);
+    edgeBuf = Float32List(edges.length * 2);
     flash = nodes.any((q) => q.flash) ? 1 : 0;
     vel = base;
   }
@@ -363,7 +368,6 @@ class _SoulOrbState extends State<SoulOrb> with SingleTickerProviderStateMixin {
     }
     if (flash > 0) flash = math.max(0, flash - dt / 900);
     time = t;
-    _bolt();
     repaint.value++;
     if (!(dragging || calm > 0 || vel.abs() > 2e-6 || flash > 0)) {
       _ticker.stop();
@@ -372,27 +376,10 @@ class _SoulOrbState extends State<SoulOrb> with SingleTickerProviderStateMixin {
   }
 
   Size _size = Size.zero;
-  void _bolt() {
-    if (widget.realm != 6 || _size.isEmpty) return;
-    final cx = _size.width / 2, cy = _size.height / 2, r = _size.width * .44;
-    if (bolt == null && rnd.nextDouble() < .006) {
-      final a = rnd.nextDouble() * 6.28;
-      var bx = cx + math.cos(a) * r * .95, by = cy + math.sin(a) * r * .95;
-      final pts = <Offset>[];
-      for (var k = 0; k < 7; k++) {
-        pts.add(Offset(bx, by));
-        bx += (cx - bx) * .18 + (rnd.nextDouble() - .5) * r * .18;
-        by += (cy - by) * .18 + (rnd.nextDouble() - .5) * r * .18;
-      }
-      bolt = pts;
-      boltUntil = time + 240;
-    }
-    if (bolt != null && time > boltUntil) bolt = null;
-  }
 
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
     if (built != widget.realm * 2 + (th.low ? 1 : 0)) {
       built = widget.realm * 2 + (th.low ? 1 : 0);
       _build(th.low);
@@ -438,9 +425,11 @@ class _SoulOrbState extends State<SoulOrb> with SingleTickerProviderStateMixin {
             var bd = 16.0 * 16;
             for (var i = 0; i < nodes.length; i++) {
               if (pz[i] < 0) continue;
-              final q = math.pow(px[i] - e.localPosition.dx, 2) + math.pow(py[i] - e.localPosition.dy, 2);
+              final dx = px[i] - e.localPosition.dx;
+              final dy = py[i] - e.localPosition.dy;
+              final q = dx * dx + dy * dy;
               if (q < bd) {
-                bd = q.toDouble();
+                bd = q;
                 best = i;
               }
             }
@@ -470,13 +459,22 @@ class _OrbPainter extends CustomPainter {
   _OrbPainter(this.s, this.p, this.acc, this.realm, this.stage) : super(repaint: s.repaint);
 
   static const ab = [.14, .3, .5, .72, .95];
+  static final _edgePaint = Paint()..strokeWidth = .7;
+  static final _nodePaint = Paint();
+  static final _flashPaint = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 1;
+  static final _ringPaint = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 1.6;
+  static final _corePaint = Paint();
 
   @override
   void paint(Canvas c, Size size) {
     final w = size.width, cx = w / 2, cy = size.height / 2, r = w * .44;
     final ca = math.cos(s.rot), sa = math.sin(s.rot), ct = math.cos(s.tilt), st = math.sin(s.tilt);
     final n = s.nodes.length;
-    final alpha = Float32List(n);
+    final alpha = s.alphaBuf;
     for (var i = 0; i < n; i++) {
       final x = s.x[i] * ca + s.z[i] * sa, z1 = -s.x[i] * sa + s.z[i] * ca;
       final y = s.y[i] * ct - z1 * st, z = s.y[i] * st + z1 * ct;
@@ -494,54 +492,36 @@ class _OrbPainter extends CustomPainter {
     _core(c, cx, cy, r);
     _half(c, true, alpha);
     if (s.flash > 0) {
-      final pn = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1;
       for (var i = 0; i < n; i++) {
         if (!s.nodes[i].flash || s.pz[i] < 0) continue;
-        pn.color = p.l(s.nodes[i].l).withValues(alpha: .6 * s.flash);
-        c.drawCircle(Offset(s.px[i], s.py[i]), 3 + 5 * (1 - s.flash), pn);
+        _flashPaint.color = p.l(s.nodes[i].l).withValues(alpha: .6 * s.flash);
+        c.drawCircle(Offset(s.px[i], s.py[i]), 3 + 5 * (1 - s.flash), _flashPaint);
       }
-    }
-    final b = s.bolt;
-    if (realm == 6 && b != null) {
-      c.drawPoints(
-        ui.PointMode.polygon,
-        b,
-        Paint()
-          ..color = const Color.fromRGBO(205, 190, 255, .85)
-          ..strokeWidth = 1.6
-          ..strokeCap = StrokeCap.round,
-      );
     }
   }
 
   void _half(Canvas c, bool front, Float32List alpha) {
     final e = s.edges;
-    final pts = <Offset>[];
+    final buf = s.edgeBuf;
+    var out = 0;
     for (var k = 0; k < e.length; k += 2) {
       final i = e[k], j = e[k + 1];
       if ((s.pz[i] + s.pz[j] >= 0) != front) continue;
-      pts
-        ..add(Offset(s.px[i], s.py[i]))
-        ..add(Offset(s.px[j], s.py[j]));
+      buf[out++] = s.px[i];
+      buf[out++] = s.py[i];
+      buf[out++] = s.px[j];
+      buf[out++] = s.py[j];
     }
-    if (pts.isNotEmpty) {
-      c.drawPoints(
-        ui.PointMode.lines,
-        pts,
-        Paint()
-          ..color = p.fg.withValues(alpha: front ? (p.dark ? .16 : .12) : (p.dark ? .07 : .05))
-          ..strokeWidth = .7,
-      );
+    if (out > 0) {
+      _edgePaint.color = p.fg.withValues(alpha: front ? (p.dark ? .16 : .12) : (p.dark ? .07 : .05));
+      c.drawRawPoints(ui.PointMode.lines, Float32List.sublistView(buf, 0, out), _edgePaint);
     }
-    final pn = Paint();
     for (var i = 0; i < s.nodes.length; i++) {
       if ((s.pz[i] >= 0) != front) continue;
       final dep = (s.pz[i] + 1) / 2;
       final rr = (.9 + 1.9 * s.nodes[i].s) * (.7 + .5 * dep);
-      pn.color = p.l(s.nodes[i].l).withValues(alpha: alpha[i]);
-      c.drawCircle(Offset(s.px[i], s.py[i]), rr, pn);
+      _nodePaint.color = p.l(s.nodes[i].l).withValues(alpha: alpha[i]);
+      c.drawCircle(Offset(s.px[i], s.py[i]), rr, _nodePaint);
     }
   }
 
@@ -550,12 +530,10 @@ class _OrbPainter extends CustomPainter {
     final o = Offset(cx, cy);
     final time = s.time;
     void glow(double r0, double r1, Color col, double a) {
-      c.drawCircle(
-        o,
-        r1,
-        Paint()
-          ..shader = ui.Gradient.radial(o, r1, [col.withValues(alpha: a), col.withValues(alpha: 0)], [r0 / r1, 1]),
-      );
+      _corePaint
+        ..shader = ui.Gradient.radial(o, r1, [col.withValues(alpha: a), col.withValues(alpha: 0)], [r0 / r1, 1])
+        ..color = Colors.white;
+      c.drawCircle(o, r1, _corePaint);
     }
 
     if (realm == 0) {
@@ -563,6 +541,10 @@ class _OrbPainter extends CustomPainter {
       return;
     }
     if (realm >= 5) glow(r * .2, r * 1.35, acc, .22);
+    // Calm breathing indigo-gold halo for realm 6 (no lightning)
+    if (realm == 6) {
+      glow(r * .36, r * 1.15, const Color(0xFFB3A0FF), .13 + .05 * math.sin(time / 1100));
+    }
     if (realm >= 7) {
       final nr = 12 + 4 * (realm - 7);
       c.save();
@@ -580,44 +562,47 @@ class _OrbPainter extends CustomPainter {
           ..lineTo(rt(0, 2).dx, rt(0, 2).dy)
           ..close();
       }
-      c.drawPath(path, Paint()..color = realm >= 10 ? const Color.fromRGBO(255, 236, 170, .3) : const Color.fromRGBO(255, 240, 190, .22));
+      _corePaint
+        ..shader = null
+        ..color = realm >= 10 ? const Color.fromRGBO(255, 236, 170, .3) : const Color.fromRGBO(255, 240, 190, .22);
+      c.drawPath(path, _corePaint);
       c.restore();
     }
     glow(0, r * .55 * k, realm >= 3 ? const Color(0xFFFFD76A) : acc, .55);
     if (realm >= 2) {
-      c.drawOval(
-        Rect.fromCenter(center: Offset(cx, cy + r * .32), width: r * .84 * k, height: r * .18 * k),
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.6
-          ..color = realm >= 3 ? const Color.fromRGBO(214, 170, 70, .75) : acc.withValues(alpha: .6),
-      );
+      _ringPaint.color = realm >= 3 ? const Color.fromRGBO(214, 170, 70, .75) : acc.withValues(alpha: .6);
+      c.drawOval(Rect.fromCenter(center: Offset(cx, cy + r * .32), width: r * .84 * k, height: r * .18 * k), _ringPaint);
     }
     if (realm >= 3) {
       final pulse = realm >= 4 ? 1 + .05 * math.sin(time / 500) : 1.0;
       final rr = r * .16 * k * pulse;
-      c.drawCircle(
-        o,
-        rr,
-        Paint()
-          ..shader = ui.Gradient.radial(
-            Offset(cx - rr * .3, cy - rr * .3),
-            rr,
-            const [Color(0xFFFFF3C4), Color(0xFFFFD76A), Color(0xFFC9922B)],
-            const [.1, .45, 1],
-            TileMode.clamp,
-            null,
-            o,
-            rr * .1,
-          ),
-      );
+      _corePaint
+        ..shader = ui.Gradient.radial(
+          Offset(cx - rr * .3, cy - rr * .3),
+          rr,
+          const [Color(0xFFFFF3C4), Color(0xFFFFD76A), Color(0xFFC9922B)],
+          const [.1, .45, 1],
+          TileMode.clamp,
+          null,
+          o,
+          rr * .1,
+        )
+        ..color = Colors.white;
+      c.drawCircle(o, rr, _corePaint);
     }
-    if (realm >= 4) c.drawCircle(o, r * .055 * k, Paint()..color = const Color.fromRGBO(255, 255, 255, .9));
+    if (realm >= 4) {
+      _corePaint
+        ..shader = null
+        ..color = const Color.fromRGBO(255, 255, 255, .9);
+      c.drawCircle(o, r * .055 * k, _corePaint);
+    }
     if (realm == 1 || realm == 2) {
-      final pn = Paint()..color = acc.withValues(alpha: .8);
+      _corePaint
+        ..shader = null
+        ..color = acc.withValues(alpha: .8);
       for (var i = 0; i < 3; i++) {
         final a = time / 1400 + i * 2.1, rr = r * (.3 + .06 * i);
-        c.drawCircle(Offset(cx + math.cos(a) * rr, cy + math.sin(a) * rr * .45), 2.2, pn);
+        c.drawCircle(Offset(cx + math.cos(a) * rr, cy + math.sin(a) * rr * .45), 2.2, _corePaint);
       }
     }
   }
@@ -634,13 +619,13 @@ class SoulScreen extends StatefulWidget {
 }
 
 class _SoulScreenState extends State<SoulScreen> {
-  Word? picked;
-  bool pickedAny = false;
+  final _picked = ValueNotifier<Word?>(null);
   final _scroll = ScrollController();
   int _top = app.scrollTop;
 
   @override
   void dispose() {
+    _picked.dispose();
     _scroll.dispose();
     super.dispose();
   }
@@ -653,7 +638,7 @@ class _SoulScreenState extends State<SoulScreen> {
     final lm = app.lm;
     if (_top != app.scrollTop) {
       _top = app.scrollTop;
-      if (_scroll.hasClients) _scroll.animateTo(0, duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+      if (_scroll.hasClients) _scroll.animateTo(0, duration: motion(context, 300), curve: Curves.easeOut);
     }
     final r = lm.realm();
     final st = app.memo('stage', () => lm.stage());
@@ -747,28 +732,6 @@ class _SoulScreenState extends State<SoulScreen> {
     final p = Th.pal(context);
     final t = app.t;
     final lc = rcol(context, r);
-    final d = picked;
-    Widget pick;
-    if (d != null) {
-      pick = Wrap(
-        alignment: WrapAlignment.center,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: 6,
-        runSpacing: 2,
-        children: [
-          Hz(d, size: 18, weight: FontWeight.w900, family: F.hz),
-          Py(d, size: 13),
-          Text('· ${app.m1(d)} ·', style: F.s(13, c: p.soft)),
-          LevelLine(d),
-        ],
-      );
-    } else {
-      pick = Text(
-        (s['words'] as num) > 0 ? t.orbHint : t.orbEmpty,
-        textAlign: TextAlign.center,
-        style: F.s(13, c: p.soft, h: 1.5),
-      );
-    }
     return Column(
       children: [
         Center(
@@ -804,7 +767,7 @@ class _SoulScreenState extends State<SoulScreen> {
                           child: SoulOrb(
                             realm: r,
                             stage: stage,
-                            onPick: (w) => setState(() => picked = w),
+                            onPick: (w) => _picked.value = w,
                           ),
                         ),
                       ),
@@ -817,9 +780,32 @@ class _SoulScreenState extends State<SoulScreen> {
         ),
         RealmHead(r, big: true),
         const PatronBadge(),
-        Semantics(
-          liveRegion: true,
-          child: Padding(padding: const EdgeInsets.only(top: 4), child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 20), child: pick)),
+        ValueListenableBuilder<Word?>(
+          valueListenable: _picked,
+          builder: (c, d, _) {
+            final Widget pick = d != null
+                ? Wrap(
+                    alignment: WrapAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 6,
+                    runSpacing: 2,
+                    children: [
+                      Hz(d, size: 18, weight: FontWeight.w900, family: F.hz),
+                      Py(d, size: 13),
+                      Text('· ${app.m1(d)} ·', style: F.s(13, c: p.soft)),
+                      LevelLine(d),
+                    ],
+                  )
+                : Text(
+                    (s['words'] as num) > 0 ? t.orbHint : t.orbEmpty,
+                    textAlign: TextAlign.center,
+                    style: F.s(13, c: p.soft, h: 1.5),
+                  );
+            return Semantics(
+              liveRegion: true,
+              child: Padding(padding: const EdgeInsets.only(top: 4), child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 20), child: pick)),
+            );
+          },
         ),
       ],
     );
@@ -861,17 +847,19 @@ class _SoulScreenState extends State<SoulScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ExcludeSemantics(
-                child: Container(
-                  width: 38,
-                  height: 38,
-                  decoration: BoxDecoration(shape: BoxShape.circle, color: ec.withValues(alpha: .09)),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(g, style: F.s(16, w: FontWeight.w900, family: F.hz, c: ec, h: 1)),
-                      const SizedBox(height: 2),
-                      Text(elp[k]!, style: F.s(9, w: FontWeight.w700, c: ec, h: 1)),
-                    ],
+                child: MediaQuery.withNoTextScaling(
+                  child: Container(
+                    width: 38,
+                    height: 38,
+                    decoration: BoxDecoration(shape: BoxShape.circle, color: ec.withValues(alpha: .09)),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(g, style: F.s(16, w: FontWeight.w900, family: F.hz, c: ec, h: 1)),
+                        const SizedBox(height: 2),
+                        Text(elp[k]!, style: F.s(9, w: FontWeight.w700, c: ec, h: 1)),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -1005,7 +993,7 @@ class _SoulScreenState extends State<SoulScreen> {
           ),
         ),
         Rich(t.strNote, style: F.s(13.5, c: p.soft, h: 1.45)),
-        const SizedBox(height: 8),
+        const SizedBox(height: 4),
         Wrap(
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
@@ -1013,16 +1001,24 @@ class _SoulScreenState extends State<SoulScreen> {
               rest.isNotEmpty ? t.medDays(App.wk.where(rest.contains).map((w) => app.wkName(w, long: true)).join(', ')) : t.medNone,
               style: F.s(13.5, c: p.soft, h: 1.45),
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: 4),
             Semantics(
               button: true,
               child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
                 onTap: () => app.openGoal?.call(context, false, 'rest'),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Text(
-                    t.medSet,
-                    style: F.s(12, w: FontWeight.w800, c: th.acc).copyWith(decoration: TextDecoration.underline, decorationColor: th.acc),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    widthFactor: 1,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
+                      child: Text(
+                        t.medSet,
+                        style: F.s(12.5, w: FontWeight.w800, c: th.acc).copyWith(decoration: TextDecoration.underline, decorationColor: th.acc),
+                      ),
+                    ),
                   ),
                 ),
               ),

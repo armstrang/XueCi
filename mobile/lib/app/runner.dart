@@ -126,10 +126,12 @@ class Runner {
     return run = Run(mode, items, exam: exam, lv: lv, after: after, mock: mock)..quick = mode == 'session' && a.sessionQuick;
   }
 
-  /// two minutes: six of today's reviews (or, with none due, the first two new words and what comes with them)
+  /// two minutes: six highest-priority due reviews (or, with none due, the first two new words and what comes with them)
   static List<Item> quickOf(List<Item> all) {
-    final q = all.where((it) => it.k == 'q').take(6).toList();
+    final q = all.where((it) => it.k == 'q' && !it.isNew).take(6).toList();
     if (q.length >= 4) return q;
+    final anyQ = all.where((it) => it.k == 'q').take(6).toList();
+    if (anyQ.length >= 4) return anyQ;
     final out = <Item>[];
     var cards = 0;
     for (final it in all) {
@@ -140,7 +142,7 @@ class Runner {
   }
 
   /// after several misses in a row, a word the learner is sure of comes next: a quick win keeps the run going
-  /// (at most four times a run, not in tests)
+  /// (at most four times a run, not in tests). Respects dedicated quiz mode instead of forcing 'm'.
   void _ease(Run r, bool ok) {
     if (r.exam) return;
     r.recent.add(ok);
@@ -151,7 +153,9 @@ class Runner {
     final skip = {for (final it in r.items) it.d.id};
     final d = lm.easyWord(r.mode == 'session' ? lm.data : a.pool(), skip);
     if (d == null) return;
-    r.items.insert(math.min(r.items.length, r.i + 1), r.mode == 'card' ? Item.card(d) : Item.q(d, 'm'));
+    final q = r.mode == 'quiz' && qTypes.contains(a.qType) ? a.qType : 'm';
+    final easeItem = r.mode == 'card' ? Item.card(d) : Item.q(d, q);
+    r.items.insert(math.min(r.items.length, r.i + 1), easeItem);
     r.eased++;
     r.easedAt = r.i;
   }
@@ -164,7 +168,6 @@ class Runner {
     final m = r?.mock;
     if (r == null || m == null || r.end == null || m.sec == null) return;
     if (nowMs() >= r.end!) {
-      // time's up for this section: what's left in it counts as unanswered, the next section waits for its start
       final k = m.sec!;
       for (final it in r.items.where((x) => x.part == k && !x.done)) {
         it.done = true;
@@ -180,7 +183,6 @@ class Runner {
     }
   }
 
-  /// the section's clock stops: its time goes to the time used
   void _secEnd() {
     final r = run!, m = r.mock!;
     if (m.sec == null) return;
@@ -192,7 +194,6 @@ class Runner {
     m.sec = null;
   }
 
-  /// a section of the simulation starts: its own clock, like the real paper
   void mockPart(String k) {
     final r = run!, m = r.mock!;
     m.shown.add(k);
@@ -217,7 +218,7 @@ class Runner {
     final it = r.cur;
     if (it == null || r.brk != null) return;
     if (r.mock != null && (!r.mock!.started || !r.mock!.shown.contains(it.part))) return;
-    if (!r.exam && it.st == null && it.words == null && it.tones == null && !it.typed) {
+    if (!r.exam && it.st == null && it.words == null && it.tones == null && it.parts == null && !it.typed) {
       final f = fatigue();
       if (f != null) {
         sit.shown = true;
@@ -231,6 +232,7 @@ class Runner {
   void next() {
     final r = run;
     if (r == null) return;
+    Native.I.stopSpeaking();
     r.i++;
     a.changed();
   }
@@ -267,7 +269,6 @@ class Runner {
     if (b == null) return;
     b.end = nowMs() + 300000;
     b.t0 = nowMs();
-    // the break view counts down by itself; the app changes only when the break is over
     run!.brT = Timer.periodic(const Duration(seconds: 1), (_) {
       if (run?.brk != b) return;
       if (nowMs() >= b.end!) {
@@ -291,11 +292,13 @@ class Runner {
     a.changed();
   }
 
-  /// bring a word back a few items later (at most twice per word in a run)
+  /// bring a word back a few items later (at most twice per word in a run; skip immediate zero-spacing repeat on last item)
   void again(Item it, Item copy) {
     final r = run!;
     final n = r.again[it.d.id] ?? 0;
     if (n >= 2 || r.exam) return;
+    // Avoid zero-spacing back-to-back repetition when already at the very last item and already retried once.
+    if (r.i >= r.items.length - 1 && n >= 1) return;
     r.again[it.d.id] = n + 1;
     r.items.insert(math.min(r.items.length, r.i + 4), copy);
   }
@@ -328,16 +331,17 @@ class Runner {
   void _cardFollow(Item it, bool ok) {
     final r = run!;
     if (!ok) {
-      again(it, Item.card(it.d));
+      again(it, it.copy()..extra = it.extra);
       return;
     }
-    if (r.mode == 'session' && fresh(it) && !it.again && it.alt != true) {
+    if (r.mode == 'session' && fresh(it) && it.alt != true) {
       it.alt = true; // followed
       r.items.insert(math.min(r.items.length, r.i + 5), Item.q(it.d, 's'));
     }
   }
 
   void cardDont(Item it) {
+    Native.I.stopSpeaking();
     lm.answer(it.d, Ans('cn', false, ms: nowMs() - it.t0));
     it.res = 'no';
     _cardShow(it, false);
@@ -345,6 +349,7 @@ class Runner {
   }
 
   void cardKnow(Item it) {
+    Native.I.stopSpeaking();
     it.ms = nowMs() - it.t0;
     if (lm.rnd.next() < lm.checkP(it.d)) {
       final q = lm.checkType(it.d, it.heard);
@@ -378,26 +383,39 @@ class Runner {
   /// "I was wrong" after an unchecked claim: taken back and counted as not known (no extra penalty)
   void cardOops(Item it) {
     final r = run!;
+    if (it.res != 'trust') return;
     lm.undo();
     lm.answer(it.d, Ans('cn', false, ms: it.ms));
-    r.ok--;
+    r.ok = math.max(0, r.ok - 1);
     r.wrong[it.d.id] = it.d;
     it.res = 'no';
     if (sit.ans.isNotEmpty) sit.ans[sit.ans.length - 1] = (0, sit.ans.last.$2);
+    if (r.recent.isNotEmpty) r.recent[r.recent.length - 1] = false;
+    // Remove any follow-up 's' check scheduled by the mistaken trust claim.
+    if (it.alt == true) {
+      it.alt = null;
+      for (var j = r.i + 1; j < r.items.length; j++) {
+        final x = r.items[j];
+        if (x.k == 'q' && x.q == 's' && x.d.id == it.d.id && !x.done) {
+          r.items.removeAt(j);
+          break;
+        }
+      }
+    }
     _cardFollow(it, false);
     a.changed();
   }
 
   // ---------------------------------------------------------------- questions
   void qPrepare(Item it) {
-    if (it.words != null || it.tones != null || it.typed) return;
+    if (it.words != null || it.tones != null || it.parts != null || it.typed) return;
     if (it.q == 'u') {
-      // speaking: nothing to build, the phone listens (qSpoken)
       it.typed = true;
       it.t0 = nowMs();
       return;
     }
-    it.apply(lm.question(it.d, it.q!));
+    final isMock = run?.mock != null;
+    it.apply(isMock ? lm.mockQ(it.d, it.q!) : lm.question(it.d, it.q!));
     it.t0 = nowMs();
   }
 
@@ -405,12 +423,11 @@ class Runner {
     if (it.done) return;
     final r = text == null ? const PyRes(false) : lm.pyCheck(it.d, text);
     it.typedText = text ?? '';
-    it.timedOut = r.toneless == true; // shown as "the tones were missing"
+    it.timedOut = r.toneless == true;
     it.alt = r.alt;
     qAnswer(it, r.ok ? -2 : -3);
   }
 
-  /// speaking: the first try is the answer (every hanzi right = right); later tries only show again
   void qSpoken(Item it, SpeakResult r) {
     it.alt = r;
     it.typedText = r.heard;
@@ -424,6 +441,7 @@ class Runner {
   void qAnswer(Item it, int i) {
     final r = run!;
     if (it.done) return;
+    Native.I.stopSpeaking();
     it.done = true;
     it.pick = i;
     final ok = i == -2 || (i >= 0 && i == it.ans);
@@ -450,16 +468,14 @@ class Runner {
     a.changed();
   }
 
-  /// sentence building: the pieces in the order tapped
+  /// sentence building: the pieces in the order tapped (normalizes ASCII comma to fullwidth ，)
   void qOrder(Item it, List<String> picked) {
     if (it.done) return;
     it.typedText = picked.join();
-    final want = RegExp(r'[。！？!?.]+$').hasMatch(it.d.z.trim()) ? it.d.z.trim().replaceAll(RegExp(r'[。！？!?.]+$'), '') : it.d.z.trim();
+    final want = it.d.z.trim().replaceAll(',', '，').replaceAll(RegExp(r'[。！？!?.]+$'), '');
     qAnswer(it, picked.isNotEmpty && it.typedText == want ? -2 : -3);
   }
 
-  /// the learner says their wrong pick also fits the sentence: taken back, the two never offered together again
-  /// (3 times a day at most)
   int ambLeft() {
     final d = a.lm.today();
     final x = a.note['amb'];
@@ -472,16 +488,22 @@ class Runner {
     if (p == null || it.heard || it.ok == true) return;
     lm.undo();
     lm.markAmbiguous(it.d.id, p.id);
-    it.heard = true; // marked ambiguous
-    r.tot--;
-    r.wrong.remove(it.d.id);
+    it.heard = true;
+    r.tot = math.max(0, r.tot - 1);
+    // Only clear r.wrong if this word had no earlier genuine miss in this run.
+    final hadEarlierMiss = r.items.take(r.i).any((x) => x.d.id == it.d.id && x.done && x.ok == false);
+    if (!hadEarlierMiss) r.wrong.remove(it.d.id);
     r.conf.removeWhere((c) => c.$1 == it.d.id && c.$2 == p.id);
-    final j = r.items.indexWhere((x) => r.items.indexOf(x) > r.i && x.d == it.d && x.q == it.q && x.words == null && x.tones == null);
-    if (j > 0) {
-      r.items.removeAt(j);
-      r.again[it.d.id] = math.max(0, (r.again[it.d.id] ?? 1) - 1);
+    for (var j = r.i + 1; j < r.items.length; j++) {
+      final x = r.items[j];
+      if (x.d == it.d && x.q == it.q && x.words == null && x.tones == null && x.parts == null) {
+        r.items.removeAt(j);
+        r.again[it.d.id] = math.max(0, (r.again[it.d.id] ?? 1) - 1);
+        break;
+      }
     }
     if (sit.ans.isNotEmpty) sit.ans.removeLast();
+    if (r.recent.isNotEmpty) r.recent.removeLast();
     final day = a.lm.today();
     final x = a.note['amb'];
     a.note['amb'] = {'d': day, 'n': (x is Map && x['d'] == day ? (x['n'] as num).toInt() : 0) + 1};

@@ -1,5 +1,6 @@
 /// The Android side (MainActivity.kt):
-/// speech, the daily reminder, sharing, the home-screen widget — plus the move of v1.x progress. Every call is
+/// speech ([SpeechEngine]), speaking recognition ([Listen]), BCT recording ([TalkRecording]),
+/// the daily reminder, sharing, the home-screen widget — plus the move of v1.x progress. Every call is
 /// safe without Android (tests, other platforms): it then does nothing and returns a neutral answer.
 library;
 
@@ -10,6 +11,19 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+class TtsVoiceInfo {
+  final String name, locale;
+  final int quality;
+  final bool offline, active;
+  const TtsVoiceInfo({
+    required this.name,
+    required this.locale,
+    required this.quality,
+    required this.offline,
+    required this.active,
+  });
+}
+
 class Native {
   static const _ch = MethodChannel('xueci/native');
   static final Native I = Native._();
@@ -19,6 +33,17 @@ class Native {
       if (c.method == 'listenEv' && c.arguments is String) {
         try {
           listenEv?.call(json.decode(c.arguments as String) as Map);
+        } catch (_) {}
+      }
+      if (c.method == 'talkRecEv' && c.arguments is String) {
+        try {
+          talkRecEv?.call(json.decode(c.arguments as String) as Map);
+        } catch (_) {}
+      }
+      if (c.method == 'talkAudioDone') talkAudioDone?.call();
+      if (c.method == 'ttsEv' && c.arguments is String) {
+        try {
+          ttsEv?.call(json.decode(c.arguments as String) as Map);
         } catch (_) {}
       }
       if (c.method == 'ttsDone') ttsDone?.call();
@@ -38,8 +63,18 @@ class Native {
   /// the last text spoken has been read out to the end (HSKK waits for it before listening)
   VoidCallback? ttsDone;
 
-  /// while the app listens: {t: ready|begin|rms|partial|end, v}
+  /// rich TTS events: {t: start|done|stop|error|range|muted, id, code, start, end}
+  void Function(Map ev)? ttsEv;
+
+  /// while the app listens: {t: ready|begin|rms|partial|end|err, v}
   void Function(Map ev)? listenEv;
+
+  /// while BCT audio is being recorded: {t: rms, v, ms}
+  void Function(Map ev)? talkRecEv;
+
+  /// fired when TalkRecording MediaPlayer completes or errors
+  VoidCallback? talkAudioDone;
+
   Completer<bool>? _notif;
 
   Future<T?> _call<T>(String m, [Object? a]) async {
@@ -54,8 +89,6 @@ class Native {
   /// the app's own files folder (the store lives in `files/store`)
   Future<String?> filesDir() => _call<String>('filesDir');
 
-  /// the progress the earlier version (up to 1.17) kept: its localStorage and IndexedDB, read once by a hidden WebView on the
-  /// old origin. null when there is none (or no Android); {'!': '1'} when reading it failed (try again later).
   Future<Map<String, String>?> legacy() async {
     final s = await _call<String>('legacy');
     if (s == null || s.isEmpty) return null;
@@ -73,19 +106,42 @@ class Native {
   // ---- speech (Android TextToSpeech, zh-CN) ----
   String _tts = 'missing';
   String get ttsState => _tts;
-  set ttsTest(String v) => _tts = v; // tests and store pictures: pretend a voice is installed
-  /// the last status known, without asking (Settings shows it)
+  set ttsTest(String v) => _tts = v;
   String get ttsNow => _tts;
-  Future<String> ttsStatus() async => _tts = await _call<String>('ttsStatus') ?? (off ? _tts : 'unsupported');
-  Future<void> speak(String text, {double rate = 0.9}) => _call('speak', {'text': text, 'rate': rate});
-  Future<void> stopSpeaking() => _call('stopSpeaking');
-  Future<void> openTtsSettings() => _call('openTtsSettings');
+  Future<String> ttsStatus({bool force = false}) async =>
+      _tts = await _call<String>('ttsStatus', force) ?? (off ? _tts : 'unsupported');
 
-  // ---- speaking practice (the phone's recognizer, in its own window: no microphone permission) ----
+  Future<List<TtsVoiceInfo>> ttsVoices() async {
+    final raw = await _call<String>('ttsVoices');
+    if (raw == null || raw.isEmpty) return const [];
+    try {
+      final arr = json.decode(raw) as List;
+      return [
+        for (final e in arr.whereType<Map>())
+          TtsVoiceInfo(
+            name: '${e['name'] ?? ''}',
+            locale: '${e['locale'] ?? ''}',
+            quality: (e['quality'] as num?)?.toInt() ?? 0,
+            offline: e['offline'] == true,
+            active: e['active'] == true,
+          ),
+      ];
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  Future<void> ttsSetVoice(String? name) => _call('ttsSetVoice', name);
+  Future<void> speak(String text, {double rate = 0.9, String? id}) =>
+      _call('speak', {'text': text, 'rate': rate, if (id != null && id.isNotEmpty) 'id': id});
+  Future<void> speakSegments(List<String> segments, {double rate = 0.9, int pauseMs = 280, String? id}) =>
+      _call('speakSegments', {'segments': segments, 'rate': rate, 'pauseMs': pauseMs, if (id != null && id.isNotEmpty) 'id': id});
+  Future<void> stopSpeaking() => _call('stopSpeaking');
+  Future<bool> openTtsSettings() async => (await _call<bool>('openTtsSettings')) ?? false;
+
+  // ---- speaking practice ----
   Future<bool> canListen() async => (await _call<bool>('canListen')) ?? false;
 
-  /// what the phone heard (its guesses, best first); [] when nothing was heard, null when closed or not possible,
-  /// ['!'] when the phone has no recognizer
   Future<List<String>?> listen(String prompt) async {
     final s = await _call<String>('listen', prompt);
     if (s == null) return null;
@@ -97,8 +153,6 @@ class Native {
     }
   }
 
-  /// listening inside the app (no window): the heard texts; [] nothing heard; ['!'] no recognizer; ['denied'] no
-  /// microphone permission; null stopped or failed. Asks for the microphone the first time.
   Future<List<String>?> listenIn({int limitMs = 15000, bool conversation = false}) async {
     final args = conversation ? {'limitMs': limitMs, 'conversation': true} : limitMs;
     final s = await _call<String>('listenStart', args);
@@ -120,6 +174,7 @@ class Native {
   }
 
   Future<bool> talkAudioSupported() async => await _talkCall<bool>('talkAudioSupported') ?? false;
+  Future<bool> talkDownloadOnDevice() async => await _talkCall<bool>('talkDownloadOnDevice') ?? false;
   Future<Map<Object?, Object?>?> talkRecord() => _talkCall<Map<Object?, Object?>>('talkRecord');
   Future<void> talkRecordStop() => _talkCall('talkRecordStop');
   Future<bool> talkAudioPlay() async => await _talkCall<bool>('talkAudioPlay') ?? false;
@@ -128,8 +183,8 @@ class Native {
   Future<int> talkAudioPosition() async => await _talkCall<int>('talkAudioPosition') ?? 0;
   Future<void> talkAudioClear() => _talkCall('talkAudioClear');
 
-  Future<List<String>?> talkAudioSend() async {
-    final result = await _talkCall<String>('talkAudioSend');
+  Future<List<String>?> talkAudioSend({int? recordedMs}) async {
+    final result = await _talkCall<String>('talkAudioSend', recordedMs);
     if (result == null || result == '!') return null;
     return [for (final text in json.decode(result) as List) '$text'];
   }
@@ -160,19 +215,11 @@ class Native {
       (await _call<bool>('shareImage', {'png': png, 'text': text})) ?? false;
   Future<void> openUrl(String url) => _call('openUrl', url);
   Future<void> setWidget(Map<String, Object?> data) => _call('setWidget', json.encode(data));
-
-  /// the word widget's words (XueciWordWidget.kt keeps them in a file on the phone)
   Future<void> setWords(String data) => _call('setWords', data);
-
-  /// a word the word widget asked to open (`level:hanzi`), once
   Future<String?> takeWord() => _call<String>('takeWord');
-
-  /// called while the app runs when the word widget opens a word
   void Function(String id)? openWord;
 
   // ---- 护法: donations through Google Play Billing (Donate.kt) ----
-  /// the products with their prices in the phone's currency, plus donations finished earlier but not counted yet;
-  /// null when Google Play can't sell here (no Play, the APK from GitHub, no products yet)
   Future<({List<({String id, String price})> items, int done})?> donProducts(List<String> ids) async {
     final s = await _call<String>('donProducts', json.encode(ids));
     if (s == null) return null;
@@ -188,10 +235,8 @@ class Native {
     }
   }
 
-  /// ok | pending | cancel | error
   Future<String> donBuy(String id) async => await _call<String>('donBuy', id) ?? 'error';
 
-  /// the device's languages (first = preferred), e.g. ['in-ID', 'en-US']
   List<String> sysLangs() => PlatformDispatcher.instance.locales.map((l) => l.toLanguageTag()).toList();
 
   bool get isAndroid => !off && !kIsWeb && Platform.isAndroid;

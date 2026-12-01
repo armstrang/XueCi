@@ -29,7 +29,7 @@ const _number =
     r'(?:[0-9]+(?:[.．][0-9]{1,2})?|[零〇一二两三四五六七八九十百千万]+(?:点[零〇一二两三四五六七八九]{1,2})?)';
 const _digit = r'[0-9零〇一二两三四五六七八九]';
 const _cash =
-    '(?:人民币|[￥¥])?($_number)(?:(?:元|块钱|块)(?:($_digit)[角毛])?(?:(?:零)?($_digit)分)?)?';
+    '(?:人民币|[￥¥])?($_number)(?:(?:元|块钱|块)(?:($_digit)(?:[角毛]|(?![年月日号个件箱批天周折点角毛分0-9一二两三四五六七八九十百千万])))?(?:(?:零)?($_digit)分)?)?';
 final _afterRefund = RegExp(
   '^(?:的是|给)?(?:您|你|贵司)?(?:原账户)?$_cash(?![0-9.．元块百千万一二两三四五六七八九十角毛分])',
 );
@@ -38,7 +38,7 @@ final _beforeRefund = RegExp(
 );
 final _shortAmount = RegExp('^(?:一共|总共|就是|是|按)?$_cash(?:整|没问题|可以)?\$');
 final _invoiceAmount = RegExp(
-  '(?:改成|改为|更正为|修正为|金额写成|金额填成|重开(?:一张)?)$_cash(?![0-9.．份张一二两三四五六七八九十百千万])',
+  '(?:改成|改为|改回|更正为|修正为|修改为|调整为|金额写成|金额填成|重开(?:一张)?)$_cash(?![0-9.．份张一二两三四五六七八九十百千万])',
 );
 final _moneyBack = RegExp(
   r'退还|退回|退给|退款|退到|退回去|返还|退(?!货|订|出)|打回原(?:账|帐)户|划回原(?:账|帐)户',
@@ -46,7 +46,7 @@ final _moneyBack = RegExp(
 final _excess = RegExp(r'多扣|多付|多收|超收|溢收|差额|差价|重复扣');
 final _whole = RegExp(r'全(部|额|数)|一分不少|一并|都|整笔');
 final _invoice = RegExp(r'发票|账单|帳單|票据|对账单');
-final _fix = RegExp(r'重开|重新开|更正|改正|修正|改好|改成|改为|换.{0,3}正确的|开.{0,8}(?:正确的|新的发票)');
+final _fix = RegExp(r'重开|重新开|更正|改正|修正|修改|改好|改成|改为|改回|调整为|换.{0,3}正确的|开.{0,8}(?:正确的|新的发票)');
 final _noActionBefore = RegExp(
   r'(?:不(?:会|能|给|再|肯|予)|没法|无法|拒绝|取消|收回)(?:再|给[您你]|给贵司|原路|重新|为[您你]){0,3}$',
 );
@@ -73,12 +73,13 @@ final _meansVoucher = RegExp(
 );
 final _thousands = RegExp(r'(?<=[0-9]),(?=[0-9]{3}(?:[^0-9]|$))');
 final _colloquialAmount = RegExp(r'([百千万])([一二两三四五六七八九])$');
+final _decSplit = RegExp(r'[.．点]');
 const _spokenPlace = {'百': 10, '千': 100, '万': 1000};
 
 int? _cents(RegExpMatch? amount) {
   if (amount == null) return null;
   final raw = amount[1]!;
-  final pieces = raw.split(RegExp(r'[.．点]'));
+  final pieces = raw.split(_decSplit);
   var yuan = TalkNlu.readNumber(pieces.first)?.toInt();
   if (yuan == null || yuan < 0 || yuan > 10000000) return null;
   if (pieces.length == 1) {
@@ -140,7 +141,9 @@ BillingTerms billingTerms(
     }
     if (_past.hasMatch(words)) continue;
     if (_approvalRestriction.hasMatch(words)) {
-      if (!invoice && !_excess.hasMatch(words) && (action == null || words.startsWith('退款'))) refund = null;
+      if (!invoice && (action == null || _excess.hasMatch(words) || words.startsWith('退款'))) {
+        refund = null;
+      }
       continue;
     }
     if (_pending.hasMatch(words)) continue;
@@ -152,8 +155,13 @@ BillingTerms billingTerms(
           !_declines(words, fix) &&
           (proposedInvoice == null || proposedInvoice == correctInvoice);
     }
-    mentionedInvoice |= invoice;
-    if (_foreignCurrency.hasMatch(words) || _meansVoucher.hasMatch(words)) {
+    if (invoice) {
+      mentionedInvoice = true;
+    } else if (action != null) {
+      mentionedInvoice = false;
+    }
+    if ((_foreignCurrency.hasMatch(words) && !words.contains('人民币')) ||
+        _meansVoucher.hasMatch(words)) {
       continue;
     }
     if (action == null) {

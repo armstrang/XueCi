@@ -7,7 +7,6 @@ library;
 import 'dart:async';
 import 'dart:math' as math;
 
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -22,6 +21,7 @@ import 'goal.dart';
 import 'glass.dart';
 import 'icons.dart';
 import 'realm.dart';
+import 'sheet.dart';
 import 'shell.dart' show navKey;
 import 'run_view.dart' show OptBtn, DottedBox, OrderPad, qPrompt, qOptLabel;
 import 'theme.dart';
@@ -256,7 +256,7 @@ class _QCardState extends State<_QCard> {
         margin: const EdgeInsets.symmetric(horizontal: 3),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         decoration: BoxDecoration(color: on ? p.gold : p.sunk, borderRadius: BorderRadius.circular(99)),
-        child: Text(s, style: F.s(11.5, w: FontWeight.w800, c: on ? const Color(0xff1a1408) : p.soft)),
+        child: Text(s, style: F.s(11.5, w: FontWeight.w800, c: on ? Pal.on(p.gold) : p.soft)),
       );
       c.add(
         Padding(
@@ -358,32 +358,60 @@ class _Clock extends StatelessWidget {
   const _Clock(this.sec, {super.key});
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
-    final p = th.p;
-    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 1, end: 0),
-      duration: Duration(seconds: sec),
-      builder: (c, v, _) {
-        final left = (v * sec).ceil();
-        final col = left <= 5 ? p.bad : p.gold;
-        return Semantics(
-          label: app.t.ptSecLeft(left),
-          child: SizedBox(
-            width: 44,
-            height: 44,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                SizedBox.expand(child: CircularProgressIndicator(value: still ? null : v, strokeWidth: 4, color: col, backgroundColor: p.sunk)),
-                Text('$left', style: F.s(14, w: FontWeight.w800, c: p.fg, feat: F.tab)),
-              ],
+    final p = Th.themePal(context);
+    return RepaintBoundary(
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 1, end: 0),
+        duration: Duration(seconds: sec),
+        builder: (c, v, _) {
+          final left = (v * sec).ceil();
+          final col = left <= 5 ? p.bad : p.gold;
+          return Semantics(
+            label: app.t.ptSecLeft(left),
+            child: SizedBox(
+              width: 44,
+              height: 44,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  SizedBox.expand(child: CircularProgressIndicator(value: v, strokeWidth: 4, color: col, backgroundColor: p.sunk)),
+                  Text('$left', style: F.s(14, w: FontWeight.w800, c: p.fg, feat: F.tab)),
+                ],
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
+}
+
+bool _leavingTest = false;
+void _confirmLeaveTest(BuildContext context) {
+  if (_leavingTest) return;
+  _leavingTest = true;
+  final t = app.t;
+  final p = Th.themePal(context);
+  openSheet<bool>(
+    context,
+    (c) => SheetBody(
+      title: t.testLeaveT,
+      children: [
+        Text(t.testLeaveD, style: F.s(14, c: p.soft, h: 1.45)),
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            Expanded(child: GhostBtn(t.testLeaveStay, wide: true, onTap: () => Navigator.of(c).pop(false))),
+            const SizedBox(width: 10),
+            Expanded(child: MainBtn(t.testLeaveGo, wide: true, color: p.bad, onTap: () => Navigator.of(c).pop(true))),
+          ],
+        ),
+      ],
+    ),
+  ).then((leave) {
+    _leavingTest = false;
+    if (leave == true) app.go('home');
+  });
 }
 
 // ---------------------------------------------------------------- the placement test
@@ -400,7 +428,22 @@ class _PlacementScreenState extends State<PlacementScreen> {
   Item? _timed;
 
   @override
+  void initState() {
+    super.initState();
+    app.backHook = _onBack;
+  }
+
+  bool _onBack() {
+    if (_pt != null && _ptRes == null && _pt!.items.isNotEmpty) {
+      _confirmLeaveTest(context);
+      return true;
+    }
+    return false;
+  }
+
+  @override
   void dispose() {
+    if (app.backHook == _onBack) app.backHook = null;
     _tm?.cancel();
     super.dispose();
   }
@@ -620,10 +663,34 @@ class _PlacementScreenState extends State<PlacementScreen> {
             ],
           ),
         ),
-        _QCard(key: ValueKey(it), it: it, pick: pick, onPick: _pick, onTyped: _typed, onOrder: _order, aid: 'pt'),
+        _EnterQ(
+          key: ValueKey(it),
+          child: _QCard(key: ValueKey(it), it: it, pick: pick, onPick: _pick, onTyped: _typed, onOrder: _order, aid: 'pt'),
+        ),
       ];
     }
     return _Page(title: t.ptT, children: body);
+  }
+}
+
+/// Single-child upward fade-slide entry so the previous question unmounts immediately on advance (no ghost buttons).
+class _EnterQ extends StatelessWidget {
+  final Widget child;
+  const _EnterQ({super.key, required this.child});
+  @override
+  Widget build(BuildContext context) {
+    final dur = motion(context, 180);
+    if (dur == Duration.zero) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: dur,
+      curve: Curves.easeOutCubic,
+      builder: (_, v, ch) => Opacity(
+        opacity: v,
+        child: Transform.translate(offset: Offset(0, (1 - v) * 8), child: ch),
+      ),
+      child: child,
+    );
   }
 }
 
@@ -638,7 +705,7 @@ class _SoulBtn extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------- the tribulation
-/// a strike's lightning (or the golden light of a pass), over the whole screen
+/// a strike's breath sign (or the golden light of a pass), over the whole screen
 final ValueNotifier<({String? hz, bool gold, int seed})?> boltV = ValueNotifier(null);
 void bolt(String? hz, {bool gold = false}) {
   boltV.value = (hz: hz, gold: gold, seed: DateTime.now().microsecondsSinceEpoch);
@@ -654,8 +721,6 @@ class BoltLayer extends StatefulWidget {
 class _BoltLayerState extends State<BoltLayer> with SingleTickerProviderStateMixin {
   late final AnimationController c = AnimationController(vsync: this);
   ({String? hz, bool gold, int seed})? cur;
-  List<Offset> main = [], side = [];
-  double bx = .5;
 
   @override
   void initState() {
@@ -666,22 +731,6 @@ class _BoltLayerState extends State<BoltLayer> with SingleTickerProviderStateMix
   void _on() {
     final v = boltV.value;
     if (v == null) return;
-    final rnd = math.Random(v.seed);
-    List<Offset> path(double x, double y, int steps, double dx, double dy) {
-      final p = [Offset(x, y)];
-      for (var k = 0; k < steps; k++) {
-        y += dy * (.6 + rnd.nextDouble() * .8);
-        x += (rnd.nextDouble() - .5) * dx;
-        p.add(Offset(x, y));
-      }
-      return p;
-    }
-
-    final x0 = 22 + rnd.nextDouble() * 56;
-    main = path(x0, -4, 7, 16, 9);
-    final at = main[2 + rnd.nextInt(3)];
-    side = path(at.dx, at.dy, 3, 12, 7);
-    bx = x0 / 100;
     setState(() => cur = v);
     c.duration = Duration(milliseconds: v.gold ? 1050 : 620);
     c.forward(from: 0);
@@ -702,57 +751,59 @@ class _BoltLayerState extends State<BoltLayer> with SingleTickerProviderStateMix
     final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     return IgnorePointer(
       child: ExcludeSemantics(
-        child: AnimatedBuilder(
-          animation: c,
-          builder: (ctx, _) {
-            final x = c.value;
-            if (!c.isAnimating && x >= 1) return const SizedBox.shrink();
-            double op;
-            // Josh, Nov 2026: calm, no lightning: the strike's sign rises softly and fades like breath
-            if (reduce) {
-              op = x < .35 ? x / .35 * .7 : .7 * (1 - (x - .35) / .65);
-            } else if (v.gold) {
-              op = x < .25 ? x / .25 : 1 - (x - .25) / .75;
-            } else {
-              op = math.sin(math.pi * x) * .85;
-            }
-            final sc = v.gold || reduce ? 1.0 : .94 + .06 * x;
-            return Opacity(
-              opacity: op.clamp(0, 1).toDouble(),
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: v.gold
-                          ? RadialGradient(
-                              center: const Alignment(0, -.24),
-                              radius: .75,
-                              colors: [th.p.gold.withValues(alpha: .55), th.p.gold.withValues(alpha: 0)],
-                            )
-                          : RadialGradient(
-                              center: const Alignment(0, -.1),
-                              radius: .6,
-                              colors: [th.p.gold.withValues(alpha: .16), th.p.gold.withValues(alpha: 0)],
-                            ),
+        child: RepaintBoundary(
+          child: AnimatedBuilder(
+            animation: c,
+            builder: (ctx, _) {
+              final x = c.value;
+              if (!c.isAnimating && x >= 1) return const SizedBox.shrink();
+              double op;
+              // Josh, Nov 2026: calm, no lightning: the strike's sign rises softly and fades like breath
+              if (reduce) {
+                op = x < .35 ? x / .35 * .7 : .7 * (1 - (x - .35) / .65);
+              } else if (v.gold) {
+                op = x < .25 ? x / .25 : 1 - (x - .25) / .75;
+              } else {
+                op = math.sin(math.pi * x) * .85;
+              }
+              final sc = v.gold || reduce ? 1.0 : .94 + .06 * x;
+              return Opacity(
+                opacity: op.clamp(0, 1).toDouble(),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: v.gold
+                            ? RadialGradient(
+                                center: const Alignment(0, -.24),
+                                radius: .75,
+                                colors: [th.p.gold.withValues(alpha: .55), th.p.gold.withValues(alpha: 0)],
+                              )
+                            : RadialGradient(
+                                center: const Alignment(0, -.1),
+                                radius: .6,
+                                colors: [th.p.gold.withValues(alpha: .16), th.p.gold.withValues(alpha: 0)],
+                              ),
+                      ),
                     ),
-                  ),
-                  if (!v.gold && v.hz != null)
-                    Center(
-                      child: Transform.scale(
-                        scale: sc.toDouble(),
-                        child: Text(
-                          v.hz!,
-                          style: F.s(112, w: FontWeight.w700, family: F.hz, c: th.p.dark ? th.p.gold : const Color(0xff8a5a12), h: 1).copyWith(
-                            shadows: [Shadow(color: th.p.gold.withValues(alpha: .45), blurRadius: 30)],
+                    if (!v.gold && v.hz != null)
+                      Center(
+                        child: Transform.scale(
+                          scale: sc.toDouble(),
+                          child: Text(
+                            v.hz!,
+                            style: F.s(112, w: FontWeight.w700, family: F.hz, c: th.p.dark ? th.p.gold : const Color(0xff8a5a12), h: 1).copyWith(
+                              shadows: [Shadow(color: th.p.gold.withValues(alpha: .45), blurRadius: 30)],
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                ],
-              ),
-            );
-          },
+                  ],
+                ),
+              );
+            },
+          ),
         ),
       ),
     );
@@ -772,7 +823,22 @@ class _TribScreenState extends State<TribScreen> {
   final _scroll = ScrollController();
 
   @override
+  void initState() {
+    super.initState();
+    app.backHook = _onBack;
+  }
+
+  bool _onBack() {
+    if (_bt != null && _btRes == null && _bt!.i > 0) {
+      _confirmLeaveTest(context);
+      return true;
+    }
+    return false;
+  }
+
+  @override
   void dispose() {
+    if (app.backHook == _onBack) app.backHook = null;
     _btTimer?.cancel();
     _scroll.dispose();
     super.dispose();
@@ -1020,13 +1086,16 @@ class _TribScreenState extends State<TribScreen> {
             ),
           ),
         ),
-      _QCard(
+      _EnterQ(
         key: ValueKey(it),
-        it: it,
-        pick: pick,
-        onPick: _pick,
-        onTyped: (v) => _pick(app.lm.pyCheck(it.d, v).ok ? -2 : -4),
-        onOrder: (o) => _pick(o.join() == (app.lm.ptPieces(it.d) ?? const []).join() ? -2 : -4),
+        child: _QCard(
+          key: ValueKey(it),
+          it: it,
+          pick: pick,
+          onPick: _pick,
+          onTyped: (v) => _pick(app.lm.pyCheck(it.d, v).ok ? -2 : -4),
+          onOrder: (o) => _pick(o.join() == (app.lm.ptPieces(it.d) ?? const []).join() ? -2 : -4),
+        ),
       ),
     ];
   }
@@ -1319,26 +1388,43 @@ class _GateState extends State<_Gate> with SingleTickerProviderStateMixin {
           label: '${g['hz'] ?? ''} ${g['py'] ?? ''}',
           child: Material(
             type: MaterialType.transparency,
-            child: AnimatedBuilder(
-              animation: _a,
-              builder: (c, _) {
-                final tt = _a.value * _len;
-                return Stack(
-                  children: [
-                    Positioned.fill(child: CustomPaint(painter: _GateBg(tt))),
-                    Positioned.fill(
-                      child: SafeArea(
-                        child: FittedBox(
-                          child: SizedBox(width: 412, height: 892, child: _stage(c, tt, door, n, t.gateSky, t.gateNew(app.fmt(n)), t.gateKeep, t.gateEnter)),
+            child: RepaintBoundary(
+              child: AnimatedBuilder(
+                animation: _a,
+                builder: (c, _) {
+                  final tt = _a.value * _len;
+                  return Stack(
+                    children: [
+                      Positioned.fill(child: CustomPaint(painter: _GateBg(tt))),
+                      Positioned.fill(
+                        child: SafeArea(
+                          child: FittedBox(
+                            child: SizedBox(width: 412, height: 892, child: _stage(c, tt, door, n, t.gateSky, t.gateNew(app.fmt(n)), t.gateKeep, t.gateEnter)),
+                          ),
                         ),
                       ),
-                    ),
-                    // the flash of the strike over everything
-                    if (tt > 1.0 && tt < 1.5)
-                      Positioned.fill(child: IgnorePointer(child: ColoredBox(color: Colors.white.withValues(alpha: .85 * (1 - (tt - 1.0) / .4).clamp(0, 1))))),
-                  ],
-                );
-              },
+                      // soft golden bloom as the barrier parts (no stark white flash)
+                      if (tt > 1.0 && tt < 1.6)
+                        Positioned.fill(
+                          child: IgnorePointer(
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: RadialGradient(
+                                  center: const Alignment(0, -.12),
+                                  radius: .85,
+                                  colors: [
+                                    const Color(0xFFECC277).withValues(alpha: .42 * (1 - (tt - 1.0) / .6).clamp(0, 1)),
+                                    const Color(0x00ECC277),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                },
+              ),
             ),
           ),
         ),
@@ -1639,22 +1725,25 @@ class _GateState extends State<_Gate> with SingleTickerProviderStateMixin {
           730,
           364,
           58,
-          Opacity(
-            opacity: _seg(t, 10.2, 10.7),
-            child: Transform.scale(
-              scale: .94 + .06 * _sp(_seg(t, 10.2, 10.9)),
-              child: Press(
-                onTap: () => Navigator.of(context).pop(),
-                scale: .97,
-                label: enter,
-                child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(29),
-                    gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFF3D595), Color(0xFFD9A94E)]),
-                    boxShadow: [BoxShadow(color: gold.withValues(alpha: .7), offset: const Offset(0, 14), blurRadius: 34, spreadRadius: -10)],
+          IgnorePointer(
+            ignoring: t < 10.2,
+            child: Opacity(
+              opacity: _seg(t, 10.2, 10.7),
+              child: Transform.scale(
+                scale: .94 + .06 * _sp(_seg(t, 10.2, 10.9)),
+                child: Press(
+                  onTap: () => Navigator.of(context).pop(),
+                  scale: .97,
+                  label: enter,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(29),
+                      gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFF3D595), Color(0xFFD9A94E)]),
+                      boxShadow: [BoxShadow(color: gold.withValues(alpha: .7), offset: const Offset(0, 14), blurRadius: 34, spreadRadius: -10)],
+                    ),
+                    alignment: Alignment.center,
+                    child: Text(enter, textScaler: TextScaler.noScaling, style: F.s(18, w: FontWeight.w800, c: const Color(0xFF1B1406))),
                   ),
-                  alignment: Alignment.center,
-                  child: Text(enter, textScaler: TextScaler.noScaling, style: F.s(18, w: FontWeight.w800, c: const Color(0xFF1B1406))),
                 ),
               ),
             ),
@@ -1672,10 +1761,12 @@ class _GateBg extends CustomPainter {
   @override
   void paint(Canvas c, Size s) {
     final warm = ((t - 3.6) / 2.4).clamp(0.0, 1.0);
-    c.drawRect(Offset.zero & s, Paint()..color = const Color(0xFF07080C));
+    final p = Paint()..color = const Color(0xFF07080C);
+    c.drawRect(Offset.zero & s, p);
     void glow(Offset at, double r, Color col) {
       final rect = Rect.fromCircle(center: at, radius: r);
-      c.drawRect(rect, Paint()..shader = RadialGradient(colors: [col, col.withValues(alpha: 0)], stops: const [0, .7]).createShader(rect));
+      p.shader = RadialGradient(colors: [col, col.withValues(alpha: 0)], stops: const [0, .7]).createShader(rect);
+      c.drawRect(rect, p);
     }
 
     glow(Offset(0, 0), s.width * 1.0, const Color(0xFF283C8C).withValues(alpha: .35));
@@ -1689,22 +1780,18 @@ class _GateBg extends CustomPainter {
 
 /// the five elements round the orb: five arcs of the ring, wood fire earth metal water
 class _Elements extends CustomPainter {
+  static final _paint = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 4
+    ..strokeCap = StrokeCap.round;
+
   @override
   void paint(Canvas c, Size s) {
     const cols = [Color(0xFF4CAF6E), Color(0xFFE0583A), Color(0xFFC9A24A), Color(0xFFC9CCD4), Color(0xFF5A9CF0)];
     final r = Rect.fromCircle(center: s.center(Offset.zero), radius: 92);
     for (var i = 0; i < 5; i++) {
-      c.drawArc(
-        r,
-        i * 2 * math.pi / 5,
-        2 * math.pi / 5 * .87,
-        false,
-        Paint()
-          ..color = cols[i]
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 4
-          ..strokeCap = StrokeCap.round,
-      );
+      _paint.color = cols[i];
+      c.drawArc(r, i * 2 * math.pi / 5, 2 * math.pi / 5 * .87, false, _paint);
     }
   }
 

@@ -28,21 +28,42 @@ class Donate(private val activity: Activity) : PurchasesUpdatedListener {
     private var details: Map<String, ProductDetails> = emptyMap()
     private var buying: ((String) -> Unit)? = null
 
+    private var connecting = false
+    private val waiters = mutableListOf<(Boolean) -> Unit>()
+
     private fun connect(done: (Boolean) -> Unit) {
         if (client.isReady) {
             done(true)
             return
         }
+        waiters.add(done)
+        if (connecting) return
+        connecting = true
         try {
             client.startConnection(object : BillingClientStateListener {
                 override fun onBillingSetupFinished(result: BillingResult) {
-                    done(result.responseCode == BillingClient.BillingResponseCode.OK)
+                    val ok = result.responseCode == BillingClient.BillingResponseCode.OK
+                    val pending = waiters.toList()
+                    waiters.clear()
+                    connecting = false
+                    for (w in pending) w(ok)
                 }
 
-                override fun onBillingServiceDisconnected() {}
+                override fun onBillingServiceDisconnected() {
+                    connecting = false
+                    val pending = waiters.toList()
+                    waiters.clear()
+                    for (w in pending) w(false)
+                    val b = buying
+                    buying = null
+                    b?.invoke("error")
+                }
             })
         } catch (e: Exception) {
-            done(false)
+            connecting = false
+            val pending = waiters.toList()
+            waiters.clear()
+            for (w in pending) w(false)
         }
     }
 

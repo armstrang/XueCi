@@ -14,7 +14,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 
 import '../data/bct.dart';
-import '../data/pinyin.dart' show tone;
+import '../data/pinyin.dart' show tone, ttsSegments;
 import '../data/seal.dart';
 import '../data/store.dart';
 import '../data/words.dart';
@@ -30,6 +30,9 @@ import 'mastery.dart';
 import 'native.dart';
 import 'speech.dart';
 import 'runner.dart';
+import 'talk/model.dart';
+import 'talk/nlu.dart';
+import 'talk/sound.g.dart';
 
 late App app;
 
@@ -43,6 +46,7 @@ const fxModes = ['auto', 'low', 'full'];
 /// the practice question types of the Quiz. The HSK simulation is not one of them: it is started from the Tests tab
 /// ([App.mockMode]), so a saved 'mock' from an earlier version falls back to the default
 const qTypes = ['m', 'f', 's', 'l', 'c', 't'];
+const ttsRates = [0.7, 0.9, 1.05];
 
 class App extends ChangeNotifier {
   final Store store;
@@ -95,28 +99,43 @@ class App extends ChangeNotifier {
         if (!adopt) leg = null;
       }
     }
-    store.open(legacy: leg, adopt: adopt);
+    store.open(legacy: leg, adopt: adopt, preloaded: saved);
 
-    final texts = <String, L10>{};
-    for (final l in langs) {
-      texts[l] = L10.fromJson(l, await bundle.loadString('assets/i18n/$l.json'));
-    }
     final pref0 = store.get('mm_lang', 'auto');
     final pref = pref0 is String && (pref0 == 'auto' || langs.contains(pref0)) ? pref0 : 'auto';
     final lang = pref == 'auto' ? (sysLang ?? _sysLang()) : pref;
 
-    final core = json.decode(await bundle.loadString('assets/data/core.json')) as Map;
-    final cols = (core['cols'] as List).cast<String>();
-    final words = [for (final r in core['rows'] as List) Word.row(cols, r as List)];
+    // Load i18n bundles, core vocab, active language meanings, and BCT bank concurrently.
+    final i18nFuts = [for (final l in langs) bundle.loadString('assets/i18n/$l.json')];
+    final coreFut = bundle.loadString('assets/data/core.json');
+    final langFut = bundle.loadString('assets/data/$lang.json');
+    final bctFut = BctBank.load(bundle).then<BctBank?>((v) => v, onError: (_) => null);
+    final results = await Future.wait([
+      Future.wait(i18nFuts),
+      coreFut,
+      langFut,
+      bctFut,
+    ]);
+    final i18nRaw = results[0] as List<String>;
+    final texts = <String, L10>{
+      for (var i = 0; i < langs.length; i++) langs[i]: L10.fromJson(langs[i], i18nRaw[i]),
+    };
+
+    final core = json.decode(results[1] as String) as Map;
+    final wc = WordCols((core['cols'] as List).cast<String>());
+    final words = [for (final r in core['rows'] as List) Word.rowIndexed(wc, r as List)];
+    _applyLangMap(words, lang, json.decode(results[2] as String) as Map);
     final vocab = Vocab(words, lang: lang);
-    await _addLang(bundle, words, lang, '');
     vocab.loaded.add(lang);
+    vocab.buildKeys();
+
     final lv = store.get('xc_lvl', null);
     final gate = lv is Map && jsTruthy(lv['gate']);
     final a = App._(store, vocab, texts, bundle, pref, lang);
     if (gate) await a._openBand();
     store.migrate({...vocab.data.map((d) => d.id), ...a._bandIdsCache});
     a.lm = LM(store, vocab, random: random, clock: clock, tzOffset: tzOffset);
+    a.lm.bct = results[3] as BctBank?;
     await a._initGram();
     await a._init();
     return a;
@@ -142,6 +161,15 @@ class App extends ChangeNotifier {
 
   String sysLang() => _sysLang();
 
+  static void _applyLangMap(List<Word> words, String l, Map j) {
+    final rows = j['rows'] as List;
+    if (rows.length != words.length) throw StateError('$l does not match the word list');
+    for (var i = 0; i < rows.length; i++) {
+      words[i].m[l] = rows[i][0] as String;
+      words[i].t[l] = rows[i][1] as String;
+    }
+  }
+
   static Future<void> _addLang(AssetBundle b, List<Word> words, String l, String part) async {
     Map j;
     if (part.isEmpty) {
@@ -149,12 +177,7 @@ class App extends ChangeNotifier {
     } else {
       j = unseal((await b.load('assets/data/s-$l.bin')).buffer.asUint8List(), 's-$l.bin', _hsk6) as Map;
     }
-    final rows = j['rows'] as List;
-    if (rows.length != words.length) throw StateError('$l$part does not match the word list');
-    for (var i = 0; i < rows.length; i++) {
-      words[i].m[l] = rows[i][0] as String;
-      words[i].t[l] = rows[i][1] as String;
-    }
+    _applyLangMap(words, l, j);
   }
 
   static String _hsk6 = '';
@@ -170,8 +193,8 @@ class App extends ChangeNotifier {
     _hsk6 = vocab.data.where((d) => d.l == 6).map((d) => d.h).join();
     final pk = unseal((await bundle.load('assets/data/s0.bin')).buffer.asUint8List(), 's0.bin', _hsk6) as Map;
     final c = pk['core'] as Map;
-    final cols = (c['cols'] as List).cast<String>();
-    _bandWords = [for (final r in c['rows'] as List) Word.row(cols, r as List)];
+    final wc = WordCols((c['cols'] as List).cast<String>());
+    _bandWords = [for (final r in c['rows'] as List) Word.rowIndexed(wc, r as List)];
     for (final l in vocab.loaded) {
       await _addLang(bundle, _bandWords, l, '-b');
     }
@@ -192,6 +215,7 @@ class App extends ChangeNotifier {
   Future<void> openBand() async {
     if (vocab.band) return;
     await _openBand();
+    _sounds = null;
     lm.bandAdded();
     gram?.addBand(sealedX['gram'] as List?, vocab);
     notifyListeners();
@@ -229,8 +253,10 @@ class App extends ChangeNotifier {
 
   /// weekdays Monday first (0 = Sunday, as JS getDay); names in the study language (4 Jan 2026 was a Sunday)
   static const wk = [1, 2, 3, 4, 5, 6, 0];
-  String wkName(int w, {bool long = false}) =>
-      (long ? DateFormat.EEEE(intlLoc) : DateFormat.E(intlLoc)).format(DateTime(2026, 1, 4 + w));
+  String wkName(int w, {bool long = false}) {
+    _ensureFmt();
+    return (long ? _dfEEEE : _dfE).format(DateTime(2026, 1, 4 + w));
+  }
 
   // ---------------------------------------------------------------- the screen state (state.js)
   int level = 1;
@@ -255,6 +281,8 @@ class App extends ChangeNotifier {
   /// the BCT rank and numbers (own statistics, apart from the HSK realm)
   BctRankInfo get bctInfo => memo('bctinfo', () => bctRankInfo(bprog, lm.bct, lm.mocks));
   String gramBook = 'h3'; // the grammar book shown: h3 HSK 3.0, h2 HSK 2.0, bct, yct (v1.8)
+  double ttsRate = 0.9; // preferred Mandarin TTS speed (0.7 / 0.9 / 1.05)
+  String? ttsVoice; // preferred Android Mandarin voice name (null = system best local voice)
   String theme = 'auto';
   String fxPref = 'full'; // Josh: glassy by default; auto and low stay in Settings
   bool fxDown = false; // the frame watcher stepped down once (xc_fxd)
@@ -270,10 +298,15 @@ class App extends ChangeNotifier {
     if (hkLv != 1) 'hk': hkLv,
     if (gramBook != 'h3') 'gb': gramBook,
     if (study != 'hsk') 'sm': study,
+    if ((ttsRate - 0.9).abs() > 0.01) 'tr': ttsRate,
+    if (ttsVoice != null && ttsVoice!.isNotEmpty) 'tv': ttsVoice,
   });
   void saveNote() => store.set('xc_note', note);
 
+  int _lastMutedToast = 0;
+
   Future<void> _init() async {
+    store.onPersistError = () => toast(t.dataFail, 4000);
     final ui = store.get('hsk16_ui', {});
     if (ui is Map) {
       final l = ui['level'];
@@ -292,10 +325,14 @@ class App extends ChangeNotifier {
       if (hk is num && hkLevels.contains(hk.toInt())) hkLv = hk.toInt();
       if (gramBooks.contains(ui['gb'])) gramBook = ui['gb'] as String; // a book without points: see _initGram
       if (ui['sm'] == 'bct') study = 'bct';
+      final tr = ui['tr'];
+      if (tr is num && tr.isFinite) ttsRate = tr.toDouble().clamp(0.65, 1.25);
+      final tv = ui['tv'];
+      if (tv is String && tv.isNotEmpty) ttsVoice = tv;
     }
     final th = store.get('hsk16_theme', null);
     theme = themes.contains(th) ? th as String : 'auto';
-    final fx = store.get('xc_fx', 'auto');
+    final fx = store.get('xc_fx', 'full');
     fxPref = fxModes.contains(fx) ? fx as String : 'full';
     fxDown = jsTruthy(store.get('xc_fxd', 0));
     spkLog = SpkLog(store.get('xc_spk', null));
@@ -316,8 +353,24 @@ class App extends ChangeNotifier {
     });
     // speech: the engine starts with the activity; its state arrives now or a moment later (ttsReady)
     Native.I.ttsChanged = notifyListeners;
-    if (Native.I.isAndroid) await Native.I.ttsStatus();
-    lm.saveStats();
+    Native.I.ttsEv = _onTtsEv;
+    if (Native.I.isAndroid) {
+      await Native.I.ttsStatus();
+      if (ttsVoice != null) Native.I.ttsSetVoice(ttsVoice);
+    }
+  }
+
+  void _onTtsEv(Map ev) {
+    final kind = '${ev['t'] ?? ''}';
+    if (kind == 'done' || kind == 'error' || (kind == 'stop' && ev['interrupted'] != true)) {
+      if (activeTts.value != null) activeTts.value = null;
+    } else if (kind == 'muted') {
+      final now = DateTime.now().millisecondsSinceEpoch;
+      if (now - _lastMutedToast > 10000) {
+        _lastMutedToast = now;
+        toast(t.ttsMuted, 3500);
+      }
+    }
   }
 
   // ---------------------------------------------------------------- mastery
@@ -346,22 +399,42 @@ class App extends ChangeNotifier {
     _ => 'en',
   };
   String get intlLoc => _intlLoc(lang);
-  String fmt(num n) => NumberFormat.decimalPattern(intlLoc).format(n);
+  String _fmtLoc = '';
+  late NumberFormat _nf0, _nf1;
+  late DateFormat _dfMMMd, _dfYMMMd, _dfE, _dfEEEE;
+
+  void _ensureFmt() {
+    final loc = intlLoc;
+    if (_fmtLoc == loc) return;
+    _fmtLoc = loc;
+    _nf0 = NumberFormat.decimalPattern(loc);
+    _nf1 = NumberFormat.decimalPattern(loc)..maximumFractionDigits = 1;
+    _dfMMMd = DateFormat.MMMd(loc);
+    _dfYMMMd = DateFormat.yMMMd(loc);
+    _dfE = DateFormat.E(loc);
+    _dfEEEE = DateFormat.EEEE(loc);
+  }
+
+  String fmt(num n) {
+    _ensureFmt();
+    return _nf0.format(n);
+  }
+
   String fmt1(double x) {
-    final f = NumberFormat.decimalPattern(intlLoc)..maximumFractionDigits = 1;
-    return f.format(x);
+    _ensureFmt();
+    return _nf1.format(x);
   }
 
   String pctTxt(double p) {
     if (p > 0 && p < 10) {
-      final f = NumberFormat.decimalPattern(intlLoc)..maximumFractionDigits = 1;
-      return '${f.format(p)}%';
+      return '${fmt1(p)}%';
     }
     return '${fmt(p.floor())}%';
   }
 
   /// a date as on the screens: day and short month (with the year when it is not this year)
   String dateS(Object x) {
+    _ensureFmt();
     DateTime d;
     if (x is String) {
       final p = x.split('-').map(int.parse).toList();
@@ -370,7 +443,7 @@ class App extends ChangeNotifier {
       d = x as DateTime;
     }
     final now = lm.dayDate(lm.today());
-    return (d.year == now.year ? DateFormat.MMMd(intlLoc) : DateFormat.yMMMd(intlLoc)).format(d);
+    return (d.year == now.year ? _dfMMMd : _dfYMMMd).format(d);
   }
 
   /// minutes since 1 Jan 2026 UTC → the local calendar date
@@ -457,6 +530,59 @@ class App extends ChangeNotifier {
   bool _ttsTest = false;
   set ttsTest(bool v) => _ttsTest = v;
 
+  /// Active utterance tag while TTS is speaking, so speaker buttons highlight and allow tap-to-stop.
+  final ValueNotifier<String?> activeTts = ValueNotifier(null);
+  List<TtsVoiceInfo> ttsVoices = const [];
+
+  Future<List<TtsVoiceInfo>> loadTtsVoices() async {
+    ttsVoices = await Native.I.ttsVoices();
+    notifyListeners();
+    return ttsVoices;
+  }
+
+  void setTtsRate(double rate, {bool silent = false}) {
+    final clamped = rate.clamp(0.65, 1.25).toDouble();
+    if ((ttsRate - clamped).abs() < 0.005) return;
+    ttsRate = clamped;
+    saveUI();
+    notifyListeners();
+    if (!silent) toast('${clamped.toStringAsFixed(clamped == 1.05 ? 2 : 1)}×');
+  }
+
+  Future<void> setTtsVoice(String? name, {bool silent = false}) async {
+    final clean = (name != null && name.isNotEmpty) ? name : null;
+    ttsVoice = clean;
+    saveUI();
+    if (Native.I.isAndroid) await Native.I.ttsSetVoice(clean);
+    notifyListeners();
+    if (!silent && clean != null) {
+      speakText('你好，欢迎练习中文。', id: '_voice_preview');
+    }
+  }
+
+  /// Speaks Mandarin text with normalization, polyphonic disambiguation (when [pinyin] is provided),
+  /// and multi-segment natural pauses for dialogues and long passages.
+  bool speakText(String text, {String? pinyin, double? rate, bool slow = false, String? id}) {
+    final raw = text.trim();
+    if (raw.isEmpty || !canSpeak()) return false;
+    final segs = ttsSegments(raw, pinyin: pinyin);
+    if (segs.isEmpty) return false;
+    final r = (rate ?? (slow ? math.max(0.6, ttsRate * 0.72) : ttsRate)).clamp(0.55, 1.35);
+    final key = id ?? raw;
+    activeTts.value = key;
+    if (segs.length > 1) {
+      Native.I.speakSegments(segs, rate: r, pauseMs: slow ? 460 : 320, id: key);
+    } else {
+      Native.I.speak(segs.first, rate: r, id: key);
+    }
+    return true;
+  }
+
+  void stopSpeaking() {
+    activeTts.value = null;
+    Native.I.stopSpeaking();
+  }
+
   // ---------------------------------------------------------------- speaking practice
   /// the phone has a speech recognizer (asked once at start)
   bool canListen = false;
@@ -468,7 +594,7 @@ class App extends ChangeNotifier {
   bool _micDenied = false;
 
   /// listens once inside the app and marks [target]; [onEvent] gets the loudness and what was heard so far.
-  /// Falls back to the phone's recognizer window when the phone can't listen inside apps. null when stopped.
+  /// Falls back to the phone's recognizer window when the phone can't listen inside apps. null when stopped/cancelled.
   Future<SpeakResult?> hear(String target, {void Function(Map ev)? onEvent, int limitMs = 15000}) async {
     final h = await listenRaw(onEvent: onEvent, limitMs: limitMs);
     if (h == null) return null;
@@ -476,8 +602,9 @@ class App extends ChangeNotifier {
   }
 
   /// listens once inside the app: the recognizer's guesses (best first), [] when nothing was heard, null when
-  /// listening isn't possible (no permission, no recognizer: the learner was told)
+  /// cancelled/paused or listening isn't possible (no permission, no recognizer: the learner was told)
   Future<List<String>?> listenRaw({void Function(Map ev)? onEvent, int limitMs = 15000, bool conversation = false}) async {
+    activeTts.value = null;
     Native.I.listenEv = onEvent;
     var h = await Native.I.listenIn(limitMs: limitMs, conversation: conversation);
     Native.I.listenEv = null;
@@ -491,8 +618,8 @@ class App extends ChangeNotifier {
       return null;
     }
     if (h != null && h.length == 1 && h.first == '!') h = await Native.I.listen(t.spkPrompt);
-    // stopped or failed without words: say so ("nothing was heard") instead of going quiet
-    if (h == null) return const [];
+    // null means the session was explicitly cancelled or paused (e.g. app backgrounded): do not score as silence.
+    if (h == null) return null;
     if (h.length == 1 && h.first == '!') {
       canListen = false;
       toast(t.spkNone, 5000);
@@ -506,6 +633,24 @@ class App extends ChangeNotifier {
     return h;
   }
 
+  // ---------------------------------------------------------------- Talk NLU (lazy-loaded once off UI thread)
+  TalkNlu? _talkNlu;
+  Future<TalkNlu>? _talkNluFuture;
+
+  Future<TalkNlu> loadTalkNlu() {
+    if (_talkNlu != null) return Future.value(_talkNlu!);
+    return _talkNluFuture ??= () async {
+      TalkModel? model;
+      try {
+        final raw = await bundle.loadString('assets/data/talk_model.json');
+        model = await Isolate.run(() => TalkModel.fromJson(raw, soundFrom, soundTo));
+      } catch (_) {
+        model = null;
+      }
+      return _talkNlu = TalkNlu(model: model);
+    }();
+  }
+
   // ---------------------------------------------------------------- the grammar book (grammar.dart, v1.6)
   GBook? gram;
   late GProg gprog;
@@ -517,10 +662,12 @@ class App extends ChangeNotifier {
     bprog = BProg(store, lm);
     try {
       gram = await GBook.load(bundle, vocab);
-      try {
-        lm.bct = await BctBank.load(bundle);
-      } catch (_) {
-        lm.bct = null;
+      if (lm.bct == null) {
+        try {
+          lm.bct = await BctBank.load(bundle);
+        } catch (_) {
+          lm.bct = null;
+        }
       }
       if (vocab.band) gram!.addBand(sealedX['gram'] as List?, vocab);
     } catch (_) {
@@ -590,9 +737,13 @@ class App extends ChangeNotifier {
     }
   }
 
+  /// True while a Bicara BCT conversation is active (hides TabBar2); false on its level picker.
+  bool talkActive = false;
+
   void go(String s) {
     if (s == 'hskk' && bctMode) s = 'home';
     if (s == 'stats' && screen != 'stats') prevScreen = screen;
+    stopSpeaking();
     for (final f in beforeShow) {
       f();
     }
@@ -602,6 +753,7 @@ class App extends ChangeNotifier {
       mockSec = null;
       mockPick = '';
     }
+    if (s != 'talk') talkActive = false;
     runner.reset();
     menuOpen = false;
     screen = s;
@@ -864,16 +1016,18 @@ class App extends ChangeNotifier {
   void changed() => notifyListeners();
 
   /// The engine's views of the data (soul, streak, stability, advice…) cost real time on a phone, and several screens
-  /// and rebuilds ask for the same ones. They are kept while the stored data and the minute are the same; any write
-  /// to the store (an answer, a test, a setting) or the next minute computes them again.
+  /// and rebuilds ask for the same ones. They are kept while progress data, minute, TTS state, and band are unchanged.
   final Map<String, Object?> _memo = {};
   int _memoVer = -1, _memoMin = -1;
+  bool _memoTts = false, _memoBand = false;
   T memo<T>(String key, T Function() f) {
-    final v = store.ver, m = lm.now();
-    if (v != _memoVer || m != _memoMin) {
+    final v = store.progressVer, m = lm.now(), ts = ttsOK, bd = band;
+    if (v != _memoVer || m != _memoMin || ts != _memoTts || bd != _memoBand) {
       _memo.clear();
       _memoVer = v;
       _memoMin = m;
+      _memoTts = ts;
+      _memoBand = bd;
     }
     if (_memo.containsKey(key)) return _memo[key] as T;
     final r = f();
@@ -881,11 +1035,13 @@ class App extends ChangeNotifier {
     return r;
   }
 
-  /// counts every change: the theme carries it, so every widget that reads the theme redraws with the app
+  /// Counts every app state change; screens listen directly without triggering Theme InheritedWidget broadcasts.
   int tick = 0;
+  final ValueNotifier<int> uiVer = ValueNotifier(0);
   @override
   void notifyListeners() {
     tick++;
+    uiVer.value = tick;
     super.notifyListeners();
   }
 }

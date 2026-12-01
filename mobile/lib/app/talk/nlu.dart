@@ -54,6 +54,8 @@ class TalkNlu {
       : _cues = [for (final c in talkCues) _C(c)],
         _reasons = {for (final e in talkReasons.entries) e.key: RegExp(e.value)};
 
+  static Map<int, int> get foldMap => _fold;
+
   static Map<int, int> _makeFold() {
     final a = soundFrom.runes.toList(), b = soundTo.runes.toList();
     return {for (var i = 0; i < a.length; i++) a[i]: b[i]};
@@ -66,10 +68,25 @@ class TalkNlu {
   List<Frame> parse(List<String> hyps) {
     final ruled = _rules(hyps);
     final m = model;
-    if (m == null || hyps.isEmpty) return ruled;
+    if (hyps.isEmpty) return ruled;
     final primary = repair(hyps.first);
     final framing = splitClauses(withoutQuotes(primary));
     final arrivalDenied = _arrivalRefusal(framing);
+    if (m == null) {
+      final out = List<Frame>.of(ruled);
+      final byKey = {for (final f in ruled) f.key: f};
+      if (arrivalDenied != null && !byKey.containsKey('promise_time+')) {
+        out.removeWhere((f) => f.act == 'promise_time');
+        out.add(arrivalDenied);
+      }
+      if (framing.any((c) => _followUp.hasMatch(c.text)) &&
+          !framing.any((c) => !c.q && !c.cond && _reportedIncident.hasMatch(c.text))) {
+        out.removeWhere((f) => f.act == 'cause' && f.pol == '+');
+      }
+      _verifySpeechActs(primary, framing, out);
+      out.sort((a, b) => talkActs.indexOf(a.act).compareTo(talkActs.indexOf(b.act)));
+      return out;
+    }
     // the model's view: the guesses' probabilities, best guess weighing most
     final p = <String, double>{};
     var tw = 0.0;
@@ -182,6 +199,9 @@ class TalkNlu {
   /// the acts taken as said (conf >= ok)
   List<Frame> said(List<String> hyps) => parse(hyps).where((f) => f.conf >= ok).toList();
 
+  static final _ansYes = RegExp(r'^(答案是)?(可以|会|能|行|有|当然|肯定)(的|啊|呀|会的|可以)*$');
+  static final _qParticles = RegExp(r'(吗|么|呢)$');
+
   List<Frame> parseOne(String text) {
     // words quoted from someone else say nothing of the speaker
     text = repair(withoutQuotes(text));
@@ -191,8 +211,8 @@ class TalkNlu {
       final c = clauses[ci];
       final prev = ci > 0 ? clauses[ci - 1] : null;
       // a question the speaker answers at once (能不能星期六送到？可以的 / 会不会赔偿？会的) says what it asks
-      if (prev != null && prev.q && RegExp('^(答案是)?(可以|会|能|行|有|当然|肯定)(的|啊|呀|会的|可以)*\$').hasMatch(c.text)) {
-        final plain = prev.text.replaceAll(_question, '').replaceAll(RegExp('(吗|么|呢)\$'), '');
+      if (prev != null && prev.q && _ansYes.hasMatch(c.text)) {
+        final plain = prev.text.replaceAll(_question, '').replaceAll(_qParticles, '');
         out.addAll(_clause(Clause(plain, false), null, null));
         continue;
       }
@@ -213,10 +233,15 @@ class TalkNlu {
     '物流', '快递', '工厂', '故障', '天气', '堵车', '库存', '仓库',
     '客服', '办公室', '就算', '是否需要', '无法送到', '正式答复', '服务',
   ];
+  static const _repairProtect = {
+    '致歉', '一千', '加入', '克服', '消失', '犹豫', '鼓掌', '完了', '一经', '商务', '业务', '财务', '税务', '事务', '义务',
+  };
   static final List<(String, String)> _repairFold = [for (final w in repairWords) (fold(w), w)];
   static const _nums = '零一二两三四五六七八九十';
   static final Map<String, String> _numOf = {for (final n in _nums.split('')) fold(n): n};
   static final _numCtx = RegExp('^(折|天|号|个点|小时|个工作日|工作日|个小时)');
+  static final _numBefore = RegExp(r'(星期|礼拜|周|百分之)$');
+  static final _daDiscountAfter = RegExp(r'^[零一二两三四五六七八九十点.]?折');
   static final _moneyNumber = RegExp(r'[零〇一二两三四五六七八九十百千万]{2,}(?=元|块|角|毛|分|原路退|退|[，。！？,!?]|$)');
 
   static String repair(String t, {bool protectAmounts = false}) {
@@ -228,7 +253,12 @@ class TalkNlu {
     for (final (fw, w) in _repairFold) {
       var i = f.indexOf(fw);
       while (i >= 0) {
-        if (!amounts.any((amount) => amount.start < i + w.length && i < amount.end)) {
+        final orig = t.substring(i, i + w.length);
+        final protected = orig == w ||
+            _repairProtect.contains(orig) ||
+            (w.length == 2 && _C._words.contains(orig)) ||
+            amounts.any((amount) => amount.start < i + w.length && i < amount.end);
+        if (!protected) {
           for (var k = 0; k < w.length; k++) {
             out[i + k] = w[k];
           }
@@ -243,9 +273,12 @@ class TalkNlu {
       if (n == null || out[i] == n || _nums.contains(out[i])) continue;
       final after = s.substring(i + 1);
       final before = s.substring(0, i);
+      final afterDa = before.endsWith('打') &&
+          (_daDiscountAfter.hasMatch(after) || (after.length >= 2 && _numOf.containsKey(f[i + 1]) && after[1] == '折'));
       final ctx = _numCtx.hasMatch(after) ||
           (i + 1 < out.length && _numOf.containsKey(f[i + 1]) && _numCtx.hasMatch(s.substring(i + 2))) ||
-          RegExp('(星期|礼拜|周|百分之|打)\$').hasMatch(before) ||
+          _numBefore.hasMatch(before) ||
+          afterDa ||
           (i > 0 && _nums.contains(out[i - 1]) && _numCtx.hasMatch(after));
       if (ctx) {
         out[i] = n;
@@ -562,14 +595,14 @@ class TalkNlu {
       if ((offer || act == 'apologize') && _topic.hasMatch(after)) none = true;
       if (offer && act != 'promise_time' && _hedge.hasMatch(before)) none = true;
       if (offer && _meta.hasMatch(before)) none = true;
-      if (offer && (_notButIs.hasMatch(before) || RegExp('^.{0,3}不是不(能|想|给|可以)').hasMatch(after)) && next != null && _depends.hasMatch(next.text)) {
+      if (offer && (_notButIs.hasMatch(before) || _notNotOffer.hasMatch(after)) && next != null && _depends.hasMatch(next.text)) {
         none = true;
       }
-      if (act == 'resend' && RegExp('已经(.{0,2})\$').hasMatch(before)) none = true;
+      if (act == 'resend' && _alreadyBefore.hasMatch(before)) none = true;
       if (act == 'resend' && _notGoods.hasMatch(t)) none = true;
       if (act == 'apologize' && _thirdSubj.hasMatch(before)) none = true;
-      if (RegExp('^过(?!去|来)').hasMatch(after)) none = true;
-      if (questionActs.contains(act) && (pol < 0 || RegExp('(不知道|不清楚|不确定|不用|不必)').hasMatch(before))) none = true;
+      if (_pastGuo.hasMatch(after)) none = true;
+      if (questionActs.contains(act) && (pol < 0 || _noQuestionBefore.hasMatch(before))) none = true;
       if (act == 'promise_time' && kept.any((k) => k.cue.c.act == 'ask_deadline')) none = true;
       if (offer && next != null && _cancel.hasMatch(next.text)) pol = -1;
       if (_question.hasMatch(before) && !questionActs.contains(act)) none = true;
@@ -586,7 +619,7 @@ class TalkNlu {
       if (none) continue;
       String? reason;
       if (act == 'deny_fault' && pol < 0) continue;
-      if (act == 'compensate' && pol < 0 && RegExp('退(款|钱|货)').hasMatch(t.substring(h.s, h.e))) {
+      if (act == 'compensate' && pol < 0 && _refundCueRe.hasMatch(t.substring(h.s, h.e))) {
         out.add(Frame('refuse', '+', conf, span: t.substring(h.s, h.e)));
         continue;
       }
@@ -594,7 +627,7 @@ class TalkNlu {
         out.add(Frame('refuse', '+', conf, span: t.substring(h.s, h.e)));
         continue;
       }
-      if (act == 'ask_order' && !RegExp('(请|麻烦|发|告诉|提供|给我|多少|是什么|报|查|说一下|看一下|方便|吗|呢|几|哪)').hasMatch(t) && !q) {
+      if (act == 'ask_order' && !_askOrderCue.hasMatch(t) && !q) {
         conf *= .7;
       }
       out.add(Frame(act, pol > 0 ? '+' : '-', conf,
@@ -604,26 +637,26 @@ class TalkNlu {
           span: t.substring(h.s, h.e)));
     }
 
-    // causes: a reason with a mark of delay or trouble near it
-    if (!c.cond || true) {
+    // causes: a reason with a mark of delay or trouble near it; in a conditional clause only counterfactuals count
+    final counterCond = c.cond && next != null && _causeCounter.hasMatch(next.text);
+    if (!c.cond || counterCond) {
       for (final e in _reasons.entries) {
         final m = e.value.firstMatch(t) ?? e.value.firstMatch(f);
         if (m == null) continue;
         if (kept.any((k) => k.s <= m.start && m.end <= k.e && k.cue.c.act != 'deny_fault' && k.cue.c.act != 'apologize')) continue;
         final marked = _strong.hasMatch(t) ||
             _marks.hasMatch(t) ||
-            RegExp('(因为|由于)').hasMatch(prev?.text ?? '') ||
+            _becausePrev.hasMatch(prev?.text ?? '') ||
             _marks.hasMatch(next?.text ?? '');
-        if (q || _quote.hasMatch(t.substring(0, m.start)) && !RegExp('(说|讲)').hasMatch(t.substring(m.start))) continue;
-        if (RegExp('(哪一|哪个|哪段|哪里|是否|是不是|为了|申请)').hasMatch(t)) continue;
-        if (RegExp('(对于|关于)\$').hasMatch(t.substring(0, m.start))) continue;
+        if (q || _quote.hasMatch(t.substring(0, m.start)) && !_sayVerb.hasMatch(t.substring(m.start))) continue;
+        if (_causeQuestionWords.hasMatch(t)) continue;
+        if (_causeAbout.hasMatch(t.substring(0, m.start))) continue;
         var pol = 1;
         final lead = t.substring(0, m.start).replaceAll(_mustDouble, '必须').replaceAll(_notNeg, '〇');
         final leadTail = lead.length > 6 ? lead.substring(lead.length - 6) : lead;
-        if (RegExp('(不是|并非|并不是|不在于|不是因为|并不是因为|跟.{0,3}没关系|和.{0,3}无关|并没有|没有|别怪|不怪)').hasMatch(leadTail)) pol = -1;
-        final counter = c.cond && next != null && RegExp('就.{0,6}了').hasMatch(next.text);
-        if (counter) pol = 1;
-        out.add(Frame('cause', pol > 0 ? '+' : '-', marked || counter ? .95 : .5, reason: e.key, span: m[0]!));
+        if (_causeNeg.hasMatch(leadTail)) pol = -1;
+        if (counterCond) pol = 1;
+        out.add(Frame('cause', pol > 0 ? '+' : '-', marked || counterCond ? .95 : .5, reason: e.key, span: m[0]!));
       }
     }
 
@@ -649,17 +682,55 @@ class TalkNlu {
     return res;
   }
 
+  static final _notNotOffer = RegExp('^.{0,3}不是不(能|想|给|可以)');
+  static final _alreadyBefore = RegExp(r'已经(.{0,2})$');
+  static final _pastGuo = RegExp('^过(?!去|来)');
+  static final _noQuestionBefore = RegExp('(不知道|不清楚|不确定|不用|不必)');
+  static final _refundCueRe = RegExp('退(款|钱|货)');
+  static final _askOrderCue = RegExp('(请|麻烦|发|告诉|提供|给我|多少|是什么|报|查|说一下|看一下|方便|吗|呢|几|哪)');
+  static final _becausePrev = RegExp('(因为|由于)');
+  static final _sayVerb = RegExp('(说|讲)');
+  static final _causeQuestionWords = RegExp('(哪一|哪个|哪段|哪里|是否|是不是|为了|申请)');
+  static final _causeAbout = RegExp(r'(对于|关于)$');
+  static final _causeNeg = RegExp('(不是|并非|并不是|不在于|不是因为|并不是因为|跟.{0,3}没关系|和.{0,3}无关|并没有|没有|别怪|不怪)');
+  static final _causeCounter = RegExp('就.{0,6}了');
+
   // ---------------------------------------------------------------- slots
 
   static const _digit = {'零': 0, '〇': 0, '一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9};
+  static const _approxRanges = {
+    '一二': 2, '一两': 2, '两三': 3, '二三': 3, '三四': 4, '三五': 5, '四五': 5, '五六': 6, '六七': 7, '七八': 8, '八九': 9,
+  };
 
-  /// a number written in digits or hanzi (一百二十, 十五, 2.5, 八五 as 8.5 in 八五折)
+  /// a number written in digits or hanzi (一百二十, 十五, 2.5, 八点五, 八五 as 85 in 八五折)
   static num? readNumber(String s) {
     s = s.replaceAll('．', '.').replaceAll('点', '.');
     final d = double.tryParse(s);
     if (d != null) return d;
     if (s.isEmpty) return null;
     if (s == '半') return .5;
+    final dot = s.indexOf('.');
+    if (dot >= 0) {
+      if (s.indexOf('.', dot + 1) >= 0) return null;
+      final head = s.substring(0, dot), tail = s.substring(dot + 1);
+      if (tail.isEmpty) return null;
+      final whole = head.isEmpty ? 0 : readNumber(head);
+      if (whole == null) return null;
+      final fracBuf = StringBuffer();
+      for (final r in tail.runes) {
+        final ch = String.fromCharCode(r);
+        if (r >= 0x30 && r <= 0x39) {
+          fracBuf.write(ch);
+        } else if (_digit.containsKey(ch)) {
+          fracBuf.write(_digit[ch]);
+        } else {
+          return null;
+        }
+      }
+      final frac = int.tryParse(fracBuf.toString());
+      if (frac == null) return null;
+      return whole + frac / pow(10, fracBuf.length);
+    }
     if (s.runes.every((r) => _digit.containsKey(String.fromCharCode(r)))) {
       // 八五 → 85, 九 → 9
       return int.parse(s.runes.map((r) => _digit[String.fromCharCode(r)]!).join());
@@ -673,13 +744,13 @@ class TalkNlu {
         total += (cur == 0 ? 1 : cur) * 10;
         cur = 0;
       } else if (ch == '百') {
-        total += cur * 100;
+        total += (cur == 0 && total == 0 ? 1 : cur) * 100;
         cur = 0;
       } else if (ch == '千') {
-        total += cur * 1000;
+        total += (cur == 0 && total == 0 ? 1 : cur) * 1000;
         cur = 0;
       } else if (ch == '万') {
-        total = (total + cur) * 10000;
+        total = (total + (cur == 0 && total == 0 ? 1 : cur)) * 10000;
         cur = 0;
       } else {
         return null;
@@ -688,18 +759,18 @@ class TalkNlu {
     return total + cur;
   }
 
-  static final _zhe = RegExp('([零一二两三四五六七八九十点\\d.．]{1,3})折');
-  static final _pctRe = RegExp('(百分之([零一二两三四五六七八九十\\d.]+)|([\\d.]+|[一二两三四五六七八九十]+)\\s*(%|％|个点|个百分点))');
+  static final _zhe = RegExp('([零一二两三四五六七八九十点\\d.．]{1,4})折');
+  static final _pctRe = RegExp('(百分之([零一二两三四五六七八九十点\\d.]+)|([\\d.]+|[一二两三四五六七八九十点]+)\\s*(%|％|个点|个百分点))');
 
-  /// the discount in percent off the price, if the words say it (九折 10, 八五折 15, 8.5折 15, 对折 50, 百分之十 10)
+  /// the discount in percent off the price, if the words say it (九折 10, 八五折 15, 八点五折 15, 8.5折 15, 对折 50, 百分之十 10)
   static int? readPct(String t) {
     if (t.contains('对折') || t.contains('半价')) return 50;
     final m = _zhe.firstMatch(t);
     if (m != null) {
       final v = readNumber(m[1]!);
       if (v != null) {
-        // 9 → 90 %, 85 → 85 %, 8.5 → 85 %
-        final paid = v < 10 ? v * 10 : v.toDouble();
+        // 9 → 90 %, 85 → 85 %, 8.5 → 85 %, 10 → 100 % (0 % off, not 90 %)
+        final paid = v <= 10 ? v * 10 : v.toDouble();
         if (paid > 0 && paid < 100) return (100 - paid).round();
       }
     }
@@ -712,25 +783,29 @@ class TalkNlu {
   }
 
   static const _week = {'一': 'monday', '二': 'tuesday', '三': 'wednesday', '四': 'thursday', '五': 'friday', '六': 'saturday', '日': 'sunday', '天': 'sunday'};
+  static final _whenRe = RegExp(
+    '(大后天|后天|明天|明早|明晚|明儿|明日|今天|今日|今晚|当天|马上|立刻|现在|(下个?)?(周|星期|礼拜)([一二三四五六日天])|'
+    '半天|([零一二两三四五六七八九十\\d]+)\\s*(个)?(工作日|天|日|小时|个小时)(半)?(之内|以内|内)?)',
+  );
 
   /// when it is sent or arrives, if said
   static String? readWhen(String t) {
-    final m = RegExp('(大后天|后天|明天|明早|明晚|明儿|明日|今天|今日|今晚|当天|马上|立刻|现在|(下个?)?(周|星期|礼拜)([一二三四五六日天])|'
-            '([零一二两三四五六七八九十\\d]+)\\s*(个)?(工作日|天|日|小时|个小时)(之内|以内|内)?)')
-        .firstMatch(t);
+    final m = _whenRe.firstMatch(t);
     if (m == null) return null;
     final w = m[0]!;
     if (w == '大后天') return '3_days';
     if (w == '后天') return 'dayafter';
     if (w.startsWith('明')) return 'tomorrow';
-    if (w.startsWith('今') || w == '当天' || w == '马上' || w == '立刻' || w == '现在') return 'today';
+    if (w.startsWith('今') || w == '当天' || w == '马上' || w == '立刻' || w == '现在' || w == '半天') return 'today';
     if (m[4] != null) return _week[m[4]!];
     if (m[5] != null) {
-      final n = readNumber(m[5]!);
-      if (n == null) return null;
+      final rawNum = m[5]!;
+      final base = _approxRanges[rawNum] ?? readNumber(rawNum);
+      if (base == null) return null;
+      final n = m[8] == '半' ? base + 0.5 : base;
       if (m[7]!.contains('小时')) return '${(n / 24).ceil()}_days';
       if (n == 1 && !m[7]!.contains('工作')) return 'tomorrow';
-      return '${n.round()}_days';
+      return '${n.ceil()}_days';
     }
     return null;
   }

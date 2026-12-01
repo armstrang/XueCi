@@ -172,7 +172,7 @@ class Seg extends StatelessWidget {
                           Positioned.fill(
                             child: AnimatedOpacity(
                               opacity: v == value ? 1 : 0,
-                              duration: const Duration(milliseconds: 200),
+                              duration: motion(context, 200),
                               child: const LensPill(),
                             ),
                           ),
@@ -235,6 +235,8 @@ class _Settings extends StatefulWidget {
 
 class _SettingsState extends State<_Settings> {
   bool langOpen = false;
+  bool voiceOpen = false;
+  bool _loadingVoices = false;
 
   /// rows that open another sheet or screen close Settings first, so sheets never stack
   void from(VoidCallback f) {
@@ -246,6 +248,31 @@ class _SettingsState extends State<_Settings> {
     });
   }
 
+  String _nearestRateKey(double rate) {
+    var best = ttsRates[1];
+    var bestDiff = (rate - best).abs();
+    for (final r in ttsRates) {
+      final d = (rate - r).abs();
+      if (d < bestDiff) {
+        best = r;
+        bestDiff = d;
+      }
+    }
+    return best.toString();
+  }
+
+  Future<void> _toggleVoices() async {
+    final next = !voiceOpen;
+    setState(() {
+      voiceOpen = next;
+      if (next) _loadingVoices = true;
+    });
+    if (next) {
+      await app.loadTtsVoices();
+      if (mounted) setState(() => _loadingVoices = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final th = Th.of(context);
@@ -254,6 +281,8 @@ class _SettingsState extends State<_Settings> {
     final ctx = Navigator.of(context).context;
     final themeIc = {'auto': I.themeAuto, 'light': I.themeLight, 'dark': I.themeDark, 'black': I.themeBlack};
     final due = app.bkDue();
+    final speedLabels = t.ttsSpeedL;
+    final curVoice = app.ttsVoice;
     return SheetBody(
       title: t.setT,
       children: [
@@ -289,6 +318,56 @@ class _SettingsState extends State<_Settings> {
               chev: '↗',
               onTap: Native.I.openTtsSettings,
             ),
+          Glass(
+            solid: true,
+            radius: 18,
+            padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(t.ttsSpeedT, style: F.s(15, w: FontWeight.w700, c: p.fg)),
+                const SizedBox(height: 8),
+                Seg(
+                  label: t.ttsSpeedT,
+                  value: _nearestRateKey(app.ttsRate),
+                  options: [
+                    for (var i = 0; i < ttsRates.length; i++)
+                      (
+                        ttsRates[i].toString(),
+                        i < speedLabels.length
+                            ? L10.text(speedLabels[i])
+                            : '${ttsRates[i].toStringAsFixed(ttsRates[i] == 1.05 ? 2 : 1)}×',
+                        null,
+                      ),
+                  ],
+                  onPick: (v) {
+                    final r = double.tryParse(v) ?? 0.9;
+                    app.setTtsRate(r);
+                    if (app.ttsOK) app.speakText('你好', id: '_rate_preview');
+                  },
+                ),
+              ],
+            ),
+          ),
+          if (app.ttsOK && (Native.I.isAndroid || app.ttsVoices.isNotEmpty)) ...[
+            SRow(
+              icon: Icon2(I.speaker, size: 22, color: th.acc),
+              title: t.ttsVoiceT,
+              sub: curVoice ?? t.ttsVoiceDef,
+              chev: voiceOpen ? '⌄' : '›',
+              onTap: _toggleVoices,
+            ),
+            if (voiceOpen)
+              Glass(
+                solid: true,
+                radius: 18,
+                padding: const EdgeInsets.all(4),
+                child: _VoiceList(
+                  loading: _loadingVoices,
+                  onPick: () => setState(() => voiceOpen = false),
+                ),
+              ),
+          ],
           if (app.canListen)
             Glass(
               solid: true,
@@ -509,6 +588,99 @@ class _LangList extends StatelessWidget {
   }
 }
 
+class _VoiceList extends StatelessWidget {
+  final bool loading;
+  final VoidCallback onPick;
+  const _VoiceList({required this.loading, required this.onPick});
+
+  static String _shortName(TtsVoiceInfo v) {
+    final raw = v.name;
+    // Strip common Android TTS prefixes like cmn-cn-x- or zh-cn-x- for readability
+    final m = RegExp(r'^(?:cmn|zh)[-_][a-zA-Z]{2,4}[-_]x[-_](.+)$').firstMatch(raw);
+    if (m != null) return m.group(1)!.replaceAll('-local', '').replaceAll('-network', '');
+    return raw;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final th = Th.of(context);
+    final p = th.p;
+    final t = app.t;
+    final voices = app.ttsVoices;
+    Widget row(String? name, String title, String? sub) {
+      final on = app.ttsVoice == name;
+      return Semantics(
+        selected: on,
+        button: true,
+        label: sub != null ? '$title, $sub' : title,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            onPick();
+            app.setTtsVoice(name);
+            if (name == null && app.ttsOK) app.speakText('你好', id: '_voice_preview');
+          },
+          child: ExcludeSemantics(
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 48),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+              decoration: BoxDecoration(
+                color: on ? th.acc.withValues(alpha: .12) : null,
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: F.s(14.5, w: FontWeight.w700, c: p.fg, h: 1.25),
+                        ),
+                        if (sub != null)
+                          Text(
+                            sub,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: F.s(11.5, c: p.soft, h: 1.25),
+                          ),
+                      ],
+                    ),
+                  ),
+                  if (on) Icon2(I.check, size: 16, color: th.acc),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      children: [
+        row(null, t.ttsVoiceDef, null),
+        if (loading && voices.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Text('…', style: F.s(14, c: p.soft)),
+          ),
+        if (voices.isNotEmpty) ...[
+          Container(height: 1, color: p.line, margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 8)),
+          for (final v in voices)
+            row(
+              v.name,
+              _shortName(v),
+              '${v.locale}${v.offline ? ' · Offline' : ''}',
+            ),
+        ],
+      ],
+    );
+  }
+}
+
 // ---------------------------------------------------------------- cultivation days
 /// the longest run: the same rules as LM.streak (practice counts, a meditation weekday and one free day a week keep it)
 int bestRun(Set<int> s) {
@@ -565,7 +737,7 @@ void openStreak(BuildContext context) {
                 ? const LinearGradient(
                     begin: Alignment(-.3, -1),
                     end: Alignment(.3, 1),
-                    colors: [Color(0xfff2a15c), Color(0xffd9573a)],
+                    colors: [Color(0xffb85219), Color(0xff9c301a)],
                   )
                 : null,
             border: now ? Border.all(color: p.fg, width: 2) : null,
@@ -721,7 +893,7 @@ class _TourState extends State<_Tour> {
           children: [
             for (var k = 0; k < steps.length; k++)
               AnimatedContainer(
-                duration: const Duration(milliseconds: 220),
+                duration: motion(context, 220),
                 margin: const EdgeInsets.symmetric(horizontal: 3),
                 width: k == i ? 20 : 7,
                 height: 7,
@@ -818,7 +990,7 @@ void eggTap(BuildContext context) {
     barrierDismissible: true,
     barrierLabel: t.close,
     barrierColor: const Color.fromRGBO(14, 10, 8, .9),
-    transitionDuration: const Duration(milliseconds: 300),
+    transitionDuration: motion(context, 300),
     pageBuilder: (c, a, _) {
       tm ??= Timer(const Duration(milliseconds: 5200), () {
         if (c.mounted) Navigator.of(c).maybePop();
