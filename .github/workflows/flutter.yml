@@ -100,9 +100,15 @@ jobs:
         continue-on-error: true
         working-directory: mobile
         run: |
-          XC_ABIS=arm64-v8a flutter build apk --release --target-platform android-arm64 --build-number=$((1000 + GITHUB_RUN_NUMBER)) --build-name=1.0.0-alpha.${ALPHA} > ../ci-out/build.txt 2>&1
-          ls -la build/app/outputs/flutter-apk/ >> ../ci-out/build.txt 2>&1
-          cp build/app/outputs/flutter-apk/app-release.apk ../ci-out/xueci-dev.apk || true
+          rc=0
+          XC_ABIS=arm64-v8a flutter build apk --release --target-platform android-arm64 --build-number=$((1000 + GITHUB_RUN_NUMBER)) --build-name=1.0.0-alpha.${ALPHA} > ../ci-out/build.txt 2>&1 || rc=$?
+          if [ -f build/app/outputs/mapping/release/missing_rules.txt ]; then
+            echo "=== R8 missing_rules.txt ===" >> ../ci-out/build.txt
+            cat build/app/outputs/mapping/release/missing_rules.txt >> ../ci-out/build.txt
+          fi
+          ls -lh build/app/outputs/flutter-apk/ >> ../ci-out/build.txt 2>&1 || true
+          cp build/app/outputs/flutter-apk/app-release.apk ../XueCiMandarin-alpha.apk 2>/dev/null || true
+          exit $rc
 
       - name: Summary
         if: always()
@@ -114,6 +120,9 @@ jobs:
             echo "analyze: ${{ steps.analyze.outcome }}"
             echo "test: ${{ steps.test.outcome }}"
             echo "apk: ${{ steps.apk.outcome }}"
+            if [ -f XueCiMandarin-alpha.apk ]; then
+              echo "apk_size: $(ls -lh XueCiMandarin-alpha.apk | awk '{print $5}') ($(stat -c%s XueCiMandarin-alpha.apk) bytes)"
+            fi
           } > ci-out/summary.txt
           cat ci-out/summary.txt
 
@@ -126,14 +135,14 @@ jobs:
           git config user.email "ci@users.noreply.github.com"
           git add -A
           git commit -q -m "ci output run ${GITHUB_RUN_NUMBER} [skip ci]"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "out:refs/heads/ci-out/${GITHUB_REF_NAME}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "out:refs/heads/ci-out/${GITHUB_REF_NAME}"
 
       # the alpha for testers: only from main and only when everything passed
       - name: Alpha notes
         id: alpha
         if: github.ref_name == 'main' && steps.analyze.outcome == 'success' && steps.test.outcome == 'success' && steps.apk.outcome == 'success'
         run: |
-          cp ci-out/xueci-dev.apk XueCiMandarin-alpha.apk
+          test -f XueCiMandarin-alpha.apk
           {
             echo "**Test build — not a release yet.** 1.0-alpha-${ALPHA} (build $((1000 + GITHUB_RUN_NUMBER)), $(git rev-parse --short HEAD))."
             echo
