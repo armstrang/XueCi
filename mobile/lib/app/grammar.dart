@@ -6,6 +6,8 @@
 library;
 
 import 'dart:convert';
+import 'dart:io' show ZLibDecoder;
+import 'dart:isolate';
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart' show AssetBundle;
@@ -266,7 +268,15 @@ class GBook {
 
   static Future<GBook> load(AssetBundle bundle, Vocab v) async {
     final b = GBook();
-    b._add((json.decode(await bundle.loadString('assets/data/grammar.json')) as Map)['pts'] as List, v);
+    Map decoded;
+    try {
+      final bytes = (await bundle.load('assets/data/grammar.bin')).buffer.asUint8List();
+      decoded = await Isolate.run(() => json.decode(utf8.decode(ZLibDecoder().convert(bytes))) as Map);
+    } catch (_) {
+      final raw = await bundle.loadString('assets/data/grammar.json');
+      decoded = await Isolate.run(() => json.decode(raw) as Map);
+    }
+    b._add(decoded['pts'] as List, v);
     return b;
   }
 

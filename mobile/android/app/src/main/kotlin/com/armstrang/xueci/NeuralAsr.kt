@@ -93,12 +93,18 @@ class NeuralAsr(
     }
 
     @SuppressLint("MissingPermission")
-    fun startLive(limitMs: Long, conversation: Boolean, onDone: (String?) -> Unit) {
+    fun startLive(
+        limitMs: Long,
+        conversation: Boolean,
+        hotwords: List<String> = emptyList(),
+        onDone: (String?) -> Unit,
+    ) {
         cancelLive()
         val sessionId = liveSeq.incrementAndGet()
         val session = LiveSession(sessionId, onDone)
         activeLive = session
         val clampedLimit = limitMs.coerceIn(3_000L, if (conversation) 30_000L else Listen.MAX_MS)
+        val formattedHotwords = formatHotwords(hotwords)
 
         Thread({
             runCatching { Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO) }
@@ -141,7 +147,8 @@ class NeuralAsr(
                 return@Thread
             }
 
-            val stream = runCatching { rec.createStream() }.getOrNull()
+            val stream = runCatching { rec.createStream(formattedHotwords) }.getOrNull()
+                ?: runCatching { rec.createStream() }.getOrNull()
             if (stream == null) {
                 runCatching { input.stop() }
                 runCatching { ns?.release() }
@@ -249,8 +256,13 @@ class NeuralAsr(
     }
 
     /** Transcribes a recorded 16 kHz mono 16-bit PCM file completely offline (Android 7+). */
-    fun transcribePcmFile(pcmFile: File, onDone: (String?) -> Unit) {
+    fun transcribePcmFile(
+        pcmFile: File,
+        hotwords: List<String> = emptyList(),
+        onDone: (String?) -> Unit,
+    ) {
         val jobId = fileSeq.incrementAndGet()
+        val formattedHotwords = formatHotwords(hotwords)
         fileExecutor.execute {
             try {
                 if (released || fileSeq.get() != jobId) {
@@ -277,7 +289,8 @@ class NeuralAsr(
 
                 val pieces = mutableListOf<String>()
                 synchronized(recognizerLock) {
-                    val stream = rec.createStream()
+                    val stream = runCatching { rec.createStream(formattedHotwords) }.getOrNull()
+                        ?: rec.createStream()
                     try {
                         var off = 0
                         val step = 3200 // 200 ms chunks
@@ -362,6 +375,7 @@ class NeuralAsr(
                         debug = false,
                         provider = "cpu",
                         modelType = "zipformer",
+                        modelingUnit = "cjkchar",
                     ),
                     endpointConfig = EndpointConfig(
                         rule1 = EndpointRule(false, 2.4f, 0.0f),
@@ -369,7 +383,9 @@ class NeuralAsr(
                         rule3 = EndpointRule(false, 0.0f, 25.0f),
                     ),
                     enableEndpoint = true,
-                    decodingMethod = "greedy_search",
+                    decodingMethod = "modified_beam_search",
+                    maxActivePaths = 4,
+                    hotwordsScore = 1.8f,
                 )
                 OnlineRecognizer(assetManager = appCtx.assets, config = config).also { recognizer = it }
             } catch (_: Throwable) {
@@ -377,6 +393,28 @@ class NeuralAsr(
                 null
             }
         }
+    }
+
+    /**
+     * Formats Mandarin phrases for sherpa-onnx `cjkchar` hotword biasing:
+     * one CJK phrase per line with spaces between characters (e.g. `"合 同\n发 票"`), capped at 30 entries.
+     */
+    private fun formatHotwords(raw: List<String>): String {
+        if (raw.isEmpty()) return ""
+        val seen = LinkedHashSet<String>(32)
+        val buf = StringBuilder()
+        for (item in raw) {
+            if (seen.size >= MAX_HOTWORDS) break
+            buf.setLength(0)
+            for (ch in item) {
+                if (ch in '\u4E00'..'\u9FFF') buf.append(ch)
+            }
+            if (buf.length in 2..10) {
+                val spaced = buf.toString().toCharArray().joinToString(" ")
+                seen.add(spaced)
+            }
+        }
+        return seen.joinToString("\n")
     }
 
     @SuppressLint("MissingPermission")
@@ -423,5 +461,6 @@ class NeuralAsr(
         private const val ASSET_DIR = "sherpa/asr"
         private const val RATE = 16000
         private const val CHUNK_SAMPLES = 1600 // 100 ms
+        private const val MAX_HOTWORDS = 30
     }
 }

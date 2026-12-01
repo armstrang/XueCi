@@ -37,6 +37,7 @@ class _GrammarState extends State<GrammarScreen> {
   double _keep = 0; // where the list was when a point or a run opened (Josh: back must not start at the top)
   late int lv;
   GPoint? pt; // a point's page
+  String? _pendingPt;
   List<GItem>? run; // practice
   bool review = false; // the run mixes the level's points
   int i = 0, right = 0;
@@ -49,8 +50,23 @@ class _GrammarState extends State<GrammarScreen> {
     lv = _near(app.gramLevel ?? app.gramLvBy[app.gramBook] ?? (app.gramBook == 'h3' ? app.level : 1));
     app.gramLevel = null;
     app.gramLvBy[app.gramBook] = lv;
-    if (app.gramPoint != null) pt = app.gram?.byId[app.gramPoint];
+    if (app.gramPoint != null) {
+      pt = app.gram?.byId[app.gramPoint];
+      if (pt == null && app.gram == null) _pendingPt = app.gramPoint;
+    }
     app.gramPoint = null;
+    if (app.gram == null) {
+      app.ensureGram().then((g) {
+        if (!mounted || g == null) return;
+        setState(() {
+          lv = _near(lv);
+          if (_pendingPt != null) {
+            pt = g.byId[_pendingPt];
+            _pendingPt = null;
+          }
+        });
+      });
+    }
     app.backHook = _back;
   }
 
@@ -152,10 +168,18 @@ class _GrammarState extends State<GrammarScreen> {
     final String bodyKey;
     Widget body;
     if (b == null) {
-      bodyKey = 'fail';
+      bodyKey = app.gramLoading ? 'loading' : 'fail';
       body = Padding(
-        padding: const EdgeInsets.all(24),
-        child: Text(t.dataFail, textAlign: TextAlign.center, style: F.s(15, c: p.soft, h: 1.45)),
+        padding: const EdgeInsets.all(32),
+        child: app.gramLoading
+            ? Center(
+                child: SizedBox(
+                  width: 26,
+                  height: 26,
+                  child: CircularProgressIndicator(strokeWidth: 2.5, color: Th.of(context).acc),
+                ),
+              )
+            : Text(t.dataFail, textAlign: TextAlign.center, style: F.s(15, c: p.soft, h: 1.45)),
       );
     } else if (run != null) {
       bodyKey = 'run:$i:${i >= run!.length}';

@@ -85,7 +85,10 @@ class _XueCiAppState extends State<XueCiApp> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState s) {
-    if (s == AppLifecycleState.paused || s == AppLifecycleState.inactive || s == AppLifecycleState.hidden) {
+    if (s == AppLifecycleState.paused ||
+        s == AppLifecycleState.inactive ||
+        s == AppLifecycleState.hidden ||
+        s == AppLifecycleState.detached) {
       app.lm.pause();
       app.store.flush();
     }

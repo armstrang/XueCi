@@ -113,6 +113,8 @@ class _WriteSheetState extends State<_WriteSheet> with TickerProviderStateMixin 
   bool _drawing = false;
   int? _activePointer;
   List<Offset> _livePts = const [];
+  List<double> _liveWidths = const [];
+  int _lastPtMs = 0;
   List<Offset> _wrongPts = const [];
   final Set<int> _completedChars = {};
 
@@ -122,6 +124,7 @@ class _WriteSheetState extends State<_WriteSheet> with TickerProviderStateMixin 
   late final AnimationController _playCtrl;
   late final AnimationController _wrongCtrl;
   late final AnimationController _hintCtrl;
+  late final AnimationController _sealCtrl;
   Timer? _advanceTimer;
   Timer? _reducedPlayTimer;
 
@@ -142,6 +145,7 @@ class _WriteSheetState extends State<_WriteSheet> with TickerProviderStateMixin 
         }
       });
     _hintCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100));
+    _sealCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
 
     final existing = app.strokes;
     if (existing != null) {
@@ -165,6 +169,7 @@ class _WriteSheetState extends State<_WriteSheet> with TickerProviderStateMixin 
     _playCtrl.dispose();
     _wrongCtrl.dispose();
     _hintCtrl.dispose();
+    _sealCtrl.dispose();
     super.dispose();
   }
 
@@ -187,11 +192,13 @@ class _WriteSheetState extends State<_WriteSheet> with TickerProviderStateMixin 
     _advanceTimer?.cancel();
     _stopPlay();
     _hintCtrl.stop();
+    _sealCtrl.value = 0;
     setState(() {
       _charIdx = idx;
       _doneStrokes = 0;
       _misses = 0;
       _livePts = const [];
+      _liveWidths = const [];
       _wrongPts = const [];
       _drawing = false;
       _activePointer = null;
@@ -202,10 +209,12 @@ class _WriteSheetState extends State<_WriteSheet> with TickerProviderStateMixin 
     _advanceTimer?.cancel();
     _stopPlay();
     _hintCtrl.stop();
+    _sealCtrl.value = 0;
     setState(() {
       _doneStrokes = 0;
       _misses = 0;
       _livePts = const [];
+      _liveWidths = const [];
       _wrongPts = const [];
       _completedChars.remove(_charIdx);
     });
@@ -225,6 +234,7 @@ class _WriteSheetState extends State<_WriteSheet> with TickerProviderStateMixin 
       _playing = true;
       _playStroke = 0;
       _livePts = const [];
+      _liveWidths = const [];
       _wrongPts = const [];
     });
     if (reduced) {
@@ -269,10 +279,12 @@ class _WriteSheetState extends State<_WriteSheet> with TickerProviderStateMixin 
       (ev.localPosition.dx / size).clamp(0.0, 1.0),
       (ev.localPosition.dy / size).clamp(0.0, 1.0),
     );
+    _lastPtMs = ev.timeStamp.inMilliseconds;
     setState(() {
       _activePointer = ev.pointer;
       _drawing = true;
       _livePts = [norm];
+      _liveWidths = const [0.064];
       _wrongPts = const [];
     });
   }
@@ -283,8 +295,20 @@ class _WriteSheetState extends State<_WriteSheet> with TickerProviderStateMixin 
       (ev.localPosition.dx / size).clamp(0.0, 1.0),
       (ev.localPosition.dy / size).clamp(0.0, 1.0),
     );
-    if (_livePts.isNotEmpty && (norm - _livePts.last).distance < 0.008) return;
-    setState(() => _livePts = [..._livePts, norm]);
+    final dist = _livePts.isNotEmpty ? (norm - _livePts.last).distance : 1.0;
+    if (dist < 0.008) return;
+    final nowMs = ev.timeStamp.inMilliseconds;
+    final dtSec = math.max(0.008, (nowMs - _lastPtMs) / 1000.0);
+    _lastPtMs = nowMs;
+    // Velocity-sensitive calligraphy brush: slower stroke = fuller ink (0.070), faster flick = fine taper (0.034).
+    final speed = (dist / dtSec).clamp(0.0, 4.5);
+    final targetW = (0.070 - (speed / 4.5) * 0.036).clamp(0.034, 0.070);
+    final prevW = _liveWidths.isNotEmpty ? _liveWidths.last : 0.064;
+    final smoothW = prevW * 0.65 + targetW * 0.35;
+    setState(() {
+      _livePts = [..._livePts, norm];
+      _liveWidths = [..._liveWidths, smoothW];
+    });
   }
 
   void _onUp(PointerEvent ev) {
@@ -296,6 +320,7 @@ class _WriteSheetState extends State<_WriteSheet> with TickerProviderStateMixin 
       setState(() {
         _drawing = false;
         _livePts = const [];
+        _liveWidths = const [];
       });
       return;
     }
@@ -307,12 +332,20 @@ class _WriteSheetState extends State<_WriteSheet> with TickerProviderStateMixin 
       _hintCtrl.stop();
       if (finishedChar) {
         HapticFeedback.mediumImpact();
+        app.playSfx('done');
+        if (MediaQuery.disableAnimationsOf(context)) {
+          _sealCtrl.value = 1.0;
+        } else {
+          _sealCtrl.forward(from: 0);
+        }
       } else {
         HapticFeedback.selectionClick();
+        app.playSfx('tick');
       }
       setState(() {
         _drawing = false;
         _livePts = const [];
+        _liveWidths = const [];
         _doneStrokes = nextDone;
         _misses = 0;
         if (finishedChar) _completedChars.add(_charIdx);
@@ -321,7 +354,7 @@ class _WriteSheetState extends State<_WriteSheet> with TickerProviderStateMixin 
         final nextChar = _nextUnfinishedChar();
         if (nextChar != null) {
           _advanceTimer?.cancel();
-          _advanceTimer = Timer(const Duration(milliseconds: 650), () {
+          _advanceTimer = Timer(const Duration(milliseconds: 780), () {
             if (mounted) _selectChar(nextChar);
           });
         }
@@ -333,6 +366,7 @@ class _WriteSheetState extends State<_WriteSheet> with TickerProviderStateMixin 
       setState(() {
         _drawing = false;
         _livePts = const [];
+        _liveWidths = const [];
         _wrongPts = pts;
         _misses = nextMisses;
       });
@@ -472,7 +506,7 @@ class _WriteSheetState extends State<_WriteSheet> with TickerProviderStateMixin 
                             label: '${t.wrTitle} ${sc.char}, ${doneAll ? t.wrDone : t.wrStep(_doneStrokes + 1, sc.count)}',
                             child: RepaintBoundary(
                               child: AnimatedBuilder(
-                                animation: Listenable.merge([_playCtrl, _wrongCtrl, _hintCtrl]),
+                                animation: Listenable.merge([_playCtrl, _wrongCtrl, _hintCtrl, _sealCtrl]),
                                 builder: (_, _) => CustomPaint(
                                   size: Size.square(side),
                                   painter: _TianZiGePainter(
@@ -486,10 +520,12 @@ class _WriteSheetState extends State<_WriteSheet> with TickerProviderStateMixin 
                                     playStroke: _playStroke,
                                     playT: _playCtrl.value,
                                     livePts: _livePts,
+                                    liveWidths: _liveWidths,
                                     wrongPts: _wrongPts,
                                     wrongT: _wrongCtrl.value,
                                     showArrow: showArrow,
                                     hintT: _hintCtrl.value,
+                                    sealT: doneAll ? _sealCtrl.value : 0.0,
                                   ),
                                 ),
                               ),
@@ -664,10 +700,12 @@ class _TianZiGePainter extends CustomPainter {
   final int playStroke;
   final double playT;
   final List<Offset> livePts;
+  final List<double> liveWidths;
   final List<Offset> wrongPts;
   final double wrongT;
   final bool showArrow;
   final double hintT;
+  final double sealT;
 
   const _TianZiGePainter({
     required this.p,
@@ -680,10 +718,12 @@ class _TianZiGePainter extends CustomPainter {
     required this.playStroke,
     required this.playT,
     required this.livePts,
+    required this.liveWidths,
     required this.wrongPts,
     required this.wrongT,
     required this.showArrow,
     required this.hintT,
+    required this.sealT,
   });
 
   @override
@@ -746,9 +786,14 @@ class _TianZiGePainter extends CustomPainter {
       _paintPolyline(canvas, wrongPts, s, p.bad.withValues(alpha: .72 * a), s * 0.048);
     }
 
-    // Active live brush ink
+    // Active live calligraphic brush ink (velocity-sensitive tapered stroke)
     if (livePts.length >= 2) {
-      _paintPolyline(canvas, livePts, s, acc.withValues(alpha: .88), s * 0.056);
+      _paintCalligraphicStroke(canvas, livePts, liveWidths, s, acc.withValues(alpha: .90));
+    }
+
+    // Serene vermilion calligraphic seal stamp (成) blooming in bottom-right on character completion
+    if (sealT > 0.01 && !playing) {
+      _paintSealStamp(canvas, s, sealT);
     }
 
     canvas.restore();
@@ -761,6 +806,61 @@ class _TianZiGePainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.2,
     );
+  }
+
+  void _paintCalligraphicStroke(Canvas canvas, List<Offset> pts, List<double> widths, double s, Color color) {
+    if (widths.length != pts.length) {
+      _paintPolyline(canvas, pts, s, color, s * 0.056);
+      return;
+    }
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    for (var i = 1; i < pts.length; i++) {
+      final a = Offset(pts[i - 1].dx * s, pts[i - 1].dy * s);
+      final b = Offset(pts[i].dx * s, pts[i].dy * s);
+      final w = ((widths[i - 1] + widths[i]) * 0.5) * s;
+      paint.strokeWidth = w;
+      canvas.drawLine(a, b, paint);
+    }
+  }
+
+  void _paintSealStamp(Canvas canvas, double s, double t) {
+    final eased = Curves.easeOutBack.transform(t.clamp(0.0, 1.0));
+    final alpha = t.clamp(0.0, 1.0);
+    final side = (s * 0.145).clamp(28.0, 38.0);
+    final pad = s * 0.055;
+    final center = Offset(s - pad - side / 2, s - pad - side / 2);
+    final scale = 1.32 - 0.32 * eased;
+    final sealColor = Color.lerp(const Color(0xFFC0392B), p.bad, 0.25)!.withValues(alpha: 0.88 * alpha);
+
+    canvas.save();
+    canvas.translate(center.dx, center.dy);
+    canvas.rotate(-0.07);
+    canvas.scale(scale, scale);
+
+    final rect = Rect.fromCenter(center: Offset.zero, width: side, height: side);
+    final rr = RRect.fromRectAndRadius(rect, const Radius.circular(5));
+    canvas.drawRRect(rr, Paint()..color = sealColor.withValues(alpha: 0.12 * alpha));
+    canvas.drawRRect(
+      rr,
+      Paint()
+        ..color = sealColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.0,
+    );
+    final tp = TextPainter(
+      text: TextSpan(
+        text: '成',
+        style: F.s(side * 0.58, w: FontWeight.w900, family: F.hz, c: sealColor, h: 1.0),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(canvas, Offset(-tp.width / 2, -tp.height / 2));
+    tp.dispose();
+    canvas.restore();
   }
 
   void _drawDashed(Canvas canvas, Offset a, Offset b, Paint paint, {double dash = 6, double gap = 5}) {
@@ -891,8 +991,10 @@ class _TianZiGePainter extends CustomPainter {
       old.playStroke != playStroke ||
       old.playT != playT ||
       old.livePts != livePts ||
+      old.liveWidths != liveWidths ||
       old.wrongPts != wrongPts ||
       old.wrongT != wrongT ||
       old.showArrow != showArrow ||
-      old.hintT != hintT;
+      old.hintT != hintT ||
+      old.sealT != sealT;
 }

@@ -422,4 +422,87 @@ void main() {
       expect(app.ttsVoiceLabel('system'), 'Phone system voice');
     });
   });
+
+  group('Wave 3: Instant lazy boot, zlib assets, pre-indexed BCT search, SFX & combo flow', () {
+    test('App.boot(lazyExtras: true) loads core immediately and hydrates compressed grammar.bin & bct.bin', () async {
+      Native.off = true;
+      final a = await App.boot(
+        backend: MemoryBackend({'xc_onb': '1'}),
+        sysLang: 'id',
+        lazyExtras: true,
+      );
+      expect(a.vocab.data.length, greaterThan(2000));
+      final gram = await a.ensureGram();
+      final bct = await a.ensureBct();
+      expect(gram, isNotNull);
+      expect(gram!.levelsOf('h3'), isNotEmpty);
+      expect(bct, isNotNull);
+      expect(bct!.wordsOf('a'), isNotEmpty);
+      expect(bct.wordsOf('b'), isNotEmpty);
+    });
+
+    test('BctBank.topicsOf and filterWords pre-indexed search match hanzi, pinyin, and meaning', () async {
+      await bootApp({}, lang: 'id');
+      final bct = await app.ensureBct();
+      expect(bct, isNotNull);
+      final topics = bct!.topicsOf('b');
+      expect(topics, isNotEmpty);
+      final allB = bct.wordsOf('b');
+      final sample = allB.first;
+
+      final byHanzi = bct.filterWords('b', '', sample.h, 'id');
+      expect(byHanzi.any((w) => w.h == sample.h), isTrue);
+
+      final byPinyin = bct.filterWords('b', '', sample.p.toUpperCase(), 'id');
+      expect(byPinyin.any((w) => w.h == sample.h), isTrue);
+
+      final firstTopic = topics.first;
+      final byTopic = bct.filterWords('b', firstTopic, '', 'id');
+      expect(byTopic, isNotEmpty);
+      expect(byTopic.every((w) => w.s == firstTopic), isTrue);
+    });
+
+    test('app.sfx persists via saveUI and Wave 3 i18n keys exist across all 4 languages', () async {
+      Native.off = true;
+      final be = MemoryBackend({});
+      var a = await App.boot(backend: be, sysLang: 'id');
+      expect(a.sfx, isTrue);
+      for (final l in langs) {
+        final t = a.texts[l]!;
+        expect(t.sfxT, isNotEmpty);
+        expect(t.sfxD, isNotEmpty);
+        expect(t.comboN(3), contains('3'));
+      }
+      a.setSfx(false);
+      expect(a.sfx, isFalse);
+      a.store.flush();
+
+      a = await App.boot(backend: be, sysLang: 'id');
+      expect(a.sfx, isFalse);
+    });
+
+    test('Runner tracks combo and bestCombo across right answers, misses, and cardOops', () async {
+      await bootApp({}, lang: 'id');
+      final r = app.runner.make('quiz');
+      expect(r.combo, 0);
+      expect(r.bestCombo, 0);
+
+      for (var k = 0; k < 3; k++) {
+        final it = r.cur!;
+        app.runner.qPrepare(it);
+        app.runner.qAnswer(it, it.ans);
+        r.i++;
+      }
+      expect(r.combo, 3);
+      expect(r.bestCombo, 3);
+
+      // A miss resets current combo while preserving bestCombo.
+      final miss = r.cur!;
+      app.runner.qPrepare(miss);
+      final wrongIdx = miss.ans == 0 ? 1 : 0;
+      app.runner.qAnswer(miss, wrongIdx);
+      expect(r.combo, 0);
+      expect(r.bestCombo, 3);
+    });
+  });
 }

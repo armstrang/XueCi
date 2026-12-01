@@ -5,6 +5,8 @@
 library;
 
 import 'dart:convert';
+import 'dart:io' show ZLibDecoder;
+import 'dart:isolate';
 import 'package:flutter/services.dart';
 
 import 'words.dart';
@@ -32,7 +34,7 @@ class BctS {
   }
 }
 
-/// a business word of the BCT list (assets/data/bct_words.json): hanzi, pinyin, topic, four meanings
+/// a business word of the BCT list (assets/data/bct_words.bin): hanzi, pinyin, topic, four meanings
 class BctW {
   final String h, p, s;
   final String b; // the book it belongs to: 'a' or 'b'
@@ -40,6 +42,20 @@ class BctW {
   final String? z, zp; // an example sentence (the word stands in it) and its pinyin (the word in {})
   final Map<String, String>? x; // its four translations
   const BctW(this.h, this.p, this.s, this.t, [this.b = 'b', this.z, this.zp, this.x]);
+}
+
+Future<Object?> _loadBinOrJson(AssetBundle b, String binPath, String jsonPath) async {
+  try {
+    final bytes = (await b.load(binPath)).buffer.asUint8List();
+    return await Isolate.run(() => json.decode(utf8.decode(ZLibDecoder().convert(bytes))) as Object);
+  } catch (_) {
+    try {
+      final raw = await b.loadString(jsonPath);
+      return await Isolate.run(() => json.decode(raw) as Object);
+    } catch (_) {
+      return null;
+    }
+  }
 }
 
 class BctBank {
@@ -53,14 +69,43 @@ class BctBank {
     return out;
   }();
   late final Map<String, BctW> wordByHanzi = {for (final w in words) w.h: w};
+  late final Map<String, List<String>> _topicsByBook = {
+    for (final entry in _wordsByBook.entries)
+      entry.key: ({for (final w in entry.value) if (w.s.isNotEmpty) w.s}.toList()..sort()),
+  };
+  final Map<String, List<String>> _searchCache = {};
 
   BctBank(this.by, [this.words = const []]);
 
   List<BctS> of(String book) => by[book] ?? const [];
   List<BctW> wordsOf(String book) => _wordsByBook[book] ?? const [];
+  List<String> topicsOf(String book) => _topicsByBook[book] ?? const [];
+
+  /// Pre-indexed zero-allocation search across a BCT book's words.
+  List<BctW> filterWords(String book, String topic, String query, String lang) {
+    final all = wordsOf(book);
+    final q = query.trim().toLowerCase();
+    if (topic.isEmpty && q.isEmpty) return all;
+    final key = '$book|$lang';
+    final hay = _searchCache[key] ??= [
+      for (final w in all) '${w.h}\x00${w.p.toLowerCase()}\x00${(w.t[lang] ?? w.t['en'] ?? w.t['id'] ?? '').toLowerCase()}',
+    ];
+    final out = <BctW>[];
+    for (var i = 0; i < all.length; i++) {
+      final w = all[i];
+      if (topic.isNotEmpty && w.s != topic) continue;
+      if (q.isNotEmpty && !hay[i].contains(q)) continue;
+      out.add(w);
+    }
+    return out;
+  }
 
   static Future<BctBank> load(AssetBundle b) async {
-    final raw = json.decode(await b.loadString('assets/data/bct.json')) as Map;
+    final results = await Future.wait([
+      _loadBinOrJson(b, 'assets/data/bct.bin', 'assets/data/bct.json'),
+      _loadBinOrJson(b, 'assets/data/bct_words.bin', 'assets/data/bct_words.json'),
+    ]);
+    final raw = results[0] as Map? ?? const {};
     final out = <String, List<BctS>>{};
     raw.forEach((k, v) {
       final lv = bctLevel(k as String);
@@ -79,23 +124,22 @@ class BctBank {
           ),
       ];
     });
-    var words = <BctW>[];
-    try {
-      final w = json.decode(await b.loadString('assets/data/bct_words.json')) as List;
-      words = [
-        for (final r in w)
-          BctW(
-            r['h'] as String,
-            r['p'] as String,
-            (r['s'] as String?) ?? '',
-            (r['t'] as Map).cast<String, String>(),
-            (r['b'] as String?) ?? 'b',
-            r['z'] as String?,
-            r['zp'] as String?,
-            (r['x'] as Map?)?.cast<String, String>(),
-          ),
-      ];
-    } catch (_) {}
+    final wList = results[1] as List?;
+    final words = wList == null
+        ? const <BctW>[]
+        : [
+            for (final r in wList)
+              BctW(
+                r['h'] as String,
+                r['p'] as String,
+                (r['s'] as String?) ?? '',
+                (r['t'] as Map).cast<String, String>(),
+                (r['b'] as String?) ?? 'b',
+                r['z'] as String?,
+                r['zp'] as String?,
+                (r['x'] as Map?)?.cast<String, String>(),
+              ),
+          ];
     return BctBank(out, words);
   }
 }

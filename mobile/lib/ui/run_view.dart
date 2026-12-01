@@ -122,6 +122,7 @@ class RunScreen extends StatefulWidget {
 class _RunScreenState extends State<RunScreen> {
   final _scroll = ScrollController();
   int _lastI = -1;
+  String _prefetchKey = '';
   int _top = app.scrollTop;
 
   @override
@@ -129,6 +130,23 @@ class _RunScreenState extends State<RunScreen> {
     _scroll.dispose();
     if (app.backHook == _back) app.backHook = null;
     super.dispose();
+  }
+
+  void _prefetchUpcoming(Run r) {
+    final key = '${r.hashCode}:${r.i}';
+    if (_prefetchKey == key) return;
+    _prefetchKey = key;
+    if (r.cur == null || !app.ttsOK) return;
+    final clips = <({String text, String? pinyin})>[];
+    final end = math.min(r.items.length, r.i + 3);
+    for (var j = r.i; j < end && clips.length < 4; j++) {
+      final d = r.items[j].d;
+      clips.add((text: d.h, pinyin: d.p));
+      if (j == r.i && d.z.isNotEmpty) {
+        clips.add((text: d.z, pinyin: null));
+      }
+    }
+    app.prefetchSpeech(clips);
   }
 
   bool _back() {
@@ -151,6 +169,7 @@ class _RunScreenState extends State<RunScreen> {
     final R = app.runner;
     final r = R.ensure(widget.mode);
     R.prepare();
+    _prefetchUpcoming(r);
     final t = app.t;
     if (r.i != _lastI || _top != app.scrollTop) {
       _lastI = r.i;
@@ -264,6 +283,7 @@ class _RunHead extends StatelessWidget {
     final n = r.items.length;
     final i = math.min(r.i + 1, n);
     final it = r.cur;
+    final showCombo = !r.exam && r.combo >= 2 && it != null && r.brk == null;
     // a thin progress line across the whole width, under the row
     Widget withBar(Widget row) => Padding(
       padding: EdgeInsets.only(bottom: 14, top: barOnly ? 4 : 0),
@@ -273,7 +293,7 @@ class _RunHead extends StatelessWidget {
           if (!barOnly) ...[row, const SizedBox(height: 10)],
           TweenAnimationBuilder<double>(
             tween: Tween(end: (r.i / math.max(1, n)).clamp(0, 1).toDouble()),
-            duration: const Duration(milliseconds: 300),
+            duration: motion(context, 300),
             curve: Curves.easeOutCubic,
             builder: (c, v, _) => ClipRRect(
               borderRadius: BorderRadius.circular(2),
@@ -288,6 +308,14 @@ class _RunHead extends StatelessWidget {
               ),
             ),
           ),
+          if (showCombo)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: ComboPill(r.combo),
+              ),
+            ),
         ],
       ),
     );
@@ -755,7 +783,7 @@ class _CardSwipeState extends State<CardSwipe> with SingleTickerProviderStateMix
                 return Transform(
                   alignment: Alignment.bottomCenter,
                   transform: Matrix4.identity()
-                    ..translateByDouble(x, 0, 0, 1)
+                    ..translateByDouble(x, -7.0 * k, 0, 1)
                     ..rotateZ(x / w * .12),
                   child: Stack(
                     children: [
@@ -768,8 +796,15 @@ class _CardSwipeState extends State<CardSwipe> with SingleTickerProviderStateMix
                               child: DecoratedBox(
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(32),
-                                  color: (right ? p.good : p.bad).withValues(alpha: .14),
-                                  border: Border.all(color: (right ? p.good : p.bad).withValues(alpha: .7), width: 2),
+                                  gradient: LinearGradient(
+                                    begin: right ? Alignment.centerLeft : Alignment.centerRight,
+                                    end: right ? Alignment.centerRight : Alignment.centerLeft,
+                                    colors: [
+                                      (right ? p.good : p.bad).withValues(alpha: .22),
+                                      (right ? p.good : p.bad).withValues(alpha: .08),
+                                    ],
+                                  ),
+                                  border: Border.all(color: (right ? p.good : p.bad).withValues(alpha: .72), width: 2),
                                 ),
                                 child: Align(
                                   alignment: right ? const Alignment(-.8, -.85) : const Alignment(.8, -.85),
@@ -801,29 +836,44 @@ class _CardSwipeState extends State<CardSwipe> with SingleTickerProviderStateMix
   }
 }
 
-/// the card turns over (a crisp 3D turn around the vertical axis, 280 ms)
-class CardFlip extends StatelessWidget {
+/// the card turns over (a crisp 3D turn around the vertical axis with subtle depth lift and parchment flip cue)
+class CardFlip extends StatefulWidget {
   final bool on;
   final Widget front, back;
   const CardFlip({super.key, required this.on, required this.front, required this.back});
   @override
+  State<CardFlip> createState() => _CardFlipState();
+}
+
+class _CardFlipState extends State<CardFlip> {
+  @override
+  void didUpdateWidget(CardFlip oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.on != oldWidget.on) {
+      app.playSfx('flip');
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return RepaintBoundary(
       child: TweenAnimationBuilder<double>(
-        tween: Tween(end: on ? 1 : 0),
-        duration: motion(context, 280),
+        tween: Tween(end: widget.on ? 1 : 0),
+        duration: motion(context, 300),
         curve: Curves.easeOutCubic,
         builder: (c, v, _) {
           final showBack = v > .5;
           final a = v * math.pi;
+          final lift = 1.0 + 0.03 * math.sin(a);
           return Transform(
             alignment: Alignment.center,
             transform: Matrix4.identity()
               ..setEntry(3, 2, 1 / 1400)
+              ..scaleByDouble(lift, lift, 1.0, 1.0)
               ..rotateY(a),
             child: showBack
-                ? Transform(alignment: Alignment.center, transform: Matrix4.rotationY(math.pi), child: back)
-                : front,
+                ? Transform(alignment: Alignment.center, transform: Matrix4.rotationY(math.pi), child: widget.back)
+                : widget.front,
           );
         },
       ),
@@ -1681,13 +1731,13 @@ class _Summary extends StatelessWidget {
     final kind = r.quick ? 'quick' : r.mode;
     final notes = <String>[];
     if (r.over > 0) notes.add(t.sumOver(r.over));
-    Widget cell(String a, String b) => Expanded(
+    Widget cell(int val, String b, {String Function(int)? fmt}) => Expanded(
       child: Tile(
         padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 6),
         radius: 14,
         child: Column(
           children: [
-            Text(a, style: F.s(20, w: FontWeight.w800, c: p.fg, feat: F.tab)),
+            RollNum(val, format: fmt, style: F.s(20, w: FontWeight.w800, c: p.fg, feat: F.tab)),
             Text(b, textAlign: TextAlign.center, style: F.s(11.5, c: p.soft)),
           ],
         ),
@@ -1700,13 +1750,29 @@ class _Summary extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(n == 0 ? '好' : (pct >= 80 ? '好!' : '加油'), textAlign: TextAlign.center, style: F.s(48, w: FontWeight.w900, family: F.hz, c: p.t(3))),
+          Center(
+            child: CalmRing(
+              active: n > 0 && pct >= 60,
+              color: pct >= 80 ? p.good : th.acc,
+              child: Text(
+                n == 0 ? '好' : (pct >= 80 ? '好!' : '加油'),
+                textAlign: TextAlign.center,
+                style: F.s(48, w: FontWeight.w900, family: F.hz, c: p.t(3)),
+              ),
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.only(top: 2, bottom: 10),
             child: Text(L10.text(t.sumT[kind]), textAlign: TextAlign.center, style: F.s(18, w: FontWeight.w800, c: p.fg)),
           ),
           if (n > 0)
-            Row(children: [cell('$ok/$n', t.sumRight), const SizedBox(width: 8), cell('$up', t.sumUp), const SizedBox(width: 8), cell('${wrong.length}', t.sumAgain)])
+            Row(children: [
+              cell(ok, t.sumRight, fmt: (v) => '$v/$n'),
+              const SizedBox(width: 8),
+              cell(up, t.sumUp),
+              const SizedBox(width: 8),
+              cell(wrong.length, t.sumAgain),
+            ])
           else
             _Note(t.sumEmpty),
           for (final x in notes) _Note(x),

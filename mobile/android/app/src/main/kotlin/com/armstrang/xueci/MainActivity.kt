@@ -12,6 +12,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.Settings
 import android.speech.RecognizerIntent
@@ -54,6 +55,7 @@ class MainActivity : FlutterActivity() {
     private var widgetWord: String? = null
     private var listenLimit = Listen.LIMIT_MS
     private var listenConversation = false
+    private var listenHotwords: List<String> = emptyList()
     private var preferredVoicePref: String? = null
 
     private val speech: SpeechEngine by lazy {
@@ -75,6 +77,10 @@ class MainActivity : FlutterActivity() {
 
     private val neuralAsr: NeuralAsr by lazy {
         NeuralAsr(applicationContext) { ev -> invokeUi("listenEv", ev) }
+    }
+
+    private val uiSound: UiSound by lazy {
+        UiSound(applicationContext)
     }
 
     private val talkRecording: TalkRecording by lazy {
@@ -103,7 +109,7 @@ class MainActivity : FlutterActivity() {
 
     private fun startListeningNow(done: (String?) -> Unit) {
         if (neuralAsr.isBundled()) {
-            neuralAsr.startLive(listenLimit, listenConversation) { ans ->
+            neuralAsr.startLive(listenLimit, listenConversation, listenHotwords) { ans ->
                 if (ans == "!") {
                     listener.start(listenLimit, listenConversation) { fallback -> main.post { done(fallback) } }
                 } else {
@@ -125,6 +131,28 @@ class MainActivity : FlutterActivity() {
 
     private fun don(): Donate = donate ?: Donate(this).also { donate = it }
 
+    /** Request the highest supported display refresh rate (90/120 Hz) at the native resolution unless Battery Saver is active. */
+    private fun enableHighRefreshRate() {
+        runCatching {
+            val pm = getSystemService(POWER_SERVICE) as? PowerManager
+            if (pm?.isPowerSaveMode == true) return
+            val disp = if (Build.VERSION.SDK_INT >= 30) display else {
+                @Suppress("DEPRECATION")
+                windowManager.defaultDisplay
+            }
+            if (disp == null) return
+            val cur = disp.mode ?: return
+            val best = disp.supportedModes
+                .filter { it.physicalWidth == cur.physicalWidth && it.physicalHeight == cur.physicalHeight }
+                .maxByOrNull { it.refreshRate } ?: return
+            if (best.modeId != cur.modeId && best.refreshRate > cur.refreshRate + 1f) {
+                val lp = window.attributes
+                lp.preferredDisplayModeId = best.modeId
+                window.attributes = lp
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         startedAt = SystemClock.uptimeMillis()
         installSplashScreen().apply {
@@ -134,6 +162,7 @@ class MainActivity : FlutterActivity() {
             }
         }
         super.onCreate(savedInstanceState)
+        enableHighRefreshRate()
         volumeControlStream = AudioManager.STREAM_MUSIC
         widgetWord = intent?.getStringExtra(XueciWordWidget.EXTRA_WORD)
         TalkRecording.cleanupStaleCache(applicationContext)
@@ -151,6 +180,7 @@ class MainActivity : FlutterActivity() {
                 "legacy" -> readLegacy { result.success(it) }
                 "ready" -> {
                     ready = true
+                    uiSound.warmUp()
                     if (neuralTts.isBundled()) {
                         invokeUi("ttsReady", "ready")
                         neuralTts.warmUp()
@@ -210,6 +240,18 @@ class MainActivity : FlutterActivity() {
                     }
                     result.success(null)
                 }
+                "ttsPrefetch" -> {
+                    val raw = call.argument<List<*>>("texts") ?: emptyList<Any>()
+                    val texts = raw.mapNotNull { it as? String }
+                    val rate = (call.argument<Double>("rate") ?: 0.9).toFloat()
+                    if (useNeuralTts()) neuralTts.prefetch(texts, rate)
+                    result.success(null)
+                }
+                "playSfx" -> {
+                    val kind = call.arguments as? String ?: ""
+                    if (kind.isNotEmpty()) uiSound.play(kind)
+                    result.success(null)
+                }
                 "stopSpeaking" -> {
                     neuralTts.stop()
                     speech.stop()
@@ -255,6 +297,7 @@ class MainActivity : FlutterActivity() {
                     val args = call.arguments as? Map<*, *>
                     listenLimit = ((args?.get("limitMs") ?: call.arguments) as? Number)?.toLong() ?: Listen.LIMIT_MS
                     listenConversation = args?.get("conversation") == true
+                    listenHotwords = (args?.get("hotwords") as? List<*>)?.mapNotNull { it as? String } ?: emptyList()
                     // Stop any active TTS or BCT recording before opening the speech recognizer.
                     neuralTts.stop()
                     speech.stop()
@@ -296,12 +339,14 @@ class MainActivity : FlutterActivity() {
                 "talkAudioClear" -> { clearTalkAudio(); result.success(null) }
                 "talkAudioSend" -> {
                     talkRecording.pause()
-                    val recMs = (call.arguments as? Number)?.toLong() ?: 30_000L
+                    val args = call.arguments as? Map<*, *>
+                    val recMs = ((args?.get("recordedMs") ?: call.arguments) as? Number)?.toLong() ?: 30_000L
+                    val hotwords = (args?.get("hotwords") as? List<*>)?.mapNotNull { it as? String } ?: emptyList()
                     talkRecording.rawAsync { audio ->
                         if (audio == null) {
                             main.post { result.success(null) }
                         } else if (neuralAsr.isBundled()) {
-                            neuralAsr.transcribePcmFile(audio) { ans ->
+                            neuralAsr.transcribePcmFile(audio, hotwords) { ans ->
                                 main.post { result.success(ans) }
                             }
                         } else {
@@ -573,6 +618,7 @@ class MainActivity : FlutterActivity() {
         neuralAsr.release()
         listener.release()
         neuralTts.release()
+        uiSound.release()
         speech.release()
         legacyView?.destroy()
         legacyView = null

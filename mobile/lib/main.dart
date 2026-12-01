@@ -8,7 +8,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   try {
-    app = await App.boot();
+    app = await App.boot(lazyExtras: true);
   } catch (e, s) {
     debugPrint('boot failed: $e\n$s');
     runApp(const BootFail());
