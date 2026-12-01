@@ -1216,6 +1216,22 @@ I18N.id = {
   talkSpeakLive: 'Bicara langsung',
   talkContradict: 'Sebentar — ucapan ini bertentangan dengan janjimu sebelumnya.',
   talkListeningRec: 'Merekam… ketuk lagi untuk berhenti',
+  wrBtn: 'Tulis',
+  wrTitle: 'Latihan tulis',
+  wrPlay: 'Putar',
+  wrOutline: 'Bayangan',
+  wrClear: 'Ulang',
+  wrStep: (i, n) => `Goresan ${i} dari ${n}`,
+  wrDone: 'Bagus! Urutan goresannya tepat.',
+  wrHint: 'Ikuti arah panah untuk goresan ini.',
+  wrNone: 'Data goresan belum tersedia untuk aksara ini.',
+  ttsVoiceF1: 'Perempuan 1 (offline)',
+  ttsVoiceF2: 'Perempuan 2 (offline)',
+  ttsVoiceM1: 'Laki-laki 1 (offline)',
+  ttsVoiceM2: 'Laki-laki 2 (offline)',
+  ttsVoiceSys: 'Suara bawaan HP',
+  ttsBuiltinOk: 'Suara bawaan aplikasi aktif (offline)',
+  asrOffline: 'Pengenal suara offline aktif',
 };
 
 /*<seal>*/

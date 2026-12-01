@@ -13,6 +13,12 @@ plugins {
 val upStore: String? = System.getenv("XC_UPLOAD_KEYSTORE")
 val hasUpload = upStore != null && File(upStore).exists()
 
+val xcAbis: List<String> = (project.findProperty("XC_ABIS") as? String ?: System.getenv("XC_ABIS"))
+    ?.split(",")
+    ?.map { it.trim() }
+    ?.filter { it.isNotEmpty() }
+    .orEmpty()
+
 android {
     namespace = "com.armstrang.xueci"
     compileSdk = 36
@@ -29,6 +35,9 @@ android {
         targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        ndk {
+            abiFilters += if (xcAbis.isNotEmpty()) xcAbis else listOf("arm64-v8a", "armeabi-v7a")
+        }
     }
 
     signingConfigs {
@@ -81,6 +90,11 @@ dependencies {
     implementation("androidx.webkit:webkit:1.12.1")
     implementation("androidx.core:core-splashscreen:1.0.1")
     implementation("com.android.billingclient:billing:8.0.0")
+    // Fetched during CI (or locally via `python3 mobile/tool/fetch_sherpa.py`).
+    val sherpaAar = file("libs/sherpa-onnx.aar")
+    if (sherpaAar.exists()) {
+        implementation(files(sherpaAar))
+    }
 }
 
 flutter {

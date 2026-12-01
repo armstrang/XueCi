@@ -314,7 +314,11 @@ class _SettingsState extends State<_Settings> {
             SRow(
               icon: Icon2(I.speaker, size: 22, color: Native.I.ttsNow == 'ready' ? th.acc : p.sYellow),
               title: t.ttsRow,
-              sub: Native.I.ttsNow == 'ready' ? t.ttsOk : t.ttsNo,
+              sub: Native.I.ttsNow == 'ready'
+                  ? (app.hasBuiltinTts && (curVoice == null || curVoice.startsWith('neural:'))
+                      ? t.ttsBuiltinOk
+                      : t.ttsOk)
+                  : t.ttsNo,
               chev: '↗',
               onTap: Native.I.openTtsSettings,
             ),
@@ -353,7 +357,7 @@ class _SettingsState extends State<_Settings> {
             SRow(
               icon: Icon2(I.speaker, size: 22, color: th.acc),
               title: t.ttsVoiceT,
-              sub: curVoice ?? t.ttsVoiceDef,
+              sub: app.ttsVoiceLabel(curVoice),
               chev: voiceOpen ? '⌄' : '›',
               onTap: _toggleVoices,
             ),
@@ -593,24 +597,19 @@ class _VoiceList extends StatelessWidget {
   final VoidCallback onPick;
   const _VoiceList({required this.loading, required this.onPick});
 
-  static String _shortName(TtsVoiceInfo v) {
-    final raw = v.name;
-    // Strip common Android TTS prefixes like cmn-cn-x- or zh-cn-x- for readability
-    final m = RegExp(r'^(?:cmn|zh)[-_][a-zA-Z]{2,4}[-_]x[-_](.+)$').firstMatch(raw);
-    if (m != null) return m.group(1)!.replaceAll('-local', '').replaceAll('-network', '');
-    return raw;
-  }
-
   @override
   Widget build(BuildContext context) {
     final th = Th.of(context);
     final p = th.p;
     final t = app.t;
     final voices = app.ttsVoices;
-    Widget row(String? name, String title, String? sub) {
-      final on = app.ttsVoice == name;
+    final builtin = [for (final v in voices) if (v.builtin) v];
+    final sysVoices = [for (final v in voices) if (!v.builtin) v];
+    final hasBuiltin = builtin.isNotEmpty;
+
+    Widget row(String? name, String title, String? sub, {bool selected = false}) {
       return Semantics(
-        selected: on,
+        selected: selected,
         button: true,
         label: sub != null ? '$title, $sub' : title,
         child: GestureDetector(
@@ -618,14 +617,13 @@ class _VoiceList extends StatelessWidget {
           onTap: () {
             onPick();
             app.setTtsVoice(name);
-            if (name == null && app.ttsOK) app.speakText('你好', id: '_voice_preview');
           },
           child: ExcludeSemantics(
             child: Container(
               constraints: const BoxConstraints(minHeight: 48),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
               decoration: BoxDecoration(
-                color: on ? th.acc.withValues(alpha: .12) : null,
+                color: selected ? th.acc.withValues(alpha: .12) : null,
                 borderRadius: BorderRadius.circular(15),
               ),
               child: Row(
@@ -650,7 +648,7 @@ class _VoiceList extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (on) Icon2(I.check, size: 16, color: th.acc),
+                  if (selected) Icon2(I.check, size: 16, color: th.acc),
                 ],
               ),
             ),
@@ -661,19 +659,32 @@ class _VoiceList extends StatelessWidget {
 
     return Column(
       children: [
-        row(null, t.ttsVoiceDef, null),
+        if (hasBuiltin) ...[
+          for (final v in builtin)
+            row(
+              v.name,
+              app.ttsVoiceLabel(v.name),
+              'zh-CN · Offline',
+              selected: app.ttsVoice == v.name || (app.ttsVoice == null && v.name == 'neural:f1'),
+            ),
+          Container(height: 1, color: p.line, margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 8)),
+          row('system', t.ttsVoiceSys, null, selected: app.ttsVoice == 'system'),
+        ] else
+          row(null, t.ttsVoiceDef, null, selected: app.ttsVoice == null),
         if (loading && voices.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: Text('…', style: F.s(14, c: p.soft)),
           ),
-        if (voices.isNotEmpty) ...[
-          Container(height: 1, color: p.line, margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 8)),
-          for (final v in voices)
+        if (sysVoices.isNotEmpty) ...[
+          if (!hasBuiltin)
+            Container(height: 1, color: p.line, margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 8)),
+          for (final v in sysVoices)
             row(
               v.name,
-              _shortName(v),
+              app.ttsVoiceLabel(v.name),
               '${v.locale}${v.offline ? ' · Offline' : ''}',
+              selected: app.ttsVoice == v.name,
             ),
         ],
       ],

@@ -11,6 +11,7 @@ import 'sheet.dart';
 import 'theme.dart';
 import 'widgets.dart';
 import 'word_ui.dart' show Spk;
+import 'write_sheet.dart' show WriteBtn;
 
 void openBctWords(BuildContext context, [String book = 'b']) =>
     openSheet(context, name: 'bctwords', (c) => BctWordsPage(book));
@@ -328,8 +329,9 @@ class _WordsState extends State<BctWordsPage> {
                     ],
                   ),
                 ),
-                const SizedBox(width: 8),
-                Spk(word.h, size: 30),
+                const SizedBox(width: 4),
+                Spk(word.h, pinyin: word.p, size: 30),
+                WriteBtn(word.h, pinyin: word.p, meaning: _m(word), size: 30),
               ],
             ),
             const SizedBox(height: 5),

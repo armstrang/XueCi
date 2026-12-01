@@ -41,6 +41,7 @@ mixin L10Keys {
   String get allU => s('allU');
   String get ambBtn => s('ambBtn');
   String get ambDone => s('ambDone');
+  String get asrOffline => s('asrOffline');
   Map<String, dynamic> get attrD => (v('attrD') as Map?)?.cast<String, dynamic>() ?? const {};
   Map<String, dynamic> get attrN => (v('attrN') as Map?)?.cast<String, dynamic>() ?? const {};
   Map<String, dynamic> get attrTip => (v('attrTip') as Map?)?.cast<String, dynamic>() ?? const {};
@@ -856,6 +857,7 @@ mixin L10Keys {
   String get ttsAskGo => s('ttsAskGo');
   String get ttsAskHow => s('ttsAskHow');
   String get ttsAskT => s('ttsAskT');
+  String get ttsBuiltinOk => s('ttsBuiltinOk');
   List<dynamic> get ttsGuide => v('ttsGuide') as List<dynamic>? ?? const [];
   String get ttsGuideBtn => s('ttsGuideBtn');
   String get ttsGuideT => s('ttsGuideT');
@@ -868,6 +870,11 @@ mixin L10Keys {
   List<dynamic> get ttsSpeedL => v('ttsSpeedL') as List<dynamic>? ?? const [];
   String get ttsSpeedT => s('ttsSpeedT');
   String get ttsVoiceDef => s('ttsVoiceDef');
+  String get ttsVoiceF1 => s('ttsVoiceF1');
+  String get ttsVoiceF2 => s('ttsVoiceF2');
+  String get ttsVoiceM1 => s('ttsVoiceM1');
+  String get ttsVoiceM2 => s('ttsVoiceM2');
+  String get ttsVoiceSys => s('ttsVoiceSys');
   String get ttsVoiceT => s('ttsVoiceT');
   String get uS => s('uS');
   String get unit => s('unit');
@@ -881,5 +888,14 @@ mixin L10Keys {
   String get wPrevW => s('wPrevW');
   String get weak => s('weak');
   String words(Object? a0) => f('words', [a0]);
+  String get wrBtn => s('wrBtn');
+  String get wrClear => s('wrClear');
+  String get wrDone => s('wrDone');
+  String get wrHint => s('wrHint');
+  String get wrNone => s('wrNone');
+  String get wrOutline => s('wrOutline');
+  String get wrPlay => s('wrPlay');
+  String wrStep(Object? a0, Object? a1) => f('wrStep', [a0, a1]);
+  String get wrTitle => s('wrTitle');
   String get youHere => s('youHere');
 }

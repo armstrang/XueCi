@@ -1217,6 +1217,22 @@ I18N.en = {
   talkSpeakLive: 'Speak live',
   talkContradict: 'Wait — this contradicts what you promised earlier.',
   talkListeningRec: 'Recording… tap again to stop',
+  wrBtn: 'Write',
+  wrTitle: 'Writing practice',
+  wrPlay: 'Play',
+  wrOutline: 'Guide',
+  wrClear: 'Reset',
+  wrStep: (i, n) => `Stroke ${i} of ${n}`,
+  wrDone: 'Nice! Stroke order complete.',
+  wrHint: 'Follow the arrow for this stroke.',
+  wrNone: 'Stroke data is not available for this character.',
+  ttsVoiceF1: 'Female 1 (offline)',
+  ttsVoiceF2: 'Female 2 (offline)',
+  ttsVoiceM1: 'Male 1 (offline)',
+  ttsVoiceM2: 'Male 2 (offline)',
+  ttsVoiceSys: 'Phone system voice',
+  ttsBuiltinOk: 'Built-in Mandarin voice active (offline)',
+  asrOffline: 'Offline speech recognition active',
 };
 
 /*<seal>*/

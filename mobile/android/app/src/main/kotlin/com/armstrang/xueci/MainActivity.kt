@@ -54,14 +54,27 @@ class MainActivity : FlutterActivity() {
     private var widgetWord: String? = null
     private var listenLimit = Listen.LIMIT_MS
     private var listenConversation = false
+    private var preferredVoicePref: String? = null
 
     private val speech: SpeechEngine by lazy {
         SpeechEngine(
             context = this,
-            onState = { st -> invokeUi("ttsReady", st) },
+            onState = { st -> if (!useNeuralTts()) invokeUi("ttsReady", st) },
             onEvent = { ev -> invokeUi("ttsEv", ev) },
             onLegacyDone = { invokeUi("ttsDone", null) },
         )
+    }
+
+    private val neuralTts: NeuralTts by lazy {
+        NeuralTts(
+            context = applicationContext,
+            onEvent = { ev -> invokeUi("ttsEv", ev) },
+            onLegacyDone = { invokeUi("ttsDone", null) },
+        )
+    }
+
+    private val neuralAsr: NeuralAsr by lazy {
+        NeuralAsr(applicationContext) { ev -> invokeUi("listenEv", ev) }
     }
 
     private val talkRecording: TalkRecording by lazy {
@@ -74,6 +87,32 @@ class MainActivity : FlutterActivity() {
 
     private val listener: Listen by lazy {
         Listen(this) { ev -> invokeUi("listenEv", ev) }
+    }
+
+    private fun useNeuralTts(): Boolean =
+        neuralTts.isBundled() && NeuralTts.isNeuralPref(preferredVoicePref)
+
+    private fun combinedVoicesJson(): String {
+        val out = neuralTts.presetsJson(preferredVoicePref)
+        val sys = runCatching { JSONArray(speech.voicesJson()) }.getOrNull()
+        if (sys != null) {
+            for (i in 0 until sys.length()) out.put(sys.get(i))
+        }
+        return out.toString()
+    }
+
+    private fun startListeningNow(done: (String?) -> Unit) {
+        if (neuralAsr.isBundled()) {
+            neuralAsr.startLive(listenLimit, listenConversation) { ans ->
+                if (ans == "!") {
+                    listener.start(listenLimit, listenConversation) { fallback -> main.post { done(fallback) } }
+                } else {
+                    main.post { done(ans) }
+                }
+            }
+        } else {
+            listener.start(listenLimit, listenConversation) { ans -> main.post { done(ans) } }
+        }
     }
 
     private fun invokeUi(method: String, arg: Any?) {
@@ -99,7 +138,7 @@ class MainActivity : FlutterActivity() {
         widgetWord = intent?.getStringExtra(XueciWordWidget.EXTRA_WORD)
         TalkRecording.cleanupStaleCache(applicationContext)
         listener.recover()
-        listener.probeOnDeviceSupport()
+        if (!neuralAsr.isBundled()) listener.probeOnDeviceSupport()
         speech.start()
     }
 
@@ -110,15 +149,35 @@ class MainActivity : FlutterActivity() {
             when (call.method) {
                 "filesDir" -> result.success(filesDir.absolutePath)
                 "legacy" -> readLegacy { result.success(it) }
-                "ready" -> { ready = true; result.success(null) }
+                "ready" -> {
+                    ready = true
+                    if (neuralTts.isBundled()) {
+                        invokeUi("ttsReady", "ready")
+                        neuralTts.warmUp()
+                    }
+                    result.success(null)
+                }
                 "ttsStatus" -> {
                     val force = call.arguments == true
-                    if (force || speech.state != "ready") speech.refresh(forceRebind = force)
-                    result.success(speech.state)
+                    if (useNeuralTts()) {
+                        result.success("ready")
+                    } else {
+                        if (force || speech.state != "ready") speech.refresh(forceRebind = force)
+                        result.success(speech.state)
+                    }
                 }
-                "ttsVoices" -> result.success(speech.voicesJson())
+                "ttsVoices" -> result.success(combinedVoicesJson())
                 "ttsSetVoice" -> {
-                    speech.setPreferredVoice(call.arguments as? String)
+                    val pref = (call.arguments as? String)?.takeIf { it.isNotBlank() }
+                    preferredVoicePref = pref
+                    if (NeuralTts.isNeuralPref(pref)) {
+                        neuralTts.setPreset(pref)
+                        if (neuralTts.isBundled()) invokeUi("ttsReady", "ready")
+                    } else {
+                        speech.setPreferredVoice(if (pref == NeuralTts.SYSTEM_VOICE_ID) null else pref)
+                        speech.refresh()
+                        invokeUi("ttsReady", speech.state)
+                    }
                     result.success(null)
                 }
                 "speak" -> {
@@ -126,7 +185,13 @@ class MainActivity : FlutterActivity() {
                     val rate = (call.argument<Double>("rate") ?: 0.9).toFloat()
                     listener.unmuteNow()
                     talkRecording.pause()
-                    speech.speak(text, rate)
+                    if (useNeuralTts()) {
+                        speech.stop(notify = false)
+                        neuralTts.speak(text, rate)
+                    } else {
+                        neuralTts.stop(notify = false)
+                        speech.speak(text, rate)
+                    }
                     result.success(null)
                 }
                 "speakSegments" -> {
@@ -136,10 +201,20 @@ class MainActivity : FlutterActivity() {
                     val pauseMs = (call.argument<Number>("pauseMs")?.toLong() ?: 280L).coerceIn(0L, 1200L)
                     listener.unmuteNow()
                     talkRecording.pause()
-                    speech.speakSegments(segments, rate, pauseMs)
+                    if (useNeuralTts()) {
+                        speech.stop(notify = false)
+                        neuralTts.speakSegments(segments, rate, pauseMs)
+                    } else {
+                        neuralTts.stop(notify = false)
+                        speech.speakSegments(segments, rate, pauseMs)
+                    }
                     result.success(null)
                 }
-                "stopSpeaking" -> { speech.stop(); result.success(null) }
+                "stopSpeaking" -> {
+                    neuralTts.stop()
+                    speech.stop()
+                    result.success(null)
+                }
                 "openTtsSettings" -> result.success(openTtsSettings())
                 "setReminder" -> {
                     val o = JSONObject(call.arguments as String)
@@ -174,18 +249,19 @@ class MainActivity : FlutterActivity() {
                     don().products((0 until a.length()).map { a.getString(it) }) { main.post { result.success(it) } }
                 }
                 "donBuy" -> don().buy(call.arguments as String) { main.post { result.success(it) } }
-                "canListen" -> result.success(canListen() || listener.available())
+                "canListen" -> result.success(neuralAsr.isBundled() || canListen() || listener.available())
                 "micGranted" -> result.success(micGranted())
                 "listenStart" -> {
                     val args = call.arguments as? Map<*, *>
                     listenLimit = ((args?.get("limitMs") ?: call.arguments) as? Number)?.toLong() ?: Listen.LIMIT_MS
                     listenConversation = args?.get("conversation") == true
                     // Stop any active TTS or BCT recording before opening the speech recognizer.
+                    neuralTts.stop()
                     speech.stop()
                     talkRecording.stop()
                     talkRecording.pause()
                     if (micGranted()) {
-                        listener.start(listenLimit, listenConversation) { main.post { result.success(it) } }
+                        startListeningNow { result.success(it) }
                     } else {
                         micResult?.success("denied")
                         micResult = result
@@ -193,7 +269,11 @@ class MainActivity : FlutterActivity() {
                     }
                 }
                 "talkAudioSupported" -> {
-                    listener.probeOnDeviceSupport { ok -> result.success(ok) }
+                    if (neuralAsr.isBundled()) {
+                        result.success(true)
+                    } else {
+                        listener.probeOnDeviceSupport { ok -> result.success(ok) }
+                    }
                 }
                 "talkDownloadOnDevice" -> result.success(listener.triggerOnDeviceDownload())
                 "talkRecord" -> {
@@ -206,6 +286,7 @@ class MainActivity : FlutterActivity() {
                 "talkRecordStop" -> { talkRecording.stop(); result.success(null) }
                 "talkAudioPlay" -> {
                     listener.unmuteNow()
+                    neuralTts.stop()
                     speech.stop()
                     talkRecording.play { ok -> main.post { result.success(ok) } }
                 }
@@ -219,6 +300,10 @@ class MainActivity : FlutterActivity() {
                     talkRecording.rawAsync { audio ->
                         if (audio == null) {
                             main.post { result.success(null) }
+                        } else if (neuralAsr.isBundled()) {
+                            neuralAsr.transcribePcmFile(audio) { ans ->
+                                main.post { result.success(ans) }
+                            }
                         } else {
                             val timeout = (recMs * 2L + 15_000L).coerceIn(30_000L, 90_000L)
                             listener.start(timeout, conversation = true, audio = audio) { ans ->
@@ -227,7 +312,11 @@ class MainActivity : FlutterActivity() {
                         }
                     }
                 }
-                "listenStop" -> { listener.stop(); result.success(null) }
+                "listenStop" -> {
+                    neuralAsr.stopLive()
+                    listener.stop()
+                    result.success(null)
+                }
                 "openAppSettings" -> {
                     try {
                         startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
@@ -243,7 +332,9 @@ class MainActivity : FlutterActivity() {
 
     // ---------------------------------------------------------------- speaking practice
     private fun recordTalk(result: MethodChannel.Result) {
+        neuralTts.stop()
         speech.stop()
+        neuralAsr.cancelLive()
         listener.end()
         listener.unmuteNow()
         talkRecording.start { out -> main.post { result.success(out) } }
@@ -253,6 +344,7 @@ class MainActivity : FlutterActivity() {
         talkMicResult?.success(null)
         talkMicResult = null
         talkRecording.clear()
+        neuralAsr.cancelFileTranscription()
         listener.cancelRecordingTranscription()
     }
 
@@ -395,7 +487,7 @@ class MainActivity : FlutterActivity() {
         if (requestCode == REQ_MIC) {
             val r = micResult ?: return
             micResult = null
-            if (micGranted()) listener.start(listenLimit, listenConversation) { main.post { r.success(it) } } else r.success("denied")
+            if (micGranted()) startListeningNow { r.success(it) } else r.success("denied")
         }
     }
 
@@ -460,12 +552,14 @@ class MainActivity : FlutterActivity() {
     override fun onResume() {
         super.onResume()
         Reminder.schedule(this)
-        speech.refresh()
-        listener.probeOnDeviceSupport()
+        if (!useNeuralTts()) speech.refresh()
+        if (!neuralAsr.isBundled()) listener.probeOnDeviceSupport()
     }
 
     override fun onPause() {
+        neuralTts.stop()
         speech.stop()
+        neuralAsr.cancelLive()
         listener.end()
         talkRecording.stop()
         talkRecording.pause()
@@ -476,7 +570,9 @@ class MainActivity : FlutterActivity() {
         main.removeCallbacksAndMessages(null)
         widgetIo.shutdownNow()
         talkRecording.release()
+        neuralAsr.release()
         listener.release()
+        neuralTts.release()
         speech.release()
         legacyView?.destroy()
         legacyView = null

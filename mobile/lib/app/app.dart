@@ -17,6 +17,7 @@ import '../data/bct.dart';
 import '../data/pinyin.dart' show tone, ttsSegments;
 import '../data/seal.dart';
 import '../data/store.dart';
+import '../data/strokes.dart';
 import '../data/words.dart';
 import '../engine/fsrs.dart' as fsrs;
 import '../engine/js.dart';
@@ -211,6 +212,23 @@ class App extends ChangeNotifier {
     _bandIdsCache = _bandWords.map((d) => d.id).toSet();
   }
 
+  // ---------------------------------------------------------------- Hanzi strokes (lazy)
+  StrokeBank? _strokes;
+  Future<StrokeBank>? _strokesFut;
+  StrokeBank? get strokes => _strokes;
+
+  Future<StrokeBank> loadStrokes() {
+    if (_strokes != null) return Future.value(_strokes!);
+    return _strokesFut ??= StrokeBank.load(
+      bundle,
+      includeSealed: vocab.band,
+      hsk6: _hsk6,
+    ).then((b) {
+      _strokes = b;
+      return b;
+    });
+  }
+
   /// the gate opened (a breakthrough to 飞升): the sealed words join every index
   Future<void> openBand() async {
     if (vocab.band) return;
@@ -218,6 +236,9 @@ class App extends ChangeNotifier {
     _sounds = null;
     lm.bandAdded();
     gram?.addBand(sealedX['gram'] as List?, vocab);
+    if (_strokes != null && _hsk6.isNotEmpty) {
+      await _strokes!.loadSealed(bundle, _hsk6);
+    }
     notifyListeners();
   }
 
@@ -355,8 +376,9 @@ class App extends ChangeNotifier {
     Native.I.ttsChanged = notifyListeners;
     Native.I.ttsEv = _onTtsEv;
     if (Native.I.isAndroid) {
+      if (ttsVoice != null) await Native.I.ttsSetVoice(ttsVoice);
       await Native.I.ttsStatus();
-      if (ttsVoice != null) Native.I.ttsSetVoice(ttsVoice);
+      unawaited(loadTtsVoices());
     }
   }
 
@@ -549,13 +571,36 @@ class App extends ChangeNotifier {
     if (!silent) toast('${clamped.toStringAsFixed(clamped == 1.05 ? 2 : 1)}×');
   }
 
+  bool get hasBuiltinTts => ttsVoices.any((v) => v.builtin);
+
+  String ttsVoiceLabel(String? id) {
+    final v = (id != null && id.isNotEmpty) ? id : null;
+    if (v == null) return hasBuiltinTts ? t.ttsVoiceF1 : t.ttsVoiceDef;
+    switch (v) {
+      case 'neural:f1':
+        return t.ttsVoiceF1;
+      case 'neural:f2':
+        return t.ttsVoiceF2;
+      case 'neural:m1':
+        return t.ttsVoiceM1;
+      case 'neural:m2':
+        return t.ttsVoiceM2;
+      case 'system':
+        return t.ttsVoiceSys;
+      default:
+        final m = RegExp(r'^(?:cmn|zh)[-_][a-zA-Z]{2,4}[-_]x[-_](.+)$').firstMatch(v);
+        if (m != null) return m.group(1)!.replaceAll('-local', '').replaceAll('-network', '');
+        return v;
+    }
+  }
+
   Future<void> setTtsVoice(String? name, {bool silent = false}) async {
     final clean = (name != null && name.isNotEmpty) ? name : null;
     ttsVoice = clean;
     saveUI();
     if (Native.I.isAndroid) await Native.I.ttsSetVoice(clean);
     notifyListeners();
-    if (!silent && clean != null) {
+    if (!silent) {
       speakText('你好，欢迎练习中文。', id: '_voice_preview');
     }
   }

@@ -22,6 +22,7 @@ import 'splash.dart';
 import 'theme.dart';
 import 'widgets.dart';
 import 'word_ui.dart';
+import 'write_sheet.dart' show WriteBtn;
 
 @visibleForTesting
 int? bctStudySeed;
@@ -844,6 +845,7 @@ class _BctStudyState extends State<BctStudyScreen> {
                   _toneHz(word, p, size: 52),
                   _tonePy(word, p, size: 16),
                   Spk(word.h, pinyin: word.p, size: 34),
+                  WriteBtn(word.h, pinyin: word.p, meaning: _m(word), size: 34),
                 ],
               ),
               const SizedBox(height: 8),
