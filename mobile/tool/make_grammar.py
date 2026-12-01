@@ -325,19 +325,46 @@ def inside(p, words):
     return sorted({w for w in words if len(w) > 1 and w not in ks and any(k in w and len(k) < len(w) for k in ks)}, key=len, reverse=True)
 
 
-def bare_of(z, longer):
-    for w in longer:
-        if w in z:
-            z = z.replace(w, '□' * len(w))
-    return z
+def bare_of(z, longer, keys=(), vocab_words=None):
+    """Masks occurrences of longer compound words in [z] without letting a compound cross an existing key token
+    (e.g. '有时' must not split '没有' in '我今天没有时间。')."""
+    if not longer:
+        return z
+    ks = sorted((k for k in keys if len(k) > 1), key=len, reverse=True)
+    # Tokenize left-to-right: if a multi-char grammar key starts at i, keep it intact; otherwise mask matching longer words.
+    out = list(z)
+    n = len(z)
+    i = 0
+    while i < n:
+        hit_key = None
+        for k in ks:
+            if z.startswith(k, i):
+                hit_key = k
+                break
+        if hit_key is not None:
+            i += len(hit_key)
+            continue
+        hit_long = None
+        for w in longer:
+            if z.startswith(w, i):
+                hit_long = w
+                break
+        if hit_long is not None:
+            for j in range(i, i + len(hit_long)):
+                out[j] = '□'
+            i += len(hit_long)
+            continue
+        i += 1
+    return ''.join(out)
 
 
 def fits(p, z, longer=()):
     if not p['k'] and 'm' not in p:
         return None
-    if p['k'] and not any(k in bare_of(z, longer) for k in p['k']):
+    masked = bare_of(z, longer, p['k'])
+    if p['k'] and not any(k in masked for k in p['k']):
         return None
-    if 'm' in p and not re.search(p['m'], z):
+    if 'm' in p and not re.search(p['m'], masked):
         return None
     return True
 
@@ -404,6 +431,13 @@ def build(words):
                 problems.append(f"{p['id']} {p['zh']}: no example sentence")
             out = {k: v for k, v in p.items() if k not in ('own', 'e', 'fs')}
             out['ex'], out['pool'] = ex, pool
+            # Compact set of blocking compounds that actually appear in any public/band sentence for runtime fits()/gap().
+            if longer:
+                scope_sents = [d['z'] for d in words if d['l'] <= (6 if level <= 6 else 9) and d.get('z')]
+                joined_sents = '\n'.join(scope_sents)
+                blk = [w for w in longer if w in joined_sents]
+                if blk:
+                    out['blk'] = blk
             if p['id'] in USE:
                 out['u'] = USE.pop(p['id'])
             else:

@@ -30,7 +30,7 @@ double _eo(double x) => 1 - math.pow(1 - x, 3).toDouble();
 double _eio(double x) => x < .5 ? 4 * x * x * x : 1 - math.pow(-2 * x + 2, 3) / 2;
 double _sp(double x) => 1 - math.exp(-7 * x) * math.cos(6 * x); // a soft spring, a small overshoot
 
-/// a piece of Home that rises in after the splash (index = its place in the order, 40 ms apart)
+/// a piece of Home that rises in after the splash (index = its place in the order, 35 ms apart, completing by _end)
 class Rise extends StatelessWidget {
   final int i;
   final Widget child;
@@ -41,18 +41,18 @@ class Rise extends StatelessWidget {
     child: child,
     builder: (c, t, child) {
       if (t >= _end) return child!;
-      final a = 1.34 + i * .04;
-      final o = _eo(_seg(t, a, a + .22));
+      final a = 1.28 + i * .035;
+      final o = _eo(_seg(t, a, a + .20));
       if (o <= 0) return Opacity(opacity: 0, child: child);
       return Opacity(
         opacity: o,
-        child: Transform.translate(offset: Offset(0, (1 - _sp(_seg(t, a, a + .30))) * 16), child: child),
+        child: Transform.translate(offset: Offset(0, (1 - _sp(_seg(t, a, a + .28))) * 16), child: child),
       );
     },
   );
 }
 
-/// Home's wordmark: hidden while the splash's lockup is on its way, there the moment it lands
+/// Home's wordmark: hidden while the splash's lockup is on its way, hard-swapped cleanly when it lands at t=1.54
 class MarkSlot extends StatelessWidget {
   final Widget child;
   const MarkSlot({super.key, required this.child});
@@ -60,7 +60,7 @@ class MarkSlot extends StatelessWidget {
   Widget build(BuildContext context) => ValueListenableBuilder<double>(
     valueListenable: splashT,
     child: child,
-    builder: (c, t, child) => t >= _end ? child! : Opacity(opacity: _seg(t, 1.50, 1.58), child: child),
+    builder: (c, t, child) => t >= 1.54 ? child! : Opacity(opacity: 0, child: child),
   );
 }
 
@@ -95,7 +95,7 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
     if (_reduce) {
       // no movement: the lockup stands, then everything fades over to Home
       Future.delayed(const Duration(milliseconds: 450), () {
-        if (mounted) _a.animateTo(1, duration: const Duration(milliseconds: 200));
+        if (mounted && !_done) _a.animateTo(1, duration: const Duration(milliseconds: 200));
       });
     } else {
       _a.forward();
@@ -129,9 +129,13 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
     widget.onDone();
   }
 
-  /// a tap: straight to the flight
+  /// a tap: straight to the flight (or finish immediately under reduced motion)
   void _skip() {
-    if (_reduce || _done) return;
+    if (_done) return;
+    if (_reduce) {
+      _finish();
+      return;
+    }
     final at = 1.18 / _end;
     if (_a.value < at) _a.forward(from: at);
   }
@@ -144,7 +148,7 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
     final p = th.p;
     final gold = p.dark ? p.gold : const Color(0xffa07026);
     final w = Text.rich(
@@ -161,8 +165,7 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
         builder: (c, _) {
           final t = _a.value * _end;
           if (_reduce) {
-            // the lockup and the background, then one fade
-            final o = 1 - _a.value;
+            final o = (1 - _a.value).clamp(0.0, 1.0);
             return Opacity(
               opacity: o,
               child: ColoredBox(color: p.bg, child: Center(child: _lockup(context, w, gold, 1, 1, 1, null))),
@@ -170,12 +173,12 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
           }
           final r = _eo(_seg(t, .05, .55));
           final fly = _eio(_seg(t, 1.22, 1.54));
-          final hand = _seg(t, 1.50, 1.58);
           final fade = 1 - _seg(t, 1.16, 1.34);
+          final bgAlpha = (1 - _eo(_seg(t, .10, .70))).clamp(0.0, 1.0);
           return Stack(
             children: [
-              // the system splash's plain background, then the app's aurora behind it shows
-              Positioned.fill(child: IgnorePointer(child: Opacity(opacity: 1 - _eo(_seg(t, .10, .70)), child: ColoredBox(color: p.bg)))),
+              // direct alpha ColoredBox avoids a full-screen Opacity saveLayer
+              if (bgAlpha > 0) Positioned.fill(child: IgnorePointer(child: ColoredBox(color: p.bg.withValues(alpha: bgAlpha)))),
               // the drop of ink: a soft glow and a thin ring that opens
               Center(
                 child: Transform.translate(
@@ -212,10 +215,7 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
                   ),
                 ),
               ),
-              Opacity(
-                opacity: 1 - hand,
-                child: Center(child: _lockup(context, w, gold, t, fly, fade, _fw)),
-              ),
+              if (t < 1.54) Center(child: _lockup(context, w, gold, t, fly, fade, _fw)),
               // the easter egg
               Positioned(
                 right: 24,
@@ -239,7 +239,7 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
 
   /// XueCi over the gold line and MANDARIN; [t] the clock (1 = all in), [fly] 0…1 on the way to Home's corner
   Widget _lockup(BuildContext context, Widget w, Color gold, double t, double fly, double fade, (Offset, double)? fw) {
-    final p = Th.pal(context);
+    final p = Th.themePal(context);
     final sq = _eo(_seg(t, .52, .80));
     Widget move(Widget child, (Offset, double)? f) {
       if (f == null || fly == 0) return child;

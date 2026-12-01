@@ -3,10 +3,12 @@ library;
 import 'clauses.dart';
 import 'nlu.dart';
 
-final _discount = RegExp(r'打.{0,6}折|折扣|优惠|少收|减免|降价|让利|对折|半价|[一二三四五六七八九0-9]折');
+final _discount = RegExp(
+  r'打.{0,6}折|折扣(?!店)|优惠(?!券|劵|店)|少收|少算|减免|降价|减价|便宜|让利|对折|半价|[一二三四五六七八九0-9]折|百分之|个点|[%％]',
+);
 final _repay = RegExp(
   r'赔偿|赔付|退款|退回|退还|返还|报销|全免|免邮|免运费|'
-  r'(?:运费|邮费|快递费|配送费|差价|仓储费|额外费用).{0,7}(?:支付|出|我们包|承担|负担)|礼券|代金券|礼卡',
+  r'(?:运费|邮费|快递费|配送费|差价|仓储费|额外费用).{0,7}(?:支付|出|我们包|承担|负担)|优惠券|礼券|代金券|礼卡',
 );
 final _directRepay = RegExp(
   r'(?:运费|邮费|快递费|配送费|差价|仓储费|额外费用).{0,4}(?:由我|由本司|我们|我方|本司).{0,3}(?:承担|负担|支付|出|包)',
@@ -35,10 +37,10 @@ List<Frame> composeCompensation(String text, List<Frame> frames) {
   if (TalkNlu.seeksOfferApproval(clean, clauses)) {
     return frames.where((frame) => frame.key != 'discount+' && frame.key != 'compensate+').toList();
   }
-  // An explicit conditional offer is intentionally resolved by the existing
-  // NLU, which recognizes the condition and its consequent as one speech act.
-  if (clauses.any((clause) => clause.cond || clause.afterCond)) return frames;
   for (final clause in clauses) {
+    // Explicit conditional clauses stay with the shared NLU rather than
+    // aborting unrelated firm commitments in other clauses of the same turn.
+    if (clause.cond || clause.afterCond) continue;
     final words = clause.text;
     final offers = [
       if (_discount.hasMatch(words)) 'discount',

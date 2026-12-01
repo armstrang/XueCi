@@ -20,27 +20,42 @@ class BProg {
   int n(String id) => (j[id]?[3] ?? 0).toInt();
   double stab(String id) => (j[id]?[1] ?? 0).toDouble();
 
+  /// Records a BCT practice answer. Unchecked "I know it" claims use grade 3 (Good) with a slight stability cap
+  /// rather than grade 2 (Hard) so learners are not penalized when the app skips a verification check.
   void answer(String id, bool ok, {bool verified = true}) {
     final t = lm.now();
     final cur = j[id];
-    final st = cur == null
-        ? null
-        : [cur[0].toDouble(), cur[1].toDouble(), cur[2].toDouble()];
-    final s = lm.step(st, ok ? (verified ? 3 : 2) : 1, t);
+    final st = cur == null ? null : [cur[0].toDouble(), cur[1].toDouble(), cur[2].toDouble()];
+    final s = lm.step(st, ok ? 3 : 1, t);
+    // Unverified claims grow stability slightly more conservatively than verified answers, but never shrink it.
+    var s1 = s[1];
+    if (ok && !verified && st != null && s1 > st[1]) {
+      s1 = st[1] + (s1 - st[1]) * 0.7;
+    }
     j[id] = [
-      s[0],
-      s[1],
-      s[2],
+      LM.r2(s[0]),
+      LM.r3(s1),
+      jsRound(s[2]),
       (cur?[3] ?? 0) + 1,
       (cur?[4] ?? 0) + (ok ? 1 : 0),
     ];
     ls.set('xc_bct', j);
   }
 
+  /// Replaces the previous unchecked claim with a miss (undo for "I was wrong").
+  void undoToMiss(String id, List<num>? prev) {
+    if (prev == null) {
+      j.remove(id);
+    } else {
+      j[id] = List<num>.of(prev);
+    }
+    answer(id, false, verified: true);
+  }
+
   /// the chance of recalling the word now, 0 for a word never practised
   double recall(String id) {
     final v = j[id];
-    if (v == null) return 0;
+    if (v == null || v[1] <= 0) return 0;
     return fsrs.rt((lm.now() - v[2]) / 1440, v[1].toDouble());
   }
 
@@ -71,21 +86,28 @@ class BProg {
   /// 0–20 like a word's level
   int level(String id) {
     final s = stab(id);
-    return s <= 0
-        ? 0
-        : math.min(20, jsRound(20 * math.log(1 + s) / math.log(121)));
+    return s <= 0 ? 0 : math.min(20, jsRound(20 * math.log(1 + s) / math.log(121)));
   }
 
-  /// from a backup code or the store: entries checked one by one
+  /// from a backup code or the store: entries checked one by one (validates d in [1,10], s > 0, non-negative counts)
   void restore(Object? o, {bool save = true}) {
-    if (o is! Map) return;
+    if (o is! Map) {
+      if (save) {
+        j = {};
+        ls.set('xc_bct', j);
+      }
+      return;
+    }
     final out = <String, List<num>>{};
     o.forEach((k, v) {
-      if (k is String &&
-          v is List &&
-          v.length == 5 &&
-          v.every((x) => x is num && x.isFinite)) {
-        out[k] = v.cast<num>();
+      if (k is String && v is List && v.length == 5 && v.every((x) => x is num && x.isFinite)) {
+        final d = (v[0] as num).toDouble();
+        final s = (v[1] as num).toDouble();
+        final n = (v[3] as num).toInt();
+        final r = (v[4] as num).toInt();
+        if (d >= 1 && d <= 10 && s > 0 && n >= 0 && r >= 0 && r <= n) {
+          out[k] = [LM.r2(d), LM.r3(s), jsRound(v[2] as num), n, r];
+        }
       }
     });
     j = out;

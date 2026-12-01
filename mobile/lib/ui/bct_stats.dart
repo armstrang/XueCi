@@ -11,8 +11,6 @@ import 'glass.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
-const _gold = Color(0xFFB8801C);
-
 String rankMeaning(int r) => switch (r) {
   0 => app.t.br0,
   1 => app.t.br1,
@@ -45,7 +43,7 @@ class RankSeal extends StatelessWidget {
           padding: EdgeInsets.all(size * .09),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(size * .2),
-            gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF9A6410), Color(0xFF724608)]),
+            gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Pal.sealGoldA, Pal.sealGoldB]),
           ),
           child: FittedBox(
             child: MediaQuery.withNoTextScaling(
@@ -53,7 +51,7 @@ class RankSeal extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   for (final c in chars)
-                    Text(c, locale: const Locale('zh', 'CN'), style: F.s(size * .34, w: FontWeight.w900, family: F.hz, c: const Color(0xFFFFF4EA), h: 1.02)),
+                    Text(c, locale: const Locale('zh', 'CN'), style: F.s(size * .34, w: FontWeight.w900, family: F.hz, c: Pal.sealInk, h: 1.02)),
                 ],
               ),
             ),
@@ -68,8 +66,7 @@ class RankSeal extends StatelessWidget {
 class _Segs extends StatelessWidget {
   final double prog;
   final Color col;
-  final Color track;
-  const _Segs({required this.prog, required this.col, required this.track});
+  const _Segs({required this.prog, required this.col});
   @override
   Widget build(BuildContext context) {
     const cuts = [0.0, .25, .5, .8];
@@ -80,15 +77,7 @@ class _Segs extends StatelessWidget {
           if (i > 0) const SizedBox(width: 4),
           Expanded(
             flex: ((ends[i] - cuts[i]) * 100).round(),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(99),
-              child: LinearProgressIndicator(
-                value: ((prog - cuts[i]) / (ends[i] - cuts[i])).clamp(0.0, 1.0),
-                minHeight: 7,
-                backgroundColor: track,
-                valueColor: AlwaysStoppedAnimation(col),
-              ),
-            ),
+            child: StackBar([(((prog - cuts[i]) / (ends[i] - cuts[i])).clamp(0.0, 1.0), col)], height: 7),
           ),
         ],
       ],
@@ -138,7 +127,7 @@ class BctRankCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  _Segs(prog: i.prog, col: _gold, track: p.sunk),
+                  _Segs(prog: i.prog, col: p.bctAccent),
                   const SizedBox(height: 8),
                   Text(line, style: F.s(12.5, c: p.soft, h: 1.35)),
                 ],
@@ -158,12 +147,29 @@ class BctStatsScreen extends StatefulWidget {
 }
 
 class _BctStatsState extends State<BctStatsScreen> {
+  final _scroll = ScrollController();
+  int _top = app.scrollTop;
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final th = Th.of(context);
     final p = th.p;
     final t = app.t;
     final i = app.bctInfo;
+    if (_top != app.scrollTop) {
+      _top = app.scrollTop;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (_scroll.hasClients) {
+          _scroll.animateTo(0, duration: motion(context, 280), curve: Curves.easeOutCubic);
+        }
+      });
+    }
     final bottom = MediaQuery.paddingOf(context).bottom + 98;
     Widget head(String s) => Padding(
       padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
@@ -182,10 +188,7 @@ class _BctStatsState extends State<BctStatsScreen> {
             ],
           ),
           const SizedBox(height: 6),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(99),
-            child: LinearProgressIndicator(value: b == 0 ? 0 : a / b, minHeight: 8, backgroundColor: p.sunk, valueColor: const AlwaysStoppedAnimation(_gold)),
-          ),
+          StackBar([(b == 0 ? 0.0 : (a / b).clamp(0.0, 1.0), p.bctAccent)], height: 8),
         ],
       ),
     );
@@ -196,6 +199,7 @@ class _BctStatsState extends State<BctStatsScreen> {
         if (m.length > 3 && (m[1] as num) >= 100) m,
     ].reversed.take(5).toList();
     return SingleChildScrollView(
+      controller: _scroll,
       padding: EdgeInsets.fromLTRB(16, MediaQuery.paddingOf(context).top + 10, 16, bottom),
       child: Center(
         child: ConstrainedBox(
@@ -222,17 +226,20 @@ class _BctStatsState extends State<BctStatsScreen> {
                         style: F.s(13, c: p.soft, h: 1.4),
                       ),
                     ),
-                    Align(alignment: Alignment.centerLeft, child: Text(
-                      i.answers > 0 ? t.bstAcc(pct, app.fmt(i.answers)) : switch (app.lang) {
-                        'id' => 'Belum ada jawaban kartu atau kuis.',
-                        'th' => 'ยังไม่มีคำตอบจากบัตรคำหรือแบบทดสอบ',
-                        'vi' => 'Chưa có câu trả lời từ thẻ hoặc câu đố.',
-                        _ => 'No card or quiz answers yet.',
-                      }, style: F.s(13, c: p.soft, h: 1.4),
-                    )),
-                    Align(alignment: Alignment.centerLeft, child: Text(
-                      t.bsDue(app.fmt(i.due)), style: F.s(13, w: FontWeight.w600, c: p.mute),
-                    )),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        i.answers > 0 ? t.bstAcc(pct, app.fmt(i.answers)) : t.bstNoAns,
+                        style: F.s(13, c: p.soft, h: 1.4),
+                      ),
+                    ),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        t.bsDue(app.fmt(i.due)),
+                        style: F.s(13, w: FontWeight.w600, c: p.mute),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -256,7 +263,10 @@ class _BctStatsState extends State<BctStatsScreen> {
                                   fit: BoxFit.scaleDown,
                                   child: Text(rankMeaning(r), maxLines: 1, style: F.s(11.5, w: r == i.rank ? FontWeight.w800 : FontWeight.w600, c: p.fg)),
                                 ),
-                                Text(BctRank.pinyin[r], maxLines: 1, style: F.s(10, c: p.mute)),
+                                FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(BctRank.pinyin[r], maxLines: 1, style: F.s(10, c: p.mute)),
+                                ),
                               ],
                             ),
                           ),

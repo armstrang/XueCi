@@ -157,12 +157,14 @@ class Tpl {
   }
 }
 
+final _boldRe = RegExp(r'<b>(.*?)</b>', dotAll: true);
+final _stripBoldRe = RegExp(r'</?b>');
+
 /// text with `<b>bold</b>` → spans (the only markup the texts use)
 List<TextSpan> richSpans(String t, {TextStyle? bold}) {
   final out = <TextSpan>[];
-  final re = RegExp(r'<b>(.*?)</b>', dotAll: true);
   var i = 0;
-  for (final m in re.allMatches(t)) {
+  for (final m in _boldRe.allMatches(t)) {
     if (m.start > i) out.add(TextSpan(text: t.substring(i, m.start)));
     out.add(TextSpan(text: m.group(1), style: bold ?? const TextStyle(fontWeight: FontWeight.w700)));
     i = m.end;
@@ -172,4 +174,4 @@ List<TextSpan> richSpans(String t, {TextStyle? bold}) {
 }
 
 /// the same text without markup (for screen readers and plain labels)
-String plainText(String t) => t.replaceAll(RegExp(r'</?b>'), '');
+String plainText(String t) => t.replaceAll(_stripBoldRe, '');

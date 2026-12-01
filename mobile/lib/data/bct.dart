@@ -32,7 +32,7 @@ class BctS {
   }
 }
 
-/// a business word of the BCT B list (assets/data/bct_words.json): hanzi, pinyin, topic, four meanings
+/// a business word of the BCT list (assets/data/bct_words.json): hanzi, pinyin, topic, four meanings
 class BctW {
   final String h, p, s;
   final String b; // the book it belongs to: 'a' or 'b'
@@ -45,10 +45,19 @@ class BctW {
 class BctBank {
   final Map<String, List<BctS>> by;
   final List<BctW> words;
+  late final Map<String, List<BctW>> _wordsByBook = () {
+    final out = <String, List<BctW>>{'a': [], 'b': []};
+    for (final w in words) {
+      (out[w.b] ??= []).add(w);
+    }
+    return out;
+  }();
+  late final Map<String, BctW> wordByHanzi = {for (final w in words) w.h: w};
+
   BctBank(this.by, [this.words = const []]);
 
   List<BctS> of(String book) => by[book] ?? const [];
-  List<BctW> wordsOf(String book) => [for (final w in words) if (w.b == book) w];
+  List<BctW> wordsOf(String book) => _wordsByBook[book] ?? const [];
 
   static Future<BctBank> load(AssetBundle b) async {
     final raw = json.decode(await b.loadString('assets/data/bct.json')) as Map;
@@ -73,7 +82,19 @@ class BctBank {
     var words = <BctW>[];
     try {
       final w = json.decode(await b.loadString('assets/data/bct_words.json')) as List;
-      words = [for (final r in w) BctW(r['h'] as String, r['p'] as String, (r['s'] as String?) ?? '', (r['t'] as Map).cast<String, String>(), (r['b'] as String?) ?? 'b', r['z'] as String?, r['zp'] as String?, (r['x'] as Map?)?.cast<String, String>())];
+      words = [
+        for (final r in w)
+          BctW(
+            r['h'] as String,
+            r['p'] as String,
+            (r['s'] as String?) ?? '',
+            (r['t'] as Map).cast<String, String>(),
+            (r['b'] as String?) ?? 'b',
+            r['z'] as String?,
+            r['zp'] as String?,
+            (r['x'] as Map?)?.cast<String, String>(),
+          ),
+      ];
     } catch (_) {}
     return BctBank(out, words);
   }

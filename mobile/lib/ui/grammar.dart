@@ -18,6 +18,7 @@ import 'widgets.dart';
 import 'word_ui.dart' show Spk;
 
 const _zh = Locale('zh', 'CN');
+final _gramBraceRe = RegExp(r'[{}]');
 
 /// the level's name in the book (the advanced band is one level, shown with its span)
 String gramLvName(int l) => l >= 7 ? 'HSK $l–${l + 2}' : 'HSK $l';
@@ -30,6 +31,7 @@ class GrammarScreen extends StatefulWidget {
 
 class _GrammarState extends State<GrammarScreen> {
   final _scroll = ScrollController();
+  int _topTick = app.scrollTop;
   double _keep = 0; // where the list was when a point or a run opened (Josh: back must not start at the top)
   late int lv;
   GPoint? pt; // a point's page
@@ -117,18 +119,33 @@ class _GrammarState extends State<GrammarScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final p = Th.pal(context);
     final t = app.t;
     final b = app.gram;
+    if (_topTick != app.scrollTop) {
+      _topTick = app.scrollTop;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (_scroll.hasClients) _scroll.animateTo(0, duration: motion(context, 280), curve: Curves.easeOutCubic);
+      });
+    }
     final bottom = MediaQuery.paddingOf(context).bottom + 96;
     final title = run != null ? (review ? t.gram : run![0].p.title(app.vocab.lang)) : (pt?.title(app.vocab.lang) ?? t.gram);
+    final String bodyKey;
     Widget body;
     if (b == null) {
-      body = Padding(padding: const EdgeInsets.all(24), child: Text(t.dataFail));
+      bodyKey = 'fail';
+      body = Padding(
+        padding: const EdgeInsets.all(24),
+        child: Text(t.dataFail, textAlign: TextAlign.center, style: F.s(15, c: p.soft, h: 1.45)),
+      );
     } else if (run != null) {
+      bodyKey = 'run:$i:${i >= run!.length}';
       body = _run(context);
     } else if (pt != null) {
+      bodyKey = 'pt:${pt!.id}';
       body = _point(context, pt!);
     } else {
+      bodyKey = 'list:${app.gramBook}:$lv';
       body = _list(context, b);
     }
     return Stack(
@@ -149,7 +166,12 @@ class _GrammarState extends State<GrammarScreen> {
                     },
                     lead: run == null && pt == null && b != null ? [_lvPill(context)] : const [],
                   ),
-                  body,
+                  AnimatedSwitcher(
+                    duration: motion(context, 200),
+                    reverseDuration: Duration.zero,
+                    layoutBuilder: (cur, prev) => cur ?? const SizedBox.shrink(),
+                    child: KeyedSubtree(key: ValueKey(bodyKey), child: body),
+                  ),
                 ],
               ),
             ),
@@ -296,22 +318,7 @@ class _GrammarState extends State<GrammarScreen> {
                 ],
               ),
               const SizedBox(height: 8),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(9),
-                child: SizedBox(
-                  height: 7,
-                  child: Stack(
-                    children: [
-                      Positioned.fill(child: ColoredBox(color: p.fgA(.08))),
-                      FractionallySizedBox(
-                        widthFactor: pts.isEmpty ? 0 : (held / pts.length).clamp(0, 1).toDouble(),
-                        heightFactor: 1,
-                        child: ColoredBox(color: p.l(lv)),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+              StackBar([(pts.isEmpty ? 0.0 : (held / pts.length).clamp(0.0, 1.0), p.l(lv))], height: 7),
               if (canMix) ...[
                 const SizedBox(height: 12),
                 MainBtn(t.gramReview, wide: true, icon: I.quiz, onTap: () => _start(app.gpr.review(app.gramBook, lv, app.gprog), mixed: true)),
@@ -390,7 +397,7 @@ class _GrammarState extends State<GrammarScreen> {
             ),
             const SizedBox(width: 10),
             if (st.$2 != null) ...[Dot(st.$2!, size: 9), const SizedBox(width: 8)],
-            Text('›', style: F.s(18, c: p.mute, h: 1)),
+            Icon2(I.chevRight, size: 15, color: p.mute),
           ],
         ),
       ),
@@ -809,7 +816,7 @@ class _GrammarState extends State<GrammarScreen> {
               ),
             if (judged) ...[
               const SizedBox(height: 4),
-              if ((it.d.zp ?? '').isNotEmpty) Text(it.d.zp!.replaceAll(RegExp(r'[{}]'), ''), style: F.s(13, c: p.soft, h: 1.4)),
+              if ((it.d.zp ?? '').isNotEmpty) Text(it.d.zp!.replaceAll(_gramBraceRe, ''), style: F.s(13, c: p.soft, h: 1.4)),
               if (_tr(it.d).isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 3),

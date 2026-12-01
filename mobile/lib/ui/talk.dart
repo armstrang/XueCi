@@ -12,11 +12,9 @@ import '../app/app.dart';
 import '../app/native.dart';
 import '../app/talk/coach.dart';
 import '../app/talk/dialog.dart';
-import '../app/talk/model.dart';
 import '../app/talk/nlu.dart';
 import '../app/talk/practice.dart';
 import '../app/talk/recognition.dart';
-import '../app/talk/sound.g.dart';
 import 'glass.dart';
 import 'icons.dart';
 import 'sheet.dart';
@@ -60,12 +58,6 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
   int _session = 0;
   static const _answerLimit = Duration(seconds: 30);
 
-  String get _answerTimeNote => switch (app.lang) {
-    'id' => 'Ketuk Bicara untuk mulai, lalu ketuk lagi untuk berhenti. Maksimal 30 detik per jawaban.',
-    'th' => 'แตะพูดเพื่อเริ่ม แล้วแตะอีกครั้งเพื่อหยุด ตอบได้ไม่เกิน 30 วินาทีต่อครั้ง',
-    'vi' => 'Chạm để bắt đầu nói và chạm lần nữa để dừng. Tối đa 30 giây cho mỗi câu trả lời.',
-    _ => 'Tap Speak to start, then tap again to stop. Up to 30 seconds per answer.',
-  };
   final _msgs = <_Msg>[];
   final _scroll = ScrollController();
   bool _viewThread = false;
@@ -76,16 +68,21 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
   bool _audioReview = false,
       _playing = false,
       _sending = false,
+      _dragging = false,
       _audioUnavailable = false;
   int _recordedMs = 0, _positionMs = 0;
   List<int> _peaks = const [];
   List<String> _reviewHeard = const [];
   Timer? _playClock;
+  final _recLevel = ValueNotifier<({double rms, int ms})>((rms: 0.0, ms: 0));
+  static final _wordRe = RegExp(r'[\p{L}\p{N}]', unicode: true);
 
   @override
   void initState() {
     super.initState();
     app.backHook = _back;
+    Native.I.talkRecEv = _onTalkRecEv;
+    Native.I.talkAudioDone = _onTalkAudioDone;
     WidgetsBinding.instance.addObserver(this);
     _load();
     if (talkListen == null) {
@@ -95,26 +92,50 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
     }
     if (talkScenarioOverride != null) {
       _level = PracticeLevel.a;
+      app.talkActive = true;
       _start();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) app.changed();
+      });
+    } else if (app.talkActive) {
+      app.talkActive = false;
     }
   }
 
   Future<void> _load() async {
-    try {
-      final j = await app.bundle.loadString('assets/data/talk_model.json');
-      final m = TalkModel.fromJson(j, soundFrom, soundTo);
-      if (mounted) _nlu = TalkNlu(model: m);
-    } catch (_) {
-      // the rules alone still work
+    final nlu = await app.loadTalkNlu();
+    if (mounted) _nlu = nlu;
+  }
+
+  void _onTalkRecEv(Map ev) {
+    if (!mounted || !_listening) return;
+    if (ev['t'] == 'rms') {
+      final v = ((ev['v'] as num?)?.toDouble() ?? 0.0).clamp(0.0, 1.0);
+      final ms = (ev['ms'] as num?)?.toInt() ?? _recLevel.value.ms;
+      _recLevel.value = (rms: v, ms: ms);
     }
+  }
+
+  void _onTalkAudioDone() {
+    if (!mounted || !_playing) return;
+    _playClock?.cancel();
+    _playClock = null;
+    setState(() {
+      _playing = false;
+      _positionMs = _recordedMs;
+    });
   }
 
   @override
   void dispose() {
     if (app.backHook == _back) app.backHook = null;
+    if (Native.I.talkRecEv == _onTalkRecEv) Native.I.talkRecEv = null;
+    if (Native.I.talkAudioDone == _onTalkAudioDone) Native.I.talkAudioDone = null;
+    app.talkActive = false;
     WidgetsBinding.instance.removeObserver(this);
     if (_audioReview) _clearAudio();
     if (_listening && !_audioReview) Native.I.listenStop();
+    _recLevel.dispose();
     _scroll.dispose();
     super.dispose();
   }
@@ -130,12 +151,14 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
     }
     if (_listening && !_audioReview) Native.I.listenStop();
     _clearAudio();
+    app.talkActive = false;
     setState(() {
       _session++;
       _level = null;
       _listening = false;
       _sending = false;
     });
+    app.changed();
     return true;
   }
 
@@ -176,7 +199,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
       if (mounted && _rep == null && _scroll.hasClients) {
         _scroll.animateTo(
           _scroll.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 250),
+          duration: motion(context, 250),
           curve: Curves.easeOut,
         );
       }
@@ -186,13 +209,23 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.paused) {
-      if (_listening && !_audioReview) unawaited(Native.I.listenStop());
-      setState(() {
-        _session++;
-        _listening = false;
-        _sending = false;
-        _clearAudio();
-      });
+      if (_listening) {
+        if (_audioReview) {
+          unawaited(Native.I.talkRecordStop());
+        } else {
+          unawaited(Native.I.listenStop());
+        }
+        setState(() {
+          _session++;
+          _listening = false;
+          _sending = false;
+        });
+      } else if (_playing) {
+        _playClock?.cancel();
+        _playClock = null;
+        unawaited(Native.I.talkAudioPause());
+        setState(() => _playing = false);
+      }
     }
   }
 
@@ -202,10 +235,12 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
     _recordedMs = 0;
     _positionMs = 0;
     _playing = false;
+    _dragging = false;
     _audioUnavailable = false;
     _peaks = const [];
     _reviewHeard = const [];
     _transcriptIndex = 0;
+    _recLevel.value = (rms: 0.0, ms: 0);
     if (_audioReview) unawaited(Native.I.talkAudioClear());
   }
 
@@ -239,12 +274,16 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
     if (_sending || _recordedMs == 0) return;
     if (_playing) {
       _playClock?.cancel();
+      _playClock = null;
       await Native.I.talkAudioPause();
       if (mounted) setState(() => _playing = false);
       return;
     }
     final session = _session;
-    if (_positionMs >= _recordedMs - 100) await Native.I.talkAudioSeek(0);
+    if (_positionMs >= _recordedMs) {
+      await Native.I.talkAudioSeek(0);
+      _positionMs = 0;
+    }
     final started = await Native.I.talkAudioPlay();
     if (!mounted || session != _session || _recordedMs == 0 || _sending) return;
     if (!started) {
@@ -257,10 +296,10 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
       timer,
     ) async {
       final position = await Native.I.talkAudioPosition();
-      if (!mounted || !timer.isActive || _recordedMs == 0) return;
+      if (!mounted || !timer.isActive || _recordedMs == 0 || _dragging) return;
       setState(() {
         _positionMs = position.clamp(0, _recordedMs);
-        if (_positionMs >= _recordedMs - 100) {
+        if (_positionMs >= _recordedMs) {
           _playing = false;
           _positionMs = _recordedMs;
           timer.cancel();
@@ -272,7 +311,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
   Future<void> _transcribeRecording() async {
     final session = _session;
     setState(() => _sending = true);
-    final heard = await Native.I.talkAudioSend();
+    final heard = await Native.I.talkAudioSend(recordedMs: _recordedMs);
     if (!mounted || session != _session) return;
     setState(() {
       _sending = false;
@@ -284,7 +323,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
   List<String> _cleanHypotheses(List<String>? heard) => [
     if (heard != null)
       for (final text in heard)
-        if (RegExp(r'[\p{L}\p{N}]', unicode: true).hasMatch(text)) text.trim(),
+        if (_wordRe.hasMatch(text)) text.trim(),
   ];
 
   void _sendAudio() {
@@ -328,7 +367,11 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
       _live = '';
     });
     if (heard == null) {
-      setState(() => _noMic = true);
+      if (!app.canListen) {
+        setState(() => _noMic = true);
+      } else {
+        app.toast(app.t.talkNoHear, 2500);
+      }
       return;
     }
     final hypotheses = _cleanHypotheses(heard);
@@ -347,7 +390,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
       );
       final line = _d.reply(reading.text, reading.frames);
       _msgs.add(_Msg.client(line.zh, line.id));
-      if (_d.over) _rep = coach(_d);
+      if (_d.over) _rep = coach(_d, lang: app.lang);
     });
     _down();
   }
@@ -360,95 +403,97 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
     final bottom = MediaQuery.paddingOf(context).bottom;
     return SafeArea(
       bottom: false,
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(8, 10, 16, 4),
-            child: Row(
-              children: [
-                Press(
-                  onTap: _back,
-                  label: t.back,
-                  child: SizedBox(
-                    width: 44,
-                    height: 44,
-                    child: Center(
-                      child: RotatedBox(
-                        quarterTurns: 1,
-                        child: Icon2(I.chev, size: 18, color: p.fg, width: 2.2),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 680),
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 10, 16, 4),
+                child: Row(
+                  children: [
+                    Press(
+                      onTap: _back,
+                      label: t.back,
+                      child: SizedBox(
+                        width: 44,
+                        height: 44,
+                        child: Center(
+                          child: Icon2(I.back, size: 20, color: p.fg, width: 2.2),
+                        ),
                       ),
                     ),
-                  ),
-                ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Semantics(
-                        header: true,
-                        child: Text(
-                          t.talkTitle,
-                          style: F.s(24, w: FontWeight.w800, c: p.fg, ls: -.4),
-                        ),
-                      ),
-                      if (_level != null)
-                        Text(
-                          _level == PracticeLevel.a ? 'BCT A' : 'BCT B',
-                          style: F.s(12.5, c: p.soft),
-                        ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          if (_level == null)
-            Expanded(child: _levelPicker(th))
-          else ...[
-            Expanded(
-              child: _rep != null && !_viewThread
-                  ? ListView(
-                      key: const ValueKey('talk-report'),
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                      children: [
-                        Semantics(
-                          header: true,
-                          child: Text(
-                            t.talkResults,
-                            style: F.s(24, w: FontWeight.w800, c: p.fg),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Semantics(
+                            header: true,
+                            child: Text(
+                              t.talkTitle,
+                              style: F.s(24, w: FontWeight.w800, c: p.fg, ls: -.4),
+                            ),
                           ),
-                        ),
-                        _report(_rep!, th),
-                        GhostBtn(
-                          t.talkViewThread,
-                          wide: true,
-                          onTap: () => setState(() => _viewThread = true),
-                        ),
-                      ],
-                    )
-                  : ListView(
-                      key: const ValueKey('talk-thread'),
-                      controller: _scroll,
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                      children: [
-                        for (final m in _msgs) _bubble(m, th),
-                        if (_rep == null) ...[
-                          if (_level == PracticeLevel.a && _hint.isNotEmpty)
-                            Text(_hint, style: F.s(12, c: p.soft, h: 1.4)),
-                          const SizedBox(height: 6),
-                          Text(t.talkNote, style: F.s(12, c: p.mute, h: 1.4)),
+                          if (_level != null)
+                            Text(
+                              _level == PracticeLevel.a ? 'BCT A' : 'BCT B',
+                              style: F.s(12.5, c: p.soft),
+                            ),
                         ],
-                      ],
+                      ),
                     ),
-            ),
-            _controls(th, bottom),
-          ],
-        ],
+                  ],
+                ),
+              ),
+              if (_level == null)
+                Expanded(child: _levelPicker(th, bottom))
+              else ...[
+                Expanded(
+                  child: _rep != null && !_viewThread
+                      ? ListView(
+                          key: const ValueKey('talk-report'),
+                          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                          children: [
+                            Semantics(
+                              header: true,
+                              child: Text(
+                                t.talkResults,
+                                style: F.s(24, w: FontWeight.w800, c: p.fg),
+                              ),
+                            ),
+                            _report(_rep!, th),
+                            GhostBtn(
+                              t.talkViewThread,
+                              wide: true,
+                              onTap: () => setState(() => _viewThread = true),
+                            ),
+                          ],
+                        )
+                      : ListView(
+                          key: const ValueKey('talk-thread'),
+                          controller: _scroll,
+                          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                          children: [
+                            for (final m in _msgs) _bubble(m, th),
+                            if (_rep == null) ...[
+                              if (_level == PracticeLevel.a && _hint.isNotEmpty)
+                                Text(_hint, style: F.s(12, c: p.soft, h: 1.4)),
+                              const SizedBox(height: 6),
+                              Text(t.talkNote, style: F.s(12, c: p.mute, h: 1.4)),
+                            ],
+                          ],
+                        ),
+                ),
+                _controls(th, bottom),
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }
 
-  Widget _levelPicker(Th th) {
+  Widget _levelPicker(Th th, double bottom) {
     final t = app.t;
     final p = th.p;
     Widget card(PracticeLevel level) {
@@ -457,10 +502,14 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
       final detail = a ? t.talkLevelAHint : t.talkLevelBHint;
       return Press(
         label: '$label. $detail',
-        onTap: () => setState(() {
-          _level = level;
-          _start();
-        }),
+        onTap: () {
+          app.talkActive = true;
+          setState(() {
+            _level = level;
+            _start();
+          });
+          app.changed();
+        },
         child: Glass(
           radius: 24,
           color: a ? th.acc.withValues(alpha: .08) : null,
@@ -480,10 +529,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
               const SizedBox(height: 12),
               Align(
                 alignment: Alignment.centerRight,
-                child: RotatedBox(
-                  quarterTurns: 3,
-                  child: Icon2(I.chev, size: 18, color: th.acc),
-                ),
+                child: Icon2(I.chevRight, size: 18, color: th.acc),
               ),
             ],
           ),
@@ -498,7 +544,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
         return Align(
           alignment: const Alignment(0, .12),
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
+            padding: EdgeInsets.fromLTRB(16, 12, 16, 108 + bottom),
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 480),
@@ -530,7 +576,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
                         ),
                       ),
                     const SizedBox(height: 14),
-                    Text(_answerTimeNote, style: F.s(13, c: p.soft, h: 1.4)),
+                    Text(t.talkTimeNote, style: F.s(13, c: p.soft, h: 1.4)),
                   ],
                 ),
               ),
@@ -566,7 +612,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
                     children: [
                       Text(
                         m.zh,
-                        style: F.s(17, family: F.hz, c: p.fg, h: 1.4),
+                        style: F.s(17, family: F.zh, c: p.fg, h: 1.4),
                       ),
                       // the client's lines are translated into Indonesian only
                       if (_level == PracticeLevel.a &&
@@ -597,7 +643,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
               padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
               child: Text(
                 m.zh,
-                style: F.s(17, family: F.hz, c: p.fg, h: 1.4),
+                style: F.s(17, family: F.zh, c: p.fg, h: 1.4),
               ),
             ),
             if (m.score != null)
@@ -617,7 +663,6 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
   Widget _report(Report r, Th th) {
     final p = th.p;
     final t = app.t;
-    final id = app.lang == 'id';
     final (label, color) = switch (r.end) {
       'good' => (t.talkEndGood, p.good),
       'lost' => (t.talkEndLost, p.bad),
@@ -657,36 +702,28 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
             ),
             const SizedBox(height: 2),
             Text(t.talkGuide, style: F.s(12.5, c: p.mute)),
-            // the coach's explanations are written in Indonesian only
-            if (id) ...[
-              const SizedBox(height: 12),
-              for (final x in r.parts)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 6),
-                  child: Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                          text: '${x.name}  ${x.got}/${x.max}',
-                          style: F.s(13.5, w: FontWeight.w800, c: p.fg),
-                        ),
-                        TextSpan(
-                          text: '  ${x.why}',
-                          style: F.s(13, c: p.soft),
-                        ),
-                      ],
-                    ),
+            const SizedBox(height: 12),
+            for (final x in r.parts)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: '${x.name}  ${x.got}/${x.max}',
+                        style: F.s(13.5, w: FontWeight.w800, c: p.fg),
+                      ),
+                      TextSpan(
+                        text: '  ${x.why}',
+                        style: F.s(13, c: p.soft),
+                      ),
+                    ],
                   ),
                 ),
-            ],
+              ),
             if (r.terms.isNotEmpty) ...[
               const SizedBox(height: 8),
-              Text(switch (app.lang) {
-                'id' => 'Kosakata & ungkapan',
-                'th' => 'คำศัพท์และสำนวน',
-                'vi' => 'Từ vựng và cách diễn đạt',
-                _ => 'Words & phrases',
-              }, style: F.s(12.5, w: FontWeight.w800, c: p.mute)),
+              Text(t.talkTerms, style: F.s(12.5, w: FontWeight.w800, c: p.mute)),
               for (final term in r.terms)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 3),
@@ -695,7 +732,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
                       Expanded(
                         child: Text(
                           term.term,
-                          style: F.s(16, family: F.hz, c: p.fg),
+                          style: F.s(16, family: F.zh, c: p.fg),
                         ),
                       ),
                       Text(
@@ -717,8 +754,8 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 4),
                   child: Text(
-                    '${s.said} → ${s.better}${id ? '  ${s.why}' : ''}',
-                    style: F.s(14, family: F.hz, c: p.fg, h: 1.4),
+                    '${s.said} → ${s.better}  ${s.why}',
+                    style: F.s(14, family: F.zh, c: p.fg, h: 1.4),
                   ),
                 ),
             ],
@@ -743,9 +780,9 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
                           children: [
                             Text(
                               m.zh,
-                              style: F.s(15, family: F.hz, c: p.fg, h: 1.4),
+                              style: F.s(15, family: F.zh, c: p.fg, h: 1.4),
                             ),
-                            if (id)
+                            if (m.id.isNotEmpty)
                               Text(m.id, style: F.s(12.5, c: p.soft, h: 1.3)),
                           ],
                         ),
@@ -761,47 +798,14 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
   }
 
   String _reviewLabel(String name) {
-    final labels = switch (app.lang) {
-      'id' => (
-        'Putar',
-        'Jeda',
-        'Rekam ulang',
-        'Kirim',
-        'Memproses rekaman…',
-        'Pengenal di perangkat ini belum bisa membaca rekaman.',
-      ),
-      'th' => (
-        'เล่น',
-        'หยุดชั่วคราว',
-        'บันทึกใหม่',
-        'ส่ง',
-        'กำลังประมวลผล…',
-        'อุปกรณ์นี้ไม่รองรับการถอดเสียงจากไฟล์บันทึก',
-      ),
-      'vi' => (
-        'Phát',
-        'Tạm dừng',
-        'Thu lại',
-        'Gửi',
-        'Đang xử lý…',
-        'Thiết bị này chưa hỗ trợ nhận dạng bản ghi.',
-      ),
-      _ => (
-        'Play',
-        'Pause',
-        'Record again',
-        'Send',
-        'Processing recording…',
-        'This device cannot transcribe the recording.',
-      ),
-    };
+    final t = app.t;
     return switch (name) {
-      'play' => labels.$1,
-      'pause' => labels.$2,
-      'redo' => labels.$3,
-      'send' => labels.$4,
-      'sending' => labels.$5,
-      _ => labels.$6,
+      'play' => t.talkPlay,
+      'pause' => t.talkPause,
+      'redo' => t.talkRedo,
+      'send' => t.talkSend,
+      'sending' => t.talkSending,
+      _ => t.talkRecUnavail,
     };
   }
 
@@ -811,15 +815,12 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
   }
 
   Widget _transcriptPreview(Th th) {
-    final (label, check) = switch (app.lang) {
-      'id' => ('Yang terdengar', 'Periksa Hanzi sebelum mengirim.'),
-      'th' => ('ข้อความที่ได้ยิน', 'ตรวจอักษรจีนก่อนส่ง'),
-      'vi' => ('Nội dung nghe được', 'Kiểm tra chữ Hán trước khi gửi.'),
-      _ => ('Recognized speech', 'Check the Hanzi before sending.'),
-    };
+    final t = app.t;
     final preview = _reviewHeard.isEmpty
         ? null
         : _reviewHeard[_transcriptIndex];
+    final contradict = _reviewHeard.length > 1 &&
+        readTalkSpeech(_nlu, _d, _reviewHeard).alternative != null;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Column(
@@ -827,7 +828,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
         children: [
           if (preview != null) ...[
             Text(
-              label,
+              t.talkHeardL,
               style: F.s(13, w: FontWeight.w800, c: th.p.fg),
             ),
             const SizedBox(height: 4),
@@ -836,15 +837,29 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
               child: SingleChildScrollView(
                 child: Text(
                   preview,
-                  style: F.s(20, family: F.hz, c: th.p.fg, h: 1.35),
+                  style: F.s(20, family: F.zh, c: th.p.fg, h: 1.35),
                 ),
               ),
             ),
-            Text(check, style: F.s(12, c: th.p.soft)),
+            Text(t.talkCheckHz, style: F.s(12, c: th.p.soft)),
+            if (contradict)
+              Container(
+                margin: const EdgeInsets.only(top: 6),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(
+                  color: th.p.gold.withValues(alpha: .12),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: th.p.gold.withValues(alpha: .42)),
+                ),
+                child: Text(
+                  t.talkContradict,
+                  style: F.s(12, w: FontWeight.w700, c: th.p.fg, h: 1.35),
+                ),
+              ),
             if (_reviewHeard.toSet().length > 1)
               TextButton(
                 onPressed: _chooseTranscript,
-                child: Text(app.t.talkChooseSpeech),
+                child: Text(t.talkChooseSpeech),
               ),
           ] else
             Text(
@@ -852,7 +867,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
                   ? _reviewLabel('sending')
                   : _audioUnavailable
                   ? _reviewLabel('unavailable')
-                  : app.t.talkNoHear,
+                  : t.talkNoHear,
               style: F.s(13, c: th.p.soft),
             ),
         ],
@@ -883,7 +898,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
 
   Widget _reviewAction(
     String name,
-    IconData icon,
+    Ic icon,
     VoidCallback? action, {
     bool primary = false,
   }) {
@@ -903,9 +918,9 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
+                Icon2(
                   icon,
-                  size: 21,
+                  size: 20,
                   color: action == null ? th.p.mute : th.p.fg,
                 ),
                 const SizedBox(height: 4),
@@ -926,99 +941,116 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
     );
   }
 
-  Widget _recordingReview(Th th, EdgeInsets pad) => Padding(
-    padding: pad,
-    child: Glass(
-      radius: 22,
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _transcriptPreview(th),
-          if (_recordedMs > 0) ...[
-            SizedBox(
-              height: 28,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  for (final peak in _peaks)
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 1),
-                        child: Align(
-                          child: Container(
-                            height: 2 + peak * .25,
-                            color: th.acc,
-                            width: 2,
+  Widget _recordingReview(Th th, EdgeInsets pad) {
+    final progress = _recordedMs > 0
+        ? (_positionMs / _recordedMs).clamp(0.0, 1.0)
+        : 0.0;
+    final maxH = (MediaQuery.sizeOf(context).height * .48).clamp(220.0, 420.0);
+    return Padding(
+      padding: pad,
+      child: Glass(
+        radius: 22,
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: maxH),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _transcriptPreview(th),
+                if (_recordedMs > 0) ...[
+                  SizedBox(
+                    height: 28,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        for (final (idx, peak) in _peaks.indexed)
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 1),
+                              child: Align(
+                                child: Container(
+                                  height: 2 + peak * .25,
+                                  color: _peaks.isNotEmpty &&
+                                          idx / _peaks.length <= progress
+                                      ? th.acc
+                                      : th.p.mute.withValues(alpha: .38),
+                                  width: 2,
+                                ),
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
+                      ],
                     ),
+                  ),
+                  Slider(
+                    value: _positionMs.clamp(0, _recordedMs).toDouble(),
+                    max: _recordedMs.toDouble(),
+                    activeColor: th.acc,
+                    semanticFormatterCallback: (v) => _audioTime(v.round()),
+                    onChangeStart: _sending ? null : (_) => _dragging = true,
+                    onChanged: _sending
+                        ? null
+                        : (value) => setState(() => _positionMs = value.round()),
+                    onChangeEnd: _sending
+                        ? null
+                        : (value) {
+                            _dragging = false;
+                            unawaited(Native.I.talkAudioSeek(value.round()));
+                          },
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(_audioTime(_positionMs), style: F.s(12, c: th.p.soft, feat: F.tab)),
+                        Text(_audioTime(_recordedMs), style: F.s(12, c: th.p.soft, feat: F.tab)),
+                      ],
+                    ),
+                  ),
                 ],
-              ),
-            ),
-            Slider(
-              value: _positionMs.toDouble(),
-              max: _recordedMs.toDouble(),
-              activeColor: th.acc,
-              onChanged: _sending
-                  ? null
-                  : (value) => setState(() => _positionMs = value.round()),
-              onChangeEnd: _sending
-                  ? null
-                  : (value) => unawaited(Native.I.talkAudioSeek(value.round())),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(_audioTime(_positionMs), style: F.s(12, c: th.p.soft)),
-                  Text(_audioTime(_recordedMs), style: F.s(12, c: th.p.soft)),
-                ],
-              ),
-            ),
-          ],
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              if (_recordedMs > 0)
-                _reviewAction(
-                  _playing ? 'pause' : 'play',
-                  _playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                  _sending ? null : _toggleAudioPlayback,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    if (_recordedMs > 0)
+                      _reviewAction(
+                        _playing ? 'pause' : 'play',
+                        _playing ? I.pause : I.play,
+                        _sending ? null : _toggleAudioPlayback,
+                      ),
+                    _reviewAction(
+                      'redo',
+                      I.replay,
+                      _sending ? null : _listen,
+                    ),
+                    _reviewAction(
+                      'send',
+                      I.send,
+                      _sending || _reviewHeard.isEmpty ? null : _sendAudio,
+                      primary: true,
+                    ),
+                  ],
                 ),
-              _reviewAction(
-                'redo',
-                Icons.replay_rounded,
-                _sending ? null : _listen,
-              ),
-              _reviewAction(
-                'send',
-                Icons.send_outlined,
-                _sending || _reviewHeard.isEmpty ? null : _sendAudio,
-                primary: true,
-              ),
-            ],
-          ),
-          if (_audioUnavailable)
-            GhostBtn(
-              switch (app.lang) {
-                'id' => 'Bicara langsung',
-                'th' => 'พูดโดยตรง',
-                'vi' => 'Nói trực tiếp',
-                _ => 'Speak live',
-              },
-              wide: true,
-              onTap: () => setState(() {
-                _clearAudio();
-                _audioReview = false;
-              }),
+                if (_audioUnavailable)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: GhostBtn(
+                      app.t.talkSpeakLive,
+                      wide: true,
+                      onTap: () => setState(() {
+                        _clearAudio();
+                        _audioReview = false;
+                      }),
+                    ),
+                  ),
+              ],
             ),
-        ],
+          ),
+        ),
       ),
-    ),
-  );
+    );
+  }
 
   Widget _controls(Th th, double bottom) {
     final p = th.p;
@@ -1074,12 +1106,64 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (_listening && _live.isNotEmpty)
+          if (_listening && _audioReview && talkListen == null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: RepaintBoundary(
+                child: ValueListenableBuilder<({double rms, int ms})>(
+                  valueListenable: _recLevel,
+                  builder: (c, v, _) => Glass(
+                    radius: 16,
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 8,
+                          height: 8,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: p.bad,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            t.talkListeningRec,
+                            style: F.s(13, w: FontWeight.w700, c: p.fg),
+                          ),
+                        ),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (var i = 0; i < 5; i++)
+                              Container(
+                                margin: const EdgeInsets.symmetric(horizontal: 1.5),
+                                width: 3,
+                                height: 6 + 14 * (v.rms * (i == 2 ? 1.0 : (i == 1 || i == 3 ? .75 : .48))).clamp(0.0, 1.0),
+                                decoration: BoxDecoration(
+                                  color: th.acc,
+                                  borderRadius: BorderRadius.circular(2),
+                                ),
+                              ),
+                          ],
+                        ),
+                        const SizedBox(width: 10),
+                        Text(
+                          '${_audioTime(v.ms)} / 0:30',
+                          style: F.s(12.5, w: FontWeight.w700, c: p.soft, feat: F.tab),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            )
+          else if (_listening && _live.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(
                 _live,
-                style: F.s(15, family: F.hz, c: p.soft, h: 1.4),
+                style: F.s(15, family: F.zh, c: p.soft, h: 1.4),
               ),
             ),
           MainBtn(

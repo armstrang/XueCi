@@ -18,6 +18,7 @@ import '../i18n/l10.dart';
 import 'focus.dart';
 import 'glass.dart';
 import 'home.dart' show LevelLens;
+import 'icons.dart';
 import 'run_view.dart' show tName;
 import 'theme.dart';
 import 'widgets.dart';
@@ -36,6 +37,7 @@ class StatsScreenState extends State<StatsScreen> {
   bool mcOpen = false;
   static bool rsOpen = false;
   final _scroll = ScrollController();
+  int _top = app.scrollTop;
   static final researchKey = GlobalKey();
 
   @override
@@ -44,7 +46,7 @@ class StatsScreenState extends State<StatsScreen> {
     if (rsOpen) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final c = researchKey.currentContext;
-        if (c != null) Scrollable.ensureVisible(c, duration: const Duration(milliseconds: 350));
+        if (c != null) Scrollable.ensureVisible(c, duration: motion(context, 350));
       });
     }
   }
@@ -60,35 +62,36 @@ class StatsScreenState extends State<StatsScreen> {
     final th = Th.of(context);
     final p = th.p;
     final t = app.t;
+    if (_top != app.scrollTop) {
+      _top = app.scrollTop;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (_scroll.hasClients) _scroll.animateTo(0, duration: motion(context, 280), curve: Curves.easeOutCubic);
+      });
+    }
     final detailColor = p.dark ? p.fg : p.soft;
     final arr = app.by(lv);
     final s = app.summary(arr);
     final d = sel == null ? null : app.vocab.idx[sel];
     final pad = MediaQuery.paddingOf(context);
+    final hp = math.max(16.0, (MediaQuery.sizeOf(context).width - 680) / 2);
     return Stack(
       children: [
         ListView(
           controller: _scroll,
-          padding: EdgeInsets.fromLTRB(16, pad.top + 10, 16, pad.bottom + (d != null ? 190 : 96)),
+          padding: EdgeInsets.fromLTRB(hp, pad.top + 10, hp, pad.bottom + (d != null ? 190 : 96)),
           children: [
             Capsule(title: t.stTitle),
             const SizedBox(height: 12),
             Glass(
               radius: 22,
               padding: const EdgeInsets.all(2),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: p.dark ? p.sunk.withValues(alpha: .85) : Colors.transparent,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: LevelLens(
-                  level: lv,
-                  onPick: (l) => setState(() {
-                    lv = l;
-                    sel = null;
-                    confirm = false;
-                  }),
-                ),
+              child: LevelLens(
+                level: lv,
+                onPick: (l) => setState(() {
+                  lv = l;
+                  sel = null;
+                  confirm = false;
+                }),
               ),
             ),
             const SizedBox(height: 14),
@@ -165,7 +168,12 @@ class StatsScreenState extends State<StatsScreen> {
           left: 16,
           right: 16,
           bottom: pad.bottom + 90,
-          child: d == null || d.l != lv ? const SizedBox.shrink() : _Detail(d),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 680),
+              child: d == null || d.l != lv ? const SizedBox.shrink() : _Detail(d, onClose: () => setState(() => sel = null)),
+            ),
+          ),
         ),
         FloatTitle(controller: _scroll, title: t.stTitle),
       ],
@@ -276,7 +284,8 @@ class StatsScreenState extends State<StatsScreen> {
 
 class _Detail extends StatelessWidget {
   final Word d;
-  const _Detail(this.d);
+  final VoidCallback onClose;
+  const _Detail(this.d, {required this.onClose});
   @override
   Widget build(BuildContext context) {
     final p = Th.pal(context);
@@ -286,20 +295,36 @@ class _Detail extends StatelessWidget {
     return Glass(
       frost: true,
       radius: 18,
-      padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+      padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 8,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(d.n.toString().padLeft(4, '0'), style: F.s(11.5, c: p.mute, feat: F.tab)),
-              Hz(d, size: 24, weight: FontWeight.w900, family: F.hz),
-              Py(d, size: 14, weight: FontWeight.w700),
-              Text(app.m1(d), style: F.s(13, c: p.fg)),
-              Spk(d.h, size: 26),
+              Expanded(
+                child: Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8,
+                  children: [
+                    Text(d.n.toString().padLeft(4, '0'), style: F.s(11.5, c: p.mute, feat: F.tab)),
+                    Hz(d, size: 24, weight: FontWeight.w900, family: F.hz),
+                    Py(d, size: 14, weight: FontWeight.w700),
+                    Text(app.m1(d), style: F.s(13, c: p.fg)),
+                    Spk(d.h, size: 26),
+                  ],
+                ),
+              ),
+              Press(
+                label: t.close,
+                onTap: onClose,
+                child: SizedBox(
+                  width: 34,
+                  height: 34,
+                  child: Center(child: Icon2(I.close, size: 16, color: p.soft)),
+                ),
+              ),
             ],
           ),
           LevelLine(d),
@@ -348,6 +373,7 @@ class _Scale extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = Th.pal(context);
     final t = app.t;
+    final labelH = (16 * MediaQuery.textScalerOf(context).scale(1)).clamp(16.0, 32.0);
     return LayoutBuilder(
       builder: (c, bc) {
         final w = bc.maxWidth / 20;
@@ -360,7 +386,7 @@ class _Scale extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             SizedBox(
-              height: 16,
+              height: labelH,
               child: Stack(
                 children: [
                   for (final (i, s) in [(1, '1'), (7, '7'), if (!big) (14, '14')])
@@ -416,7 +442,11 @@ class _InsightsState extends State<_Insights> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(a, style: F.s(20, w: FontWeight.w800, c: p.fg, feat: F.tab)),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(a, maxLines: 1, style: F.s(20, w: FontWeight.w800, c: p.fg, feat: F.tab)),
+            ),
             Text(b, style: F.s(11.5, w: FontWeight.w500, c: p.dark ? p.fg : p.soft, h: 1.3)),
           ],
         ),
@@ -431,14 +461,17 @@ class _InsightsState extends State<_Insights> {
         children: [
           head,
           const SizedBox(height: 10),
-          Row(
-            children: [
-              kpi(i['recall'] == null ? '–' : '${i['recall']}%', t.insRecall),
-              const SizedBox(width: 8),
-              kpi(app.fmt(i['n7'] as int), t.insAns7),
-              const SizedBox(width: 8),
-              kpi((cal['n'] as int) >= 5 ? '${((cal['acc'] as double) * 100).round()}%' : '–', t.insCal),
-            ],
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                kpi(i['recall'] == null ? '–' : '${i['recall']}%', t.insRecall),
+                const SizedBox(width: 8),
+                kpi(app.fmt(i['n7'] as int), t.insAns7),
+                const SizedBox(width: 8),
+                kpi((cal['n'] as int) >= 5 ? '${((cal['acc'] as double) * 100).round()}%' : '–', t.insCal),
+              ],
+            ),
           ),
           const SizedBox(height: 8),
           for (final k in const ['m', 'f', 's', 'l', 'c', 'p', 't'])
@@ -526,21 +559,27 @@ class _InsightsState extends State<_Insights> {
       open: mc,
       onToggle: (v) => setState(() => mc = v),
       children: [
-        Row(
-          children: [
-            for (final (a, b) in [(pc(c['pred'] as double), t.mcPred), (pc(c['real'] as double), t.mcReal), ('±$ece', t.mcGap)])
-              Expanded(
-                child: Tile(
-                  margin: const EdgeInsets.only(right: 6),
-                  padding: const EdgeInsets.all(9),
-                  radius: 14,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [Text(a, style: F.s(18, w: FontWeight.w800, c: p.fg)), Text(b, style: F.s(11.5, c: p.soft))],
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (a, b) in [(pc(c['pred'] as double), t.mcPred), (pc(c['real'] as double), t.mcReal), ('±$ece', t.mcGap)])
+                Expanded(
+                  child: Tile(
+                    margin: const EdgeInsets.only(right: 6),
+                    padding: const EdgeInsets.all(9),
+                    radius: 14,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(a, maxLines: 1, style: F.s(18, w: FontWeight.w800, c: p.fg, feat: F.tab))),
+                        Text(b, style: F.s(11.5, c: p.soft)),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
         const SizedBox(height: 8),
         for (final b in c['bins'] as List)
@@ -580,7 +619,7 @@ class _Divider extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 14),
-    child: Container(height: 1, color: Th.pal(context).line),
+    child: Container(height: 1, color: Th.themePal(context).line),
   );
 }
 
@@ -601,18 +640,19 @@ class _Fold extends StatelessWidget {
         Semantics(
           button: true,
           expanded: open,
+          label: sub != null ? '$title, $sub' : title,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => onToggle(!open),
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   AnimatedRotation(
                     turns: open ? .25 : 0,
-                    duration: const Duration(milliseconds: 200),
-                    child: Text('▶', style: F.s(12, c: p.fg)),
+                    duration: motion(context, 200),
+                    child: Icon2(I.chevRight, size: 14, color: p.soft),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
@@ -630,7 +670,7 @@ class _Fold extends StatelessWidget {
           ),
         ),
         AnimatedSize(
-          duration: const Duration(milliseconds: 220),
+          duration: motion(context, 220),
           alignment: Alignment.topCenter,
           child: open
               ? Padding(padding: const EdgeInsets.only(top: 8), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children))
@@ -815,6 +855,7 @@ class _DotGrid extends StatelessWidget {
         final h = rows == 0 ? 0.0 : rows * (_s + _g) - _g;
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
+          excludeFromSemantics: true,
           onTapUp: (e) {
             final col = (e.localPosition.dx / (_s + _g)).floor(), row = (e.localPosition.dy / (_s + _g)).floor();
             final i = row * cols + col;

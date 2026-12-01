@@ -59,9 +59,18 @@ class XueciWordWidget : AppWidgetProvider() {
         if (i.action != STEP) return
         val id = i.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
         if (id == AppWidgetManager.INVALID_APPWIDGET_ID) return
-        val d = load(c) ?: return
-        step(c, d, id, i.getIntExtra("d", 0))
-        draw(c, AppWidgetManager.getInstance(c), id)
+        val dir = i.getIntExtra("d", 0)
+        val pending = goAsync()
+        val appCtx = c.applicationContext
+        bg.execute {
+            try {
+                val d = load(appCtx) ?: return@execute
+                step(appCtx, d, id, dir)
+                draw(appCtx, AppWidgetManager.getInstance(appCtx), id)
+            } finally {
+                pending.finish()
+            }
+        }
     }
 
     class Word(val u: Int, val h: String, val syl: List<String>, val tones: String, val m: String, val z: String, val tr: String)
@@ -88,13 +97,20 @@ class XueciWordWidget : AppWidgetProvider() {
         const val EXTRA_WORD = "xueci_word"
         private const val PREFS = "wword"
         private const val FILE = "widget_words.json"
+        private val bg = java.util.concurrent.Executors.newSingleThreadExecutor()
         private var cache: Data? = null
         private var cacheAt = 0L
         private var serif: Typeface? = null
 
         fun save(c: Context, json: String) {
             synchronized(this) {
-                File(c.filesDir, FILE).writeText(json)
+                val dst = File(c.filesDir, FILE)
+                val tmp = File(c.filesDir, "$FILE.tmp")
+                tmp.writeText(json)
+                if (!tmp.renameTo(dst)) {
+                    dst.writeText(json)
+                    tmp.delete()
+                }
                 cache = null
             }
             update(c)

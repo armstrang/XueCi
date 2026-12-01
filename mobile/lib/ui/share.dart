@@ -58,13 +58,22 @@ Future<Uint8List> drawCard() async {
   }
 
   TextPainter tp(String s, TextStyle st) => TextPainter(text: TextSpan(text: s, style: st), textDirection: TextDirection.ltr)..layout();
+  double measure(String s, TextStyle st) {
+    final q = tp(s, st);
+    final w0 = q.width;
+    q.dispose();
+    return w0;
+  }
+
   /// draws text with its baseline at y; align: -1 left, 0 centre, 1 right; returns the width
   double text(String s, TextStyle st, double x, double y, {int align = 0}) {
     final q = tp(s, st);
     final base = q.computeDistanceToActualBaseline(TextBaseline.alphabetic);
-    final dx = align < 0 ? x : (align == 0 ? x - q.width / 2 : x - q.width);
+    final w0 = q.width;
+    final dx = align < 0 ? x : (align == 0 ? x - w0 / 2 : x - w0);
     q.paint(g, Offset(dx, y - base));
-    return q.width;
+    q.dispose();
+    return w0;
   }
 
   TextStyle tx(double size, FontWeight wt, Color c, {double? ls}) => F.s(size, w: wt, c: c, ls: ls, h: 1);
@@ -73,7 +82,7 @@ Future<Uint8List> drawCard() async {
   TextStyle fit(String s, FontWeight wt, double size, double max, Color c) {
     var z = size;
     var st = tx(z, wt, c);
-    while (tp(s, st).width > max && (z -= 2) > 24) {
+    while (measure(s, st) > max && (z -= 2) > 24) {
       st = tx(z, wt, c);
     }
     return st;
@@ -128,9 +137,9 @@ Future<Uint8List> drawCard() async {
   text(mean, fit(mean, FontWeight.w800, 54, w - 140, _ink), cx, 905);
   if (st != null && r > 0) {
     final sn = App.sn[st.i], nm = L10.text(t.stageM[st.i]);
-    final w1 = tp(sn, hz(34, col)).width;
+    final w1 = measure(sn, hz(34, col));
     final nmSt = fit(nm, FontWeight.w500, 34, w - 220 - w1, _ink.withValues(alpha: .72));
-    final w2 = tp(nm, nmSt).width;
+    final w2 = measure(nm, nmSt);
     final x0 = cx - (w1 + 14 + w2) / 2;
     text(sn, hz(34, col), x0, 960, align: -1);
     text(nm, nmSt, x0 + w1 + 14, 960, align: -1);

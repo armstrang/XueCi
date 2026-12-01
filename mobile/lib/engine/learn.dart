@@ -312,6 +312,7 @@ class LM {
 
   // ---------------------------------------------------------------- storage
   List<double> W = List.of(fsrs.w0);
+  double get _decay => fsrs.decayOf(W);
   Json? wMeta;
   Map<String, Mem> mem = {};
   Json? goal;
@@ -319,13 +320,27 @@ class LM {
   List<LogE>? _logCache;
   Map<String, int>? _confMap;
   Map<String, double>? _charS;
+  final Map<String, double> _medCache = {};
+  Map<String, List<Word>>? _byMeaning;
+  String _byMeaningLang = '';
   Map<String, List<num>> stats = {};
   Timer? _saveT;
 
   List<double> step(List<double>? st, int g, num t, [double prior = 0, double dd = 0]) =>
       fsrs.step(W, st, g, t, tz, prior, dd);
 
+  int get _logLen => logA.length + logR.length;
   List<LogE> allLog() => _logCache ??= logA.isNotEmpty ? [...logA, ...logR] : List.of(logR);
+
+  /// Iterates log entries newest-first without allocating a combined copy; return false from [fn] to stop early.
+  void _forEachLogRev(bool Function(LogE e) fn) {
+    for (var i = logR.length - 1; i >= 0; i--) {
+      if (!fn(logR[i])) return;
+    }
+    for (var i = logA.length - 1; i >= 0; i--) {
+      if (!fn(logA[i])) return;
+    }
+  }
 
   void _logPush(LogE e) {
     logR.add(e);
@@ -337,6 +352,7 @@ class LM {
     }
     ls.set('xc_log', logR.map((x) => x.toJson()).toList());
     _logCache = null;
+    if (e.g > 1) _medCache.remove(e.q);
   }
 
   void flush() {
@@ -357,7 +373,9 @@ class LM {
     if (_saveT != null) flush();
   }
 
-  static bool okS(List<double>? se) => se != null && se[3] > 1;
+  /// A skill counts as verified if its last answer passed, OR if it has been passed ≥2 times with solid stability (≥10d),
+  /// preventing a single slip on a long-mastered word from collapsing its level from 18 straight down to 13.
+  static bool okS(List<double>? se) => se != null && (se[3] > 1 || (se[4] >= 2 && se[1] >= 10));
   static final double _ln121 = math.log(121);
   int levelOf(Mem? e) {
     if (e == null || e.w.isEmpty) return -1;
@@ -406,22 +424,32 @@ class LM {
 
   /// Keep the old per-word records (mm_stats) and the memory states in step: old progress becomes a state with
   /// the same level ("needs confirming"); every level is recalculated from the state.
-  void sync() {
+  void sync({bool forceWrite = false}) {
     final t = now();
+    var memDirty = false;
+    var statsDirty = false;
     stats.forEach((id, e) {
       if (!idx.containsKey(id) || e[0] + e[1] <= 0 || mem.containsKey(id)) return;
       final l = cl(i32(e[2]), 0, 20);
       final s = math.max(0.1, math.pow(121, l / 20) - 1);
       final d = cl(4 + (6 * e[1]) / math.max(1, e[0] + e[1]), 1, 10);
       mem[id] = Mem(w: [r2(d), r3(s), t.toDouble()], i: 0, L: 1);
+      memDirty = true;
     });
     mem.forEach((id, m) {
-      final st = stats[id] ??= [0, 0, 0];
-      st[2] = math.max(0, levelOf(m));
+      final lv = math.max(0, levelOf(m));
+      final st = stats[id];
+      if (st == null) {
+        stats[id] = [0, 0, lv];
+        statsDirty = true;
+      } else if (st[2] != lv) {
+        st[2] = lv;
+        statsDirty = true;
+      }
     });
     _charS = null;
-    flush();
-    saveStats();
+    if (forceWrite || memDirty) flush();
+    if (forceWrite || statsDirty) saveStats();
   }
 
   void _loadStats() {
@@ -456,18 +484,26 @@ class LM {
     't': 12000,
   };
   static const quiz = {'m', 'f', 's', 'l', 'c', 'p', 't'};
-  ({String id, Mem? mem, List<num>? st, int n})? _last;
+  ({String id, Mem? mem, List<num>? st, int rLen, int aLen})? _last;
 
   double medMs(String q) {
-    final l = allLog();
+    final cached = _medCache[q];
+    if (cached != null) return cached;
     final a = <double>[];
-    for (var i = l.length - 1; i >= 0 && a.length < 40 && i > l.length - 800; i--) {
-      final e = l[i];
+    var scanned = 0;
+    _forEachLogRev((e) {
+      if (scanned++ >= 800 || a.length >= 40) return false;
       if (e.q == q && e.g > 1) a.add(e.ms * 100.0);
+      return true;
+    });
+    final double res;
+    if (a.length < 8) {
+      res = (defMs[q] ?? 6000).toDouble();
+    } else {
+      jsSort(a, byNum);
+      res = a[a.length >> 1];
     }
-    if (a.length < 8) return (defMs[q] ?? 6000).toDouble();
-    jsSort(a, byNum);
-    return a[a.length >> 1];
+    return _medCache[q] = res;
   }
 
   int _grade(Ans o, Mem e) {
@@ -510,7 +546,7 @@ class LM {
       if (o.x != null) _addConf(id, o.x!);
       return (g: 1, before: -1, after: -1);
     }
-    _last = (id: id, mem: had?.clone(), st: stats[id] == null ? null : List.of(stats[id]!), n: logR.length);
+    _last = (id: id, mem: had?.clone(), st: stats[id] == null ? null : List.of(stats[id]!), rLen: logR.length, aLen: logA.length);
     final e = had ?? Mem(i: t);
     final before = levelOf(had);
     final g = o.ok ? _grade(o, e) : 1;
@@ -543,7 +579,7 @@ class LM {
     return (g: g, before: before, after: st[2].toInt());
   }
 
-  /// "Turns out I was wrong" right after an unchecked claim: take that answer back
+  /// "Turns out I was wrong" right after an unchecked claim: take that answer back (safe across logA rollover)
   bool undo() {
     final l = _last;
     if (l == null) return false;
@@ -558,11 +594,17 @@ class LM {
     } else {
       stats.remove(l.id);
     }
-    if (logR.length > l.n) {
-      logR = logR.sublist(0, l.n);
+    if (logR.length > l.rLen && logA.length == l.aLen) {
+      logR = logR.sublist(0, l.rLen);
       ls.set('xc_log', logR.map((x) => x.toJson()).toList());
       _logCache = null;
+    } else if (logR.isEmpty && logA.isNotEmpty && logA.last.id == l.id) {
+      // The entry rolled over into logA when logR reached 2000: pop it cleanly from logA.
+      logA.removeLast();
+      ls.set('xc_logA', logA.map((x) => x.toJson()).toList());
+      _logCache = null;
     }
+    _medCache.clear();
     _charS = null;
     _confMap = null;
     _saveMem();
@@ -583,7 +625,13 @@ class LM {
   Map<String, int> confs() {
     if (_confMap == null) {
       final m = <String, int>{};
-      for (final e in allLog()) {
+      for (final e in logA) {
+        if (e.x != null && idx.containsKey(e.x)) {
+          final k = pairKey(e.id, e.x!);
+          m[k] = (m[k] ?? 0) + 1;
+        }
+      }
+      for (final e in logR) {
         if (e.x != null && idx.containsKey(e.x)) {
           final k = pairKey(e.id, e.x!);
           m[k] = (m[k] ?? 0) + 1;
@@ -616,15 +664,15 @@ class LM {
 
   // ---------------------------------------------------------------- calibration
   ({int n, double acc}) calib() {
-    final l = allLog();
     var n = 0, c = 0;
-    for (var i = l.length - 1; i >= 0 && n < 40; i--) {
-      final e = l[i];
+    _forEachLogRev((e) {
+      if (n >= 40) return false;
       if (e.q == 'cm' || e.q == 'cs') {
         n++;
         if (e.g > 1) c++;
       }
-    }
+      return true;
+    });
     return (n: n, acc: n > 0 ? c / n : 0.0);
   }
 
@@ -639,7 +687,7 @@ class LM {
   String checkType(Word d, [bool heard = false]) {
     final e = mem[d.id], t = now();
     if (heard || e == null || !okS(e.m)) return 'cm';
-    double r(List<double>? se) => se != null ? fsrs.rt((t - se[2]) / 1440, se[1]) : 0;
+    double r(List<double>? se) => se != null ? fsrs.rt((t - se[2]) / 1440, se[1], _decay) : 0;
     return r(e.s) < r(e.m) ? 'cs' : 'cm';
   }
 
@@ -657,14 +705,15 @@ class LM {
     return _ix = (byChar: byChar, byPk: byPk);
   }
 
-  static String fullPy(Word d) => d.p.toLowerCase().replaceAll(RegExp(r"['\s]"), '');
+  static final _pyStrip = RegExp(r"['\s]");
+  static String fullPy(Word d) => d.p.toLowerCase().replaceAll(_pyStrip, '');
 
   List<Word> similar(Word d) {
     final x = ix();
     final out = <Word>[];
     final seen = <String>{d.id};
     void add(Word? w) {
-      if (w != null && !seen.contains(w.id)) {
+      if (w != null && !seen.contains(w.id) && !amb.contains(pairKey(d.id, w.id))) {
         seen.add(w.id);
         out.add(w);
       }
@@ -676,7 +725,7 @@ class LM {
     for (final w in x.byPk[d.pk] ?? const <Word>[]) {
       add(w);
     }
-    final sh = <Word>[];
+    final sh = <Word>{};
     for (final c in chars(d.h).toSet()) {
       for (final w in x.byChar[c] ?? const <Word>[]) {
         if (!seen.contains(w.id)) sh.add(w);
@@ -684,7 +733,7 @@ class LM {
     }
     final n = charLen(d.h);
     final scored = <(double, Word)>[];
-    for (final w in sh.toSet()) {
+    for (final w in sh) {
       scored.add(((charLen(w.h) - n).abs() * 2 + (w.l - d.l).abs() + R(), w));
     }
     jsSort(scored, (a, b) => a.$1 - b.$1);
@@ -695,15 +744,15 @@ class LM {
   }
 
   ({int n, double acc}) recentAcc() {
-    final l = allLog();
     var n = 0, c = 0;
-    for (var i = l.length - 1; i >= 0 && n < 30; i--) {
-      final e = l[i];
+    _forEachLogRev((e) {
+      if (n >= 30) return false;
       if (quiz.contains(e.q) && e.f & 8 == 0) {
         n++;
         if (e.g > 1) c++;
       }
-    }
+      return true;
+    });
     return (n: n, acc: n > 0 ? c / n : 0.0);
   }
 
@@ -733,39 +782,55 @@ class LM {
     return a;
   }
 
-  /// four options: the word plus three others (never the same meaning, never the same sound in listening)
-  List<Word> wordOpts(Word d, String type, double? hard, [int nOpts = 4]) {
+  /// Four (or [nOpts]) options: the word plus distractors that never share any meaning sense, never share exact
+  /// pronunciation in listening (`type == 'l'` or [noHomophone]), and never collide with user-marked ambiguous pairs.
+  List<Word> wordOpts(Word d, String type, double? hard, [int nOpts = 4, bool noHomophone = false]) {
     final used = <String>{type == 'm' ? m1(d).toLowerCase() : d.h};
+    final usedSenses = <String>{...V.senses(d)};
     final fp = fullPy(d);
     final picks = <Word>[];
     final dm = m1(d).toLowerCase();
+    final checkSound = type == 'l' || noHomophone;
+
+    bool sharesSense(Word x) {
+      final xs = V.senses(x);
+      for (final s in xs) {
+        if (usedSenses.contains(s)) return true;
+      }
+      final xm = m1(x).toLowerCase();
+      if (xm == dm) return true;
+      if (xm.length > 2 && dm.length > 2 && (xm.contains(dm) || dm.contains(xm))) return true;
+      return false;
+    }
+
     bool okX(Word x) {
       if (x.id == d.id) return false;
+      if (amb.contains(pairKey(d.id, x.id))) return false;
+      if (checkSound && fullPy(x) == fp) return false;
       if (type == 'm') {
         final m = m1(x).toLowerCase();
-        return m.isNotEmpty && !used.contains(m);
+        return m.isNotEmpty && !used.contains(m) && !sharesSense(x);
       }
       if (used.contains(x.h)) return false;
-      if (type == 'l' && fullPy(x) == fp) return false;
-      final xm = m1(x).toLowerCase();
-      if (xm == dm || (xm.length > 2 && dm.length > 2 && (xm.contains(dm) || dm.contains(xm)))) return false;
-      return true;
+      return !sharesSense(x);
     }
 
     void take(Word x) {
       picks.add(x);
       used.add(type == 'm' ? m1(x).toLowerCase() : x.h);
+      usedSenses.addAll(V.senses(x));
     }
 
     final h = type == 'c' ? 0.0 : (hard ?? hardness(d));
     final sim = type == 'c' ? <Word>[] : similar(d);
     final n = charLen(d.h);
-    final near = by(d.l).where((x) => (x.u - d.u).abs() <= 3).toList();
+    final lvWords = by(d.l);
+    final near = lvWords.where((x) => (x.u - d.u).abs() <= 3).toList();
     double sameClass(Word x) =>
         type == 'c' && d.g != null && d.g!.isNotEmpty && x.g != null && x.g!.isNotEmpty && x.g![0] == d.g![0]
         ? 0
         : (type == 'c' ? 1.2 : 0);
-    final sh = shuf(near.length >= 12 ? near : by(d.l)).where((x) => !amb.contains(pairKey(d.id, x.id))).toList();
+    final sh = shuf(near.length >= 12 ? near : lvWords).where((x) => !amb.contains(pairKey(d.id, x.id))).toList();
     final sc = <(double, Word)>[];
     for (final x in sh) {
       sc.add(((type == 'm' ? 0 : (charLen(x.h) - n).abs()) + sameClass(x) + R() * 1.5, x));
@@ -895,9 +960,9 @@ class LM {
       final opts = wordOpts(d, 'm', hard, n);
       return QMat(words: opts, ans: opts.indexOf(d), typed: true);
     }
-    // hear the word, pick its meaning (placement)
+    // hear the word, pick its meaning (placement): exclude exact homophones!
     if (q == 'lm') {
-      final opts = wordOpts(d, 'm', hard, n);
+      final opts = wordOpts(d, 'm', hard, n, true);
       return QMat(words: opts, ans: opts.indexOf(d));
     }
     final opts = wordOpts(d, q == 'cm' ? 'm' : q, hard, n);
@@ -915,9 +980,11 @@ class LM {
     'ü': ('v', 0),
   };
 
+  static final _pyCleanRe = RegExp(r"[\s'’\-·]");
+
   /// typed text → letters + tones by letter position (null when it has other characters)
   static ({String letters, Map<int, int> tones})? pyParse(String? text) {
-    final s = composePinyin(text ?? '').toLowerCase().replaceAll('u:', 'v').replaceAll(RegExp(r"[\s'’\-·]"), '');
+    final s = composePinyin(text ?? '').toLowerCase().replaceAll('u:', 'v').replaceAll(_pyCleanRe, '');
     final letters = StringBuffer();
     var n = 0;
     final tones = <int, int>{};
@@ -980,8 +1047,19 @@ class LM {
   }
 
   List<Word> similarMeaning(Word d) {
+    if (_byMeaning == null || _byMeaningLang != V.lang) {
+      final map = <String, List<Word>>{};
+      for (final x in data) {
+        final k = m1(x).toLowerCase();
+        if (k.isNotEmpty) (map[k] ??= []).add(x);
+      }
+      _byMeaning = map;
+      _byMeaningLang = V.lang;
+    }
     final m = m1(d).toLowerCase();
-    return data.where((x) => x.id != d.id && m1(x).toLowerCase() == m).toList();
+    final list = _byMeaning![m];
+    if (list == null || list.length <= 1) return const [];
+    return [for (final x in list) if (x.id != d.id) x];
   }
 
   // ---------------------------------------------------------------- what to ask next
@@ -995,7 +1073,8 @@ class LM {
       if (e.f == null) return 'f';
       if (e.s == null) return 's';
     }
-    double r(List<double>? se) => se != null ? fsrs.rt((t - se[2]) / 1440, se[1]) : 0;
+    final dec = _decay;
+    double r(List<double>? se) => se != null ? fsrs.rt((t - se[2]) / 1440, se[1], dec) : 0;
     final c = <(String, double)>[('m', r(e.m))];
     if (_has(e, 'm') || e.L != null) {
       c.add(('f', r(e.f)));
@@ -1021,7 +1100,28 @@ class LM {
     return 0.9;
   }
 
-  double rNowE(Mem? e, int t) => e != null && e.w.isNotEmpty ? fsrs.rt((t - e.w[2]) / 1440, e.w[1]) : 0;
+  double rNowE(Mem? e, int t) => e != null && e.w.isNotEmpty ? fsrs.rt((t - e.w[2]) / 1440, e.w[1], _decay) : 0;
+
+  /// Effective recall for scheduling: catches overdue form/sound/meaning skills even when overall word stability is high.
+  double rEff(String id, Mem e, int t, {bool fuzz = false}) {
+    final dec = _decay;
+    final fz = fuzz ? fsrs.fuzzFactor(id, e.i, e.w[1]) : 1.0;
+    var best = fsrs.rt((t - e.w[2]) / 1440, e.w[1] * fz, dec);
+    for (final k in const ['m', 'f', 's']) {
+      final se = e.sk(k);
+      if (se != null && se[4] > 0) {
+        final sr = fsrs.rt((t - se[2]) / 1440, se[1] * fz, dec);
+        if (sr < best) best = sr;
+      }
+    }
+    return best;
+  }
+
+  bool isLeech(String id, Mem e) {
+    final st = stats[id];
+    final wrong = st != null && st.length > 1 ? st[1] : 0;
+    return e.w[0] >= 9.0 && wrong >= 6 && e.w[1] < 2.0;
+  }
 
   /// words in curriculum order that haven't been seen yet; familiar-looking ones a little earlier, and two
   /// look-alikes never introduced together
@@ -1065,7 +1165,7 @@ class LM {
     for (final d in pool) {
       final e = mem[d.id];
       if (e == null) continue;
-      final rr = rNowE(e, t);
+      final rr = rEff(d.id, e, t);
       if (rr < r) {
         due.add((rr, d));
       } else {
@@ -1111,6 +1211,29 @@ class LM {
     return a;
   }
 
+  /// Spreads items so look-alike/confusable words never appear consecutively.
+  List<Item> spreadItems(List<Item> items) {
+    final a = shuf(items);
+    for (var i = 1; i < a.length; i++) {
+      if (alike(a[i].d, a[i - 1].d)) {
+        final nx = i + 1 < a.length ? a[i + 1].d : null;
+        var j = -1;
+        for (var k = i + 1; k < a.length; k++) {
+          if (!alike(a[k].d, a[i - 1].d) && !alike(a[k].d, nx)) {
+            j = k;
+            break;
+          }
+        }
+        if (j > 0) {
+          final t = a[i];
+          a[i] = a[j];
+          a[j] = t;
+        }
+      }
+    }
+    return a;
+  }
+
   /// Quiz round inside the chosen level/unit; type null = the app chooses per word
   List<Item> quizRound(List<Word> pool, int n, String? type) {
     final t = now(), r = dr();
@@ -1119,7 +1242,7 @@ class LM {
     for (final d in src) {
       final e = mem[d.id];
       if (e == null) continue;
-      final rr = rNowE(e, t);
+      final rr = rEff(d.id, e, t);
       sc.add((rr < r ? rr : (e.L == 1 ? 0.95 : 1 + rr), d));
     }
     jsSort(sc, (a, b) => a.$1 - b.$1);
@@ -1129,7 +1252,7 @@ class LM {
       words = words.take(math.max(0, n - math.min(3, fresh.length))).toList();
     }
     words = [...words, ...fresh].take(n).toList();
-    return [for (final d in shuf(words)) Item.q(d, type ?? pickType(d))];
+    return [for (final d in spread(words)) Item.q(d, type ?? pickType(d))];
   }
 
   /// a word the learner is sure of (the highest recall now, at least 0.9), for a quick win after misses
@@ -1246,7 +1369,12 @@ class LM {
       final mine = <Item>[];
       split(n, bctMix(part, L)).forEach((q, k) {
         for (var j = 0; j < k; j++) {
-          final s = take((x) => q != 'wo' || x.w != null);
+          final s = take((x) => switch (q) {
+            'wo' => x.w != null && x.w!.length >= 3,
+            'c' || 'ls' => x.wrong.length >= 3,
+            'lj' => x.wrong.isNotEmpty,
+            _ => true,
+          });
           if (s == null) continue;
           final it = Item.q(s.word, q, part: part);
           switch (q) {
@@ -1255,7 +1383,7 @@ class LM {
             case 't' || 'lt':
               it.apply(meaning(s));
             case 'lj':
-              final x = R() < 0.5 ? s.wrong[(R() * 3).floor()] : null;
+              final x = R() < 0.5 && s.wrong.isNotEmpty ? s.wrong[(R() * s.wrong.length).floor()] : null;
               it.apply(QMat(words: [x ?? s.word], ans: x == null ? 0 : 1));
             case 'wo':
               final p = s.w!;
@@ -1291,26 +1419,44 @@ class LM {
   static String logQ(String q) => const {'ls': 'l', 'lt': 'l', 'lj': 'l', 'wh': 'f', 'wo': 'c', 'u': 's', 'pm': 'p', 'lm': 'l'}[q] ?? q;
 
   Set<String>? _syl;
+  static final _nonAlphaRe = RegExp('[^a-z]');
+  static final _apostropheRe = RegExp("['’]");
 
-  /// syllables in a word of pinyin (null when it doesn't read as pinyin)
+  /// syllables in a word of pinyin (null when it doesn't read as pinyin); respects apostrophe boundaries (Xī'ān)
   int? sylCount(String w) {
     final syl = _syl ??= {
       for (final d in data)
-        for (final x in d.s) plain(x).replaceAll(RegExp('[^a-z]'), ''),
+        for (final x in d.s) plain(x).replaceAll(_nonAlphaRe, ''),
     }..remove('');
-    final t = plain(w).replaceAll(RegExp('[^a-z]'), '');
-    if (t.isEmpty) return 0;
-    final best = List<int?>.filled(t.length + 1, null)..[0] = 0;
-    for (var i = 0; i < t.length; i++) {
-      if (best[i] == null) continue;
-      for (var j = i + 1; j <= math.min(t.length, i + 6); j++) {
-        if (syl.contains(t.substring(i, j)) && (best[j] == null || best[j]! > best[i]! + 1)) best[j] = best[i]! + 1;
+    int? countSeg(String seg) {
+      final t = plain(seg).replaceAll(_nonAlphaRe, '');
+      if (t.isEmpty) return 0;
+      final best = List<int?>.filled(t.length + 1, null)..[0] = 0;
+      for (var i = 0; i < t.length; i++) {
+        if (best[i] == null) continue;
+        for (var j = i + 1; j <= math.min(t.length, i + 6); j++) {
+          if (syl.contains(t.substring(i, j)) && (best[j] == null || best[j]! > best[i]! + 1)) best[j] = best[i]! + 1;
+        }
       }
+      return best[t.length];
     }
-    return best[t.length];
+
+    if (!_apostropheRe.hasMatch(w)) return countSeg(w);
+    var total = 0;
+    for (final seg in w.split(_apostropheRe)) {
+      if (seg.isEmpty) continue;
+      final n = countSeg(seg);
+      if (n == null) return null;
+      total += n;
+    }
+    return total;
   }
 
   static final _hz = RegExp(r'[一-鿿]');
+  static final _endPunctRe = RegExp(r'[。！？!?.]+$');
+  static final _badSentRe = RegExp(r'[、：；“”‘’（）;:"\s0-9a-zA-Z。！？!?]');
+  static final _braceRe = RegExp('[{}]');
+  static final _wsRe = RegExp(r'\s+');
   static const _after = {'的', '了', '着', '过', '吗', '呢', '吧', '啊', '们', '得', '地'};
   static const _before = {'这', '那', '一', '两', '几', '每', '很', '最', '不', '没', '也', '都', '还', '就', '太', '真', '更', '在', '把', '被', '给', '跟', '和', '对', '从'};
 
@@ -1327,15 +1473,15 @@ class LM {
     final zp = d.zp;
     var z = d.z.trim();
     if (zp == null || zp.isEmpty || !clozeOK(d)) return null;
-    final end = RegExp(r'[。！？!?.]+$').firstMatch(z);
+    final end = _endPunctRe.firstMatch(z);
     if (end != null) z = z.substring(0, end.start);
-    if (z.isEmpty || RegExp(r'[、：；“”‘’（）;:"\s0-9a-zA-Z。！？!?]').hasMatch(z)) return null;
+    if (z.isEmpty || _badSentRe.hasMatch(z)) return null;
     final nComma = '，'.allMatches(z).length + ','.allMatches(z).length;
     if (nComma > 0 && (!commas || nComma > 2)) return null;
     final cs = chars(z);
     final words = <String>[];
     var i = 0;
-    for (final tk in zp.replaceAll(RegExp('[{}]'), '').split(RegExp(r'\s+'))) {
+    for (final tk in zp.replaceAll(_braceRe, '').split(_wsRe)) {
       final n = sylCount(tk);
       if (n == null || n == 0) continue;
       final b = StringBuffer();
@@ -1386,32 +1532,35 @@ class LM {
       j = e + 1;
     }
     if (ws.any(lone)) return null;
-    // single characters the pinyin split but the word list knows as one word (钱 包 → 钱包), and 上/下 + 个/周/月
+    // single characters the pinyin split but the word list knows as one word (钱 包 → 钱包), and 上/下 + 个/周/月/星期
     final known = _known ??= {for (final x in data) x.h};
     for (var q = 0; q < ws.length - 1; q++) {
       if (comma(ws[q])) continue;
       for (var e = math.min(ws.length - 1, q + 2); e > q; e--) {
         final run = ws.sublist(q, e + 1);
-        if (run.sublist(0, run.length - 1).any(comma) || !run.every((w) => single(w))) continue;
+        if (run.sublist(0, run.length - 1).any(comma)) continue;
         final joined = run.map(bare).join();
         final time = const {'上', '下', '这', '那'}.contains(bare(run[0])) &&
-            (run.length == 2 && const {'周', '月', '次', '午'}.contains(bare(run[1])) || run.length == 3 && bare(run[1]) == '个' && const {'月', '星期'}.contains(bare(run[2])));
-        if (known.contains(joined) || time) {
+            (run.length == 2 && single(run[1]) && const {'周', '月', '次', '午'}.contains(bare(run[1])) ||
+                run.length == 3 && bare(run[1]) == '个' && const {'月', '星期', '礼拜'}.contains(bare(run[2])));
+        final allSingle = run.every(single);
+        if ((allSingle && known.contains(joined)) || time) {
           ws.replaceRange(q, e + 1, [run.join()]);
           break;
         }
       }
     }
-    // numbers: the digits together, then with the measure word after them
+    // numbers: the digits together, then with the measure word after them (and 这/那/每 + 一 + 个 stays together)
     final nw = <String>[];
     for (final w in ws) {
-      final isNum = bare(w).split('').every((c) => _num.contains(c));
+      final bw = bare(w);
+      final isNum = bw.isNotEmpty && bw.split('').every((c) => _num.contains(c));
       if (nw.isNotEmpty && !comma(nw.last) && bare(nw.last).split('').every((c) => _num.contains(c))) {
         nw[nw.length - 1] += w;
       } else {
         nw.add(w);
       }
-      if (isNum && nw.length > 1 && comma(nw[nw.length - 2]) == false && const {'这', '那', '每', '第'}.contains(nw[nw.length - 2])) {
+      if (isNum && nw.length > 1 && !comma(nw[nw.length - 2]) && const {'这', '那', '每', '第'}.contains(nw[nw.length - 2])) {
         final last = nw.removeLast();
         nw[nw.length - 1] += last;
       }
@@ -1421,14 +1570,19 @@ class LM {
     var glue = false;
     for (var q = 0; q < nw.length; q++) {
       final w = nw[q];
+      final bw = bare(w);
       // a place word (边 上 里 …) after a noun belongs to it: 从东边, 在科学上
-      final place = _place.contains(bare(w)) && out.isNotEmpty && (q + 1 == nw.length || !single(nw[q + 1]));
-      if (out.isNotEmpty && !comma(out.last) && (glue || _after.contains(bare(w)) || place)) {
+      final place = _place.contains(bw) && out.isNotEmpty && (q + 1 == nw.length || !single(nw[q + 1]));
+      final detNum = out.isNotEmpty &&
+          !comma(out.last) &&
+          const {'这', '那', '每'}.contains(bare(out.last)) &&
+          bw.isNotEmpty &&
+          _num.contains(bw[0]);
+      if (out.isNotEmpty && !comma(out.last) && (glue || detNum || _after.contains(bw) || place)) {
         out[out.length - 1] += w;
       } else {
         out.add(w);
       }
-      final bw = bare(w);
       glue = !comma(w) && _before.contains(bw) && bw != d.h;
     }
     // too many pieces: a one-character piece joins the word it belongs to first, then the shortest pair, never
@@ -1467,17 +1621,10 @@ class LM {
 
   /// words that sound like it (same pinyin without tones, same length), for writing the character from pinyin
   List<Word> soundAlikes(Word d) {
-    final by = _byPk ??= () {
-      final m = <String, List<Word>>{};
-      for (final x in data) {
-        (m[x.pk] ??= []).add(x);
-      }
-      return m;
-    }();
-    return (by[d.pk] ?? const <Word>[]).where((x) => x.id != d.id && x.h != d.h && charLen(x.h) == charLen(d.h)).toList();
+    return (ix().byPk[d.pk] ?? const <Word>[])
+        .where((x) => x.id != d.id && x.h != d.h && charLen(x.h) == charLen(d.h))
+        .toList();
   }
-
-  Map<String, List<Word>>? _byPk;
 
   QMat mockQ(Word d, String q) {
     switch (q) {
@@ -1499,7 +1646,7 @@ class LM {
         final s = shuf(o);
         return QMat(words: s, ans: s.indexOf(d));
       case 'wo':
-        final p = pieces(d, piecesMax(d.l), commas: d.l >= 4)!;
+        final p = ptPieces(d) ?? pieces(d, piecesMax(d.l), commas: d.l >= 4)!;
         var s = shuf(p);
         for (var k = 0; k < 4 && s.join() == p.join(); k++) {
           s = shuf(p);
@@ -1540,7 +1687,7 @@ class LM {
       'lt': clozeOK,
       'lj': (d) => clozeOK(d) && charLen(d.z) <= 24,
       'wh': (d) => clozeOK(d) && charLen(d.h) <= 2 && soundAlikes(d).isNotEmpty,
-      'wo': (d) => pieces(d, piecesMax(d.l), commas: d.l >= 4) != null,
+      'wo': (d) => ptPieces(d) != null || pieces(d, piecesMax(d.l), commas: d.l >= 4) != null,
     };
     final parts = <({String k, int n, int sec})>[];
     final items = <Item>[];
@@ -1557,7 +1704,9 @@ class LM {
       final mine = <Item>[];
       split(n, mockMix(part, L)).forEach((q, k) {
         for (var i = 0; i < k; i++) {
-          var d = take(fit[q]!, q == 'wo' || q == 'c' || q == 'lj');
+          var d = q == 'wo'
+              ? (take((x) => ptPieces(x) != null, true) ?? take(fit[q]!, true))
+              : take(fit[q]!, q == 'c' || q == 'lj');
           var qq = q;
           if (d == null && q != 'l' && q != 'm') {
             qq = part == 'listen' ? 'l' : (part == 'read' ? 'm' : 'wh');
@@ -1753,14 +1902,18 @@ class LM {
 
   /// a sentence fit for building in the placement test: enough pieces, and only one right order (no time word that
   /// could also stand before or after the subject, no two phrases that could swap places)
+  final Map<String, List<String>?> _ptPiecesCache = {};
+
   List<String>? ptPieces(Word d) {
+    final key = '${d.l}|${d.h}|${d.z}|${d.zp ?? ''}';
+    if (_ptPiecesCache.containsKey(key)) return _ptPiecesCache[key];
     final l = d.l;
     final p = pieces(d, piecesMax(l), commas: l >= 4);
-    if (p == null || p.length < ptMinPieces(l)) return null;
+    if (p == null || p.length < ptMinPieces(l)) return _ptPiecesCache[key] = null;
     bool timeAt(int i) => i < p.length && _ptTimeWords.any((w) => p[i].startsWith(w));
-    if (timeAt(0) || timeAt(1)) return null;
-    if (p.where((x) => _ptPreps.any((w) => x.startsWith(w))).length >= 2) return null;
-    return p;
+    if (timeAt(0) || timeAt(1)) return _ptPiecesCache[key] = null;
+    if (p.where((x) => _ptPreps.any((w) => x.startsWith(w))).length >= 2) return _ptPiecesCache[key] = null;
+    return _ptPiecesCache[key] = p;
   }
 
   /// how likely a guess is right for this question
@@ -1772,14 +1925,15 @@ class LM {
     return math.min(0.5, 1.5 / math.max(2, n));
   }
 
-  /// questions a level needs before it can be passed
+  /// questions a level needs before it can be passed (clearly-below-ability levels need only a quick check)
   static int ptNeed(int l) => l >= 5 ? 10 : (l == 4 ? 6 : 5);
+  static int _ptNeedAt(int l, double geL) => l <= 3 && geL >= 0.99 ? 2 : ptNeed(l);
 
   /// a level still short of questions: below its need, or (near the estimate) in the grey zone, 55–90 % right,
   /// and below the most it may get, so a lucky streak doesn't decide it
-  static bool ptShort(PtState st, int l, double mean) {
+  static bool ptShort(PtState st, int l, double mean, [double geL = 0]) {
     final its = st.items.where((x) => x.l == l).toList();
-    if (its.length < ptNeed(l)) return true;
+    if (its.length < _ptNeedAt(l, geL)) return true;
     if (l < mean.floor()) return false;
     final r = its.where((x) => x.r == 'ok').length / its.length;
     return r > 0.55 && r < 0.9 && its.length < (l >= 5 ? 16 : 12);
@@ -1788,17 +1942,21 @@ class LM {
   static double pKnow(double th, double b) => 1 / (1 + math.exp(-ptK * (th - b)));
   /// how hard a placement question is; a sentence gap up to HSK 4 shows its translation, so it counts as easier
   double itemB(int l, String q, Word? d) =>
-      l - 0.5 + (q == 'c' && l <= 3 ? 0.0 : (ptDQ[q] ?? 0)) + (l >= 5 ? 0.15 : 0) + (d != null ? wdiff(d) * 0.8 : 0);
+      l - 0.5 + (q == 'c' && l <= 4 ? 0.0 : (ptDQ[q] ?? 0)) + (l >= 5 ? 0.15 : 0) + (d != null ? wdiff(d) * 0.8 : 0);
+
+  /// Compound typed-pinyin + meaning ('pm') compounds slip risk across two responses (~1 - 0.96^2 = 0.078).
+  static double ptSlipFor(String? q) => q == 'pm' ? 0.08 : ptSlip;
 
   /// right: knew it (and didn't slip) or guessed it; anything else (wrong, don't know, out of time) is wrong
-  static double likelihood(bool ok, double pk, double g) => ok ? pk * (1 - ptSlip) + (1 - pk) * g : pk * ptSlip + (1 - pk) * (1 - g);
+  static double likelihood(bool ok, double pk, double g, [double slip = ptSlip]) =>
+      ok ? pk * (1 - slip) + (1 - pk) * g : pk * slip + (1 - pk) * (1 - g);
 
   List<double> posterior(PtState st) {
     var post = [for (final t in grid) -t / 3.5];
     for (final it in st.items) {
       final b = itemB(it.l!, it.q!, it.d);
-      final g = ptGuess(it), ok = it.r == 'ok';
-      post = [for (var i = 0; i < post.length; i++) post[i] + math.log(likelihood(ok, pKnow(grid[i], b), g))];
+      final g = ptGuess(it), ok = it.r == 'ok', slip = ptSlipFor(it.q);
+      post = [for (var i = 0; i < post.length; i++) post[i] + math.log(likelihood(ok, pKnow(grid[i], b), g, slip))];
     }
     final mx = maxOf(post);
     post = [for (final p in post) math.exp(p - mx)];
@@ -1823,23 +1981,60 @@ class LM {
     return PtState();
   }
 
-  /// the next question: three warm-ups (HSK 1, 2, 3), then aimed at the estimate, with a little spread; near the
-  /// top it alternates HSK 5 and 6 so both get enough questions to be judged
+  /// Expected Fisher information for an item of difficulty [b] and guess rate [g] averaged over the current posterior.
+  double _fisherInfo(List<double> post, double b, double g, double slip) {
+    var info = 0.0;
+    for (var i = 0; i < grid.length; i++) {
+      final w = post[i];
+      if (w < 1e-6) continue;
+      final pk = pKnow(grid[i], b);
+      final p = pk * (1 - slip) + (1 - pk) * g;
+      final dp = ptK * pk * (1 - pk) * (1 - slip - g);
+      info += w * (dp * dp) / math.max(1e-6, p * (1 - p));
+    }
+    return info;
+  }
+
+  /// the next question: three warm-ups (HSK 1, 2, 3), then aimed by Maximum Fisher Information near the estimate,
+  /// ensuring boundary levels have enough evidence while avoiding wasting 20+ trivial items on advanced learners.
   Item? ptNext(PtState st) {
     final n = st.items.length;
     if (n >= ptN) return null;
     final s = ptStats(st);
-    var l = n < 3 ? n + 1 : jsRound(s.mean + 0.5 + (R() - 0.5) * math.min(1.2, s.sd));
-    l = cli(l, 1, 6);
-    if (n >= 3 && s.mean >= 4.3) {
-      final c5 = st.items.where((x) => x.l == 5).length, c6 = st.items.where((x) => x.l == 6).length;
-      l = c5 == c6 ? (s.mean >= 5.5 ? 6 : 5) : (c5 < c6 ? 5 : 6);
+    final post = st.post!;
+    double ge(int lv) {
+      var a = 0.0;
+      for (var i = 0; i < grid.length; i++) {
+        if (grid[i] >= lv - 1e-9) a += post[i];
+      }
+      return a;
     }
-    // every level up to just above the estimate gets enough questions to be judged on, the lowest first
-    if (n >= 3) {
+
+    int l;
+    if (n < 3) {
+      l = n + 1;
+    } else {
+      // Score each level by expected Fisher information around the current posterior.
+      var bestL = cli(jsRound(s.mean + 0.5), 1, 6);
+      var bestI = -1.0;
+      for (var k = 1; k <= 6; k++) {
+        final b = k - 0.5 + (k >= 5 ? 0.15 : 0);
+        final g = k >= 4 ? 0.15 : 0.35;
+        final info = _fisherInfo(post, b, g, ptSlip) * (0.9 + R() * 0.2);
+        if (info > bestI) {
+          bestI = info;
+          bestL = k;
+        }
+      }
+      l = bestL;
+      if (s.mean >= 4.3) {
+        final c5 = st.items.where((x) => x.l == 5).length, c6 = st.items.where((x) => x.l == 6).length;
+        l = c5 == c6 ? (s.mean >= 5.5 ? 6 : 5) : (c5 < c6 ? 5 : 6);
+      }
+      // Every level up to just above the estimate gets enough verification questions (boundary levels prioritized).
       final top = cli(s.mean.floor() + 1, 1, 6);
-      final short = [for (var k = 1; k <= top; k++) if (ptShort(st, k, s.mean)) k];
-      if (short.isNotEmpty && R() < 0.7) l = short.first;
+      final short = [for (var k = 1; k <= top; k++) if (ptShort(st, k, s.mean, ge(k))) k];
+      if (short.isNotEmpty && R() < 0.7) l = short.last;
     }
     final mix = Map.of(ptMix[l]!);
     if (!ptTts && mix.containsKey('lm')) {
@@ -1848,10 +2043,13 @@ class LM {
       mix[k] = (mix[k] ?? 0) + w;
     }
     int cnt(String q) => st.items.where((x) => x.l == l && x.q == q).length;
-    final types = mix.keys.toList();
-    jsSort(types, (a, b) => cnt(a) / mix[a]! - cnt(b) / mix[b]! + (R() - 0.5) * 0.3);
-    for (final q in types) {
-      final it = _ptItem(st, l, q);
+    // Precompute noisy sort keys once so comparator obeys strict weak ordering.
+    final scoredTypes = <(double, String)>[
+      for (final q in mix.keys) (cnt(q) / mix[q]! + (R() - 0.5) * 0.3, q),
+    ];
+    jsSort(scoredTypes, (a, b) => a.$1 - b.$1);
+    for (final entry in scoredTypes) {
+      final it = _ptItem(st, l, entry.$2);
       if (it != null) return it;
     }
     return _ptItem(st, l, 'm');
@@ -1909,8 +2107,9 @@ class LM {
     final lvOk = [for (final l in plv) st.items.where((x) => x.l == l && x.r == 'ok').length];
     bool pass(int l) {
       final n = lvN[l - 1], ok = lvOk[l - 1];
-      if (n < ptNeed(l)) return false;
-      return ge(l) >= (l >= 5 ? 0.92 : 0.85) && ok / n >= (l >= 5 ? 0.8 : 0.75);
+      final g = ge(l);
+      if (n < _ptNeedAt(l, g)) return false;
+      return g >= (l >= 5 ? 0.92 : 0.85) && ok / n >= (l >= 5 ? 0.8 : 0.75);
     }
 
     var m = 0;
@@ -1963,6 +2162,16 @@ class LM {
           .toList();
       mocks = l.length > 50 ? l.sublist(l.length - 50) : l;
       ls.set('xc_mock', mocks);
+    }
+    if (o.containsKey('amb')) {
+      final a = o['amb'];
+      amb = a is List ? a.whereType<String>().take(500).toSet() : {};
+      ls.set('xc_amb', amb.toList());
+    }
+    if (o.containsKey('game')) {
+      final g = o['game'];
+      game = g is Map ? Map<String, dynamic>.from(g) : {};
+      ls.set('xc_game', game);
     }
   }
 
@@ -2037,20 +2246,20 @@ class LM {
   }
 
   Stab _stabCheck(int p, String pre, int t0, int t, bool after) {
-    final l = allLog();
     final seen = <String>{};
     var n = 0, c = 0;
-    for (var i = l.length - 1; i >= 0; i--) {
-      final e = l[i];
-      if (e.t < t0 || (after && e.t == t0)) break;
-      if (!e.id.startsWith(pre) || e.f & 48 != 0 || !quiz.contains(e.q)) continue;
+    _forEachLogRev((e) {
+      if (e.t < t0 || (after && e.t == t0)) return false;
+      // Exclude mock/exam (8), placement (16), and hint (32) answers from realm-stability accuracy.
+      if (!e.id.startsWith(pre) || e.f & 56 != 0 || !quiz.contains(e.q)) return true;
       final k = '${e.id}@${dayOf(e.t)}';
       final m = mem[e.id];
-      if (seen.contains(k) || m == null || dayOf(m.i) >= dayOf(e.t)) continue;
+      if (seen.contains(k) || m == null || dayOf(m.i) >= dayOf(e.t)) return true;
       seen.add(k);
       n++;
       if (e.g > 1) c++;
-    }
+      return true;
+    });
     var rs = 0.0;
     var rn = 0;
     for (final d in by(p)) {
@@ -2360,7 +2569,10 @@ class LM {
   /// days with practice: from the answer log, plus the days a restored backup code brought
   Set<int> studyDays() {
     final s = <int>{...days0};
-    for (final e in allLog()) {
+    for (final e in logA) {
+      if (e.f & 16 == 0) s.add(dayOf(e.t));
+    }
+    for (final e in logR) {
       if (e.f & 16 == 0) s.add(dayOf(e.t));
     }
     return s;
@@ -2408,14 +2620,13 @@ class LM {
     final today = dayOf(now());
     final ch = game['chal'];
     if (ch is! Map || ch['day'] != today) {
-      final l = allLog();
       final cnt = {'m': 0, 'f': 0, 's': 0}, ok = {'m': 0, 'f': 0, 's': 0};
       final days = <int>{};
-      for (var i = l.length - 1; i >= 0; i--) {
-        final e = l[i], d = dayOf(e.t);
-        if (d >= today) continue;
-        if (today - d > 7) break;
-        if (e.f & 24 != 0) continue;
+      _forEachLogRev((e) {
+        final d = dayOf(e.t);
+        if (d >= today) return true;
+        if (today - d > 7) return false;
+        if (e.f & 24 != 0) return true;
         for (final k in skq.keys) {
           if (skq[k]!.contains(e.q)) {
             cnt[k] = cnt[k]! + 1;
@@ -2423,7 +2634,8 @@ class LM {
             days.add(d);
           }
         }
-      }
+        return true;
+      });
       double? acc(String k) => cnt[k]! >= 8 ? ok[k]! / cnt[k]! : null;
       var k = 'm';
       final cand = sorted(['s', 'f', 'm'].where((x) => acc(x) != null), (a, b) => acc(a)! - acc(b)!);
@@ -2444,17 +2656,16 @@ class LM {
       ls.set('xc_game', game);
     }
     final c = game['chal'] as Map;
-    final l = allLog();
     var n = 0, o = 0;
-    for (var i = l.length - 1; i >= 0; i--) {
-      final e = l[i];
-      if (dayOf(e.t) != today) break;
-      if (e.f & 24 != 0) continue;
+    _forEachLogRev((e) {
+      if (dayOf(e.t) != today) return false;
+      if (e.f & 24 != 0) return true;
       if (skq[c['k']]!.contains(e.q)) {
         n++;
         if (e.g > 1) o++;
       }
-    }
+      return true;
+    });
     final acc = n > 0 ? jsRound((o / n) * 100) : 0;
     final done = n >= (c['n'] as num) && acc >= (c['a'] as num);
     if (done && c['done'] != true) {
@@ -2497,21 +2708,24 @@ class LM {
 
   /// days since the last practice and how much is still remembered
   ({int gap, int? recall})? sinceLast() {
-    final l = allLog();
-    for (var i = l.length - 1; i >= 0; i--) {
-      if (l[i].f & 16 == 0) {
-        final gap = dayOf(now()) - dayOf(l[i].t);
-        var rs = 0.0;
-        var rn = 0;
-        final t = now();
-        for (final e in mem.values) {
-          rs += rNowE(e, t);
-          rn++;
-        }
-        return (gap: gap, recall: rn > 0 ? jsRound((rs / rn) * 100) : null);
+    int? lastT;
+    _forEachLogRev((e) {
+      if (e.f & 16 == 0) {
+        lastT = e.t;
+        return false;
       }
+      return true;
+    });
+    if (lastT == null) return null;
+    final gap = dayOf(now()) - dayOf(lastT!);
+    var rs = 0.0;
+    var rn = 0;
+    final t = now();
+    for (final e in mem.values) {
+      rs += rNowE(e, t);
+      rn++;
     }
-    return null;
+    return (gap: gap, recall: rn > 0 ? jsRound((rs / rn) * 100) : null);
   }
 
   // ---------------------------------------------------------------- the five elements
@@ -2585,11 +2799,12 @@ class LM {
   // ---------------------------------------------------------------- guidance
   static final double solidS = math.pow(121, 0.5) - 1;
   double daysToSolid(Mem e, int t) {
+    final dec = _decay;
     var d = e.w[0], s = e.w[1];
-    var days = math.max(0.0, (e.w[2] + fsrs.ivl(s, 0.9) * 1440 - t) / 1440);
+    var days = math.max(0.0, (e.w[2] + fsrs.ivl(s, 0.9, dec) * 1440 - t) / 1440);
     var n = 0;
     while (s < solidS && n < 30) {
-      final gap = math.max(1.0, fsrs.ivl(s, 0.9));
+      final gap = math.max(1.0, fsrs.ivl(s, 0.9, dec));
       final st = fsrs.step(W, [d, s, 0], 3, gap * 1440, tz, 0, 0);
       d = st[0];
       s = st[1];
@@ -2613,7 +2828,7 @@ class LM {
         neu.add(d);
         continue;
       }
-      if (rNowE(e, t) < r0) due.add(d);
+      if (rEff(d.id, e, t) < r0) due.add(d);
       if (solid(e)) continue;
       if (levelOf(e) >= 10 || e.w[1] >= solidS) {
         if (!okS(e.f)) {
@@ -2680,60 +2895,83 @@ class LM {
     };
   }
 
-  /// chance to pass the tribulation now (each word right with its recall chance, plus a little guessing)
+  /// Exact joint probability to pass the tribulation now (all strikes ≥70% AND overall ≥cut),
+  /// using per-skill recall and zero-guess sentence ordering via 1D convolution DP.
   int? btChance() {
     final r = realm(), makeup = makeupOpen();
     if (r < 1 || (isFinal(r) && !makeup)) return null;
     placementBank();
-    final l = makeup ? 6 : realmLevel(r), t = now();
+    final l = makeup ? 6 : realmLevel(r), t = now(), dec = _decay;
     final bank = l <= 6 && _pb![l] != null && _pb![l]!.length >= 20 ? _pb![l]! : by(l);
     final hard = l >= 4 ? 0.9 : 0.95;
-    var ch = 0.0, ty = 0.0;
+    double skR(Mem? e, String k) {
+      if (e == null) return 0.0;
+      final se = e.sk(k);
+      final base = rNowE(e, t);
+      if (se == null) return base * 0.85;
+      return 0.5 * base + 0.5 * fsrs.rt((t - se[2]) / 1440, se[1], dec);
+    }
+
+    var pM = 0.0, pF = 0.0, pS = 0.0, pTy = 0.0, pWo = 0.0;
     for (final d in bank) {
       final e = mem[d.id];
-      final rr = e != null ? rNowE(e, t) : 0.0;
-      ch += math.min(0.99, rr * hard + (1 - rr * hard) * 0.12);
-      ty += math.min(0.97, rr * (e != null && okS(e.f) ? 0.85 : 0.6));
+      final rm = skR(e, 'm'), rf = skR(e, 'f'), rs = skR(e, 's');
+      pM += math.min(0.99, rm * hard + (1 - rm * hard) * 0.12);
+      pF += math.min(0.99, rf * hard + (1 - rf * hard) * 0.12);
+      pS += math.min(0.99, rs * hard + (1 - rs * hard) * 0.12);
+      pTy += math.min(0.97, rf * (e != null && okS(e.f) ? 0.88 : 0.62));
+      pWo += math.min(0.96, (0.5 * rm + 0.5 * rf) * (l >= 5 ? 0.84 : 0.9));
     }
-    final pc = ch / bank.length, pt = ty / bank.length;
-    double binomGE(int n, double p, int k) {
-      var s = 0.0;
-      for (var i = k; i <= n; i++) {
-        var c = 1.0;
-        for (var j = 0; j < i; j++) {
-          c = (c * (n - j)) / (j + 1);
-        }
-        s += c * math.pow(p, i) * math.pow(1 - p, n - i);
-      }
-      return s;
-    }
+    final nBank = math.max(1, bank.length);
+    pM /= nBank;
+    pF /= nBank;
+    pS /= nBank;
+    pTy /= nBank;
+    pWo /= nBank;
 
-    var prod = 1.0, mean = 0.0, vr = 0.0;
-    var nn = 0;
+    // Exact 1D convolution DP over truncated strike binomial distributions.
+    var dp = <double>[1.0];
+    var totalN = 0;
     for (final s in strikes) {
       if ((s.band && l < 7) || (s.tts && !ttsReady())) continue;
-      final p = s.q == 'p' ? pt : (s.timed ? pc * 0.93 : pc);
-      prod *= binomGE(s.n, p, (s.n * 0.7).ceil());
-      nn += s.n;
-      mean += s.n * p;
-      vr += s.n * p * (1 - p);
+      final p = switch (s.q) {
+        'p' => pTy,
+        'wo' => pWo,
+        'l' => pS,
+        'c' => pF,
+        _ => s.timed ? pM * 0.93 : pM,
+      };
+      final minK = (s.n * 0.7).ceil();
+      final pmf = List<double>.filled(s.n + 1, 0.0);
+      for (var k = minK; k <= s.n; k++) {
+        var c = 1.0;
+        for (var j = 0; j < k; j++) {
+          c = (c * (s.n - j)) / (j + 1);
+        }
+        pmf[k] = c * math.pow(p, k) * math.pow(1 - p, s.n - k);
+      }
+      final nextDp = List<double>.filled(dp.length + s.n, 0.0);
+      for (var a = 0; a < dp.length; a++) {
+        final da = dp[a];
+        if (da == 0) continue;
+        for (var k = minK; k <= s.n; k++) {
+          nextDp[a + k] += da * pmf[k];
+        }
+      }
+      dp = nextDp;
+      totalN += s.n;
     }
-    final need = (nn * cutOf(l)).ceil();
-    final z = (need - 0.5 - mean) / math.sqrt(math.max(0.25, vr));
-    double phi(double x) {
-      final k = 1 / (1 + 0.2316419 * x.abs());
-      final y =
-          0.3989423 *
-          math.exp((-x * x) / 2) *
-          k *
-          (0.3193815 + k * (-0.3565638 + k * (1.781478 + k * (-1.821256 + k * 1.330274))));
-      return x > 0 ? 1 - y : y;
+    final need = (totalN * cutOf(l)).ceil();
+    var prob = 0.0;
+    for (var k = need; k < dp.length; k++) {
+      prob += dp[k];
     }
-
-    return jsRound(100 * (1 - phi(z)) * prod);
+    return jsRound(cl(prob, 0, 1) * 100);
   }
 
   // ---------------------------------------------------------------- goals and the daily plan
+  static final _goalDateRe = RegExp(r'^\d{4}-\d\d-\d\d$');
+
   bool validGoal(Object? g) {
     if (g is! Map) return false;
     final t = g['t'], pace = g['pace'];
@@ -2741,7 +2979,7 @@ class LM {
     if (t != 'none') {
       if (!levels.contains(g['lv'])) return false;
       final d = g['date'];
-      if (d is! String || !RegExp(r'^\d{4}-\d\d-\d\d$').hasMatch(d)) return false;
+      if (d is! String || !_goalDateRe.hasMatch(d)) return false;
     }
     if (!const ['min', 'new', 'auto'].contains(pace)) return false;
     return pace == 'auto' || (g['n'] is num && (g['n'] as num) > 0);
@@ -2763,16 +3001,17 @@ class LM {
 
   /// seconds per review / per new word, learned from your own answering speed
   ({double rev, double neu}) pace() {
-    final l = allLog();
     final a = <double>[], c = <double>[];
-    for (var i = l.length - 1; i >= 0 && i > l.length - 600; i--) {
-      final e = l[i];
+    var scanned = 0;
+    _forEachLogRev((e) {
+      if (scanned++ >= 600) return false;
       if (quiz.contains(e.q)) {
         a.add(e.ms / 10);
       } else if (e.q.startsWith('c')) {
         c.add(e.ms / 10);
       }
-    }
+      return true;
+    });
     double med(List<double> x) {
       jsSort(x, byNum);
       return x[x.length >> 1];
@@ -2820,27 +3059,33 @@ class LM {
     return lo;
   }
 
+  int _restPreMinutes(int today) {
+    if (!isRest(today + 1)) return 0;
+    return isRest(today + 2) ? 2880 : 1440;
+  }
+
   Plan plan([Json? g0, bool useGoal = true]) {
     final g = useGoal ? (g0 ?? goal) : g0;
-    final t = now(), today = dayOf(t), r = dr(g, false), sp = pace();
+    final t = now(), today = dayOf(t), r = dr(g, false), sp = pace(), dec = _decay;
     var due = 0;
     var load = 0.0;
     var introT = 0;
-    final pre = isRest(today + 1) ? 1440 : 0;
-    for (final e in mem.values) {
-      if (rNowE(e, t + pre) < r) due++;
-      load += 1 / math.max(1, fsrs.ivl(e.w[1], r));
+    final pre = _restPreMinutes(today);
+    mem.forEach((id, e) {
+      if (rEff(id, e, t + pre, fuzz: true) < r) due++;
+      load += 1 / math.max(1, fsrs.ivl(e.w[1], r, dec));
       if (e.i != 0 && e.p == null && dayOf(e.i) == today) introT++;
-    }
+    });
+    // Count ansT only for reviews (exclude today's first-time introductions so new cards don't steal review slots).
     var ansT = 0;
     var secT = 0.0;
-    final l = allLog();
-    for (var i = l.length - 1; i >= 0; i--) {
-      final e = l[i];
-      if (dayOf(e.t) != today) break;
-      ansT++;
+    _forEachLogRev((e) {
+      if (dayOf(e.t) != today) return false;
       secT += e.ms / 10 + 4;
-    }
+      final m = mem[e.id];
+      if (m == null || m.i == 0 || dayOf(m.i) != today) ansT++;
+      return true;
+    });
     final p = Plan()
       ..t = g != null ? g['t'] as String : 'none'
       ..due = due
@@ -2881,12 +3126,18 @@ class LM {
     p.revPerDay = jsRound(load + nd * 2.5);
     p.minutes = math.max(1, jsRound((p.revPerDay * sp.rev + nd * sp.neu) / 60));
     p.needMin = remaining != null && remaining > 0 ? minutesFor(remaining, load, sp, math.max(1, days! - buffer)) : null;
-    p.newToday = math.max(0, nd - introT);
-    var cap = math.max(0, math.max(20, jsRound(p.revPerDay * 1.5)) - ansT);
     if (g != null && g['pace'] == 'min') {
-      cap = math.max(0, (((g['n'] as num) * 60 - secT - p.newToday * sp.neu) / sp.rev).floor());
+      // Minutes budget: allocate overdue reviews FIRST so new words never starve existing memory.
+      final remSec = math.max(0.0, (g['n'] as num) * 60 - secT);
+      final revCap = (remSec / sp.rev).floor();
+      p.revToday = math.min(due, revCap);
+      final leftForNew = math.max(0.0, remSec - p.revToday * sp.rev);
+      p.newToday = math.min(math.max(0, nd - introT), (leftForNew / sp.neu).floor());
+    } else {
+      p.newToday = math.max(0, nd - introT);
+      final cap = math.max(0, math.max(20, jsRound(p.revPerDay * 1.5)) - ansT);
+      p.revToday = math.min(due, cap);
     }
-    p.revToday = math.min(due, cap);
     if (g == null || g['t'] == 'none') {
       p.status = 'free';
     } else if (days! < 0) {
@@ -2913,7 +3164,8 @@ class LM {
     return p;
   }
 
-  /// today's session: due reviews (most at risk first), up to three old green words to confirm, new words as cards
+  /// Today's session: due reviews (salvage-first descending R during backlog, ascending R otherwise, leech-capped),
+  /// up to three old green words to confirm, spread to separate look-alikes, with new cards proportionally interleaved.
   List<Item> session(bool extra) {
     final p = plan(), t = now(), r = dr();
     final lo = curLevel();
@@ -2925,16 +3177,47 @@ class LM {
     final all = <(double, Word, Mem)>[];
     mem.forEach((id, e) {
       final d = idx[id];
-      if (d != null) all.add((rNowE(e, t), d, e));
+      if (d != null) all.add((rEff(id, e, t), d, e));
     });
-    jsSort(all, (a, b) => a.$1 - b.$1);
     if (extra) {
+      jsSort(all, (a, b) => a.$1 - b.$1);
       final td = dayOf(t);
-      rev = all.where((p) => dayOf(p.$3.w[2].toInt()) != td).take(12).map((p) => p.$2).toList();
+      rev = all.where((x) => dayOf(x.$3.w[2].toInt()) != td).take(12).map((x) => x.$2).toList();
     } else {
-      final pre = isRest(dayOf(t) + 1) ? 1440 : 0;
-      rev = all.where((x) => rNowE(x.$3, t + pre) < r).take(p.revToday).map((x) => x.$2).toList();
-      final cf = all.where((x) => x.$3.L == 1 && levelOf(x.$3) > 13 && !rev.contains(x.$2)).toList();
+      final pre = _restPreMinutes(dayOf(t));
+      final dueList = <(double, Word, Mem)>[];
+      for (final x in all) {
+        final rr = pre > 0 ? rEff(x.$2.id, x.$3, t + pre, fuzz: true) : rEff(x.$2.id, x.$3, t, fuzz: true);
+        if (rr < r) dueList.add((rr, x.$2, x.$3));
+      }
+      // Backlog (> revToday): salvage highest-R due words first; normal day: most urgent (lowest R) first.
+      if (dueList.length > p.revToday) {
+        jsSort(dueList, (a, b) => b.$1 - a.$1);
+      } else {
+        jsSort(dueList, (a, b) => a.$1 - b.$1);
+      }
+      // Throttle leeches to max 2 per regular session so learners aren't crushed by hopeless cards in one sitting.
+      final normal = <Word>[], leeches = <Word>[];
+      for (final x in dueList) {
+        if (isLeech(x.$2.id, x.$3)) {
+          leeches.add(x.$2);
+        } else {
+          normal.add(x.$2);
+        }
+      }
+      final picked = <Word>[];
+      final leechBudget = math.min(2, leeches.length);
+      picked.addAll(normal.take(math.max(0, p.revToday - leechBudget)));
+      picked.addAll(leeches.take(math.min(leechBudget, p.revToday - picked.length)));
+      if (picked.length < p.revToday) {
+        picked.addAll(normal.skip(picked.length - math.min(leechBudget, picked.length)).take(p.revToday - picked.length));
+      }
+      if (picked.length < p.revToday) {
+        picked.addAll(leeches.skip(leechBudget).take(p.revToday - picked.length));
+      }
+      rev = picked;
+      final revIds = rev.map((d) => d.id).toSet();
+      final cf = all.where((x) => x.$3.L == 1 && levelOf(x.$3) > 13 && !revIds.contains(x.$2.id)).toList();
       jsSort(cf, (a, b) => levelOf(b.$3) - levelOf(a.$3));
       conf = cf.take(3).map((x) => x.$2).toList();
     }
@@ -2945,38 +3228,59 @@ class LM {
       if (e.f == null) q.add(Item.q(d, 'f'));
       if (e.s == null) q.add(Item.q(d, 's'));
     }
-    final items = shuf(q);
+    final items = spreadItems(q);
+    if (fresh.isEmpty) return items;
+    // Interleave new cards proportionally across the full session instead of clumping them at the start.
     final out = <Item>[];
-    var k = 0;
-    for (final d in fresh) {
-      final take = math.min(k != 0 ? 3 : 1, items.length);
-      out.addAll(items.sublist(0, take));
-      items.removeRange(0, take);
-      out.add(Item.card(d, isNew: true));
-      k++;
+    final stride = math.max(1, items.length ~/ fresh.length);
+    var pos = 0;
+    for (var k = 0; k < fresh.length; k++) {
+      final take = k == 0 ? math.min(1, items.length - pos) : math.min(stride, items.length - pos);
+      if (take > 0) {
+        out.addAll(items.sublist(pos, pos + take));
+        pos += take;
+      }
+      out.add(Item.card(fresh[k], isNew: true));
     }
-    return [...out, ...items];
+    if (pos < items.length) out.addAll(items.sublist(pos));
+    return out;
   }
 
   // ---------------------------------------------------------------- insights for Stats
-  Json insights() {
-    final t = now(), l = allLog();
+  /// Lightweight recent skill accuracy table (used by both [updWeak] and [insights], zero FSRS replay).
+  Map<String, Map<String, int>> _skillStats() {
     final acc = <String, int>{}, cnt = <String, int>{};
+    var doneTypes = 0;
+    _forEachLogRev((e) {
+      final q = e.q;
+      if (quiz.contains(q)) {
+        final c = cnt[q] ?? 0;
+        if (c < 150) {
+          cnt[q] = c + 1;
+          acc[q] = (acc[q] ?? 0) + (e.g > 1 ? 1 : 0);
+          if (c + 1 == 150 && const ['m', 'f', 's', 'l', 'c'].contains(q)) {
+            doneTypes++;
+            if (doneTypes >= 5) return false;
+          }
+        }
+      }
+      return true;
+    });
+    return {
+      for (final q in const ['m', 'f', 's', 'l', 'c'])
+        if ((cnt[q] ?? 0) > 0) q: {'n': cnt[q]!, 'p': jsRound((acc[q]! / cnt[q]!) * 100)},
+    };
+  }
+
+  Json insights() {
+    final t = now();
+    final skills = _skillStats();
     var n7 = 0, ver = 0;
-    for (var i = l.length - 1; i >= 0; i--) {
-      final e = l[i];
+    _forEachLogRev((e) {
       if (t - e.t < 7 * 1440) n7++;
       if (e.f & 1 == 0) ver++;
-      final q = e.q;
-      if (quiz.contains(q) && (cnt[q] ?? 0) < 150) {
-        cnt[q] = (cnt[q] ?? 0) + 1;
-        acc[q] = (acc[q] ?? 0) + (e.g > 1 ? 1 : 0);
-      }
-    }
-    final skills = <String, Map<String, int>>{};
-    for (final q in const ['m', 'f', 's', 'l', 'c']) {
-      if ((cnt[q] ?? 0) > 0) skills[q] = {'n': cnt[q]!, 'p': jsRound((acc[q]! / cnt[q]!) * 100)};
-    }
+      return true;
+    });
     var rs = 0.0;
     var rn = 0;
     for (final e in mem.values) {
@@ -2998,15 +3302,15 @@ class LM {
       'weak': weak != null && weak.value['p']! < 85 ? weak.key : null,
       'pairs': prs,
       'verified': ver,
-      'total': l.length,
-      'spaced': fsrs.lossOf(W, seqs(), tz).n,
+      'total': _logLen,
+      'spaced': _countSpaced(),
       'model': wMeta != null ? {'n': wMeta!['n'], 'at': wMeta!['at']} : null,
       'need': minFit,
     };
   }
 
   void updWeak() {
-    final s = insights()['skills'] as Map<String, Map<String, int>>;
+    final s = _skillStats();
     double? a(String k) {
       final q = k == 'm' ? ['m'] : (k == 'f' ? ['f', 'c'] : ['s', 'l']);
       var n = 0;
@@ -3029,16 +3333,84 @@ class LM {
 
   // ---------------------------------------------------------------- personalising the model
   static const minFit = 100;
-  List<List<List<int>>> seqs() {
-    final by = <String, List<List<int>>>{};
+
+  int _countSpaced() {
+    final lastT = <String, int>{};
+    var n = 0;
     final l = allLog();
-    for (final e in l.length > 12000 ? l.sublist(l.length - 12000) : l) {
+    final start = math.max(0, l.length - 12000);
+    for (var i = start; i < l.length; i++) {
+      final e = l[i];
       if (e.f & 1 != 0) continue;
       final m = mem[e.id];
       if (m != null && m.L != null) continue;
-      (by[e.id] ??= []).add([e.t, e.g]);
+      final prev = lastT[e.id];
+      if (prev != null && !sameDay(e.t, prev)) n++;
+      lastT[e.id] = e.t;
+    }
+    return n;
+  }
+
+  List<List<List<int>>> seqs() {
+    final by = <String, List<List<int>>>{};
+    final l = allLog();
+    final start = math.max(0, l.length - 12000);
+    for (var i = start; i < l.length; i++) {
+      final e = l[i];
+      if (e.f & 1 != 0) continue;
+      final m = mem[e.id];
+      if (m != null && m.L != null) continue;
+      (by[e.id] ??= []).add([e.t, e.g, e.f & 4 != 0 ? 1 : 0]);
     }
     return by.values.toList();
+  }
+
+  ({List<List<List<int>>> seqs, List<double> priors, List<double> dds, int spaced}) _seqsWithMeta() {
+    final by = <String, List<List<int>>>{};
+    final firstTime = <String, int>{};
+    final l = allLog();
+    final start = math.max(0, l.length - 12000);
+    var spaced = 0;
+    final lastT = <String, int>{};
+    for (var i = start; i < l.length; i++) {
+      final e = l[i];
+      if (e.f & 1 != 0) continue;
+      final m = mem[e.id];
+      if (m != null && m.L != null) continue;
+      final prev = lastT[e.id];
+      if (prev != null && !sameDay(e.t, prev)) spaced++;
+      lastT[e.id] = e.t;
+      firstTime.putIfAbsent(e.id, () => e.t);
+      (by[e.id] ??= []).add([e.t, e.g, e.f & 4 != 0 ? 1 : 0]);
+    }
+    // Reconstruct per-word difficulty (dd) and approximate prior character share at introduction time.
+    final seqList = <List<List<int>>>[];
+    final priors = <double>[];
+    final dds = <double>[];
+    final charFirst = <String, int>{};
+    mem.forEach((id, e) {
+      final w = idx[id];
+      if (w == null || e.i == 0) return;
+      for (final c in chars(w.h)) {
+        final prev = charFirst[c];
+        if (prev == null || e.i < prev) charFirst[c] = e.i;
+      }
+    });
+    by.forEach((id, evs) {
+      seqList.add(evs);
+      final w = idx[id];
+      if (w == null) {
+        priors.add(0);
+        dds.add(0);
+      } else {
+        final t0 = firstTime[id] ?? 0;
+        final cs = chars(w.h).toSet();
+        final known = cs.where((c) => (charFirst[c] ?? t0) < t0 - 2880).length;
+        priors.add(cs.isEmpty ? 0 : known / cs.length);
+        dds.add(wdiff(w));
+      }
+    });
+    return (seqs: seqList, priors: priors, dds: dds, spaced: spaced);
   }
 
   bool _fitting = false;
@@ -3052,16 +3424,16 @@ class LM {
     runner,
   }) async {
     if (_fitting) return null;
-    final s = seqs();
-    final base = fsrs.lossOf(fsrs.w0, s, tz);
-    if (base.n < minFit && !force) return null;
-    if (base.n == 0) return null;
+    final meta = _seqsWithMeta();
+    if (meta.spaced < minFit && !force) return null;
+    if (meta.spaced == 0) return null;
     _fitting = true;
     try {
       final tzz = tz;
-      ({List<double> w, double ll, double ll0, int n}) job() => fsrs.fitParams(s, tzz);
+      final s = meta.seqs, pr = meta.priors, dd = meta.dds;
+      ({List<double> w, double ll, double ll0, int n}) job() => fsrs.fitParams(s, tzz, priors: pr, dds: dd);
       final res = runner != null ? await runner(job) : job();
-      ls.set('xc_fit', {'at': now(), 'len': allLog().length});
+      ls.set('xc_fit', {'at': now(), 'len': _logLen});
       final used = res.ll < res.ll0 - 0.002;
       if (used) {
         W = res.w.map((x) => jsRound(x * 1e4) / 1e4).toList();
@@ -3087,12 +3459,17 @@ class LM {
     var pp = 0.0;
     var yy = 0;
     var ll = 0.0;
-    for (final q in seqs()) {
+    final dec = _decay;
+    final meta = _seqsWithMeta();
+    for (var si = 0; si < meta.seqs.length; si++) {
+      final q = meta.seqs[si];
+      final pr = meta.priors[si], dd = meta.dds[si];
       List<double>? st;
       for (final a in q) {
         final t = a[0], g = a[1];
+        final over = a.length > 2 && a[2] != 0;
         if (st != null && !sameDay(t, st[2])) {
-          final p = cl(fsrs.rt((t - st[2]) / 1440, st[1]), 1e-4, 1 - 1e-4);
+          final p = cl(fsrs.rt((t - st[2]) / 1440, st[1], dec), 1e-4, 1 - 1e-4);
           final y = g > 1 ? 1 : 0;
           n++;
           pp += p;
@@ -3103,7 +3480,8 @@ class LM {
           b['p'] = (b['p'] as double) + p;
           b['y'] = (b['y'] as int) + y;
         }
-        st = step(st, g, t, 0);
+        st = step(st, g, t, st == null ? pr : 0.0, st == null ? dd : 0.0);
+        if (over) st[0] = math.min(10.0, st[0] + 1.0);
       }
     }
     if (n == 0) return {'n': 0};
@@ -3135,7 +3513,7 @@ class LM {
     runner,
   }) {
     final o = ls.get('xc_fit', null);
-    final l = allLog().length;
+    final l = _logLen;
     if (o is Map && (now() - ((o['at'] as num?) ?? 0) < 1440 || l - ((o['len'] as num?) ?? 0) < 100)) return;
     optimize(false, runner: runner).catchError((_) => null);
   }
@@ -3147,7 +3525,8 @@ class LM {
     _ix = null;
     _tp = null;
     _charS = null;
-    _byPk = null;
+    _byMeaning = null;
+    _ptPiecesCache.clear();
   }
 
   // ---------------------------------------------------------------- backup, reset, history
@@ -3168,23 +3547,43 @@ class LM {
     return out;
   }
 
-  void replace(Map<String, Mem>? m, {Object? goal_ = const _Missing(), Object? w}) {
+  static bool _validWList(Object? w) {
+    if (w is! List || (w.length != 19 && w.length != fsrs.paramCount)) return false;
+    for (var i = 0; i < w.length; i++) {
+      if (!isFin(w[i]) || (w[i] as num) < lb(i) || (w[i] as num) > ub(i)) return false;
+    }
+    return true;
+  }
+
+  void replace(Map<String, Mem>? m, {Object? goal_ = const _Missing(), Object? w, Object? wm}) {
     mem = m ?? {};
     if (goal_ is! _Missing) {
       goal = validGoal(goal_) ? Map<String, dynamic>.from(goal_ as Map) : null;
       ls.set('xc_goal', goal);
     }
-    if (w is List &&
-        w.length == 19 &&
-        [for (var i = 0; i < 19; i++) isFin(w[i]) && (w[i] as num) >= lb(i) && (w[i] as num) <= ub(i)].every((x) => x)) {
-      W = w.map((x) => (x as num).toDouble()).toList();
+    if (wm is Map && _validWList(wm['w'])) {
+      W = fsrs.normalizeW((wm['w'] as List).map((x) => (x as num).toDouble()).toList());
+      wMeta = {
+        'w': W,
+        'n': isFin(wm['n']) ? jsRound(wm['n'] as num) : 0,
+        'at': isFin(wm['at']) ? jsRound(wm['at'] as num) : now(),
+        if (isFin(wm['ll'])) 'll': r3(wm['ll'] as num),
+        if (isFin(wm['ll0'])) 'll0': r3(wm['ll0'] as num),
+      };
+      ls.set('xc_w', wMeta);
+    } else if (_validWList(w)) {
+      W = fsrs.normalizeW((w as List).map((x) => (x as num).toDouble()).toList());
       wMeta = {'w': W, 'n': 0, 'at': now()};
       ls.set('xc_w', wMeta);
+    } else {
+      W = List.of(fsrs.w0);
+      wMeta = null;
+      ls.remove('xc_w');
     }
     _confMap = null;
     _charS = null;
     _last = null;
-    sync();
+    sync(forceWrite: true);
   }
 
   static double lb(int i) => fsrs.lb[i];
@@ -3196,18 +3595,24 @@ class LM {
     _saveMem();
   }
 
-  void clearLog() {
+  /// Clears answer logs only (used before applying a backup restore so old local logs don't mix with restored data).
+  void clearLogs() {
     logR = [];
     logA = [];
     _logCache = null;
     _confMap = null;
+    _medCache.clear();
     _last = null;
     ls.set('xc_log', []);
     ls.set('xc_logA', []);
+    ls.remove('xc_fit');
+  }
+
+  void clearLog() {
+    clearLogs();
     W = List.of(fsrs.w0);
     wMeta = null;
     ls.remove('xc_w');
-    ls.remove('xc_fit');
     days0 = [];
     ls.remove('xc_days');
     skillW = {'m': 0, 'f': 0, 's': 0};
@@ -3229,7 +3634,7 @@ class LM {
   double? nextDue(String id) {
     final e = mem[id];
     if (e == null) return null;
-    return (e.w[2] + fsrs.ivl(e.w[1], dr()) * 1440 - now()) / 1440;
+    return (e.w[2] + fsrs.ivl(e.w[1], dr(), _decay) * 1440 - now()) / 1440;
   }
 
   List<double>? get params => wMeta != null ? W : null;
@@ -3238,9 +3643,9 @@ class LM {
   // ---------------------------------------------------------------- start
   void _init() {
     final o = ls.get('xc_w', null);
-    if (o is Map && o['w'] is List && (o['w'] as List).length == 19 && (o['w'] as List).every(isFin)) {
-      W = (o['w'] as List).map((x) => (x as num).toDouble()).toList();
-      wMeta = Map<String, dynamic>.from(o);
+    if (o is Map && _validWList(o['w'])) {
+      W = fsrs.normalizeW((o['w'] as List).map((x) => (x as num).toDouble()).toList());
+      wMeta = Map<String, dynamic>.from(o)..['w'] = W;
     }
     final m = ls.get('xc_mem', null);
     final raw = m is Map ? m : const {};

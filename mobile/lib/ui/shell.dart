@@ -2,7 +2,6 @@
 library;
 
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -40,11 +39,22 @@ class _XueCiAppState extends State<XueCiApp> with WidgetsBindingObserver {
   ThemeData _theme(Pal p, Color acc) {
     if (_th != null && _thKey == (p, acc)) return _th!;
     _thKey = (p, acc);
+    var cs = ColorScheme.fromSeed(seedColor: acc, brightness: p.brightness, primary: acc);
+    if (p.black) {
+      cs = cs.copyWith(
+        surface: Colors.black,
+        surfaceContainerLowest: Colors.black,
+        surfaceContainerLow: const Color(0xff0b0b0c),
+        surfaceContainer: const Color(0xff121215),
+        surfaceContainerHigh: const Color(0xff1a1a1e),
+        surfaceContainerHighest: const Color(0xff222227),
+      );
+    }
     return _th = ThemeData(
       brightness: p.brightness,
       fontFamily: F.ui,
       fontFamilyFallback: F.fallback,
-      colorScheme: ColorScheme.fromSeed(seedColor: acc, brightness: p.brightness, primary: acc),
+      colorScheme: cs,
       scaffoldBackgroundColor: p.bg,
       splashFactory: NoSplash.splashFactory,
       highlightColor: Colors.transparent,
@@ -92,7 +102,7 @@ class _XueCiAppState extends State<XueCiApp> with WidgetsBindingObserver {
       builder: (context, _) {
         final platform = WidgetsBinding.instance.platformDispatcher.platformBrightness;
         final p = palFor(app.theme, platform);
-        final acc = p.l(app.level);
+        final acc = app.bctMode ? p.bctAccent : p.l(app.level);
         final r = app.lm.realm();
         return MaterialApp(
           navigatorKey: navKey,
@@ -119,14 +129,16 @@ class _XueCiAppState extends State<XueCiApp> with WidgetsBindingObserver {
                 full: app.fx == 'full',
                 fs: fs,
                 tick: app.tick,
-                child: AnnotatedRegion<SystemUiOverlayStyle>(
-                  value: (p.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark).copyWith(
-                    statusBarColor: Colors.transparent,
-                    systemNavigationBarColor: Colors.transparent,
-                    systemNavigationBarDividerColor: Colors.transparent,
-                    systemNavigationBarContrastEnforced: false,
+                child: BackdropGroup(
+                  child: AnnotatedRegion<SystemUiOverlayStyle>(
+                    value: (p.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark).copyWith(
+                      statusBarColor: Colors.transparent,
+                      systemNavigationBarColor: Colors.transparent,
+                      systemNavigationBarDividerColor: Colors.transparent,
+                      systemNavigationBarContrastEnforced: false,
+                    ),
+                    child: child!,
                   ),
-                  child: child!,
                 ),
               ),
             );
@@ -136,6 +148,17 @@ class _XueCiAppState extends State<XueCiApp> with WidgetsBindingObserver {
       },
     );
   }
+}
+
+bool _showTabs(BuildContext context) {
+  final s = app.screen;
+  final kb = MediaQuery.viewInsetsOf(context).bottom > 80;
+  return !const ['session', 'placement', 'bt', 'hkrun'].contains(s) &&
+      !(s == 'talk' && app.talkActive) &&
+      !kb &&
+      !app.menuOpen &&
+      !app.inExam &&
+      app.mockPick.isEmpty;
 }
 
 class Shell extends StatefulWidget {
@@ -169,7 +192,7 @@ class _ShellState extends State<Shell> {
 
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
     if (!_readySent) {
       _readySent = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -184,9 +207,8 @@ class _ShellState extends State<Shell> {
       if (_shown != null && !_splash) qiSweep(th.p.dark ? Colors.white : const Color(0xff1b1d27));
       _shown = s;
     }
-    final kb = MediaQuery.viewInsetsOf(context).bottom > 80;
-    // hidden while answering: a session, the quiz, the tests, typing, an open menu, an exam
-    final tabs = !const ['session', 'placement', 'bt', 'hkrun', 'talk'].contains(s) && !kb && !app.menuOpen && !app.inExam && app.mockPick.isEmpty;
+    final tabs = _showTabs(context);
+    final tabDur = motion(context, 220);
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (did, _) {
@@ -197,54 +219,69 @@ class _ShellState extends State<Shell> {
         child: Scaffold(
           backgroundColor: th.p.bg,
           resizeToAvoidBottomInset: false,
-          body: BackdropGroup(
-            child: Stack(
-              children: [
-                Positioned.fill(child: GlowBackground(tone: th.acc)),
-                // the drifting glow only on the light theme: dark and true black keep the mockup's still, deep background
-                if (th.full && !th.p.dark && !const ['session', 'placement', 'bt'].contains(s))
-                  const Positioned.fill(child: DriftGlow()),
-                // qi in the air (storm clouds during a tribulation); not in an HSK simulation
-                if (!app.inExam) const Positioned.fill(child: QiField()),
-                Positioned.fill(
-                  // only the new screen comes in (the old one leaves at once, so no two screens are drawn together):
-                  // a short fade and rise, transform and opacity only
-                  child: AnimatedSwitcher(
-                    duration: MediaQuery.of(context).disableAnimations ? Duration.zero : const Duration(milliseconds: 220),
-                    reverseDuration: Duration.zero,
-                    layoutBuilder: (cur, prev) => cur ?? const SizedBox.shrink(),
-                    switchInCurve: Curves.easeOutCubic,
-                    transitionBuilder: (child, a) => FadeTransition(
-                      opacity: a,
-                      child: SlideTransition(
-                        position: Tween(begin: const Offset(0, .012), end: Offset.zero).animate(a),
-                        child: child,
-                      ),
+          body: Stack(
+            children: [
+              Positioned.fill(child: GlowBackground(tone: th.acc)),
+              // the drifting glow only on the light theme: dark and true black keep the mockup's still, deep background
+              if (th.full && !th.p.dark && !const ['session', 'placement', 'bt'].contains(s))
+                const Positioned.fill(child: DriftGlow()),
+              // qi in the air (storm clouds during a tribulation); not in an HSK simulation
+              if (!app.inExam) Positioned.fill(child: QiField(storm: s == 'bt')),
+              Positioned.fill(
+                // only the new screen comes in (the old one leaves at once, so no two screens are drawn together):
+                // a short fade and rise, transform and opacity only
+                child: AnimatedSwitcher(
+                  duration: motion(context, 220),
+                  reverseDuration: Duration.zero,
+                  layoutBuilder: (cur, prev) => cur ?? const SizedBox.shrink(),
+                  switchInCurve: Curves.easeOutCubic,
+                  transitionBuilder: (child, a) => FadeTransition(
+                    opacity: a,
+                    child: SlideTransition(
+                      position: Tween(begin: const Offset(0, .012), end: Offset.zero).animate(a),
+                      child: child,
                     ),
-                    child: RepaintBoundary(
-                      key: ValueKey(s == 'list' || focusScreens.contains(s) ? 'f:$s' : (s == 'home' && app.bctMode ? 'home:bct' : s)),
-                      child: screenFor(s),
+                  ),
+                  child: RepaintBoundary(
+                    key: ValueKey(s == 'list' || focusScreens.contains(s) ? 'f:$s' : (s == 'home' && app.bctMode ? 'home:bct' : s)),
+                    child: screenFor(s),
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: IgnorePointer(
+                  ignoring: !tabs,
+                  child: AnimatedSlide(
+                    offset: tabs ? Offset.zero : const Offset(0, 1.2),
+                    duration: tabDur,
+                    curve: tabs ? Curves.easeOutCubic : Curves.easeInCubic,
+                    child: AnimatedOpacity(
+                      opacity: tabs ? 1 : 0,
+                      duration: tabDur,
+                      child: const Rise(4, child: RepaintBoundary(child: TabBar2())),
                     ),
                   ),
                 ),
-                if (tabs) const Positioned(left: 0, right: 0, bottom: 0, child: Rise(4, child: RepaintBoundary(child: TabBar2()))),
-                const Positioned(left: 0, right: 0, bottom: 0, child: RepaintBoundary(child: ToastHost())),
-                const Positioned.fill(child: QiOver()),
-                if (_splash)
-                  Positioned.fill(
-                    child: RepaintBoundary(
-                      child: Splash(
-                        onDone: () {
-                          if (!mounted) return;
-                          splashPlaying.value = false;
-                          setState(() => _splash = false);
-                          startTasks(context);
-                        },
-                      ),
+              ),
+              const Positioned(left: 0, right: 0, bottom: 0, child: RepaintBoundary(child: ToastHost())),
+              const Positioned.fill(child: QiOver()),
+              if (_splash)
+                Positioned.fill(
+                  child: RepaintBoundary(
+                    child: Splash(
+                      onDone: () {
+                        if (!mounted) return;
+                        splashPlaying.value = false;
+                        setState(() => _splash = false);
+                        startTasks(context);
+                      },
                     ),
                   ),
-              ],
-            ),
+                ),
+            ],
           ),
         ),
       ),
@@ -274,15 +311,14 @@ void back(BuildContext context) {
   app.go(app.screen == 'stats' ? app.prevScreen : 'home');
 }
 
-/// the tab bar (v1.4, like Gala's): a frosted capsule with HSK (Home with List, Cards and Quiz), HSKK (speaking) and
-/// Tests, each an icon over its name with a glass lens under the open one; beside it, apart, a round orb for the Soul
-/// Sea in the realm's colour, breathing slowly
-class TabBar2 extends StatefulWidget {
+/// the tab bar (v1.4, like Gala's): a frosted capsule with Study/BCT, HSKK/Bicara and Tests, each an icon over its
+/// name with a glass lens under the open one; beside it, apart, the realm/rank seal button.
+class TabBar2 extends StatelessWidget {
   const TabBar2({super.key});
   static const tabs = ['home', 'hskk', 'exam'];
   static const height = 64.0;
 
-  /// the tab a screen belongs to (List, Cards and Quiz live under HSK)
+  /// the tab a screen belongs to (List, Cards and Quiz live under Study)
   static int tabOf(String s) => switch (s) {
     'home' || 'list' || 'card' || 'quiz' || 'grammar' || 'bct' || 'bctstats' => 0,
     'hskk' || 'talk' => 1,
@@ -291,51 +327,15 @@ class TabBar2 extends StatefulWidget {
   };
 
   @override
-  State<TabBar2> createState() => _TabBar2State();
-}
-
-/// v1.12 (Josh): in BCT mode the HSKK tab goes away and Tests stays. The middle tab is a drop of water that
-/// pinches off and rises away while the two sides flow together (and back again for HSK).
-class _TabBar2State extends State<TabBar2> with SingleTickerProviderStateMixin {
-  static const tabs = TabBar2.tabs;
-  static const height = TabBar2.height;
-  late final AnimationController _a = AnimationController(vsync: this, duration: const Duration(milliseconds: 620));
-  bool _bct = app.bctMode;
-
-  @override
-  void initState() {
-    super.initState();
-    _a.value = _bct ? 1 : 0;
-    app.addListener(_onApp);
-  }
-
-  void _onApp() {
-    if (app.bctMode == _bct) return;
-    _bct = app.bctMode;
-    if (!mounted) return;
-    if (MediaQuery.of(context).disableAnimations) {
-      _a.value = _bct ? 1 : 0;
-    } else {
-      _a.animateTo(_bct ? 1 : 0, curve: Curves.easeInOutCubic);
-    }
-  }
-
-  @override
-  void dispose() {
-    app.removeListener(_onApp);
-    _a.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final th = Th.of(context);
     final p = th.p;
     final t = app.t;
-    final names = [_bct ? t.tabBct : t.tabHsk, _bct ? t.talkTitle : t.tabHskk, t.tabExam];
-    final destinations = [tabs[0], _bct ? 'talk' : tabs[1], tabs[2]];
+    final bct = app.bctMode;
+    final names = [bct ? t.tabBct : t.tabHsk, bct ? t.talkTitle : t.tabHskk, t.tabExam];
+    final destinations = [tabs[0], bct ? 'talk' : tabs[1], tabs[2]];
     const icons = [I.cards, I.mic, I.qExam];
-    final cur = TabBar2.tabOf(app.screen);
+    final cur = tabOf(app.screen);
     final bottom = MediaQuery.paddingOf(context).bottom;
     final w = MediaQuery.sizeOf(context).width;
     final barW = (w - 28).clamp(0, 460).toDouble();
@@ -355,89 +355,64 @@ class _TabBar2State extends State<TabBar2> with SingleTickerProviderStateMixin {
                 child: Semantics(
                   container: true,
                   label: t.modesL,
-                  child: AnimatedBuilder(
-                    animation: _a,
-                    builder: (context, _) {
-                      final k = _a.value; // 0 HSK .. 1 BCT
-                      return LayoutBuilder(
-                        builder: (context, bc) {
-                          final full = bc.maxWidth;
-                          final pillW = full;
-                          // a faint squeeze while the water moves
-                          final sq = 1 - .05 * math.sin(math.pi * k);
-                          return Stack(
-                            alignment: Alignment.center,
-                            clipBehavior: Clip.none,
-                            children: [
-                              Transform.scale(
-                                scaleY: sq,
-                                scaleX: 1 + .02 * math.sin(math.pi * k),
-                                child: SizedBox(
-                                  width: pillW,
-                                  height: height,
-                                  child: Glass(
-                                    radius: 999,
-                                    frost: true,
-                                    shadow: shadow,
-                                    child: Compact(
-                                      max: 1.1,
-                                      child: LensRow(
-                                        count: tabs.length,
-                                        selected: cur,
-                                        height: height,
-                                        padding: const EdgeInsets.all(5),
-                                        widths: (total, sel) {
-                                          final u = total / 3;
-                                          return [u, u, u];
-                                        },
-                                        onSelect: (i) {
-                                          app.go(destinations[i]);
-                                        },
-                                        lens: (c, sel, drag) => sel < 0 ? const SizedBox() : TabLens(lc: th.acc),
-                                        item: (c, i, on) {
-                                          final col = on ? th.acc : p.soft;
-                                          return Press(
-                                                onTap: () {
-                                                  if (app.screen == destinations[i]) {
-                                                    app.scrollTop++;
-                                                    app.changed();
-                                                  } else {
-                                                    app.go(destinations[i]);
-                                                  }
-                                                },
-                                                scale: .9,
-                                                label: names[i],
-                                                selected: on,
-                                                child: Padding(
-                                                  padding: const EdgeInsets.symmetric(horizontal: 2),
-                                                  child: Column(
-                                                    mainAxisAlignment: MainAxisAlignment.center,
-                                                    children: [
-                                                      Icon2(icons[i], size: 23, color: col, width: on ? 2.1 : 1.9),
-                                                      const SizedBox(height: 3),
-                                                      FittedBox(
-                                                        fit: BoxFit.scaleDown,
-                                                        child: Text(
-                                                          names[i],
-                                                          maxLines: 1,
-                                                          style: F.s(10.5, w: on ? FontWeight.w800 : FontWeight.w600, c: on && p.dark ? Color.lerp(col, p.fg, .65) : col, ls: -.1),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                          );
-                                        },
+                  child: Glass(
+                    radius: 999,
+                    frost: true,
+                    shadow: shadow,
+                    child: Compact(
+                      max: 1.1,
+                      child: LensRow(
+                        count: tabs.length,
+                        selected: cur,
+                        height: height,
+                        padding: const EdgeInsets.all(5),
+                        widths: (total, sel) {
+                          final u = total / 3;
+                          return [u, u, u];
+                        },
+                        onSelect: (i) => app.go(destinations[i]),
+                        lens: (c, sel, drag) => sel < 0 ? const SizedBox() : TabLens(lc: th.acc),
+                        item: (c, i, on) {
+                          final col = on ? th.acc : p.soft;
+                          return Press(
+                            onTap: () {
+                              if (app.screen == destinations[i]) {
+                                app.scrollTop++;
+                                app.changed();
+                              } else {
+                                app.go(destinations[i]);
+                              }
+                            },
+                            scale: .9,
+                            label: names[i],
+                            selected: on,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 2),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon2(icons[i], size: 23, color: col, width: on ? 2.1 : 1.9),
+                                  const SizedBox(height: 3),
+                                  FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      names[i],
+                                      maxLines: 1,
+                                      style: F.s(
+                                        10.5,
+                                        w: on ? FontWeight.w800 : FontWeight.w600,
+                                        c: on && p.dark ? Color.lerp(col, p.fg, .65) : col,
+                                        ls: -.1,
                                       ),
                                     ),
                                   ),
-                                ),
+                                ],
                               ),
-                            ],
+                            ),
                           );
                         },
-                      );
-                    },
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -461,19 +436,45 @@ class SoulOrbButton extends StatefulWidget {
 
 /// v1.6 (Josh): the Soul Sea's button is a red seal (印) with the realm's name written top to bottom, a little
 /// askew like a stamp pressed by hand; a new realm stamps it again (≈250 ms; a fade with "remove animations"), a
-/// thin gold line round it while the Soul Sea is open. The realms past the gate only exist once it is open.
+/// thin gold line round it while the Soul Sea is open. HSK realm and BCT rank track separately so switching modes
+/// never fires a false breakthrough stamp.
 class _SoulStampState extends State<SoulOrbButton> with SingleTickerProviderStateMixin {
   late final AnimationController _a = AnimationController(vsync: this, duration: const Duration(milliseconds: 250), value: 1);
-  static int? _shown; // the realm the seal last showed (kept across rebuilds of the tab bar)
+  static int? _shownHsk;
+  static int? _shownBct;
+
+  @override
+  void initState() {
+    super.initState();
+    app.addListener(_onApp);
+    _shownHsk ??= app.lm.realm();
+    _shownBct ??= app.bctInfo.rank;
+  }
+
+  void _onApp() {
+    if (!mounted) return;
+    final hsk = app.lm.realm();
+    final bct = app.bctInfo.rank;
+    final stamped = app.bctMode
+        ? (_shownBct != null && _shownBct != bct)
+        : (_shownHsk != null && _shownHsk != hsk);
+    _shownHsk = hsk;
+    _shownBct = bct;
+    if (stamped) {
+      if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+        _a.value = 1;
+      } else {
+        _a.forward(from: 0);
+      }
+    }
+  }
 
   @override
   void dispose() {
+    app.removeListener(_onApp);
     _a.dispose();
     super.dispose();
   }
-
-  static const red = Color(0xFFD9432F), redDeep = Color(0xFFB3261E), ink = Color(0xFFFFF4EA);
-  static const gold1 = Color(0xFF9A6410), gold2 = Color(0xFF724608); // the BCT rank's seal
 
   @override
   Widget build(BuildContext context) {
@@ -481,12 +482,8 @@ class _SoulStampState extends State<SoulOrbButton> with SingleTickerProviderStat
     final t = app.t;
     final bct = app.bctMode;
     final on = app.screen == (bct ? 'bctstats' : 'soul');
-    final r = bct ? 100 + app.bctInfo.rank : app.lm.realm();
+    final r = app.lm.realm();
     final name = bct ? BctRank.names[app.bctInfo.rank] : (r >= 0 && r < app.rn.length ? app.rn[r] : app.rn.first);
-    if (_shown != null && _shown != r) {
-      _a.forward(from: 0);
-    }
-    _shown = r;
     final calm = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     final size = widget.size;
     final w = size * .86;
@@ -499,9 +496,22 @@ class _SoulStampState extends State<SoulOrbButton> with SingleTickerProviderStat
         height: w,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(w * .2),
-          gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: bct ? const [gold1, gold2] : const [red, redDeep]),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: bct ? const [Pal.sealGoldA, Pal.sealGoldB] : const [Pal.sealRedA, Pal.sealRedB],
+          ),
           border: on ? Border.all(color: th.p.gold, width: 2) : null,
-          boxShadow: th.low ? const [] : [BoxShadow(color: (bct ? gold2 : redDeep).withValues(alpha: th.p.dark ? .55 : .35), blurRadius: 18, offset: const Offset(0, 6), spreadRadius: -4)],
+          boxShadow: th.low
+              ? const []
+              : [
+                  BoxShadow(
+                    color: (bct ? Pal.sealGoldB : Pal.sealRedB).withValues(alpha: th.p.dark ? .55 : .35),
+                    blurRadius: 18,
+                    offset: const Offset(0, 6),
+                    spreadRadius: -4,
+                  ),
+                ],
         ),
         alignment: Alignment.center,
         padding: EdgeInsets.all(w * .07),
@@ -512,7 +522,7 @@ class _SoulStampState extends State<SoulOrbButton> with SingleTickerProviderStat
               mainAxisSize: MainAxisSize.min,
               children: [
                 for (final c in chars)
-                  Text(c, locale: const Locale('zh', 'CN'), style: F.s(fs, w: FontWeight.w900, family: F.hz, c: ink, h: 1.02)),
+                  Text(c, locale: const Locale('zh', 'CN'), style: F.s(fs, w: FontWeight.w900, family: F.hz, c: Pal.sealInk, h: 1.02)),
               ],
             ),
           ),
@@ -559,13 +569,15 @@ class ToastHost extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bottom = MediaQuery.paddingOf(context).bottom;
-    final tabs = !const ['session', 'placement', 'bt', 'hkrun', 'talk'].contains(app.screen);
+    final tabs = _showTabs(context);
     return ValueListenableBuilder(
       valueListenable: app.toastV,
       builder: (c, v, _) => IgnorePointer(
         ignoring: v == null,
         child: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 260),
+          duration: motion(c, 240),
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
           transitionBuilder: (w, a) => FadeTransition(
             opacity: a,
             child: SlideTransition(
@@ -589,7 +601,7 @@ class ToastHost extends StatelessWidget {
                         child: Text(
                           v.msg,
                           textAlign: TextAlign.center,
-                          style: F.s(14, w: FontWeight.w600, c: Th.pal(c).fg, h: 1.35),
+                          style: F.s(14, w: FontWeight.w600, c: Th.themePal(c).fg, h: 1.35),
                         ),
                       ),
                     ),

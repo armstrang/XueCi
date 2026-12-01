@@ -70,66 +70,72 @@ class HskkScreen extends StatelessWidget {
     final kinds = [...hkKinds(lv), if (lv > 1) 'x'];
     return SafeArea(
       bottom: false,
-      child: ListView(
-        padding: EdgeInsets.fromLTRB(16, 14, 16, bottom),
-        children: [
-          Row(
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 680),
+          child: ListView(
+            padding: EdgeInsets.fromLTRB(16, 14, 16, bottom),
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Semantics(header: true, child: Text(t.hkTitle, style: F.s(31, w: FontWeight.w800, c: p.fg, ls: -.6))),
+                        const SizedBox(height: 2),
+                        Text(t.hkSub, style: F.s(14, c: p.soft)),
+                      ],
+                    ),
+                  ),
+                  const _Seal('声', size: 46),
+                ],
+              ),
+              if (!app.canListen) ...[
+                const SizedBox(height: 12),
+                _Note(t.hkNoListen, warn: true),
+              ],
+              const SizedBox(height: 16),
+              Rise(1, child: _LevelLens(lv: lv, open: open)),
+              const SizedBox(height: 8),
+              Text(
+                locked ? t.hkLocked(hkBand(lv)) : t.hkFollows(hkBand(lv)),
+                style: F.s(12.5, c: locked ? p.bad : p.mute, h: 1.4),
+              ),
+              const SizedBox(height: 18),
+              Text(t.hkPath, style: F.s(12.5, w: FontWeight.w800, c: p.mute, ls: 1.2)),
+              const SizedBox(height: 10),
+              Rise(
+                2,
+                child: Stack(
                   children: [
-                    Semantics(header: true, child: Text(t.hkTitle, style: F.s(31, w: FontWeight.w800, c: p.fg, ls: -.6))),
-                    const SizedBox(height: 2),
-                    Text(t.hkSub, style: F.s(14, c: p.soft)),
+                    Positioned(
+                      left: 21,
+                      top: 28,
+                      bottom: 28,
+                      child: Container(
+                        width: 2,
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [th.acc, p.line]),
+                        ),
+                      ),
+                    ),
+                    Column(
+                      children: [
+                        for (var i = 0; i < kinds.length; i++) ...[
+                          if (i > 0) const SizedBox(height: 10),
+                          _Station(lv: lv, k: kinds[i], first: i == 0, locked: locked),
+                        ],
+                      ],
+                    ),
                   ],
                 ),
               ),
-              const _Seal('声', size: 46),
+              const SizedBox(height: 18),
+              Text(t.hkNote, style: F.s(12, c: p.mute, h: 1.4)),
             ],
           ),
-          if (!app.canListen) ...[
-            const SizedBox(height: 12),
-            _Note(t.hkNoListen, warn: true),
-          ],
-          const SizedBox(height: 16),
-          Rise(1, child: _LevelLens(lv: lv, open: open)),
-          const SizedBox(height: 8),
-          Text(
-            locked ? t.hkLocked(hkBand(lv)) : t.hkFollows(hkBand(lv)),
-            style: F.s(12.5, c: locked ? p.bad : p.mute, h: 1.4),
-          ),
-          const SizedBox(height: 18),
-          Text(t.hkPath, style: F.s(12.5, w: FontWeight.w800, c: p.mute, ls: 1.2)),
-          const SizedBox(height: 10),
-          Rise(2,
-            child: Stack(
-              children: [
-                Positioned(
-                  left: 21,
-                  top: 28,
-                  bottom: 28,
-                  child: Container(
-                    width: 2,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [th.acc, p.line]),
-                    ),
-                  ),
-                ),
-                Column(
-                  children: [
-                    for (var i = 0; i < kinds.length; i++) ...[
-                      if (i > 0) const SizedBox(height: 10),
-                      _Station(lv: lv, k: kinds[i], first: i == 0, locked: locked),
-                    ],
-                  ],
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 18),
-          Text(t.hkNote, style: F.s(12, c: p.mute, h: 1.4)),
-        ],
+        ),
       ),
     );
   }
@@ -148,11 +154,15 @@ class _Seal extends StatelessWidget {
         height: size,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: const Color(0xffd9482b),
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Pal.sealRedA, Pal.sealRedB],
+          ),
           borderRadius: BorderRadius.circular(size * .22),
-          boxShadow: const [BoxShadow(color: Color(0x55d9482b), blurRadius: 12, offset: Offset(0, 3))],
+          boxShadow: sh([const BoxShadow(color: Color(0x55b3261e), blurRadius: 12, offset: Offset(0, 3))]),
         ),
-        child: Text(ch, style: F.s(size * .56, family: F.hz, w: FontWeight.w600, c: const Color(0xfffbe9dd), h: 1)),
+        child: Text(ch, style: F.s(size * .56, family: F.hz, w: FontWeight.w600, c: Pal.sealInk, h: 1)),
       ),
     ),
   );
@@ -164,7 +174,7 @@ class _Note extends StatelessWidget {
   const _Note(this.text, {this.warn = false});
   @override
   Widget build(BuildContext context) {
-    final p = Th.pal(context);
+    final p = Th.themePal(context);
     return Glass(
       radius: 18,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -278,7 +288,7 @@ class _Station extends StatelessWidget {
                   ),
                   if (n > 0) Text(t.hkDone(n), style: F.s(12, w: FontWeight.w700, c: th.acc)),
                   const SizedBox(width: 4),
-                  RotatedBox(quarterTurns: 3, child: Icon2(I.chev, size: 14, color: p.mute, width: 2.2)),
+                  Icon2(I.chevRight, size: 14, color: p.mute, width: 2.2),
                 ],
               ),
             ),
@@ -304,6 +314,8 @@ enum _Ph { load, intro, part, listen, prep, speak, result, end, mockEnd }
 @visibleForTesting
 HkMock? hkTestMock;
 
+final _hkPunctRe = RegExp(r'[，。！？；：、,.!?;:]');
+
 class _HkRunState extends State<HkRunScreen> {
   late final ({int lv, String k, bool mock}) run = app.hkRun ?? (lv: app.hkLv, k: hkKinds(app.hkLv).first, mock: false);
   _Ph ph = _Ph.load;
@@ -311,18 +323,23 @@ class _HkRunState extends State<HkRunScreen> {
   int i = 0;
   HkMock? mock;
 
-  // the clock of the moment (getting ready, speaking); a played text
+  // the clock of the moment (getting ready, speaking); isolated in _leftV so 1s ticks never rebuild the screen
   Timer? _tick;
-  int left = 0, total = 0;
+  final ValueNotifier<int> _leftV = ValueNotifier(0);
+  int total = 0;
   int played = 0;
+  bool _playingTts = false;
+  int _playSeq = 0;
   bool showText = false, showPy = false, showTr = false;
   int? _speakStart;
+  int? _speechBegin;
+  List<String> _runes = const [];
 
   // listening
   bool busy = false;
   final level = ValueNotifier<double>(0);
   String partial = '';
-  SpeakResult? live; // a text read aloud: what has been read so far
+  ({List<bool> ok, int frontier, double progress})? live; // a text read aloud: what has been read so far
   bool noListen = false;
 
   HkTask get task => tasks[i];
@@ -338,11 +355,13 @@ class _HkRunState extends State<HkRunScreen> {
   @override
   void dispose() {
     _tick?.cancel();
+    _playSeq++;
     Native.I.ttsDone = null;
     if (busy) Native.I.listenStop();
-    Native.I.stopSpeaking();
+    app.stopSpeaking();
     Native.I.listenEv = null;
     level.dispose();
+    _leftV.dispose();
     if (app.backHook == _back) app.backHook = null;
     if (app.inExam) {
       app.inExam = false;
@@ -396,6 +415,8 @@ class _HkRunState extends State<HkRunScreen> {
   // ------------------------------------------------------------ flow
   void _enter() {
     _tick?.cancel();
+    _playSeq++;
+    _playingTts = false;
     live = null;
     partial = '';
     played = 0;
@@ -403,62 +424,84 @@ class _HkRunState extends State<HkRunScreen> {
     showTr = false;
     showPy = it.lv == 1 && !run.mock;
     noListen = false;
+    _runes = it.zh.runes.map(String.fromCharCode).toList();
     final k = it.k;
     if (k == 'r' || k == 'x' || k == 's') {
       setState(() => ph = _Ph.listen);
       Future.delayed(const Duration(milliseconds: 450), () {
-        if (mounted && ph == _Ph.listen && played == 0) _play();
+        if (mounted && ph == _Ph.listen && played == 0 && !_playingTts) _play();
       });
     } else {
-      _countdown(_Ph.prep, run.mock || k == 't' ? hkPrepSec(k, it.lv) : hkPrepSec(k, it.lv), then: _speak);
+      _countdown(_Ph.prep, hkPrepSec(k, it.lv), then: _speak);
     }
   }
 
   void _countdown(_Ph phase, int secs, {required VoidCallback then}) {
     _tick?.cancel();
+    _leftV.value = secs;
     setState(() {
       ph = phase;
-      left = secs;
       total = secs;
     });
     _tick = Timer.periodic(const Duration(seconds: 1), (tm) {
       if (!mounted) return tm.cancel();
-      setState(() => left = math.max(0, left - 1));
-      if (left <= 0) {
+      final next = math.max(0, _leftV.value - 1);
+      _leftV.value = next;
+      if (next <= 0) {
         tm.cancel();
         then();
       }
     });
   }
 
-  /// reads the text out (TTS); a mock test then listens by itself
+  /// reads the text out (TTS) with punctuation-aware fallback timeout and double-tap protection;
+  /// a mock test then listens by itself.
   Future<void> _play({bool slow = false}) async {
+    if (_playingTts) return;
     if (!app.ttsOK) {
       await speak(it.zh); // opens the guide when the voice is missing
       return;
     }
     final maxPlays = it.k == 's' ? (run.mock ? 1 : 2) : (run.mock ? 1 : 99);
     if (played >= maxPlays) return;
-    setState(() => played++);
+    final seq = ++_playSeq;
+    setState(() {
+      _playingTts = true;
+      played++;
+    });
+    final tag = 'hk:$seq:${it.id}';
     final done = Completer<void>();
+    void onActive() {
+      if (app.activeTts.value != tag && !done.isCompleted) done.complete();
+    }
+
+    app.activeTts.addListener(onActive);
     Native.I.ttsDone = () {
       if (!done.isCompleted) done.complete();
     };
-    // whatever the engine reports, go on after a generous estimate of the reading time
-    final est = Duration(milliseconds: (it.chars / (slow ? 2.4 : 3.4) * 1000).round() + 1500);
-    Future.delayed(est, () {
+    final puncts = _hkPunctRe.allMatches(it.zh).length;
+    final cps = slow ? 2.1 : math.max(2.2, 3.3 * (app.ttsRate / 0.9));
+    final est = Duration(milliseconds: (it.chars / cps * 1000).round() + puncts * 340 + 2500);
+    final timer = Timer(est, () {
       if (!done.isCompleted) done.complete();
     });
-    await Native.I.speak(it.zh, rate: slow ? .65 : .9);
+    final ok = app.speakText(it.zh, slow: slow, id: tag);
+    if (!ok && !done.isCompleted) done.complete();
     await done.future;
-    Native.I.ttsDone = null;
-    if (!mounted || ph != _Ph.listen) return;
+    timer.cancel();
+    app.activeTts.removeListener(onActive);
+    if (seq == _playSeq) Native.I.ttsDone = null;
+    if (!mounted || seq != _playSeq) return;
+    setState(() => _playingTts = false);
+    if (ph != _Ph.listen) return;
     if (run.mock && played >= maxPlays) _speak();
   }
 
   Future<void> _speak() async {
     _tick?.cancel();
-    Native.I.stopSpeaking();
+    _playSeq++;
+    _playingTts = false;
+    app.stopSpeaking();
     if (!app.canListen) {
       setState(() {
         noListen = true;
@@ -467,17 +510,18 @@ class _HkRunState extends State<HkRunScreen> {
       return;
     }
     final secs = hkAnswerSec(it.k, it.lv, chars: it.chars);
+    _leftV.value = secs;
     setState(() {
       ph = _Ph.speak;
       busy = true;
       partial = '';
-      left = secs;
       total = secs;
     });
     _speakStart = DateTime.now().millisecondsSinceEpoch;
+    _speechBegin = null;
     _tick = Timer.periodic(const Duration(seconds: 1), (tm) {
       if (!mounted) return tm.cancel();
-      setState(() => left = math.max(0, left - 1));
+      _leftV.value = math.max(0, _leftV.value - 1);
     });
     level.value = 0;
     final heard = await app.listenRaw(
@@ -485,13 +529,15 @@ class _HkRunState extends State<HkRunScreen> {
       onEvent: (ev) {
         if (!mounted) return;
         switch (ev['t']) {
+          case 'begin':
+            _speechBegin ??= DateTime.now().millisecondsSinceEpoch;
           case 'rms':
             level.value = (((ev['v'] as num).toDouble() + 2) / 12).clamp(0.0, 1.0);
           case 'partial':
             final v = '${ev['v']}';
             setState(() {
               partial = v;
-              if (it.k == 't') live = scoreSpeech(it.zh, [v], 'e', app.sounds);
+              if (it.k == 't') live = alignLivePrefix(it.zh, v, app.spk, app.sounds);
             });
             // a text read aloud: done when its last characters were read
             if (it.k == 't' && _readToEnd(live)) Native.I.listenStop();
@@ -500,21 +546,27 @@ class _HkRunState extends State<HkRunScreen> {
     );
     _tick?.cancel();
     if (!mounted) return;
-    final used = ((DateTime.now().millisecondsSinceEpoch - (_speakStart ?? 0)) / 1000).round();
+    final t0 = _speechBegin ?? _speakStart ?? 0;
+    final used = math.max(1, ((DateTime.now().millisecondsSinceEpoch - t0) / 1000).round());
     busy = false;
     if (heard == null) {
-      setState(() => noListen = true);
+      // Cancelled/paused (e.g. app backgrounded) or permission/recognizer missing: do NOT score 0 silently.
+      setState(() => noListen = !app.canListen);
       return;
     }
     _mark(heard, used);
   }
 
-  bool _readToEnd(SpeakResult? r) {
+  bool _readToEnd(({List<bool> ok, int frontier, double progress})? r) {
     if (r == null) return false;
-    final idx = [for (var k = 0; k < r.ok.length; k++) if (isHan(String.fromCharCode(it.zh.runes.elementAt(k)))) k];
+    final idx = <int>[];
+    final len = math.min(r.ok.length, _runes.length);
+    for (var k = 0; k < len; k++) {
+      if (isHan(_runes[k])) idx.add(k);
+    }
     if (idx.length < 4) return false;
     final last = idx.sublist(idx.length - 3);
-    return last.every((k) => r.ok[k]) && r.share(it.zh) > .6;
+    return last.every((k) => r.ok[k]) && r.progress > .6;
   }
 
   void _mark(List<String> heard, int secs) {
@@ -522,7 +574,7 @@ class _HkRunState extends State<HkRunScreen> {
     t.secs = secs;
     t.heard = heard.isEmpty ? '' : hanDigits(heard.first);
     if (it.k == 's' || it.k == 'q') {
-      final ts = scoreTalk(t.heard, it, secs, app.sounds, app.vocab);
+      final ts = scoreTalkBest(heard, it, secs, app.sounds, app.vocab);
       t.talk = ts;
       t.score = ts.score;
     } else {
@@ -586,6 +638,10 @@ class _HkRunState extends State<HkRunScreen> {
   }
 
   void _startMock() {
+    if (!app.ttsOK && Native.I.isAndroid) {
+      askTts(context);
+      return;
+    }
     app.inExam = true;
     app.changed();
     i = 0;
@@ -621,7 +677,7 @@ class _HkRunState extends State<HkRunScreen> {
       ),
     );
     if (yes == true && mounted) {
-      Native.I.stopSpeaking();
+      app.stopSpeaking();
       app.go(app.hkFrom);
     }
   }
@@ -633,41 +689,46 @@ class _HkRunState extends State<HkRunScreen> {
     final t = app.t;
     final title = run.mock ? '${t.hkMockTitle} · ${hkName(run.lv)}' : hkKindName(run.k);
     return SafeArea(
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(6, 6, 16, 0),
-            child: Row(
-              children: [
-                Press(
-                  onTap: _back,
-                  scale: .9,
-                  label: app.t.close,
-                  child: SizedBox(width: 48, height: 48, child: Center(child: Icon2(I.close, size: 20, color: p.fg, width: 2.2))),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 680),
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(6, 6, 16, 0),
+                child: Row(
+                  children: [
+                    Press(
+                      onTap: _back,
+                      scale: .9,
+                      label: app.t.close,
+                      child: SizedBox(width: 48, height: 48, child: Center(child: Icon2(I.close, size: 20, color: p.fg, width: 2.2))),
+                    ),
+                    Expanded(
+                      child: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: F.s(16, w: FontWeight.w800, c: p.fg)),
+                    ),
+                    if (tasks.isNotEmpty && ph != _Ph.intro && ph != _Ph.mockEnd && ph != _Ph.end)
+                      Text('${i + 1}/${tasks.length}', style: F.s(13.5, w: FontWeight.w700, c: p.soft, feat: F.tab)),
+                  ],
                 ),
-                Expanded(
-                  child: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: F.s(16, w: FontWeight.w800, c: p.fg)),
+              ),
+              if (tasks.isNotEmpty && ph != _Ph.intro && ph != _Ph.mockEnd && ph != _Ph.end)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: _Segments(n: tasks.length, done: i + (task.done ? 1 : 0)),
                 ),
-                if (tasks.isNotEmpty && ph != _Ph.intro && ph != _Ph.mockEnd && ph != _Ph.end)
-                  Text('${i + 1}/${tasks.length}', style: F.s(13.5, w: FontWeight.w700, c: p.soft, feat: F.tab)),
-              ],
-            ),
+              Expanded(
+                child: AnimatedSwitcher(
+                  duration: motion(context, 220),
+                  reverseDuration: Duration.zero,
+                  layoutBuilder: (cur, prev) => cur ?? const SizedBox.shrink(),
+                  transitionBuilder: (c, a) => FadeTransition(opacity: a, child: c),
+                  child: KeyedSubtree(key: ValueKey('$ph$i'), child: _body(context)),
+                ),
+              ),
+            ],
           ),
-          if (tasks.isNotEmpty && ph != _Ph.intro && ph != _Ph.mockEnd && ph != _Ph.end)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-              child: _Segments(n: tasks.length, done: i + (task.done ? 1 : 0)),
-            ),
-          Expanded(
-            child: AnimatedSwitcher(
-              duration: MediaQuery.of(context).disableAnimations ? Duration.zero : const Duration(milliseconds: 220),
-              reverseDuration: Duration.zero,
-              layoutBuilder: (cur, prev) => cur ?? const SizedBox.shrink(),
-              transitionBuilder: (c, a) => FadeTransition(opacity: a, child: c),
-              child: KeyedSubtree(key: ValueKey('$ph$i'), child: _body(context)),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -695,10 +756,15 @@ class _HkRunState extends State<HkRunScreen> {
     final th = Th.of(context);
     final p = th.p;
     final t = app.t;
+    final needTts = Native.I.isAndroid && !app.ttsOK;
     final checks = [(app.micOK, t.hkChkMic), (app.ttsOK, t.hkChkTts), (null, t.hkChkQuiet)];
     return _scroll(
       [
         _MockHead(lv: run.lv),
+        if (needTts) ...[
+          const SizedBox(height: 12),
+          _Note(t.ttsNo, warn: true),
+        ],
         const SizedBox(height: 18),
         Text(t.hkParts, style: F.s(12.5, w: FontWeight.w800, c: p.mute, ls: 1.2)),
         const SizedBox(height: 10),
@@ -744,7 +810,13 @@ class _HkRunState extends State<HkRunScreen> {
         const SizedBox(height: 12),
         Text(t.hkMockRule(hkBand(run.lv)), style: F.s(13, c: p.soft, h: 1.45)),
       ],
-      bottom: MainBtn(t.hkStart, big: true, wide: true, icon: I.play, onTap: tasks.isEmpty ? null : _startMock),
+      bottom: MainBtn(
+        needTts ? t.ttsAskGo : t.hkStart,
+        big: true,
+        wide: true,
+        icon: needTts ? I.speaker : I.play,
+        onTap: tasks.isEmpty ? null : _startMock,
+      ),
     );
   }
 
@@ -794,6 +866,7 @@ class _HkRunState extends State<HkRunScreen> {
     // ---- the prompt
     if (k == 'r' || k == 'x' || k == 's') {
       final visible = result || showText;
+      final canPlay = !_playingTts && !(k == 's' && played >= 2);
       kids.add(Glass(
         radius: 24,
         padding: const EdgeInsets.all(16),
@@ -809,17 +882,19 @@ class _HkRunState extends State<HkRunScreen> {
                   ),
                 ),
                 if (!run.mock && ph != _Ph.speak) ...[
-                  GhostBtn(t.hkSlow, fontSize: 13, padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8), onTap: () {
-                    if (k == 's' && played >= 2) return;
-                    _play(slow: true);
-                  }),
+                  GhostBtn(
+                    t.hkSlow,
+                    fontSize: 13,
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    onTap: canPlay ? () => _play(slow: true) : null,
+                  ),
                   const SizedBox(width: 8),
                   GhostBtn(
                     t.hkPlay,
                     fontSize: 13,
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     lead: Icon2(I.speaker, size: 15, color: p.fg),
-                    onTap: k == 's' && played >= 2 ? null : () => _play(),
+                    onTap: canPlay ? () => _play() : null,
                   ),
                 ],
               ],
@@ -829,7 +904,7 @@ class _HkRunState extends State<HkRunScreen> {
               if (task.said != null && result)
                 _MarkedText(it: it, ok: task.said!.ok)
               else
-                Text(it.zh, style: F.s(k == 's' ? 19 : 24, family: F.hz, w: FontWeight.w600, c: p.fg, h: 1.6)),
+                Text(it.zh, locale: const Locale('zh', 'CN'), style: F.s(k == 's' ? 19 : 23, family: F.zh, w: FontWeight.w600, c: p.fg, h: 1.6)),
               const SizedBox(height: 6),
               Text(it.py, style: F.s(13.5, c: p.soft, h: 1.45)),
             ] else if (!run.mock && ph != _Ph.speak) ...[
@@ -854,7 +929,7 @@ class _HkRunState extends State<HkRunScreen> {
             else if (live != null)
               _MarkedText(it: it, ok: live!.ok, size: 21, live: true)
             else
-              Text(it.zh, style: F.s(21, family: F.hz, w: FontWeight.w600, c: p.fg, h: 1.75)),
+              Text(it.zh, locale: const Locale('zh', 'CN'), style: F.s(21, family: F.zh, w: FontWeight.w600, c: p.fg, h: 1.75)),
             if (showPy || result) ...[const SizedBox(height: 10), Text(it.py, style: F.s(13.5, c: p.soft, h: 1.45))],
             if (!run.mock && !result)
               Align(
@@ -881,13 +956,13 @@ class _HkRunState extends State<HkRunScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(it.zh, style: F.s(21, family: F.hz, w: FontWeight.w600, c: p.fg, h: 1.5)),
+                      Text(it.zh, locale: const Locale('zh', 'CN'), style: F.s(20, family: F.zh, w: FontWeight.w600, c: p.fg, h: 1.5)),
                       if (it.lv == 1 || showPy || result) ...[const SizedBox(height: 4), Text(it.py, style: F.s(13.5, c: p.soft, h: 1.4))],
                       if (!run.mock || result) ...[const SizedBox(height: 6), Text(it.trIn(app.lang), style: F.s(13.5, c: p.mute, h: 1.4))],
                     ],
                   ),
                 ),
-                Spk(it.zh, size: 30),
+                IgnorePointer(ignoring: busy, child: Opacity(opacity: busy ? .4 : 1, child: Spk(it.zh, size: 30))),
               ],
             ),
             if (it.lv > 1 && !showPy && !result)
@@ -917,7 +992,7 @@ class _HkRunState extends State<HkRunScreen> {
         const SizedBox(height: 14),
         Text(t.hkHeard, style: F.s(12.5, w: FontWeight.w700, c: p.mute)),
         const SizedBox(height: 4),
-        Text(partial, style: F.s(17, family: F.zh, c: p.fg, h: 1.5)),
+        Text(partial, locale: const Locale('zh', 'CN'), style: F.s(17, family: F.zh, c: p.fg, h: 1.5)),
       ]);
     }
     if (noListen) kids.addAll([const SizedBox(height: 14), _Note(t.hkNoListen, warn: true)]);
@@ -929,13 +1004,13 @@ class _HkRunState extends State<HkRunScreen> {
     Widget bottom;
     if (ph == _Ph.listen) {
       bottom = run.mock
-          ? _Clock(label: t.hkPlay, left: 0, total: 0)
+          ? _Clock(label: t.hkPlay, leftV: _leftV, total: 0)
           : MainBtn(t.hkSpeak, big: true, wide: true, icon: I.mic, onTap: _speak);
     } else if (ph == _Ph.prep) {
       bottom = Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _Clock(label: t.hkPrep, left: left, total: total),
+          _Clock(label: t.hkPrep, leftV: _leftV, total: total),
           const SizedBox(height: 10),
           MainBtn(t.hkReady, big: true, wide: true, icon: I.mic, onTap: _speak),
         ],
@@ -944,13 +1019,15 @@ class _HkRunState extends State<HkRunScreen> {
       bottom = Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _Clock(label: t.hkLeft, left: left, total: total),
+          _Clock(label: t.hkLeft, leftV: _leftV, total: total),
           const SizedBox(height: 8),
-          ValueListenableBuilder<double>(
-            valueListenable: level,
-            builder: (c, v, _) => BigMic(onTap: busy ? () => Native.I.listenStop() : (noListen ? null : _speak), busy: busy, level: v, seconds: math.max(1, total)),
+          BigMic(
+            onTap: busy ? () => Native.I.listenStop() : (noListen ? null : _speak),
+            busy: busy,
+            levelListenable: level,
+            seconds: math.max(1, total),
           ),
-          Text(busy ? t.hkListening : '', textAlign: TextAlign.center, style: F.s(13, c: p.soft)),
+          Text(busy ? t.hkListening : t.spkTap, textAlign: TextAlign.center, style: F.s(13, c: p.soft)),
           if (noListen) ...[const SizedBox(height: 8), GhostBtn(t.next, wide: true, onTap: () => _mark(const [], 0))],
         ],
       );
@@ -1038,7 +1115,7 @@ class _HkRunState extends State<HkRunScreen> {
                 children: [
                   Expanded(child: Text(x.it.zh, maxLines: 1, overflow: TextOverflow.ellipsis, style: F.s(15, family: F.zh, c: p.fg))),
                   const SizedBox(width: 10),
-                  Text('${x.score}', style: F.s(15, w: FontWeight.w800, c: x.score >= 76 ? p.good : (x.score > 50 ? p.sYellow : p.bad))),
+                  Text('${x.score}', style: F.s(15, w: FontWeight.w800, c: x.score >= 76 ? p.good : (x.score > 50 ? p.gold : p.bad))),
                 ],
               ),
             ),
@@ -1067,7 +1144,7 @@ class _Segments extends StatelessWidget {
   const _Segments({required this.n, required this.done});
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
     return Row(
       children: [
         for (var k = 0; k < n; k++) ...[
@@ -1093,7 +1170,7 @@ class _KindDot extends StatelessWidget {
   const _KindDot(this.k, {this.size = 36});
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
     return ExcludeSemantics(
       child: Container(
         width: size,
@@ -1112,9 +1189,9 @@ class _KwChip extends StatelessWidget {
   const _KwChip(this.w, this.on);
   @override
   Widget build(BuildContext context) {
-    final p = Th.pal(context);
+    final p = Th.themePal(context);
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 220),
+      duration: motion(context, 220),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
@@ -1127,22 +1204,22 @@ class _KwChip extends StatelessWidget {
 }
 
 /// the text with every hanzi marked: right (the text's colour), missed or wrong (red, underlined); [live] while
-/// reading: what is still ahead stays faint
+/// reading: what is still ahead stays faint (never flashes red ahead of the reader's voice)
 class _MarkedText extends StatelessWidget {
   final SpkItem it;
   final List<bool> ok;
   final double size;
   final bool live;
-  const _MarkedText({required this.it, required this.ok, this.size = 24, this.live = false});
+  const _MarkedText({required this.it, required this.ok, this.size = 22, this.live = false});
   @override
   Widget build(BuildContext context) {
-    final p = Th.pal(context);
+    final p = Th.themePal(context);
     final ch = it.zh.runes.map(String.fromCharCode).toList();
     var lastOk = -1;
     for (var k = 0; k < ch.length && k < ok.length; k++) {
       if (ok[k] && isHan(ch[k])) lastOk = k;
     }
-    final base = F.s(size, family: F.hz, w: FontWeight.w600, h: 1.75);
+    final base = F.s(size, family: F.zh, w: FontWeight.w600, h: 1.75);
     return Text.rich(
       TextSpan(children: [
         for (var k = 0; k < ch.length; k++)
@@ -1153,7 +1230,7 @@ class _MarkedText extends StatelessWidget {
                   ? p.soft
                   : (k < ok.length && ok[k])
                   ? (live ? p.good : p.fg)
-                  : (live && k > lastOk ? p.mute : p.bad),
+                  : (live && (lastOk < 0 || k > lastOk) ? p.mute : p.bad),
               decoration: !live && isHan(ch[k]) && k < ok.length && !ok[k] ? TextDecoration.underline : null,
               decorationColor: p.bad,
             ),
@@ -1166,25 +1243,31 @@ class _MarkedText extends StatelessWidget {
 
 class _Clock extends StatelessWidget {
   final String label;
-  final int left, total;
-  const _Clock({required this.label, required this.left, required this.total});
+  final ValueNotifier<int> leftV;
+  final int total;
+  const _Clock({required this.label, required this.leftV, required this.total});
   @override
   Widget build(BuildContext context) {
-    final p = Th.pal(context);
+    final p = Th.themePal(context);
     String mmss(int s) => '${(s ~/ 60).toString().padLeft(2, '0')}:${(s % 60).toString().padLeft(2, '0')}';
-    return Glass(
-      radius: 999,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(label, style: F.s(13, c: p.soft)),
-          if (total > 0) ...[
-            const SizedBox(width: 10),
-            Text(mmss(left), style: F.s(16, w: FontWeight.w800, c: left <= 10 ? p.gold : p.fg, feat: F.tab)),
+    return RepaintBoundary(
+      child: Glass(
+        radius: 999,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(label, style: F.s(13, c: p.soft)),
+            if (total > 0) ...[
+              const SizedBox(width: 10),
+              ValueListenableBuilder<int>(
+                valueListenable: leftV,
+                builder: (c, left, _) => Text(mmss(left), style: F.s(16, w: FontWeight.w800, c: left <= 10 ? p.gold : p.fg, feat: F.tab)),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
@@ -1197,7 +1280,7 @@ class _PyChip extends StatelessWidget {
   const _PyChip({required this.on, required this.onTap});
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
     final p = th.p;
     final label = app.t.hkPinyin;
     return Padding(
@@ -1236,11 +1319,11 @@ class _MockHead extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(t.hkMockT, style: F.s(12, w: FontWeight.w800, c: Colors.white.withValues(alpha: .78), ls: 1.2)),
+          Text(t.hkMockT, style: F.s(12, w: FontWeight.w800, c: Colors.white.withValues(alpha: .85), ls: 1.2)),
           const SizedBox(height: 4),
           Text('HSKK ${hkName(lv)}', style: F.s(25, w: FontWeight.w800, c: Colors.white)),
           const SizedBox(height: 4),
-          Text(t.hkMockS(hkMockN(lv), hkMockMin(lv)), style: F.s(14, c: Colors.white.withValues(alpha: .88))),
+          Text(t.hkMockS(hkMockN(lv), hkMockMin(lv)), style: F.s(14, c: Colors.white.withValues(alpha: .9))),
         ],
       ),
     );
@@ -1276,12 +1359,19 @@ class _HkResult extends StatelessWidget {
                       width: 78,
                       height: 78,
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(color: const Color(0xffd9482b), borderRadius: BorderRadius.circular(16)),
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [Pal.sealRedA, Pal.sealRedB],
+                        ),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text('$total', style: F.s(32, w: FontWeight.w800, c: const Color(0xfffbe9dd), h: 1)),
-                          Text('/100', style: F.s(11, w: FontWeight.w700, c: const Color(0xfffbe9dd))),
+                          Text('$total', style: F.s(32, w: FontWeight.w800, c: Pal.sealInk, h: 1)),
+                          Text('/100', style: F.s(11, w: FontWeight.w700, c: Pal.sealInk)),
                         ],
                       ),
                     ),
@@ -1299,8 +1389,7 @@ class _HkResult extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
-              const SizedBox(height: 4),
+              const SizedBox(height: 20),
               for (final e in parts.entries)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
@@ -1350,7 +1439,6 @@ class _HkResult extends StatelessWidget {
                           children: [
                             Expanded(
                               child: x.said != null
-                                  // a repeat or a text read aloud: the target with each missed hanzi marked (what was heard is the same text)
                                   ? _MarkedText(it: x.it, ok: x.said!.ok, size: 15)
                                   : Text(x.it.zh, maxLines: 2, overflow: TextOverflow.ellipsis, style: F.s(13, family: F.zh, c: p.mute, h: 1.4)),
                             ),
@@ -1358,7 +1446,6 @@ class _HkResult extends StatelessWidget {
                             Text('${x.score}', style: F.s(16, w: FontWeight.w800, c: x.score >= 60 ? p.good : p.gold)),
                           ],
                         ),
-                        // a retell or an answer: what was said, in front; the question or text above it is only the reminder
                         if (x.said == null) ...[
                           const SizedBox(height: 4),
                           Text(x.heard.isEmpty ? t.hkNothing : x.heard, maxLines: 4, overflow: TextOverflow.ellipsis, style: F.s(14.5, family: x.heard.isEmpty ? F.ui : F.zh, c: x.heard.isEmpty ? p.mute : p.fg, h: 1.45)),

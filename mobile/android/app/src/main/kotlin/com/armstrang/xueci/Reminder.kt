@@ -42,6 +42,10 @@ object Reminder {
             .putString("text", text)
             .putString("channel", channel)
             .apply()
+        if (Build.VERSION.SDK_INT >= 26 && channel.isNotBlank()) {
+            val ch = NotificationChannel(CHANNEL, channel, NotificationManager.IMPORTANCE_DEFAULT)
+            c.getSystemService(NotificationManager::class.java)?.createNotificationChannel(ch)
+        }
         if (on) schedule(c) else cancel(c)
     }
 

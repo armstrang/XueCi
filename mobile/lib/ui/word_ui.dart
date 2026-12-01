@@ -4,7 +4,7 @@ library;
 
 import 'dart:math' as math;
 
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -21,8 +21,12 @@ import 'shell.dart' show navKey;
 import 'theme.dart';
 import 'widgets.dart';
 
-/// speak a word or sentence (Android TextToSpeech, zh-CN); a missing voice opens the phone's speech settings
-Future<void> speak(String text) async {
+final _braceRe = RegExp(r'\{([^}]*)\}');
+final _braceStripRe = RegExp(r'[{}]');
+
+/// speak a word or sentence (Android TextToSpeech, zh-CN); routes through [app.speakText] for normalization,
+/// polyphonic disambiguation, multi-segment pauses, and user speech rate.
+Future<bool> speak(String text, {String? pinyin, double? rate, bool slow = false, String? id}) async {
   final st = await Native.I.ttsStatus();
   if (st == 'missing' || st == 'unsupported') {
     final c = navKey.currentContext;
@@ -34,44 +38,69 @@ Future<void> speak(String text) async {
       app.toast(app.t.ttsMissing);
       Future.delayed(const Duration(milliseconds: 1200), Native.I.openTtsSettings);
     }
-    return;
+    return false;
   }
   if (st == 'none') {
     app.toast(app.t.ttsNone);
-    return;
+    return false;
   }
-  await Native.I.speak(text);
+  return app.speakText(text, pinyin: pinyin, rate: rate, slow: slow, id: id);
 }
 
-/// a round speaker button (sm 26, normal 32, lg 46, xl 76)
+/// a round speaker button (sm 26, normal 32, lg 46, xl 76): tap speaks (or stops if already speaking this item),
+/// long-press speaks slowly (0.65×), ≥44×44 dp touch target.
 class Spk extends StatelessWidget {
   final String text;
+  final String? pinyin;
+  final String? id;
   final double size;
   final VoidCallback? onSpoken;
-  const Spk(this.text, {super.key, this.size = 32, this.onSpoken});
+  const Spk(this.text, {super.key, this.pinyin, this.id, this.size = 32, this.onSpoken});
   @override
   Widget build(BuildContext context) {
     if (!app.canSpeak()) return const SizedBox.shrink();
-    final th = Th.of(context);
-    return Press(
-      onTap: () {
-        onSpoken?.call();
-        speak(text);
-      },
-      scale: .9,
-      label: app.t.listen,
-      child: SizedBox(
-        width: size < 32 ? 34 : size,
-        height: size < 32 ? 34 : size,
-        child: Center(
-          child: Container(
-            width: size,
-            height: size,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: th.acc.withValues(alpha: .13)),
-            child: Center(child: Icon2(I.speaker, size: size * .48, color: th.acc)),
+    final th = Th.themeOf(context);
+    final key = id ?? text.trim();
+    final hit = math.max(44.0, size);
+    return ValueListenableBuilder<String?>(
+      valueListenable: app.activeTts,
+      builder: (c, active, _) {
+        final on = active == key && key.isNotEmpty;
+        return Press(
+          onTap: () {
+            if (on) {
+              app.stopSpeaking();
+              return;
+            }
+            if (app.ttsOK) onSpoken?.call();
+            speak(text, pinyin: pinyin, id: key);
+          },
+          onLongPress: () {
+            HapticFeedback.lightImpact();
+            if (app.ttsOK) onSpoken?.call();
+            speak(text, pinyin: pinyin, slow: true, id: key);
+          },
+          scale: .9,
+          label: app.t.listen,
+          selected: on,
+          child: SizedBox(
+            width: hit,
+            height: hit,
+            child: Center(
+              child: Container(
+                width: size,
+                height: size,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: th.acc.withValues(alpha: on ? .28 : .13),
+                  border: on ? Border.all(color: th.acc, width: 1.5) : null,
+                ),
+                child: Center(child: Icon2(I.speaker, size: size * .48, color: th.acc)),
+              ),
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }
@@ -83,7 +112,7 @@ class MeanText extends StatelessWidget {
   const MeanText(this.m, {super.key, this.size = 14});
   @override
   Widget build(BuildContext context) {
-    final p = Th.pal(context);
+    final p = Th.themePal(context);
     final parts = m.split(';').map((x) => x.trim()).where((x) => x.isNotEmpty).toList();
     if (parts.isEmpty) return const SizedBox.shrink();
     return Text.rich(
@@ -108,7 +137,7 @@ class ExampleText extends StatelessWidget {
   const ExampleText(this.d, {super.key, this.size = 15, this.gap = false, this.fill, this.plainFill = false});
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
     final p = th.p;
     final z = d.z, w = d.h;
     final i = z.indexOf(w);
@@ -143,12 +172,12 @@ class ZpText extends StatelessWidget {
   Widget build(BuildContext context) {
     final zp = d.zp;
     if (zp == null || zp.isEmpty) return const SizedBox.shrink();
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
     final p = th.p;
-    final m = RegExp(r'\{([^}]*)\}').firstMatch(zp);
+    final m = _braceRe.firstMatch(zp);
     final st = F.s(13.5, c: p.soft, h: 1.45);
     if (m != null && fill != null) return Text(zp.substring(0, m.start) + fill! + zp.substring(m.end), style: st);
-    if (m == null || plainWord) return Text(zp.replaceAll(RegExp('[{}]'), ''), style: st);
+    if (m == null || plainWord) return Text(zp.replaceAll(_braceStripRe, ''), style: st);
     return Text.rich(
       TextSpan(
         children: [
@@ -199,7 +228,7 @@ class WordHead extends StatelessWidget {
     children: [
       Hz(d, size: hz, weight: FontWeight.w900, family: F.hz),
       Py(d, size: 14, weight: FontWeight.w700),
-      Spk(d.h),
+      Spk(d.h, pinyin: d.p),
     ],
   );
 }
@@ -228,6 +257,7 @@ class WordBody extends StatelessWidget {
             children: [
               Flexible(child: ExampleText(d)),
               Spk(d.z, size: 26),
+              const SizedBox(width: 4),
               Mic(d, size: 26),
             ],
           ),
@@ -244,7 +274,7 @@ class WordBody extends StatelessWidget {
   }
 }
 
-/// hidden meanings (List › hide): blurred until tapped
+/// hidden meanings (List › hide): veiled bar until tapped, accessible as a TalkBack button
 class _Veil extends StatefulWidget {
   final Widget child;
   const _Veil({required this.child});
@@ -261,7 +291,9 @@ class _VeilState extends State<_Veil> {
     child: open
         ? widget.child
         : Semantics(
-            hidden: true,
+            button: true,
+            label: app.t.hide_,
+            excludeSemantics: true,
             child: Stack(
               children: [
                 Opacity(opacity: 0, child: widget.child),
@@ -269,7 +301,7 @@ class _VeilState extends State<_Veil> {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 3),
                     child: DecoratedBox(
-                      decoration: BoxDecoration(color: Th.pal(context).fgA(.10), borderRadius: BorderRadius.circular(8)),
+                      decoration: BoxDecoration(color: Th.themePal(context).fgA(.10), borderRadius: BorderRadius.circular(8)),
                     ),
                   ),
                 ),
@@ -329,7 +361,7 @@ class LvChip extends StatelessWidget {
   const LvChip(this.l, {super.key});
   @override
   Widget build(BuildContext context) {
-    final p = Th.pal(context);
+    final p = Th.themePal(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
       decoration: BoxDecoration(color: p.l(l), borderRadius: BorderRadius.circular(999)),
@@ -338,7 +370,7 @@ class LvChip extends StatelessWidget {
   }
 }
 
-/// a round microphone button: opens the speaking sheet for the word's sentence (or the word)
+/// a round microphone button: opens the speaking sheet for the word's sentence (or the word), ≥44×44 dp touch target
 class Mic extends StatelessWidget {
   final Word d;
   final double size;
@@ -347,14 +379,15 @@ class Mic extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!app.canListen) return const SizedBox.shrink();
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
+    final hit = math.max(44.0, size);
     return Press(
       onTap: () => openSpeak(context, d, sentence: sentence),
       scale: .9,
       label: app.t.spkMic,
       child: SizedBox(
-        width: size < 32 ? 34 : size,
-        height: size < 32 ? 34 : size,
+        width: hit,
+        height: hit,
         child: Center(
           child: Container(
             width: size,
@@ -369,15 +402,34 @@ class Mic extends StatelessWidget {
 }
 
 /// hanzi coloured by what was said: green right, red (underlined) wrong; plain before any try. A tap on a hanzi
-/// says it (the assist: hear the one you missed).
+/// resolves the enclosing vocabulary word when possible so polyphonic characters read in context.
 class SpokenText extends StatelessWidget {
   final String text;
   final List<bool>? ok;
   final double size;
   const SpokenText(this.text, this.ok, {super.key, this.size = 26});
+
+  void _tapChar(List<String> ch, int idx) {
+    for (var len = 4; len >= 2; len--) {
+      final startMin = math.max(0, idx - len + 1);
+      final startMax = math.min(idx, ch.length - len);
+      for (var s = startMin; s <= startMax; s++) {
+        final sub = ch.sublist(s, s + len).join();
+        final w = app.vocab.wordOf(sub);
+        if (w != null) {
+          speak(w.h, pinyin: w.p);
+          return;
+        }
+      }
+    }
+    final single = ch[idx];
+    final w = app.vocab.wordOf(single);
+    speak(single, pinyin: w?.p);
+  }
+
   @override
   Widget build(BuildContext context) {
-    final p = Th.pal(context);
+    final p = Th.themePal(context);
     final ch = text.runes.map(String.fromCharCode).toList();
     final base = F.s(size, w: FontWeight.w800, family: F.hz, c: p.fg, h: 1.3);
     final tap = app.canSpeak();
@@ -402,7 +454,7 @@ class SpokenText extends StatelessWidget {
                           decorationThickness: 2.4,
                         ),
                 );
-                return tap && isHan(ch[i]) ? GestureDetector(onTap: () => speak(ch[i]), child: t) : t;
+                return tap && isHan(ch[i]) ? GestureDetector(onTap: () => _tapChar(ch, i), child: t) : t;
               }(),
           ],
         ),
@@ -411,17 +463,17 @@ class SpokenText extends StatelessWidget {
   }
 }
 
-/// the big round microphone: tinted liquid glass. While the app listens it breathes with your voice ([level] 0–1),
-/// rings of light go out from it and a thin arc counts down the 15 seconds; tapping it again stops. Only this
-/// button redraws.
+/// the big round microphone: tinted liquid glass. While the app listens it breathes with your voice ([levelListenable]
+/// or [level] 0–1), rings of light go out from it and a thin arc counts down the listening window; tapping it again stops.
 class BigMic extends StatefulWidget {
   final VoidCallback? onTap;
   final bool busy;
   final double level;
+  final ValueListenable<double>? levelListenable;
 
   /// how long one listening may last (the ring runs down with it)
   final int seconds;
-  const BigMic({super.key, this.onTap, this.busy = false, this.level = 0, this.seconds = 15});
+  const BigMic({super.key, this.onTap, this.busy = false, this.level = 0, this.levelListenable, this.seconds = 15});
   @override
   State<BigMic> createState() => _BigMicState();
 }
@@ -469,38 +521,65 @@ class _BigMicState extends State<BigMic> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
     final c = th.acc;
     final busy = widget.busy;
-    final btn = CustomPaint(
-      painter: OuterShadow(
-        th.low ? const [] : [BoxShadow(color: c.withValues(alpha: busy ? .6 : .45), offset: const Offset(0, 12), blurRadius: busy ? 34 : 28, spreadRadius: -10)],
-        44,
-      ),
-      child: Glass(
-        inner: true,
-        radius: 44,
-        width: 88,
-        height: 88,
-        shadow: const [],
-        color: tintFill(th, busy ? Color.lerp(c, th.p.bad, .55)! : c),
-        child: Center(
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 180),
-            transitionBuilder: (w, a) => ScaleTransition(scale: a, child: FadeTransition(opacity: a, child: w)),
-            child: busy
-                // listening: a rounded square = stop
-                ? Container(
-                    key: const ValueKey('stop'),
-                    width: 26,
-                    height: 26,
-                    decoration: BoxDecoration(color: th.p.dark ? th.p.fg : th.p.onAcc, borderRadius: BorderRadius.circular(7)),
-                  )
-                : Icon2(I.mic, key: const ValueKey('mic'), size: 40, color: th.p.dark ? th.p.fg : th.p.onAcc, width: 2.2),
-          ),
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final drop = th.low
+        ? null
+        : sh([BoxShadow(color: c.withValues(alpha: busy ? .6 : .45), offset: const Offset(0, 12), blurRadius: busy ? 34 : 28, spreadRadius: -10)]);
+    Widget btn = Glass(
+      inner: true,
+      radius: 44,
+      width: 88,
+      height: 88,
+      shadow: const [],
+      color: tintFill(th, busy ? Color.lerp(c, th.p.bad, .55)! : c),
+      child: Center(
+        child: AnimatedSwitcher(
+          duration: motion(context, 180),
+          transitionBuilder: (w, a) => ScaleTransition(scale: a, child: FadeTransition(opacity: a, child: w)),
+          child: busy
+              // listening: a rounded square = stop
+              ? Container(
+                  key: const ValueKey('stop'),
+                  width: 26,
+                  height: 26,
+                  decoration: BoxDecoration(color: th.p.dark ? th.p.fg : th.p.onAcc, borderRadius: BorderRadius.circular(7)),
+                )
+              : Icon2(I.mic, key: const ValueKey('mic'), size: 40, color: th.p.dark ? th.p.fg : th.p.onAcc, width: 2.2),
         ),
       ),
     );
+    if (drop != null && drop.isNotEmpty) {
+      btn = CustomPaint(painter: OuterShadow(drop, 44), child: btn);
+    }
+    Widget scaledBtn;
+    if (widget.levelListenable != null && !reduce) {
+      scaledBtn = RepaintBoundary(
+        child: ValueListenableBuilder<double>(
+          valueListenable: widget.levelListenable!,
+          child: btn,
+          builder: (ctx, lv, child) => TweenAnimationBuilder<double>(
+            tween: Tween(end: busy ? 1.03 + .1 * lv.clamp(0, 1) : 1),
+            duration: const Duration(milliseconds: 110),
+            curve: Curves.easeOut,
+            builder: (ctx, v, ch) => Transform.scale(scale: v, child: ch),
+            child: child,
+          ),
+        ),
+      );
+    } else {
+      scaledBtn = RepaintBoundary(
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(end: busy && !reduce ? 1.03 + .1 * widget.level.clamp(0, 1) : 1),
+          duration: reduce ? Duration.zero : const Duration(milliseconds: 110),
+          curve: Curves.easeOut,
+          builder: (ctx, v, child) => Transform.scale(scale: v, child: child),
+          child: btn,
+        ),
+      );
+    }
     return Semantics(
       button: true,
       label: busy ? app.t.spkStop : app.t.spkMic,
@@ -522,14 +601,7 @@ class _BigMicState extends State<BigMic> with TickerProviderStateMixin {
                     ),
                   ),
                 ),
-              // the button breathes with the voice: a quick ease towards the loudness
-              TweenAnimationBuilder<double>(
-                tween: Tween(end: busy ? 1.03 + .1 * widget.level.clamp(0, 1) : 1),
-                duration: const Duration(milliseconds: 110),
-                curve: Curves.easeOut,
-                builder: (ctx, v, child) => Transform.scale(scale: v, child: child),
-                child: btn,
-              ),
+              scaledBtn,
             ],
           ),
         ),
@@ -583,7 +655,7 @@ class ScoreRing extends StatelessWidget {
   static int band(int s) => s <= 50 ? 0 : (s <= 75 ? 1 : (s < 100 ? 2 : 3));
   @override
   Widget build(BuildContext context) {
-    final p = Th.pal(context);
+    final p = Th.themePal(context);
     final b = band(score);
     final col = [p.bad, p.sYellow, p.good, p.gold][b];
     final words = app.t.spkBand;
@@ -596,7 +668,7 @@ class ScoreRing extends StatelessWidget {
           children: [
             TweenAnimationBuilder<double>(
               tween: Tween(begin: 0, end: score / 100),
-              duration: MediaQuery.of(context).disableAnimations ? Duration.zero : const Duration(milliseconds: 750),
+              duration: motion(context, 750),
               curve: Curves.easeOutCubic,
               builder: (c, v, _) => SizedBox(
                 width: 92,
@@ -648,15 +720,28 @@ class _ScorePainter extends CustomPainter {
 /// the score of a try: the share of the target's hanzi said right, 0–100
 int speakScore(SpeakResult r, String target) => (r.share(target) * 100).round();
 
+/// Localized human-readable message for Android SpeechRecognizer error codes.
+String speakErrText(String err) {
+  final t = app.t;
+  return switch (err) {
+    'network' || 'network_timeout' => t.spkErrNet,
+    'audio' => t.spkErrAudio,
+    'busy' => t.spkErrBusy,
+    'permission' => t.spkErrPerm,
+    _ => t.spkNothing,
+  };
+}
+
 /// Speaking, shared by the quiz and the List's sheet: [top] shows the target (coloured once tried), then the
 /// result (score, what you said, hear the right one), then the microphone: one tap starts, a second tap stops
 /// (15 s at most). [onResult] gets every try with words in it.
 class SpeakArea extends StatefulWidget {
   final String target;
+  final String? pinyin;
   final Widget Function(BuildContext c, SpeakResult? res, bool busy, String heard) top;
   final void Function(SpeakResult r)? onResult;
   final Widget? after;
-  const SpeakArea({super.key, required this.target, required this.top, this.onResult, this.after});
+  const SpeakArea({super.key, required this.target, this.pinyin, required this.top, this.onResult, this.after});
   @override
   State<SpeakArea> createState() => _SpeakAreaState();
 }
@@ -682,6 +767,7 @@ class _SpeakAreaState extends State<SpeakArea> {
       return;
     }
     HapticFeedback.lightImpact();
+    app.stopSpeaking();
     setState(() {
       busy = true;
       nothing = false;
@@ -693,7 +779,7 @@ class _SpeakAreaState extends State<SpeakArea> {
       if (!mounted) return;
       switch (ev['t']) {
         case 'rms':
-          level.value = (((ev['v'] as num).toDouble() + 2) / 12).clamp(0.0, 1.0); // only the button redraws
+          level.value = (((ev['v'] as num).toDouble() + 2) / 12).clamp(0.0, 1.0); // only BigMic redraws
         case 'partial':
           setState(() => partial = '${ev['v']}');
         case 'err':
@@ -703,7 +789,7 @@ class _SpeakAreaState extends State<SpeakArea> {
     if (!mounted) return;
     setState(() {
       busy = false;
-      if (r == null) return;
+      if (r == null) return; // cancelled / paused: keep previous state without scoring silence
       if (r.heard.isEmpty) {
         nothing = true;
         return;
@@ -729,7 +815,7 @@ class _SpeakAreaState extends State<SpeakArea> {
         widget.top(context, busy ? null : r, busy, partial),
         // the result: score, what you said, the assist
         AnimatedSize(
-          duration: const Duration(milliseconds: 260),
+          duration: motion(context, 260),
           curve: Curves.easeOutCubic,
           alignment: Alignment.topCenter,
           child: busy || (r == null && !nothing)
@@ -737,7 +823,7 @@ class _SpeakAreaState extends State<SpeakArea> {
               : Padding(
                   padding: const EdgeInsets.only(top: 14),
                   child: nothing
-                      ? Text('${t.spkNothing}${err.isEmpty ? '' : ' ($err)'}', textAlign: TextAlign.center, style: F.s(15, w: FontWeight.w700, c: p.soft))
+                      ? Text(speakErrText(err), textAlign: TextAlign.center, style: F.s(15, w: FontWeight.w700, c: p.soft))
                       : Column(
                           children: [
                             ScoreRing(speakScore(r!, widget.target)),
@@ -757,17 +843,17 @@ class _SpeakAreaState extends State<SpeakArea> {
         const SizedBox(height: 4),
         if (app.canSpeak())
           Center(
-            child: TextButton.icon(
-              onPressed: () => speak(widget.target),
-              icon: Icon2(I.speaker, size: 18, color: th.acc),
-              label: Text(r != null ? t.spkRight : t.spkHear, style: F.s(15, w: FontWeight.w700, c: th.acc)),
+            child: Opacity(
+              opacity: busy ? .4 : 1,
+              child: TextButton.icon(
+                onPressed: busy ? null : () => speak(widget.target, pinyin: widget.pinyin),
+                icon: Icon2(I.speaker, size: 18, color: th.acc),
+                label: Text(r != null ? t.spkRight : t.spkHear, style: F.s(15, w: FontWeight.w700, c: th.acc)),
+              ),
             ),
           ),
         Center(
-          child: ValueListenableBuilder<double>(
-            valueListenable: level,
-            builder: (c, v, _) => BigMic(onTap: _tap, busy: busy, level: v),
-          ),
+          child: BigMic(onTap: _tap, busy: busy, levelListenable: level),
         ),
         Text(
           busy
@@ -794,6 +880,7 @@ void openSpeak(BuildContext context, Word d, {bool sentence = true}) {
       children: [
         SpeakArea(
           target: target,
+          pinyin: sent ? null : d.p,
           top: (c, res, busy, heard) => Column(
             children: [
               const SizedBox(height: 6),

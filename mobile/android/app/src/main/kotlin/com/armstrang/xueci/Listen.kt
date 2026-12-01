@@ -3,56 +3,62 @@ package com.armstrang.xueci
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.media.AudioManager
 import android.media.AudioFormat
+import android.media.AudioManager
 import android.os.Build
-import android.os.ParcelFileDescriptor
-import java.io.File
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.speech.RecognitionListener
 import android.speech.RecognitionService
+import android.speech.RecognitionSupport
+import android.speech.RecognitionSupportCallback
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
+import java.util.concurrent.Executors
+import kotlin.math.min
 
 /**
- * Speaking practice inside the app: the phone's speech recognizer (SpeechRecognizer), no window of its own.
- * One tap starts, a second tap stops (or the limit passes: 15 s for a word or a sentence, up to a few minutes for an
- * HSKK answer or a text read aloud): the recognizer stops by itself at every pause, so between the
- * taps it is started again quietly and the pieces are joined. While it listens, the loudness and what was heard so
- * far go to Flutter as events ("listenEv": ready, rms, partial, err); the end answers the pending call with the heard
- * texts as a JSON list (best guess first), "[]" when nothing was heard, "!" when no recognizer works here (Flutter
- * then opens the phone's window), "denied" without the microphone permission. Nothing is recorded or kept: the
- * recognizer hands over text only. It is asked to work offline first (the phone's own Mandarin pack); a recognizer
- * that can't (no pack) is asked again without that wish.
+ * Speaking practice inside the app: uses Android's SpeechRecognizer without a pop-up window.
  *
- * The recognizer plays its own "ding" at every start and stop, and it is restarted at every pause, so a long answer
- * rang many times. While listening the media volume is muted ([Quiet]) and given back a moment after the end.
+ * Optimizations:
+ * - On Android 13+ (API 33+), verifies zh-CN on-device pack support via checkRecognitionSupport()
+ *   before enabling recorded-audio transcription OR zero-gap segmented live listening.
+ * - Preserves N-best hypotheses with CONFIDENCE_SCORES across all segments (both HSKK and Talk).
+ * - Never mutes STREAM_MUSIC during offline file transcription, exposes unmuteNow() so TTS/playback
+ *   is never silenced during the post-stop window, and never lets ambient noise (>2 dB) block offline->online fallback.
+ * - Rescues lastPartial on stop()/timeout/no-match and caps consecutive recognizer errors with backoff.
  */
 class Listen(private val act: Context, private val event: (String) -> Unit) {
     private var rec: SpeechRecognizer? = null
     private val main = Handler(Looper.getMainLooper())
+    private val supportExecutor = Executors.newSingleThreadExecutor()
     private var done: ((String?) -> Unit)? = null
 
-    // the recognizers to try (Google's knows Mandarin; the phone's default may not), the one that works
     private var tries: List<ComponentName?> = emptyList()
     private var service: ComponentName? = null
     private var serviceFound = false
 
-    private val pieces = mutableListOf<String>() // the best guess of each finished piece
-    private val talkHypotheses = TalkHypotheses()
+    private val pieces = mutableListOf<String>()
+    private val hypotheses = TalkHypotheses()
     private var conversation = false
-    private var lastAlts: List<String> = emptyList() // the other guesses of the last piece
     private var stopping = false
     private var startedAt = 0L
-    private var heardAny = false
+    private var heardSpeech = false
+    private var lastPartial = ""
+    private var consecutiveErrors = 0
     private var limitMs = LIMIT_MS
     private var session = 0L
-    private var offline = true // ask for the phone's own language pack first
+    private var offline = true
+    private var useOnDeviceLive = false
+
+    @Volatile private var zhOnDeviceInstalled: Boolean? = null
+    @Volatile private var zhOnDeviceDownloadable: Boolean = false
 
     private val quiet = Quiet(act.applicationContext)
     private var recording: File? = null
@@ -60,56 +66,148 @@ class Listen(private val act: Context, private val event: (String) -> Unit) {
 
     fun available(): Boolean = SpeechRecognizer.isRecognitionAvailable(act)
 
-    fun canTranscribeRecording(): Boolean =
-        Build.VERSION.SDK_INT >= 33 && SpeechRecognizer.isOnDeviceRecognitionAvailable(act)
+    /** Verifies API 33+ on-device recognizer AND actual zh-CN language pack availability. */
+    fun canTranscribeRecording(): Boolean {
+        if (Build.VERSION.SDK_INT < 33 || !SpeechRecognizer.isOnDeviceRecognitionAvailable(act)) return false
+        return zhOnDeviceInstalled == true
+    }
 
-    /** at app start: give back the volume if the app was killed while it was muted */
+    /** Async check via API 33 checkRecognitionSupport so we never claim support when zh-CN isn't downloaded. */
+    fun probeOnDeviceSupport(done: (Boolean) -> Unit = {}) {
+        if (Build.VERSION.SDK_INT < 33 || !SpeechRecognizer.isOnDeviceRecognitionAvailable(act)) {
+            zhOnDeviceInstalled = false
+            zhOnDeviceDownloadable = false
+            main.post { done(false) }
+            return
+        }
+        val probe = try {
+            SpeechRecognizer.createOnDeviceSpeechRecognizer(act)
+        } catch (_: Exception) {
+            zhOnDeviceInstalled = false
+            main.post { done(false) }
+            return
+        }
+        val intent = baseIntent(offlineFlag = true, minLenMs = 3000L)
+        try {
+            probe.checkRecognitionSupport(
+                intent,
+                supportExecutor,
+                object : RecognitionSupportCallback {
+                    override fun onSupportResult(support: RecognitionSupport) {
+                        val installed = support.installedOnDeviceLanguages.any { isZhCn(it) }
+                        val downloadable = support.supportedOnDeviceLanguages.any { isZhCn(it) }
+                        zhOnDeviceInstalled = installed
+                        zhOnDeviceDownloadable = !installed && downloadable
+                        main.post {
+                            runCatching { probe.destroy() }
+                            done(installed)
+                        }
+                    }
+
+                    override fun onError(error: Int) {
+                        zhOnDeviceInstalled = false
+                        main.post {
+                            runCatching { probe.destroy() }
+                            done(false)
+                        }
+                    }
+                },
+            )
+        } catch (_: Exception) {
+            zhOnDeviceInstalled = false
+            main.post {
+                runCatching { probe.destroy() }
+                done(false)
+            }
+        }
+    }
+
+    fun triggerOnDeviceDownload(): Boolean {
+        if (Build.VERSION.SDK_INT < 33 || !zhOnDeviceDownloadable) return false
+        return try {
+            val r = SpeechRecognizer.createOnDeviceSpeechRecognizer(act)
+            r.triggerModelDownload(baseIntent(offlineFlag = true, minLenMs = 3000L))
+            main.postDelayed({ runCatching { r.destroy() } }, 1500)
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun isZhCn(tag: String): Boolean {
+        val n = tag.lowercase().replace('_', '-')
+        return n == "zh-cn" || n == "cmn-hans-cn" || n == "zh-hans-cn" || n == "zh-hans"
+    }
+
+    /** At app start: give back the volume if the app was killed while it was muted. */
     fun recover() = quiet.recover()
 
-    /** the app closes: the volume comes back at once */
+    /** Immediately release post-stop mute so TTS or recording playback is never clipped. */
+    fun unmuteNow() = quiet.off(0)
+
+    /** The app closes: the volume comes back at once. */
     fun release() {
         finish(null)
         quiet.off(0)
+        supportExecutor.shutdownNow()
     }
 
     private fun services(): List<ComponentName?> {
         val list = mutableListOf<ComponentName?>()
-        val found = act.packageManager.queryIntentServices(Intent(RecognitionService.SERVICE_INTERFACE), 0)
-        found.firstOrNull { it.serviceInfo.packageName == "com.google.android.googlequicksearchbox" }
-            ?.let { list.add(ComponentName(it.serviceInfo.packageName, it.serviceInfo.name)) }
+        val found = runCatching {
+            act.packageManager.queryIntentServices(Intent(RecognitionService.SERVICE_INTERFACE), 0)
+        }.getOrDefault(emptyList())
+        // Prefer Google Speech Recognition & Synthesis (Android 12+) and Google App before OEM default.
+        for (pkg in listOf("com.google.android.tts", "com.google.android.googlequicksearchbox")) {
+            found.firstOrNull { it.serviceInfo.packageName == pkg }
+                ?.let { list.add(ComponentName(it.serviceInfo.packageName, it.serviceInfo.name)) }
+        }
         list.add(null)
-        return list
+        return list.distinct()
     }
 
     fun start(limit: Long = LIMIT_MS, conversation: Boolean = false, audio: File? = null, done: (String?) -> Unit) {
         finish(null)
         session++
-        if (audio == null && !available() || audio != null && !canTranscribeRecording()) {
-            audio?.delete()
+        if (audio == null && !available()) {
+            done("!")
+            return
+        }
+        if (audio != null && (Build.VERSION.SDK_INT < 33 || !SpeechRecognizer.isOnDeviceRecognitionAvailable(act))) {
+            audio.delete()
             done("!")
             return
         }
         this.done = done
         recording = audio
         pieces.clear()
-        talkHypotheses.reset()
+        hypotheses.reset()
         this.conversation = conversation
-        lastAlts = emptyList()
         stopping = false
-        heardAny = false
+        heardSpeech = false
+        lastPartial = ""
+        consecutiveErrors = 0
         serviceFound = false
         startedAt = SystemClock.uptimeMillis()
-        limitMs = limit.coerceIn(3000L, if (conversation) TALK_MAX_MS else MAX_MS)
+        limitMs = if (audio != null) {
+            // File transcription needs headroom for cold-start + decode of up to 30s audio.
+            limit.coerceIn(30_000L, 90_000L)
+        } else {
+            limit.coerceIn(3000L, if (conversation) TALK_MAX_MS else MAX_MS)
+        }
         offline = true
+        // Use Android 13+ on-device segmented live session when zh-CN pack is confirmed installed (zero gaps, zero ding).
+        useOnDeviceLive = audio == null && Build.VERSION.SDK_INT >= 33 && zhOnDeviceInstalled == true
         tries = if (audio != null) listOf(null) else services()
-        quiet.on()
+        // Never mute STREAM_MUSIC during file transcription (no mic beep) or on-device segmented live mode.
+        if (audio == null && !useOnDeviceLive) quiet.on()
         main.postDelayed(this.limit, limitMs)
         nextService()
     }
 
     private val limit = Runnable { stop() }
 
-    /** stop listening: what was heard so far comes back as the result */
+    /** Stop listening: what was heard so far comes back as the result. */
     fun stop() {
         if (done == null || stopping) return
         stopping = true
@@ -117,11 +215,13 @@ class Listen(private val act: Context, private val event: (String) -> Unit) {
             rec?.stopListening()
         } catch (_: Exception) {
         }
-        // a recognizer that never answers the stop: end with what we have
-        main.postDelayed(late, 2500)
+        main.postDelayed(late, 2200)
     }
 
-    private val late = Runnable { finish(answer()) }
+    private val late = Runnable {
+        commitPartialIfNeeded()
+        finish(answer())
+    }
 
     private fun schedule(delay: Long = 0, action: () -> Unit) {
         val current = session
@@ -132,11 +232,17 @@ class Listen(private val act: Context, private val event: (String) -> Unit) {
 
     fun end() = finish(null)
 
-    fun cancelRecordingTranscription() { if (recording != null) finish(null) }
+    fun cancelRecordingTranscription() {
+        if (recording != null) finish(null)
+    }
 
-    /** the recognizer before failed without hearing anything: the next one; none left = "!" */
     private fun nextService() {
         if (done == null) return
+        if (useOnDeviceLive) {
+            // Fallback from on-device live mode to standard RecognitionService stack.
+            useOnDeviceLive = false
+            quiet.on()
+        }
         if (tries.isEmpty()) {
             finish("!")
             return
@@ -146,19 +252,37 @@ class Listen(private val act: Context, private val event: (String) -> Unit) {
         listen()
     }
 
-    /** one piece of listening (the recognizer stops at a pause; [restart] keeps going until the tap or the limit) */
+    private fun baseIntent(offlineFlag: Boolean, minLenMs: Long): Intent =
+        Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "zh-CN")
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "zh-CN")
+            putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
+            putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+            putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, act.packageName)
+            if (offlineFlag) putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 3000L)
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 3000L)
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, minLenMs)
+        }
+
     private fun listen() {
         if (done == null) return
         if (stopping) {
+            commitPartialIfNeeded()
             finish(answer())
             return
         }
         destroy()
         val cn = service
         val r = try {
-            if (recording != null && Build.VERSION.SDK_INT >= 33) SpeechRecognizer.createOnDeviceSpeechRecognizer(act)
-            else if (cn != null) SpeechRecognizer.createSpeechRecognizer(act, cn)
-            else SpeechRecognizer.createSpeechRecognizer(act)
+            if ((recording != null || useOnDeviceLive) && Build.VERSION.SDK_INT >= 33) {
+                SpeechRecognizer.createOnDeviceSpeechRecognizer(act)
+            } else if (cn != null) {
+                SpeechRecognizer.createSpeechRecognizer(act, cn)
+            } else {
+                SpeechRecognizer.createSpeechRecognizer(act)
+            }
         } catch (_: Exception) {
             schedule { nextService() }
             return
@@ -167,103 +291,135 @@ class Listen(private val act: Context, private val event: (String) -> Unit) {
         r.setRecognitionListener(object : RecognitionListener {
             override fun onReadyForSpeech(params: Bundle?) {
                 serviceFound = true
+                consecutiveErrors = 0
                 send("ready")
             }
 
             override fun onBeginningOfSpeech() = send("begin")
+
             override fun onRmsChanged(rmsdB: Float) {
-                if (rmsdB > 2) heardAny = true
+                // Do NOT set heardSpeech from ambient rmsdB; only real partial/final text counts.
                 send("rms", rmsdB.toDouble())
             }
 
             override fun onBufferReceived(buffer: ByteArray?) {}
-            override fun onEndOfSpeech() {}
+            override fun onEndOfSpeech() = send("end")
+
             override fun onError(error: Int) {
                 if (rec !== r) return
                 send("err", error)
                 if (recording != null) {
+                    if (error == 12 || error == 13) zhOnDeviceInstalled = false
+                    commitPartialIfNeeded()
                     finish(if (pieces.isEmpty()) "!" else answer())
+                    return
+                }
+                if (useOnDeviceLive && !heardSpeech && pieces.isEmpty()) {
+                    if (error == 12 || error == 13) zhOnDeviceInstalled = false
+                    schedule(80) { nextService() }
                     return
                 }
                 when (error) {
                     SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> finish("denied")
-                    SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> restart()
-                    else -> when {
-                        // no offline pack (or the recognizer won't work offline): the same one again, online allowed
-                        offline && !heardAny && pieces.isEmpty() && error in OFFLINE_ERRORS -> {
-                            offline = false
-                            schedule(120) { listen() }
+                    SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> {
+                        if (stopping) {
+                            commitPartialIfNeeded()
+                            finish(answer())
+                        } else {
+                            restart()
                         }
-                        // this recognizer can't do it here (no Mandarin, busy, offline): the next one
-                        !serviceFound && !heardAny && pieces.isEmpty() -> schedule { nextService() }
-                        else -> restart()
+                    }
+                    else -> {
+                        consecutiveErrors++
+                        when {
+                            offline && pieces.isEmpty() && error in OFFLINE_ERRORS -> {
+                                offline = false
+                                consecutiveErrors = 0
+                                schedule(120) { listen() }
+                            }
+                            !serviceFound && !heardSpeech && pieces.isEmpty() -> schedule(80) { nextService() }
+                            consecutiveErrors >= MAX_ERRORS -> {
+                                commitPartialIfNeeded()
+                                finish(if (pieces.isEmpty()) "!" else answer())
+                            }
+                            else -> {
+                                val backoff = (120L shl min(3, consecutiveErrors - 1))
+                                restart(backoff)
+                            }
+                        }
                     }
                 }
             }
 
             override fun onSegmentResults(segmentResults: Bundle) {
-                if (rec !== r || recording == null) return
+                if (rec !== r) return
                 recordSegment(segmentResults)
             }
 
             override fun onEndOfSegmentedSession() {
-                if (rec === r && recording != null) finish(answer())
+                if (rec === r) {
+                    commitPartialIfNeeded()
+                    finish(answer())
+                }
             }
 
             private fun recordSegment(results: Bundle?) {
                 if (rec !== r) return
                 val heard = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION) ?: arrayListOf()
+                val scores = results?.getFloatArray(SpeechRecognizer.CONFIDENCE_SCORES)
                 val best = heard.firstOrNull()?.trim().orEmpty()
                 if (best.isNotEmpty()) {
+                    heardSpeech = true
+                    consecutiveErrors = 0
+                    lastPartial = ""
                     pieces.add(best)
-                    if (conversation) talkHypotheses.add(heard)
-                    lastAlts = heard.drop(1).map { it.trim() }.filter { it.isNotEmpty() }
-                    send("partial", pieces.joinToString(""))
+                    hypotheses.add(heard, scores, if (conversation) "，" else "")
+                    send("partial", joinedPieces())
                 }
             }
 
             override fun onResults(results: Bundle?) {
                 if (rec !== r) return
-                // Captured audio requires a service that supports audio input. A live-mic
-                // result must never be credited as if it came from the saved take.
-                if (recording != null) {
+                recordSegment(results)
+                if (recording != null || useOnDeviceLive) {
                     finish(if (pieces.isEmpty()) "!" else answer())
                     return
                 }
-                recordSegment(results)
                 restart()
             }
 
             override fun onPartialResults(partialResults: Bundle?) {
                 if (rec !== r) return
-                val p = partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull() ?: return
-                send("partial", pieces.joinToString("") + p)
+                val p = partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.trim() ?: return
+                if (p.isNotEmpty()) {
+                    heardSpeech = true
+                    lastPartial = p
+                    val base = joinedPieces()
+                    val sep = if (conversation && base.isNotEmpty() && base.last() !in "，。！？；：、,.!?;:") "，" else ""
+                    send("partial", base + sep + p)
+                }
             }
 
             override fun onEvent(eventType: Int, params: Bundle?) {}
         })
-        val i = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "zh-CN")
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "zh-CN")
-            putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
-            putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
-            putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, act.packageName)
-            if (offline) putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
-            // ask for longer pauses before it stops by itself (some recognizers ignore this; we restart anyway)
-            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 3000L)
-            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 3000L)
-            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 15000L)
-        }
+
+        val i = baseIntent(offlineFlag = offline, minLenMs = min(15000L, limitMs))
         try {
             source?.close()
             source = recording?.let { ParcelFileDescriptor.open(it, ParcelFileDescriptor.MODE_READ_ONLY) }
-            if (Build.VERSION.SDK_INT >= 33) source?.let {
-                i.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, it)
-                i.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1)
-                i.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
-                i.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE, TalkRecording.RATE)
-                i.putExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION, RecognizerIntent.EXTRA_AUDIO_SOURCE)
+            if (Build.VERSION.SDK_INT >= 33) {
+                source?.let {
+                    i.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, it)
+                    i.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1)
+                    i.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
+                    i.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE, TalkRecording.RATE)
+                    i.putExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION, RecognizerIntent.EXTRA_AUDIO_SOURCE)
+                } ?: if (useOnDeviceLive) {
+                    i.putExtra(
+                        RecognizerIntent.EXTRA_SEGMENTED_SESSION,
+                        RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS,
+                    )
+                } else Unit
             }
             r.startListening(i)
         } catch (_: Exception) {
@@ -271,24 +427,40 @@ class Listen(private val act: Context, private val event: (String) -> Unit) {
         }
     }
 
-    /** a piece ended: listen on until the tap or the limit, otherwise answer */
-    private fun restart() {
+    private fun joinedPieces(): String {
+        if (pieces.isEmpty()) return ""
+        if (!conversation) return pieces.joinToString("")
+        val sb = StringBuilder()
+        for (p in pieces) {
+            if (sb.isNotEmpty() && sb.last() !in "，。！？；：、,.!?;:") sb.append('，')
+            sb.append(p)
+        }
+        return sb.toString()
+    }
+
+    private fun commitPartialIfNeeded() {
+        val p = lastPartial.trim()
+        if (p.isEmpty()) return
+        lastPartial = ""
+        pieces.add(p)
+        hypotheses.add(listOf(p), null, if (conversation) "，" else "")
+    }
+
+    private fun restart(delayMs: Long = 100L) {
         if (done == null) return
         if (stopping || SystemClock.uptimeMillis() - startedAt >= limitMs - 300) {
+            commitPartialIfNeeded()
             finish(answer())
             return
         }
-        schedule(120) { listen() }
+        schedule(delayMs) { listen() }
     }
 
-    /** Complete hypotheses in rank order, with an expanded beam for conversation. */
     private fun answer(): String {
         if (pieces.isEmpty()) return "[]"
-        if (conversation) return JSONArray(talkHypotheses.answers()).toString()
-        val head = pieces.dropLast(1).joinToString("")
-        val all = mutableListOf(pieces.joinToString(""))
-        for (a in lastAlts) all.add(head + a)
-        return JSONArray(all.distinct()).toString()
+        val out = hypotheses.answers()
+        if (out.isNotEmpty()) return JSONArray(out).toString()
+        return JSONArray(listOf(joinedPieces())).toString()
     }
 
     private fun send(t: String, v: Any? = null) {
@@ -312,33 +484,34 @@ class Listen(private val act: Context, private val event: (String) -> Unit) {
         main.removeCallbacks(late)
         val d = done
         done = null
+        val wasFile = recording != null
         destroy()
         runCatching { source?.close() }
         source = null
         recording?.delete()
         recording = null
-        quiet.off(700) // the recognizer's last "ding" is played a moment after it is stopped
+        lastPartial = ""
+        if (!wasFile) quiet.off(450)
         d?.invoke(answer)
     }
 
     companion object {
         const val LIMIT_MS = 15000L
         private const val TALK_MAX_MS = 30000L
-        const val MAX_MS = 300000L // five minutes at most, whatever is asked
-        // what a recognizer answers when it can't work offline here (language pack missing or not offered)
+        const val MAX_MS = 300000L
+        private const val MAX_ERRORS = 4
         private val OFFLINE_ERRORS = setOf(
-            SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_SERVER, SpeechRecognizer.ERROR_CLIENT,
-            12 /* ERROR_LANGUAGE_NOT_SUPPORTED */, 13 /* ERROR_LANGUAGE_UNAVAILABLE */,
+            SpeechRecognizer.ERROR_NETWORK_TIMEOUT,
+            SpeechRecognizer.ERROR_NETWORK,
+            SpeechRecognizer.ERROR_SERVER,
+            SpeechRecognizer.ERROR_CLIENT,
+            11 /* ERROR_SERVER_DISCONNECTED */,
+            12 /* ERROR_LANGUAGE_NOT_SUPPORTED */,
+            13 /* ERROR_LANGUAGE_UNAVAILABLE */,
         )
     }
 }
 
-/**
- * Mutes the media volume (the stream the recognizer's "ding" is played on) while the app listens. MUTE keeps the
- * volume setting, only the sound goes. If the phone's media was already muted nothing is touched. The ring and
- * notification streams are left alone on purpose: on many phones they share the ringer, and muting them could
- * leave the phone silent. [recover] gives the volume back after a crash, using what was written down.
- */
 private class Quiet(ctx: Context) {
     private val am = ctx.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private val prefs = ctx.getSharedPreferences("quiet", Context.MODE_PRIVATE)
@@ -351,8 +524,7 @@ private class Quiet(ctx: Context) {
         if (muted) return
         try {
             if (am.isStreamMute(AudioManager.STREAM_MUSIC)) return
-            // written down first: if the app dies now, the next start gives the volume back
-            prefs.edit().putBoolean("music", true).commit()
+            prefs.edit().putBoolean("music", true).apply()
             am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_MUTE, 0)
             muted = true
         } catch (_: Exception) {

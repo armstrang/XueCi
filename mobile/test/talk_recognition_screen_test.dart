@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' show Slider, Icons;
+import 'package:flutter/material.dart' show Slider;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xueci/app/app.dart';
@@ -74,13 +74,13 @@ void main() {
       t.widget<Slider>(find.byType(Slider)).onChangeEnd!(750);
       await t.pump();
       expect(seekPoints, [750]);
-      await t.tap(find.byIcon(Icons.play_arrow_rounded));
+      await t.tap(find.text(app.t.talkPlay));
       await t.pump(const Duration(milliseconds: 130));
       expect(commands, contains('talkAudioPlay'));
-      await t.tap(find.byIcon(Icons.replay_rounded));
+      await t.tap(find.text(app.t.talkRedo));
       await t.pump();
       expect(commands.where((name) => name == 'talkRecord'), hasLength(2));
-      await t.tap(find.byIcon(Icons.send_outlined));
+      await t.tap(find.text(app.t.talkSend));
       await t.pump(const Duration(milliseconds: 500));
       expect(commands.where((name) => name == 'talkAudioSend'), hasLength(2));
       expect(find.text('8/10'), findsOneWidget);
@@ -112,7 +112,7 @@ void main() {
       await t.pump();
       expect(find.text('因为海关查验。'), findsOneWidget);
       expect(find.text('8/10'), findsNothing);
-      await t.tap(find.byIcon(Icons.send_outlined));
+      await t.tap(find.text(app.t.talkSend));
       await t.pump(const Duration(milliseconds: 500));
       expect(find.text('8/10'), findsOneWidget);
     },
@@ -146,7 +146,7 @@ void main() {
     talkListen = ({onEvent, limitMs = 0}) async => heard;
     await t.tap(find.text('Bicara'));
     await t.pump(const Duration(milliseconds: 500));
-    await t.tap(find.byIcon(Icons.send_outlined));
+    await t.tap(find.text(app.t.talkSend));
     await t.pump(const Duration(milliseconds: 500));
   }
 
@@ -176,7 +176,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('周四送到。'), findsOneWidget);
     expect(find.text('周六送到。'), findsNothing);
-    await t.tap(find.byIcon(Icons.send_outlined));
+    await t.tap(find.text(app.t.talkSend));
     await t.pump(const Duration(milliseconds: 500));
     expect(find.text('周四送到。'), findsOneWidget);
     expect(find.text('3/10'), findsNothing);
@@ -212,7 +212,7 @@ void main() {
     talkListen = ({onEvent, limitMs = 0}) async => ['我们给您换成蓝色款，周四送到。'];
     await t.tap(find.text('Bicara'));
     await t.pump(const Duration(milliseconds: 500));
-    await t.tap(find.byIcon(Icons.send_outlined));
+    await t.tap(find.text(app.t.talkSend));
     await t.pump(const Duration(milliseconds: 500));
     expect(find.text('9/10'), findsOneWidget);
     expect(find.text('Barang salah'), findsNothing);

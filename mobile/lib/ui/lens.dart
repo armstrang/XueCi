@@ -3,6 +3,7 @@
 /// over another choice picks it.
 library;
 
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -47,6 +48,7 @@ class _LensRowState extends State<LensRow> with SingleTickerProviderStateMixin {
   bool _moved = false;
   double _fromLeft = 0; // where the lens started this move (after a drag: where it was let go)
   bool _fromDrag = false;
+  Timer? _dragTimer;
 
   @override
   void initState() {
@@ -61,7 +63,7 @@ class _LensRowState extends State<LensRow> with SingleTickerProviderStateMixin {
     if (widget.selected != _to) {
       _from = _to;
       _to = widget.selected;
-      if (MediaQuery.of(context).disableAnimations) {
+      if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
         _a.value = 1;
       } else {
         _a.forward(from: 0);
@@ -71,6 +73,7 @@ class _LensRowState extends State<LensRow> with SingleTickerProviderStateMixin {
 
   @override
   void dispose() {
+    _dragTimer?.cancel();
     _a.dispose();
     super.dispose();
   }
@@ -110,6 +113,8 @@ class _LensRowState extends State<LensRow> with SingleTickerProviderStateMixin {
           behavior: HitTestBehavior.translucent,
           onHorizontalDragStart: (d) {
             if (_to < 0) return;
+            _dragTimer?.cancel();
+            _fromDrag = false;
             final w = _w(total, _to);
             _dragStart = _rect(w, _to).$1;
             _x0 = d.localPosition.dx;
@@ -123,7 +128,7 @@ class _LensRowState extends State<LensRow> with SingleTickerProviderStateMixin {
             final lw = w[_to];
             setState(() => _dragL = (_dragStart + dx).clamp(0, total - lw));
           },
-          onHorizontalDragEnd: (_) => _end(total),
+          onHorizontalDragEnd: (d) => _end(total, vx: d.velocity.pixelsPerSecond.dx),
           onHorizontalDragCancel: () => _end(total),
           child: AnimatedBuilder(
             animation: _a,
@@ -143,7 +148,7 @@ class _LensRowState extends State<LensRow> with SingleTickerProviderStateMixin {
                 width = ui.lerpDouble(rFrom.$2, rTo.$2, e)!;
               }
               // the stretch of a moving drop: wider and flatter half-way
-              final bump = _dragL != null ? 1.0 : math.sin(math.pi * (t / .9).clamp(0, 1)) * (_from == _to ? 0 : 1);
+              final bump = _dragL != null ? 1.0 : math.sin(math.pi * (t / .9).clamp(0, 1)) * (_from == _to && !_fromDrag ? 0 : 1);
               final sx = _dragL != null ? 1.1 : 1 + .18 * bump, sy = _dragL != null ? 1.16 : 1 - .1 * bump;
               return SizedBox(
                 height: widget.height,
@@ -153,17 +158,17 @@ class _LensRowState extends State<LensRow> with SingleTickerProviderStateMixin {
                     clipBehavior: Clip.none,
                     children: [
                       if (_to >= 0)
-                      Positioned(
-                        left: left,
-                        width: width,
-                        top: 0,
-                        bottom: 0,
-                        child: Transform(
-                          alignment: Alignment.center,
-                          transform: Matrix4.diagonal3Values(sx, sy, 1),
-                          child: widget.lens(c, _to, _dragL != null),
+                        Positioned(
+                          left: left,
+                          width: width,
+                          top: 0,
+                          bottom: 0,
+                          child: Transform(
+                            alignment: Alignment.center,
+                            transform: Matrix4.diagonal3Values(sx, sy, 1),
+                            child: widget.lens(c, _to, _dragL != null),
+                          ),
                         ),
-                      ),
                       Row(
                         children: [
                           for (var k = 0; k < widget.count; k++)
@@ -185,11 +190,15 @@ class _LensRowState extends State<LensRow> with SingleTickerProviderStateMixin {
     );
   }
 
-  void _end(double total) {
+  void _end(double total, {double vx = 0}) {
     if (_dragL == null) return;
     final w = _w(total, _to);
     final c = _dragL! + w[_to] / 2;
-    final best = _nearest(w, c);
+    var best = _nearest(w, c);
+    // Respect crisp horizontal flings even when the finger stops slightly before midpoint.
+    if (best == _to && vx.abs() > 380) {
+      best = (_to + (vx > 0 ? 1 : -1)).clamp(0, widget.count - 1);
+    }
     _fromLeft = _dragL!;
     _fromDrag = true;
     setState(() => _dragL = null);
@@ -198,9 +207,16 @@ class _LensRowState extends State<LensRow> with SingleTickerProviderStateMixin {
       widget.onSelect(best);
     } else {
       _from = _to;
-      _a.forward(from: 0);
+      if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+        _a.value = 1;
+      } else {
+        _a.forward(from: 0);
+      }
     }
-    Future.delayed(const Duration(milliseconds: 400), () => _fromDrag = false);
+    _dragTimer?.cancel();
+    _dragTimer = Timer(const Duration(milliseconds: 400), () {
+      if (mounted) _fromDrag = false;
+    });
   }
 }
 
@@ -212,7 +228,7 @@ class HskLens extends StatelessWidget {
   const HskLens({super.key, required this.lc, this.radius = 20});
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
     return CustomPaint(painter: _HskLensPainter(th.p, lc, th.rc, radius, th.low));
   }
 }
@@ -235,9 +251,13 @@ class _HskLensPainter extends CustomPainter {
         BoxShadow(color: rc.withValues(alpha: .30), blurRadius: 14, spreadRadius: -4),
       ], radius).paint(c, s);
     }
-    final path = Path()..addRRect(rr.deflate(.5));
+    final innerRr = rr.deflate(.5);
+    if (dark) {
+      c.drawRRect(innerRr, Paint()..color = Colors.black.withValues(alpha: .28));
+    }
+    final path = Path()..addRRect(innerRr);
     // clear liquid glass with a breath of the level's colour
-    paintGlass(c, path, r, p, GK.lens, tint: lc.withValues(alpha: dark ? .10 : .12), low: low, rr: rr.deflate(.5));
+    paintGlass(c, path, r, p, GK.lens, tint: lc.withValues(alpha: dark ? .10 : .12), low: low, rr: innerRr);
     // the realm's qi from below
     c.save();
     c.clipRRect(rr);
@@ -250,7 +270,6 @@ class _HskLensPainter extends CustomPainter {
         ], [0, .7]),
     );
     c.restore();
-    // the rim through the five elements (conic, from 210°)
     // the five elements as a faint coloured ring just inside the clear rim
     final el = [for (final e in [p.elWood, p.elFire, p.elEarth, p.elMetal, p.elWater, p.elWood]) e.withValues(alpha: .6)];
     c.drawRRect(
@@ -261,9 +280,9 @@ class _HskLensPainter extends CustomPainter {
         ..shader = ui.Gradient.sweep(r.center, el, const [0, .2, .4, .6, .8, 1], TileMode.clamp, 0, math.pi * 2, Matrix4.rotationZ(math.pi * (210 - 90) / 180).storage)
         ..color = Colors.white.withValues(alpha: .95),
     );
-    // a thin gold line on top
+    // a thin gold line on top (y=0 so parent clips never trim it)
     if (!low) {
-      final gl = Rect.fromLTWH(s.width * .22, -1, s.width * .56, 2);
+      final gl = Rect.fromLTWH(s.width * .22, 0, s.width * .56, 2);
       c.drawRRect(
         RRect.fromRectAndRadius(gl, const Radius.circular(2)),
         Paint()
@@ -286,7 +305,7 @@ class TabLens extends StatelessWidget {
   const TabLens({super.key, required this.lc});
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
     return CustomPaint(painter: _TabLensPainter(th.p, lc, th.low));
   }
 }
@@ -340,7 +359,7 @@ class LensPill extends StatelessWidget {
   const LensPill({super.key, this.radius = 11, this.tint});
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
     return CustomPaint(painter: _PillPainter(th.p, radius, tint, th.low));
   }
 }
@@ -354,13 +373,13 @@ class _PillPainter extends CustomPainter {
   @override
   void paint(Canvas c, Size s) {
     final r = Offset.zero & s;
-    final path = Path()..addRRect(RRect.fromRectAndRadius(r.deflate(.5), Radius.circular(radius)));
+    final rr = RRect.fromRectAndRadius(r.deflate(.5), Radius.circular(radius));
+    final path = Path()..addRRect(rr);
     if (!low) {
       OuterShadow([BoxShadow(color: Color.fromRGBO(0, 0, 0, p.dark ? .35 : .12), offset: const Offset(0, 3), blurRadius: 10, spreadRadius: -3)], radius)
           .paint(c, s);
     }
     // a little more body than the tab lens: the chosen label must read at once
-    final rr = RRect.fromRectAndRadius(r.deflate(.5), Radius.circular(radius));
     c.drawRRect(rr, Paint()..color = Colors.white.withValues(alpha: p.dark ? .10 : .62));
     paintGlass(c, path, r, p, GK.lens, tint: tint, low: low, rr: rr);
   }

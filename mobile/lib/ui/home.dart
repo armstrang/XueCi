@@ -221,12 +221,15 @@ class StudyRow extends StatelessWidget {
                 height: tight ? 46 : 58,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(pc, style: F.s(tight ? 15 : 17, w: FontWeight.w800, c: th.p.fg, feat: F.tab, h: 1.1)),
-                      Text('HSK ${app.level}', style: F.s(10.5, w: FontWeight.w700, c: th.p.soft, h: 1.1)),
-                    ],
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(pc, style: F.s(tight ? 15 : 17, w: FontWeight.w800, c: th.p.fg, feat: F.tab, h: 1.1)),
+                        Text('HSK ${app.level}', style: F.s(10.5, w: FontWeight.w700, c: th.p.soft, h: 1.1)),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -295,28 +298,28 @@ class HomeHeader extends StatelessWidget {
             label: 'XueCi Mandarin',
             child: MarkSlot(
               child: Padding(
-              padding: const EdgeInsets.only(left: 4),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text.rich(
-                    key: markKey,
-                    TextSpan(
-                      children: [
-                        const TextSpan(text: 'Xue'),
-                        TextSpan(text: 'Ci', style: TextStyle(color: th.acc)),
-                      ],
+                padding: const EdgeInsets.only(left: 4),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text.rich(
+                      key: markKey,
+                      TextSpan(
+                        children: [
+                          const TextSpan(text: 'Xue'),
+                          TextSpan(text: 'Ci', style: TextStyle(color: th.acc)),
+                        ],
+                      ),
+                      style: F.s(22, w: FontWeight.w800, c: p.fg, ls: -.9, h: 1),
                     ),
-                    style: F.s(22, w: FontWeight.w800, c: p.fg, ls: -.9, h: 1),
-                  ),
-                  if (th.fs < 1.15) ...[
-                    const SizedBox(height: 3),
-                    Text('MANDARIN', key: markSubKey, style: F.s(8, w: FontWeight.w800, c: p.soft, ls: 2.9, h: 1)),
+                    if (th.fs < 1.15) ...[
+                      const SizedBox(height: 3),
+                      Text('MANDARIN', key: markSubKey, style: F.s(8, w: FontWeight.w800, c: p.soft, ls: 2.9, h: 1)),
+                    ],
                   ],
-                ],
+                ),
               ),
-            ),
             ),
           ),
           // HSK | BCT: the study path (BCT has its own screen)
@@ -324,7 +327,7 @@ class HomeHeader extends StatelessWidget {
             child: Center(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 6),
-                child: FittedBox(fit: BoxFit.scaleDown, child: StudyPick(bct: app.bctMode)),
+                child: Rise(0, child: FittedBox(fit: BoxFit.scaleDown, child: StudyPick(bct: app.bctMode))),
               ),
             ),
           ),
@@ -504,7 +507,7 @@ class RealmRow extends StatelessWidget {
     if (r == 0) {
       note = Text(t.rLine0, maxLines: 2, overflow: TextOverflow.ellipsis, style: F.s(13.5, c: p.soft, h: 1.35));
     } else if (unst) {
-      note = Text(t.unstT, maxLines: 2, overflow: TextOverflow.ellipsis, style: F.s(13.5, w: FontWeight.w800, c: p.sRed, h: 1.35));
+      note = Text(t.unstT, maxLines: 2, overflow: TextOverflow.ellipsis, style: F.s(13.5, w: FontWeight.w800, c: p.bad, h: 1.35));
     } else if (open) {
       note = Text(t.stOpen, maxLines: 2, overflow: TextOverflow.ellipsis, style: F.s(13.5, w: FontWeight.w800, c: p.gold, h: 1.35));
     }
@@ -551,7 +554,7 @@ class RealmRow extends StatelessWidget {
             ),
           ],
         ),
-        const Positioned(top: 0, right: 0, child: _RingQ(small: false)),
+        const Positioned(top: -7, right: -7, child: _RingQ(small: false)),
       ],
     );
   }
@@ -637,7 +640,8 @@ class _OrbState extends State<_Orb> with SingleTickerProviderStateMixin {
     final open = lm.btOpen() && lm.canTest();
     final unst = !app.memo('stability', lm.stability).ok;
     final st = app.realmStage(r);
-    if (open && !th.low && !MediaQuery.of(context).disableAnimations) {
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (open && !th.low && !reduce && qiOn) {
       if (!_glow.isAnimating) _glow.repeat(reverse: true);
     } else {
       _glow.stop();
@@ -651,32 +655,36 @@ class _OrbState extends State<_Orb> with SingleTickerProviderStateMixin {
           onTap: () => app.openRealm?.call(context),
           scale: .96,
           label: label,
-          child: AnimatedBuilder(
-            animation: _glow,
-            builder: (c, child) => DecoratedBox(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                boxShadow: sh(
-                  open
-                      ? [
-                          BoxShadow(
-                            color: p.gold.withValues(alpha: th.low ? .55 : .45 * _glow.value),
-                            blurRadius: th.low ? 0 : 34 * _glow.value,
-                            spreadRadius: th.low ? 3 : 6 * _glow.value,
-                          ),
-                        ]
-                      : null,
+          child: RepaintBoundary(
+            child: AnimatedBuilder(
+              animation: _glow,
+              builder: (c, child) => DecoratedBox(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  boxShadow: sh(
+                    open
+                        ? [
+                            BoxShadow(
+                              color: p.gold.withValues(alpha: th.low ? .55 : .45 * _glow.value),
+                              blurRadius: th.low ? 0 : 34 * _glow.value,
+                              spreadRadius: th.low ? 3 : 6 * _glow.value,
+                            ),
+                          ]
+                        : null,
+                  ),
                 ),
+                child: child,
               ),
-              child: child,
-            ),
-            // the ring fills up when Home appears and glides to a new value (only the orb redraws)
-            child: RepaintBoundary(
-              child: TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0, end: pct / 100),
-                duration: MediaQuery.of(context).disableAnimations ? Duration.zero : const Duration(milliseconds: 650),
-                curve: Curves.easeOutCubic,
-                builder: (c, v, child) => CustomPaint(painter: _OrbRing(p, lc, v, unst, ob), child: child),
+              // the ring fills up after splash ends and glides to a new value (only the orb redraws)
+              child: ValueListenableBuilder<bool>(
+                valueListenable: splashPlaying,
+                builder: (c, playing, child) => TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: playing ? 0.0 : pct / 100),
+                  duration: playing ? Duration.zero : motion(c, 650),
+                  curve: Curves.easeOutCubic,
+                  builder: (c, v, child) => CustomPaint(painter: _OrbRing(p, lc, v, unst, ob), child: child),
+                  child: child,
+                ),
                 child: Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -780,19 +788,25 @@ class _RingQ extends StatelessWidget {
   const _RingQ({required this.small});
   @override
   Widget build(BuildContext context) {
-    final p = Th.pal(context);
+    final p = Th.themePal(context);
     final s = small ? 26.0 : 30.0;
     return Press(
       onTap: () => app.openInfo?.call(context, 'realm'),
       scale: 1.08,
       label: app.t.realmQ,
-      child: Glass(
-        frost: true,
-        radius: s / 2,
-        width: s,
-        height: s,
+      child: SizedBox(
+        width: 44,
+        height: 44,
         child: Center(
-          child: Text('?', textScaler: TextScaler.noScaling, style: F.s(13, w: FontWeight.w800, c: p.soft, h: 1)),
+          child: Glass(
+            radius: s / 2,
+            width: s,
+            height: s,
+            shadow: const [],
+            child: Center(
+              child: Text('?', textScaler: TextScaler.noScaling, style: F.s(13, w: FontWeight.w800, c: p.soft, h: 1)),
+            ),
+          ),
         ),
       ),
     );
@@ -1045,25 +1059,25 @@ class _NbOpt extends StatelessWidget {
         if (!pri) Text('›', style: F.s(18, c: p.soft)),
       ],
     );
+    final nbDrop = th.low
+        ? null
+        : sh([BoxShadow(color: th.acc.withValues(alpha: .38), offset: const Offset(0, 10), blurRadius: 24, spreadRadius: -10)]);
+    final priGlass = Glass(
+      inner: true,
+      radius: 22,
+      shadow: const [],
+      color: tintFill(th, th.acc),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 40), child: child),
+    );
     return Press(
       onTap: onTap,
       scale: .98,
       label: '$title. $sub',
       child: pri
-          ? CustomPaint(
-              painter: OuterShadow(
-                th.low ? const [] : [BoxShadow(color: th.acc.withValues(alpha: .38), offset: const Offset(0, 10), blurRadius: 24, spreadRadius: -10)],
-                22,
-              ),
-              child: Glass(
-                inner: true,
-                radius: 22,
-                shadow: const [],
-                color: tintFill(Th.of(context), th.acc),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 40), child: child),
-              ),
-            )
+          ? (nbDrop != null && nbDrop.isNotEmpty
+                ? CustomPaint(painter: OuterShadow(nbDrop, 22), child: priGlass)
+                : priGlass)
           : Glass(
               solid: true,
               radius: 22,

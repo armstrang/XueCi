@@ -99,11 +99,14 @@ String tName(String q) => switch (q) {
   return (py: py, tr: tr);
 }
 
+final _pyOptAposRe = RegExp(r'^[aeoāáǎàēéěèōóǒò]', caseSensitive: false);
+final _endPunctRe = RegExp(r'[。！？!?.]+$');
+
 /// pinyin syllables written as one word (an apostrophe before a, e, o)
 String pyOpt(List<String> a) {
   final b = StringBuffer();
   for (var i = 0; i < a.length; i++) {
-    if (i > 0 && RegExp(r'^[aeoāáǎàēéěèōóǒò]', caseSensitive: false).hasMatch(a[i])) b.write("'");
+    if (i > 0 && _pyOptAposRe.hasMatch(a[i])) b.write("'");
     b.write(a[i]);
   }
   return b.toString();
@@ -204,7 +207,7 @@ class _RunScreenState extends State<RunScreen> {
               if (!(m != null && it == null)) _RunHead(r, barOnly: trail),
               // the next card or question comes in alone (the old one leaves at once): one glass card drawn, not two
               AnimatedSwitcher(
-                duration: MediaQuery.of(context).disableAnimations ? Duration.zero : const Duration(milliseconds: 220),
+                duration: motion(context, 220),
                 reverseDuration: Duration.zero,
                 layoutBuilder: (cur, prev) => cur ?? const SizedBox.shrink(),
                 switchInCurve: Curves.easeOutCubic,
@@ -212,7 +215,7 @@ class _RunScreenState extends State<RunScreen> {
                   opacity: a,
                   child: SlideTransition(position: Tween(begin: const Offset(0, .015), end: Offset.zero).animate(a), child: w),
                 ),
-                child: RepaintBoundary(key: ValueKey('${r.hashCode}:${r.i}:${r.brk != null}:${it?.st}'), child: body),
+                child: RepaintBoundary(key: ValueKey('${r.hashCode}:${r.i}:${r.brk != null}'), child: body),
               ),
             ],
           ),
@@ -534,16 +537,15 @@ class _CardView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         AnimatedContainer(
-          duration: const Duration(milliseconds: 260),
+          duration: motion(context, 260),
           curve: Curves.easeOutCubic,
           height: h,
-          child: it.st == 'front'
-              ? _Swipe(
-                  onLeft: () => app.runner.cardDont(it),
-                  onRight: () => app.runner.cardKnow(it),
-                  child: _Flip(on: back, front: front, back: backFace),
-                )
-              : _Flip(on: back, front: front, back: backFace),
+          child: CardSwipe(
+            enabled: it.st == 'front',
+            onLeft: () => app.runner.cardDont(it),
+            onRight: () => app.runner.cardKnow(it),
+            child: CardFlip(on: back, front: front, back: backFace),
+          ),
         ),
         const SizedBox(height: 12),
         _cardAct(context),
@@ -665,17 +667,30 @@ class _Face extends StatelessWidget {
 
 /// the card follows the finger sideways and tilts a little: let go far or fast to the right = I know it, to the left
 /// = don't know (a tint and a word show which); otherwise it springs back
-class _Swipe extends StatefulWidget {
+class CardSwipe extends StatefulWidget {
   final Widget child;
   final VoidCallback onLeft, onRight;
-  const _Swipe({required this.child, required this.onLeft, required this.onRight});
+  final bool enabled;
+  const CardSwipe({super.key, required this.child, required this.onLeft, required this.onRight, this.enabled = true});
   @override
-  State<_Swipe> createState() => _SwipeState();
+  State<CardSwipe> createState() => _CardSwipeState();
 }
 
-class _SwipeState extends State<_Swipe> with SingleTickerProviderStateMixin {
-  late final AnimationController _a = AnimationController.unbounded(vsync: this)..addListener(() => setState(() {}));
+class _CardSwipeState extends State<CardSwipe> with SingleTickerProviderStateMixin {
+  late final AnimationController _a = AnimationController.unbounded(vsync: this);
   bool _gone = false, _buzzed = false;
+
+  @override
+  void didUpdateWidget(CardSwipe oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.enabled && !oldWidget.enabled) {
+      _gone = false;
+      _buzzed = false;
+      _a.value = 0;
+    } else if (!widget.enabled && oldWidget.enabled && _a.value != 0) {
+      _a.value = 0;
+    }
+  }
 
   @override
   void dispose() {
@@ -684,81 +699,100 @@ class _SwipeState extends State<_Swipe> with SingleTickerProviderStateMixin {
   }
 
   void _end(double v, double w) {
-    if (_gone) return;
+    if (_gone || !widget.enabled) return;
     final x = _a.value;
-    final go = x.abs() > w * .28 || (v.abs() > 900 && v.sign == x.sign && x.abs() > 20);
+    final go = x.abs() > w * .26 || (v.abs() > 650 && (v.sign == x.sign || x.abs() < 12));
+    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     if (!go) {
-      _a.animateWith(SpringSimulation(const SpringDescription(mass: 1, stiffness: 380, damping: 26), x, 0, v));
+      if (still) {
+        _a.value = 0;
+      } else {
+        _a.animateWith(SpringSimulation(const SpringDescription(mass: 1, stiffness: 380, damping: 26), x, 0, v));
+      }
       return;
     }
     _gone = true;
     HapticFeedback.mediumImpact();
-    final right = x > 0;
-    _a.animateTo(right ? w * 1.3 : -w * 1.3, duration: const Duration(milliseconds: 200), curve: Curves.easeIn).then((_) {
+    final right = x != 0 ? x > 0 : v > 0;
+    if (still) {
+      _a.value = 0;
+      right ? widget.onRight() : widget.onLeft();
+      return;
+    }
+    _a.animateTo(right ? w * 1.25 : -w * 1.25, duration: const Duration(milliseconds: 190), curve: Curves.easeIn).then((_) {
       if (!mounted) return;
+      _a.value = 0;
+      _gone = false;
       right ? widget.onRight() : widget.onLeft();
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
-    final p = th.p;
+    final p = Th.themePal(context);
     final t = app.t;
     return LayoutBuilder(
       builder: (c, bc) {
-        final w = bc.maxWidth;
-        final x = _a.value;
-        final k = (x.abs() / (w * .28)).clamp(0.0, 1.0);
-        final right = x > 0;
-        if (k >= 1 && !_buzzed) {
-          _buzzed = true;
-          HapticFeedback.selectionClick();
-        } else if (k < 1) {
-          _buzzed = false;
-        }
+        final w = math.max(1.0, bc.maxWidth);
         return GestureDetector(
-          onHorizontalDragUpdate: _gone ? null : (d) => _a.value += d.delta.dx,
-          onHorizontalDragEnd: _gone ? null : (d) => _end(d.velocity.pixelsPerSecond.dx, w),
-          onHorizontalDragCancel: () => _end(0, w),
-          child: Transform(
-            alignment: Alignment.bottomCenter,
-            transform: Matrix4.identity()
-              ..translateByDouble(x, 0, 0, 1)
-              ..rotateZ(x / w * .14),
-            child: Stack(
-              children: [
-                Positioned.fill(child: widget.child),
-                if (k > 0)
-                  Positioned.fill(
-                    child: IgnorePointer(
-                      child: Opacity(
-                        opacity: k,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(32),
-                            color: (right ? p.good : p.bad).withValues(alpha: .14),
-                            border: Border.all(color: (right ? p.good : p.bad).withValues(alpha: .7), width: 2),
-                          ),
-                          child: Align(
-                            alignment: right ? const Alignment(-.8, -.85) : const Alignment(.8, -.85),
-                            child: Transform.rotate(
-                              angle: right ? -.2 : .2,
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          onHorizontalDragUpdate: (!widget.enabled || _gone) ? null : (d) => _a.value += d.delta.dx,
+          onHorizontalDragEnd: (!widget.enabled || _gone) ? null : (d) => _end(d.velocity.pixelsPerSecond.dx, w),
+          onHorizontalDragCancel: (!widget.enabled || _gone) ? null : () => _end(0, w),
+          child: RepaintBoundary(
+            child: AnimatedBuilder(
+              animation: _a,
+              child: widget.child,
+              builder: (c, card) {
+                final x = _a.value;
+                final k = (x.abs() / (w * .26)).clamp(0.0, 1.0);
+                final right = x > 0;
+                if (k >= 1 && !_buzzed) {
+                  _buzzed = true;
+                  HapticFeedback.selectionClick();
+                } else if (k < 1) {
+                  _buzzed = false;
+                }
+                return Transform(
+                  alignment: Alignment.bottomCenter,
+                  transform: Matrix4.identity()
+                    ..translateByDouble(x, 0, 0, 1)
+                    ..rotateZ(x / w * .12),
+                  child: Stack(
+                    children: [
+                      Positioned.fill(child: card!),
+                      if (k > 0)
+                        Positioned.fill(
+                          child: IgnorePointer(
+                            child: Opacity(
+                              opacity: k,
+                              child: DecoratedBox(
                                 decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(color: right ? p.good : p.bad, width: 2.5),
+                                  borderRadius: BorderRadius.circular(32),
+                                  color: (right ? p.good : p.bad).withValues(alpha: .14),
+                                  border: Border.all(color: (right ? p.good : p.bad).withValues(alpha: .7), width: 2),
                                 ),
-                                child: Text(right ? t.fcKnow : t.fcDont, style: F.s(18, w: FontWeight.w900, c: right ? p.good : p.bad)),
+                                child: Align(
+                                  alignment: right ? const Alignment(-.8, -.85) : const Alignment(.8, -.85),
+                                  child: Transform.rotate(
+                                    angle: right ? -.2 : .2,
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(12),
+                                        border: Border.all(color: right ? p.good : p.bad, width: 2.5),
+                                      ),
+                                      child: Text(right ? t.fcKnow : t.fcDont, style: F.s(18, w: FontWeight.w900, c: right ? p.good : p.bad)),
+                                    ),
+                                  ),
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    ),
+                    ],
                   ),
-              ],
+                );
+              },
             ),
           ),
         );
@@ -767,31 +801,32 @@ class _SwipeState extends State<_Swipe> with SingleTickerProviderStateMixin {
   }
 }
 
-/// the card turns over (a 3D turn around the vertical axis, .5 s)
-class _Flip extends StatelessWidget {
+/// the card turns over (a crisp 3D turn around the vertical axis, 280 ms)
+class CardFlip extends StatelessWidget {
   final bool on;
   final Widget front, back;
-  const _Flip({required this.on, required this.front, required this.back});
+  const CardFlip({super.key, required this.on, required this.front, required this.back});
   @override
   Widget build(BuildContext context) {
-    final reduce = MediaQuery.of(context).disableAnimations;
-    return TweenAnimationBuilder<double>(
-      tween: Tween(end: on ? 1 : 0),
-      duration: Duration(milliseconds: reduce ? 0 : 500),
-      curve: const Cubic(.2, .7, .2, 1),
-      builder: (c, v, _) {
-        final showBack = v > .5;
-        final a = v * math.pi;
-        return Transform(
-          alignment: Alignment.center,
-          transform: Matrix4.identity()
-            ..setEntry(3, 2, 1 / 1400)
-            ..rotateY(a),
-          child: showBack
-              ? Transform(alignment: Alignment.center, transform: Matrix4.rotationY(math.pi), child: back)
-              : front,
-        );
-      },
+    return RepaintBoundary(
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(end: on ? 1 : 0),
+        duration: motion(context, 280),
+        curve: Curves.easeOutCubic,
+        builder: (c, v, _) {
+          final showBack = v > .5;
+          final a = v * math.pi;
+          return Transform(
+            alignment: Alignment.center,
+            transform: Matrix4.identity()
+              ..setEntry(3, 2, 1 / 1400)
+              ..rotateY(a),
+            child: showBack
+                ? Transform(alignment: Alignment.center, transform: Matrix4.rotationY(math.pi), child: back)
+                : front,
+          );
+        },
+      ),
     );
   }
 }
@@ -809,7 +844,7 @@ class _BigBtn extends StatelessWidget {
     label: label,
     child: Builder(
       builder: (c) {
-        final th = Th.of(c);
+        final th = Th.themeOf(c);
         final tinted = color != th.p.cardC;
         final text = Text(label, textAlign: TextAlign.center, style: F.s(17, w: FontWeight.w800, c: tinted && th.p.dark ? th.p.fg : fg));
         const pad = EdgeInsets.symmetric(vertical: 17, horizontal: 10);
@@ -820,7 +855,7 @@ class _BigBtn extends StatelessWidget {
         // the coloured one: tinted liquid glass (as MainBtn)
         return CustomPaint(
           painter: OuterShadow(
-            th.low ? const [] : [BoxShadow(color: color.withValues(alpha: .36), offset: const Offset(0, 10), blurRadius: 24, spreadRadius: -10)],
+            th.low ? const [] : (sh([BoxShadow(color: color.withValues(alpha: .36), offset: const Offset(0, 10), blurRadius: 24, spreadRadius: -10)]) ?? const []),
             28,
           ),
           child: Glass(
@@ -828,7 +863,7 @@ class _BigBtn extends StatelessWidget {
             radius: 28,
             padding: pad,
             shadow: const [],
-            color: tintFill(Th.of(context), color),
+            color: tintFill(th, color),
             child: Center(heightFactor: 1, child: text),
           ),
         );
@@ -889,7 +924,7 @@ class _OptBtnState extends State<OptBtn> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
+    final th = Th.themeOf(context);
     final p = th.p;
     final state = widget.state;
     final Color? fill = state == true
@@ -944,28 +979,34 @@ class _OptBtnState extends State<OptBtn> with SingleTickerProviderStateMixin {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(r),
-                  border: Border.all(color: border, width: 1.5),
+                  border: Border.all(color: border, width: 1.5, strokeAlign: BorderSide.strokeAlignInside),
                 ),
               ),
             ),
           ),
       ],
     );
-    return Press(
-      onTap: widget.onTap,
-      scale: .97,
-      child: RepaintBoundary(
-        child: AnimatedBuilder(
-          animation: _a,
-          child: body,
-          builder: (c, child) {
-            final t = _a.value;
-            if (t == 0 || t == 1 || widget.state == null) return child!;
-            if (widget.state == true) {
-              return Transform.scale(scale: 1 + .035 * math.sin(t * math.pi), child: child);
-            }
-            return Transform.translate(offset: Offset(7 * math.sin(t * math.pi * 3) * (1 - t), 0), child: child);
-          },
+    final judgedHint = state == null ? null : (state ? app.t.ok : app.t.ng);
+    return Semantics(
+      liveRegion: widget.picked && state != null,
+      hint: judgedHint,
+      child: Press(
+        onTap: widget.onTap,
+        scale: .97,
+        selected: widget.selected,
+        child: RepaintBoundary(
+          child: AnimatedBuilder(
+            animation: _a,
+            child: body,
+            builder: (c, child) {
+              final t = _a.value;
+              if (t == 0 || t == 1 || widget.state == null) return child!;
+              if (widget.state == true) {
+                return Transform.scale(scale: 1 + .035 * math.sin(t * math.pi), child: child);
+              }
+              return Transform.translate(offset: Offset(7 * math.sin(t * math.pi * 3) * (1 - t), 0), child: child);
+            },
+          ),
         ),
       ),
     );
@@ -1335,7 +1376,7 @@ Widget qPrompt(BuildContext context, Item it, {String aid = 'practice'}) {
   );
   Widget rest() {
     final m = app.m(d).split(';').skip(1).map((x) => x.trim()).where((x) => x.isNotEmpty).join('; ');
-    return m.isEmpty ? const SizedBox.shrink() : Text(m, textAlign: TextAlign.center, style: F.s(12.5, c: p.soft, style: FontStyle.italic));
+    return m.isEmpty ? const SizedBox.shrink() : Text(m, textAlign: TextAlign.center, style: F.s(12.5, c: p.soft, style: app.lang == 'th' ? FontStyle.normal : FontStyle.italic));
   }
 
   Widget m1() => Text(app.m1(d), textAlign: TextAlign.center, style: F.s(22, w: FontWeight.w800, c: p.fg));
@@ -1378,7 +1419,7 @@ Widget qPrompt(BuildContext context, Item it, {String aid = 'practice'}) {
       c.addAll([
         lead(t.qTone),
         Center(child: Text(d.h, style: F.s(big, w: FontWeight.w900, family: F.hz, c: p.fg, h: 1.1), locale: const Locale('zh', 'CN'))),
-        Text(app.m1(d), textAlign: TextAlign.center, style: F.s(12.5, c: p.soft, style: FontStyle.italic)),
+        Text(app.m1(d), textAlign: TextAlign.center, style: F.s(12.5, c: p.soft, style: app.lang == 'th' ? FontStyle.normal : FontStyle.italic)),
       ]);
     case 'l':
       c.addAll([lead(t.qListen), Center(child: aid == 'mock' ? _Play(it, d.h) : Spk(d.h, size: 76))]);
@@ -1420,16 +1461,50 @@ class _Play extends StatefulWidget {
 }
 
 class _PlayState extends State<_Play> {
+  String? _uttId;
+  bool _speaking = false;
+  Timer? _auto;
+
   @override
   void initState() {
     super.initState();
+    app.activeTts.addListener(_onTts);
     final it = widget.it;
     if (it.plays == 0 && app.ttsOK) {
-      it.plays = 1;
-      Timer(const Duration(milliseconds: 300), () {
-        if (mounted && !it.done) speak(widget.text);
+      _auto = Timer(const Duration(milliseconds: 300), () {
+        if (mounted && !it.done && it.plays == 0 && app.ttsOK) _play();
       });
     }
+  }
+
+  void _onTts() {
+    if (!mounted) return;
+    final active = _uttId != null && app.activeTts.value == _uttId;
+    if (_speaking && !active) {
+      setState(() {
+        _speaking = false;
+        _uttId = null;
+      });
+    }
+  }
+
+  void _play() {
+    final it = widget.it;
+    if (_speaking || it.plays >= 2 || it.done || !app.ttsOK) return;
+    final id = 'mock_${it.hashCode}_${it.plays + 1}';
+    setState(() {
+      it.plays++;
+      _uttId = id;
+      _speaking = true;
+    });
+    speak(widget.text, id: id);
+  }
+
+  @override
+  void dispose() {
+    _auto?.cancel();
+    app.activeTts.removeListener(_onTts);
+    super.dispose();
   }
 
   @override
@@ -1439,27 +1514,26 @@ class _PlayState extends State<_Play> {
     final t = app.t;
     final it = widget.it;
     final left = math.max(0, 2 - it.plays);
-    final on = left > 0 && !it.done && app.ttsOK;
+    final on = left > 0 && !it.done && app.ttsOK && !_speaking;
+    final lbl = !app.ttsOK ? t.ttsNo : (left > 0 ? t.playN(left) : t.playDone);
     return Column(
       children: [
         Press(
-          onTap: on
-              ? () {
-                  setState(() => it.plays++);
-                  speak(widget.text);
-                }
-              : null,
+          onTap: on ? _play : null,
           scale: .9,
-          label: on ? t.playN(left) : t.playDone,
+          label: lbl,
           child: Container(
             width: 76,
             height: 76,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: th.acc.withValues(alpha: on ? .15 : .07)),
-            child: Center(child: Icon2(I.speaker, size: 36, color: on ? th.acc : p.mute)),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: th.acc.withValues(alpha: _speaking ? .26 : (on ? .15 : .07)),
+            ),
+            child: Center(child: Icon2(I.speaker, size: 36, color: (on || _speaking) ? th.acc : p.mute)),
           ),
         ),
         const SizedBox(height: 6),
-        Text(on ? t.playN(left) : t.playDone, style: F.s(12.5, w: FontWeight.w700, c: on ? p.soft : p.mute)),
+        Text(lbl, textAlign: TextAlign.center, style: F.s(12.5, w: FontWeight.w700, c: (on || _speaking) ? p.soft : p.mute)),
       ],
     );
   }
@@ -1485,7 +1559,7 @@ class _OrderState extends State<OrderPad> {
     final t = app.t;
     final it = widget.it;
     final parts = it.parts ?? const <String>[];
-    final end = RegExp(r'[。！？!?.]+$').firstMatch(it.d.z.trim())?.group(0) ?? '';
+    final end = _endPunctRe.firstMatch(it.d.z.trim())?.group(0) ?? '';
     final hz = F.s(19, w: FontWeight.w800, family: F.zh, c: p.fg);
     Widget piece(String s, VoidCallback? onTap, {bool placed = false}) => Press(
       onTap: onTap,
@@ -1764,7 +1838,7 @@ class _BreakViewState extends State<_BreakView> with SingleTickerProviderStateMi
       _b.stop();
     }
     final why = f['k'] == 'acc' ? t.brAcc(f['a'], f['b']) : (f['k'] == 'slow' ? t.brSlow : t.brTime(f['m']));
-    final cue = b.t0 != null && ((nowMs() - b.t0!) ~/ 4000).isOdd ? t.brOut : t.brIn;
+    final still = MediaQuery.of(context).disableAnimations;
     return Glass(
       solid: true,
       radius: 30,
@@ -1779,27 +1853,36 @@ class _BreakViewState extends State<_BreakView> with SingleTickerProviderStateMi
           ),
           if (b.end != null) ...[
             if (!done)
-              Center(
+              RepaintBoundary(
                 child: AnimatedBuilder(
                   animation: _b,
                   builder: (c, _) {
-                    final v = _b.value < .5 ? Curves.easeInOut.transform(_b.value * 2) : Curves.easeInOut.transform(2 - _b.value * 2);
-                    return Transform.scale(
-                      scale: .62 + .38 * v,
-                      child: Container(
-                        width: 120,
-                        height: 120,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: RadialGradient(colors: [p.elWater.withValues(alpha: .42), p.elWater.withValues(alpha: .08)], stops: const [0, .72]),
+                    final inhale = still ? true : _b.value < .5;
+                    final v = inhale ? Curves.easeInOut.transform(_b.value * 2) : Curves.easeInOut.transform(2 - _b.value * 2);
+                    return Column(
+                      children: [
+                        Center(
+                          child: Transform.scale(
+                            scale: still ? .82 : .62 + .38 * v,
+                            child: Container(
+                              width: 120,
+                              height: 120,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                gradient: RadialGradient(colors: [p.elWater.withValues(alpha: .42), p.elWater.withValues(alpha: .08)], stops: const [0, .72]),
+                              ),
+                            ),
+                          ),
                         ),
-                      ),
+                        Text(_mmss(left), textAlign: TextAlign.center, style: F.s(24, w: FontWeight.w800, c: p.fg, feat: F.tab)),
+                        Text(inhale ? t.brIn : t.brOut, textAlign: TextAlign.center, style: F.s(13.5, w: FontWeight.w700, c: p.soft)),
+                      ],
                     );
                   },
                 ),
-              ),
-            Text(_mmss(left), textAlign: TextAlign.center, style: F.s(24, w: FontWeight.w800, c: p.fg, feat: F.tab)),
-            if (!done) Text(cue, textAlign: TextAlign.center, style: F.s(13.5, w: FontWeight.w700, c: p.soft)),
+              )
+            else
+              Text(_mmss(left), textAlign: TextAlign.center, style: F.s(24, w: FontWeight.w800, c: p.fg, feat: F.tab)),
             if (!done) _Note(t.brHow),
           ] else ...[
             _Note(why),
@@ -1861,20 +1944,26 @@ class _MockPick extends StatelessWidget {
 
     Widget lvl(int l) {
       final on = l == now;
-      return Press(
-        onTap: () => pick(() => app.setLevel(l)),
-        label: 'HSK $l${on ? ', ${t.mkPickNow}' : ''}',
-        selected: on,
-        child: Tile(
-          radius: 22,
-          color: on ? th.acc.withValues(alpha: .14) : null,
-          padding: const EdgeInsets.symmetric(vertical: 20),
-          child: Column(
-            children: [
-              Text('HSK', style: F.s(12.5, w: FontWeight.w800, c: on ? th.acc : p.mute, ls: 1)),
-              Text('$l', style: F.s(34, w: FontWeight.w900, c: on ? th.acc : p.fg, feat: F.tab)),
-              Text(on ? t.mkPickNow : ' ', style: F.s(11.5, w: FontWeight.w700, c: th.acc)),
-            ],
+      return Expanded(
+        child: Press(
+          onTap: () => pick(() => app.setLevel(l)),
+          label: 'HSK $l${on ? ', ${t.mkPickNow}' : ''}',
+          selected: on,
+          child: Tile(
+            radius: 22,
+            color: on ? th.acc.withValues(alpha: .14) : null,
+            padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 6),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text('HSK', style: F.s(12.5, w: FontWeight.w800, c: on ? th.acc : p.mute, ls: 1)),
+                Text('$l', style: F.s(34, w: FontWeight.w900, c: on ? th.acc : p.fg, feat: F.tab)),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(on ? t.mkPickNow : ' ', maxLines: 1, style: F.s(11.5, w: FontWeight.w700, c: th.acc)),
+                ),
+              ],
+            ),
           ),
         ),
       );
@@ -1900,17 +1989,21 @@ class _MockPick extends StatelessWidget {
                 Text(t.mkPickHskD, style: F.s(14, c: p.soft, h: 1.4)),
               ],
               const SizedBox(height: 18),
-              if (!bct)
-                GridView.count(
-                  crossAxisCount: 3,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 10,
-                  childAspectRatio: .86,
-                  children: [for (var l = 1; l <= 6; l++) lvl(l)],
-                )
-              else ...[
+              if (!bct) ...[
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [lvl(1), const SizedBox(width: 10), lvl(2), const SizedBox(width: 10), lvl(3)],
+                  ),
+                ),
+                const SizedBox(height: 10),
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [lvl(4), const SizedBox(width: 10), lvl(5), const SizedBox(width: 10), lvl(6)],
+                  ),
+                ),
+              ] else ...[
                 if ((app.lm.bct?.of('a').length ?? 0) >= 70)
                   big('A', t.mkPickBctA, () => pick(() {
                     app.mockBook = 'a';
@@ -2180,8 +2273,8 @@ class _MockResult extends StatelessWidget {
             const SizedBox(height: 6),
             Row(
               children: [
-                SizedBox(
-                  width: 120,
+                Flexible(
+                  flex: 3,
                   child: Text.rich(
                     TextSpan(
                       children: [
@@ -2192,8 +2285,13 @@ class _MockResult extends StatelessWidget {
                     style: F.s(13, c: p.fg),
                   ),
                 ),
-                Expanded(child: StackBar([(pp.score / 100, pp.score >= 60 ? p.good : p.bad)], height: 6)),
-                SizedBox(width: 44, child: Text('${pp.score}', textAlign: TextAlign.right, style: F.s(14, w: FontWeight.w800, c: p.fg, feat: F.tab))),
+                const SizedBox(width: 8),
+                Expanded(flex: 4, child: StackBar([(pp.score / 100, pp.score >= 60 ? p.good : p.bad)], height: 6)),
+                const SizedBox(width: 8),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minWidth: 36),
+                  child: Text('${pp.score}', textAlign: TextAlign.right, style: F.s(14, w: FontWeight.w800, c: p.fg, feat: F.tab)),
+                ),
               ],
             ),
             Padding(
@@ -2261,32 +2359,34 @@ class _MockResult extends StatelessWidget {
             ),
           if (h6.isNotEmpty) ...[
             _H4(t.mkHistT),
-            SizedBox(
-              height: 70,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  for (final x in h6)
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            Container(
-                              height: math.max(6, (x[2] as num) / (x[3] as num) * 48).toDouble(),
-                              decoration: BoxDecoration(
-                                color: (x[2] as num) >= (x[3] as num) * .6 ? p.good : p.bad,
-                                borderRadius: BorderRadius.circular(4),
-                              ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                for (final x in h6)
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Container(
+                            height: math.max(6, (x[2] as num) / (x[3] as num) * 48).toDouble(),
+                            decoration: BoxDecoration(
+                              color: (x[2] as num) >= (x[3] as num) * .6 ? p.good : p.bad,
+                              borderRadius: BorderRadius.circular(4),
                             ),
-                            Text('${x[2]}', style: F.s(11, c: p.soft, feat: F.tab)),
-                          ],
-                        ),
+                          ),
+                          const SizedBox(height: 3),
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text('${x[2]}', maxLines: 1, style: F.s(11, c: p.soft, feat: F.tab)),
+                          ),
+                        ],
                       ),
                     ),
-                ],
-              ),
+                  ),
+              ],
             ),
           ],
           _Note(m.m.book.isNotEmpty ? t.mkBctNote : t.mkNote),
@@ -2374,13 +2474,12 @@ class _MockRow extends StatelessWidget {
       't' || 'wo' => ExampleText(d, size: 14),
       _ => Text(app.m1(d), style: F.s(13.5, c: p.fg)),
     };
-    final end = RegExp(r'[。！？!?.]+$');
     final right = switch (q) {
       'm' => app.m1(d),
       't' || 'lt' => app.tr(d),
       'p' => d.p,
       'lj' => shown == d ? t.jdSame : '${t.jdDiff} (${d.h} ≠ ${shown.h})',
-      'wo' => d.z.trim().replaceAll(end, ''),
+      'wo' => d.z.trim().replaceAll(_endPunctRe, ''),
       _ => d.h,
     };
     String mine;

@@ -15,6 +15,8 @@ import 'compensation.dart';
 import 'delivery.dart';
 import 'nlu.dart';
 
+final _daysRe = RegExp(r'^(\d+)_days$');
+
 /// days from "today" (the scenario's day) for each `when` the engine reads
 int? daysOf(String? when, {int today = 1}) {
   if (when == null) return null;
@@ -29,7 +31,7 @@ int? daysOf(String? when, {int today = 1}) {
   }
   final w = week.indexOf(when);
   if (w >= 0) return (w - today + 7) % 7;
-  final m = RegExp(r'^(\d+)_days$').firstMatch(when);
+  final m = _daysRe.firstMatch(when);
   return m == null ? null : int.parse(m[1]!);
 }
 
@@ -139,12 +141,62 @@ class TalkDialog {
     return line;
   }
 
+  static final _practicePolite = RegExp(r'没有问题|没问题|没关系|不用谢|不好意思|不客气');
+  static final _practiceNeg = RegExp(r'不能|没法|不会|不行|不打算|不接受|不同意|没有|无货|还没|尚未|只能考虑|待确认');
+  static final _practiceModelSpace = RegExp(r'([A-Za-zａ-ｚＡ-Ｚ])\s+型');
+  static final _practiceColloquial = RegExp(r'(块钱|块)(?=[，。！？,!?]|$|的|每|一)');
+  static final _practiceZheDot = RegExp(r'([零一二三四五六七八九])点([一二三四五六七八九])折');
+  static final _practicePoliteCue = RegExp(r'您|请|谢谢');
+  static final _shortColorConfirm = RegExp(r'^(?:是|对|可以|换|就用)?(?:蓝|红|黑|白)(?:色(?:款|的)?|款|的|版)(?:没问题|可以)?$');
+  static final _dialogPolite = RegExp(r'您|请|麻烦|贵公司|不好意思|谢谢|感谢');
+
+  static String _normalizePractice(String text) {
+    var s = TalkNlu.repair(text, protectAmounts: true)
+        .replaceAll('礼拜', '星期')
+        .replaceAllMapped(_practiceColloquial, (_) => '元')
+        .replaceAllMapped(_practiceModelSpace, (m) {
+          final cu = m[1]!.codeUnitAt(0);
+          final ch = cu >= 0xFF21 && cu <= 0xFF3A
+              ? String.fromCharCode(cu - 0xFEE0)
+              : cu >= 0xFF41 && cu <= 0xFF5A
+                  ? String.fromCharCode(cu - 0xFEE0)
+                  : m[1]!;
+          return '$ch型';
+        })
+        .replaceAllMapped(_practiceZheDot, (m) {
+          final a = TalkNlu.readNumber(m[1]!);
+          final b = TalkNlu.readNumber(m[2]!);
+          return a != null && b != null ? '${a.toInt()}.${b.toInt()}折' : m[0]!;
+        });
+    // Fullwidth ASCII letters (e.g. Ａ型 / ａ型)
+    final buf = StringBuffer();
+    for (var i = 0; i < s.length; i++) {
+      final cu = s.codeUnitAt(i);
+      if (cu >= 0xFF21 && cu <= 0xFF3A || cu >= 0xFF41 && cu <= 0xFF5A) {
+        buf.writeCharCode(cu - 0xFEE0);
+      } else {
+        buf.writeCharCode(cu);
+      }
+    }
+    return buf.toString();
+  }
+
   bool practiceAccepted(String text) {
     final goal = sc.practice!;
-    return commitmentClauses(TalkNlu.repair(text), firmOnly: true).any((c) =>
-        !c.q && !c.cond && !quotedCommitment(c.text) &&
-        !RegExp(r'不能|没法|不会|不行|不打算|不接受|不同意|没有|无货|还没|尚未|只能考虑|待确认').hasMatch(c.text) &&
-        goal.action.hasMatch(c.text) && goal.detail.hasMatch(c.text));
+    final norm = _normalizePractice(text);
+    final firm = <String>[];
+    for (final c in commitmentClauses(norm, firmOnly: true)) {
+      if (c.q || c.cond || quotedCommitment(c.text)) continue;
+      final clean = c.text.replaceAll(_practicePolite, '');
+      if (_practiceNeg.hasMatch(clean)) continue;
+      if (goal.action.hasMatch(c.text) && goal.detail.hasMatch(c.text)) return true;
+      firm.add(c.text);
+    }
+    if (firm.length >= 2) {
+      final joined = firm.join('，');
+      if (goal.action.hasMatch(joined) && goal.detail.hasMatch(joined)) return true;
+    }
+    return false;
   }
 
   /// what the client needs next
@@ -222,8 +274,7 @@ class TalkDialog {
         if (color == '蓝') offered = false;
         continue;
       }
-      final shortConfirmation = turns.lastOrNull?.situation == 'whichItem' &&
-          RegExp(r'^(?:是|对|可以|换|就用)?(?:蓝|红|黑|白)(?:色(?:款|的)?|款|的|版)(?:没问题|可以)?$').hasMatch(words);
+      final shortConfirmation = turns.lastOrNull?.situation == 'whichItem' && _shortColorConfirm.hasMatch(words);
       if (_replacementAction.hasMatch(words) || shortConfirmation) offered = color == '蓝';
     }
     return offered;
@@ -247,8 +298,12 @@ class TalkDialog {
 
   /// Comparable facts from one transcript. Missing values are left out so a
   /// truncated alternative does not veto a clear primary reading.
-  Map<String, String> commitments(String text, List<Frame> recognized) {
-    final frames = contextualFrames(text, recognized);
+  Map<String, String> commitments(String text, List<Frame> recognized, {bool contextualized = false}) {
+    if (sc.practice != null) {
+      final ok = practiceAccepted(text);
+      return ok ? const {'practice': 'accepted'} : const {};
+    }
+    final frames = contextualized ? recognized : contextualFrames(text, recognized);
     final transport = _terms(text, frames);
     final replacement = _replacementOffer(text);
     final bill = _billingTerms(text);
@@ -283,8 +338,8 @@ class TalkDialog {
   int turnScore(String text, List<Frame> recognized) {
     final goal = sc.practice;
     if (goal != null) {
-      if (practiceAccepted(text)) return RegExp(r'您|请|谢谢').hasMatch(text) ? 10 : 8;
-      return goal.action.hasMatch(text) ? 4 : (forwardOnly ? 0 : 1);
+      if (practiceAccepted(text)) return _practicePoliteCue.hasMatch(text) ? 10 : 8;
+      return goal.action.hasMatch(_normalizePractice(text)) ? 4 : (forwardOnly ? 0 : 1);
     }
     final frames = contextualFrames(text, recognized);
     final keys = frames.map((f) => f.key).toSet();
@@ -358,7 +413,7 @@ class TalkDialog {
     String situation;
 
     // mood
-    final polite = RegExp('(您|请|麻烦|贵公司|不好意思|谢谢|感谢)').allMatches(text).length;
+    final polite = _dialogPolite.allMatches(text).length;
     if (has.contains('apologize+') && !st.apology) st.mood += 1;
     if (has.contains('acknowledge+')) st.mood += 1;
     if (polite >= 2) st.mood += 1;
@@ -524,25 +579,64 @@ class TalkDialog {
 
   static final _billingFarewell = RegExp(r'谢谢|感谢|再见|拜拜|期待.{0,5}合作');
 
+  Line _formatLine(Line x) {
+    String f(String s, bool zh) => s
+        .replaceAll('{d}', zh ? sc.deadlineZh : sc.deadlineId)
+        .replaceAll('{p}', st.offeredPct == null ? '' : (zh ? _zhe(st.offeredPct!) : '${st.offeredPct}%'))
+        .replaceAll('{m}', zh ? _zhe(sc.minPct) : '${sc.minPct}%');
+    return Line(f(x.zh, true), f(x.id, false));
+  }
+
+  static const _forwardFallback = <Line>[
+    Line('请直接告诉我你们具体打算怎么处理。', 'Tolong jelaskan langsung bagaimana kalian akan menanganinya.'),
+    Line('我需要明确的答复，请说明具体安排。', 'Saya butuh jawaban yang jelas, tolong sebutkan rencana pastinya.'),
+  ];
+
   Line _record(String text, List<Frame> frames, String situation) {
     var l = _say(situation);
     if (forwardOnly && st.end == null) {
-      final seenNeed = turns.any((turn) => turn.situation == situation);
-      if (seenNeed || !_asked.add(l.zh)) {
-        final followUps = sc.requiresBilling
-            ? const ['amountAnswer', 'correctInvoice', 'invoiceAnswer']
-            : sc.requiresReplacement
-                ? const ['whichItem', 'when', 'orderAnswer']
-                : const ['whyDirect', 'when', 'comp', 'settled'];
+      if (st.turns >= sc.patience) {
+        st.end = 'lost';
+        situation = 'lost';
+        l = const Line('谢谢，今天先谈到这里。', 'Terima kasih, kita cukupkan pembicaraan hari ini.');
+      } else if (!_asked.add(l.zh)) {
+        // First try another unseen variant of the same situation so repeated unclear/tooLate/lowPct stays coherent.
         var found = false;
-        for (final key in followUps) {
-          if (!sc.lines.containsKey(key) || turns.any((turn) => turn.situation == key)) continue;
-          final candidate = _say(key);
-          if (!_asked.add(candidate.zh)) continue;
-          l = candidate;
-          situation = key;
-          found = true;
-          break;
+        for (final variant in sc.lines[situation] ?? const <Line>[]) {
+          final cand = _formatLine(variant);
+          if (_asked.add(cand.zh)) {
+            l = cand;
+            found = true;
+            break;
+          }
+        }
+        // Then try coherent follow-ups for what is actually still needed (never jump to 'settled' or claim '明白了').
+        if (!found) {
+          final followUps = sc.requiresBilling
+              ? <String>['whichRefund', 'amountAnswer', 'invoiceAnswer', if (st.refundCents == sc.overchargeCents) 'correctInvoice']
+              : sc.requiresReplacement
+                  ? <String>['whichItem', 'orderAnswer', if (st.replacement) 'whichDay']
+                  : <String>['whyDirect', 'whichDay', 'whenAgain', if (st.delivery) 'comp'];
+          for (final key in followUps) {
+            for (final variant in sc.lines[key] ?? const <Line>[]) {
+              final cand = _formatLine(variant);
+              if (!_asked.add(cand.zh)) continue;
+              l = cand;
+              situation = key;
+              found = true;
+              break;
+            }
+            if (found) break;
+          }
+        }
+        if (!found) {
+          for (final extra in _forwardFallback) {
+            if (_asked.add(extra.zh)) {
+              l = extra;
+              found = true;
+              break;
+            }
+          }
         }
         if (!found) {
           st.end = 'lost';

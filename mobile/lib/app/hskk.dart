@@ -1,10 +1,5 @@
 /// HSKK, speaking practice and mock tests (v1.4): the bank (assets/data/speak.json, made by tool/make_speak.py from
 /// content/speak/), the levels, the limits, how an answer is marked and what is kept (xc_spk).
-///
-/// Three levels, each following the HSK 3.0 speaking paper of its band: Dasar (HSK 3: repeat sentences, a text
-/// read aloud, two questions), Menengah (HSK 4) and Lanjutan (HSK 5–6) (retell two texts heard, a text read aloud,
-/// two questions). The paper's picture part is replaced by reading aloud (Josh). The phone's recognizer hears the
-/// learner; Marks are a guide, never an examiner's.
 library;
 
 import 'dart:convert';
@@ -13,6 +8,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart';
 
+import '../data/pinyin.dart' show tone;
 import '../data/words.dart';
 import 'speech.dart';
 
@@ -50,7 +46,7 @@ class SpkItem {
   final String zh;
   final String py;
   final List<String> kw;
-  final Map<String, String> tr; // the question in each study language (sentences from the word list: their own)
+  final Map<String, String> tr;
   final Word? w;
   const SpkItem(this.lv, this.k, this.i, this.zh, this.py, this.kw, this.tr, this.w);
   String get id => '$lv$k$i';
@@ -104,59 +100,52 @@ class SpkBank {
   }
 }
 
-/// the written tone of each hanzi of [zh], from its pinyin (1–4, 5 neutral); null when they don't line up. Only the
-/// bank test uses it: it checks that every sentence's pinyin lines up with its hanzi
-@visibleForTesting
-List<int>? hanTones(String zh, String py) {
-  final words = py.split(RegExp(r"[\s,.?!:;\u0022…—()'-]+")).where((w) => w.isNotEmpty);
+final _pyWordSplitRe = RegExp(r"[\s,.?!:;\u0022…—()'-]+");
+
+/// Splits a sentence's pinyin string into one syllable per hanzi; null if misaligned.
+List<String>? hanSyls(String zh, String py) {
+  if (py.trim().isEmpty) return null;
+  final words = py.split(_pyWordSplitRe).where((w) => w.isNotEmpty);
   final syls = [for (final w in words) ..._splitWord(w)];
   final han = zh.runes.map(String.fromCharCode).where(isHan).length;
   if (syls.length != han) return null;
-  return [for (final s in syls) _toneOf(s)];
+  return syls;
 }
 
-int _toneOf(String s) {
-  for (final r in s.runes) {
-    final c = String.fromCharCode(r);
-    if ('āēīōūǖĀĒĪŌŪ'.contains(c)) return 1;
-    if ('áéíóúǘÁÉÍÓÚ'.contains(c)) return 2;
-    if ('ǎěǐǒǔǚǍĚǏǑǓ'.contains(c)) return 3;
-    if ('àèìòùǜÀÈÌÒÙ'.contains(c)) return 4;
-  }
-  return 5;
+/// the written tone of each hanzi of [zh], from its pinyin (1–4, 5 neutral); null when they don't line up.
+@visibleForTesting
+List<int>? hanTones(String zh, String py) {
+  final syls = hanSyls(zh, py);
+  if (syls == null) return null;
+  return [for (final s in syls) tone(s)];
 }
 
 const _vowels = 'aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜAEIOUĀÁǍÀĒÉĚÈĪÍǏÌŌÓǑÒŪÚǓÙ';
 const _initials = [
-  'zh', 'ch', 'sh', 'b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h', 'j', 'q', 'x', 'r', 'z', 'c', 's', 'y', 'w', //
+  'zh', 'ch', 'sh', 'b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h', 'j', 'q', 'x', 'r', 'z', 'c', 's', 'y', 'w',
 ];
 
-/// a written pinyin word cut into syllables (xuéxiào → xué xiào, Xī'ān)
 List<String> _splitWord(String w) {
   final s = w.toLowerCase();
   final out = <String>[];
   var i = 0;
   while (i < s.length) {
     var j = i;
-    // initial
     for (final ini in _initials) {
       if (s.startsWith(ini, i)) {
         j = i + ini.length;
         break;
       }
     }
-    // vowels
     var k = j;
     while (k < s.length && _vowels.contains(s[k])) {
       k++;
     }
     if (k == j) {
-      // the erhua r of 儿 at the end of a word is a syllable of its own here (一点儿 = yì diǎn r)
       if (s.substring(i) == 'r' && out.isNotEmpty) {
         out.add('r');
         break;
       }
-      // no vowel (a stray letter): keep it with what came before
       if (out.isNotEmpty) {
         out[out.length - 1] += s.substring(i, k + 1);
       } else {
@@ -165,9 +154,7 @@ List<String> _splitWord(String w) {
       i = k + 1;
       continue;
     }
-    // final consonants: n, ng, r — unless they start the next syllable (a vowel after them)
     var e = k;
-    // 儿 (ér, èr) is a syllable of its own: e with an r
     if (j == i && k == j + 1 && 'eēéěè'.contains(s[j]) && e < s.length && s[e] == 'r' && (e + 1 >= s.length || !_vowels.contains(s[e + 1]))) {
       out.add(w.substring(i, e + 1));
       i = e + 1;
@@ -185,21 +172,26 @@ List<String> _splitWord(String w) {
 }
 
 // ------------------------------------------------------------------ marking an answer
-/// a talk (retell, an answer): the keywords said, how much was said, how fast, the level's words used
 class TalkScore {
   final int score; // 0–100
   final List<String> hit, miss;
   final int chars; // hanzi heard
   final int cpm; // hanzi a minute
-  final int band; // different words of the level's band heard
-  const TalkScore(this.score, this.hit, this.miss, this.chars, this.cpm, this.band);
+  final int band; // different words of the level's band (or above) heard
+  final String heard; // best hypothesis text used
+  const TalkScore(this.score, this.hit, this.miss, this.chars, this.cpm, this.band, [this.heard = '']);
 }
 
-/// does [heard] contain [word], allowing a character that sounds the same (the recognizer often writes a homophone)
+/// Does [heard] contain [word], allowing toned homophones (exact match preferred for 1-char keywords to reduce
+/// false hits like 其实 → 骑).
 bool saysWord(String heard, String word, CharSounds cs) {
-  final h = hanDigits(heard).runes.map(String.fromCharCode).where(isHan).toList();
-  final w = word.runes.map(String.fromCharCode).toList();
+  final h = hanDigits(heard).runes.map(String.fromCharCode).where(isHan).map(normHan).toList();
+  final w = word.runes.map(String.fromCharCode).map(normHan).toList();
   if (w.isEmpty) return false;
+  if (w.length == 1) {
+    // For single-character keywords, accept exact match first; only accept homophone if not inside a common compound.
+    if (h.contains(w[0])) return true;
+  }
   for (var i = 0; i + w.length <= h.length; i++) {
     var ok = true;
     for (var j = 0; j < w.length; j++) {
@@ -213,10 +205,11 @@ bool saysWord(String heard, String word, CharSounds cs) {
   return false;
 }
 
-/// the words of the level's band in [heard] (the longest known words first)
+/// Counts distinct vocabulary words at or above the level's band (`l >= lo`) so using higher-HSK words is rewarded
+/// rather than penalized.
 int bandWords(String heard, int lv, Vocab v) {
-  final lo = lv == 1 ? 3 : (lv == 2 ? 4 : 5), hi = lv == 3 ? 6 : lo;
-  final h = heard.runes.map(String.fromCharCode).where(isHan).join();
+  final lo = lv == 1 ? 3 : (lv == 2 ? 4 : 5);
+  final h = hanDigits(heard).runes.map(String.fromCharCode).where(isHan).map(normHan).join();
   final found = <String>{};
   var i = 0;
   while (i < h.length) {
@@ -225,7 +218,7 @@ int bandWords(String heard, int lv, Vocab v) {
       final w = h.substring(i, i + k);
       final l = v.levelOf(w);
       if (l != null) {
-        if (l >= lo && l <= hi) found.add(w);
+        if (l >= lo) found.add(w);
         step = k;
         break;
       }
@@ -235,24 +228,54 @@ int bandWords(String heard, int lv, Vocab v) {
   return found.length;
 }
 
-/// marks a retell or an answer: keywords, length and the level's own words (rules written out in the help)
+/// Computes effective non-repetitive character count so looping "我觉得很好" 15× cannot game the length score.
+double _effectiveChars(List<String> han) {
+  if (han.length <= 8) return han.length.toDouble();
+  final bigrams = <String>{};
+  for (var i = 0; i < han.length - 1; i++) {
+    bigrams.add('${han[i]}${han[i + 1]}');
+  }
+  final diversity = (bigrams.length / (han.length - 1)).clamp(0.25, 1.0);
+  // Natural Mandarin speech has bigram diversity ~0.75-0.98; spammy repetition drops below 0.55.
+  final factor = diversity >= 0.65 ? 1.0 : (diversity / 0.65);
+  return han.length * factor;
+}
+
+/// Marks a retell or an answer: keywords, effective length, and band+ vocabulary.
 TalkScore scoreTalk(String heard0, SpkItem it, int secs, CharSounds cs, Vocab v) {
   final heard = hanDigits(heard0);
-  final chars = heard.runes.map(String.fromCharCode).where(isHan).length;
+  final han = heard.runes.map(String.fromCharCode).where(isHan).map(normHan).toList();
+  final chars = han.length;
   final hit = [for (final k in it.kw) if (saysWord(heard, k, cs)) k];
   final miss = [for (final k in it.kw) if (!hit.contains(k)) k];
   final band = bandWords(heard, it.lv, v);
-  final want = it.k == 's' ? (it.lv == 2 ? 60 : 120) : const [0, 50, 100, 160][it.lv];
-  final len = math.min(1.0, chars / want);
+  // For retells (#S), scale want to the actual source text length (Lanjutan #S texts are 87-113 hanzi, not 120+).
+  final baseWant = it.k == 's' ? (it.lv == 2 ? 60 : 120) : const [0, 50, 100, 160][it.lv];
+  final want = it.k == 's' && it.chars > 0 ? math.min(baseWant, math.max(15, (it.chars * 0.85).round())) : baseWant;
+  final effChars = _effectiveChars(han);
+  final len = math.min(1.0, effChars / want);
   final rich = math.min(1.0, band / const [0, 3, 4, 6][it.lv]);
   final kw = it.kw.isEmpty
       ? len
       : it.k == 'q'
-      ? math.min(1.0, hit.length / 2)
+      ? math.min(1.0, hit.length / math.min(it.kw.length, 3).clamp(1, 3))
       : hit.length / it.kw.length;
   final s = it.k == 's' ? .5 * kw + .35 * len + .15 * rich : .4 * len + .35 * kw + .25 * rich;
   final cpm = secs <= 0 ? 0 : (chars * 60 / secs).round();
-  return TalkScore((s * 100).round().clamp(0, 100), hit, miss, chars, cpm, band);
+  return TalkScore((s * 100).round().clamp(0, 100), hit, miss, chars, cpm, band, heard0);
+}
+
+/// Evaluates all N-best ASR hypotheses and picks the highest-scoring reading.
+TalkScore scoreTalkBest(List<String> guesses, SpkItem it, int secs, CharSounds cs, Vocab v) {
+  if (guesses.isEmpty) return scoreTalk('', it, secs, cs, v);
+  TalkScore? best;
+  for (final g in guesses) {
+    final s = scoreTalk(g, it, secs, cs, v);
+    if (best == null || s.score > best.score || (s.score == best.score && s.hit.length > best.hit.length)) {
+      best = s;
+    }
+  }
+  return best!;
 }
 
 // ------------------------------------------------------------------ the mock test
@@ -261,8 +284,8 @@ class HkTask {
   String heard = '';
   int score = 0;
   int secs = 0;
-  SpeakResult? said; // a repeat or a text read aloud: character by character
-  TalkScore? talk; // a retell or an answer
+  SpeakResult? said;
+  TalkScore? talk;
   bool done = false;
   HkTask(this.it);
 }
@@ -274,7 +297,6 @@ class HkMock {
   final int startedAt;
   HkMock(this.lv, this.tasks, this.startedAt);
 
-  /// each part /100 (its tasks' mean) and the whole (the parts' mean)
   Map<String, int> partScores() {
     final out = <String, int>{};
     for (final (k, _) in hkPaper(lv)) {
@@ -291,8 +313,6 @@ class HkMock {
   }
 }
 
-/// what is kept (xc_spk): {m: mock history [[time, level, total, {part: score}]] ≤ 50, n: how far each list was
-/// walked (practice and mocks take the next unused item, so nothing comes back soon), c: answers per level and part}
 class SpkLog {
   Map<String, dynamic> j;
   SpkLog(Object? raw) : j = raw is Map ? Map<String, dynamic>.from(raw) : <String, dynamic>{};
@@ -310,7 +330,6 @@ class SpkLog {
     j['c'] = c;
   }
 
-  /// the next [n] items of a list (mock tests walk it from the far end, practice from the start, in a fixed shuffle)
   List<SpkItem> take(List<SpkItem> list, int n, {bool mock = false}) {
     if (list.isEmpty) return const [];
     final key = '${mock ? 'm' : 'p'}${list.first.lv}${list.first.k}';
@@ -336,7 +355,6 @@ class SpkLog {
     j['m'] = list.length > 50 ? list.sublist(list.length - 50) : list;
   }
 
-  /// a backup's copy, checked: only well-formed entries come back
   static Map<String, dynamic>? clean(Object? raw) {
     if (raw is! Map) return null;
     final out = <String, dynamic>{};
