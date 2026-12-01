@@ -1,5 +1,7 @@
 library;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../app/app.dart';
@@ -27,6 +29,8 @@ class BctWordsPage extends StatefulWidget {
 class _WordsState extends State<BctWordsPage> {
   final q = TextEditingController();
   final _scroll = ScrollController();
+  Timer? _debounce;
+  String _query = '';
   String topic = '';
   late String book = widget.book;
   int _limit = 120;
@@ -121,9 +125,28 @@ class _WordsState extends State<BctWordsPage> {
 
   @override
   void dispose() {
+    _debounce?.cancel();
     q.dispose();
     _scroll.dispose();
     super.dispose();
+  }
+
+  void _onQueryChanged(String value) {
+    _debounce?.cancel();
+    if (value.isEmpty) {
+      setState(() {
+        _query = '';
+        _limit = 120;
+      });
+      return;
+    }
+    _debounce = Timer(const Duration(milliseconds: 60), () {
+      if (!mounted) return;
+      setState(() {
+        _query = value;
+        _limit = 120;
+      });
+    });
   }
 
   String _m(BctW w) => w.t[app.lang] ?? w.t['en'] ?? w.t['id'] ?? '';
@@ -141,21 +164,9 @@ class _WordsState extends State<BctWordsPage> {
         }
       });
     }
-    final all = app.lm.bct?.wordsOf(book) ?? const <BctW>[];
-    final topics = {
-      for (final w in all)
-        if (w.s.isNotEmpty) w.s,
-    }.toList()..sort();
-    final query = q.text.trim().toLowerCase();
-    final shown = [
-      for (final w in all)
-        if ((topic.isEmpty || w.s == topic) &&
-            (query.isEmpty ||
-                w.h.contains(query) ||
-                w.p.toLowerCase().contains(query) ||
-                _m(w).toLowerCase().contains(query)))
-          w,
-    ];
+    final bank = app.lm.bct;
+    final topics = bank?.topicsOf(book) ?? const <String>[];
+    final shown = bank?.filterWords(book, topic, _query, app.lang) ?? const <BctW>[];
     final cap = shown.length > _limit ? _limit : shown.length;
     final onBack = widget.onBack;
     final title = '${t.exBctW} · BCT ${book.toUpperCase()}';
@@ -181,15 +192,19 @@ class _WordsState extends State<BctWordsPage> {
               hintText: t.bwSearch,
               hintStyle: F.s(15, c: p.mute),
             ),
-            onChanged: (_) => setState(() => _limit = 120),
+            onChanged: _onQueryChanged,
           ),
         ),
         if (q.text.isNotEmpty)
           Press(
             label: t.close,
             onTap: () {
+              _debounce?.cancel();
               q.clear();
-              setState(() => _limit = 120);
+              setState(() {
+                _query = '';
+                _limit = 120;
+              });
             },
             child: SizedBox(
               width: 40,
@@ -296,9 +311,10 @@ class _WordsState extends State<BctWordsPage> {
       padding: const EdgeInsets.symmetric(vertical: 16),
       child: Text(t.bwNone, style: F.s(14, c: p.soft)),
     );
-    Widget card(BctW word) => Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Glass(
+    Widget card(BctW word) => RepaintBoundary(
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Glass(
         radius: 22,
         padding: const EdgeInsets.all(14),
         child: Column(
@@ -347,6 +363,7 @@ class _WordsState extends State<BctWordsPage> {
             ],
           ],
         ),
+      ),
       ),
     );
     if (onBack == null) {

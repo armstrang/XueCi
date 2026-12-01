@@ -372,6 +372,27 @@ class _SettingsState extends State<_Settings> {
                 ),
               ),
           ],
+          SRow(
+            icon: Icon2(I.speaker, size: 22, color: app.sfx ? th.acc : p.mute),
+            title: t.sfxT,
+            sub: t.sfxD,
+            chev: '',
+            trailing: Switch.adaptive(
+              value: app.sfx,
+              activeTrackColor: th.acc,
+              onChanged: (v) {
+                HapticFeedback.selectionClick();
+                app.setSfx(v);
+                if (v) app.playSfx('ok');
+              },
+            ),
+            onTap: () {
+              final next = !app.sfx;
+              HapticFeedback.selectionClick();
+              app.setSfx(next);
+              if (next) app.playSfx('ok');
+            },
+          ),
           if (app.canListen)
             Glass(
               solid: true,

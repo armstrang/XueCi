@@ -101,7 +101,14 @@ def main():
     gram_pub, gram_band, gram_problems = make_grammar.build(words)
     for p in gram_problems:
         print('grammar:', p)
-    write(os.path.join(OUT_DATA, 'grammar.json'), pack({'pts': gram_pub}))
+    gram_txt = pack({'pts': gram_pub})
+    found = [w for w in SECRET if w in gram_txt]
+    assert not found, f'grammar.bin names {found}'
+    write(os.path.join(OUT_DATA, 'grammar.bin'), zlib.compress(gram_txt.encode('utf8'), 9))
+    for stale in ('grammar.json', 'bct.json', 'bct_words.json'):
+        sp = os.path.join(OUT_DATA, stale)
+        if os.path.exists(sp):
+            os.remove(sp)
     extra['gram'] = gram_band
     core_b = {'cols': CORE, 'rows': [[d.get(k) for k in CORE] for d in band]}
     write(os.path.join(OUT_DATA, 's0.bin'), seal({'core': core_b, 'x': extra}, 's0.bin', material))
@@ -110,9 +117,16 @@ def main():
         write(os.path.join(OUT_DATA, name), seal({'lang': lang, 'rows': [[d[m], d[t]] for d in band]}, name, material))
     # the BCT-style practice sentences (built by content/tools/bct_build.py, which needs pypinyin + jieba)
     import shutil
-    shutil.copyfile(os.path.join(ROOT, 'content', 'bct', 'bct.json'), os.path.join(OUT_DATA, 'bct.json'))
-    if os.path.exists(os.path.join(ROOT, 'content', 'bct', 'words.json')):
-        shutil.copyfile(os.path.join(ROOT, 'content', 'bct', 'words.json'), os.path.join(OUT_DATA, 'bct_words.json'))
+    with open(os.path.join(ROOT, 'content', 'bct', 'bct.json'), encoding='utf8') as fh:
+        bct_txt = fh.read()
+    assert not [w for w in SECRET if w in bct_txt], 'bct.bin contains secret'
+    write(os.path.join(OUT_DATA, 'bct.bin'), zlib.compress(bct_txt.encode('utf8'), 9))
+    bct_words_src = os.path.join(ROOT, 'content', 'bct', 'words.json')
+    if os.path.exists(bct_words_src):
+        with open(bct_words_src, encoding='utf8') as fh:
+            bw_txt = fh.read()
+        assert not [w for w in SECRET if w in bw_txt], 'bct_words.bin contains secret'
+        write(os.path.join(OUT_DATA, 'bct_words.bin'), zlib.compress(bw_txt.encode('utf8'), 9))
     # the talk engine's small classifier (Bicara BCT; trained by make_talk_model.py, kept in content/talk/model/)
     shutil.copyfile(os.path.join(ROOT, 'content', 'talk', 'model', 'talk_model.json'), os.path.join(OUT_DATA, 'talk_model.json'))
     # Hanzi stroke order data (MakeMeAHanzi / Arphic Public License): HSK 1–6 + BCT public, HSK 7–9-only sealed

@@ -177,6 +177,30 @@ class NeuralTts(
         }
     }
 
+    /**
+     * Predictively synthesizes upcoming cards/sentences into [PcmCache] on the background TTS thread.
+     * Never interrupts active speech and yields immediately if a real user utterance starts.
+     */
+    fun prefetch(texts: List<String>, rate: Float = 0.9f) {
+        if (!isBundled() || released || texts.isEmpty()) return
+        val clean = texts.map { it.trim() }.filter { it.isNotEmpty() && it.length <= 64 }.distinct().take(4)
+        if (clean.isEmpty()) return
+        val speed = rate.coerceIn(0.55f, 1.45f)
+        val preset = PRESETS.firstOrNull { it.id == selectedPresetId } ?: PRESETS.first()
+        val snapGen = generation.get()
+
+        worker.execute {
+            if (released || generation.get() != snapGen) return@execute
+            val tts = ensureEngine() ?: return@execute
+            val maxSid = (tts.numSpeakers() - 1).coerceAtLeast(0)
+            val sid = preset.sid.coerceIn(0, maxSid)
+            for (seg in clean) {
+                if (released || generation.get() != snapGen) return@execute
+                synthesizeOrCached(tts, seg, sid, speed)
+            }
+        }
+    }
+
     fun stop(notify: Boolean = true) {
         val prev = generation.incrementAndGet()
         val stopped = stopTrackOnly()

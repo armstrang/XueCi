@@ -1211,6 +1211,9 @@ I18N.vi = {
   ttsVoiceM1: 'Nam 1 (ngoại tuyến)',
   ttsVoiceM2: 'Nam 2 (ngoại tuyến)',
   ttsVoiceSys: 'Giọng mặc định của máy',
+  sfxT: 'Âm thanh phản hồi',
+  sfxD: 'Âm chuông nhẹ khi trả lời đúng, viết đúng nét hoặc hoàn thành phiên học.',
+  comboN: n => `Chuỗi ${n}×`,
   ttsBuiltinOk: 'Đã bật giọng tiếng Trung tích hợp (ngoại tuyến)',
   asrOffline: 'Đã bật nhận giọng ngoại tuyến',
 };

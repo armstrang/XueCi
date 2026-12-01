@@ -1230,6 +1230,9 @@ I18N.id = {
   ttsVoiceM1: 'Laki-laki 1 (offline)',
   ttsVoiceM2: 'Laki-laki 2 (offline)',
   ttsVoiceSys: 'Suara bawaan HP',
+  sfxT: 'Efek suara UI',
+  sfxD: 'Bunyi lembut saat menjawab benar, goresan pas, atau sesi selesai.',
+  comboN: n => `${n}× beruntun`,
   ttsBuiltinOk: 'Suara bawaan aplikasi aktif (offline)',
   asrOffline: 'Pengenal suara offline aktif',
 };

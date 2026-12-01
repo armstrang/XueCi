@@ -524,8 +524,14 @@ class _HkRunState extends State<HkRunScreen> {
       _leftV.value = math.max(0, _leftV.value - 1);
     });
     level.value = 0;
+    final hotwords = <String>[
+      ...it.kw,
+      if (it.w != null) it.w!.h,
+      if (it.zh.length <= 10) it.zh,
+    ];
     final heard = await app.listenRaw(
       limitMs: secs * 1000 + 600,
+      hotwords: hotwords,
       onEvent: (ev) {
         if (!mounted) return;
         switch (ev['t']) {

@@ -3,6 +3,7 @@
 /// menus under the capsule.
 library;
 
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 
@@ -422,13 +423,32 @@ class ListScreen extends StatefulWidget {
 class _ListScreenState extends State<ListScreen> {
   final _q = TextEditingController(text: app.q);
   final _scroll = ScrollController();
+  Timer? _debounce;
   int _top = app.scrollTop;
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _q.dispose();
     _scroll.dispose();
     super.dispose();
+  }
+
+  void _onSearchChanged(String v) {
+    _debounce?.cancel();
+    if (v.isEmpty) {
+      app.q = '';
+      app.shown = 60;
+      app.changed();
+      return;
+    }
+    _debounce = Timer(const Duration(milliseconds: 60), () {
+      _debounce = null;
+      if (!mounted) return;
+      app.q = v;
+      app.shown = 60;
+      app.changed();
+    });
   }
 
   static final _latinOnly = RegExp(r'^[\u0000-ɏḀ-ỿ\s]*$');
@@ -438,7 +458,7 @@ class _ListScreenState extends State<ListScreen> {
     final th = Th.of(context);
     final p = th.p;
     final t = app.t;
-    if (_q.text != app.q) {
+    if (_debounce == null && _q.text != app.q) {
       _q.value = TextEditingValue(text: app.q, selection: TextSelection.collapsed(offset: app.q.length));
     }
     if (_top != app.scrollTop) {
@@ -490,11 +510,7 @@ class _ListScreenState extends State<ListScreen> {
                             Expanded(
                               child: TextField(
                                 controller: _q,
-                                onChanged: (v) {
-                                  app.q = v;
-                                  app.shown = 60;
-                                  app.changed();
-                                },
+                                onChanged: _onSearchChanged,
                                 style: F.s(14, c: p.fg),
                                 textInputAction: TextInputAction.search,
                                 decoration: InputDecoration(
@@ -506,10 +522,12 @@ class _ListScreenState extends State<ListScreen> {
                                 ),
                               ),
                             ),
-                            if (app.q.isNotEmpty)
+                            if (_q.text.isNotEmpty || app.q.isNotEmpty)
                               Press(
                                 label: t.close,
                                 onTap: () {
+                                  _debounce?.cancel();
+                                  _debounce = null;
                                   _q.clear();
                                   app.q = '';
                                   app.shown = 60;
@@ -589,7 +607,9 @@ class _ListScreenState extends State<ListScreen> {
                             if (k > 0) const SizedBox(width: 10),
                             Expanded(
                               child: r * cols + k < shown.length
-                                  ? WordCard(shown[r * cols + k], showLevel: q.isNotEmpty, hide: app.hide)
+                                  ? RepaintBoundary(
+                                      child: WordCard(shown[r * cols + k], showLevel: q.isNotEmpty, hide: app.hide),
+                                    )
                                   : const SizedBox(),
                             ),
                           ],

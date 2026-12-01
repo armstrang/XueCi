@@ -73,6 +73,7 @@ class App extends ChangeNotifier {
     int Function()? clock,
     int? tzOffset,
     String? sysLang,
+    bool lazyExtras = false,
   }) async {
     final bundle = assets ?? rootBundle;
     KvBackend be;
@@ -105,12 +106,16 @@ class App extends ChangeNotifier {
     final pref0 = store.get('mm_lang', 'auto');
     final pref = pref0 is String && (pref0 == 'auto' || langs.contains(pref0)) ? pref0 : 'auto';
     final lang = pref == 'auto' ? (sysLang ?? _sysLang()) : pref;
+    final uiRaw = store.get('hsk16_ui', {});
+    final startInBct = uiRaw is Map && uiRaw['sm'] == 'bct';
 
-    // Load i18n bundles, core vocab, active language meanings, and BCT bank concurrently.
+    // Load i18n bundles, core vocab, active language meanings concurrently; parse heavy JSON off UI isolate.
     final i18nFuts = [for (final l in langs) bundle.loadString('assets/i18n/$l.json')];
-    final coreFut = bundle.loadString('assets/data/core.json');
-    final langFut = bundle.loadString('assets/data/$lang.json');
-    final bctFut = BctBank.load(bundle).then<BctBank?>((v) => v, onError: (_) => null);
+    final coreFut = bundle.loadString('assets/data/core.json').then((s) => Isolate.run(() => json.decode(s) as Map));
+    final langFut = bundle.loadString('assets/data/$lang.json').then((s) => Isolate.run(() => json.decode(s) as Map));
+    final bctFut = (!lazyExtras || startInBct)
+        ? BctBank.load(bundle).then<BctBank?>((v) => v, onError: (_) => null)
+        : Future<BctBank?>.value(null);
     final results = await Future.wait([
       Future.wait(i18nFuts),
       coreFut,
@@ -122,10 +127,10 @@ class App extends ChangeNotifier {
       for (var i = 0; i < langs.length; i++) langs[i]: L10.fromJson(langs[i], i18nRaw[i]),
     };
 
-    final core = json.decode(results[1] as String) as Map;
+    final core = results[1] as Map;
     final wc = WordCols((core['cols'] as List).cast<String>());
     final words = [for (final r in core['rows'] as List) Word.rowIndexed(wc, r as List)];
-    _applyLangMap(words, lang, json.decode(results[2] as String) as Map);
+    _applyLangMap(words, lang, results[2] as Map);
     final vocab = Vocab(words, lang: lang);
     vocab.loaded.add(lang);
     vocab.buildKeys();
@@ -137,8 +142,12 @@ class App extends ChangeNotifier {
     store.migrate({...vocab.data.map((d) => d.id), ...a._bandIdsCache});
     a.lm = LM(store, vocab, random: random, clock: clock, tzOffset: tzOffset);
     a.lm.bct = results[3] as BctBank?;
-    await a._initGram();
+    await a._initGram(lazy: lazyExtras);
     await a._init();
+    if (lazyExtras) {
+      unawaited(a.ensureGram());
+      if (a.lm.bct == null) unawaited(a.ensureBct());
+    }
     return a;
   }
 
@@ -303,7 +312,8 @@ class App extends ChangeNotifier {
   BctRankInfo get bctInfo => memo('bctinfo', () => bctRankInfo(bprog, lm.bct, lm.mocks));
   String gramBook = 'h3'; // the grammar book shown: h3 HSK 3.0, h2 HSK 2.0, bct, yct (v1.8)
   double ttsRate = 0.9; // preferred Mandarin TTS speed (0.7 / 0.9 / 1.05)
-  String? ttsVoice; // preferred Android Mandarin voice name (null = system best local voice)
+  String? ttsVoice; // preferred Mandarin voice id (null = built-in neural default or system best)
+  bool sfx = true; // crisp offline UI sound cues (jade/wood tones; toggleable in Settings)
   String theme = 'auto';
   String fxPref = 'full'; // Josh: glassy by default; auto and low stay in Settings
   bool fxDown = false; // the frame watcher stepped down once (xc_fxd)
@@ -321,10 +331,19 @@ class App extends ChangeNotifier {
     if (study != 'hsk') 'sm': study,
     if ((ttsRate - 0.9).abs() > 0.01) 'tr': ttsRate,
     if (ttsVoice != null && ttsVoice!.isNotEmpty) 'tv': ttsVoice,
+    if (!sfx) 'sfx': 0,
   });
   void saveNote() => store.set('xc_note', note);
 
   int _lastMutedToast = 0;
+  final Set<String> _fmtReady = {};
+
+  Future<void> _ensureLocaleData(String l) async {
+    final loc = _intlLoc(l);
+    if (_fmtReady.contains(loc)) return;
+    await initializeDateFormatting(loc);
+    _fmtReady.add(loc);
+  }
 
   Future<void> _init() async {
     store.onPersistError = () => toast(t.dataFail, 4000);
@@ -350,6 +369,7 @@ class App extends ChangeNotifier {
       if (tr is num && tr.isFinite) ttsRate = tr.toDouble().clamp(0.65, 1.25);
       final tv = ui['tv'];
       if (tv is String && tv.isNotEmpty) ttsVoice = tv;
+      if (ui['sfx'] == 0) sfx = false;
     }
     final th = store.get('hsk16_theme', null);
     theme = themes.contains(th) ? th as String : 'auto';
@@ -359,9 +379,7 @@ class App extends ChangeNotifier {
     spkLog = SpkLog(store.get('xc_spk', null));
     final n = store.get('xc_note', {});
     note = n is Map ? Map<String, dynamic>.from(n) : {};
-    for (final l in langs) {
-      await initializeDateFormatting(_intlLoc(l));
-    }
+    await _ensureLocaleData(lang);
     lm.ttsReady = () => ttsOK;
     loadRem();
     canRemind = Native.I.isAndroid;
@@ -492,6 +510,7 @@ class App extends ChangeNotifier {
   /// the study language: its word meanings load the first time it is chosen
   Future<bool> setLang(String pref, {bool silent = false}) async {
     final l = pref == 'auto' ? sysLang() : pref;
+    await _ensureLocaleData(l);
     if (!vocab.loaded.contains(l)) {
       try {
         await _addLang(bundle, vocab.data.where((d) => d.l <= 6).toList(), l, '');
@@ -628,6 +647,39 @@ class App extends ChangeNotifier {
     Native.I.stopSpeaking();
   }
 
+  /// Pre-synthesizes upcoming Mandarin card/quiz items into NeuralTts's LRU PCM cache so repeat/next taps fire in <4 ms.
+  void prefetchSpeech(Iterable<({String text, String? pinyin})> items, {double? rate}) {
+    if (!Native.I.isAndroid || !ttsOK) return;
+    final out = <String>[];
+    for (final it in items) {
+      final raw = it.text.trim();
+      if (raw.isEmpty) continue;
+      final segs = ttsSegments(raw, pinyin: it.pinyin);
+      for (final s in segs) {
+        if (s.isNotEmpty && !out.contains(s)) out.add(s);
+        if (out.length >= 4) break;
+      }
+      if (out.length >= 4) break;
+    }
+    if (out.isEmpty) return;
+    final r = (rate ?? ttsRate).clamp(0.55, 1.35);
+    unawaited(Native.I.ttsPrefetch(out, rate: r));
+  }
+
+  /// Plays a crisp offline synthesized UI sound cue (tick, ok, combo, done, flip) when UI sound effects are enabled.
+  void playSfx(String kind) {
+    if (!sfx || !Native.I.isAndroid) return;
+    unawaited(Native.I.playSfx(kind));
+  }
+
+  void setSfx(bool on) {
+    if (sfx == on) return;
+    sfx = on;
+    saveUI();
+    notifyListeners();
+    if (on) playSfx('ok');
+  }
+
   // ---------------------------------------------------------------- speaking practice
   /// the phone has a speech recognizer (asked once at start)
   bool canListen = false;
@@ -640,18 +692,24 @@ class App extends ChangeNotifier {
 
   /// listens once inside the app and marks [target]; [onEvent] gets the loudness and what was heard so far.
   /// Falls back to the phone's recognizer window when the phone can't listen inside apps. null when stopped/cancelled.
-  Future<SpeakResult?> hear(String target, {void Function(Map ev)? onEvent, int limitMs = 15000}) async {
-    final h = await listenRaw(onEvent: onEvent, limitMs: limitMs);
+  Future<SpeakResult?> hear(String target, {void Function(Map ev)? onEvent, int limitMs = 15000, List<String> hotwords = const []}) async {
+    final hw = hotwords.isNotEmpty ? hotwords : [target];
+    final h = await listenRaw(onEvent: onEvent, limitMs: limitMs, hotwords: hw);
     if (h == null) return null;
     return scoreSpeech(target, h, spk, sounds);
   }
 
   /// listens once inside the app: the recognizer's guesses (best first), [] when nothing was heard, null when
   /// cancelled/paused or listening isn't possible (no permission, no recognizer: the learner was told)
-  Future<List<String>?> listenRaw({void Function(Map ev)? onEvent, int limitMs = 15000, bool conversation = false}) async {
+  Future<List<String>?> listenRaw({
+    void Function(Map ev)? onEvent,
+    int limitMs = 15000,
+    bool conversation = false,
+    List<String> hotwords = const [],
+  }) async {
     activeTts.value = null;
     Native.I.listenEv = onEvent;
-    var h = await Native.I.listenIn(limitMs: limitMs, conversation: conversation);
+    var h = await Native.I.listenIn(limitMs: limitMs, conversation: conversation, hotwords: hotwords);
     Native.I.listenEv = null;
     if (h != null && h.length == 1 && h.first == 'denied') {
       micOK = false;
@@ -698,35 +756,67 @@ class App extends ChangeNotifier {
 
   // ---------------------------------------------------------------- the grammar book (grammar.dart, v1.6)
   GBook? gram;
+  Future<GBook?>? _gramFut;
+  Future<BctBank?>? _bctFut;
   late GProg gprog;
   late BProg bprog;
   String bctBook = 'a'; // the BCT study screen's book (not saved)
   late GPractice gpr;
-  Future<void> _initGram() async {
+
+  Future<void> _initGram({bool lazy = false}) async {
     gprog = GProg(store, lm);
     bprog = BProg(store, lm);
-    try {
-      gram = await GBook.load(bundle, vocab);
-      if (lm.bct == null) {
-        try {
-          lm.bct = await BctBank.load(bundle);
-        } catch (_) {
-          lm.bct = null;
-        }
+    if (!lazy) {
+      await ensureGram();
+      if (lm.bct == null) await ensureBct();
+      if (study == 'bct' && lm.bct == null) study = 'hsk';
+    }
+  }
+
+  bool _gramFailed = false;
+  bool _bctFailed = false;
+  bool get gramLoading => gram == null && !_gramFailed;
+  bool get bctLoading => lm.bct == null && !_bctFailed;
+
+  Future<GBook?> ensureGram() {
+    if (gram != null) return Future.value(gram);
+    return _gramFut ??= () async {
+      try {
+        final g = await GBook.load(bundle, vocab);
+        if (vocab.band) g.addBand(sealedX['gram'] as List?, vocab);
+        gram = g;
+        _gramFailed = false;
+        if (g.levelsOf(gramBook).isEmpty) gramBook = 'h3';
+        gpr = GPractice(lm, g);
+        lm.grammarFirst = (pool, l) => gramFirst(g, pool, l);
+        notifyListeners();
+        return g;
+      } catch (_) {
+        gram = null;
+        _gramFailed = true;
+        _gramFut = null;
+        notifyListeners();
+        return null;
       }
-      if (vocab.band) gram!.addBand(sealedX['gram'] as List?, vocab);
-    } catch (_) {
-      gram = null;
-    }
-    if (study == 'bct') {
-      if (lm.bct == null) study = 'hsk';
-    }
-    final g = gram;
-    if (g != null) {
-      if (g.levelsOf(gramBook).isEmpty) gramBook = 'h3';
-      gpr = GPractice(lm, g);
-      lm.grammarFirst = (pool, l) => gramFirst(g, pool, l);
-    }
+    }();
+  }
+
+  Future<BctBank?> ensureBct() {
+    if (lm.bct != null) return Future.value(lm.bct);
+    return _bctFut ??= () async {
+      try {
+        final b = await BctBank.load(bundle);
+        lm.bct = b;
+        _bctFailed = false;
+        notifyListeners();
+        return b;
+      } catch (_) {
+        _bctFailed = true;
+        _bctFut = null;
+        notifyListeners();
+        return null;
+      }
+    }();
   }
 
   /// the levels the grammar book shows (the advanced band as one level 7, after the gate)
@@ -766,7 +856,16 @@ class App extends ChangeNotifier {
   /// the HSK | BCT switch: Home, the list, cards, quiz and grammar follow it; Tests stays, HSKK goes
   void setStudy(String m) {
     if (m != 'bct') m = 'hsk';
-    if (m == 'bct' && lm.bct == null) return;
+    if (m == 'bct' && lm.bct == null) {
+      if (!_bctFailed) {
+        unawaited(
+          ensureBct().then((b) {
+            if (b != null) setStudy('bct');
+          }),
+        );
+      }
+      return;
+    }
     if (study == m) return;
     study = m;
     if (m == 'bct') {

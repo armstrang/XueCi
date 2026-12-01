@@ -308,10 +308,21 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
     });
   }
 
+  static const _bctHotwords = [
+    '合同', '发票', '报价', '交货', '样品', '折扣', '付款', '定金', '发货', '延期',
+    '订单', '质量', '合作', '价格', '数量', '安排', '确认', '会议', '项目', '协议',
+    '客户', '公司', '经理', '麻烦', '没问题', '不好意思',
+  ];
+
+  List<String> _talkHotwords() => _bctHotwords;
+
   Future<void> _transcribeRecording() async {
     final session = _session;
     setState(() => _sending = true);
-    final heard = await Native.I.talkAudioSend(recordedMs: _recordedMs);
+    final heard = await Native.I.talkAudioSend(
+      recordedMs: _recordedMs,
+      hotwords: _talkHotwords(),
+    );
     if (!mounted || session != _session) return;
     setState(() {
       _sending = false;
@@ -360,6 +371,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
               onEvent: onEvent,
               limitMs: limitMs,
               conversation: true,
+              hotwords: _talkHotwords(),
             ))(onEvent: onEvent, limitMs: _answerLimit.inMilliseconds);
     if (!mounted || session != _session) return;
     setState(() {

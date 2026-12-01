@@ -114,14 +114,22 @@ void paintGlass(Canvas c, Path path, Rect b, Pal p, GK k, {Color? tint, bool low
   };
   // without effects the glass needs body to read on the background
   final lowBoost = low && k != GK.frost && k != GK.lens ? .22 : 0.0;
+  final fp = Paint();
+  final sp = Paint()..style = PaintingStyle.stroke;
   draw(
-    Paint()
+    fp
       ..shader = ui.Gradient.linear(b.topLeft, b.bottomRight, [
         fill[0].withValues(alpha: (fill[0].a + lowBoost).clamp(0, 1)),
         fill[1].withValues(alpha: (fill[1].a + lowBoost).clamp(0, 1)),
       ]),
   );
-  if (tint != null) draw(Paint()..color = tint);
+  if (tint != null) {
+    draw(
+      fp
+        ..shader = null
+        ..color = tint,
+    );
+  }
   c.save();
   clip();
   // the light from the top left
@@ -135,12 +143,12 @@ void paintGlass(Canvas c, Path path, Rect b, Pal p, GK k, {Color? tint, bool low
     c.drawCircle(
       Offset.zero,
       rx,
-      Paint()
+      fp
         ..shader = ui.Gradient.radial(
           Offset.zero,
           rx,
           [Colors.white.withValues(alpha: sheen), Colors.white.withValues(alpha: 0)],
-          [0, .6],
+          const [0, .6],
         ),
     );
     c.restore();
@@ -163,34 +171,30 @@ void paintGlass(Canvas c, Path path, Rect b, Pal p, GK k, {Color? tint, bool low
       _ => p.glowIn,
     };
     const n = 4;
-    final gp = Paint()
-      ..style = PaintingStyle.stroke
-      ..shader = ui.Gradient.linear(b.topCenter, Offset(b.center.dx, b.top + math.min(h * .55, 160.0)), [
-        Colors.white.withValues(alpha: a / n),
-        Colors.white.withValues(alpha: a / n * .8),
-      ]);
+    sp.shader = ui.Gradient.linear(b.topCenter, Offset(b.center.dx, b.top + math.min(h * .55, 160.0)), [
+      Colors.white.withValues(alpha: a / n),
+      Colors.white.withValues(alpha: a / n * .8),
+    ]);
     for (var i = 1; i <= n; i++) {
-      draw(gp..strokeWidth = 2 * reach * i / n);
+      draw(sp..strokeWidth = 2 * reach * i / n);
     }
     if (k != GK.panel) {
       final e = math.max(2.0, math.min(reach, 6.0));
       draw(
-        Paint()
-          ..style = PaintingStyle.stroke
+        sp
           ..strokeWidth = 2 * e
-          ..shader = ui.Gradient.linear(Offset(b.left, b.center.dy), b.bottomLeft, [
-            const Color(0x00283040),
-            const Color(0x1a283040),
+          ..shader = ui.Gradient.linear(Offset(b.left, b.center.dy), b.bottomLeft, const [
+            Color(0x00283040),
+            Color(0x1a283040),
           ]),
       );
     }
     draw(
-      Paint()
-        ..style = PaintingStyle.stroke
+      sp
         ..strokeWidth = 2.4
-        ..shader = ui.Gradient.linear(Offset(b.left, b.bottom - math.min(h * .5, 40.0)), b.bottomLeft, [
-          const Color(0x00283048),
-          const Color(0x14283048),
+        ..shader = ui.Gradient.linear(Offset(b.left, b.bottom - math.min(h * .5, 40.0)), b.bottomLeft, const [
+          Color(0x00283048),
+          Color(0x14283048),
         ]),
     );
   }
@@ -199,8 +203,7 @@ void paintGlass(Canvas c, Path path, Rect b, Pal p, GK k, {Color? tint, bool low
     final hi = k == GK.lens ? 1.0 : p.rimHi, lo = k == GK.lens ? .5 : p.rimLo;
     final top = b.top, span = math.min(b.height * .6, 90.0);
     draw(
-      Paint()
-        ..style = PaintingStyle.stroke
+      sp
         ..strokeWidth = k == GK.lens ? 1.5 : 1.2
         ..shader = ui.Gradient.linear(
           Offset(b.left, top),
@@ -215,8 +218,7 @@ void paintGlass(Canvas c, Path path, Rect b, Pal p, GK k, {Color? tint, bool low
     );
     if (b.height > 24 && !low) {
       draw(
-        Paint()
-          ..style = PaintingStyle.stroke
+        sp
           ..strokeWidth = 1
           ..shader = ui.Gradient.radial(b.bottomRight, math.min(math.max(b.width, b.height) * .35, 90.0), [
             Colors.white.withValues(alpha: hi * .5),
@@ -247,44 +249,49 @@ void _darkGlass(
     GK.frost => (Colors.white.withValues(alpha: .085), Colors.white.withValues(alpha: .045)),
     GK.lens => (Colors.white.withValues(alpha: .12), Colors.white.withValues(alpha: .07)),
   };
+  final fp = Paint();
   if (k == GK.frost) {
-    draw(Paint()..color = low ? p.surface.withValues(alpha: .94) : p.frostC);
+    draw(fp..color = low ? p.surface.withValues(alpha: .94) : p.frostC);
   }
   final boost = low && k != GK.frost && k != GK.lens ? .025 : 0.0;
   draw(
-    Paint()
+    fp
       ..shader = ui.Gradient.linear(b.topCenter, b.bottomCenter, [
         c0.withValues(alpha: (c0.a + boost).clamp(0, 1)),
         c1.withValues(alpha: (c1.a + boost).clamp(0, 1)),
       ]),
   );
-  if (tint != null) draw(Paint()..color = tint);
+  if (tint != null) {
+    draw(
+      fp
+        ..shader = null
+        ..color = tint,
+    );
+  }
   if (!rim) return;
-  draw(
-    Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1
-      ..color = Colors.white.withValues(alpha: k == GK.lens ? .2 : (k == GK.inner ? .12 : .15)),
-  );
+  final sp = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 1
+    ..color = Colors.white.withValues(alpha: k == GK.lens ? .2 : (k == GK.inner ? .12 : .15));
+  draw(sp);
   if (low) return;
   c.save();
   clip();
-  final top = Paint()
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = 2.2
-    ..shader = ui.Gradient.linear(b.topCenter, Offset(b.center.dx, b.top + math.min(14.0, b.height * .3)), [
-      Colors.white.withValues(alpha: k == GK.inner ? .18 : .26),
-      Colors.white.withValues(alpha: 0),
-    ]);
-  draw(top);
-  final bot = Paint()
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = 2.2
-    ..shader = ui.Gradient.linear(Offset(b.center.dx, b.bottom - math.min(12.0, b.height * .3)), b.bottomCenter, [
-      Colors.black.withValues(alpha: 0),
-      Colors.black.withValues(alpha: .3),
-    ]);
-  draw(bot);
+  draw(
+    sp
+      ..strokeWidth = 2.2
+      ..shader = ui.Gradient.linear(b.topCenter, Offset(b.center.dx, b.top + math.min(14.0, b.height * .3)), [
+        Colors.white.withValues(alpha: k == GK.inner ? .18 : .26),
+        Colors.white.withValues(alpha: 0),
+      ]),
+  );
+  draw(
+    sp
+      ..shader = ui.Gradient.linear(Offset(b.center.dx, b.bottom - math.min(12.0, b.height * .3)), b.bottomCenter, [
+        Colors.black.withValues(alpha: 0),
+        Colors.black.withValues(alpha: .3),
+      ]),
+  );
   c.restore();
 }
 

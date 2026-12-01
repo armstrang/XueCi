@@ -91,7 +91,7 @@ class _BctStudyState extends State<BctStudyScreen> {
   int _top = app.scrollTop;
   String mode = 'home'; // home | cards | quiz | done
   List<BctW> deck = [];
-  int i = 0, right = 0;
+  int i = 0, right = 0, combo = 0;
   BctCardCheck? _cardCheck;
   String? _cardResult;
   bool _cardHeard = false;
@@ -107,6 +107,11 @@ class _BctStudyState extends State<BctStudyScreen> {
   void initState() {
     super.initState();
     app.backHook = _back;
+    if (app.lm.bct == null) {
+      app.ensureBct().then((_) {
+        if (mounted) setState(() {});
+      });
+    }
     // a new rank is told once (the first time only the rank is noted)
     final r = app.bctInfo.rank, seen = app.note['bctr'];
     if (seen is! num || seen != r) {
@@ -152,6 +157,38 @@ class _BctStudyState extends State<BctStudyScreen> {
   String _id(BctW w) => w.h;
   List<BctW> get _words => app.lm.bct?.wordsOf(app.bctBook) ?? const [];
 
+  void _prefetchBct() {
+    if (!app.ttsOK) return;
+    final clips = <({String text, String? pinyin})>[];
+    if (mode == 'cards' && deck.isNotEmpty) {
+      final end = math.min(deck.length, i + 3);
+      for (var j = i; j < end && clips.length < 4; j++) {
+        final w = deck[j];
+        clips.add((text: w.h, pinyin: w.p));
+        if (j == i && w.z != null && w.z!.isNotEmpty) {
+          clips.add((text: w.z!, pinyin: null));
+        }
+      }
+    } else if (mode == 'quiz' && qs.isNotEmpty) {
+      final end = math.min(qs.length, i + 3);
+      for (var j = i; j < end && clips.length < 4; j++) {
+        final w = qs[j].w;
+        clips.add((text: w.h, pinyin: w.p));
+      }
+    }
+    if (clips.isNotEmpty) app.prefetchSpeech(clips);
+  }
+
+  void _recordCombo(bool ok) {
+    if (ok) {
+      combo++;
+      final milestone = combo >= 3 && (combo == 3 || combo == 5 || combo % 5 == 0);
+      app.playSfx(milestone ? 'combo' : 'ok');
+    } else {
+      combo = 0;
+    }
+  }
+
   void _startCards() =>
       _openCards(BctEngine.pickDeck(_words, app.bprog, _rnd, count: 12), 'cards');
 
@@ -162,10 +199,12 @@ class _BctStudyState extends State<BctStudyScreen> {
     deck = words;
     i = 0;
     right = 0;
+    combo = 0;
     _resetCard();
     _requeued.clear();
     kind = type;
     setState(() => mode = deck.isEmpty ? 'home' : 'cards');
+    _prefetchBct();
   }
 
   List<BctQuizKind> get _available => [
@@ -207,8 +246,10 @@ class _BctStudyState extends State<BctStudyScreen> {
     );
     i = 0;
     right = 0;
+    combo = 0;
     kind = 'quiz';
     setState(() => mode = qs.isEmpty ? 'home' : 'quiz');
+    _prefetchBct();
     _scheduleQuizListen();
   }
 
@@ -338,6 +379,7 @@ class _BctStudyState extends State<BctStudyScreen> {
     _cardPrevProg = app.bprog.j[id] == null ? null : List<num>.of(app.bprog.j[id]!);
     app.bprog.answer(id, ok, verified: result != 'trust');
     app.runner.studied();
+    _recordCombo(ok);
     setState(() {
       _cardResult = result;
       if (ok) {
@@ -354,6 +396,7 @@ class _BctStudyState extends State<BctStudyScreen> {
     final id = _id(word);
     app.bprog.undoToMiss(id, _cardPrevProg);
     app.runner.studied();
+    combo = 0;
     setState(() {
       _cardResult = 'over';
       if (right > 0) right--;
@@ -364,14 +407,20 @@ class _BctStudyState extends State<BctStudyScreen> {
   }
 
   void _cardNext() {
+    final finished = i + 1 >= deck.length;
     setState(() {
-      if (i + 1 >= deck.length) {
+      if (finished) {
         mode = 'done';
       } else {
         i++;
         _resetCard();
       }
     });
+    if (finished) {
+      app.playSfx('done');
+    } else {
+      _prefetchBct();
+    }
   }
 
   void _quizPick(int k) {
@@ -380,6 +429,7 @@ class _BctStudyState extends State<BctStudyScreen> {
     final ok = k == q.ans;
     app.bprog.answer(_id(q.w), ok);
     app.runner.studied();
+    _recordCombo(ok);
     if (ok) right++;
     setState(() => q.pick = k);
   }
@@ -387,8 +437,10 @@ class _BctStudyState extends State<BctStudyScreen> {
   void _quizNext() {
     if (i + 1 >= qs.length) {
       setState(() => mode = 'done');
+      app.playSfx('done');
     } else {
       setState(() => i++);
+      _prefetchBct();
       _scheduleQuizListen();
     }
   }
@@ -744,16 +796,29 @@ class _BctStudyState extends State<BctStudyScreen> {
   // ------------------------------------------------------------ cards
   Widget _count(Th th, int n, int total) => Padding(
     padding: const EdgeInsets.only(bottom: 10),
-    child: Row(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Expanded(
-          child: StackBar([(total == 0 ? 0.0 : (n / total).clamp(0.0, 1.0), th.acc)], height: 6),
+        Row(
+          children: [
+            Expanded(
+              child: StackBar([(total == 0 ? 0.0 : (n / total).clamp(0.0, 1.0), th.acc)], height: 6),
+            ),
+            const SizedBox(width: 10),
+            Text(
+              '${n + 1}/$total',
+              style: F.s(13, w: FontWeight.w700, c: th.p.soft, feat: F.tab),
+            ),
+          ],
         ),
-        const SizedBox(width: 10),
-        Text(
-          '${n + 1}/$total',
-          style: F.s(13, w: FontWeight.w700, c: th.p.soft, feat: F.tab),
-        ),
+        if (combo >= 2)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: ComboPill(combo),
+            ),
+          ),
       ],
     ),
   );
@@ -1128,16 +1193,23 @@ class _BctStudyState extends State<BctStudyScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            t.bsDone,
-            textAlign: TextAlign.center,
-            style: F.s(22, w: FontWeight.w800, c: p.fg),
+          Center(
+            child: CalmRing(
+              active: total > 0 && right * 10 >= total * 6,
+              color: th.acc,
+              child: Text(
+                t.bsDone,
+                textAlign: TextAlign.center,
+                style: F.s(22, w: FontWeight.w800, c: p.fg),
+              ),
+            ),
           ),
           const SizedBox(height: 8),
-          Text(
-            t.bsScore(right, total),
-            textAlign: TextAlign.center,
-            style: F.s(16, c: p.soft),
+          RollNum(
+            right,
+            format: (v) => t.bsScore(v, total),
+            align: TextAlign.center,
+            style: F.s(16, c: p.soft, feat: F.tab),
           ),
           const SizedBox(height: 20),
           MainBtn(

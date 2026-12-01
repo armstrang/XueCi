@@ -138,6 +138,9 @@ class Native {
       _call('speak', {'text': text, 'rate': rate, if (id != null && id.isNotEmpty) 'id': id});
   Future<void> speakSegments(List<String> segments, {double rate = 0.9, int pauseMs = 280, String? id}) =>
       _call('speakSegments', {'segments': segments, 'rate': rate, 'pauseMs': pauseMs, if (id != null && id.isNotEmpty) 'id': id});
+  Future<void> ttsPrefetch(List<String> texts, {double rate = 0.9}) =>
+      _call('ttsPrefetch', {'texts': texts, 'rate': rate});
+  Future<void> playSfx(String kind) => _call('playSfx', kind);
   Future<void> stopSpeaking() => _call('stopSpeaking');
   Future<bool> openTtsSettings() async => (await _call<bool>('openTtsSettings')) ?? false;
 
@@ -155,8 +158,10 @@ class Native {
     }
   }
 
-  Future<List<String>?> listenIn({int limitMs = 15000, bool conversation = false}) async {
-    final args = conversation ? {'limitMs': limitMs, 'conversation': true} : limitMs;
+  Future<List<String>?> listenIn({int limitMs = 15000, bool conversation = false, List<String> hotwords = const []}) async {
+    final args = (conversation || hotwords.isNotEmpty)
+        ? {'limitMs': limitMs, 'conversation': conversation, if (hotwords.isNotEmpty) 'hotwords': hotwords}
+        : limitMs;
     final s = await _call<String>('listenStart', args);
     if (s == null) return null;
     if (s == '!' || s == 'denied') return [s];
@@ -185,8 +190,9 @@ class Native {
   Future<int> talkAudioPosition() async => await _talkCall<int>('talkAudioPosition') ?? 0;
   Future<void> talkAudioClear() => _talkCall('talkAudioClear');
 
-  Future<List<String>?> talkAudioSend({int? recordedMs}) async {
-    final result = await _talkCall<String>('talkAudioSend', recordedMs);
+  Future<List<String>?> talkAudioSend({int? recordedMs, List<String> hotwords = const []}) async {
+    final arg = hotwords.isEmpty ? recordedMs : {'recordedMs': recordedMs, 'hotwords': hotwords};
+    final result = await _talkCall<String>('talkAudioSend', arg);
     if (result == null || result == '!') return null;
     return [for (final text in json.decode(result) as List) '$text'];
   }

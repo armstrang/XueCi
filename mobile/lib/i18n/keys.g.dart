@@ -182,6 +182,7 @@ mixin L10Keys {
   String get chkMean => s('chkMean');
   String get chkTone => s('chkTone');
   String get close => s('close');
+  String comboN(Object? a0) => f('comboN', [a0]);
   String get credit => s('credit');
   String cultV(Object? a0) => f('cultV', [a0]);
   String get dCloze => s('dCloze');
@@ -659,6 +660,8 @@ mixin L10Keys {
   String get setLook => s('setLook');
   String get setStudy => s('setStudy');
   String get setT => s('setT');
+  String get sfxD => s('sfxD');
+  String get sfxT => s('sfxT');
   String get shareFail => s('shareFail');
   String get shareGo => s('shareGo');
   String get shareL => s('shareL');

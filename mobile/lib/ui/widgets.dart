@@ -437,3 +437,129 @@ class Tile extends StatelessWidget {
     child: Glass(inner: true, solid: true, radius: radius, padding: padding, color: color, shadow: const [], child: child),
   );
 }
+
+/// Smoothly rolls an integer counter toward [value] while respecting OS reduced-motion preferences.
+class RollNum extends StatelessWidget {
+  final int value;
+  final TextStyle style;
+  final String Function(int)? format;
+  final TextAlign align;
+  const RollNum(this.value, {super.key, required this.style, this.format, this.align = TextAlign.start});
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    tween: Tween(begin: 0, end: value.toDouble()),
+    duration: motion(context, 420),
+    curve: Curves.easeOutCubic,
+    builder: (_, v, _) {
+      final n = v.round();
+      return Text(format != null ? format!(n) : '$n', textAlign: align, style: style);
+    },
+  );
+}
+
+/// Calm, tactile flow-state combo indicator shown during active practice when consecutive right answers >= 2.
+class ComboPill extends StatelessWidget {
+  final int combo;
+  const ComboPill(this.combo, {super.key});
+  @override
+  Widget build(BuildContext context) {
+    if (combo < 2) return const SizedBox.shrink();
+    final th = Th.themeOf(context);
+    final p = th.p;
+    final hot = combo >= 5;
+    final tint = hot ? p.sYellow : th.acc;
+    final fg = p.dark ? Color.lerp(tint, Colors.white, .52)! : Color.lerp(tint, Colors.black, .22)!;
+    return TweenAnimationBuilder<double>(
+      key: ValueKey(combo),
+      tween: Tween(begin: .84, end: 1.0),
+      duration: motion(context, 260),
+      curve: Curves.easeOutBack,
+      builder: (_, s, child) => Transform.scale(scale: s, child: child),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3.5),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(999),
+          color: tint.withValues(alpha: p.dark ? .22 : .14),
+          border: Border.all(color: tint.withValues(alpha: p.dark ? .55 : .36), width: 1.1),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 6,
+              height: 6,
+              decoration: BoxDecoration(shape: BoxShape.circle, color: fg),
+            ),
+            const SizedBox(width: 5),
+            Text(
+              app.t.comboN(combo),
+              style: F.s(12, w: FontWeight.w800, c: fg, feat: F.tab, h: 1.1),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Serene one-shot concentric jade/gold ring pulse behind a completed session headline (zero lightning, respects motion).
+class CalmRing extends StatelessWidget {
+  final Widget child;
+  final Color? color;
+  final bool active;
+  const CalmRing({super.key, required this.child, this.color, this.active = true});
+  @override
+  Widget build(BuildContext context) {
+    if (!active || (MediaQuery.maybeDisableAnimationsOf(context) ?? false)) return child;
+    final th = Th.themeOf(context);
+    final c = color ?? th.acc;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0.0, end: 1.0),
+      duration: const Duration(milliseconds: 900),
+      curve: Curves.easeOutCubic,
+      builder: (_, t, ch) => Stack(
+        alignment: Alignment.center,
+        clipBehavior: Clip.none,
+        children: [
+          if (t < 0.99)
+            IgnorePointer(
+              child: CustomPaint(
+                size: const Size(124, 72),
+                painter: _CalmRingPainter(t: t, color: c),
+              ),
+            ),
+          ch!,
+        ],
+      ),
+      child: child,
+    );
+  }
+}
+
+class _CalmRingPainter extends CustomPainter {
+  final double t;
+  final Color color;
+  const _CalmRingPainter({required this.t, required this.color});
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final maxR = math.min(size.width, size.height) * 0.72;
+    for (var i = 0; i < 2; i++) {
+      final k = ((t - i * 0.18) / 0.82).clamp(0.0, 1.0);
+      if (k <= 0 || k >= 1) continue;
+      final r = 18.0 + maxR * k;
+      final alpha = (1.0 - k) * (1.0 - k) * (i == 0 ? 0.34 : 0.22);
+      canvas.drawCircle(
+        center,
+        r,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.0 - k * 1.1
+          ..color = color.withValues(alpha: alpha),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _CalmRingPainter old) => old.t != t || old.color != color;
+}

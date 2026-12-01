@@ -1231,6 +1231,9 @@ I18N.en = {
   ttsVoiceM1: 'Male 1 (offline)',
   ttsVoiceM2: 'Male 2 (offline)',
   ttsVoiceSys: 'Phone system voice',
+  sfxT: 'UI sound effects',
+  sfxD: 'Gentle chimes for right answers, matched strokes, and completed sessions.',
+  comboN: n => `${n}× streak`,
   ttsBuiltinOk: 'Built-in Mandarin voice active (offline)',
   asrOffline: 'Offline speech recognition active',
 };

@@ -46,6 +46,7 @@ class Run {
   final String mode;
   final List<Item> items;
   int i = 0, ok = 0, tot = 0, over = 0;
+  int combo = 0, bestCombo = 0;
   final Map<String, int> before = {};
   final Map<String, Word> wrong = {};
   final List<(String, String)> conf = [];
@@ -313,6 +314,19 @@ class Runner {
 
   bool fresh(Item it) => it.extra == true;
 
+  void _recordCombo(Run r, bool ok) {
+    if (ok) {
+      r.combo++;
+      if (r.combo > r.bestCombo) r.bestCombo = r.combo;
+      if (!r.exam) {
+        final milestone = r.combo >= 3 && (r.combo == 3 || r.combo == 5 || r.combo % 5 == 0);
+        a.playSfx(milestone ? 'combo' : 'ok');
+      }
+    } else {
+      r.combo = 0;
+    }
+  }
+
   void _cardShow(Item it, bool ok) {
     final r = run!;
     it.st = 'back';
@@ -322,6 +336,7 @@ class Runner {
     } else {
       r.wrong[it.d.id] = it.d;
     }
+    _recordCombo(r, ok);
     noteAns(ok, nowMs() - it.t0);
     _ease(r, ok);
     studied();
@@ -387,6 +402,7 @@ class Runner {
     lm.undo();
     lm.answer(it.d, Ans('cn', false, ms: it.ms));
     r.ok = math.max(0, r.ok - 1);
+    r.combo = 0;
     r.wrong[it.d.id] = it.d;
     it.res = 'no';
     if (sit.ans.isNotEmpty) sit.ans[sit.ans.length - 1] = (0, sit.ans.last.$2);
@@ -459,6 +475,7 @@ class Runner {
       if (x != null) r.conf.add((it.d.id, x));
       again(it, Item.q(it.d, it.q!));
     }
+    _recordCombo(r, ok);
     studied();
     if (r.exam) {
       r.i++;
@@ -551,6 +568,7 @@ class Runner {
     r.closed = true;
     lm.updWeak();
     r.notes = sumNotes();
+    if (!r.exam && r.tot > 0) a.playSfx('done');
     if (r.after != null) {
       final words = r.items.map((x) => x.d.id).toSet().length;
       final f = r.after!;
