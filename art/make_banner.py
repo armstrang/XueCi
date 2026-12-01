@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Play Store feature graphic (1024 × 500), Indonesian and English.
+"""Play Store feature graphic (1024 × 500), Indonesian, English, Thai and Vietnamese.
 
-Uses the phone screenshots in store/shots/<lang>/ (STORE=1 flutter test --no-pub --update-goldens
-test/store_shots_test.dart), the Play icon and the app's own fonts; renders with Playwright's Chromium.
+Uses the phone screenshots in store/device/s26-<lang>/ (STORE=1 flutter test --no-pub --update-goldens
+test/store_listing_test.dart, then art/make_device_bars.py), the Play icon and the app's own fonts; renders with Playwright's Chromium.
 Writes store/feature-<lang>.png (24-bit, no alpha, as Play wants).
 
     python3 art/make_banner.py
@@ -21,11 +21,19 @@ W, H = 1024, 500
 TEXT = {
     'id': dict(
         tag='Kuasai 5.334 kata HSK 1–6,<br>sedikit demi sedikit setiap hari.',
-        chips=['Kartu', 'Kuis', 'Nada', 'Simulasi HSK'],
+        chips=['Kartu', 'Kuis', 'Bicara BCT', 'Simulasi HSK'],
     ),
     'en': dict(
         tag='Master all 5,334 HSK 1–6 words,<br>a little every day.',
-        chips=['Cards', 'Quiz', 'Tones', 'HSK mock exam'],
+        chips=['Cards', 'Quiz', 'Speak BCT', 'HSK mock exam'],
+    ),
+    'th': dict(
+        tag='ท่องศัพท์ HSK 1–6 ครบ 5,334 คำ<br>ทีละนิดทุกวัน',
+        chips=['การ์ด', 'แบบทดสอบ', 'พูด BCT', 'สอบจำลอง HSK'],
+    ),
+    'vi': dict(
+        tag='Nắm vững 5.334 từ HSK 1–6,<br>mỗi ngày một chút.',
+        chips=['Thẻ', 'Trắc nghiệm', 'Nói BCT', 'Thi thử HSK'],
     ),
 }
 
@@ -45,20 +53,21 @@ def font(name, file, weight):
 
 def page(lang):
     t = TEXT[lang]
-    shots = ROOT / 'store/shots' / lang
-    home = data_url(shots / '1-home.png', (540, 960), 'JPEG')
-    soul = data_url(shots / '2-soul.png', (540, 960), 'JPEG')
+    shots = ROOT / 'store/device' / f's26-{lang}'  # made by test/store_listing_test.dart + make_device_bars.py
+    home = data_url(shots / '1-home.png', (540, 1080), 'JPEG')
+    soul = data_url(shots / '8-talk.png', (540, 1080), 'JPEG')
     icon = data_url(ROOT / 'art/play-icon-512.png', (192, 192))
     faces = ''.join([
         font('J', 'pjs-500.ttf', 500), font('J', 'pjs-700.ttf', 700), font('J', 'pjs-800.ttf', 800),
         font('S', 'serif-sc-900.ttf', 900),
+        font('T', 'thai-600.ttf', 500), font('T', 'thai-700.ttf', 700), font('T', 'thai-700.ttf', 800),
     ])
     chips = ''.join(f'<span>{c}</span>' for c in t['chips'])
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>
 {faces}
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:{W}px;height:{H}px;overflow:hidden}}
-body{{position:relative;font-family:J,sans-serif;color:#fff;
+body{{position:relative;font-family:J,T,S,sans-serif;color:#fff;
   background:
     radial-gradient(560px 420px at 8% 0%, rgba(255,92,58,.85), transparent 70%),
     radial-gradient(520px 460px at 100% 100%, rgba(40,96,255,.75), transparent 70%),

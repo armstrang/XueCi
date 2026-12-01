@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 R = pathlib.Path(__file__).resolve().parent.parent
 DEV = {  # name: (dpr, status bar dp)
-    's26': (2.625, 34),
+    's26': (2.5, 36),
     'galaxytab': (2.0, 28),
     'galaxytab-land': (2.0, 28),
     'oppopadmini': (2.1, 28),
