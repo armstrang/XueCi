@@ -2,6 +2,13 @@
 
 Regular changes to main produce alpha test builds. An explicitly authorized final release publishes the signed APK to GitHub and prepares a Play-signed bundle.
 
+## v1.14
+
+- Offline Mandarin voice: a built-in neural voice and speech recognizer run on the phone, so pronunciation and speaking practice work without internet.
+- Hanzi writing practice in a 田字格 grid with stroke order.
+- A newer memory engine (FSRS-6) for review scheduling.
+- Faster cold start, smoother scrolling on 120 Hz screens, a lighter grammar list, and clearer cues in study flows.
+
 ## v1.13.2
 
 - Redesigned the Speak BCT level picker and recording controls. Choose an alternative transcript when your device offers one, and open a dedicated results page.
