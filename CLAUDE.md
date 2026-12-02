@@ -253,15 +253,24 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
 - **Reading R8 failures:** locally inspect `mobile/build/app/outputs/mapping/release/missing_rules.txt` after a failed
   release build; in CI check the `"Build signed APK"` step of `.github/workflows/build-apk.yml` or `build.txt` on branch
   `ci-out/main` (pushed by `.github/workflows/flutter.yml`).
-- **Offline speech runtime & models (`mobile/tool/fetch_sherpa.py`):** downloads `sherpa-onnx-2.0.3.aar` (~50 MB),
-  `vits-icefall-zh-aishell3` Mandarin TTS (~30 MB archive, ~204 MB extracted), and
-  `sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23` int8 streaming ASR (~71 MB archive, ~24 MB extracted) — all
-  Apache-2.0 (notices in `mobile/assets/legal/licenses.txt`). Gitignored and never committed; cached in CI with
-  `actions/cache` keyed on `hashFiles('mobile/tool/fetch_sherpa.py')`. Resulting `arm64-v8a` release APK is ~173 MiB
-  (~181 MB), so `flutter.yml` keeps the APK out of the `ci-out/<branch>` git repo (GitHub 100 MB git file limit) and
-  publishes it only as a GitHub Release asset (`XueCiMandarin-alpha.apk`).
-- **ABI splits (`XC_ABIS`):** sideload/alpha APKs build `arm64-v8a` only (`XC_ABIS=arm64-v8a`); Play AABs build
-  `arm64-v8a,armeabi-v7a` (`XC_ABIS=arm64-v8a,armeabi-v7a`).
+- **Offline speech runtime & models (`mobile/tool/fetch_sherpa.py`, `SherpaPack.kt`):** downloads `sherpa-onnx-2.0.3.aar`
+  (~50 MB), `vits-icefall-zh-aishell3` Mandarin TTS (~30 MB archive; omits redundant `rule.far` and keeps `model.onnx`,
+  `lexicon.txt`, `tokens.txt`, and text-normalization FSTs = 31.2 MB raw), and
+  `sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23` int8 streaming ASR (24.2 MB raw) — all Apache-2.0 (notices in
+  `mobile/assets/legal/licenses.txt`, plus 0BSD/Public Domain for `org.tukaani:xz`). `fetch_sherpa.py` packs them
+  deterministically into `assets/sherpa/{tts,asr}.tar.xz` (**24.6 MiB** / **16.6 MiB**) + `.sha256` stamps (`noCompress += "xz"`).
+  At first launch after install or model-changing update, `SherpaPack.kt` atomically extracts each archive **once** into
+  `context.noBackupFilesDir/sherpa/<name>/` (verified by `.ready` SHA-256 stamp; subsequent launches skip extraction in
+  <1 ms) and `NeuralTts`/`NeuralAsr` load directly from disk via `newFromFile` (`assetManager = null`). Gitignored and
+  never committed; cached in CI with `actions/cache` keyed on `hashFiles('mobile/tool/fetch_sherpa.py')`. Resulting
+  `arm64-v8a` release APK is **100 MiB (104.2 MB)**; `flutter.yml` keeps the APK out of `ci-out/<branch>` (GitHub 100 MB
+  git file limit) and publishes it as a GitHub Release asset (`XueCiMandarin-alpha.apk`) on `main`.
+- **ABI splits & native libs (`XC_ABIS`, `packaging.jniLibs.excludes` in `build.gradle.kts`):** sideload/alpha APKs build
+  `arm64-v8a` only (`XC_ABIS=arm64-v8a`); Play AABs build `arm64-v8a,armeabi-v7a` (estimated ~91 MB 2-ABI AAB, ~74 MB
+  per-device Play download). Because Flutter's Gradle plugin injects its default ABIs (`armeabi-v7a`, `arm64-v8a`,
+  `x86_64`) into `ndk.abiFilters`, `build.gradle.kts` also enforces `packaging.jniLibs.excludes` for every ABI outside
+  `targetAbis` and excludes unused `libsherpa-onnx-c-api.so` and `libsherpa-onnx-cxx-api.so` (`libsherpa-onnx-jni.so`
+  only needs `libonnxruntime.so` + Android system libs, verified by `readelf -d` in `flutter.yml`).
 - **Speech & ASR source order (`MainActivity.kt`):** bundled offline `NeuralTts` and `NeuralAsr` run first on-device
   (with zero internet); phone system `SpeechEngine` (TTS) and `Listen` (`SpeechRecognizer`) serve as automatic fallbacks
   or user-selected system voice.
