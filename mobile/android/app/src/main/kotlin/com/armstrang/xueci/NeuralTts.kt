@@ -15,6 +15,7 @@ import com.k2fsa.sherpa.onnx.OfflineTtsModelConfig
 import com.k2fsa.sherpa.onnx.OfflineTtsVitsModelConfig
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.min
@@ -24,7 +25,8 @@ import kotlin.math.roundToInt
  * Embedded offline Mandarin Neural TTS powered by sherpa-onnx (vits-icefall-zh-aishell3, Apache-2.0).
  *
  * Features:
- * - Zero internet required; loads model assets lazily off the UI thread.
+ * - Zero internet required; extracts bundled `.tar.xz` model once per install/update into `noBackupFilesDir`
+ *   and loads it lazily off the UI thread via `newFromFile` (lower RAM than `AssetManager`).
  * - Curated female & male Mandarin voice presets (`neural:f1`, `neural:f2`, `neural:m1`, `neural:m2`).
  * - In-memory LRU PCM cache (up to 64 clips / 16 MB) so repeated taps play in <5 ms with zero inference.
  * - Transient ducking AudioFocus, muted-volume warning, multi-segment playback with silent pauses,
@@ -93,9 +95,13 @@ class NeuralTts(
     private var focusRequest: AudioFocusRequest? = null
     private var hasFocus = false
 
-    private val bundled: Boolean by lazy {
+    private val hasLegacyAssets: Boolean by lazy {
         val files = runCatching { appCtx.assets.list(ASSET_DIR)?.toSet() }.getOrNull().orEmpty()
         files.contains("model.onnx") && files.contains("tokens.txt") && files.contains("lexicon.txt")
+    }
+
+    private val bundled: Boolean by lazy {
+        SherpaPack.hasPack(appCtx, PACK_NAME) || hasLegacyAssets
     }
 
     fun isBundled(): Boolean = bundled && !initFailed
@@ -227,19 +233,54 @@ class NeuralTts(
         engine?.let { return it }
         if (!bundled || initFailed || released) return null
         return try {
-            val files = appCtx.assets.list(ASSET_DIR)?.toSet().orEmpty()
-            val fsts = listOf("phone.fst", "date.fst", "number.fst", "new_heteronym.fst")
-                .filter { files.contains(it) }
-                .joinToString(",") { "$ASSET_DIR/$it" }
-            val fars = if (files.contains("rule.far")) "$ASSET_DIR/rule.far" else ""
             val threads = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 4)
+            val usePack = SherpaPack.hasPack(appCtx, PACK_NAME)
+            val assetMgr: android.content.res.AssetManager?
+            val modelPath: String
+            val lexiconPath: String
+            val tokensPath: String
+            val fsts: String
+            val fars: String
+
+            if (usePack) {
+                val dir = SherpaPack.ensureExtracted(appCtx, PACK_NAME) { d ->
+                    File(d, "model.onnx").length() > 0L &&
+                        File(d, "lexicon.txt").length() > 0L &&
+                        File(d, "tokens.txt").length() > 0L
+                } ?: run {
+                    initFailed = true
+                    return null
+                }
+                assetMgr = null
+                modelPath = File(dir, "model.onnx").absolutePath
+                lexiconPath = File(dir, "lexicon.txt").absolutePath
+                tokensPath = File(dir, "tokens.txt").absolutePath
+                fsts = listOf("phone.fst", "date.fst", "number.fst", "new_heteronym.fst")
+                    .map { File(dir, it) }
+                    .filter { it.isFile && it.length() > 0L }
+                    .joinToString(",") { it.absolutePath }
+                val farFile = File(dir, "rule.far")
+                fars = if (farFile.isFile && farFile.length() > 0L) farFile.absolutePath else ""
+            } else if (hasLegacyAssets) {
+                val files = appCtx.assets.list(ASSET_DIR)?.toSet().orEmpty()
+                assetMgr = appCtx.assets
+                modelPath = "$ASSET_DIR/model.onnx"
+                lexiconPath = "$ASSET_DIR/lexicon.txt"
+                tokensPath = "$ASSET_DIR/tokens.txt"
+                fsts = listOf("phone.fst", "date.fst", "number.fst", "new_heteronym.fst")
+                    .filter { files.contains(it) }
+                    .joinToString(",") { "$ASSET_DIR/$it" }
+                fars = if (files.contains("rule.far")) "$ASSET_DIR/rule.far" else ""
+            } else {
+                return null
+            }
 
             val config = OfflineTtsConfig(
                 model = OfflineTtsModelConfig(
                     vits = OfflineTtsVitsModelConfig(
-                        model = "$ASSET_DIR/model.onnx",
-                        lexicon = "$ASSET_DIR/lexicon.txt",
-                        tokens = "$ASSET_DIR/tokens.txt",
+                        model = modelPath,
+                        lexicon = lexiconPath,
+                        tokens = tokensPath,
                     ),
                     numThreads = threads,
                     debug = false,
@@ -250,7 +291,7 @@ class NeuralTts(
                 maxNumSentences = 1,
                 silenceScale = 0.2f,
             )
-            OfflineTts(assetManager = appCtx.assets, config = config).also { engine = it }
+            OfflineTts(assetManager = assetMgr, config = config).also { engine = it }
         } catch (_: Throwable) {
             initFailed = true
             null
@@ -439,6 +480,7 @@ class NeuralTts(
     }
 
     companion object {
+        private const val PACK_NAME = "tts"
         private const val ASSET_DIR = "sherpa/tts"
         const val DEFAULT_PRESET_ID = "neural:f1"
         const val SYSTEM_VOICE_ID = "system"
