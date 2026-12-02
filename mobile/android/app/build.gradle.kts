@@ -77,6 +77,23 @@ android {
         noCompress += "xz"
     }
 
+    packaging {
+        jniLibs {
+            // Flutter's Gradle plugin injects its default ABIs (armeabi-v7a, arm64-v8a, x86_64) into
+            // ndk.abiFilters, which caused sherpa-onnx.aar to bundle unused ABI slices (~60 MB in APK).
+            // Exclude every ABI outside our target list explicitly, plus the C/C++ API wrappers that
+            // Kotlin JNI (libsherpa-onnx-jni.so -> libonnxruntime.so) never loads (~5.3 MB per ABI).
+            val targetAbis = (if (xcAbis.isNotEmpty()) xcAbis else listOf("arm64-v8a", "armeabi-v7a")).toSet()
+            for (abi in listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")) {
+                if (abi !in targetAbis) {
+                    excludes += "lib/$abi/**"
+                }
+            }
+            excludes += "**/libsherpa-onnx-c-api.so"
+            excludes += "**/libsherpa-onnx-cxx-api.so"
+        }
+    }
+
     lint {
         checkReleaseBuilds = false
         abortOnError = false
