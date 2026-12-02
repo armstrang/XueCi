@@ -70,7 +70,7 @@ class _ShadowingState extends State<ShadowingScreen> {
             _ShadowItem(
               badge: 'HSK $_hskLv',
               zh: w.z.trim(),
-              py: w.zp.replaceAll(_braceRe, '').trim(),
+              py: (w.zp ?? '').replaceAll(_braceRe, '').trim(),
               tr: app.tr(w),
             ),
       ];

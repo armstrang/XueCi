@@ -946,7 +946,7 @@ class _GrammarState extends State<GrammarScreen> {
                 ),
               ),
               Spk(it.d.z, size: 34),
-              PhraseMic(target: it.d.z, pinyin: it.d.zp.replaceAll(_gramBraceRe, ''), translation: _tr(it.d), size: 34),
+              PhraseMic(target: it.d.z, pinyin: it.d.zp?.replaceAll(_gramBraceRe, ''), translation: _tr(it.d), size: 34),
             ],
           ),
         ),
