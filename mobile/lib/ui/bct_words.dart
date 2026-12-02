@@ -12,7 +12,7 @@ import 'icons.dart';
 import 'sheet.dart';
 import 'theme.dart';
 import 'widgets.dart';
-import 'word_ui.dart' show Spk;
+import 'word_ui.dart' show PhraseMic, Spk;
 import 'write_sheet.dart' show WriteBtn;
 
 void openBctWords(BuildContext context, [String book = 'b']) =>
@@ -347,6 +347,13 @@ class _WordsState extends State<BctWordsPage> {
                 ),
                 const SizedBox(width: 4),
                 Spk(word.h, pinyin: word.p, size: 30),
+                PhraseMic(
+                  target: word.h,
+                  pinyin: word.p,
+                  translation: _m(word),
+                  sentence: false,
+                  size: 30,
+                ),
                 WriteBtn(word.h, pinyin: word.p, meaning: _m(word), size: 30),
               ],
             ),
@@ -472,6 +479,13 @@ class BctExample extends StatelessWidget {
             ),
             const SizedBox(width: 6),
             Spk(z, size: small ? 26 : 32),
+            PhraseMic(
+              target: z,
+              pinyin: w.zp?.replaceAll(_braceRe, ''),
+              translation: tr,
+              sentence: true,
+              size: small ? 26 : 32,
+            ),
           ],
         ),
         if (w.zp != null) ...[

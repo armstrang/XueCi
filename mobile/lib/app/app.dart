@@ -25,6 +25,7 @@ import '../engine/learn.dart';
 import '../i18n/l10.dart';
 import 'bct_prog.dart';
 import 'bct_rank.dart';
+import 'daily_talk.dart';
 import 'grammar.dart';
 import 'hskk.dart';
 import 'mastery.dart';
@@ -808,6 +809,26 @@ class App extends ChangeNotifier {
     }();
   }
 
+  DailyBank? dailyTalk;
+  Future<DailyBank?>? _dailyTalkFut;
+  bool dailyTalkActive = false;
+
+  Future<DailyBank?> ensureDailyTalk() {
+    if (dailyTalk != null) return Future.value(dailyTalk);
+    return _dailyTalkFut ??= () async {
+      try {
+        final b = await DailyBank.load(bundle);
+        dailyTalk = b;
+        notifyListeners();
+        return b;
+      } catch (_) {
+        _dailyTalkFut = null;
+        notifyListeners();
+        return null;
+      }
+    }();
+  }
+
   /// the levels the grammar book shows (the advanced band as one level 7, after the gate)
   List<int> get gramLevels => gram?.levelsOf(gramBook) ?? const [];
 
@@ -887,6 +908,7 @@ class App extends ChangeNotifier {
       mockPick = '';
     }
     if (s != 'talk') talkActive = false;
+    if (s != 'dailytalk') dailyTalkActive = false;
     runner.reset();
     menuOpen = false;
     screen = s;

@@ -145,6 +145,12 @@ def main():
     for p in problems:
         print('speak:', p)
     write(os.path.join(OUT_DATA, 'speak.json'), pack(bank))
+    daily_src = os.path.join(ROOT, 'content', 'speak', 'daily_talk.json')
+    if os.path.exists(daily_src):
+        with open(daily_src, encoding='utf8') as fh:
+            dt_txt = fh.read()
+        assert not [w for w in SECRET if w in dt_txt], 'daily_talk.bin contains secret'
+        write(os.path.join(OUT_DATA, 'daily_talk.bin'), zlib.compress(dt_txt.encode('utf8'), 9))
     for f in sorted(os.listdir(OUT_DATA)):
         if f.endswith('.json'):
             with open(os.path.join(OUT_DATA, f), encoding='utf8') as fh:
