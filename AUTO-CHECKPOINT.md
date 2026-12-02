@@ -291,7 +291,34 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
   - `build-apk.yml` tidak dijalankan dan tidak ada tag dibuat.
 - Uji perangkat: **belum diuji di HP fisik** (menunggu persetujuan `"Simpan"` dari Josh untuk merge PR ke `main` agar `v1.0-alpha-54` terbit).
 - Langkah berikutnya:
-  1. Menunggu konfirmasi `"Simpan"` dari Josh untuk menggabungkan PR `antigravity/speaking-v2-stats-streak` → `main` (memicu `flutter.yml` di `main` untuk menerbitkan `v1.0-alpha-54`).
+  1. Menunggu konfirmasi `"Simpan"` dari Josh untuk menggabungkan PR `antigravity/speaking-v2-stats-streak` → `main` (memicu `flutter.yml` di `main` untuk menerbitkan `v1.0-alpha-54`). *(Selesai — PR #8 digabung di `b74d062`, `v1.0-alpha-54` terbit dan diuji Josh di HP.)*
+
+## AUTO-CHECKPOINT · 2 Desember 2026 · Pre-Flight v1.14 / Play Store Audit: Unified Soul Sea Stats, Interactive Charts, RAM/Storage Safety & 16 KB ELF Audit (Antigravity)
+- Sedang dikerjakan oleh: *(kosong — PR #9 digabung ke `main` atas persetujuan `"Simpan dan push"` dari Josh)*
+- Tujuan: menindaklanjuti hasil wawancara `/grill-me` pra-rilis publik v1.14 / Google Play Store:
+  1. **Hapus halaman ganda Statistik (`app.dart`, `shell.dart`, `screens.dart`, `soul.dart`)**:
+     - Route `'stats'` kini membuka **Lautan Jiwa → tab Statistik** (`app.soulTab = 1`) sehingga pintasan dari kartu Penguasaan di Beranda langsung menuju satu halaman statistik terpadu tanpa duplikasi.
+     - Stempel ranah (`SoulOrbButton`) ikut aktif di `'stats'` (mengetuknya dari tab Statistik kembali ke tab Lautan Jiwa), dan navigasi balik menghormati `app.prevScreen`.
+  2. **Statistik Lanjutan Interaktif & Collapsible Word Map (`stats_adv.dart`, `stats.dart`, `speaking_i18n.dart`)**:
+     - **Heatmap 12 Minggu**: sumbu hari sesuai kalender, sumbu bulan tanpa tumpuk, legenda intensitas (*Sedikit → Banyak*), serta ketuk sel untuk melihat tanggal + jumlah jawaban (dengan label TalkBack `Semantics`).
+     - **Tren 14 Hari**: sumbu tanggal (awal/tengah/hari ini), legenda warna akurasi (`≥80%`, `60–79%`, `<60%`), dan ketuk batang untuk detail harian.
+     - **Peta Kata HSK**: dibungkus akordeon `_Fold` agar tab Statistik tetap ringkas.
+  3. **Hemat RAM, Low-Storage, Baterai & Audit 16 KB Play Store (`NeuralAsr.kt`, `SherpaPack.kt`, `MainActivity.kt`, `flutter.yml`)**:
+     - `MainActivity.onTrimMemory()` melepas bobot ONNX (~70–90 MB native RAM) via `NeuralAsr.unloadRecognizer()` (aman thread dengan `liveActiveCount` + `recognizerLock`) saat app di background/RAM rendah.
+     - `MainActivity.onResume()` memperbarui `enableHighRefreshRate()` secara adaptif saat Battery Saver diubah.
+     - `SherpaPack.ensureExtracted()` memeriksa sisa storage via `StatFs` (margin 110 MB) dan `NeuralAsr` tidak menonaktifkan ASR permanen saat gagal sementara karena storage penuh.
+     - Audit otomatis **16 KB ELF page-size alignment** (`readelf -lW`) ditambahkan di `.github/workflows/flutter.yml`.
+- Cabang & PR: PR #9 (`antigravity/v114-preflight-polish`, berbasis `origin/main` `b74d062`, commit `a385d0b` + `42c6942`).
+- File milik Claude (`store/listing.md`, `docs/privacy/`, `CHANGELOG.md`, `.github/workflows/build-apk.yml`) **tidak disentuh**.
+- Hasil verifikasi & CI:
+  - CI `flutter.yml` run `46991580901` (https://github.com/armstrang/XueCi/actions/runs/46991580901) pada `42c6942`: **HIJAU (success, 10m21s)** — `assets: success`, `pub: success`, `analyze: success`, `test: success` (**`+550 ~226: All tests passed!`** termasuk `a11y_test`, `contrast_test`, `bigtext_test`, `rotate_test`, `secret_test`, `screens_test`, `speaking_suite_test`), `apk: success` (`115 MiB` / `119.709.177 bytes`).
+  - **Audit 16 KB ELF Google Play (`arm64-v8a`)**: **ALL PASS (`>= 0x4000`)** — `libapp.so (0x10000)`, `libflutter.so (0x10000)`, `libonnxruntime.so (0x4000)`, `libsherpa-onnx-jni.so (0x4000)`.
+- Catatan Handoff v1.14 untuk Claude (sebelum menjalankan `build-apk.yml` untuk rilis resmi Play Store):
+  1. `docs/privacy/index.html` (baris 96): perbarui klaim "model suara offline tertanam" → pelafalan memakai TTS sistem HP (sedangkan ASR offline tetap tertanam di perangkat), plus sebutkan Widget Streak baru.
+  2. `CHANGELOG.md` (`## v1.14`) & `store/listing.md` (4 bahasa): selaraskan narasi ASR offline + TTS sistem HP, serta tambahkan 120 Percakapan Harian HSK + AI Lokal, Shadowing HSK/BCT, Statistik Lanjutan Lautan Jiwa, dan Widget Streak.
+  3. `.github/workflows/build-apk.yml` (step `Seal the Play bundle`): AAB 2-ABI diproyeksikan ~106–112 MB (melebihi batas blob 100 MiB GitHub di branch `aab-out`) — disarankan pecah `XueCiMandarin.aab.enc` dengan `split -b 80m` sebelum `git push aab-out`.
+  4. Jalankan ulang `store_device_test` untuk memperbarui screenshot `8-stats`.
+- Uji perangkat: **belum diuji di HP fisik** (menunggu `v1.0-alpha-55` selesai dibangun dari `main`).
 
 
 
