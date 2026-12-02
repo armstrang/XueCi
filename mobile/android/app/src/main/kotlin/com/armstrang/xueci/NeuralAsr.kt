@@ -69,23 +69,40 @@ class NeuralAsr(
         val tokens: String,
     )
 
-    private val modelFiles: ModelFiles? by lazy {
+    private val legacyAssetFiles: ModelFiles? by lazy {
         val files = runCatching { appCtx.assets.list(ASSET_DIR)?.toList() }.getOrNull().orEmpty()
-        val enc = files.firstOrNull { it.startsWith("encoder") && it.endsWith(".int8.onnx") }
-            ?: files.firstOrNull { it.startsWith("encoder") && it.endsWith(".onnx") }
-        val dec = files.firstOrNull { it.startsWith("decoder") && it.endsWith(".int8.onnx") }
-            ?: files.firstOrNull { it.startsWith("decoder") && it.endsWith(".onnx") }
-        val join = files.firstOrNull { it.startsWith("joiner") && it.endsWith(".int8.onnx") }
-            ?: files.firstOrNull { it.startsWith("joiner") && it.endsWith(".onnx") }
-        val tok = files.firstOrNull { it == "tokens.txt" }
-        if (enc != null && dec != null && join != null && tok != null) {
-            ModelFiles("$ASSET_DIR/$enc", "$ASSET_DIR/$dec", "$ASSET_DIR/$join", "$ASSET_DIR/$tok")
+        resolveFiles(files, prefix = "$ASSET_DIR/")
+    }
+
+    private fun resolveFiles(names: List<String>, prefix: String): ModelFiles? {
+        val enc = names.firstOrNull { it.startsWith("encoder") && it.endsWith(".int8.onnx") }
+            ?: names.firstOrNull { it.startsWith("encoder") && it.endsWith(".onnx") }
+        val dec = names.firstOrNull { it.startsWith("decoder") && it.endsWith(".int8.onnx") }
+            ?: names.firstOrNull { it.startsWith("decoder") && it.endsWith(".onnx") }
+        val join = names.firstOrNull { it.startsWith("joiner") && it.endsWith(".int8.onnx") }
+            ?: names.firstOrNull { it.startsWith("joiner") && it.endsWith(".onnx") }
+        val tok = names.firstOrNull { it == "tokens.txt" }
+        return if (enc != null && dec != null && join != null && tok != null) {
+            ModelFiles("$prefix$enc", "$prefix$dec", "$prefix$join", "$prefix$tok")
         } else {
             null
         }
     }
 
-    fun isBundled(): Boolean = modelFiles != null && !initFailed
+    private fun resolveDir(dir: File): ModelFiles? {
+        val names = dir.listFiles()?.filter { it.isFile && it.length() > 0L }?.map { it.name }.orEmpty()
+        return resolveFiles(names, prefix = "${dir.absolutePath}${File.separator}")
+    }
+
+    fun isBundled(): Boolean = (SherpaPack.hasPack(appCtx, PACK_NAME) || legacyAssetFiles != null) && !initFailed
+
+    /** Extracts the bundled `.tar.xz` ASR pack once per install/update without loading ONNX weights into RAM. */
+    fun extractPackOnly() {
+        if (!SherpaPack.hasPack(appCtx, PACK_NAME) || released) return
+        fileExecutor.execute {
+            if (!released) SherpaPack.ensureExtracted(appCtx, PACK_NAME) { resolveDir(it) != null }
+        }
+    }
 
     fun warmUp() {
         if (!isBundled() || released) return
@@ -355,8 +372,20 @@ class NeuralAsr(
 
     private fun ensureRecognizer(): OnlineRecognizer? {
         recognizer?.let { return it }
-        val files = modelFiles ?: return null
         if (initFailed || released) return null
+        val (assetMgr, files) = when {
+            SherpaPack.hasPack(appCtx, PACK_NAME) -> {
+                val dir = SherpaPack.ensureExtracted(appCtx, PACK_NAME) { resolveDir(it) != null }
+                val extracted = dir?.let { resolveDir(it) }
+                if (extracted == null) {
+                    initFailed = true
+                    return null
+                }
+                null to extracted
+            }
+            legacyAssetFiles != null -> appCtx.assets to legacyAssetFiles!!
+            else -> return null
+        }
         synchronized(recognizerLock) {
             recognizer?.let { return it }
             if (initFailed || released) return null
@@ -387,7 +416,7 @@ class NeuralAsr(
                     maxActivePaths = 4,
                     hotwordsScore = 1.8f,
                 )
-                OnlineRecognizer(assetManager = appCtx.assets, config = config).also { recognizer = it }
+                OnlineRecognizer(assetManager = assetMgr, config = config).also { recognizer = it }
             } catch (_: Throwable) {
                 initFailed = true
                 null
@@ -458,6 +487,7 @@ class NeuralAsr(
     }
 
     companion object {
+        private const val PACK_NAME = "asr"
         private const val ASSET_DIR = "sherpa/asr"
         private const val RATE = 16000
         private const val CHUNK_SAMPLES = 1600 // 100 ms

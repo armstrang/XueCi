@@ -73,6 +73,10 @@ android {
         }
     }
 
+    androidResources {
+        noCompress += "xz"
+    }
+
     lint {
         checkReleaseBuilds = false
         abortOnError = false
@@ -90,6 +94,7 @@ dependencies {
     implementation("androidx.webkit:webkit:1.12.1")
     implementation("androidx.core:core-splashscreen:1.0.1")
     implementation("com.android.billingclient:billing:8.0.0")
+    implementation("org.tukaani:xz:1.10")
     // Fetched during CI (or locally via `python3 mobile/tool/fetch_sherpa.py`).
     val sherpaAar = file("libs/sherpa-onnx.aar")
     if (sherpaAar.exists()) {
