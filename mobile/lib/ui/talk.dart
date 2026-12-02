@@ -572,7 +572,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
         return Align(
           alignment: const Alignment(0, .12),
           child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(16, 12, 16, 108 + bottom),
+            padding: EdgeInsets.fromLTRB(16, 56, 16, 108 + bottom),
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 480),
