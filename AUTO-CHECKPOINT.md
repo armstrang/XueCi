@@ -231,5 +231,33 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
   - `build-apk.yml` tidak dijalankan dan tidak ada tag dibuat.
 - Uji perangkat: **belum diuji di perangkat** (perlu uji langsung di HP Josh setelah PR digabung ke `main` dan `v1.0-alpha-52` terbit: goresan turun di latihan tulis Hanzi, suara sistem otomatis tanpa popup startup, akurasi ASR `multi-zh-hans` di HSKK & Bicara BCT, serta tampilan bahasa Thai/Inggris/Vietnam di Bicara BCT).
 - Langkah berikutnya:
-  1. Menunggu konfirmasi `"Simpan"` dari Josh untuk menggabungkan PR `antigravity/fix-write-tts-asr-i18n` → `main` (yang akan otomatis memicu `flutter.yml` di `main` untuk menerbitkan `v1.0-alpha-52`).
+  1. Menunggu konfirmasi `"Simpan"` dari Josh untuk menggabungkan PR `antigravity/fix-write-tts-asr-i18n` → `main` (yang akan otomatis memicu `flutter.yml` di `main` untuk menerbitkan `v1.0-alpha-52`). *(Selesai — PR #6 digabung di `d1cae2e`, `v1.0-alpha-52` terbit.)*
+
+## AUTO-CHECKPOINT · 2 Desember 2026 · Offline ASR Speaking Suite (+60 Percakapan Harian HSK 1–6, Shadowing, Full BCT Speaking, Grammar Shadowing, 30 Bicara BCT) (Antigravity)
+- Sedang dikerjakan oleh: *(kosong — selesai & CI hijau, menunggu persetujuan `"Simpan"` dari Josh sebelum merge PR ke `main`)*
+- Tujuan: memaksimalkan model ASR offline `multi-zh-hans` (55,5 MiB) yang sudah terpasang di aplikasi (+0 MB ukuran model, hanya +102 KB data teks terkompresi) ke seluruh materi XueCi tanpa mengubah `xc_schema`, tanpa mengubah kunci progres `xc_*`, dan tanpa menambah kepadatan halaman Beranda:
+  1. **Universal `PhraseMic` & `openSpeakPhrase` (`word_ui.dart`)**: modal cek pelafalan serbaguna berbasis `SpeakArea` + `SpokenText` (skor per karakter hijau/merah + ketuk karakter merah untuk dengar ulang) untuk kata maupun kalimat di seluruh aplikasi.
+  2. **Full BCT Speaking (`bct_engine.dart`, `bct_words.dart`, `bct_study.dart`)**: tombol mikrofon di seluruh 4.579 kata BCT A/B, kalimat contoh `BctExample`, sisi belakang kartu BCT, dan mode kuis baru `BctQuizKind.speak` ("Ucapkan") yang terhubung langsung ke jadwal FSRS `BProg` (tanpa mengubah skema penyimpanan).
+  3. **Grammar Shadowing (`grammar.dart`)**: tombol `PhraseMic` tersusun rapi di bawah tombol speaker pada seluruh 3.036 kalimat contoh tata bahasa HSK 1–6 (451 poin) serta baris hasil latihan tata bahasa.
+  4. **Sentence Shadowing Station (`shadowing.dart`, diakses dari tab `Bicara` / `hskk.dart`)**: latihan shadowing bebas offline (tidak mengubah FSRS/skema) untuk 5.334 kalimat HSK 1–6 serta 1.100 kalimat BCT A/B (300 A + 800 B), lengkap dengan skor per karakter, rata-rata sesi, dan kartu ringkasan.
+  5. **Perluasan Percakapan Interaktif 4 Bahasa (`id`, `en`, `th`, `vi`)**:
+     - **Bicara BCT**: diperluas dari 20 → **30 skenario** (`practice.dart`: 15 BCT A + 15 BCT B, masing-masing 2 varian detail acak, 4 bahasa).
+     - **Percakapan Harian HSK 1–6 (`daily_talk.json` → `daily_talk.bin` 102 KB, `daily_talk.dart`, `ui/daily_talk.dart`, diakses dari `hskk.dart`)**: **60 skenario terkurasi** (tepat 10 topik per tingkat HSK 1–6 × 3 babak = 180 babak, 4 bahasa penuh, nol kebocoran bahasa Indonesia, nol bocor rahasia HSK), memakai alur rekam → putar ulang & pilih transkrip → kirim seperti Bicara BCT (dengan fallback otomatis ke live offline ASR) dan latihan bebas tanpa menyentuh FSRS.
+- Cabang & commit: cabang `antigravity/asr-speaking-suite` (berbasis `origin/main` `d1cae2e`):
+  - `206a2b9` — `[Antigravity] Add offline ASR Speaking Suite (BCT, Grammar, Shadowing, 60 HSK Daily Conversations, +10 Bicara BCT)`
+  - `4ec85d7` — `[Antigravity] Fix nullable Word.zp handling in shadowing and grammar PhraseMic`
+  - `dbe9cb5` — `[Antigravity] Reset dailyTalkActive on route change and fix HskkScreen viewport scroll in test`
+  - `968fde2` — `[Antigravity] Initialize DailyTalkScreen synchronously from cached bank`
+- File yang dibuat / diubah:
+  - Baru: `content/speak/daily_talk.json`, `mobile/lib/app/daily_talk.dart`, `mobile/lib/app/speaking_i18n.dart`, `mobile/lib/ui/daily_talk.dart`, `mobile/lib/ui/shadowing.dart`, `mobile/test/speaking_suite_test.dart`
+  - Diubah: `mobile/tool/make_assets.py`, `mobile/lib/app/{app,bct_engine}.dart`, `mobile/lib/app/talk/practice.dart`, `mobile/lib/ui/{word_ui,bct_words,bct_study,grammar,hskk,shell}.dart`, `mobile/test/talk_practice_test.dart`, `AUTO-CHECKPOINT.md`
+  - File milik Claude (`store/listing.md`, `docs/privacy/`, `CHANGELOG.md`, `.github/workflows/build-apk.yml`) **tidak disentuh**.
+- Hasil verifikasi & CI:
+  - CI `flutter.yml` run `46828808181` (https://github.com/armstrang/XueCi/actions/runs/46828808181) pada `968fde2`: **HIJAU (success, 10m38s)** — `assets: success` (`daily_talk.bin 102 KB`, 0 secret leaks), `pub: success`, `analyze: success` (0 error, 0 warning baru), `test: success` (`+548 ~226: All tests passed!` termasuk `speaking_suite_test.dart`, `talk_practice_test.dart`, `contrast_test.dart`, `a11y_test.dart`, `secret_test.dart`, `screens_test.dart`), `apk: success`.
+  - Ukuran APK rilis `arm64-v8a`: **114 MiB (`119.431.226 bytes` / 119,4 MB)** — hanya +0,2 MB dibanding `v1.0-alpha-52` (`119,2 MB`).
+  - `build-apk.yml` tidak dijalankan dan tidak ada tag dibuat.
+- Uji perangkat: **belum diuji di HP fisik** (perlu uji langsung di HP Josh setelah PR digabung ke `main` dan `v1.0-alpha-53` terbit: `PhraseMic` di BCT & Grammar, kuis `BctQuizKind.speak`, `ShadowingScreen` HSK 1–6 & BCT A/B, 30 skenario Bicara BCT, serta 60 Percakapan Harian HSK 1–6 alur rekam → putar ulang → kirim).
+- Langkah berikutnya:
+  1. Menunggu konfirmasi `"Simpan"` dari Josh untuk menggabungkan PR `antigravity/asr-speaking-suite` → `main` (yang akan otomatis memicu `flutter.yml` di `main` untuk menerbitkan `v1.0-alpha-53`).
+
 
