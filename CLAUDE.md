@@ -249,31 +249,33 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
     `assets/legacy.html` under R8 `fullMode`.
   - `com.android.billingclient.api.**`: Google Play Billing 8 client (`Donate.kt`; AAR also bundles consumer rules).
   - `com.k2fsa.sherpa.onnx.**` + `native <methods>`: JNI classes, constructors, fields, and native methods read by name
-    from `libsherpa-onnx-jni.so` (`NeuralTts.kt`, `NeuralAsr.kt`).
+    from `libsherpa-onnx-jni.so` (`NeuralAsr.kt`).
 - **Reading R8 failures:** locally inspect `mobile/build/app/outputs/mapping/release/missing_rules.txt` after a failed
   release build; in CI check the `"Build signed APK"` step of `.github/workflows/build-apk.yml` or `build.txt` on branch
   `ci-out/main` (pushed by `.github/workflows/flutter.yml`).
-- **Offline speech runtime & models (`mobile/tool/fetch_sherpa.py`, `SherpaPack.kt`):** downloads `sherpa-onnx-2.0.3.aar`
-  (~50 MB), `vits-icefall-zh-aishell3` Mandarin TTS (~30 MB archive; omits redundant `rule.far` and keeps `model.onnx`,
-  `lexicon.txt`, `tokens.txt`, and text-normalization FSTs = 31.2 MB raw), and
-  `sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23` int8 streaming ASR (24.2 MB raw) — all Apache-2.0 (notices in
-  `mobile/assets/legal/licenses.txt`, plus 0BSD/Public Domain for `org.tukaani:xz`). `fetch_sherpa.py` packs them
-  deterministically into `assets/sherpa/{tts,asr}.tar.xz` (**24.6 MiB** / **16.6 MiB**) + `.sha256` stamps (`noCompress += "xz"`).
-  At first launch after install or model-changing update, `SherpaPack.kt` atomically extracts each archive **once** into
-  `context.noBackupFilesDir/sherpa/<name>/` (verified by `.ready` SHA-256 stamp; subsequent launches skip extraction in
-  <1 ms) and `NeuralTts`/`NeuralAsr` load directly from disk via `newFromFile` (`assetManager = null`). Gitignored and
-  never committed; cached in CI with `actions/cache` keyed on `hashFiles('mobile/tool/fetch_sherpa.py')`. Resulting
-  `arm64-v8a` release APK is **100 MiB (104.2 MB)**; `flutter.yml` keeps the APK out of `ci-out/<branch>` (GitHub 100 MB
-  git file limit) and publishes it as a GitHub Release asset (`XueCiMandarin-alpha.apk`) on `main`.
+- **Offline speech recognition (`mobile/tool/fetch_sherpa.py`, `SherpaPack.kt`, `NeuralAsr.kt`):** downloads
+  `sherpa-onnx-2.0.3.aar` (~50 MB) and `sherpa-onnx-streaming-zipformer-multi-zh-hans-int8-2023-12-13` (14,000-hour
+  multi-domain Mandarin Zipformer2 int8, 72.8 MB raw — Apache-2.0; notices in `mobile/assets/legal/licenses.txt`, plus
+  0BSD/Public Domain for `org.tukaani:xz`). Bundled `vits-icefall-zh-aishell3` TTS was removed (robotic); TTS now uses
+  the phone's system voice (`SpeechEngine.kt`, offline-first `zh-CN`/`Hans`, then network system voice / `zh-TW`/`zh-SG`
+  fallback, no forced startup download popup; stale `noBackupFilesDir/sherpa/tts` is auto-cleaned on startup).
+  `fetch_sherpa.py` packs the ASR model deterministically into `assets/sherpa/asr.tar.xz` (**55.5 MiB / 58.2 MB**) +
+  `asr.sha256` (`noCompress += "xz"`). At first launch after install or model-changing update, `SherpaPack.kt`
+  atomically extracts it **once** into `context.noBackupFilesDir/sherpa/asr/` (verified by `.ready` SHA-256 stamp;
+  subsequent launches skip extraction in <1 ms) and `NeuralAsr` loads directly from disk via `newFromFile`
+  (`assetManager = null`, `modelType = ""` auto-detects `zipformer2`). Gitignored and never committed; cached in CI with
+  `actions/cache` keyed on `hashFiles('mobile/tool/fetch_sherpa.py')`. Resulting `arm64-v8a` release APK is **114 MiB
+  (119.2 MB)**; `flutter.yml` keeps the APK out of `ci-out/<branch>` (GitHub 100 MB git file limit) and publishes it as
+  a GitHub Release asset (`XueCiMandarin-alpha.apk`) on `main`.
 - **ABI splits & native libs (`XC_ABIS`, `packaging.jniLibs.excludes` in `build.gradle.kts`):** sideload/alpha APKs build
-  `arm64-v8a` only (`XC_ABIS=arm64-v8a`); Play AABs build `arm64-v8a,armeabi-v7a` (estimated ~91 MB 2-ABI AAB, ~74 MB
+  `arm64-v8a` only (`XC_ABIS=arm64-v8a`); Play AABs build `arm64-v8a,armeabi-v7a` (estimated ~105 MB 2-ABI AAB, ~89 MB
   per-device Play download). Because Flutter's Gradle plugin injects its default ABIs (`armeabi-v7a`, `arm64-v8a`,
   `x86_64`) into `ndk.abiFilters`, `build.gradle.kts` also enforces `packaging.jniLibs.excludes` for every ABI outside
   `targetAbis` and excludes unused `libsherpa-onnx-c-api.so` and `libsherpa-onnx-cxx-api.so` (`libsherpa-onnx-jni.so`
   only needs `libonnxruntime.so` + Android system libs, verified by `readelf -d` in `flutter.yml`).
-- **Speech & ASR source order (`MainActivity.kt`):** bundled offline `NeuralTts` and `NeuralAsr` run first on-device
-  (with zero internet); phone system `SpeechEngine` (TTS) and `Listen` (`SpeechRecognizer`) serve as automatic fallbacks
-  or user-selected system voice.
+- **Speech & ASR source order (`MainActivity.kt`):** TTS uses phone system `SpeechEngine` directly (no bundled robotic
+  TTS); ASR runs bundled offline `NeuralAsr` first on-device (with DC-blocking, soft gain normalization, silence padding,
+  and dual hotword/raw decoding for Bicara BCT), falling back to Android `Listen` (`SpeechRecognizer`) only if needed.
 
 ## CI
 

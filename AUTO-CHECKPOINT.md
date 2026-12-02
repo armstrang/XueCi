@@ -205,3 +205,31 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
 - Langkah berikutnya:
   1. Gabungkan PR `antigravity/compress-sherpa-models` → `main` (oleh Josh atau Claude) agar `flutter.yml` berjalan di `main` dan menerbitkan pre-release `v1.0-alpha-N` (~104 MB) untuk diuji Josh di HP.
   2. Setelah Josh mengonfirmasi ekstraksi pertama kali, TTS offline, dan ASR Bicara BCT berjalan mulus di HP, Claude dapat menjalankan ulang `build-apk.yml` untuk rilis resmi v1.14 (ukuran AAB sekarang diperkirakan ~91 MB, bahkan di bawah 100 MB).
+
+## AUTO-CHECKPOINT · 2 Desember 2026 · Perbaikan Tulis Hanzi, System TTS, Upgrade ASR `multi-zh-hans`, & i18n 4 Bahasa Bicara BCT (Antigravity)
+- Sedang dikerjakan oleh: *(kosong — selesai & CI hijau, menunggu persetujuan `"Simpan"` dari Josh sebelum merge ke `main`)*
+- Tujuan: menindaklanjuti 4 temuan uji perangkat Josh pada `v1.0-alpha-51`:
+  1. **Tulis Hanzi (`write_sheet.dart` + `sheet.dart`)**: mencegah modal tertutup saat menggambar goresan ke bawah (`draggable: false` pada `openWriteSheet` + `GestureDetector` menyerap *vertical drag* di area kanvas).
+  2. **Hapus TTS bawaan robotik & optimalkan Suara Sistem HP**: menghapus `NeuralTts.kt` & model `vits-icefall-zh-aishell3` (Female 1–2 / Male 1–2), membersihkan cache lama `noBackupFilesDir/sherpa/tts`, meningkatkan pemilihan otomatis `SpeechEngine.kt` (prioritas `zh-CN`/`Hans` offline → suara sistem online → fallback `zh-TW`/`zh-SG` Mandarin), migrasi preferensi lama `neural:*`/`system` ke default sistem (`null`), dan menghapus popup paksa unduh TTS saat startup (`goal.dart`, `screens.dart`).
+  3. **Upgrade ASR offline ke `sherpa-onnx-streaming-zipformer-multi-zh-hans-int8-2023-12-13` (Apache-2.0, 14.000 jam)** + optimasi audio & decoding (`NeuralAsr.kt`, `fetch_sherpa.py`, `talk.dart`): auto-deteksi `modelType = ""` (`zipformer2`), filter DC-blocker 1-pole, normalisasi gain lembut untuk suara pelan, padding hening awal 250 ms & akhir 500 ms, beam `maxActivePaths = 6`, aturan endpoint lebih ramah pembelajar, hotword kontekstual per skenario BCT (`hotwordsScore = 1.5f`), serta decoding ganda (dengan hotword + mentah) untuk rekaman Bicara BCT agar menampilkan 2 pilihan transkrip bila berbeda.
+  4. **Lengkapi terjemahan 4 bahasa (`id`, `en`, `th`, `vi`) di Bicara BCT**: menerjemahkan semua 62 baris dialog klien utama (`dialog_i18n.dart` + `dialog.dart`) dan semua 20 skenario latihan + petunjuk kosakata (`practice.dart`), membuka terjemahan balon klien BCT A untuk semua 4 bahasa di `talk.dart`, memperbarui `talkNote` di `content/i18n/{id,en,th,vi}.js` agar jujur menyebut pengenalan suara & penilaian offline di HP, serta menambah tes otomatis anti-kebocoran bahasa Indonesia di `en`/`th`/`vi`.
+- Cabang & commit: cabang `antigravity/fix-write-tts-asr-i18n` (berbasis `origin/main` `4e4c66c`):
+  - `526e031` — `[Antigravity] Fix Hanzi write sheet drag, use system TTS, upgrade offline ASR to multi-zh-hans, and localize Bicara BCT across 4 languages`
+  - `2b7bf5a` — `[Antigravity] Guard _zhe(0) in TalkDialog._formatLine and fix openWriteSheet widget test`
+- File yang berubah:
+  - `mobile/lib/ui/{sheet,write_sheet,goal,screens,settings,talk}.dart`, `mobile/lib/app/app.dart`
+  - `mobile/lib/app/talk/{dialog,practice}.dart`, `mobile/lib/app/talk/dialog_i18n.dart` *(baru)*
+  - `mobile/android/app/src/main/kotlin/com/armstrang/xueci/{MainActivity,SpeechEngine,NeuralAsr}.kt`, hapus `NeuralTts.kt`
+  - `mobile/tool/fetch_sherpa.py`, `mobile/assets/legal/licenses.txt`
+  - `content/i18n/{id,en,th,vi}.js`
+  - `mobile/test/audit_optimizations_test.dart`, `CLAUDE.md`, `AUTO-CHECKPOINT.md`
+  - File milik Claude (`store/listing.md`, `docs/privacy/`, `CHANGELOG.md`, `.github/workflows/build-apk.yml`) **tidak disentuh**.
+- Hasil verifikasi & CI:
+  - CI `flutter.yml` run `46810081374` (https://github.com/armstrang/XueCi/actions/runs/46810081374) pada `2b7bf5a`: **HIJAU (success, 9m48s)** — `assets: success`, `pub: success`, `analyze: success` (0 error, 0 warning), `test: success` (`+544 ~226: All tests passed!`), `apk: success`.
+  - Ukuran paket model ASR `assets/sherpa/asr.tar.xz`: **55,5 MiB (58,2 MB / `58.179.316 bytes`)** dari 72,8 MB mentah (`multi-zh-hans-int8-2023-12-13`), tanpa `tts.tar.xz`.
+  - Ukuran APK rilis `arm64-v8a` dengan R8 `fullMode`: **114 MiB (`119.195.432 bytes` / 119,2 MB)**.
+  - `build-apk.yml` tidak dijalankan dan tidak ada tag dibuat.
+- Uji perangkat: **belum diuji di perangkat** (perlu uji langsung di HP Josh setelah PR digabung ke `main` dan `v1.0-alpha-52` terbit: goresan turun di latihan tulis Hanzi, suara sistem otomatis tanpa popup startup, akurasi ASR `multi-zh-hans` di HSKK & Bicara BCT, serta tampilan bahasa Thai/Inggris/Vietnam di Bicara BCT).
+- Langkah berikutnya:
+  1. Menunggu konfirmasi `"Simpan"` dari Josh untuk menggabungkan PR `antigravity/fix-write-tts-asr-i18n` → `main` (yang akan otomatis memicu `flutter.yml` di `main` untuk menerbitkan `v1.0-alpha-52`).
+

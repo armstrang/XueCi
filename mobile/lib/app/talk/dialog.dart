@@ -13,6 +13,7 @@ import 'practice.dart' show PracticeGoal;
 import 'clauses.dart';
 import 'compensation.dart';
 import 'delivery.dart';
+import 'dialog_i18n.dart';
 import 'nlu.dart';
 
 final _daysRe = RegExp(r'^(\d+)_days$');
@@ -110,8 +111,9 @@ class TalkDialog {
   final Random _rnd;
   final List<Turn> turns = [];
   final bool forwardOnly;
+  final String lang;
   final Set<String> _asked = {};
-  TalkDialog(this.sc, {int seed = 1, this.forwardOnly = false})
+  TalkDialog(this.sc, {int seed = 1, this.forwardOnly = false, this.lang = 'id'})
       : st = ClientState(sc.patience),
         _rnd = Random(seed);
 
@@ -119,12 +121,7 @@ class TalkDialog {
 
   Line _say(String situation) {
     final l = sc.lines[situation]!;
-    final x = l[_rnd.nextInt(l.length)];
-    String f(String s, bool zh) => s
-        .replaceAll('{d}', zh ? sc.deadlineZh : sc.deadlineId)
-        .replaceAll('{p}', st.offeredPct == null ? '' : (zh ? _zhe(st.offeredPct!) : '${st.offeredPct}%'))
-        .replaceAll('{m}', zh ? _zhe(sc.minPct) : '${sc.minPct}%');
-    return Line(f(x.zh, true), f(x.id, false));
+    return _formatLine(l[_rnd.nextInt(l.length)]);
   }
 
   static String _zhe(int pct) {
@@ -393,7 +390,7 @@ class TalkDialog {
       st.turns++;
       final passed = practiceAccepted(text);
       if (passed || st.turns >= sc.patience) st.end = passed ? 'good' : 'lost';
-      final line = passed
+      final rawLine = passed
           ? const Line('好，我确认了，谢谢。', 'Baik, saya sudah mengonfirmasi. Terima kasih.')
           : st.end != null
               ? const Line('这次先到这里吧。', 'Kita cukupkan sampai di sini dulu.')
@@ -402,6 +399,7 @@ class TalkDialog {
                   : st.turns == 1
                       ? const Line('请说明你们具体能怎么安排。', 'Tolong jelaskan tindakan yang bisa kamu ambil.')
                       : const Line('有哪些细节是现在就能确认的？', 'Detail apa yang bisa kamu konfirmasi sekarang?');
+      final line = identical(rawLine, goal.prompt) ? rawLine : _formatLine(rawLine);
       turns.add(Turn(text, frames, line, passed ? 'settled' : 'open', st.mood));
       return line;
     }
@@ -580,11 +578,20 @@ class TalkDialog {
   static final _billingFarewell = RegExp(r'谢谢|感谢|再见|拜拜|期待.{0,5}合作');
 
   Line _formatLine(Line x) {
-    String f(String s, bool zh) => s
-        .replaceAll('{d}', zh ? sc.deadlineZh : sc.deadlineId)
-        .replaceAll('{p}', st.offeredPct == null ? '' : (zh ? _zhe(st.offeredPct!) : '${st.offeredPct}%'))
-        .replaceAll('{m}', zh ? _zhe(sc.minPct) : '${sc.minPct}%');
-    return Line(f(x.zh, true), f(x.id, false));
+    final localized = dialogLineForLang(x.zh, x.id, lang);
+    final deadline = deadlineForLang(sc.deadlineZh, sc.deadlineId, lang);
+    String f(String s, bool zh) {
+      var out = s;
+      if (out.contains('{d}')) out = out.replaceAll('{d}', zh ? sc.deadlineZh : deadline);
+      if (out.contains('{p}')) {
+        out = out.replaceAll('{p}', st.offeredPct == null ? '' : (zh ? _zhe(st.offeredPct!) : '${st.offeredPct}%'));
+      }
+      if (out.contains('{m}') && sc.minPct > 0) {
+        out = out.replaceAll('{m}', zh ? _zhe(sc.minPct) : '${sc.minPct}%');
+      }
+      return out;
+    }
+    return Line(f(x.zh, true), f(localized, false));
   }
 
   static const _forwardFallback = <Line>[
@@ -592,13 +599,15 @@ class TalkDialog {
     Line('我需要明确的答复，请说明具体安排。', 'Saya butuh jawaban yang jelas, tolong sebutkan rencana pastinya.'),
   ];
 
+  static const _wrapUpLine = Line('谢谢，今天先谈到这里。', 'Terima kasih, kita cukupkan pembicaraan hari ini.');
+
   Line _record(String text, List<Frame> frames, String situation) {
     var l = _say(situation);
     if (forwardOnly && st.end == null) {
       if (st.turns >= sc.patience) {
         st.end = 'lost';
         situation = 'lost';
-        l = const Line('谢谢，今天先谈到这里。', 'Terima kasih, kita cukupkan pembicaraan hari ini.');
+        l = _formatLine(_wrapUpLine);
       } else if (!_asked.add(l.zh)) {
         // First try another unseen variant of the same situation so repeated unclear/tooLate/lowPct stays coherent.
         var found = false;
@@ -632,7 +641,7 @@ class TalkDialog {
         if (!found) {
           for (final extra in _forwardFallback) {
             if (_asked.add(extra.zh)) {
-              l = extra;
+              l = _formatLine(extra);
               found = true;
               break;
             }
@@ -641,7 +650,7 @@ class TalkDialog {
         if (!found) {
           st.end = 'lost';
           situation = 'lost';
-          l = const Line('谢谢，今天先谈到这里。', 'Terima kasih, kita cukupkan pembicaraan hari ini.');
+          l = _formatLine(_wrapUpLine);
         }
       }
     }
