@@ -293,6 +293,181 @@ const _a = <Recipe>[
       ),
     ],
   ),
+  (
+    (
+      id: 'Ubah jadwal rapat',
+      en: 'Reschedule meeting',
+      th: 'เลื่อนนัดประชุม',
+      vi: 'Đổi lịch họp',
+    ),
+    '临时有事，明天的会议可以改到{x}吗？',
+    (
+      id: 'Ada urusan mendadak, bisakah rapat besok dipindah ke {x}?',
+      en: 'Something urgent came up—could we move tomorrow\'s meeting to {x}?',
+      th: 'มีธุระด่วนครับ ขอเลื่อนการประชุมพรุ่งนี้ไปเป็น{x}ได้ไหมครับ',
+      vi: 'Có việc gấp, cuộc họp ngày mai có thể chuyển sang {x} không?',
+    ),
+    '没问题，我们可以改到{x}开会。',
+    (
+      id: '改期 · gǎiqī · ubah jadwal | 开会 · kāihuì · rapat',
+      en: '改期 · gǎiqī · reschedule | 开会 · kāihuì · hold a meeting',
+      th: '改期 · gǎiqī · เลื่อนนัด | 开会 · kāihuì · ประชุม',
+      vi: '改期 · gǎiqī · đổi lịch | 开会 · kāihuì · họp',
+    ),
+    '改到|改期|开会|安排',
+    [
+      (
+        '星期五上午',
+        (id: 'Jumat pagi', en: 'Friday morning', th: 'เช้าวันศุกร์', vi: 'sáng thứ Sáu'),
+        '(?:星期五|周五)上午',
+      ),
+      (
+        '下星期一下午',
+        (id: 'Senin sore depan', en: 'next Monday afternoon', th: 'บ่ายวันจันทร์หน้า', vi: 'chiều thứ Hai tuần sau'),
+        '下(?:星期一|周一)下午',
+      ),
+    ],
+  ),
+  (
+    (
+      id: 'Cek pengiriman & resi',
+      en: 'Shipment tracking',
+      th: 'ตรวจสอบเลขพัสดุ',
+      vi: 'Kiểm tra vận đơn',
+    ),
+    '货物已经发出了吗？请问什么时候能把{x}发给我？',
+    (
+      id: 'Apakah barang sudah dikirim? Kapan Anda bisa kirim {x} ke saya?',
+      en: 'Has the shipment gone out? When can you send me the {x}?',
+      th: 'ส่งสินค้าออกไปแล้วหรือยังครับ จะส่ง{x}ให้ผมได้เมื่อไหร่ครับ',
+      vi: 'Hàng đã gửi đi chưa? Xin hỏi khi nào bạn gửi {x} cho tôi?',
+    ),
+    '您好，我们今天把{x}发给您。',
+    (
+      id: '单号 · dānhào · nomor resi | 发货 · fāhuò · kirim barang',
+      en: '单号 · dānhào · tracking number | 发货 · fāhuò · ship goods',
+      th: '单号 · dānhào · เลขพัสดุ | 发货 · fāhuò · จัดส่งสินค้า',
+      vi: '单号 · dānhào · mã vận đơn | 发货 · fāhuò · gửi hàng',
+    ),
+    '发给|发送|提供|寄给',
+    [
+      (
+        '物流单号',
+        (id: 'nomor resi logistik', en: 'logistics tracking number', th: 'เลขติดตามพัสดุ', vi: 'mã vận đơn giao hàng'),
+        '物流单号|运单号|单号',
+      ),
+      (
+        '发货清单',
+        (id: 'daftar pengiriman', en: 'packing list', th: 'รายการจัดส่งสินค้า', vi: 'danh sách giao hàng'),
+        '发货清单|装箱单|清单',
+      ),
+    ],
+  ),
+  (
+    (
+      id: 'Konfirmasi alamat gudang',
+      en: 'Warehouse address check',
+      th: 'ยืนยันที่อยู่คลังสินค้า',
+      vi: 'Xác nhận địa chỉ kho',
+    ),
+    '这批货请不要送到办公室，麻烦改送到{x}，可以吗？',
+    (
+      id: 'Jangan kirim ke kantor, tolong kirim ke {x}, bisa?',
+      en: 'Please do not deliver this batch to the office—can you send it to {x} instead?',
+      th: 'ล็อตนี้ไม่ต้องส่งไปออฟฟิศนะครับ รบกวนส่งไปที่{x}แทนได้ไหมครับ',
+      vi: 'Lô hàng này đừng giao tới văn phòng, phiền giao sang {x} được không?',
+    ),
+    '好的，我们会把货送到{x}。',
+    (
+      id: '仓库 · cāngkù · gudang | 送到 · sòngdào · kirim ke',
+      en: '仓库 · cāngkù · warehouse | 送到 · sòngdào · deliver to',
+      th: '仓库 · cāngkù · คลังสินค้า | 送到 · sòngdào · ส่งไปที่',
+      vi: '仓库 · cāngkù · nhà kho | 送到 · sòngdào · giao tới',
+    ),
+    '送到|寄到|改送|发到',
+    [
+      (
+        '东区仓库',
+        (id: 'gudang kawasan timur', en: 'East District warehouse', th: 'คลังสินค้าเขตตะวันออก', vi: 'kho khu Đông'),
+        '东区仓库|东边仓库',
+      ),
+      (
+        '南门仓库',
+        (id: 'gudang gerbang selatan', en: 'South Gate warehouse', th: 'คลังสินค้าประตูใต้', vi: 'kho cổng Nam'),
+        '南门仓库|南边仓库',
+      ),
+    ],
+  ),
+  (
+    (
+      id: 'Permintaan katalog produk',
+      en: 'Product catalog request',
+      th: 'ขอแคตตาล็อกสินค้า',
+      vi: 'Yêu cầu danh mục sản phẩm',
+    ),
+    '我们对新品很感兴趣，能把{x}发到我们邮箱吗？',
+    (
+      id: 'Kami tertarik dengan produk baru. Bisa kirim {x} ke email kami?',
+      en: 'We are interested in your new products—could you email us the {x}?',
+      th: 'เราสนใจสินค้าใหม่มากครับ ช่วยส่ง{x}มาทางอีเมลให้เราได้ไหมครับ',
+      vi: 'Chúng tôi rất quan tâm đến sản phẩm mới, bạn gửi {x} vào email giúp được không?',
+    ),
+    '好的，我马上把{x}发到您的邮箱。',
+    (
+      id: '产品目录 · chǎnpǐn mùlù · katalog produk | 报价单 · bàojiàdān · daftar harga',
+      en: '产品目录 · chǎnpǐn mùlù · product catalog | 报价单 · bàojiàdān · price list',
+      th: '产品目录 · chǎnpǐn mùlù · แคตตาล็อกสินค้า | 报价单 · bàojiàdān · ใบเสนอราคา',
+      vi: '产品目录 · chǎnpǐn mùlù · danh mục sản phẩm | 报价单 · bàojiàdān · bảng báo giá',
+    ),
+    '发|寄|提供',
+    [
+      (
+        '产品目录',
+        (id: 'katalog produk', en: 'product catalog', th: 'แคตตาล็อกสินค้า', vi: 'danh mục sản phẩm'),
+        '产品目录|目录',
+      ),
+      (
+        '最新报价单',
+        (id: 'daftar harga terbaru', en: 'latest price list', th: 'ใบเสนอราคาล่าสุด', vi: 'bảng báo giá mới nhất'),
+        '最新报价单|报价单',
+      ),
+    ],
+  ),
+  (
+    (
+      id: 'Garansi & purna jual',
+      en: 'Warranty & support',
+      th: 'การรับประกันและบริการหลังการขาย',
+      vi: 'Bảo hành & hậu mãi',
+    ),
+    '如果设备出现故障，请问你们提供{x}吗？',
+    (
+      id: 'Jika perangkat bermasalah, apakah kalian menyediakan {x}?',
+      en: 'If the equipment malfunctions, do you provide {x}?',
+      th: 'หากอุปกรณ์มีปัญหา ทางคุณมีบริการ{x}ให้ไหมครับ',
+      vi: 'Nếu thiết bị gặp sự cố, bên bạn có cung cấp {x} không?',
+    ),
+    '请放心，我们提供{x}。',
+    (
+      id: '保修 · bǎoxiū · garansi | 维修 · wéixiū · perbaikan',
+      en: '保修 · bǎoxiū · warranty | 维修 · wéixiū · repair',
+      th: '保修 · bǎoxiū · รับประกัน | 维修 · wéixiū · ซ่อมแซม',
+      vi: '保修 · bǎoxiū · bảo hành | 维修 · wéixiū · sửa chữa',
+    ),
+    '提供|包括|包含|支持',
+    [
+      (
+        '一年免费保修',
+        (id: 'garansi gratis 1 tahun', en: 'one-year free warranty', th: 'รับประกันฟรีหนึ่งปี', vi: 'bảo hành miễn phí một năm'),
+        '(?:一年|1年)(?:免费)?保修',
+      ),
+      (
+        '两年免费维修',
+        (id: 'perbaikan gratis 2 tahun', en: 'two-year free repair', th: 'ซ่อมฟรีสองปี', vi: 'sửa chữa miễn phí hai năm'),
+        '(?:两年|2年)(?:免费)?维修',
+      ),
+    ],
+  ),
 ];
 
 const _b = <Recipe>[
@@ -428,6 +603,76 @@ const _b = <Recipe>[
     _emptyL4,
     '联系|核实|确认',
     [('供应商', _emptyL4, '供应商|供货商'), ('客户', _emptyL4, '客户|买方')],
+  ),
+  (
+    (
+      id: 'Barang rusak saat tiba',
+      en: 'Damaged cargo claim',
+      th: 'เคลมสินค้าเสียหายระหว่างขนส่ง',
+      vi: 'Khiếu nại hàng hư hại khi nhận',
+    ),
+    '外包装破损，里头有{x}不能使用。请确认免费补发。',
+    _emptyL4,
+    '我们核实后免费补发{x}。',
+    _emptyL4,
+    '补发|重发|更换|赔偿',
+    [('五箱', _emptyL4, '五箱|5箱'), ('八箱', _emptyL4, '八箱|8箱')],
+  ),
+  (
+    (
+      id: 'Negosiasi MOQ',
+      en: 'MOQ negotiation',
+      th: 'ต่อรองจำนวนสั่งซื้อขั้นต่ำ',
+      vi: 'Đàm phán số lượng đặt tối thiểu',
+    ),
+    '试单阶段我们拿不了那么多。请问起订量能降到{x}吗？',
+    _emptyL4,
+    '首单我们可以把起订量降到{x}。',
+    _emptyL4,
+    '降到|接受|同意|调整',
+    [('两百件', _emptyL4, '两百件|二百件|200件'), ('三百件', _emptyL4, '三百件|300件')],
+  ),
+  (
+    (
+      id: 'Perpanjangan kontrak',
+      en: 'Contract renewal',
+      th: 'ต่ออายุสัญญาความร่วมมือ',
+      vi: 'Gia hạn hợp đồng hợp tác',
+    ),
+    '现有合作协议下个月到期。我们希望续签{x}，请问贵司同意吗？',
+    _emptyL4,
+    '我们同意按原条款续签{x}。',
+    _emptyL4,
+    '续签|延续|延长|同意',
+    [('一年', _emptyL4, '一年|1年'), ('两年', _emptyL4, '两年|2年')],
+  ),
+  (
+    (
+      id: 'Denda keterlambatan',
+      en: 'Late delivery penalty',
+      th: 'ค่าปรับความล่าช้าในการส่งมอบ',
+      vi: 'Phạt giao hàng chậm tiến độ',
+    ),
+    '根据协议，如果延期交货需要承担违约金。请确认最高不超过{x}。',
+    _emptyL4,
+    '我们确认违约金上限为{x}。',
+    _emptyL4,
+    '确认|同意|承担|上限',
+    [('百分之五', _emptyL4, '百分之五|5%'), ('百分之三', _emptyL4, '百分之三|3%')],
+  ),
+  (
+    (
+      id: 'Tindak lanjut pameran',
+      en: 'Trade fair follow-up',
+      th: 'ติดตามผลหลังงานแสดงสินค้า',
+      vi: 'Theo dõi sau hội chợ thương mại',
+    ),
+    '我们在展会上聊过新品合作。请确认能否安排{x}线上演示？',
+    _emptyL4,
+    '我们可以安排{x}进行线上演示。',
+    _emptyL4,
+    '安排|演示|会议|确认',
+    [('下周二', _emptyL4, '下周二|下星期二'), ('下周四', _emptyL4, '下周四|下星期四')],
   ),
 ];
 

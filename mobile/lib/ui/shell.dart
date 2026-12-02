@@ -11,6 +11,7 @@ import '../app/app.dart';
 import '../app/bct_rank.dart';
 import '../app/native.dart';
 import 'bct_study.dart';
+import 'daily_talk.dart';
 import 'exam.dart';
 import 'fx.dart';
 import 'glass.dart';
@@ -20,6 +21,7 @@ import 'icons.dart';
 import 'lens.dart';
 import 'qi.dart';
 import 'screens.dart';
+import 'shadowing.dart';
 import 'splash.dart';
 import 'talk.dart';
 import 'theme.dart';
@@ -156,8 +158,9 @@ class _XueCiAppState extends State<XueCiApp> with WidgetsBindingObserver {
 bool _showTabs(BuildContext context) {
   final s = app.screen;
   final kb = MediaQuery.viewInsetsOf(context).bottom > 80;
-  return !const ['session', 'placement', 'bt', 'hkrun'].contains(s) &&
+  return !const ['session', 'placement', 'bt', 'hkrun', 'shadowing'].contains(s) &&
       !(s == 'talk' && app.talkActive) &&
+      !(s == 'dailytalk' && app.dailyTalkActive) &&
       !kb &&
       !app.menuOpen &&
       !app.inExam &&
@@ -300,6 +303,8 @@ Widget screenFor(String s) => switch (s) {
   'exam' => const ExamScreen(),
   'hkrun' => const HkRunScreen(),
   'talk' => const TalkScreen(),
+  'shadowing' => const ShadowingScreen(),
+  'dailytalk' => const DailyTalkScreen(),
   _ => FocusScreenHost(mode: s),
 };
 
@@ -324,7 +329,7 @@ class TabBar2 extends StatelessWidget {
   /// the tab a screen belongs to (List, Cards and Quiz live under Study)
   static int tabOf(String s) => switch (s) {
     'home' || 'list' || 'card' || 'quiz' || 'grammar' || 'bct' || 'bctstats' => 0,
-    'hskk' || 'talk' => 1,
+    'hskk' || 'talk' || 'shadowing' || 'dailytalk' => 1,
     'exam' => 2,
     _ => -1,
   };

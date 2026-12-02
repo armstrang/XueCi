@@ -17,6 +17,7 @@ import 'package:flutter/services.dart';
 import '../app/app.dart';
 import '../app/hskk.dart';
 import '../app/native.dart';
+import '../app/speaking_i18n.dart';
 import '../app/speech.dart';
 import 'glass.dart';
 import 'icons.dart';
@@ -63,11 +64,54 @@ class HskkScreen extends StatelessWidget {
     final th = Th.of(context);
     final p = th.p;
     final t = app.t;
+    final spk = SpeakingCopy(app.lang);
     final lv = app.hkLv.clamp(1, 3);
     final open = app.hkOpenTo;
     final locked = lv > open;
     final bottom = MediaQuery.paddingOf(context).bottom + 10 + 64 + 18;
     final kinds = [...hkKinds(lv), if (lv > 1) 'x'];
+
+    Widget freeCard({
+      required Ic icon,
+      required String title,
+      required String sub,
+      required VoidCallback onTap,
+    }) => Press(
+      onTap: onTap,
+      label: '$title. $sub',
+      child: Glass(
+        radius: 22,
+        padding: const EdgeInsets.fromLTRB(14, 13, 14, 13),
+        child: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(14),
+                color: th.acc.withValues(alpha: .16),
+              ),
+              child: Icon2(icon, size: 20, color: th.acc),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: F.s(15.5, w: FontWeight.w800, c: p.fg)),
+                  const SizedBox(height: 2),
+                  Text(sub, style: F.s(12.5, c: p.soft, h: 1.35)),
+                ],
+              ),
+            ),
+            const SizedBox(width: 6),
+            Icon2(I.chevRight, size: 17, color: p.mute),
+          ],
+        ),
+      ),
+    );
+
     return SafeArea(
       bottom: false,
       child: Center(
@@ -127,6 +171,29 @@ class HskkScreen extends StatelessWidget {
                           _Station(lv: lv, k: kinds[i], first: i == 0, locked: locked),
                         ],
                       ],
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 20),
+              Text(spk.freeSection, style: F.s(12.5, w: FontWeight.w800, c: p.mute, ls: 1.2)),
+              const SizedBox(height: 10),
+              Rise(
+                3,
+                child: Column(
+                  children: [
+                    freeCard(
+                      icon: I.speaker,
+                      title: spk.shadowTitle,
+                      sub: spk.shadowSub,
+                      onTap: () => app.go('shadowing'),
+                    ),
+                    const SizedBox(height: 10),
+                    freeCard(
+                      icon: I.mic,
+                      title: spk.dailyTitle,
+                      sub: spk.dailySub,
+                      onTap: () => app.go('dailytalk'),
                     ),
                   ],
                 ),
