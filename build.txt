@@ -1,0 +1,156 @@
+Running Gradle task 'assembleRelease'...                        
+Warning: Flutter support for your project's Gradle version (9.3.1) will soon be dropped. Please upgrade your Gradle version to a version of at least 9.5.0 soon.
+Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+Potential fix: Your project's gradle version is typically defined in the gradle wrapper file. By default, this can be found at /home/runner/work/XueCi/XueCi/mobile/android/gradle/wrapper/gradle-wrapper.properties. 
+For more information, see https://docs.gradle.org/current/userguide/gradle_wrapper.html.
+
+Warning: Flutter support for your project's Android Gradle Plugin version (Android Gradle Plugin version 9.1.1) will soon be dropped. Please upgrade your Android Gradle Plugin version to a version of at least Android Gradle Plugin version 9.3.1 soon.
+Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+Potential fix: Your project's AGP version is typically defined in the plugins block of the `settings.gradle` file (/home/runner/work/XueCi/XueCi/mobile/android/settings.gradle), by a plugin with the id of com.android.application. 
+If you don't see a plugins block, your project was likely created with an older template version. In this case it is most likely defined in the top-level build.gradle file (/home/runner/work/XueCi/XueCi/mobile/android/build.gradle) by the following line in the dependencies block of the buildscript: "classpath 'com.android.tools.build:gradle:<version>'".
+
+Warning: Flutter support for your project's Kotlin version (2.4.10) will soon be dropped. Please upgrade your Kotlin version to a version of at least 2.4.20 soon.
+Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+Potential fix: Your project's KGP version is typically defined in the plugins block of the `settings.gradle` file (/home/runner/work/XueCi/XueCi/mobile/android/settings.gradle), by a plugin with the id of org.jetbrains.kotlin.android. 
+If you don't see a plugins block, your project was likely created with an older template version, in which case it is most likely defined in the top-level build.gradle file (/home/runner/work/XueCi/XueCi/mobile/android/build.gradle) by the ext.kotlin_version property.
+
+Loading package information...                                                  
+Loading local repository...                                                     
+[                                       ] 3% Loading local repository...        
+[                                       ] 3% Fetch remote repository...         
+[=                                      ] 3% Fetch remote repository...         
+[=                                      ] 4% Fetch remote repository...         
+[=                                      ] 5% Fetch remote repository...         
+[==                                     ] 5% Fetch remote repository...         
+[==                                     ] 6% Fetch remote repository...         
+[==                                     ] 7% Fetch remote repository...         
+[==                                     ] 7% Computing updates...               
+[===                                    ] 8% Computing updates...               
+[===                                    ] 10% Computing updates...              
+[===                                    ] 10% Installing NDK (Side by side) 28.2
+[===                                    ] 10% Downloading android-ndk-r28c-linux
+[====                                   ] 10% Downloading android-ndk-r28c-linux
+[====                                   ] 11% Downloading android-ndk-r28c-linux
+[====                                   ] 12% Downloading android-ndk-r28c-linux
+[=====                                  ] 13% Downloading android-ndk-r28c-linux
+[=====                                  ] 14% Downloading android-ndk-r28c-linux
+[=====                                  ] 15% Downloading android-ndk-r28c-linux
+[======                                 ] 15% Downloading android-ndk-r28c-linux
+[======                                 ] 16% Downloading android-ndk-r28c-linux
+[======                                 ] 17% Downloading android-ndk-r28c-linux
+[=======                                ] 18% Downloading android-ndk-r28c-linux
+[=======                                ] 19% Downloading android-ndk-r28c-linux
+[=======                                ] 20% Downloading android-ndk-r28c-linux
+[========                               ] 20% Downloading android-ndk-r28c-linux
+[========                               ] 21% Downloading android-ndk-r28c-linux
+[========                               ] 22% Downloading android-ndk-r28c-linux
+[=========                              ] 23% Downloading android-ndk-r28c-linux
+[=========                              ] 24% Downloading android-ndk-r28c-linux
+[=========                              ] 25% Downloading android-ndk-r28c-linux
+[==========                             ] 25% Downloading android-ndk-r28c-linux
+[==========                             ] 26% Downloading android-ndk-r28c-linux
+[==========                             ] 27% Downloading android-ndk-r28c-linux
+[===========                            ] 28% Downloading android-ndk-r28c-linux
+[===========                            ] 29% Downloading android-ndk-r28c-linux
+[===========                            ] 30% Downloading android-ndk-r28c-linux
+[============                           ] 30% Downloading android-ndk-r28c-linux
+[============                           ] 31% Downloading android-ndk-r28c-linux
+[============                           ] 32% Downloading android-ndk-r28c-linux
+[============                           ] 33% Downloading android-ndk-r28c-linux
+[============                           ] 33% Unzipping...                      
+[============                           ] 33% Unzipping... android-ndk-r28c/    
+[============                           ] 33% Unzipping... android-ndk-r28c/READ
+[=============                          ] 33% Unzipping... android-ndk-r28c/READ
+[=============                          ] 33% Unzipping... android-ndk-r28c/meta
+[=============                          ] 33% Unzipping... android-ndk-r28c/shad
+[=============                          ] 33% Unzipping... android-ndk-r28c/ndk-
+[=============                          ] 33% Unzipping... android-ndk-r28c/wrap
+[=============                          ] 33% Unzipping... android-ndk-r28c/ndk-
+[=============                          ] 33% Unzipping... android-ndk-r28c/tool
+[=============                          ] 34% Unzipping... android-ndk-r28c/tool
+[=============                          ] 35% Unzipping... android-ndk-r28c/tool
+[==============                         ] 35% Unzipping... android-ndk-r28c/tool
+[==============                         ] 36% Unzipping... android-ndk-r28c/tool
+[==============                         ] 37% Unzipping... android-ndk-r28c/tool
+[===============                        ] 38% Unzipping... android-ndk-r28c/tool
+[===============                        ] 39% Unzipping... android-ndk-r28c/tool
+[===============                        ] 40% Unzipping... android-ndk-r28c/tool
+[================                       ] 40% Unzipping... android-ndk-r28c/tool
+[================                       ] 41% Unzipping... android-ndk-r28c/tool
+[================                       ] 42% Unzipping... android-ndk-r28c/tool
+[=================                      ] 43% Unzipping... android-ndk-r28c/tool
+[=================                      ] 44% Unzipping... android-ndk-r28c/tool
+[=================                      ] 45% Unzipping... android-ndk-r28c/tool
+[==================                     ] 45% Unzipping... android-ndk-r28c/tool
+[==================                     ] 46% Unzipping... android-ndk-r28c/tool
+[==================                     ] 47% Unzipping... android-ndk-r28c/tool
+[===================                    ] 48% Unzipping... android-ndk-r28c/tool
+[===================                    ] 49% Unzipping... android-ndk-r28c/tool
+[===================                    ] 50% Unzipping... android-ndk-r28c/tool
+[====================                   ] 50% Unzipping... android-ndk-r28c/tool
+[====================                   ] 51% Unzipping... android-ndk-r28c/tool
+[====================                   ] 52% Unzipping... android-ndk-r28c/tool
+[=====================                  ] 53% Unzipping... android-ndk-r28c/tool
+[=====================                  ] 54% Unzipping... android-ndk-r28c/tool
+[=====================                  ] 54% Unzipping... android-ndk-r28c/buil
+[=====================                  ] 54% Unzipping... android-ndk-r28c/sour
+[=====================                  ] 54% Unzipping... android-ndk-r28c/NOTI
+[=====================                  ] 54% Unzipping... android-ndk-r28c/ndk-
+[=====================                  ] 54% Unzipping... android-ndk-r28c/NOTI
+[=====================                  ] 54% Unzipping... android-ndk-r28c/pyth
+[=====================                  ] 54% Unzipping... android-ndk-r28c/preb
+[=====================                  ] 54% Unzipping... android-ndk-r28c/ndk-
+[=====================                  ] 54% Unzipping... android-ndk-r28c/sour
+[=====================                  ] 54% Unzipping... android-ndk-r28c/simp
+[=====================                  ] 55% Unzipping... android-ndk-r28c/simp
+[=====================                  ] 55% Unzipping... android-ndk-r28c/CHAN
+[=======================================] 100% Unzipping... android-ndk-r28c/CHA
+
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 2040 bytes (99.9% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Caught exception: Already watching path: /home/runner/work/XueCi/XueCi/mobile/android
+Running Gradle task 'assembleRelease'...                          220.5s
+✓ Built build/app/outputs/flutter-apk/app-release.apk (119.4MB)
+total 114M
+-rw-r--r-- 1 runner runner 114M Dec  2 07:08 app-release.apk
+-rw-r--r-- 1 runner runner   40 Dec  2 07:08 app-release.apk.sha1
+=== APK top 30 entries (by stored size) ===
+58179316  Stored 58179316   0% 1981-01-01 01:01 2e2d9480  assets/sherpa/asr.tar.xz
+22249552  Stored 22249552   0% 1981-01-01 01:01 d44257f5  lib/arm64-v8a/libonnxruntime.so
+11346352  Stored 11346352   0% 1981-01-01 01:01 74fee7c7  lib/arm64-v8a/libflutter.so
+ 9241560  Stored  9241560   0% 1981-01-01 01:01 e3e528e3  lib/arm64-v8a/libapp.so
+ 5386920  Stored  5386920   0% 1981-01-01 01:01 d2784eb4  lib/arm64-v8a/libsherpa-onnx-jni.so
+ 2020191  Defl:N  2020811   0% 1981-01-01 01:01 f6c1c8ec  assets/flutter_assets/assets/data/strokes.bin
+ 1370033  Defl:N  1370453   0% 1981-01-01 01:01 a6c9cec8  assets/flutter_assets/assets/data/s-strokes.bin
+ 1178686  Defl:N  1179046   0% 1981-01-01 01:01 abcd3341  assets/flutter_assets/assets/data/grammar.bin
+ 1506196  Defl:N   925730  39% 1981-01-01 01:01 261dddcd  assets/flutter_assets/assets/fonts/serif-sc-700.ttf
+ 1506100  Defl:N   900726  40% 1981-01-01 01:01 a27a58be  assets/flutter_assets/assets/fonts/serif-sc-900.ttf
+ 1810248  Defl:N   769419  58% 1981-01-01 01:01 3c22c43d  classes.dex
+ 1103556  Defl:N   708624  36% 1981-01-01 01:01 090dd856  assets/flutter_assets/assets/fonts/sans-sc-700.ttf
+ 1103800  Defl:N   698817  37% 1981-01-01 01:01 e1bcc210  assets/flutter_assets/assets/fonts/sans-sc-400.ttf
+  677393  Defl:N   677603   0% 1981-01-01 01:01 12a86ecb  assets/flutter_assets/assets/data/bct_words.bin
+  513568  Defl:N   513728   0% 1981-01-01 01:01 d1b6f0d0  assets/flutter_assets/assets/data/s0.bin
+  316931  Defl:N   317031   0% 1981-01-01 01:01 f59fe791  assets/flutter_assets/assets/data/bct.bin
+  758258  Defl:N   290572  62% 1981-01-01 01:01 4d81d726  assets/flutter_assets/assets/data/core.json
+  911873  Defl:N   216570  76% 1981-01-01 01:01 e01bc0be  assets/flutter_assets/assets/data/talk_model.json
+  152468  Stored   152468   0% 1981-01-01 01:01 6857e5a4  resources.arsc
+  705689  Defl:N   150050  79% 1981-01-01 01:01 64fc8daf  assets/flutter_assets/assets/data/th.json
+  146794  Defl:N   146839   0% 1981-01-01 01:01 47413dc0  assets/flutter_assets/assets/data/s-th.bin
+  137323  Defl:N   137368   0% 1981-01-01 01:01 314a3253  assets/flutter_assets/assets/data/s-en.bin
+  131980  Defl:N   132025   0% 1981-01-01 01:01 1b5fc7c1  assets/flutter_assets/assets/data/s-vi.bin
+  122874  Defl:N   122914   0% 1981-01-01 01:01 62412b5b  assets/flutter_assets/assets/data/s-id.bin
+  340485  Defl:N   122508  64% 1981-01-01 01:01 8fb52c99  assets/flutter_assets/assets/data/en.json
+  405089  Defl:N   121509  70% 1981-01-01 01:01 e79c71d7  assets/flutter_assets/assets/data/vi.json
+  350984  Defl:N   116834  67% 1981-01-01 01:01 9ac5949f  assets/flutter_assets/assets/data/id.json
+  104495  Defl:N   104530   0% 1981-01-01 01:01 ca85c2aa  assets/flutter_assets/assets/data/daily_talk.bin
+  101965  Defl:N    99822   2% 1981-01-01 01:01 0a77fe82  assets/flutter_assets/NOTICES.Z
+  277138  Defl:N    96659  65% 1981-01-01 01:01 88cdcc5f  assets/flutter_assets/assets/data/speak.json
+=== libsherpa-onnx-jni.so DT_NEEDED ===
+ 0x0000000000000001 (NEEDED)             Shared library: [libandroid.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libonnxruntime.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
