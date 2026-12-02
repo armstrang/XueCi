@@ -30,8 +30,10 @@ import 'grammar.dart';
 import 'hskk.dart';
 import 'mastery.dart';
 import 'native.dart';
-import 'speech.dart';
 import 'runner.dart';
+import 'speaking_i18n.dart';
+import 'speech.dart';
+import 'stats_analytics.dart';
 import 'talk/model.dart';
 import 'talk/nlu.dart';
 import 'talk/sound.g.dart';
@@ -1101,6 +1103,9 @@ class App extends ChangeNotifier {
     final p = realmPct(r);
     final st = realmStage(r);
     final k = memo('streak', lm.streak);
+    final adv = memo('advStats', () => AdvStats.compute(lm));
+    final spk = SpeakingCopy(lang);
+    final wCycle = spk.wWeekDays;
     final o = {
       'r': rn[r],
       'py': rpy[r],
@@ -1112,6 +1117,18 @@ class App extends ChangeNotifier {
       'd': t.strDays(fmt(k.days)),
       'lit': k.today,
       'c': cardColour(r),
+      // Duolingo-style Streak Widget payload
+      'streak': adv.currentStreak,
+      'best': adv.bestStreak,
+      'litDay': adv.todayEpochDay,
+      'week': [for (final d in adv.weekStrip) d.state],
+      'weekLbl': [for (final d in adv.weekStrip) wCycle[(d.isoWeekday - 1).clamp(0, 6)]],
+      'wCycle': wCycle,
+      'stUnit': spk.wStreakUnit,
+      'stLit': spk.wStreakLit,
+      'stRisk': spk.wStreakRisk,
+      'stZero': spk.wStreakZero,
+      'stBest': spk.wStreakBest(adv.bestStreak),
     };
     final j = json.encode(o);
     if (j != _widgetLast) {

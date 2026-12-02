@@ -1,6 +1,9 @@
-/// HSK 1–6 Daily Conversation: 60 multi-turn everyday Mandarin scenarios (10 per level × 3 turns, 4 languages).
-/// Uses the same record → replay & pick transcript → send audio-review workflow as Bicara BCT (with automatic
-/// fallback to live offline ASR on devices without audio-review). Free practice only: never mutates FSRS states.
+/// HSK 1–6 Daily Conversation: 120 multi-turn everyday Mandarin scenarios (20 per level × 4 turns,
+/// randomized detail variants, 4 languages) powered by on-device Local AI coaching & branching replies.
+/// Graduated difficulty:
+/// - HSK 1–2: Hanzi + Pinyin + Translation + Pinyin keyword hints
+/// - HSK 3: Hanzi + Pinyin + Tap-to-peek Translation
+/// - HSK 4–6: Pure Hanzi (NO Pinyin) + Tap-to-peek Translation + Hanzi-only keywords
 library;
 
 import 'dart:async';
@@ -12,6 +15,7 @@ import '../app/app.dart';
 import '../app/daily_talk.dart';
 import '../app/native.dart';
 import '../app/speaking_i18n.dart';
+import '../app/talk/nlu.dart' show TalkNlu;
 import 'glass.dart';
 import 'icons.dart';
 import 'theme.dart';
@@ -30,6 +34,9 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
   late int _lv = app.level.clamp(1, 6);
   DailyScenario? _active;
   DailySession? _session;
+  TalkNlu? _nlu;
+  int _variantTick = 0;
+  final Set<int> _peekedMsgs = {};
 
   final _scroll = ScrollController();
   int _runSeq = 0;
@@ -53,6 +60,9 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
       if (mounted) setState(() => _audioReview = ok);
     });
     if (_bank == null) _loadBank();
+    app.loadTalkNlu().then((v) {
+      if (mounted) _nlu = v;
+    });
   }
 
   Future<void> _loadBank() async {
@@ -130,6 +140,7 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
         _runSeq++;
         _active = null;
         _session = null;
+        _peekedMsgs.clear();
         _listening = false;
         _sending = false;
       });
@@ -144,10 +155,17 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
     app.stopSpeaking();
     _clearAudio();
     app.dailyTalkActive = true;
+    _variantTick++;
     setState(() {
       _runSeq++;
       _active = sc;
-      _session = DailySession(sc, lang: app.lang);
+      _peekedMsgs.clear();
+      _session = DailySession(
+        sc,
+        lang: app.lang,
+        seed: DateTime.now().microsecondsSinceEpoch + _variantTick,
+        nlu: _nlu,
+      );
       _listening = false;
       _sending = false;
       _live = '';
@@ -320,6 +338,13 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
     return '0:${sec.toString().padLeft(2, '0')}';
   }
 
+  String _diffBadge(int lv, SpeakingCopy c) {
+    final d = DailyDifficulty.forLevel(lv);
+    if (!d.showPinyin) return c.noPinyinBadge;
+    if (!d.showTransByDefault) return c.midBadge;
+    return c.guidedBadge;
+  }
+
   @override
   Widget build(BuildContext context) {
     final th = Th.of(context);
@@ -359,7 +384,7 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
                               sc == null ? c.dailyTitle : sc.titleIn(app.lang),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: F.s(22, w: FontWeight.w800, c: p.fg, ls: -.4),
+                              style: F.s(21, w: FontWeight.w800, c: p.fg, ls: -.4),
                             ),
                           ),
                           if (sc != null && ses != null)
@@ -370,6 +395,15 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
                         ],
                       ),
                     ),
+                    if (sc != null)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(999),
+                          color: th.acc.withValues(alpha: .15),
+                        ),
+                        child: Text(c.aiBadge, style: F.s(11, w: FontWeight.w800, c: th.acc)),
+                      ),
                   ],
                 ),
               ),
@@ -381,7 +415,24 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
                     controller: _scroll,
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
                     children: [
-                      for (final m in ses.messages) _bubble(m, th),
+                      if (!ses.difficulty.showTransByDefault)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: Center(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 4),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(999),
+                                color: (ses.difficulty.showPinyin ? th.acc : p.gold).withValues(alpha: .13),
+                              ),
+                              child: Text(
+                                '${_diffBadge(sc.level, c)} · ${c.aiTapPeek}',
+                                style: F.s(11.5, w: FontWeight.w700, c: ses.difficulty.showPinyin ? th.acc : p.gold),
+                              ),
+                            ),
+                          ),
+                        ),
+                      for (var i = 0; i < ses.messages.length; i++) _bubble(i, ses.messages[i], ses, th, c),
                       if (!ses.over) ...[
                         if (ses.currentHint.isNotEmpty)
                           Padding(
@@ -407,6 +458,7 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
   Widget _picker(Th th, SpeakingCopy c, double bottom) {
     final p = th.p;
     final list = _bank?.byLevel(_lv) ?? const <DailyScenario>[];
+    final diff = DailyDifficulty.forLevel(_lv);
     return ListView(
       padding: EdgeInsets.fromLTRB(16, 8, 16, 98 + bottom),
       children: [
@@ -434,13 +486,27 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 10),
         Row(
           children: [
             Expanded(child: Text(c.dailyPick, style: F.s(13, w: FontWeight.w800, c: p.mute))),
-            if (list.isNotEmpty) Text(c.dailyCount(list.length), style: F.s(12.5, c: p.soft, feat: F.tab)),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(999),
+                color: (diff.showPinyin ? th.acc : p.gold).withValues(alpha: .14),
+              ),
+              child: Text(
+                _diffBadge(_lv, c),
+                style: F.s(11.5, w: FontWeight.w700, c: diff.showPinyin ? th.acc : p.gold),
+              ),
+            ),
           ],
         ),
+        if (list.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          Text(c.dailyCount(list.length), style: F.s(12, c: p.soft, feat: F.tab)),
+        ],
         const SizedBox(height: 10),
         if (_loading)
           const Padding(
@@ -497,47 +563,68 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
     );
   }
 
-  Widget _bubble(DailyMessage m, Th th) {
+  Widget _bubble(int idx, DailyMessage m, DailySession ses, Th th, SpeakingCopy c) {
     final p = th.p;
     if (!m.mine) {
+      final showTr = ses.difficulty.showTransByDefault || _peekedMsgs.contains(idx);
+      final canToggleTr = !ses.difficulty.showTransByDefault && m.tr.isNotEmpty;
       return Align(
         alignment: Alignment.centerLeft,
         child: Padding(
-          padding: const EdgeInsets.only(bottom: 10, right: 36),
-          child: Glass(
-            radius: 20,
-            padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ExcludeSemantics(
-                  excluding: _listening,
-                  child: IgnorePointer(ignoring: _listening, child: Spk(m.zh)),
-                ),
-                const SizedBox(width: 10),
-                Flexible(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(m.zh, style: F.s(17, family: F.zh, c: p.fg, h: 1.4)),
-                      if (m.tr.isNotEmpty) ...[
-                        const SizedBox(height: 4),
-                        Text(m.tr, style: F.s(13, c: p.soft, h: 1.35)),
-                      ],
-                    ],
+          padding: const EdgeInsets.only(bottom: 10, right: 32),
+          child: GestureDetector(
+            onTap: canToggleTr
+                ? () => setState(() {
+                    if (_peekedMsgs.contains(idx)) {
+                      _peekedMsgs.remove(idx);
+                    } else {
+                      _peekedMsgs.add(idx);
+                    }
+                  })
+                : null,
+            child: Glass(
+              radius: 20,
+              padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ExcludeSemantics(
+                    excluding: _listening,
+                    child: IgnorePointer(ignoring: _listening, child: Spk(m.zh)),
                   ),
-                ),
-              ],
+                  const SizedBox(width: 10),
+                  Flexible(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(m.zh, style: F.s(17, family: F.zh, c: p.fg, h: 1.4)),
+                        if (m.py.isNotEmpty) ...[
+                          const SizedBox(height: 3),
+                          Text(m.py, style: F.s(12.5, c: th.acc, h: 1.35)),
+                        ],
+                        if (showTr && m.tr.isNotEmpty) ...[
+                          const SizedBox(height: 4),
+                          Text(m.tr, style: F.s(13, c: p.soft, h: 1.35)),
+                        ] else if (canToggleTr) ...[
+                          const SizedBox(height: 4),
+                          Text(c.peekTr, style: F.s(11.5, w: FontWeight.w700, c: p.mute)),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
       );
     }
+    final ev = m.eval;
     return Align(
       alignment: Alignment.centerRight,
       child: Padding(
-        padding: const EdgeInsets.only(bottom: 10, left: 40),
+        padding: const EdgeInsets.only(bottom: 10, left: 36),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
@@ -550,7 +637,33 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
             if (m.score != null)
               Padding(
                 padding: const EdgeInsets.only(top: 5),
-                child: Text('${m.score}/10', style: F.s(13, w: FontWeight.w800, c: p.soft, feat: F.tab)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Wrap(
+                      alignment: WrapAlignment.end,
+                      spacing: 6,
+                      runSpacing: 4,
+                      children: [
+                        Text('${m.score}/10', style: F.s(13, w: FontWeight.w800, c: m.score! >= 8 ? p.good : p.soft, feat: F.tab)),
+                        if (ev != null)
+                          for (final kw in ev.hitKw.take(3))
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(999),
+                                color: p.good.withValues(alpha: .15),
+                              ),
+                              child: Text('✓ $kw', style: F.s(11, w: FontWeight.w700, c: p.good)),
+                            ),
+                      ],
+                    ),
+                    if (ev != null && ev.tip.isNotEmpty) ...[
+                      const SizedBox(height: 3),
+                      Text(ev.tip, textAlign: TextAlign.right, style: F.s(11.5, c: p.soft, h: 1.35)),
+                    ],
+                  ],
+                ),
               ),
           ],
         ),
@@ -566,6 +679,21 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
         : total >= 55
         ? (c.dailyFair, p.gold)
         : (c.dailyKeepGoing, p.bad);
+
+    Widget meter(String label, int pct) => Expanded(
+      child: Tile(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+        radius: 14,
+        child: Column(
+          children: [
+            Text('$pct%', style: F.s(16, w: FontWeight.w800, c: pct >= 80 ? p.good : (pct >= 60 ? p.gold : p.fg), feat: F.tab)),
+            const SizedBox(height: 2),
+            Text(label, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: F.s(11, c: p.soft)),
+          ],
+        ),
+      ),
+    );
+
     return Padding(
       padding: const EdgeInsets.only(top: 8, bottom: 20),
       child: Glass(
@@ -575,6 +703,8 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            Text(c.dailyResultTitle, style: F.s(12, w: FontWeight.w800, c: th.acc, ls: .8)),
+            const SizedBox(height: 4),
             Row(
               children: [
                 Expanded(
@@ -593,6 +723,16 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
                 ),
               ],
             ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                meter(c.aiRel, ses.avgRelevance),
+                const SizedBox(width: 8),
+                meter(c.aiFlu, ses.avgFluency),
+                const SizedBox(width: 8),
+                meter(c.aiPol, ses.avgPoliteness),
+              ],
+            ),
             const SizedBox(height: 14),
             Text(c.dailyModels, style: F.s(12, w: FontWeight.w800, c: p.mute, ls: 1.1)),
             const SizedBox(height: 8),
@@ -602,14 +742,14 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Spk(turn.sampleZh, size: 28),
+                    Spk(ses.fillZh(turn.sampleZh), size: 28),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(turn.sampleZh, style: F.s(15, family: F.zh, c: p.fg, h: 1.4)),
-                          Text(turn.sampleTrIn(app.lang), style: F.s(12.5, c: p.soft, h: 1.35)),
+                          Text(ses.fillZh(turn.sampleZh), style: F.s(15, family: F.zh, c: p.fg, h: 1.4)),
+                          Text(ses.fillTr(turn.sampleTrIn(app.lang)), style: F.s(12.5, c: p.soft, h: 1.35)),
                         ],
                       ),
                     ),

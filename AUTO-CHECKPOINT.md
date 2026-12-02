@@ -258,6 +258,40 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
   - `build-apk.yml` tidak dijalankan dan tidak ada tag dibuat.
 - Uji perangkat: **belum diuji di HP fisik** (perlu uji langsung di HP Josh setelah PR digabung ke `main` dan `v1.0-alpha-53` terbit: `PhraseMic` di BCT & Grammar, kuis `BctQuizKind.speak`, `ShadowingScreen` HSK 1–6 & BCT A/B, 30 skenario Bicara BCT, serta 60 Percakapan Harian HSK 1–6 alur rekam → putar ulang → kirim).
 - Langkah berikutnya:
-  1. Menunggu konfirmasi `"Simpan"` dari Josh untuk menggabungkan PR `antigravity/asr-speaking-suite` → `main` (yang akan otomatis memicu `flutter.yml` di `main` untuk menerbitkan `v1.0-alpha-53`).
+  1. Menunggu konfirmasi `"Simpan"` dari Josh untuk menggabungkan PR `antigravity/asr-speaking-suite` → `main` (yang akan otomatis memicu `flutter.yml` di `main` untuk menerbitkan `v1.0-alpha-53`). *(Selesai — PR #7 digabung di `9aa8f3b`, `v1.0-alpha-53` terbit dan diuji Josh di HP.)*
+
+## AUTO-CHECKPOINT · 2 Desember 2026 · Speaking v2 (120 Percakapan HSK + AI Lokal + Tanpa Pinyin HSK 4–6 + Pisah BCT Shadowing), Statistik Lanjutan di Lautan Jiwa, & Widget Streak ala Duolingo (Antigravity)
+- Sedang dikerjakan oleh: *(kosong — selesai & CI hijau, menunggu persetujuan `"Simpan"` dari Josh sebelum merge PR ke `main`)*
+- Tujuan: menindaklanjuti 5 masukan uji perangkat Josh pada `v1.0-alpha-53`:
+  1. **Tingkat kesulitan bertahap HSK 1–6 & BCT A/B (`daily_talk.dart`, `ui/daily_talk.dart`, `ui/shadowing.dart`)**:
+     - HSK 1–2 & BCT A: Hanzi + Pinyin + Terjemahan langsung tampil.
+     - HSK 3: Hanzi + Pinyin tampil; Terjemahan ketuk-intip (*Tap to peek*).
+     - **HSK 4–6 & BCT B: Hanzi murni (TANPA Pinyin)** + Terjemahan ketuk-intip + kata kunci tanpa pinyin di HSK 4–6 + standar penilaian kelengkapan kalimat lebih ketat per level.
+  2. **Perluasan variasi Percakapan Harian HSK 1–6 & Pelatih AI Lokal (`content/speak/daily_talk.json` → `daily_talk.bin` 300 KB, `daily_talk.dart`, `ui/daily_talk.dart`)**:
+     - Diperluas dari 60 → **120 skenario** (tepat **20 topik per tingkat HSK 1–6** × **4 babak** = **480 babak**, 4 bahasa penuh `id`/`en`/`th`/`vi`, nol bocor bahasa Indonesia, nol bocor rahasia HSK) + **240 varian detail acak** (harga, waktu, menu, lokasi, dll. berganti tiap sesi).
+     - **Pelatih AI Lokal (100% offline di HP)**: memanfaatkan `TalkNlu` (`talk_model.json`) + `TalkNlu.repair` + *homophone sound-folding* (`TalkNlu.fold`) + 1x klarifikasi kontekstual alami saat jawaban melenceng + jembatan respon adaptif NPC + penilaian 3 dimensi (**Relevansi**, **Kelengkapan**, **Kesopanan**), chip kata kunci cocok (`✓`), dan saran spesifik per babak dalam 4 bahasa.
+  3. **Pemisahan Shadowing HSK vs BCT (`hskk.dart`, `talk.dart`, `shadowing.dart`, `shell.dart`)**:
+     - **Shadowing Kalimat HSK** (5.334 kalimat HSK 1–6 saja) tetap di tab **HSKK**.
+     - **Shadowing Kalimat BCT** (1.100 kalimat BCT A/B saja) dipindahkan ke halaman **Bicara BCT** (`talk.dart`, route `'bctshadow'`).
+  4. **Statistik Lanjutan langsung di dalam Lautan Jiwa (`soul.dart`, `stats.dart`, `stats_analytics.dart`, `stats_adv.dart`)**:
+     - Segmen tab atas di **Lautan Jiwa**: **`Lautan Jiwa | Statistik`** (4 bahasa, kontras WCAG lulus tema terang/gelap/hitam).
+     - Menambahkan 4 kartu **Analitik Lanjutan** berbasis data lokal (nol ubah `xc_schema`): Peta Aktivitas 12 Minggu (84 hari + Streak aktif, Rekor terbaik, Hari aktif, Jam fokus utama), Tren 14 Hari (volume + akurasi + kecepatan median), Stabilitas Memori FSRS (5 kategori) + Proyeksi Beban Ulang 7 Hari, serta Peta Penguasaan Lintas Mode (HSK 1–6, Tata Bahasa 451 poin, BCT 4.579 kata, HSKK).
+  5. **Widget Streak Android ala Duolingo (`XueciStreakWidget.kt`, `widget_streak_{compact,wide}.xml`, `widget_streak_info.xml`, `AndroidManifest.xml`, `MainActivity.kt`, `app.dart`)**:
+     - Responsif **`2×2`** (kompak) hingga **`4×2`** (lebar dengan strip lingkaran 7 hari terakhir `S S R K J S M` + rekor terbaik + target hari ini).
+     - Tema ekspresif otomatis berubah antara **Menyala / Lit** (gradien hangat api oranye-emas) dan **Pengingat / At Risk** (latar indigo tenang dengan bingkai amber), lengkap dengan deteksi pergantian hari tengah malam lokal (`litDay`) secara otomatis walau aplikasi belum dibuka.
+- Cabang & commit: cabang `antigravity/speaking-v2-stats-streak` (berbasis `origin/main` `9aa8f3b`):
+  - `0fca09e` — `[Antigravity] Speaking v2 (120 HSK Daily Talk + Local AI + no-pinyin HSK 4-6 + BCT Shadowing split), Soul Sea Advanced Stats, & Duolingo-style Streak Widget`
+  - `0f1f58f` — `[Antigravity] Fix WCAG contrast on Soul/Stats, remove fixed-height bigtext overflow in AdvStats, and update BCT A finder`
+  - `90f5f55` — `[Antigravity] Balance Speak BCT picker top padding on small phones`
+  - `dcf0fcb` — `[Antigravity] Center Speak BCT cards cleanly on small phones (top padding 84)`
+- File milik Claude (`store/listing.md`, `docs/privacy/`, `CHANGELOG.md`, `.github/workflows/build-apk.yml`) **tidak disentuh**.
+- Hasil verifikasi & CI:
+  - CI `flutter.yml` run `46896623899` (https://github.com/armstrang/XueCi/actions/runs/46896623899) pada `dcf0fcb`: **HIJAU (success, 9m4s)** — `assets: success` (`daily_talk.bin 300 KB`, 0 secret leaks), `pub: success`, `analyze: success` (0 error/warning baru), `test: success` (**`+550 ~226: All tests passed!`** termasuk `speaking_suite_test`, `contrast_test`, `bigtext_test`, `a11y_test`, `secret_test`, `screens_test`), `apk: success` (Kotlin + XML Streak Widget kompilasi bersih).
+  - Ukuran APK rilis `arm64-v8a`: **115 MiB (`119.709.177 bytes` / 119,7 MB)** (+0,27 MB dari `v1.0-alpha-53`).
+  - `build-apk.yml` tidak dijalankan dan tidak ada tag dibuat.
+- Uji perangkat: **belum diuji di HP fisik** (menunggu persetujuan `"Simpan"` dari Josh untuk merge PR ke `main` agar `v1.0-alpha-54` terbit).
+- Langkah berikutnya:
+  1. Menunggu konfirmasi `"Simpan"` dari Josh untuk menggabungkan PR `antigravity/speaking-v2-stats-streak` → `main` (memicu `flutter.yml` di `main` untuk menerbitkan `v1.0-alpha-54`).
+
 
 

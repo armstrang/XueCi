@@ -62,6 +62,18 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_word_info" />
         </receiver>
+        <!-- Duolingo-style Study Streak home-screen widget (2x2 & 4x2 responsive, 7-day strip, midnight rollover) -->
+        <receiver
+            android:name=".XueciStreakWidget"
+            android:exported="false"
+            android:label="@string/widget_streak_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_streak_info" />
+        </receiver>
         <!-- hands the share card (a PNG in the app's cache) to the app the learner picks -->
         <provider
             android:name="androidx.core.content.FileProvider"

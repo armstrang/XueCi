@@ -158,7 +158,7 @@ class _XueCiAppState extends State<XueCiApp> with WidgetsBindingObserver {
 bool _showTabs(BuildContext context) {
   final s = app.screen;
   final kb = MediaQuery.viewInsetsOf(context).bottom > 80;
-  return !const ['session', 'placement', 'bt', 'hkrun', 'shadowing'].contains(s) &&
+  return !const ['session', 'placement', 'bt', 'hkrun', 'shadowing', 'bctshadow'].contains(s) &&
       !(s == 'talk' && app.talkActive) &&
       !(s == 'dailytalk' && app.dailyTalkActive) &&
       !kb &&
@@ -304,6 +304,7 @@ Widget screenFor(String s) => switch (s) {
   'hkrun' => const HkRunScreen(),
   'talk' => const TalkScreen(),
   'shadowing' => const ShadowingScreen(),
+  'bctshadow' => const ShadowingScreen(bctOnly: true),
   'dailytalk' => const DailyTalkScreen(),
   _ => FocusScreenHost(mode: s),
 };
@@ -329,7 +330,7 @@ class TabBar2 extends StatelessWidget {
   /// the tab a screen belongs to (List, Cards and Quiz live under Study)
   static int tabOf(String s) => switch (s) {
     'home' || 'list' || 'card' || 'quiz' || 'grammar' || 'bct' || 'bctstats' => 0,
-    'hskk' || 'talk' || 'shadowing' || 'dailytalk' => 1,
+    'hskk' || 'talk' || 'shadowing' || 'bctshadow' || 'dailytalk' => 1,
     'exam' => 2,
     _ => -1,
   };
