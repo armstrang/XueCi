@@ -71,7 +71,7 @@ def pack_dir_to_tar_xz(src_dir: Path, out_pack: Path, out_stamp: Path) -> None:
 
     tmp_pack = out_pack.with_suffix(".xz.part")
     try:
-        with lzma.open(tmp_pack, mode="wb", format=lzma.FORMAT_XZ, preset=6) as xz:
+        with lzma.open(tmp_pack, mode="wb", format=lzma.FORMAT_XZ, preset=9 | lzma.PRESET_EXTREME) as xz:
             with tarfile.open(fileobj=xz, mode="w|", format=tarfile.USTAR_FORMAT) as tf:
                 for p in files:
                     info = tarfile.TarInfo(name=p.name)

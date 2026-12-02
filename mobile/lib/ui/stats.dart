@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 import '../app/app.dart';
 import '../app/mastery.dart';
 import '../app/native.dart';
+import '../app/speaking_i18n.dart';
 import '../data/words.dart';
 import '../i18n/l10.dart';
 import 'focus.dart';
@@ -37,6 +38,7 @@ class StatsScreenState extends State<StatsScreen> {
   String? sel;
   bool confirm = false, hist = false;
   bool mcOpen = false;
+  bool _mapOpen = false;
   static bool rsOpen = false;
   final _scroll = ScrollController();
   int _top = app.scrollTop;
@@ -64,6 +66,7 @@ class StatsScreenState extends State<StatsScreen> {
     final th = Th.of(context);
     final p = th.p;
     final t = app.t;
+    final spk = SpeakingCopy(app.lang);
     if (_top != app.scrollTop) {
       _top = app.scrollTop;
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -168,9 +171,20 @@ class StatsScreenState extends State<StatsScreen> {
             const SizedBox(height: 14),
             const _Insights(),
             const SizedBox(height: 14),
-            // how to read the dots, above them (not floating over them)
-            Padding(padding: const EdgeInsets.only(bottom: 10), child: Text(t.dotHint, style: F.s(13.5, c: p.soft))),
-            for (var u = 1; u <= (app.vocab.units[lv] ?? 1); u++) _unit(context, arr.where((x) => x.u == u).toList(), u),
+            // Collapsible word dot map keeps the unified Statistik tab scannable while preserving full per-word drilldown
+            _Fold(
+              title: spk.advWordMap(lv),
+              sub: '${t.words(app.fmt(s.n))} · ${t.matureN(app.fmt(s.mature))}',
+              open: _mapOpen,
+              onToggle: (v) => setState(() {
+                _mapOpen = v;
+                if (!v) sel = null;
+              }),
+              children: [
+                Padding(padding: const EdgeInsets.only(bottom: 10), child: Text(t.dotHint, style: F.s(13.5, c: p.soft))),
+                for (var u = 1; u <= (app.vocab.units[lv] ?? 1); u++) _unit(context, arr.where((x) => x.u == u).toList(), u),
+              ],
+            ),
             const SizedBox(height: 10),
             _foot(context),
           ],

@@ -110,11 +110,18 @@ class MainActivity : FlutterActivity() {
 
     private fun don(): Donate = donate ?: Donate(this).also { donate = it }
 
-    /** Request the highest supported display refresh rate (90/120 Hz) at the native resolution unless Battery Saver is active. */
+    /** Request the highest supported display refresh rate (90/120 Hz) at native resolution, or default when Battery Saver is active. */
     private fun enableHighRefreshRate() {
         runCatching {
             val pm = getSystemService(POWER_SERVICE) as? PowerManager
-            if (pm?.isPowerSaveMode == true) return
+            if (pm?.isPowerSaveMode == true) {
+                val lp = window.attributes
+                if (lp.preferredDisplayModeId != 0) {
+                    lp.preferredDisplayModeId = 0
+                    window.attributes = lp
+                }
+                return
+            }
             val disp = if (Build.VERSION.SDK_INT >= 30) display else {
                 @Suppress("DEPRECATION")
                 windowManager.defaultDisplay
@@ -555,9 +562,17 @@ class MainActivity : FlutterActivity() {
 
     override fun onResume() {
         super.onResume()
+        enableHighRefreshRate()
         Reminder.schedule(this)
         speech.refresh()
         if (!neuralAsr.isBundled()) listener.probeOnDeviceSupport()
+    }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) {
+            neuralAsr.unloadRecognizer()
+        }
     }
 
     override fun onPause() {

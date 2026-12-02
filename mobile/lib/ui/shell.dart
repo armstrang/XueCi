@@ -297,7 +297,7 @@ class _ShellState extends State<Shell> {
 
 Widget screenFor(String s) => switch (s) {
   'home' => app.bctMode ? const BctStudyScreen() : const HomeScreen(),
-  'stats' => const StatsScreenHost(),
+  'stats' => const SoulScreenHost(),
   'soul' => const SoulScreenHost(),
   'hskk' => const HskkScreen(),
   'exam' => const ExamScreen(),
@@ -490,7 +490,7 @@ class _SoulStampState extends State<SoulOrbButton> with SingleTickerProviderStat
     final th = Th.of(context);
     final t = app.t;
     final bct = app.bctMode;
-    final on = app.screen == (bct ? 'bctstats' : 'soul');
+    final on = bct ? app.screen == 'bctstats' : (app.screen == 'soul' || app.screen == 'stats');
     final r = app.lm.realm();
     final name = bct ? BctRank.names[app.bctInfo.rank] : (r >= 0 && r < app.rn.length ? app.rn[r] : app.rn.first);
     final calm = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
@@ -541,8 +541,12 @@ class _SoulStampState extends State<SoulOrbButton> with SingleTickerProviderStat
     return Press(
       onTap: () {
         if (on) {
-          app.scrollTop++;
-          app.changed();
+          if (!bct && app.soulTab != 0) {
+            app.go('soul');
+          } else {
+            app.scrollTop++;
+            app.changed();
+          }
         } else {
           app.go(bct ? 'bctstats' : 'soul');
         }
