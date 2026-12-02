@@ -676,13 +676,14 @@ class _SoulScreenState extends State<SoulScreen> {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(999),
-              color: on ? th.acc.withValues(alpha: .2) : Colors.transparent,
+              color: on ? th.acc.withValues(alpha: .22) : Colors.transparent,
+              border: on ? Border.all(color: th.acc.withValues(alpha: .45)) : null,
             ),
             child: Text(
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: F.s(13.5, w: on ? FontWeight.w800 : FontWeight.w600, c: on ? th.acc : p.soft),
+              style: F.s(13.5, w: on ? FontWeight.w800 : FontWeight.w600, c: on ? p.fg : p.soft),
             ),
           ),
         ),

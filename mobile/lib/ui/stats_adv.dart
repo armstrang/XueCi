@@ -41,17 +41,27 @@ class AdvStatsSection extends StatelessWidget {
     );
   }
 
-  Widget _kpi(Pal p, Color detailColor, String val, String lbl, {Color? accent}) => Expanded(
+  Widget _kpi(Pal p, Color detailColor, String val, String lbl, {Color? dotColor}) => Expanded(
     child: Tile(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
       radius: 14,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Text(val, maxLines: 1, style: F.s(18, w: FontWeight.w800, c: accent ?? p.fg, feat: F.tab)),
+          Row(
+            children: [
+              if (dotColor != null) ...[
+                Dot(dotColor, size: 7),
+                const SizedBox(width: 5),
+              ],
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(val, maxLines: 1, style: F.s(18, w: FontWeight.w800, c: p.fg, feat: F.tab)),
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 1),
           Text(lbl, maxLines: 2, overflow: TextOverflow.ellipsis, style: F.s(11, c: detailColor, h: 1.25)),
@@ -88,10 +98,17 @@ class AdvStatsSection extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _kpi(p, detailColor, c.advDaysVal(adv.currentStreak), c.advCurStreak, accent: adv.litToday ? p.good : p.gold),
+                _kpi(p, detailColor, c.advDaysVal(adv.currentStreak), c.advCurStreak, dotColor: adv.litToday ? p.sGreen : p.sYellow),
                 const SizedBox(width: 8),
                 _kpi(p, detailColor, c.advDaysVal(adv.bestStreak), c.advBestStreak),
-                const SizedBox(width: 8),
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
                 _kpi(p, detailColor, app.fmt(adv.activeDays), c.advActiveDays),
                 const SizedBox(width: 8),
                 _kpi(p, detailColor, peakTxt, c.advPeakHour),
@@ -156,61 +173,67 @@ class AdvStatsSection extends StatelessWidget {
           Row(
             children: [
               Expanded(child: Text(c.advTrend14, style: F.s(16.5, w: FontWeight.w800, c: p.fg))),
-              Text('$accTxt · $spdTxt', style: F.s(12.5, w: FontWeight.w700, c: th.acc, feat: F.tab)),
+              const SizedBox(width: 8),
+              Text('$accTxt · $spdTxt', style: F.s(12.5, w: FontWeight.w700, c: detailColor, feat: F.tab)),
             ],
           ),
           const SizedBox(height: 10),
           if (maxTot == 0)
             Text(c.advNoData, style: F.s(13, c: p.soft, h: 1.4))
           else ...[
-            SizedBox(
-              height: 86,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  for (var i = 0; i < adv.trend14.length; i++) ...[
-                    if (i > 0) const SizedBox(width: 4),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          if (adv.trend14[i].total > 0)
-                            FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                '${adv.trend14[i].total}',
-                                style: F.s(9.5, w: FontWeight.w700, c: p.mute, feat: F.tab),
-                              ),
-                            ),
-                          const SizedBox(height: 2),
-                          Container(
-                            height: adv.trend14[i].total == 0
-                                ? 4
-                                : math.max(8, (adv.trend14[i].total / maxTot) * 62),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(5),
-                              color: adv.trend14[i].total == 0
-                                  ? p.fgA(.08)
-                                  : adv.trend14[i].accPct >= 80
-                                  ? p.sGreen
-                                  : adv.trend14[i].accPct >= 60
-                                  ? p.sYellow
-                                  : p.sRed,
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                for (var i = 0; i < adv.trend14.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 4),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        if (adv.trend14[i].total > 0)
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              '${adv.trend14[i].total}',
+                              maxLines: 1,
+                              style: F.s(10, w: FontWeight.w700, c: detailColor, feat: F.tab),
                             ),
                           ),
-                        ],
-                      ),
+                        const SizedBox(height: 2),
+                        Container(
+                          height: adv.trend14[i].total == 0
+                              ? 4
+                              : math.max(8, (adv.trend14[i].total / maxTot) * 58),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(5),
+                            color: adv.trend14[i].total == 0
+                                ? p.fgA(.08)
+                                : adv.trend14[i].accPct >= 80
+                                ? p.sGreen
+                                : adv.trend14[i].accPct >= 60
+                                ? p.sYellow
+                                : p.sRed,
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ],
-              ),
+              ],
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
             IntrinsicHeight(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _kpi(p, detailColor, accTxt, c.advAcc14, accent: (adv.acc14Pct ?? 0) >= 80 ? p.sGreen : p.fg),
+                  _kpi(
+                    p,
+                    detailColor,
+                    accTxt,
+                    c.advAcc14,
+                    dotColor: (adv.acc14Pct ?? 0) >= 80 ? p.sGreen : p.sYellow,
+                  ),
                   const SizedBox(width: 8),
                   _kpi(p, detailColor, spdTxt, c.advSpeed),
                 ],
@@ -236,7 +259,7 @@ class AdvStatsSection extends StatelessWidget {
         children: [
           Text(c.advMemory, style: F.s(16.5, w: FontWeight.w800, c: p.fg)),
           const SizedBox(height: 10),
-          Text(c.advStability, style: F.s(11.5, w: FontWeight.w800, c: p.mute, ls: 1.0)),
+          Text(c.advStability, style: F.s(11.5, w: FontWeight.w800, c: detailColor, ls: 1.0)),
           const SizedBox(height: 6),
           if (totalMem == 0)
             Text(c.advNoData, style: F.s(13, c: p.soft, h: 1.4))
@@ -265,46 +288,50 @@ class AdvStatsSection extends StatelessWidget {
             ),
           ],
           const SizedBox(height: 14),
-          Text(c.advForecast, style: F.s(11.5, w: FontWeight.w800, c: p.mute, ls: 1.0)),
+          Text(c.advForecast, style: F.s(11.5, w: FontWeight.w800, c: detailColor, ls: 1.0)),
           const SizedBox(height: 8),
-          SizedBox(
-            height: 76,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                for (var i = 0; i < 7; i++) ...[
-                  if (i > 0) const SizedBox(width: 6),
-                  Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        Text(
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              for (var i = 0; i < 7; i++) ...[
+                if (i > 0) const SizedBox(width: 6),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
                           '${adv.forecast7[i]}',
-                          style: F.s(10.5, w: FontWeight.w700, c: i == 0 ? th.acc : detailColor, feat: F.tab),
+                          maxLines: 1,
+                          style: F.s(10.5, w: FontWeight.w700, c: i == 0 ? p.fg : detailColor, feat: F.tab),
                         ),
-                        const SizedBox(height: 3),
-                        Container(
-                          height: maxFc == 0 || adv.forecast7[i] == 0
-                              ? 5
-                              : math.max(8, (adv.forecast7[i] / maxFc) * 40),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(6),
-                            color: i == 0 ? th.acc : th.acc.withValues(alpha: .42),
-                          ),
+                      ),
+                      const SizedBox(height: 3),
+                      Container(
+                        height: maxFc == 0 || adv.forecast7[i] == 0
+                            ? 5
+                            : math.max(8, (adv.forecast7[i] / maxFc) * 40),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(6),
+                          color: i == 0 ? th.acc : th.acc.withValues(alpha: .42),
                         ),
-                        const SizedBox(height: 4),
-                        Text(
+                      ),
+                      const SizedBox(height: 4),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
                           i == 0 ? c.advToday : '+${i}d',
                           maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: F.s(10, w: i == 0 ? FontWeight.w800 : FontWeight.w500, c: i == 0 ? p.fg : p.mute),
+                          style: F.s(10, w: i == 0 ? FontWeight.w800 : FontWeight.w600, c: i == 0 ? p.fg : detailColor),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ],
-            ),
+            ],
           ),
         ],
       ),
@@ -322,11 +349,11 @@ class AdvStatsSection extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         children: [
-          SizedBox(width: 82, child: Text(label, style: F.s(13, w: FontWeight.w700, c: p.fg))),
+          SizedBox(width: 72, child: Text(label, style: F.s(13, w: FontWeight.w700, c: p.fg))),
           Expanded(child: StackBar([(ratio.clamp(0.0, 1.0), col)], height: 7)),
           const SizedBox(width: 8),
           SizedBox(
-            width: 66,
+            width: 54,
             child: Text(trailing, textAlign: TextAlign.right, style: F.s(12, w: FontWeight.w700, c: detailColor, feat: F.tab)),
           ),
         ],
