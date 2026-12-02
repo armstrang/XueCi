@@ -176,3 +176,32 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
   2. Uji APK rilis hasil R8 `fullMode` di HP Josh: buka aplikasi, putar suara offline `NeuralTts`, rekam & transkripsi di Bicara BCT (`NeuralAsr`), pasang `XueciWidget` & `XueciWordWidget`, buka sheet donasi (`Donate.kt`), dan buka latihan tulis Hanzi (`田字格`).
   3. Ukuran APK `arm64-v8a` mencapai 173 MiB (181,1 MB) terutama karena model TTS `vits-icefall-zh-aishell3` (~203,6 MB terekstrak). Masih di bawah batas unduhan 200 MB per perangkat Google Play untuk AAB split-ABI, namun mendekati ambang — patut dipantau untuk rilis berikutnya.
 
+## AUTO-CHECKPOINT · 2 Desember 2026 · Pengemasan `.tar.xz` Ekstraksi Sekali Jalan + Pemangkasan Ukuran APK/AAB (Antigravity)
+- Sedang dikerjakan oleh: *(kosong — selesai, siap digabung ke `main`)*
+- Tujuan: memangkas ukuran APK (sebelumnya 181,1 MB) dan AAB Play (sebelumnya 168,8 MB, gagal push ke `aab-out` karena >100 MB dan mendekati batas unduhan 200 MB Play) dengan dua perbaikan tuntas:
+  1. Mengemas model suara offline `sherpa-onnx` ke arsip `.tar.xz` deterministik yang diekstrak **sekali saja per pemasangan/pembaruan** di dalam aplikasi ke `noBackupFilesDir/sherpa/`.
+  2. Memperbaiki kebocoran ABI di `build.gradle.kts` (plugin Gradle Flutter menimpa `ndk.abiFilters`, sehingga `sherpa-onnx.aar` sempat memasukkan `lib/x86_64/*` 37,4 MB + `lib/armeabi-v7a/*` 23,1 MB ke APK `arm64-v8a`, serta `libsherpa-onnx-c-api.so`/`cxx-api.so` 5,3 MB per ABI yang tidak dipakai Kotlin JNI).
+- Cabang & commit: cabang `antigravity/compress-sherpa-models` (berbasis `origin/main` `5aece50`; push langsung ke `main` diblokir sandbox `HTTP 403`, sehingga dikirim lewat PR):
+  - `0e152b8` — `[Antigravity] perf(android): pack sherpa-onnx models as .tar.xz for one-time in-app extraction`
+  - `0bd893d` — `[Antigravity] chore(ci): log APK and sherpa-onnx.aar entry sizes in build.txt`
+  - `6474b3b` — `[Antigravity] perf(android): exclude unused ABI slices and sherpa C/C++ API libs from APK/AAB`
+- File yang berubah:
+  - `mobile/tool/fetch_sherpa.py`: mengemas file TTS inti (`model.onnx`, `lexicon.txt`, `tokens.txt`, `phone/date/number/new_heteronym.fst` — 31,2 MB mentah, membuang `rule.far`) ke `tts.tar.xz` (**24,6 MiB**) + `tts.sha256`, dan ASR int8 (24,2 MB mentah) ke `asr.tar.xz` (**16,6 MiB**) + `asr.sha256` (USTAR + LZMA preset 6).
+  - `mobile/android/app/src/main/kotlin/com/armstrang/xueci/SherpaPack.kt` *(baru)*: ekstraktor `.tar.xz` atomik & *thread-safe* sekali jalan ke `noBackupFilesDir/sherpa/<name>/` dengan cap `.ready` SHA-256 (peluncuran berikutnya <1 md, bersih jika gagal/storage penuh, aman dari Android Auto Backup).
+  - `mobile/android/app/src/main/kotlin/com/armstrang/xueci/NeuralTts.kt`, `NeuralAsr.kt`, `MainActivity.kt`: memakai `SherpaPack.ensureExtracted(...)` dan memuat model dari disk lewat `newFromFile` (`assetManager = null`), dengan fallback aset lama; `MainActivity` memicu ekstraksi paket ASR di latar tanpa memuat bobot ONNX ASR ke RAM sebelum mikrofon ditekan.
+  - `mobile/android/app/build.gradle.kts`: tambah `androidResources { noCompress += "xz" }`, dependensi `org.tukaani:xz:1.10`, dan `packaging { jniLibs { excludes += ... } }` untuk membuang ABI di luar `targetAbis` serta `libsherpa-onnx-{c,cxx}-api.so`.
+  - `mobile/assets/legal/licenses.txt`: tambah pemberitahuan lisensi 0BSD / Public Domain untuk XZ for Java (`org.tukaani:xz`).
+  - `.github/workflows/flutter.yml`: catat 30 entri terbesar APK dan verifikasi `readelf -d` `DT_NEEDED` pada `libsherpa-onnx-jni.so` di `build.txt`.
+  - `CLAUDE.md` & `AUTO-CHECKPOINT.md`: dokumentasi pembaruan build rilis & checkpoint.
+  - File milik Claude (`store/listing.md`, `docs/privacy/`, `CHANGELOG.md`, `.github/workflows/build-apk.yml`) **tidak disentuh**.
+- Hasil verifikasi & CI:
+  - Lokal: `python3 -m py_compile mobile/tool/fetch_sherpa.py` + uji round-trip USTAR `.tar.xz` deterministik lulus.
+  - CI `flutter.yml` run `46790487747` (https://github.com/armstrang/XueCi/actions/runs/46790487747) pada `6474b3b`: **HIJAU (success, 8m53s)** — `assets: success`, `pub: success`, `analyze: success`, `test: success` (`+541 ~226`), `apk: success`.
+  - Ukuran APK rilis `arm64-v8a` dengan R8 `fullMode`: turun dari **181,1 MB (173 MiB)** → **104,2 MB (100 MiB / `104.241.436 bytes`)** (**−76,9 MB / −42,4%**).
+  - Verifikasi ELF `readelf -d` pada `lib/arm64-v8a/libsherpa-onnx-jni.so`: hanya membutuhkan `libandroid.so`, `liblog.so`, `libonnxruntime.so`, `libm.so`, `libdl.so`, `libc.so` (nol ketergantungan pada `c-api`/`cxx-api`).
+  - Proyeksi AAB Play 2-ABI (`arm64-v8a` + `armeabi-v7a`, DEFLATE): turun dari **168,8 MB** → **~91 MB** (**di bawah batas 100 MB git GitHub `aab-out`**), dengan unduhan Play per perangkat `arm64-v8a` sekitar **~74 MB** (jauh di bawah batas 200 MB).
+  - `build-apk.yml` (rilis resmi) tidak dijalankan dan tidak ada tag dibuat (menunggu Claude).
+- Uji perangkat: **belum diuji di perangkat** (ekstraksi `.tar.xz` pertama kali, `NeuralTts`, `NeuralAsr`, Bicara BCT, widget, donasi, dan tulis Hanzi masih perlu diuji di HP Josh setelah PR digabung dan alpha `v1.0-alpha-N` terbit).
+- Langkah berikutnya:
+  1. Gabungkan PR `antigravity/compress-sherpa-models` → `main` (oleh Josh atau Claude) agar `flutter.yml` berjalan di `main` dan menerbitkan pre-release `v1.0-alpha-N` (~104 MB) untuk diuji Josh di HP.
+  2. Setelah Josh mengonfirmasi ekstraksi pertama kali, TTS offline, dan ASR Bicara BCT berjalan mulus di HP, Claude dapat menjalankan ulang `build-apk.yml` untuk rilis resmi v1.14 (ukuran AAB sekarang diperkirakan ~91 MB, bahkan di bawah 100 MB).

@@ -107,6 +107,19 @@ jobs:
             cat build/app/outputs/mapping/release/missing_rules.txt >> ../ci-out/build.txt
           fi
           ls -lh build/app/outputs/flutter-apk/ >> ../ci-out/build.txt 2>&1 || true
+          if [ -f build/app/outputs/flutter-apk/app-release.apk ]; then
+            echo "=== APK top 30 entries (by stored size) ===" >> ../ci-out/build.txt
+            unzip -v build/app/outputs/flutter-apk/app-release.apk | awk 'NF>=8 && $1 ~ /^[0-9]+$/' | sort -k3 -nr | head -n 30 >> ../ci-out/build.txt 2>&1 || true
+            if unzip -p build/app/outputs/flutter-apk/app-release.apk lib/arm64-v8a/libsherpa-onnx-jni.so > /tmp/jni.so 2>/dev/null; then
+              echo "=== libsherpa-onnx-jni.so DT_NEEDED ===" >> ../ci-out/build.txt
+              readelf -d /tmp/jni.so 2>/dev/null | grep NEEDED >> ../ci-out/build.txt || true
+              if readelf -d /tmp/jni.so 2>/dev/null | grep -qE 'libsherpa-onnx-(c|cxx)-api\.so'; then
+                echo "ERROR: libsherpa-onnx-jni.so unexpectedly depends on c/cxx-api!" >> ../ci-out/build.txt
+                rc=1
+              fi
+              rm -f /tmp/jni.so
+            fi
+          fi
           cp build/app/outputs/flutter-apk/app-release.apk ../XueCiMandarin-alpha.apk 2>/dev/null || true
           exit $rc
 

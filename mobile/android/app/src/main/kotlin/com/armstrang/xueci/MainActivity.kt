@@ -185,6 +185,9 @@ class MainActivity : FlutterActivity() {
                         invokeUi("ttsReady", "ready")
                         neuralTts.warmUp()
                     }
+                    if (neuralAsr.isBundled()) {
+                        neuralAsr.extractPackOnly()
+                    }
                     result.success(null)
                 }
                 "ttsStatus" -> {
