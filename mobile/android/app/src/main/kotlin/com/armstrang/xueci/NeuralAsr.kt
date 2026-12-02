@@ -63,6 +63,7 @@ class NeuralAsr(
     private val recognizerLock = Any()
     private val liveSeq = AtomicInteger(0)
     private val fileSeq = AtomicInteger(0)
+    private val liveActiveCount = AtomicInteger(0)
     @Volatile private var activeLive: LiveSession? = null
 
     private data class ModelFiles(
@@ -127,6 +128,8 @@ class NeuralAsr(
         val formattedHotwords = formatHotwords(hotwords)
 
         Thread({
+            liveActiveCount.incrementAndGet()
+            try {
             runCatching { Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO) }
             val rec = ensureRecognizer()
             if (rec == null || released || session.cancelled.get()) {
@@ -270,6 +273,9 @@ class NeuralAsr(
                 val finalText = joinParts(pieces, "", conversation)
                 val out = if (finalText.isEmpty()) "[]" else JSONArray(listOf(finalText)).toString()
                 finishLive(session, out)
+            }
+            } finally {
+                liveActiveCount.decrementAndGet()
             }
         }, "xueci-neural-asr-live").start()
     }
@@ -434,6 +440,25 @@ class NeuralAsr(
         fileSeq.incrementAndGet()
     }
 
+    /**
+     * Releases loaded ONNX weights (~70–90 MB native RAM) when the app is backgrounded or under
+     * memory pressure, as long as no live microphone capture is active. The next speaking session
+     * transparently reloads from the already-extracted disk files in ~0.4 s.
+     */
+    fun unloadRecognizer() {
+        if (released || recognizer == null) return
+        runCatching {
+            fileExecutor.execute {
+                if (released || liveActiveCount.get() > 0) return@execute
+                synchronized(recognizerLock) {
+                    if (released || liveActiveCount.get() > 0) return@synchronized
+                    runCatching { recognizer?.release() }
+                    recognizer = null
+                }
+            }
+        }
+    }
+
     fun release() {
         released = true
         cancelLive()
@@ -454,10 +479,8 @@ class NeuralAsr(
             SherpaPack.hasPack(appCtx, PACK_NAME) -> {
                 val dir = SherpaPack.ensureExtracted(appCtx, PACK_NAME) { resolveDir(it) != null }
                 val extracted = dir?.let { resolveDir(it) }
-                if (extracted == null) {
-                    initFailed = true
-                    return null
-                }
+                // Do not set initFailed on extraction failure: user may simply be temporarily low on storage.
+                if (extracted == null) return null
                 null to extracted
             }
             legacyAssetFiles != null -> appCtx.assets to legacyAssetFiles!!

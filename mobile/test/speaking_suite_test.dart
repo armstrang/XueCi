@@ -191,12 +191,47 @@ void main() {
       // 5. Soul Sea contains segmented "Soul Sea" | "Statistics" tab with Advanced Analytics.
       app.go('soul');
       await t.pump(const Duration(milliseconds: 500));
+      expect(app.soulTab, 0);
       expect(find.text('Soul Sea'), findsWidgets);
       expect(find.text('Statistics'), findsOneWidget);
       await t.tap(find.text('Statistics'));
       await t.pump(const Duration(milliseconds: 500));
+      expect(app.soulTab, 1);
       expect(find.text('12-Week Activity Heatmap'), findsOneWidget);
+      expect(find.text('Less'), findsOneWidget);
+      expect(find.text('More'), findsOneWidget);
+      expect(find.text('Tap a cell for detail'), findsOneWidget);
       expect(find.text('14-Day Activity & Accuracy'), findsOneWidget);
+
+      // 6. Route 'stats' opens the single unified Soul Sea -> Statistics tab (zero duplicate page).
+      app.go('home');
+      await t.pump(const Duration(milliseconds: 300));
+      app.go('stats');
+      await t.pump(const Duration(milliseconds: 500));
+      expect(app.soulTab, 1);
+      expect(find.text('Soul Sea'), findsWidgets);
+      expect(find.text('12-Week Activity Heatmap'), findsOneWidget);
+
+      // Collapsible HSK Word Map header appears and can expand cleanly.
+      final mapLabel = 'HSK ${app.level} Word Map';
+      await t.scrollUntilVisible(find.text(mapLabel), 300, scrollable: find.byType(Scrollable).first);
+      await t.pump(const Duration(milliseconds: 300));
+      expect(find.text(mapLabel), findsOneWidget);
+      await t.tap(find.text(mapLabel));
+      await t.pump(const Duration(milliseconds: 300));
+
+      // Verify new 4-language interactive stats copy
+      for (final lang in ['id', 'en', 'th', 'vi']) {
+        final copy = SpeakingCopy(lang);
+        expect(copy.advMonths.length, 12);
+        expect(copy.advLess, isNotEmpty);
+        expect(copy.advMore, isNotEmpty);
+        expect(copy.advTapHeat, isNotEmpty);
+        expect(copy.advTapBar, isNotEmpty);
+        expect(copy.advWordMap(1), contains('HSK 1'));
+        expect(copy.advDate(20000, 20000), copy.advToday);
+        expect(copy.advDate(19999, 20000), isNot(equals(copy.advToday)));
+      }
 
       // Cleanly drain startTasks timers.
       await t.pumpWidget(const SizedBox());

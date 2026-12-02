@@ -896,9 +896,17 @@ class App extends ChangeNotifier {
   /// True while a Bicara BCT conversation is active (hides TabBar2); false on its level picker.
   bool talkActive = false;
 
+  /// Active segmented tab inside SoulScreen: 0 = Lautan Jiwa (Soul Sea), 1 = Statistik.
+  int soulTab = 0;
+
   void go(String s) {
     if (s == 'hskk' && bctMode) s = 'home';
-    if (s == 'stats' && screen != 'stats') prevScreen = screen;
+    if (s == 'stats') {
+      if (screen != 'stats') prevScreen = screen;
+      soulTab = 1;
+    } else if (s == 'soul') {
+      soulTab = 0;
+    }
     stopSpeaking();
     for (final f in beforeShow) {
       f();
