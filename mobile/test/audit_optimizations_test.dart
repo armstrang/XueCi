@@ -590,22 +590,33 @@ void main() {
     });
 
     testWidgets('openWriteSheet stays open when user draws a downward stroke', (t) async {
-      await bootApp({}, lang: 'en');
-      await t.pumpWidget(const XueCiApp());
-      await t.pumpAndSettle();
+      await t.runAsync(() async {
+        await bootApp({'xc_onb': '1'}, lang: 'en');
+        await app.loadStrokes();
+      });
 
-      final ctx = t.element(find.byType(Navigator).first);
-      openWriteSheet(ctx, '一', pinyin: 'yī', meaning: 'one');
-      await t.pumpAndSettle();
+      await t.pumpWidget(const XueCiApp());
+      await t.pump(const Duration(milliseconds: 500));
+
+      final ctx = navKey.currentContext!;
+      final fut = openWriteSheet(ctx, hanzi: '一', pinyin: 'yī', meaning: 'one');
+      await t.pump(const Duration(milliseconds: 500));
 
       // Sheet is open: drag downward steeply across the canvas area.
       final box = find.byType(CustomPaint).last;
       expect(box, findsOneWidget);
       await t.drag(box, const Offset(0, 260));
-      await t.pumpAndSettle();
+      await t.pump(const Duration(milliseconds: 400));
 
       // Sheet must STILL be open after a downward stroke!
       expect(find.text('yī'), findsOneWidget);
+
+      // Cleanly close and drain background timers.
+      Navigator.of(ctx).pop();
+      await t.pump(const Duration(milliseconds: 400));
+      await fut;
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 8));
     });
   });
 }

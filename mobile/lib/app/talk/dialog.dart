@@ -580,10 +580,17 @@ class TalkDialog {
   Line _formatLine(Line x) {
     final localized = dialogLineForLang(x.zh, x.id, lang);
     final deadline = deadlineForLang(sc.deadlineZh, sc.deadlineId, lang);
-    String f(String s, bool zh) => s
-        .replaceAll('{d}', zh ? sc.deadlineZh : deadline)
-        .replaceAll('{p}', st.offeredPct == null ? '' : (zh ? _zhe(st.offeredPct!) : '${st.offeredPct}%'))
-        .replaceAll('{m}', zh ? _zhe(sc.minPct) : '${sc.minPct}%');
+    String f(String s, bool zh) {
+      var out = s;
+      if (out.contains('{d}')) out = out.replaceAll('{d}', zh ? sc.deadlineZh : deadline);
+      if (out.contains('{p}')) {
+        out = out.replaceAll('{p}', st.offeredPct == null ? '' : (zh ? _zhe(st.offeredPct!) : '${st.offeredPct}%'));
+      }
+      if (out.contains('{m}') && sc.minPct > 0) {
+        out = out.replaceAll('{m}', zh ? _zhe(sc.minPct) : '${sc.minPct}%');
+      }
+      return out;
+    }
     return Line(f(x.zh, true), f(localized, false));
   }
 
