@@ -25,6 +25,7 @@ import '../engine/learn.dart';
 import '../i18n/l10.dart';
 import 'bct_prog.dart';
 import 'bct_rank.dart';
+import 'daily_talk.dart';
 import 'grammar.dart';
 import 'hskk.dart';
 import 'mastery.dart';
@@ -802,6 +803,26 @@ class App extends ChangeNotifier {
       } catch (_) {
         _bctFailed = true;
         _bctFut = null;
+        notifyListeners();
+        return null;
+      }
+    }();
+  }
+
+  DailyBank? dailyTalk;
+  Future<DailyBank?>? _dailyTalkFut;
+  bool dailyTalkActive = false;
+
+  Future<DailyBank?> ensureDailyTalk() {
+    if (dailyTalk != null) return Future.value(dailyTalk);
+    return _dailyTalkFut ??= () async {
+      try {
+        final b = await DailyBank.load(bundle);
+        dailyTalk = b;
+        notifyListeners();
+        return b;
+      } catch (_) {
+        _dailyTalkFut = null;
         notifyListeners();
         return null;
       }

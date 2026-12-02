@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 
 import '../app/app.dart';
 import '../app/bct_engine.dart';
+import '../app/speech.dart' show SpeakResult;
 import '../data/bct.dart';
 import '../data/pinyin.dart';
 import 'bct_stats.dart';
@@ -215,6 +216,7 @@ class _BctStudyState extends State<BctStudyScreen> {
       BctQuizKind.tone,
     if (_words.any((w) => BctEngine.supports(w, BctQuizKind.sentence, app.lang)))
       BctQuizKind.sentence,
+    if (app.canListen) BctQuizKind.speak,
   ];
 
   void _scheduleQuizListen() {
@@ -260,6 +262,7 @@ class _BctStudyState extends State<BctStudyScreen> {
     BctQuizKind.listen => app.t.tListen,
     BctQuizKind.tone => app.t.tTone,
     BctQuizKind.sentence => app.t.tCloze,
+    BctQuizKind.speak => app.t.tSpeak,
   };
 
   String _icon(BctQuizKind? kind) => switch (kind) {
@@ -267,6 +270,7 @@ class _BctStudyState extends State<BctStudyScreen> {
     BctQuizKind.listen => 'l',
     BctQuizKind.tone => 's',
     BctQuizKind.sentence => 'c',
+    BctQuizKind.speak => 'u',
     _ => 'm',
   };
 
@@ -432,6 +436,17 @@ class _BctStudyState extends State<BctStudyScreen> {
     _recordCombo(ok);
     if (ok) right++;
     setState(() => q.pick = k);
+  }
+
+  void _quizSpoken(SpeakResult r) {
+    final q = qs[i];
+    if (q.pick != null) return;
+    final ok = r.all || speakScore(r, q.w.h) >= 75;
+    app.bprog.answer(_id(q.w), ok);
+    app.runner.studied();
+    _recordCombo(ok);
+    if (ok) right++;
+    setState(() => q.pick = ok ? 0 : -1);
   }
 
   void _quizNext() {
@@ -910,6 +925,13 @@ class _BctStudyState extends State<BctStudyScreen> {
                   _toneHz(word, p, size: 52),
                   _tonePy(word, p, size: 16),
                   Spk(word.h, pinyin: word.p, size: 34),
+                  PhraseMic(
+                    target: word.h,
+                    pinyin: word.p,
+                    translation: _m(word),
+                    sentence: false,
+                    size: 34,
+                  ),
                   WriteBtn(word.h, pinyin: word.p, meaning: _m(word), size: 34),
                 ],
               ),
@@ -1084,12 +1106,69 @@ class _BctStudyState extends State<BctStudyScreen> {
       picked: done && index == q.pick,
       onTap: done ? null : () => _quizPick(index),
     );
+    if (q.kind == BctQuizKind.speak) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _count(th, i, qs.length),
+          SpeakArea(
+            key: ValueKey('bct-spk-$i-${q.w.h}'),
+            target: q.w.h,
+            pinyin: q.w.p,
+            onResult: _quizSpoken,
+            top: (c, res, busy, heard) => Glass(
+              solid: true,
+              radius: 32,
+              padding: const EdgeInsets.fromLTRB(20, 22, 20, 24),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 196),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(t.qSpeak, textAlign: TextAlign.center, style: F.s(13, w: FontWeight.w700, c: p.mute)),
+                    const SizedBox(height: 10),
+                    SpokenText(q.w.h, res?.ok, size: q.w.h.length > 3 ? 38 : 48),
+                    const SizedBox(height: 6),
+                    _tonePy(q.w, p, size: 16),
+                    const SizedBox(height: 4),
+                    Text(_m(q.w), textAlign: TextAlign.center, style: F.s(15, c: p.soft)),
+                    if (busy) ...[
+                      const SizedBox(height: 12),
+                      Text(
+                        heard.isEmpty ? t.spkListening : heard,
+                        textAlign: TextAlign.center,
+                        style: F.s(
+                          heard.isEmpty ? 15 : 20,
+                          w: FontWeight.w700,
+                          c: p.soft,
+                          family: heard.isEmpty ? F.ui : F.zh,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            after: done
+                ? MainBtn(
+                    t.bsNext,
+                    wide: true,
+                    radius: 16,
+                    big: true,
+                    onTap: _quizNext,
+                  )
+                : null,
+          ),
+        ],
+      );
+    }
     final prompt = switch (q.kind) {
       BctQuizKind.meaning => t.bsQM,
       BctQuizKind.recall => t.bsQH,
       BctQuizKind.listen => t.listen,
       BctQuizKind.tone => t.qTone,
       BctQuizKind.sentence => t.tCloze,
+      BctQuizKind.speak => t.qSpeak,
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

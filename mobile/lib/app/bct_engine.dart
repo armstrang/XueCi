@@ -10,7 +10,7 @@ import '../data/pinyin.dart';
 import 'bct_prog.dart';
 import 'hskk.dart' show hanSyls;
 
-enum BctQuizKind { meaning, recall, listen, tone, sentence }
+enum BctQuizKind { meaning, recall, listen, tone, sentence, speak }
 
 class BctQuizItem {
   final BctW w;
@@ -43,6 +43,7 @@ class BctEngine {
   static bool supports(BctW w, BctQuizKind kind, String lang) => switch (kind) {
     BctQuizKind.sentence => (w.z?.contains(w.h) ?? false) && meaningOf(w, lang).isNotEmpty,
     BctQuizKind.tone => splitSyllables(w).isNotEmpty,
+    BctQuizKind.speak => w.h.trim().isNotEmpty,
     _ => meaningOf(w, lang).isNotEmpty,
   };
 
@@ -181,6 +182,10 @@ class BctEngine {
     required String lang,
     required math.Random rnd,
   }) {
+    if (kind == BctQuizKind.speak) {
+      if (word.h.trim().isEmpty) return null;
+      return BctQuizItem(word, kind, [word.h], 0);
+    }
     if (kind == BctQuizKind.tone) {
       final opts = toneChoices(word, rnd);
       if (opts.length < 2) return null;

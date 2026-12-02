@@ -17,7 +17,7 @@ import 'run_view.dart' show OptBtn, OrderPad;
 import 'settings.dart' show SGroup, Seg;
 import 'theme.dart';
 import 'widgets.dart';
-import 'word_ui.dart' show Spk;
+import 'word_ui.dart' show PhraseMic, Spk;
 
 const _zh = Locale('zh', 'CN');
 final _gramBraceRe = RegExp(r'[{}]');
@@ -760,7 +760,13 @@ class _GrammarState extends State<GrammarScreen> {
               ],
             ),
           ),
-          Spk(e.z, size: 34),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Spk(e.z, size: 34),
+              PhraseMic(target: e.z, pinyin: e.py, translation: tr, size: 34),
+            ],
+          ),
         ],
       ),
     );
@@ -940,6 +946,7 @@ class _GrammarState extends State<GrammarScreen> {
                 ),
               ),
               Spk(it.d.z, size: 34),
+              PhraseMic(target: it.d.z, pinyin: it.d.zp.replaceAll(_gramBraceRe, ''), translation: _tr(it.d), size: 34),
             ],
           ),
         ),
