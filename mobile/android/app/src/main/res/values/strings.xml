@@ -5,4 +5,6 @@
     <string name="widget_words_name">HSK words</string>
     <string name="widget_words_desc">One word at a time from your realm\'s HSK level: hanzi, pinyin and meaning</string>
     <string name="widget_words_sample">hello</string>
+    <string name="widget_streak_name">Study Streak</string>
+    <string name="widget_streak_desc">Daily study streak flame, 7-day activity strip, and reminder</string>
 </resources>

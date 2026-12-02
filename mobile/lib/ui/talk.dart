@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 
 import '../app/app.dart';
 import '../app/native.dart';
+import '../app/speaking_i18n.dart';
 import '../app/talk/coach.dart';
 import '../app/talk/dialog.dart';
 import '../app/talk/nlu.dart';
@@ -604,6 +605,57 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
                       ),
                     const SizedBox(height: 14),
                     Text(t.talkTimeNote, style: F.s(13, c: p.soft, h: 1.4)),
+                    const SizedBox(height: 22),
+                    Builder(
+                      builder: (_) {
+                        final spk = SpeakingCopy(app.lang);
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              spk.freeSection,
+                              style: F.s(12, w: FontWeight.w800, c: p.mute, ls: 1.2),
+                            ),
+                            const SizedBox(height: 10),
+                            Press(
+                              onTap: () => app.go('bctshadow'),
+                              label: '${spk.shadowBctTitle}. ${spk.shadowBctSub}',
+                              child: Glass(
+                                radius: 22,
+                                padding: const EdgeInsets.fromLTRB(14, 13, 14, 13),
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      width: 40,
+                                      height: 40,
+                                      alignment: Alignment.center,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(14),
+                                        color: th.acc.withValues(alpha: .16),
+                                      ),
+                                      child: Icon2(I.speaker, size: 20, color: th.acc),
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(spk.shadowBctTitle, style: F.s(15.5, w: FontWeight.w800, c: p.fg)),
+                                          const SizedBox(height: 2),
+                                          Text(spk.shadowBctSub, style: F.s(12.5, c: p.soft, h: 1.35)),
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Icon2(I.chevRight, size: 17, color: p.mute),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      },
+                    ),
                   ],
                 ),
               ),

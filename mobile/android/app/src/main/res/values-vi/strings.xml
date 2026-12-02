@@ -4,4 +4,6 @@
     <string name="widget_words_name">Từ vựng HSK</string>
     <string name="widget_words_desc">Từng từ theo cấp HSK của cảnh giới: chữ Hán, pinyin và nghĩa</string>
     <string name="widget_words_sample">xin chào</string>
+    <string name="widget_streak_name">Chuỗi ngày học</string>
+    <string name="widget_streak_desc">Ngọn lửa chuỗi ngày học, lịch 7 ngày gần nhất và nhắc nhở</string>
 </resources>
