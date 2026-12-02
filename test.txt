@@ -1,0 +1,824 @@
+00:00 +0: loading /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart
+00:00 +0: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: (setUpAll)
+00:00 +0: /home/runner/work/XueCi/XueCi/mobile/test/talk_recognition_test.dart: hari tiba berbeda
+00:00 +1: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:00 +2: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:00 +3: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:00 +4: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:00 +5: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:00 +6: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:00 +7: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:00 +8: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:00 +9: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:00 +10: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:00 +11: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:00 +12: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:00 +13: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:00 +14: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:00 +15: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:00 +16: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:00 +17: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:00 +18: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:00 +19: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:00 +20: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:01 +21: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:01 +22: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:01 +23: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:01 +24: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:01 +25: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:01 +26: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: home
+00:01 +27: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: list
+00:02 +28: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: list
+00:03 +29: /home/runner/work/XueCi/XueCi/mobile/test/secret_test.dart: screens before the gate no leak: home
+00:03 +30: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: card
+00:04 +31: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: card
+00:04 +32: /home/runner/work/XueCi/XueCi/mobile/test/secret_test.dart: screens before the gate no leak: stats
+00:04 +33: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: quiz
+00:05 +34: /home/runner/work/XueCi/XueCi/mobile/test/secret_test.dart: screens before the gate no leak: list
+00:05 +35: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: stats
+00:06 +36: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: stats
+00:06 +37: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: stats
+00:06 +38: /home/runner/work/XueCi/XueCi/mobile/test/secret_test.dart: screens before the gate no leak: realm sheet
+00:07 +39: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: soul
+00:08 +40: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: soul
+00:08 +41: /home/runner/work/XueCi/XueCi/mobile/test/secret_test.dart: screens before the gate no leak: glossary
+00:08 +42: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: hskk
+00:09 +43: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: exam
+00:10 +44: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: land: exam
+00:10 +45: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: tiny: home
+00:11 +45 ~1: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: tiny: home
+00:11 +45 ~2: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: tiny: home
+00:11 +46 ~2: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: tiny: list
+00:12 +47 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: home: new learner, light
+00:13 +48 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: home: new learner, light
+00:13 +49 ~2: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: tiny: quiz
+00:13 +50 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: home: progress, light
+00:14 +51 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: home: progress, light
+00:15 +52 ~2: /home/runner/work/XueCi/XueCi/mobile/test/rotate_test.dart: tiny: soul
+00:15 +53 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea, light
+00:16 +54 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea, light
+00:17 +55 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea, light
+00:17 +56 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: home: progress, dark
+00:18 +57 ~2: /home/runner/work/XueCi/XueCi/mobile/test/study_mode_test.dart: BCT mode: HSKK merges away, Tests stays, back to HSK
+00:19 +58 ~2: /home/runner/work/XueCi/XueCi/mobile/test/study_mode_test.dart: BCT mode: HSKK merges away, Tests stays, back to HSK
+00:22 +59 ~2: /home/runner/work/XueCi/XueCi/mobile/test/study_mode_test.dart: BCT mode: HSKK merges away, Tests stays, back to HSK
+00:24 +60 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: splash, light
+00:24 +61 ~2: /home/runner/work/XueCi/XueCi/mobile/test/study_mode_test.dart: BCT rank: words and a passed paper, one rank after another
+00:26 +62 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: splash, dark-bct
+00:26 +63 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: splash, dark-bct
+00:26 +64 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: splash, dark-bct
+00:27 +65 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screen_fuzz_test.dart: screens with rubbish in mm_stats
+00:28 +66 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screen_fuzz_test.dart: screens with rubbish in mm_stats
+00:30 +67 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screen_fuzz_test.dart: screens with rubbish in mm_stats
+00:31 +68 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screen_fuzz_test.dart: screens with rubbish in mm_stats
+00:31 +69 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: quiz m
+00:33 +70 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screen_fuzz_test.dart: screens with rubbish in hsk16_ui
+00:34 +71 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screen_fuzz_test.dart: screens with rubbish in hsk16_ui
+00:35 +72 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: quiz c
+00:35 +73 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screen_fuzz_test.dart: screens with rubbish in xc_mem
+00:36 +74 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screen_fuzz_test.dart: screens with rubbish in xc_mem
+00:37 +75 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screen_fuzz_test.dart: screens with rubbish in xc_mem
+00:38 +76 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: quiz speak
+00:39 +77 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screen_fuzz_test.dart: screens with rubbish in xc_log
+00:40 +78 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screen_fuzz_test.dart: screens with rubbish in xc_log
+00:40 +79 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: quiz feedback
+00:42 +80 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screen_fuzz_test.dart: screens with rubbish in xc_goal
+00:43 +81 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screen_fuzz_test.dart: screens with rubbish in xc_goal
+00:43 +82 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: hskk tab, tests tab, a practice and a mock
+00:46 +83 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: hskk tab, tests tab, a practice and a mock
+00:48 +84 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: hskk tab, tests tab, a practice and a mock
+00:49 +85 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screen_fuzz_test.dart: screens with rubbish in xc_tests
+00:51 +86 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: BCT practice: intro, a question
+00:52 +87 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screen_fuzz_test.dart: screens with rubbish in xc_rest
+00:54 +88 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: simulation pickers: HSK level and BCT paper
+00:54 +89 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screen_fuzz_test.dart: screens with rubbish in xc_game
+00:56 +90 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: BCT study: home, cards, quiz
+00:58 +91 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screen_fuzz_test.dart: screens with rubbish in xc_note
+00:59 +92 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: Bicara BCT: level cards on a small phone
+00:59 +93 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screen_fuzz_test.dart: screens with rubbish in xc_days
+01:01 +94 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: Bicara BCT: entry, thread, report
+01:04 +95 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: Bicara BCT: entry, thread, report
+01:06 +96 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screen_fuzz_test.dart: screens with rubbish in xc_spk
+01:07 +97 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: home light with the new tab bar
+01:07 +98 ~2: /home/runner/work/XueCi/XueCi/mobile/test/talk_practice_test.dart: both levels offer ten distinct cases and two facts for each added case
+01:07 +99 ~2: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +99 ~3: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +99 ~4: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +99 ~5: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +99 ~6: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +99 ~7: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +99 ~8: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +99 ~9: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +99 ~10: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +99 ~11: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +99 ~12: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +99 ~13: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +99 ~14: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +99 ~15: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +99 ~16: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +99 ~17: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +99 ~18: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +99 ~19: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +99 ~20: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +99 ~21: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +99 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: stats
+01:08 +100 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +101 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +102 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +103 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +104 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +105 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +106 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +107 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +108 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +109 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +110 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +111 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +112 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +113 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +114 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +115 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +116 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +117 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +118 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +119 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +120 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +121 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +122 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +123 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +124 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +125 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +126 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +127 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +128 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +129 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +130 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +131 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +132 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +133 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +134 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +135 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +136 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +137 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +138 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +139 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +140 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +141 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +142 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:09 +143 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +144 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +145 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +146 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +147 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +148 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +149 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +150 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +151 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +152 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +153 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +154 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +155 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +156 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +157 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +158 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +159 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +160 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +161 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +162 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +163 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:10 +164 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: soul sea
+01:11 +165 ~22: /home/runner/work/XueCi/XueCi/mobile/test/a11y_test.dart: a11y: home
+01:12 +166 ~22: /home/runner/work/XueCi/XueCi/mobile/test/a11y_test.dart: a11y: home
+01:12 +167 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: share card
+01:13 +168 ~22: /home/runner/work/XueCi/XueCi/mobile/test/a11y_test.dart: a11y: list
+01:13 +169 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: sheet settings
+01:13 +170 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: sheet settings
+01:14 +171 ~22: /home/runner/work/XueCi/XueCi/mobile/test/a11y_test.dart: a11y: quiz
+01:14 +172 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: sheet donate
+01:14 +173 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: sheet donate
+01:15 +174 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: sheet donate
+01:15 +175 ~22: /home/runner/work/XueCi/XueCi/mobile/test/a11y_test.dart: a11y: hskk
+01:16 +176 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: sheet streak
+01:16 +177 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: sheet streak
+01:17 +178 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: sheet streak
+01:17 +179 ~22: /home/runner/work/XueCi/XueCi/mobile/test/a11y_test.dart: a11y: grammar-point
+01:17 +180 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: sheet goal
+01:18 +181 ~22: /home/runner/work/XueCi/XueCi/mobile/test/grammar_test.dart: every point of HSK 1–6 loads, with its texts in four languages
+01:19 +182 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: sheet backup
+01:19 +183 ~22: /home/runner/work/XueCi/XueCi/mobile/test/grammar_test.dart: practice: a gap has one right choice, an order puts the sentence back together
+01:20 +184 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: sheet info
+01:20 +185 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: sheet info
+01:21 +186 ~22: /home/runner/work/XueCi/XueCi/mobile/test/grammar_test.dart: the tests take sentences that show their level grammar first
+01:21 +187 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: sheet tour
+01:22 +188 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: sheet tour
+01:22 +189 ~22: /home/runner/work/XueCi/XueCi/mobile/test/grammar_test.dart: every point has a name in four languages, three examples written word by word, and formula parts that exist
+01:22 +190 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: sheet speak
+01:23 +191 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: sheet speak
+01:24 +192 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: sheet speak
+01:24 +193 ~22: /home/runner/work/XueCi/XueCi/mobile/test/grammar_test.dart: BCT shows work sentences only, and every BCT point has at least three of them
+01:24 +194 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: sheet ttsguide
+01:25 +195 ~22: /home/runner/work/XueCi/XueCi/mobile/test/talk_recognition_screen_test.dart: recording can be played, replaced and then scored only on send
+01:26 +196 ~22: /home/runner/work/XueCi/XueCi/mobile/test/talk_recognition_screen_test.dart: recording can be played, replaced and then scored only on send
+01:27 +197 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement intro
+01:28 +198 ~22: /home/runner/work/XueCi/XueCi/mobile/test/talk_recognition_screen_test.dart: an unsupported recording keeps send disabled and live speech requires review
+01:28 +199 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement question
+01:29 +200 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement question
+01:29 +201 ~22: /home/runner/work/XueCi/XueCi/mobile/test/talk_recognition_screen_test.dart: scores the previewed transcript even if another candidate disagrees
+01:29 +202 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement pm
+01:30 +203 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement pm
+01:31 +204 ~22: /home/runner/work/XueCi/XueCi/mobile/test/talk_recognition_screen_test.dart: off-topic speech scores zero and repeated misses finish the session
+01:31 +205 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement order
+01:32 +206 ~22: /home/runner/work/XueCi/XueCi/mobile/test/talk_recognition_screen_test.dart: the wrong item scenario is accessible from the BCT screen
+01:32 +207 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement listen
+01:33 +208 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement listen
+01:33 +209 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +210 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +211 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +212 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +213 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +214 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +215 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +216 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +217 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +218 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +219 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +220 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +221 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +222 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +223 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +224 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +225 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +226 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +227 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +228 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +229 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +230 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +231 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +232 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +233 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +234 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +235 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +236 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +237 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +238 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +239 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +240 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +241 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +242 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +243 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +244 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:34 +245 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement typed
+01:35 +246 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement highlights the actual third choice
+01:36 +247 ~22: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, id: home
+01:37 +248 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement result
+01:38 +249 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: placement result
+01:38 +250 ~22: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, id: card
+01:39 +251 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: tribulation intro
+01:40 +252 ~22: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, id: quiz
+01:40 +253 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: tribulation strike
+01:41 +254 ~22: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, id: stats
+01:41 +255 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: tribulation grammar strike
+01:42 +256 ~22: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, id: soul
+01:42 +257 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: grammar list, light
+01:43 +258 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: grammar list, light
+01:44 +259 ~22: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, id: exam
+01:44 +260 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: grammar list, dark
+01:45 +261 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: grammar list, dark
+01:46 +262 ~22: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, id: grammar-point
+01:46 +263 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: grammar book h2
+01:47 +264 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: grammar book h2
+01:47 +265 ~22: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, en: home
+01:48 +266 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: grammar book bct
+01:49 +267 ~22: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, en: list
+01:49 +268 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: grammar book yct
+01:50 +269 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: grammar book yct
+01:50 +270 ~22: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, en: quiz
+01:51 +271 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: grammar point of two books
+01:52 +272 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: grammar point of two books
+01:52 +273 ~22: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, en: soul
+01:53 +274 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: grammar point 1-037 id
+01:53 +275 ~22: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, en: hskk
+01:54 +276 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: grammar point 1-047 en
+01:55 +277 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: grammar point 1-047 en
+01:55 +278 ~22: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, en: grammar
+01:56 +279 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: grammar point 1-015 th
+01:57 +280 ~22: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, en: grammar-point
+01:57 +281 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: grammar practice gap
+01:58 +282 ~22: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, en: grammar-point1
+01:58 +283 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: grammar practice order
+01:59 +284 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: grammar practice order
+01:59 +285 ~22: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: list
+02:00 +286 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: tribulation failed
+02:01 +287 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: tribulation failed
+02:01 +288 ~22: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: quiz
+02:02 +289 ~22: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: mock intro
+02:02 +290 ~22: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: stats
+02:02 +290 ~23: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: stats
+02:03 +291 ~23: /home/runner/work/XueCi/XueCi/mobile/test/screens_test.dart: home: large text, Vietnamese
+02:04 +292 ~23: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: soul
+02:04 +293 ~23: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: hskk
+02:04 +294 ~23: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: hskk
+02:04 +295 ~23: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: hskk
+02:04 +296 ~23: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: hskk
+02:04 +297 ~23: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: hskk
+02:04 +298 ~23: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: hskk
+02:04 +299 ~23: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: hskk
+02:05 +300 ~23: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~24: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~25: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~26: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~27: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~28: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~29: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~30: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~31: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~32: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~33: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~34: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~35: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~36: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~37: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~38: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~39: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~40: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~41: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~42: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~43: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~44: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~45: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~46: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~47: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~48: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~49: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~50: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~51: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~52: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~53: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~54: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~55: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~56: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~57: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~58: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~59: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~60: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~61: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~62: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~63: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~64: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~65: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~66: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~67: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~68: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~69: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~70: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~71: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~72: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~73: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~74: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~75: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~76: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~77: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~78: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~79: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~80: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~81: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~82: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~83: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~84: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~85: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~86: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~87: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~88: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~89: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~90: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~91: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~92: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~93: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~94: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~95: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~96: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~97: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~98: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~99: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~100: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~101: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~102: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~103: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~104: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~105: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~106: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~107: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~108: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~109: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~110: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~111: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~112: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~113: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~114: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~115: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~116: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~117: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~118: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:05 +300 ~119: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: exam
+02:06 +301 ~119: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: grammar
+02:06 +301 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: grammar
+02:07 +302 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: grammar-point
+02:07 +303 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: grammar-point
+02:07 +304 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: grammar-point
+02:07 +305 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: grammar-point
+02:07 +306 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: grammar-point
+02:07 +307 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: grammar-point
+02:07 +308 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: grammar-point
+02:07 +309 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: grammar-point
+02:07 +310 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: grammar-point
+02:07 +311 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: grammar-point
+02:07 +312 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: grammar-point
+02:07 +312 ~120: /home/runner/work/XueCi/XueCi/mobile/test/talk_nlu_test.dart: corpus blind_final
+== blind_final: 507 ucapan
+presisi 88.7%  perolehan 75.2%  F1 81.4%  (tp 461 fp 59 fn 152, opsional 12)
+ucapan tepat seluruhnya 65.1%
+negasi (bingkai -) tertangkap 61.4% dari 44
+salah terima di ucapan sulit 9.0% (18/201)
+slot pct 89.7% (39)  when 95.0% (80)  reason 88.7% (53)
+zona konfirmasi 36 bingkai; waktu 0.50 ms/ucapan
+  acknowledge    tp  18 fp   6 fn  17
+  agree          tp  16 fp   2 fn   7
+  apologize      tp  69 fp   6 fn   3
+  ask_deadline   tp  15 fp   0 fn   7
+  ask_order      tp  19 fp   1 fn   3
+  cause          tp  53 fp   7 fn  24
+  closing        tp  20 fp   2 fn   6
+  compensate     tp  30 fp  10 fn  17
+  deny_fault     tp   6 fp   1 fn  18
+  discount       tp  45 fp  10 fn  14
+  expedite       tp  23 fp   5 fn   9
+  greet          tp  17 fp   0 fn   2
+  promise_time   tp  44 fp   2 fn   3
+  refuse         tp  10 fp   0 fn  11
+  resend         tp  46 fp   7 fn  10
+  thanks         tp  30 fp   0 fn   1
+
+02:07 +313 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: grammar-point
+02:08 +313 ~120: /home/runner/work/XueCi/XueCi/mobile/test/talk_nlu_test.dart: corpus blind_final with recognizer slips
+== blind_final + slips: 507 ucapan
+presisi 86.5%  perolehan 69.8%  F1 77.3%  (tp 428 fp 67 fn 185, opsional 12)
+ucapan tepat seluruhnya 59.0%
+negasi (bingkai -) tertangkap 59.1% dari 44
+salah terima di ucapan sulit 9.5% (19/201)
+slot pct 76.3% (38)  when 91.9% (74)  reason 91.7% (48)
+zona konfirmasi 34 bingkai; waktu 0.46 ms/ucapan
+  acknowledge    tp  14 fp   7 fn  21
+  agree          tp  14 fp   2 fn   9
+  apologize      tp  65 fp   7 fn   7
+  ask_deadline   tp  15 fp   0 fn   7
+  ask_order      tp  19 fp   1 fn   3
+  cause          tp  48 fp   7 fn  29
+  closing        tp  20 fp   1 fn   6
+  compensate     tp  28 fp  10 fn  19
+  deny_fault     tp   6 fp   1 fn  18
+  discount       tp  44 fp  11 fn  15
+  expedite       tp  21 fp   6 fn  11
+  greet          tp  14 fp   0 fn   5
+  promise_time   tp  39 fp   3 fn   8
+  refuse         tp  10 fp   0 fn  11
+  resend         tp  43 fp  11 fn  13
+  thanks         tp  28 fp   0 fn   3
+
+02:08 +314 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: grammar-point
+02:08 +315 ~120: /home/runner/work/XueCi/XueCi/mobile/test/talk_nlu_test.dart: corpus fast enough
+02:08 +316 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, th: grammar-point1
+02:09 +317 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, vi: home
+02:09 +318 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast light home
+02:10 +319 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, vi: list
+02:10 +320 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast light home-new
+02:11 +321 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, vi: card
+02:11 +322 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast light list
+02:12 +323 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, vi: quiz
+02:12 +324 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, vi: quiz
+02:12 +325 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast light card
+02:13 +326 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, vi: stats
+02:13 +327 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast light stats
+02:14 +328 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, vi: soul
+02:14 +329 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, vi: soul
+02:14 +330 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast light hskk
+02:15 +331 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, vi: hskk
+02:15 +332 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast light exam
+02:16 +333 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, vi: exam
+02:16 +334 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, vi: exam
+02:16 +335 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast light realm
+02:17 +336 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, vi: grammar
+02:17 +337 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast light goal
+02:18 +338 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, vi: grammar-point
+02:18 +339 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, vi: grammar-point
+02:18 +340 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast light streak
+02:19 +341 ~120: /home/runner/work/XueCi/XueCi/mobile/test/bigtext_test.dart: large text, vi: grammar-point1
+02:19 +342 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast light backup
+02:20 +343 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast light placement
+02:20 +344 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast light bt
+02:20 +345 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast light bt
+02:20 +346 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast light bt
+02:20 +347 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast light bt
+02:20 +348 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast light bt
+02:20 +349 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast light bt
+02:20 +350 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast light bt
+02:20 +351 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast light bt
+02:21 +352 ~120: /home/runner/work/XueCi/XueCi/mobile/test/talk_dialog_test.dart: random talks always end within 12 turns and reach every ending
+02:21 +353 ~120: /home/runner/work/XueCi/XueCi/mobile/test/talk_dialog_test.dart: random talks always end within 12 turns and reach every ending
+02:21 +354 ~120: /home/runner/work/XueCi/XueCi/mobile/test/talk_dialog_test.dart: random talks always end within 12 turns and reach every ending
+02:22 +355 ~120: /home/runner/work/XueCi/XueCi/mobile/test/talk_dialog_test.dart: random talks always end within 12 turns and reach every ending
+02:23 +356 ~120: /home/runner/work/XueCi/XueCi/mobile/test/talk_dialog_test.dart: random talks always end within 12 turns and reach every ending
+02:23 +357 ~120: /home/runner/work/XueCi/XueCi/mobile/test/talk_dialog_test.dart: random talks always end within 12 turns and reach every ending
+02:24 +358 ~120: /home/runner/work/XueCi/XueCi/mobile/test/talk_dialog_test.dart: random talks always end within 12 turns and reach every ending
+02:24 +359 ~120: /home/runner/work/XueCi/XueCi/mobile/test/talk_dialog_test.dart: random talks always end within 12 turns and reach every ending
+02:25 +360 ~120: /home/runner/work/XueCi/XueCi/mobile/test/talk_dialog_test.dart: random talks always end within 12 turns and reach every ending
+02:25 +361 ~120: /home/runner/work/XueCi/XueCi/mobile/test/talk_dialog_test.dart: random talks always end within 12 turns and reach every ending
+02:26 +362 ~120: /home/runner/work/XueCi/XueCi/mobile/test/talk_dialog_test.dart: random talks always end within 12 turns and reach every ending
+02:27 +363 ~120: /home/runner/work/XueCi/XueCi/mobile/test/talk_dialog_test.dart: random talks always end within 12 turns and reach every ending
+02:27 +364 ~120: /home/runner/work/XueCi/XueCi/mobile/test/talk_dialog_test.dart: random talks always end within 12 turns and reach every ending
+02:28 +365 ~120: /home/runner/work/XueCi/XueCi/mobile/test/talk_dialog_test.dart: random talks always end within 12 turns and reach every ending
+02:28 +366 ~120: /home/runner/work/XueCi/XueCi/mobile/test/talk_dialog_test.dart: random talks always end within 12 turns and reach every ending
+02:29 +367 ~120: /home/runner/work/XueCi/XueCi/mobile/test/talk_dialog_test.dart: random talks always end within 12 turns and reach every ending
+02:29 +368 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast dark placement
+02:29 +369 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast dark bt
+02:30 +370 ~120: /home/runner/work/XueCi/XueCi/mobile/test/talk_coach_test.dart: report scores known expressions and flags corrected wording
+02:30 +371 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home
+02:30 +372 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home
+02:30 +373 ~120: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~121: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~122: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~123: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~124: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~125: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~126: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~127: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~128: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~129: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~130: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~131: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~132: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~133: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~134: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~135: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~136: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~137: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~138: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~139: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~140: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~141: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~142: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~143: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~144: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~145: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~146: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~147: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~148: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~149: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~150: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~151: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~152: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~153: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~154: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~155: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~156: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~157: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~158: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~159: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~160: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~161: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~162: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~163: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~164: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~165: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~166: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~167: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~168: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~169: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~170: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~171: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~172: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~173: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~174: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~175: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~176: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~177: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~178: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~179: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~180: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~181: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~182: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~183: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~184: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~185: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~186: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~187: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~188: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~189: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:30 +373 ~190: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:31 +373 ~191: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:31 +373 ~192: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:31 +373 ~193: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:31 +373 ~194: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:31 +373 ~195: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:31 +373 ~196: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:31 +373 ~197: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:31 +373 ~198: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:31 +373 ~199: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:31 +373 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black home-new
+02:31 +374 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black list
+02:31 +375 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +376 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +377 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +378 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +379 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +380 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +381 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +382 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +383 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +384 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +385 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +386 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +387 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +388 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +389 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +390 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +391 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +392 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +393 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +394 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +395 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +396 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +397 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +398 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +399 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +400 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +401 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +402 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +403 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +404 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +405 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +406 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +407 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +408 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +409 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +410 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +411 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +412 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +413 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +414 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +415 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +416 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +417 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +418 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +419 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:31 +420 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black quiz
+02:32 +421 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black card
+02:32 +422 ~200: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~201: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~202: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~203: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~204: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~205: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~206: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~207: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~208: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~209: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~210: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~211: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~212: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~213: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~214: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~215: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~216: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~217: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~218: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~219: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~220: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~221: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~222: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~223: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~224: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~225: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:32 +422 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black stats
+02:33 +423 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black soul
+02:33 +424 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black soul
+02:33 +425 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black soul
+02:33 +426 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black soul
+02:33 +427 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black soul
+02:33 +428 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black soul
+02:33 +429 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black soul
+02:33 +430 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black soul
+02:33 +431 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black soul
+02:33 +432 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black soul
+02:33 +433 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black soul
+02:33 +434 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black soul
+02:33 +435 ~226: /home/runner/work/XueCi/XueCi/mobile/test/audit_optimizations_test.dart: BctEngine & LM homophone-safe distractors LM.question excludes exact homophones for listen/meaning (lm) questions
+02:33 +436 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black hskk
+02:34 +437 ~226: /home/runner/work/XueCi/XueCi/mobile/test/audit_optimizations_test.dart: Backup zip-bomb protection & extended fields round-trip rejects oversized raw-deflate payload (zip-bomb guard) and round-trips ttsRate/ttsVoice
+02:35 +438 ~226: /home/runner/work/XueCi/XueCi/mobile/test/audit_optimizations_test.dart: Backup zip-bomb protection & extended fields round-trip rejects oversized raw-deflate payload (zip-bomb guard) and round-trips ttsRate/ttsVoice
+02:35 +439 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black settings
+02:35 +440 ~226: /home/runner/work/XueCi/XueCi/mobile/test/audit_optimizations_test.dart: Wave 2: Hanzi strokes, 田字格 writing sheet & offline neural voices StrokeBank covers all public + sealed Hanzi and parseStrokeSvg/matchStroke behave accurately
+02:36 +441 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black realm
+02:36 +442 ~226: /home/runner/work/XueCi/XueCi/mobile/test/audit_optimizations_test.dart: Wave 2: Hanzi strokes, 田字格 writing sheet & offline neural voices openWriteSheet renders 田字格, character tabs, controls, and guided stroke progress
+02:36 +443 ~226: /home/runner/work/XueCi/XueCi/mobile/test/audit_optimizations_test.dart: Wave 2: Hanzi strokes, 田字格 writing sheet & offline neural voices openWriteSheet renders 田字格, character tabs, controls, and guided stroke progress
+02:37 +444 ~226: /home/runner/work/XueCi/XueCi/mobile/test/audit_optimizations_test.dart: Wave 2: Hanzi strokes, 田字格 writing sheet & offline neural voices openWriteSheet renders 田字格, character tabs, controls, and guided stroke progress
+02:37 +445 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black streak
+02:37 +446 ~226: /home/runner/work/XueCi/XueCi/mobile/test/audit_optimizations_test.dart: Wave 2: Hanzi strokes, 田字格 writing sheet & offline neural voices Neural voice presets format cleanly in ID/EN and persist via saveUI
+02:38 +447 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black backup
+02:38 +448 ~226: /home/runner/work/XueCi/XueCi/mobile/test/audit_optimizations_test.dart: Wave 3: Instant lazy boot, zlib assets, pre-indexed BCT search, SFX & combo flow App.boot(lazyExtras: true) loads core immediately and hydrates compressed grammar.bin & bct.bin
+02:38 +449 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black placement
+02:39 +450 ~226: /home/runner/work/XueCi/XueCi/mobile/test/audit_optimizations_test.dart: Wave 3: Instant lazy boot, zlib assets, pre-indexed BCT search, SFX & combo flow BctBank.topicsOf and filterWords pre-indexed search match hanzi, pinyin, and meaning
+02:39 +451 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: contrast black bt
+02:39 +452 ~226: /home/runner/work/XueCi/XueCi/mobile/test/audit_optimizations_test.dart: Wave 3: Instant lazy boot, zlib assets, pre-indexed BCT search, SFX & combo flow app.sfx persists via saveUI and Wave 3 i18n keys exist across all 4 languages
+02:39 +452 ~226: /home/runner/work/XueCi/XueCi/mobile/test/contrast_test.dart: (tearDownAll)
+CONTRAST 0 findings
+
+02:39 +452 ~226: /home/runner/work/XueCi/XueCi/mobile/test/audit_optimizations_test.dart: Wave 3: Instant lazy boot, zlib assets, pre-indexed BCT search, SFX & combo flow app.sfx persists via saveUI and Wave 3 i18n keys exist across all 4 languages
+02:39 +453 ~226: /home/runner/work/XueCi/XueCi/mobile/test/audit_optimizations_test.dart: Wave 3: Instant lazy boot, zlib assets, pre-indexed BCT search, SFX & combo flow Runner tracks combo and bestCombo across right answers, misses, and cardOops
+02:40 +454 ~226: /home/runner/work/XueCi/XueCi/mobile/test/backup_test.dart: a code from the earlier version reads and applies
+02:40 +455 ~226: /home/runner/work/XueCi/XueCi/mobile/test/backup_test.dart: this app's code round-trips
+02:41 +456 ~226: /home/runner/work/XueCi/XueCi/mobile/test/backup_test.dart: this app's code round-trips
+02:41 +457 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace band.json
+02:42 +458 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace band.json
+02:42 +459 ~226: /home/runner/work/XueCi/XueCi/mobile/test/backup_test.dart: broken codes are refused
+02:42 +460 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace fresh.json
+02:42 +461 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace fresh.json
+02:43 +462 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace guesser.json
+02:44 +463 ~226: /home/runner/work/XueCi/XueCi/mobile/test/bct_test.dart: the bank loads; every gap has four different words, the right one is in the sentence
+02:44 +464 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace legacy.json
+02:44 +465 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace legacy.json
+02:44 +466 ~226: /home/runner/work/XueCi/XueCi/mobile/test/bct_test.dart: results sit under level 101 / 102 and a backup code keeps them
+02:45 +467 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:45 +468 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +469 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +470 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +471 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +472 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +473 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +474 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +475 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +476 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +477 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +478 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +479 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +480 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +481 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +482 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +483 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +484 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +485 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +486 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +487 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +488 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +489 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +490 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +491 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +492 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +493 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +494 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace optimize.json
+02:46 +495 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace placement3.json
+02:47 +496 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace placement5.json
+02:47 +497 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace placement5.json
+02:47 +498 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace placement5.json
+02:47 +499 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace placement5.json
+02:47 +500 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace placement5.json
+02:47 +501 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace placement5.json
+02:47 +502 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace placement5.json
+02:47 +503 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace placement5.json
+02:47 +504 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace placement5.json
+02:47 +505 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace trib-fail.json
+02:47 +506 ~226: /home/runner/work/XueCi/XueCi/mobile/test/engine_trace_test.dart: engine trace trib-pass.json
+02:48 +507 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in mm_stats
+02:48 +508 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in mm_stats
+02:48 +509 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in mm_stats
+02:52 +510 ~226: /home/runner/work/XueCi/XueCi/mobile/test/placement_sim_test.dart: between HSK 4 and 5, guessing cleverly: hardly ever 渡劫
+02:53 +511 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in mm_lang
+02:55 +512 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in mm_lang
+02:56 +513 ~226: /home/runner/work/XueCi/XueCi/mobile/test/placement_sim_test.dart: a pure guesser stays at the start
+02:56 +514 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in hsk16_ui
+02:58 +515 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in hsk16_ui
+03:00 +516 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in hsk16_ui
+03:00 +517 ~226: /home/runner/work/XueCi/XueCi/mobile/test/placement_sim_test.dart: the test is blind and complete: 60 questions, every one with a clock, sentences built from HSK 3 up
+03:01 +518 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in hsk16_theme
+03:04 +519 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_mem
+03:07 +520 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_log
+03:10 +521 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_logA
+03:14 +522 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_goal
+03:17 +523 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_w
+03:20 +524 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_fit
+03:24 +525 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_onb
+03:27 +526 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_lvl
+03:30 +527 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_rem
+03:33 +528 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_tests
+03:36 +529 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_rest
+03:39 +530 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_game
+03:42 +531 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_amb
+03:45 +532 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_note
+03:48 +533 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_days
+03:51 +534 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_bk
+03:54 +535 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_res
+03:57 +536 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_fx
+04:00 +537 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_fxd
+04:03 +538 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_mock
+04:06 +539 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_spk
+04:09 +540 ~226: /home/runner/work/XueCi/XueCi/mobile/test/boot_fuzz_test.dart: boots with rubbish in xc_dn
+04:12 +541 ~226: All tests passed!

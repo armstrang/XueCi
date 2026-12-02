@@ -1,0 +1,10 @@
+i18n id: 886 keys, sealed: realmM realmD gloss gateWelcome gate0 gate4 gateOn gateEnter gateSky gateNew gateKeep
+i18n en: 886 keys, sealed: realmM realmD gloss gateWelcome gate0 gate4 gateOn gateEnter gateSky gateNew gateKeep
+i18n th: 886 keys, sealed: realmM realmD gloss gateWelcome gate0 gate4 gateOn gateEnter gateSky gateNew gateKeep
+i18n vi: 886 keys, sealed: realmM realmD gloss gateWelcome gate0 gate4 gateOn gateEnter gateSky gateNew gateKeep
+i18n probes: 5264
+assets: 5334 words + 5562 sealed; bct.bin 310 KB, bct_words.bin 662 KB, core.json 740 KB, en.json 333 KB, grammar.bin 1151 KB, id.json 343 KB, s-en.bin 134 KB, s-id.bin 120 KB, s-strokes.bin 1338 KB, s-th.bin 143 KB, s-vi.bin 129 KB, s0.bin 502 KB, speak.json 271 KB, strokes.bin 1973 KB, talk_model.json 891 KB, th.json 689 KB, vi.json 396 KB
+sherpa-onnx AAR + packed Mandarin TTS/ASR archives already present:
+  AAR: 50.0 MB
+  TTS pack: 24.6 MB (65d94d71465e1e081b5486f3)
+  ASR pack: 16.6 MB (f918ec71334f424b02dc4f3b)
