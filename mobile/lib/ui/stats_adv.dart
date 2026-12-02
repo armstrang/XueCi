@@ -233,50 +233,54 @@ class _AdvStatsSectionState extends State<AdvStatsSection> {
                           ),
                           const SizedBox(width: 6),
                           // Interactive 12×7 cell grid (single hit surface for performance & a11y)
-                          GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTapUp: (det) {
-                              final step = cell + gap;
-                              final col = (det.localPosition.dx / step).floor().clamp(0, cols - 1);
-                              final row = (det.localPosition.dy / step).floor().clamp(0, rows - 1);
-                              final idx = col * rows + row;
-                              setState(() => _pickedHeatIdx = _pickedHeatIdx == idx ? null : idx);
-                            },
-                            child: SizedBox(
-                              width: gridW,
-                              height: gridH,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  for (var w = 0; w < cols; w++)
-                                    Column(
-                                      children: [
-                                        for (var d = 0; d < rows; d++) ...[
-                                          if (d > 0) const SizedBox(height: gap),
-                                          Builder(
-                                            builder: (_) {
-                                              final idx = w * rows + d;
-                                              final isPicked = _pickedHeatIdx == idx;
-                                              final isToday = w == cols - 1 && d == rows - 1;
-                                              return Container(
-                                                width: cell,
-                                                height: cell,
-                                                decoration: BoxDecoration(
-                                                  borderRadius: BorderRadius.circular(4),
-                                                  color: cellColor(adv.heatmap84[idx]),
-                                                  border: isPicked
-                                                      ? Border.all(color: p.fg, width: 1.8)
-                                                      : isToday
-                                                      ? Border.all(color: p.fg.withValues(alpha: .55), width: 1.2)
-                                                      : null,
-                                                ),
-                                              );
-                                            },
-                                          ),
+                          Semantics(
+                            label: '${c.advHeatmap} · ${pickedText ?? c.advTapHeat}',
+                            button: true,
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTapUp: (det) {
+                                final step = cell + gap;
+                                final col = (det.localPosition.dx / step).floor().clamp(0, cols - 1);
+                                final row = (det.localPosition.dy / step).floor().clamp(0, rows - 1);
+                                final idx = col * rows + row;
+                                setState(() => _pickedHeatIdx = _pickedHeatIdx == idx ? null : idx);
+                              },
+                              child: SizedBox(
+                                width: gridW,
+                                height: gridH,
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    for (var w = 0; w < cols; w++)
+                                      Column(
+                                        children: [
+                                          for (var d = 0; d < rows; d++) ...[
+                                            if (d > 0) const SizedBox(height: gap),
+                                            Builder(
+                                              builder: (_) {
+                                                final idx = w * rows + d;
+                                                final isPicked = _pickedHeatIdx == idx;
+                                                final isToday = w == cols - 1 && d == rows - 1;
+                                                return Container(
+                                                  width: cell,
+                                                  height: cell,
+                                                  decoration: BoxDecoration(
+                                                    borderRadius: BorderRadius.circular(4),
+                                                    color: cellColor(adv.heatmap84[idx]),
+                                                    border: isPicked
+                                                        ? Border.all(color: p.fg, width: 1.8)
+                                                        : isToday
+                                                        ? Border.all(color: p.fg.withValues(alpha: .55), width: 1.2)
+                                                        : null,
+                                                  ),
+                                                );
+                                              },
+                                            ),
+                                          ],
                                         ],
-                                      ],
-                                    ),
-                                ],
+                                      ),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
@@ -362,59 +366,63 @@ class _AdvStatsSectionState extends State<AdvStatsSection> {
             Text(c.advNoData, style: F.s(13, c: p.soft, h: 1.4))
           else ...[
             LayoutBuilder(
-              builder: (_, bc) => GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTapUp: (det) {
-                  final w = math.max(1.0, bc.maxWidth);
-                  final idx = ((det.localPosition.dx / w) * adv.trend14.length).floor().clamp(0, adv.trend14.length - 1);
-                  setState(() => _pickedTrendIdx = _pickedTrendIdx == idx ? null : idx);
-                },
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    for (var i = 0; i < adv.trend14.length; i++) ...[
-                      if (i > 0) const SizedBox(width: 4),
-                      Expanded(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            if (adv.trend14[i].total > 0)
-                              FittedBox(
-                                fit: BoxFit.scaleDown,
-                                child: Text(
-                                  '${adv.trend14[i].total}',
-                                  maxLines: 1,
-                                  style: F.s(
-                                    10,
-                                    w: FontWeight.w700,
-                                    c: _pickedTrendIdx == i ? p.fg : detailColor,
-                                    feat: F.tab,
+              builder: (_, bc) => Semantics(
+                label: '${c.advTrend14} · ${pickedBarTxt ?? c.advTapBar}',
+                button: true,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTapUp: (det) {
+                    final w = math.max(1.0, bc.maxWidth);
+                    final idx = ((det.localPosition.dx / w) * adv.trend14.length).floor().clamp(0, adv.trend14.length - 1);
+                    setState(() => _pickedTrendIdx = _pickedTrendIdx == idx ? null : idx);
+                  },
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      for (var i = 0; i < adv.trend14.length; i++) ...[
+                        if (i > 0) const SizedBox(width: 4),
+                        Expanded(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              if (adv.trend14[i].total > 0)
+                                FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    '${adv.trend14[i].total}',
+                                    maxLines: 1,
+                                    style: F.s(
+                                      10,
+                                      w: FontWeight.w700,
+                                      c: _pickedTrendIdx == i ? p.fg : detailColor,
+                                      feat: F.tab,
+                                    ),
                                   ),
                                 ),
+                              const SizedBox(height: 2),
+                              Container(
+                                height: adv.trend14[i].total == 0
+                                    ? 5
+                                    : math.max(8, (adv.trend14[i].total / maxTot) * 58),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(5),
+                                  border: _pickedTrendIdx == i ? Border.all(color: p.fg, width: 1.6) : null,
+                                  color: adv.trend14[i].total == 0
+                                      ? p.fgA(.08)
+                                      : adv.trend14[i].accPct >= 80
+                                      ? p.sGreen
+                                      : adv.trend14[i].accPct >= 60
+                                      ? p.sYellow
+                                      : p.sRed,
+                                ),
                               ),
-                            const SizedBox(height: 2),
-                            Container(
-                              height: adv.trend14[i].total == 0
-                                  ? 5
-                                  : math.max(8, (adv.trend14[i].total / maxTot) * 58),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(5),
-                                border: _pickedTrendIdx == i ? Border.all(color: p.fg, width: 1.6) : null,
-                                color: adv.trend14[i].total == 0
-                                    ? p.fgA(.08)
-                                    : adv.trend14[i].accPct >= 80
-                                    ? p.sGreen
-                                    : adv.trend14[i].accPct >= 60
-                                    ? p.sYellow
-                                    : p.sRed,
-                              ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
             ),
