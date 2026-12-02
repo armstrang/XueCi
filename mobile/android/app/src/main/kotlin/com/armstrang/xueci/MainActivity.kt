@@ -56,20 +56,11 @@ class MainActivity : FlutterActivity() {
     private var listenLimit = Listen.LIMIT_MS
     private var listenConversation = false
     private var listenHotwords: List<String> = emptyList()
-    private var preferredVoicePref: String? = null
 
     private val speech: SpeechEngine by lazy {
         SpeechEngine(
             context = this,
-            onState = { st -> if (!useNeuralTts()) invokeUi("ttsReady", st) },
-            onEvent = { ev -> invokeUi("ttsEv", ev) },
-            onLegacyDone = { invokeUi("ttsDone", null) },
-        )
-    }
-
-    private val neuralTts: NeuralTts by lazy {
-        NeuralTts(
-            context = applicationContext,
+            onState = { st -> invokeUi("ttsReady", st) },
             onEvent = { ev -> invokeUi("ttsEv", ev) },
             onLegacyDone = { invokeUi("ttsDone", null) },
         )
@@ -93,18 +84,6 @@ class MainActivity : FlutterActivity() {
 
     private val listener: Listen by lazy {
         Listen(this) { ev -> invokeUi("listenEv", ev) }
-    }
-
-    private fun useNeuralTts(): Boolean =
-        neuralTts.isBundled() && NeuralTts.isNeuralPref(preferredVoicePref)
-
-    private fun combinedVoicesJson(): String {
-        val out = neuralTts.presetsJson(preferredVoicePref)
-        val sys = runCatching { JSONArray(speech.voicesJson()) }.getOrNull()
-        if (sys != null) {
-            for (i in 0 until sys.length()) out.put(sys.get(i))
-        }
-        return out.toString()
     }
 
     private fun startListeningNow(done: (String?) -> Unit) {
@@ -181,36 +160,30 @@ class MainActivity : FlutterActivity() {
                 "ready" -> {
                     ready = true
                     uiSound.warmUp()
-                    if (neuralTts.isBundled()) {
-                        invokeUi("ttsReady", "ready")
-                        neuralTts.warmUp()
-                    }
+                    if (speech.state != "init") invokeUi("ttsReady", speech.state)
                     if (neuralAsr.isBundled()) {
                         neuralAsr.extractPackOnly()
+                    }
+                    // Clean up legacy extracted TTS pack from earlier alpha installs to reclaim ~31 MB.
+                    widgetIo.execute {
+                        runCatching {
+                            val oldTts = File(applicationContext.noBackupFilesDir, "sherpa/tts")
+                            if (oldTts.exists()) oldTts.deleteRecursively()
+                        }
                     }
                     result.success(null)
                 }
                 "ttsStatus" -> {
                     val force = call.arguments == true
-                    if (useNeuralTts()) {
-                        result.success("ready")
-                    } else {
-                        if (force || speech.state != "ready") speech.refresh(forceRebind = force)
-                        result.success(speech.state)
-                    }
+                    if (force || speech.state != "ready") speech.refresh(forceRebind = force)
+                    result.success(speech.state)
                 }
-                "ttsVoices" -> result.success(combinedVoicesJson())
+                "ttsVoices" -> result.success(speech.voicesJson())
                 "ttsSetVoice" -> {
                     val pref = (call.arguments as? String)?.takeIf { it.isNotBlank() }
-                    preferredVoicePref = pref
-                    if (NeuralTts.isNeuralPref(pref)) {
-                        neuralTts.setPreset(pref)
-                        if (neuralTts.isBundled()) invokeUi("ttsReady", "ready")
-                    } else {
-                        speech.setPreferredVoice(if (pref == NeuralTts.SYSTEM_VOICE_ID) null else pref)
-                        speech.refresh()
-                        invokeUi("ttsReady", speech.state)
-                    }
+                    speech.setPreferredVoice(pref)
+                    speech.refresh()
+                    invokeUi("ttsReady", speech.state)
                     result.success(null)
                 }
                 "speak" -> {
@@ -218,13 +191,7 @@ class MainActivity : FlutterActivity() {
                     val rate = (call.argument<Double>("rate") ?: 0.9).toFloat()
                     listener.unmuteNow()
                     talkRecording.pause()
-                    if (useNeuralTts()) {
-                        speech.stop(notify = false)
-                        neuralTts.speak(text, rate)
-                    } else {
-                        neuralTts.stop(notify = false)
-                        speech.speak(text, rate)
-                    }
+                    speech.speak(text, rate)
                     result.success(null)
                 }
                 "speakSegments" -> {
@@ -234,29 +201,16 @@ class MainActivity : FlutterActivity() {
                     val pauseMs = (call.argument<Number>("pauseMs")?.toLong() ?: 280L).coerceIn(0L, 1200L)
                     listener.unmuteNow()
                     talkRecording.pause()
-                    if (useNeuralTts()) {
-                        speech.stop(notify = false)
-                        neuralTts.speakSegments(segments, rate, pauseMs)
-                    } else {
-                        neuralTts.stop(notify = false)
-                        speech.speakSegments(segments, rate, pauseMs)
-                    }
+                    speech.speakSegments(segments, rate, pauseMs)
                     result.success(null)
                 }
-                "ttsPrefetch" -> {
-                    val raw = call.argument<List<*>>("texts") ?: emptyList<Any>()
-                    val texts = raw.mapNotNull { it as? String }
-                    val rate = (call.argument<Double>("rate") ?: 0.9).toFloat()
-                    if (useNeuralTts()) neuralTts.prefetch(texts, rate)
-                    result.success(null)
-                }
+                "ttsPrefetch" -> result.success(null)
                 "playSfx" -> {
                     val kind = call.arguments as? String ?: ""
                     if (kind.isNotEmpty()) uiSound.play(kind)
                     result.success(null)
                 }
                 "stopSpeaking" -> {
-                    neuralTts.stop()
                     speech.stop()
                     result.success(null)
                 }
@@ -302,7 +256,6 @@ class MainActivity : FlutterActivity() {
                     listenConversation = args?.get("conversation") == true
                     listenHotwords = (args?.get("hotwords") as? List<*>)?.mapNotNull { it as? String } ?: emptyList()
                     // Stop any active TTS or BCT recording before opening the speech recognizer.
-                    neuralTts.stop()
                     speech.stop()
                     talkRecording.stop()
                     talkRecording.pause()
@@ -332,7 +285,6 @@ class MainActivity : FlutterActivity() {
                 "talkRecordStop" -> { talkRecording.stop(); result.success(null) }
                 "talkAudioPlay" -> {
                     listener.unmuteNow()
-                    neuralTts.stop()
                     speech.stop()
                     talkRecording.play { ok -> main.post { result.success(ok) } }
                 }
@@ -380,7 +332,6 @@ class MainActivity : FlutterActivity() {
 
     // ---------------------------------------------------------------- speaking practice
     private fun recordTalk(result: MethodChannel.Result) {
-        neuralTts.stop()
         speech.stop()
         neuralAsr.cancelLive()
         listener.end()
@@ -600,12 +551,11 @@ class MainActivity : FlutterActivity() {
     override fun onResume() {
         super.onResume()
         Reminder.schedule(this)
-        if (!useNeuralTts()) speech.refresh()
+        speech.refresh()
         if (!neuralAsr.isBundled()) listener.probeOnDeviceSupport()
     }
 
     override fun onPause() {
-        neuralTts.stop()
         speech.stop()
         neuralAsr.cancelLive()
         listener.end()
@@ -620,7 +570,6 @@ class MainActivity : FlutterActivity() {
         talkRecording.release()
         neuralAsr.release()
         listener.release()
-        neuralTts.release()
         uiSound.release()
         speech.release()
         legacyView?.destroy()

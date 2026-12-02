@@ -17,7 +17,9 @@ import 'package:xueci/app/speech.dart';
 import 'package:xueci/app/talk/coach.dart';
 import 'package:xueci/app/talk/delivery.dart';
 import 'package:xueci/app/talk/dialog.dart';
+import 'package:xueci/app/talk/dialog_i18n.dart';
 import 'package:xueci/app/talk/nlu.dart';
+import 'package:xueci/app/talk/practice.dart';
 import 'package:xueci/data/bct.dart';
 import 'package:xueci/data/pinyin.dart';
 import 'package:xueci/data/store.dart';
@@ -402,24 +404,20 @@ void main() {
       await tester.pump(const Duration(seconds: 8));
     });
 
-    test('Neural voice presets format cleanly in ID/EN and persist via saveUI', () async {
-      await bootApp({}, lang: 'id');
-      app.ttsVoices = const [
-        TtsVoiceInfo(name: 'neural:f1', locale: 'zh-CN', quality: 500, offline: true, active: true, builtin: true),
-        TtsVoiceInfo(name: 'neural:f2', locale: 'zh-CN', quality: 500, offline: true, active: false, builtin: true),
-        TtsVoiceInfo(name: 'neural:m1', locale: 'zh-CN', quality: 500, offline: true, active: false, builtin: true),
-        TtsVoiceInfo(name: 'neural:m2', locale: 'zh-CN', quality: 500, offline: true, active: false, builtin: true),
-      ];
-      expect(app.hasBuiltinTts, isTrue);
-      expect(app.ttsVoiceLabel(null), 'Perempuan 1 (offline)');
-      expect(app.ttsVoiceLabel('neural:m1'), 'Laki-laki 1 (offline)');
-      expect(app.ttsVoiceLabel('system'), 'Suara bawaan HP');
+    test('System TTS voice labels format cleanly in ID/EN and migrate legacy neural prefs to system default', () async {
+      await bootApp({'xc_ui': '{"tv":"neural:f1"}'}, lang: 'id');
+      expect(app.ttsVoice, isNull);
+      expect(app.ttsVoiceLabel(null), app.t.ttsVoiceDef);
+      expect(app.ttsVoiceLabel('neural:m1'), app.t.ttsVoiceDef);
+      expect(app.ttsVoiceLabel('system'), app.t.ttsVoiceDef);
+      expect(app.ttsVoiceLabel('cmn-cn-x-ccc-local'), 'ccc');
 
+      await app.setTtsVoice('cmn-cn-x-ccc-local', silent: true);
+      expect(app.ttsVoice, 'cmn-cn-x-ccc-local');
       await app.setTtsVoice('neural:m2', silent: true);
-      expect(app.ttsVoice, 'neural:m2');
+      expect(app.ttsVoice, isNull);
       await app.setLang('en', silent: true);
-      expect(app.ttsVoiceLabel('neural:m2'), 'Male 2 (offline)');
-      expect(app.ttsVoiceLabel('system'), 'Phone system voice');
+      expect(app.ttsVoiceLabel(null), app.t.ttsVoiceDef);
     });
   });
 
@@ -503,6 +501,122 @@ void main() {
       app.runner.qAnswer(miss, wrongIdx);
       expect(r.combo, 0);
       expect(r.bestCombo, 3);
+    });
+  });
+
+  group('Post-alpha-51: 4-lang Bicara BCT i18n & non-draggable Hanzi write sheet', () {
+    test('all 20 practicePool scenarios and hints localize cleanly without Indonesian leakage', () {
+      const forbiddenIdWords = [
+        'pengembalian',
+        'faktur',
+        'minta maaf',
+        'tukar barang',
+        'stok tersedia',
+        'harga grosir',
+        'ambil barang',
+        'kirim sampel',
+        'menerima pembayaran',
+        'bertemu',
+        'Tolong konfirmasi',
+      ];
+      for (final level in PracticeLevel.values) {
+        final idPool = practicePool(level, math.Random(1), lang: 'id');
+        for (final lang in const ['en', 'th', 'vi']) {
+          final pool = practicePool(level, math.Random(1), lang: lang);
+          expect(pool.length, idPool.length);
+          for (var i = 0; i < pool.length; i++) {
+            final (sc, hint) = pool[i];
+            final (idSc, idHint) = idPool[i];
+            if (sc.practice != null) {
+              expect(
+                sc.title,
+                isNot(equals(idSc.title)),
+                reason: 'level=$level id=${sc.id} lang=$lang title leaked Indonesian',
+              );
+            }
+            if (level == PracticeLevel.a) {
+              expect(hint, isNotEmpty);
+              expect(
+                hint,
+                isNot(equals(idHint)),
+                reason: 'level=$level id=${sc.id} lang=$lang hint leaked Indonesian',
+              );
+              for (final bad in forbiddenIdWords) {
+                expect(
+                  hint.toLowerCase(),
+                  isNot(contains(bad.toLowerCase())),
+                  reason: 'lang=$lang hint contained "$bad": $hint',
+                );
+              }
+              if (sc.practice != null) {
+                expect(sc.practice!.prompt.id, isNotEmpty);
+                expect(
+                  sc.practice!.prompt.id,
+                  isNot(equals(idSc.practice!.prompt.id)),
+                  reason: 'id=${sc.id} lang=$lang prompt leaked Indonesian',
+                );
+              }
+            }
+          }
+        }
+      }
+    });
+
+    test('every dialog line across all 3 main BCT scenarios has non-Indonesian translations for en, th, vi', () {
+      for (final sc in [lateDelivery, wrongBatch, invoiceMismatch]) {
+        for (final entry in sc.lines.entries) {
+          for (final line in entry.value) {
+            for (final lang in const ['en', 'th', 'vi']) {
+              final tr = dialogLineForLang(line.zh, line.id, lang);
+              expect(tr, isNotEmpty, reason: '${sc.id}/${entry.key} lang=$lang empty');
+              expect(
+                tr,
+                isNot(equals(line.id)),
+                reason: '${sc.id}/${entry.key} lang=$lang fell back to Indonesian: ${line.zh}',
+              );
+            }
+          }
+        }
+        for (final lang in const ['en', 'th', 'vi']) {
+          final d = TalkDialog(sc, seed: 1, forwardOnly: true, lang: lang);
+          final opened = d.open();
+          expect(opened.id, isNotEmpty);
+          expect(opened.id, isNot(contains('Pak Wang')));
+          expect(opened.id, isNot(contains('Bu Chen')));
+          expect(opened.id, isNot(contains('Pak Lin')));
+          expect(opened.id, isNot(contains('faktur')));
+        }
+      }
+    });
+
+    testWidgets('openWriteSheet stays open when user draws a downward stroke', (t) async {
+      await t.runAsync(() async {
+        await bootApp({'xc_onb': '1'}, lang: 'en');
+        await app.loadStrokes();
+      });
+
+      await t.pumpWidget(const XueCiApp());
+      await t.pump(const Duration(milliseconds: 500));
+
+      final ctx = navKey.currentContext!;
+      final fut = openWriteSheet(ctx, hanzi: '一', pinyin: 'yī', meaning: 'one');
+      await t.pump(const Duration(milliseconds: 500));
+
+      // Sheet is open: drag downward steeply across the canvas area.
+      final box = find.byType(CustomPaint).last;
+      expect(box, findsOneWidget);
+      await t.drag(box, const Offset(0, 260));
+      await t.pump(const Duration(milliseconds: 400));
+
+      // Sheet must STILL be open after a downward stroke!
+      expect(find.text('yī'), findsOneWidget);
+
+      // Cleanly close and drain background timers.
+      Navigator.of(ctx).pop();
+      await t.pump(const Duration(milliseconds: 400));
+      await fut;
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 8));
     });
   });
 }

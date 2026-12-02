@@ -1093,7 +1093,7 @@ I18N.en = {
   exRealmGroup: 'Realm progress',
   bsReadyNow: 'Ready to review now',
   bsScheduled: 'Scheduled',
-  talkNote: 'Scoring runs on your phone. In live mode, your phone’s speech recognizer may need internet. Transcription errors can affect your score.',
+  talkNote: 'Speech recognition and scoring run offline on your phone. Transcription errors can affect your score.',
   talkA_greet: 'Greeting',
   talkA_apologize: 'Apologise',
   talkA_acknowledge: 'Admit fault',

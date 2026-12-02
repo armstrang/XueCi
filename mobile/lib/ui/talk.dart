@@ -166,7 +166,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
     final level = _level!;
     final override = talkScenarioOverride;
     final pool = override == null
-        ? practicePool(level, _random)
+        ? practicePool(level, _random, lang: app.lang)
         : [(override, '')];
     final deck = _decks.putIfAbsent(level, () => []);
     if (deck.isEmpty) {
@@ -184,6 +184,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
       scenario,
       seed: talkSeed ?? _random.nextInt(100000),
       forwardOnly: true,
+      lang: app.lang,
     );
     final l = _d.open();
     _msgs
@@ -309,12 +310,26 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
   }
 
   static const _bctHotwords = [
-    '合同', '发票', '报价', '交货', '样品', '折扣', '付款', '定金', '发货', '延期',
-    '订单', '质量', '合作', '价格', '数量', '安排', '确认', '会议', '项目', '协议',
-    '客户', '公司', '经理', '麻烦', '没问题', '不好意思',
+    '合同', '发票', '退款', '换货', '道歉', '抱歉', '送到', '现货', '批发价', '取货',
+    '报价', '交货', '样品', '折扣', '付款', '发货', '退货', '复检', '账期', '核实',
+    '订单', '质量', '合作', '价格', '数量', '安排', '确认', '完工', '没问题', '不好意思',
   ];
 
-  List<String> _talkHotwords() => _bctHotwords;
+  static final _cjkTermRe = RegExp(r'[\u4E00-\u9FFF]{2,6}');
+
+  List<String> _talkHotwords() {
+    final out = <String>[];
+    if (_hint.isNotEmpty) {
+      for (final m in _cjkTermRe.allMatches(_hint)) {
+        final w = m[0]!;
+        if (!out.contains(w)) out.add(w);
+      }
+    }
+    for (final w in _bctHotwords) {
+      if (!out.contains(w)) out.add(w);
+    }
+    return out;
+  }
 
   Future<void> _transcribeRecording() async {
     final session = _session;
@@ -626,10 +641,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
                         m.zh,
                         style: F.s(17, family: F.zh, c: p.fg, h: 1.4),
                       ),
-                      // the client's lines are translated into Indonesian only
-                      if (_level == PracticeLevel.a &&
-                          app.lang == 'id' &&
-                          m.id.isNotEmpty) ...[
+                      if (_level == PracticeLevel.a && m.id.isNotEmpty) ...[
                         const SizedBox(height: 4),
                         Text(m.id, style: F.s(13, c: p.soft, h: 1.35)),
                       ],

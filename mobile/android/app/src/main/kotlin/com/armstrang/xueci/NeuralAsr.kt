@@ -24,18 +24,21 @@ import java.io.File
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
+import kotlin.math.abs
 import kotlin.math.log10
 import kotlin.math.min
 import kotlin.math.sqrt
 
 /**
  * Embedded offline Mandarin streaming ASR powered by sherpa-onnx
- * (`sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23`, int8 encoder/joiner, Apache-2.0).
+ * (`sherpa-onnx-streaming-zipformer-multi-zh-hans-int8-2023-12-13`, 14,000-hour multi-domain
+ * Mandarin Zipformer2 int8, Apache-2.0).
  *
  * Supports:
  * 1. Real-time streaming microphone recognition with zero "ding" beep, zero restart gaps,
  *    and live `partial`/`rms` events matching [Listen].
- * 2. Offline recorded PCM file transcription for Bicara BCT on ALL Android 7+ (API 24+) devices.
+ * 2. Offline recorded PCM file transcription for Bicara BCT on ALL Android 7+ (API 24+) devices,
+ *    with DC-offset removal, soft gain normalization, silence padding, and dual hotword/raw decoding.
  */
 class NeuralAsr(
     context: Context,
@@ -180,7 +183,17 @@ class NeuralAsr(
             val samples = FloatArray(CHUNK_SAMPLES)
             var heardSpeech = false
             var lastEmitted = ""
+            // 1-pole DC blocker (~12.7 Hz cutoff at 16 kHz) to remove hardware mic DC offset cleanly.
+            var dcPrevX = 0.0f
+            var dcPrevY = 0.0f
             val startedAt = SystemClock.uptimeMillis()
+
+            // Prime encoder with 250 ms leading silence so initial consonants are never clipped.
+            synchronized(recognizerLock) {
+                if (!released && !session.cancelled.get()) {
+                    stream.acceptWaveform(FloatArray(LEAD_SILENCE_SAMPLES), RATE)
+                }
+            }
 
             send("ready")
 
@@ -192,9 +205,12 @@ class NeuralAsr(
 
                     var sumSq = 0.0
                     for (i in 0 until read) {
-                        val f = pcmShort[i] / 32768.0f
-                        samples[i] = f
-                        sumSq += f * f
+                        val x = pcmShort[i] / 32768.0f
+                        val y = (x - dcPrevX + DC_BLOCK_R * dcPrevY).coerceIn(-1.0f, 1.0f)
+                        dcPrevX = x
+                        dcPrevY = y
+                        samples[i] = y
+                        sumSq += y * y
                     }
                     val rms = sqrt(sumSq / read)
                     val db = if (rms > 1e-6) 20.0 * log10(rms) else -60.0
@@ -228,8 +244,7 @@ class NeuralAsr(
                 // Flush trailing frames so the final syllables are never clipped.
                 if (!released && !session.cancelled.get()) {
                     synchronized(recognizerLock) {
-                        val tail = FloatArray(RATE * 4 / 10) // 400 ms tail silence
-                        stream.acceptWaveform(tail, RATE)
+                        stream.acceptWaveform(FloatArray(TAIL_SILENCE_SAMPLES), RATE)
                         stream.inputFinished()
                         while (rec.isReady(stream)) {
                             rec.decode(stream)
@@ -296,54 +311,32 @@ class NeuralAsr(
                     main.post { onDone("[]") }
                     return@execute
                 }
-                val totalSamples = raw.size / 2
-                val floats = FloatArray(totalSamples)
-                for (i in 0 until totalSamples) {
-                    val lo = raw[2 * i].toInt() and 0xFF
-                    val hi = raw[2 * i + 1].toInt() shl 8
-                    floats[i] = (lo or hi).toShort().toFloat() / 32768.0f
-                }
+                val paddedFloats = preprocessRecordedPcm(raw)
+                val candidates = LinkedHashSet<String>(2)
 
-                val pieces = mutableListOf<String>()
-                synchronized(recognizerLock) {
-                    val stream = runCatching { rec.createStream(formattedHotwords) }.getOrNull()
-                        ?: rec.createStream()
-                    try {
-                        var off = 0
-                        val step = 3200 // 200 ms chunks
-                        while (off < floats.size && !released && fileSeq.get() == jobId) {
-                            val n = min(step, floats.size - off)
-                            stream.acceptWaveform(floats.copyOfRange(off, off + n), RATE)
-                            while (rec.isReady(stream)) {
-                                rec.decode(stream)
-                            }
-                            if (rec.isEndpoint(stream)) {
-                                val seg = rec.getResult(stream).text.trim()
-                                if (seg.isNotEmpty()) pieces.add(seg)
-                                rec.reset(stream)
-                            }
-                            off += n
-                        }
-                        if (!released && fileSeq.get() == jobId) {
-                            stream.acceptWaveform(FloatArray(RATE / 2), RATE) // 500 ms tail silence
-                            stream.inputFinished()
-                            while (rec.isReady(stream)) {
-                                rec.decode(stream)
-                            }
-                            val tail = rec.getResult(stream).text.trim()
-                            if (tail.isNotEmpty()) pieces.add(tail)
-                        }
-                    } finally {
-                        runCatching { stream.release() }
+                val primary = decodeFloats(rec, paddedFloats, formattedHotwords, jobId)
+                if (primary == null) {
+                    main.post { onDone(null) }
+                    return@execute
+                }
+                if (primary.isNotEmpty()) candidates.add(primary)
+
+                // Run a second un-biased pass when hotwords were supplied so Bicara BCT can offer
+                // both transcripts if hotword biasing changed what the model heard.
+                if (formattedHotwords.isNotEmpty() && !released && fileSeq.get() == jobId) {
+                    val rawPass = decodeFloats(rec, paddedFloats, "", jobId)
+                    if (rawPass == null) {
+                        main.post { onDone(null) }
+                        return@execute
                     }
+                    if (rawPass.isNotEmpty()) candidates.add(rawPass)
                 }
 
                 if (released || fileSeq.get() != jobId) {
                     main.post { onDone(null) }
                     return@execute
                 }
-                val text = joinParts(pieces, "", conversation = true)
-                val out = if (text.isEmpty()) "[]" else JSONArray(listOf(text)).toString()
+                val out = if (candidates.isEmpty()) "[]" else JSONArray(candidates.toList()).toString()
                 main.post { onDone(out) }
             } catch (_: Throwable) {
                 main.post { onDone("!") }
@@ -351,6 +344,90 @@ class NeuralAsr(
                 runCatching { pcmFile.delete() }
             }
         }
+    }
+
+    /**
+     * Converts 16-bit little-endian mono PCM to normalized float samples with DC-offset removal,
+     * gentle gain boost for quiet recordings (capped below clipping), and leading/trailing silence padding.
+     */
+    private fun preprocessRecordedPcm(raw: ByteArray): FloatArray {
+        val totalSamples = raw.size / 2
+        val core = FloatArray(totalSamples)
+        var meanAcc = 0.0
+        for (i in 0 until totalSamples) {
+            val lo = raw[2 * i].toInt() and 0xFF
+            val hi = raw[2 * i + 1].toInt() shl 8
+            val v = (lo or hi).toShort().toFloat() / 32768.0f
+            core[i] = v
+            meanAcc += v
+        }
+        val mean = if (totalSamples > 0) (meanAcc / totalSamples).toFloat() else 0.0f
+        var sumSq = 0.0
+        var peak = 0.0f
+        for (i in 0 until totalSamples) {
+            val centered = core[i] - mean
+            core[i] = centered
+            sumSq += centered * centered
+            val a = abs(centered)
+            if (a > peak) peak = a
+        }
+        val rms = if (totalSamples > 0) sqrt(sumSq / totalSamples).toFloat() else 0.0f
+        // Gently lift quiet voices toward target RMS without amplifying pure background silence or clipping peaks.
+        val gain = if (rms > 0.0025f && rms < 0.08f && peak > 1e-4f) {
+            min(min(0.08f / rms, 4.0f), 0.92f / peak)
+        } else {
+            1.0f
+        }
+        val padded = FloatArray(LEAD_SILENCE_SAMPLES + totalSamples + TAIL_SILENCE_SAMPLES)
+        if (gain != 1.0f) {
+            for (i in 0 until totalSamples) {
+                padded[LEAD_SILENCE_SAMPLES + i] = (core[i] * gain).coerceIn(-1.0f, 1.0f)
+            }
+        } else {
+            System.arraycopy(core, 0, padded, LEAD_SILENCE_SAMPLES, totalSamples)
+        }
+        return padded
+    }
+
+    private fun decodeFloats(
+        rec: OnlineRecognizer,
+        paddedFloats: FloatArray,
+        hotwords: String,
+        jobId: Int,
+    ): String? {
+        val pieces = mutableListOf<String>()
+        synchronized(recognizerLock) {
+            if (released || fileSeq.get() != jobId) return null
+            val stream = runCatching { rec.createStream(hotwords) }.getOrNull()
+                ?: rec.createStream()
+            try {
+                var off = 0
+                val step = 3200 // 200 ms chunks
+                while (off < paddedFloats.size && !released && fileSeq.get() == jobId) {
+                    val n = min(step, paddedFloats.size - off)
+                    stream.acceptWaveform(paddedFloats.copyOfRange(off, off + n), RATE)
+                    while (rec.isReady(stream)) {
+                        rec.decode(stream)
+                    }
+                    if (rec.isEndpoint(stream)) {
+                        val seg = rec.getResult(stream).text.trim()
+                        if (seg.isNotEmpty()) pieces.add(seg)
+                        rec.reset(stream)
+                    }
+                    off += n
+                }
+                if (released || fileSeq.get() != jobId) return null
+                stream.inputFinished()
+                while (rec.isReady(stream)) {
+                    rec.decode(stream)
+                }
+                val tail = rec.getResult(stream).text.trim()
+                if (tail.isNotEmpty()) pieces.add(tail)
+            } finally {
+                runCatching { stream.release() }
+            }
+        }
+        return joinParts(pieces, "", conversation = true)
     }
 
     fun cancelFileTranscription() {
@@ -403,18 +480,18 @@ class NeuralAsr(
                         numThreads = threads,
                         debug = false,
                         provider = "cpu",
-                        modelType = "zipformer",
+                        modelType = "", // auto-detect zipformer2 / zipformer from ONNX metadata
                         modelingUnit = "cjkchar",
                     ),
                     endpointConfig = EndpointConfig(
-                        rule1 = EndpointRule(false, 2.4f, 0.0f),
-                        rule2 = EndpointRule(true, 1.4f, 0.0f),
-                        rule3 = EndpointRule(false, 0.0f, 25.0f),
+                        rule1 = EndpointRule(false, 2.8f, 0.0f),
+                        rule2 = EndpointRule(true, 1.8f, 0.0f),
+                        rule3 = EndpointRule(false, 0.0f, 28.0f),
                     ),
                     enableEndpoint = true,
                     decodingMethod = "modified_beam_search",
-                    maxActivePaths = 4,
-                    hotwordsScore = 1.8f,
+                    maxActivePaths = 6,
+                    hotwordsScore = 1.5f,
                 )
                 OnlineRecognizer(assetManager = assetMgr, config = config).also { recognizer = it }
             } catch (_: Throwable) {
@@ -491,6 +568,9 @@ class NeuralAsr(
         private const val ASSET_DIR = "sherpa/asr"
         private const val RATE = 16000
         private const val CHUNK_SAMPLES = 1600 // 100 ms
+        private const val LEAD_SILENCE_SAMPLES = 4000 // 250 ms
+        private const val TAIL_SILENCE_SAMPLES = 8000 // 500 ms
+        private const val DC_BLOCK_R = 0.995f
         private const val MAX_HOTWORDS = 30
     }
 }

@@ -1092,7 +1092,7 @@ I18N.id = {
   exRealmGroup: 'Progres ranah',
   bsReadyNow: 'Siap diulang sekarang',
   bsScheduled: 'Dijadwalkan',
-  talkNote: 'Penilaian dilakukan di HP. Dalam mode Bicara langsung, pengenal suara HP mungkin perlu internet. Kesalahan transkrip bisa memengaruhi skor.',
+  talkNote: 'Pengenalan suara dan penilaian dilakukan offline di HP. Kesalahan transkrip bisa memengaruhi skor.',
   talkA_greet: 'Salam',
   talkA_apologize: 'Minta maaf',
   talkA_acknowledge: 'Mengakui salah',

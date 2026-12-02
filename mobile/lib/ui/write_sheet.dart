@@ -83,6 +83,7 @@ Future<void> openWriteSheet(
       pinyin: pinyin ?? '',
       meaning: meaning ?? '',
     ),
+    draggable: false,
     name: 'write',
   );
 }
@@ -496,36 +497,42 @@ class _WriteSheetState extends State<_WriteSheet> with TickerProviderStateMixin 
                         final maxSide = math.min(constraints.maxWidth, mq.size.height * 0.42);
                         final side = maxSide.clamp(192.0, 276.0);
                         _ensurePaths(sc, side);
-                        return Listener(
+                        return GestureDetector(
                           behavior: HitTestBehavior.opaque,
-                          onPointerDown: (e) => _onDown(e, side),
-                          onPointerMove: (e) => _onMove(e, side),
-                          onPointerUp: _onUp,
-                          onPointerCancel: _onUp,
-                          child: Semantics(
-                            label: '${t.wrTitle} ${sc.char}, ${doneAll ? t.wrDone : t.wrStep(_doneStrokes + 1, sc.count)}',
-                            child: RepaintBoundary(
-                              child: AnimatedBuilder(
-                                animation: Listenable.merge([_playCtrl, _wrongCtrl, _hintCtrl, _sealCtrl]),
-                                builder: (_, _) => CustomPaint(
-                                  size: Size.square(side),
-                                  painter: _TianZiGePainter(
-                                    p: p,
-                                    acc: th.acc,
-                                    sc: sc,
-                                    paths: _cachedPaths,
-                                    doneStrokes: _doneStrokes,
-                                    showOutline: _showOutline,
-                                    playing: _playing,
-                                    playStroke: _playStroke,
-                                    playT: _playCtrl.value,
-                                    livePts: _livePts,
-                                    liveWidths: _liveWidths,
-                                    wrongPts: _wrongPts,
-                                    wrongT: _wrongCtrl.value,
-                                    showArrow: showArrow,
-                                    hintT: _hintCtrl.value,
-                                    sealT: doneAll ? _sealCtrl.value : 0.0,
+                          onVerticalDragStart: (_) {},
+                          onVerticalDragUpdate: (_) {},
+                          onVerticalDragEnd: (_) {},
+                          child: Listener(
+                            behavior: HitTestBehavior.opaque,
+                            onPointerDown: (e) => _onDown(e, side),
+                            onPointerMove: (e) => _onMove(e, side),
+                            onPointerUp: _onUp,
+                            onPointerCancel: _onUp,
+                            child: Semantics(
+                              label: '${t.wrTitle} ${sc.char}, ${doneAll ? t.wrDone : t.wrStep(_doneStrokes + 1, sc.count)}',
+                              child: RepaintBoundary(
+                                child: AnimatedBuilder(
+                                  animation: Listenable.merge([_playCtrl, _wrongCtrl, _hintCtrl, _sealCtrl]),
+                                  builder: (_, _) => CustomPaint(
+                                    size: Size.square(side),
+                                    painter: _TianZiGePainter(
+                                      p: p,
+                                      acc: th.acc,
+                                      sc: sc,
+                                      paths: _cachedPaths,
+                                      doneStrokes: _doneStrokes,
+                                      showOutline: _showOutline,
+                                      playing: _playing,
+                                      playStroke: _playStroke,
+                                      playT: _playCtrl.value,
+                                      livePts: _livePts,
+                                      liveWidths: _liveWidths,
+                                      wrongPts: _wrongPts,
+                                      wrongT: _wrongCtrl.value,
+                                      showArrow: showArrow,
+                                      hintT: _hintCtrl.value,
+                                      sealT: doneAll ? _sealCtrl.value : 0.0,
+                                    ),
                                   ),
                                 ),
                               ),

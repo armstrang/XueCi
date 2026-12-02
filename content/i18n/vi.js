@@ -1073,7 +1073,7 @@ I18N.vi = {
   exRealmGroup: 'Tiến độ cảnh giới',
   bsReadyNow: 'Có thể ôn ngay',
   bsScheduled: 'Theo lịch',
-  talkNote: 'Điểm được tính trên điện thoại. Ở chế độ nói trực tiếp, bộ nhận dạng giọng nói có thể cần Internet. Lỗi chép lời có thể ảnh hưởng đến điểm.',
+  talkNote: 'Nhận dạng giọng nói và chấm điểm chạy ngoại tuyến trên điện thoại. Lỗi chép lời có thể ảnh hưởng đến điểm.',
   talkA_greet: 'Chào hỏi',
   talkA_apologize: 'Xin lỗi',
   talkA_acknowledge: 'Nhận lỗi',

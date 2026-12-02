@@ -481,13 +481,12 @@ Legal Terms
    UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING, IN NO EVENT WILL ANY COPYRIGHTT HOLDERS, OR OTHER PARTIES WHO MAY COPY, MODIFY OR REDISTRIBUTE THE FONT AS PERMITTED ABOVE, BE LIABLE TO YOU FOR ANY DIRECT, INDIRECT, CONSEQUENTIAL, INCIDENTAL, SPECIAL OR EXEMPLARY DAMAGES ARISING OUT OF THE USE OR INABILITY TO USE THE FONT (INCLUDING BUT NOT LIMITED TO PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA OR PROFITS; OR BUSINESS INTERRUPTION), EVEN IF SUCH HOLDERS OR OTHER PARTIES HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
 
 
-== Offline Speech Synthesis & Recognition — sherpa-onnx (Next-gen Kaldi) ==
+== Offline Speech Recognition — sherpa-onnx (Next-gen Kaldi) ==
 https://github.com/k2-fsa/sherpa-onnx
 
 Includes:
 - sherpa-onnx Android runtime (Copyright 2022-2026 Xiaomi Corporation / k2-fsa)
-- vits-icefall-zh-aishell3 Mandarin neural TTS model (trained on AISHELL-3, Apache-2.0)
-- sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23 Mandarin streaming ASR model (Apache-2.0)
+- sherpa-onnx-streaming-zipformer-multi-zh-hans-int8-2023-12-13 Mandarin streaming ASR model (Apache-2.0)
 
 Apache License, Version 2.0 (January 2004)
 http://www.apache.org/licenses/LICENSE-2.0

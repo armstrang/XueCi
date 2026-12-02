@@ -24,7 +24,6 @@ import 'share.dart';
 import 'soul.dart';
 import 'stats.dart';
 import 'tests.dart';
-import 'word_ui.dart' show maybeAskTts;
 
 class StatsScreenHost extends StatelessWidget {
   const StatsScreenHost({super.key});
@@ -101,9 +100,8 @@ void wireSheets() {
         if (c != null) gateShow(c);
       });
     }
-    // first start: the short tour, which ends in the goal sheet (and then the voice question)
+    // first start: the short tour, which ends in the goal sheet
     final firstStart = app.lm.goal == null && !jsTruthy(app.store.get('xc_onb', 0));
-    if (!firstStart) Timer(const Duration(milliseconds: 1600), maybeAskTts);
     if (firstStart) {
       Timer(const Duration(milliseconds: 500), () {
         final c = navKey.currentContext;

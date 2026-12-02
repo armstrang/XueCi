@@ -13,7 +13,13 @@ import 'glass.dart';
 import 'icons.dart';
 import 'theme.dart';
 
-Future<T?> openSheet<T>(BuildContext context, Widget Function(BuildContext) body, {bool dismissible = true, String? name}) {
+Future<T?> openSheet<T>(
+  BuildContext context,
+  Widget Function(BuildContext) body, {
+  bool dismissible = true,
+  bool? draggable,
+  String? name,
+}) {
   final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
   return showGeneralDialog<T>(
     context: context,
@@ -24,7 +30,7 @@ Future<T?> openSheet<T>(BuildContext context, Widget Function(BuildContext) body
     routeSettings: RouteSettings(name: name),
     // the route sits under the app's Th (MaterialApp.builder), so a theme change mid-sheet shows at once
     pageBuilder: (c, a1, a2) => _SheetFrame(
-      drag: dismissible,
+      drag: draggable ?? dismissible,
       routeAnim: a1,
       child: ListenableBuilder(listenable: app, builder: (c, _) => Builder(builder: body)),
     ),
