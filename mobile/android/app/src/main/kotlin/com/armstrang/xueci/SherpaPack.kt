@@ -1,6 +1,7 @@
 package com.armstrang.xueci
 
 import android.content.Context
+import android.os.StatFs
 import org.tukaani.xz.XZInputStream
 import java.io.BufferedInputStream
 import java.io.File
@@ -15,11 +16,14 @@ import java.util.concurrent.ConcurrentHashMap
  * - Verifies a SHA-256 stamp (`.ready`) against `assets/sherpa/<name>.sha256`: subsequent app
  *   launches skip extraction completely (<1 ms) and load models directly from disk (`newFromFile`),
  *   which also uses less RAM than copying uncompressed assets out of `AssetManager`.
+ * - Checks available free disk space (`StatFs`) before extracting so low-storage phones are never pushed to 0 bytes.
  * - Thread-safe per pack; cleans up temporary folders on failure so partial state is never left behind.
  */
 object SherpaPack {
     private const val ASSET_ROOT = "sherpa"
     private const val READY_FILE = ".ready"
+    /** Minimum free space required before extracting (~80 MB model + 30 MB system safety margin). */
+    private const val MIN_FREE_BYTES = 110L * 1024L * 1024L
     private val locks = ConcurrentHashMap<String, Any>()
     @Volatile private var rootEntries: Set<String>? = null
 
@@ -35,6 +39,11 @@ object SherpaPack {
         val entries = rootAssets(context)
         return entries.contains("$name.tar.xz") && entries.contains("$name.sha256")
     }
+
+    private fun hasEnoughSpace(dir: File): Boolean = runCatching {
+        val probe = if (dir.exists()) dir else dir.parentFile ?: dir
+        StatFs(probe.absolutePath).availableBytes >= MIN_FREE_BYTES
+    }.getOrDefault(true)
 
     /**
      * Ensures `assets/sherpa/<name>.tar.xz` is extracted into `noBackupFilesDir/sherpa/<name>/`
@@ -64,10 +73,13 @@ object SherpaPack {
                 }
             }
 
-            // Slow path: extract atomically into <name>.tmp, verify, then swap.
+            // Clean up any stale temporary directory before checking free space.
             val tmpDir = File(baseDir, "$name.tmp")
+            if (tmpDir.exists()) runCatching { tmpDir.deleteRecursively() }
+            if (!hasEnoughSpace(context.noBackupFilesDir)) return null
+
+            // Slow path: extract atomically into <name>.tmp, verify, then swap.
             return try {
-                if (tmpDir.exists()) tmpDir.deleteRecursively()
                 if (!tmpDir.mkdirs()) return null
 
                 context.assets.open("$ASSET_ROOT/$name.tar.xz").use { raw ->
