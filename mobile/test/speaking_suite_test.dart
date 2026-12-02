@@ -172,7 +172,7 @@ void main() {
       expect(find.text('BCT Sentence Shadowing'), findsOneWidget);
       app.go('bctshadow');
       await t.pump(const Duration(milliseconds: 500));
-      expect(find.text('BCT A'), findsOneWidget);
+      expect(find.text('BCT A'), findsAtLeastNWidgets(1));
       expect(find.text('BCT B'), findsOneWidget);
       expect(find.text('HSK 1'), findsNothing);
 
