@@ -5,12 +5,12 @@ import 'package:xueci/app/talk/dialog.dart';
 import 'package:xueci/app/talk/practice.dart';
 
 void main() {
-  test('both levels offer ten distinct cases and two facts for each added case', () {
+  test('both levels offer fifteen distinct cases and two facts for each added case', () {
     final variants = <String, Set<String>>{};
     for (final level in PracticeLevel.values) {
-      for (var seed = 0; seed < 20; seed++) {
+      for (var seed = 0; seed < 30; seed++) {
         final pool = practicePool(level, Random(seed));
-        expect(pool.map((item) => item.$1.id).toSet(), hasLength(10));
+        expect(pool.map((item) => item.$1.id).toSet(), hasLength(15));
         for (final (scenario, hint) in pool) {
           expect(hint.isNotEmpty, level == PracticeLevel.a);
           final goal = scenario.practice;
@@ -25,7 +25,7 @@ void main() {
         }
       }
     }
-    expect(variants, hasLength(17));
+    expect(variants, hasLength(27));
     expect(variants.values.every((prompts) => prompts.length == 2), isTrue);
   });
 }

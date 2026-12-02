@@ -403,6 +403,51 @@ class Mic extends StatelessWidget {
   }
 }
 
+/// Round microphone button for any Mandarin word or sentence (BCT words/cards, grammar examples, shadowing).
+class PhraseMic extends StatelessWidget {
+  final String target;
+  final String? pinyin, translation;
+  final double size;
+  final bool sentence;
+  const PhraseMic({
+    super.key,
+    required this.target,
+    this.pinyin,
+    this.translation,
+    this.size = 32,
+    this.sentence = true,
+  });
+  @override
+  Widget build(BuildContext context) {
+    if (!app.canListen || target.trim().isEmpty) return const SizedBox.shrink();
+    final th = Th.themeOf(context);
+    final hit = math.max(44.0, size);
+    return Press(
+      onTap: () => openSpeakPhrase(
+        context,
+        target: target,
+        pinyin: pinyin,
+        translation: translation,
+        sentence: sentence,
+      ),
+      scale: .9,
+      label: app.t.spkMic,
+      child: SizedBox(
+        width: hit,
+        height: hit,
+        child: Center(
+          child: Container(
+            width: size,
+            height: size,
+            decoration: BoxDecoration(shape: BoxShape.circle, color: th.acc.withValues(alpha: .13)),
+            child: Center(child: Icon2(I.mic, size: size * .5, color: th.acc)),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// hanzi coloured by what was said: green right, red (underlined) wrong; plain before any try. A tap on a hanzi
 /// resolves the enclosing vocabulary word when possible so polyphonic characters read in context.
 class SpokenText extends StatelessWidget {
@@ -891,6 +936,55 @@ void openSpeak(BuildContext context, Word d, {bool sentence = true}) {
               if (sent) ZpText(d, plainWord: true) else Py(d, size: 17),
               const SizedBox(height: 4),
               Text(sent ? app.tr(d) : app.m1(d), textAlign: TextAlign.center, style: F.s(14, c: p.soft, h: 1.4)),
+              if (busy) ...[
+                const SizedBox(height: 12),
+                Text(
+                  heard.isEmpty ? t.spkListening : heard,
+                  textAlign: TextAlign.center,
+                  style: F.s(heard.isEmpty ? 15 : 20, w: FontWeight.w700, c: p.soft, family: heard.isEmpty ? F.ui : F.zh),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  });
+}
+
+/// Speaking sheet for any Mandarin phrase or sentence (BCT words/examples, grammar sentences, shadowing).
+void openSpeakPhrase(
+  BuildContext context, {
+  required String target,
+  String? pinyin,
+  String? translation,
+  bool sentence = true,
+}) {
+  final cleanTarget = target.trim();
+  if (cleanTarget.isEmpty) return;
+  final py = pinyin?.trim() ?? '';
+  final tr = translation?.trim() ?? '';
+  openSheet(context, name: 'speak', (c) {
+    final p = Th.pal(c);
+    final t = app.t;
+    return SheetBody(
+      title: sentence ? t.spkSay : t.qSpeak,
+      children: [
+        SpeakArea(
+          target: cleanTarget,
+          pinyin: sentence || py.isEmpty ? null : py,
+          top: (c, res, busy, heard) => Column(
+            children: [
+              const SizedBox(height: 6),
+              SpokenText(cleanTarget, res?.ok, size: sentence ? 26 : 52),
+              if (py.isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Text(py, textAlign: TextAlign.center, style: F.s(sentence ? 14 : 17, w: FontWeight.w600, c: p.soft, h: 1.35)),
+              ],
+              if (tr.isNotEmpty) ...[
+                const SizedBox(height: 4),
+                Text(tr, textAlign: TextAlign.center, style: F.s(14, c: p.soft, h: 1.4)),
+              ],
               if (busy) ...[
                 const SizedBox(height: 12),
                 Text(
