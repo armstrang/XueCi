@@ -22,13 +22,12 @@ import 'realm.dart';
 import 'run_view.dart';
 import 'share.dart';
 import 'soul.dart';
-import 'stats.dart';
 import 'tests.dart';
 
 class StatsScreenHost extends StatelessWidget {
   const StatsScreenHost({super.key});
   @override
-  Widget build(BuildContext context) => const StatsScreen();
+  Widget build(BuildContext context) => const SoulScreen();
 }
 
 class SoulScreenHost extends StatelessWidget {

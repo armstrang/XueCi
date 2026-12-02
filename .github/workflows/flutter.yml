@@ -119,6 +119,32 @@ jobs:
               fi
               rm -f /tmp/jni.so
             fi
+            echo "=== Play Store 16 KB ELF page-size alignment audit (arm64-v8a) ===" >> ../ci-out/build.txt
+            rm -rf /tmp/so_check && mkdir -p /tmp/so_check
+            unzip -q -o build/app/outputs/flutter-apk/app-release.apk 'lib/arm64-v8a/*.so' -d /tmp/so_check 2>/dev/null || true
+            bad_align=0
+            for so in /tmp/so_check/lib/arm64-v8a/*.so; do
+              [ -f "$so" ] || continue
+              name=$(basename "$so")
+              aligns=$(readelf -lW "$so" 2>/dev/null | awk '$1=="LOAD"{print $NF}' | sort -u | tr '\n' ' ')
+              ok=1
+              for a in $aligns; do
+                dec=$((a))
+                if [ "$dec" -lt 16384 ]; then ok=0; fi
+              done
+              if [ "$ok" -eq 1 ]; then
+                echo "  PASS 16KB: $name (LOAD align: $aligns)" >> ../ci-out/build.txt
+              else
+                echo "  WARN <16KB: $name (LOAD align: $aligns)" >> ../ci-out/build.txt
+                bad_align=1
+              fi
+            done
+            if [ "$bad_align" -eq 0 ]; then
+              echo "16KB ALIGNMENT SUMMARY: ALL arm64-v8a .so PASS (>= 0x4000)" >> ../ci-out/build.txt
+            else
+              echo "16KB ALIGNMENT SUMMARY: ONE OR MORE .so BELOW 16KB — check before Play Store upload!" >> ../ci-out/build.txt
+            fi
+            rm -rf /tmp/so_check
           fi
           cp build/app/outputs/flutter-apk/app-release.apk ../XueCiMandarin-alpha.apk 2>/dev/null || true
           exit $rc

@@ -111,6 +111,24 @@ class SpeakingCopy {
   String get advNoData => _t('Mulai berlatih untuk membuka grafik analitik lanjutan.', 'Practice a few items to unlock detailed analytics charts.', 'เริ่มฝึกเล็กน้อยเพื่อปลดล็อกกราฟวิเคราะห์เชิงลึก', 'Hãy luyện tập vài câu để mở biểu đồ phân tích chuyên sâu.');
   String advDaysVal(int n) => _t('$n hari', '${n}d', '$n วัน', '$n ngày');
   String get advToday => _t('Hari ini', 'Today', 'วันนี้', 'Hôm nay');
+  String get advLess => _t('Sedikit', 'Less', 'น้อย', 'Ít');
+  String get advMore => _t('Banyak', 'More', 'มาก', 'Nhiều');
+  String get advTapHeat => _t('Ketuk kotak untuk detail', 'Tap a cell for detail', 'แตะช่องเพื่อดูรายละเอียด', 'Chạm ô để xem chi tiết');
+  String get advTapBar => _t('Ketuk grafik untuk detail', 'Tap a bar for detail', 'แตะกราฟเพื่อดูรายละเอียด', 'Chạm cột để xem chi tiết');
+  String advAnswers(int n) => _t('$n jawaban', '$n answers', '$n ข้อ', '$n câu');
+  String get advAccShort => _t('Akurasi', 'Acc.', 'แม่นยำ', 'Chính xác');
+  String advWordMap(int lv) => _t('Peta Kata HSK $lv', 'HSK $lv Word Map', 'แผนที่คำศัพท์ HSK $lv', 'Bản đồ từ vựng HSK $lv');
+  List<String> get advMonths => switch (lang) {
+    'en' => const ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    'th' => const ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'],
+    'vi' => const ['Th1', 'Th2', 'Th3', 'Th4', 'Th5', 'Th6', 'Th7', 'Th8', 'Th9', 'Th10', 'Th11', 'Th12'],
+    _ => const ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'],
+  };
+  String advDate(int epochDay, int todayEpochDay) {
+    if (epochDay == todayEpochDay) return advToday;
+    final dt = DateTime.utc(1970, 1, 1).add(Duration(days: epochDay));
+    return '${dt.day} ${advMonths[dt.month - 1]}';
+  }
 
   // ---- Duolingo-style Android Streak Widget Copy ----
   String get wStreakUnit => _t('HARI BERTURUT', 'DAY STREAK', 'วันต่อเนื่อง', 'NGÀY LIÊN TIẾP');

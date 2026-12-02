@@ -624,7 +624,6 @@ class _SoulScreenState extends State<SoulScreen> {
   final _picked = ValueNotifier<Word?>(null);
   final _scroll = ScrollController();
   int _top = app.scrollTop;
-  int _tab = 0; // 0 = Soul Sea, 1 = Advanced Statistics
 
   @override
   void dispose() {
@@ -653,7 +652,7 @@ class _SoulScreenState extends State<SoulScreen> {
 
     final head = Capsule(
       title: t.tabSoul,
-      onBack: () => app.go('home'),
+      onBack: () => app.go(app.screen == 'stats' ? app.prevScreen : 'home'),
       trailing: [
         CapBtn(label: t.shareL, onTap: () => app.openShare?.call(context), child: Icon2(I.share, size: 19, color: p.fg)),
         CapBtn(
@@ -665,10 +664,10 @@ class _SoulScreenState extends State<SoulScreen> {
     );
 
     Widget segBtn(int idx, String label) {
-      final on = _tab == idx;
+      final on = app.soulTab == idx;
       return Expanded(
         child: Press(
-          onTap: () => setState(() => _tab = idx),
+          onTap: () => setState(() => app.soulTab = idx),
           label: label,
           selected: on,
           child: Container(
@@ -701,7 +700,7 @@ class _SoulScreenState extends State<SoulScreen> {
       ),
     );
 
-    if (_tab == 1) {
+    if (app.soulTab == 1) {
       final hp = math.max(16.0, (size.width - 680) / 2);
       return Column(
         children: [
