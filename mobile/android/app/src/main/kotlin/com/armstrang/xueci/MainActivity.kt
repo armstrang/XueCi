@@ -236,7 +236,12 @@ class MainActivity : FlutterActivity() {
                 "shareText" -> result.success(shareText(call.arguments as String))
                 "shareImage" -> result.success(shareImage(call.argument<ByteArray>("png"), call.argument<String>("text") ?: ""))
                 "openUrl" -> { openUrl(call.arguments as String); result.success(null) }
-                "setWidget" -> { XueciWidget.save(applicationContext, call.arguments as String); result.success(null) }
+                "setWidget" -> {
+                    val data = call.arguments as String
+                    XueciWidget.save(applicationContext, data)
+                    XueciStreakWidget.update(applicationContext)
+                    result.success(null)
+                }
                 "setWords" -> {
                     val data = call.arguments as String
                     widgetIo.execute { XueciWordWidget.save(applicationContext, data) }

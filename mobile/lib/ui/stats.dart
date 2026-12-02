@@ -20,12 +20,14 @@ import 'glass.dart';
 import 'home.dart' show LevelLens;
 import 'icons.dart';
 import 'run_view.dart' show tName;
+import 'stats_adv.dart';
 import 'theme.dart';
 import 'widgets.dart';
 import 'word_ui.dart';
 
 class StatsScreen extends StatefulWidget {
-  const StatsScreen({super.key});
+  final bool embedded;
+  const StatsScreen({super.key, this.embedded = false});
   @override
   State<StatsScreen> createState() => StatsScreenState();
 }
@@ -78,10 +80,19 @@ class StatsScreenState extends State<StatsScreen> {
       children: [
         ListView(
           controller: _scroll,
-          padding: EdgeInsets.fromLTRB(hp, pad.top + 10, hp, pad.bottom + (d != null ? 190 : 96)),
+          padding: EdgeInsets.fromLTRB(
+            widget.embedded ? 16 : hp,
+            widget.embedded ? 4 : pad.top + 10,
+            widget.embedded ? 16 : hp,
+            pad.bottom + (d != null ? 190 : 96),
+          ),
           children: [
-            Capsule(title: t.stTitle),
-            const SizedBox(height: 12),
+            if (!widget.embedded) ...[
+              Capsule(title: t.stTitle),
+              const SizedBox(height: 12),
+            ],
+            const AdvStatsSection(),
+            const SizedBox(height: 14),
             Glass(
               radius: 22,
               padding: const EdgeInsets.all(2),
@@ -175,7 +186,7 @@ class StatsScreenState extends State<StatsScreen> {
             ),
           ),
         ),
-        FloatTitle(controller: _scroll, title: t.stTitle),
+        if (!widget.embedded) FloatTitle(controller: _scroll, title: t.stTitle),
       ],
     );
   }

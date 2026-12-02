@@ -4,4 +4,6 @@
     <string name="widget_words_name">Hafalan HSK</string>
     <string name="widget_words_desc">Satu kata dari level HSK ranahmu: hanzi, pinyin, dan arti</string>
     <string name="widget_words_sample">halo</string>
+    <string name="widget_streak_name">Streak Belajar</string>
+    <string name="widget_streak_desc">Api streak harian, status 7 hari terakhir, dan pengingat latihan</string>
 </resources>
