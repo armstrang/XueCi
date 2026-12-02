@@ -1,9 +1,9 @@
-// Automated tests for the Offline ASR Speaking Suite:
-// - 60 HSK 1-6 Daily Conversation scenarios (10 per level x 3 turns, 4 languages, zero Indonesian leakage)
-// - DailySession multi-turn scoring & ASR hotwords
-// - BctQuizKind.speak engine generation
-// - SpeakingCopy 4-language coverage
-// - Widget smoke tests for HskkScreen hub cards, ShadowingScreen, and DailyTalkScreen
+// Automated tests for the Offline ASR Speaking Suite v2, Advanced Soul Sea Statistics, and Streak Analytics:
+// - 120 HSK 1-6 Daily Conversation scenarios (20/level x 4 turns x >=2 randomized variants, 4 langs, 0 ID leakage)
+// - Graduated difficulty (HSK 1-3 pinyin vs HSK 4-6 Hanzi-only) & Local AI branching/coaching engine
+// - Separated HSK Shadowing (in HSKK) vs BCT Shadowing (in Speak BCT)
+// - AdvStats (84-day heatmap, 14-day trend, best streak, FSRS stability, 7-day forecast, 7-day strip)
+// - SoulScreen segmented Lautan Jiwa | Statistik tab widget smoke test
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -12,35 +12,46 @@ import 'package:xueci/app/app.dart';
 import 'package:xueci/app/bct_engine.dart';
 import 'package:xueci/app/daily_talk.dart';
 import 'package:xueci/app/speaking_i18n.dart';
+import 'package:xueci/app/stats_analytics.dart';
 import 'package:xueci/data/bct.dart';
 import 'package:xueci/ui/shell.dart';
 
-import 'screens_test.dart' show bootApp;
+import 'screens_test.dart' show bootApp, sample;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  group('HSK 1-6 Daily Conversation bank & session engine (60 topics)', () {
-    test('loads daily_talk.bin with 10 scenarios per level (HSK 1-6), 4 languages, and valid scoring', () async {
+  group('HSK 1-6 Daily Conversation bank v2 & Local AI engine (120 topics)', () {
+    test('loads daily_talk.bin with 20 scenarios/level, 4 turns, >=2 variants, graduated pinyin, and Local AI scoring', () async {
       await bootApp({'xc_onb': '1'}, lang: 'id');
       final bank = await app.ensureDailyTalk();
       expect(bank, isNotNull);
-      expect(bank!.all.length, 60);
+      expect(bank!.all.length, 120);
 
       for (var lv = 1; lv <= 6; lv++) {
         final list = bank.byLevel(lv);
-        expect(list.length, 10, reason: 'HSK $lv should have exactly 10 topics');
+        expect(list.length, 20, reason: 'HSK $lv should have exactly 20 topics');
+        final diff = DailyDifficulty.forLevel(lv);
+        expect(diff.showPinyin, lv <= 3);
+        expect(diff.showTransByDefault, lv <= 2);
+
         for (final sc in list) {
-          expect(sc.turns.length, 3, reason: '${sc.id} should have 3 turns');
+          expect(sc.turns.length, 4, reason: '${sc.id} should have 4 turns');
+          expect(sc.variants.length, greaterThanOrEqualTo(2), reason: '${sc.id} should have >=2 randomized variants');
           for (final lang in const ['en', 'th', 'vi']) {
             expect(sc.titleIn(lang), isNotEmpty);
             expect(sc.titleIn(lang), isNot(equals(sc.titleIn('id'))), reason: '${sc.id} title $lang leaked ID');
             expect(sc.roleIn(lang), isNot(equals(sc.roleIn('id'))), reason: '${sc.id} role $lang leaked ID');
             expect(sc.closeTrIn(lang), isNot(equals(sc.closeTrIn('id'))), reason: '${sc.id} close $lang leaked ID');
           }
-          final ses = DailySession(sc, lang: 'en');
+          final ses = DailySession(sc, lang: 'en', seed: 1);
           expect(ses.over, isFalse);
           expect(ses.messages.length, 1);
+          if (lv <= 3) {
+            expect(ses.messages.first.py, isNotEmpty, reason: '${sc.id} HSK $lv should display pinyin');
+          } else {
+            expect(ses.messages.first.py, isEmpty, reason: '${sc.id} HSK $lv must hide pinyin');
+          }
           for (final turn in sc.turns) {
             expect(ses.currentHotwords(), isNotEmpty, reason: '${sc.id} hotwords empty');
             for (final lang in const ['en', 'th', 'vi']) {
@@ -48,29 +59,46 @@ void main() {
               expect(turn.hintIn(lang), isNot(equals(turn.hintIn('id'))), reason: '${sc.id} turn hint $lang leaked ID');
               expect(turn.sampleTrIn(lang), isNot(equals(turn.sampleTrIn('id'))), reason: '${sc.id} sampleTr $lang leaked ID');
             }
-            expect(DailySession.scoreTurn(turn, '石头木头。'), lessThan(5), reason: '${sc.id} nonsense scored too high');
-            final scTurn = ses.submit(turn.sampleZh);
-            expect(scTurn, greaterThanOrEqualTo(8), reason: '${sc.id} sample "${turn.sampleZh}" scored $scTurn');
+            expect(DailySession.scoreTurn(turn, '石头木头。', level: lv), lessThan(5), reason: '${sc.id} nonsense scored too high');
+            final sample = ses.fillZh(turn.sampleZh);
+            final scTurn = ses.submit(sample, allowClarify: false);
+            expect(scTurn, greaterThanOrEqualTo(7), reason: '${sc.id} sample "$sample" scored $scTurn');
           }
           expect(ses.over, isTrue);
-          expect(ses.messages.length, 7);
-          expect(ses.totalScore, greaterThanOrEqualTo(80));
+          expect(ses.messages.length, 9);
+          expect(ses.totalScore, greaterThanOrEqualTo(75));
+          expect(ses.avgRelevance, greaterThanOrEqualTo(80));
         }
       }
     });
+
+    test('Local AI triggers one gentle clarification on off-topic reply before advancing', () async {
+      await bootApp({'xc_onb': '1'}, lang: 'id');
+      final bank = await app.ensureDailyTalk();
+      final sc = bank!.byLevel(1).first;
+      final ses = DailySession(sc, lang: 'id', seed: 0);
+      expect(ses.turnIndex, 0);
+      // Off-topic first attempt stays on turn 0 with in-character clarification prompt
+      ses.submit('石头木头。');
+      expect(ses.turnIndex, 0);
+      expect(ses.messages.length, 3);
+      // Second attempt advances cleanly
+      ses.submit(ses.fillZh(sc.turns[0].sampleZh));
+      expect(ses.turnIndex, 1);
+    });
   });
 
-  group('BCT Speaking Quiz & SpeakingCopy i18n', () {
+  group('BCT Speaking Quiz, SpeakingCopy i18n, and Advanced Analytics', () {
     test('BctEngine builds speak questions cleanly', () {
-      const sample = [
+      const sampleWords = [
         BctW('报价', 'bàojià', 'a', {'id': 'penawaran harga', 'en': 'price quote'}),
         BctW('合同', 'hétong', 'a', {'id': 'kontrak', 'en': 'contract'}),
       ];
-      expect(BctEngine.supports(sample[0], BctQuizKind.speak, 'en'), isTrue);
+      expect(BctEngine.supports(sampleWords[0], BctQuizKind.speak, 'en'), isTrue);
       final q = BctEngine.buildQuestion(
-        word: sample[0],
+        word: sampleWords[0],
         kind: BctQuizKind.speak,
-        pool: sample,
+        pool: sampleWords,
         lang: 'en',
         rnd: math.Random(1),
       );
@@ -84,52 +112,91 @@ void main() {
       const id = SpeakingCopy('id');
       for (final lang in const ['en', 'th', 'vi']) {
         final c = SpeakingCopy(lang);
-        expect(c.shadowTitle, isNot(equals(id.shadowTitle)));
+        expect(c.shadowHskTitle, isNot(equals(id.shadowHskTitle)));
+        expect(c.shadowBctTitle, isNot(equals(id.shadowBctTitle)));
         expect(c.dailyTitle, isNot(equals(id.dailyTitle)));
-        expect(c.dailyPick, isNot(equals(id.dailyPick)));
-        expect(c.freeSection, isNot(equals(id.freeSection)));
+        expect(c.segStats, isNot(equals(id.segStats)));
+        expect(c.wStreakLit, isNot(equals(id.wStreakLit)));
       }
+    });
+
+    test('AdvStats computes 84-day heatmap, 14-day trend, best streak, FSRS buckets, and 7-day strip', () async {
+      await bootApp(sample(strong: true), lang: 'en');
+      final adv = AdvStats.compute(app.lm);
+      expect(adv.heatmap84.length, 84);
+      expect(adv.trend14.length, 14);
+      expect(adv.stabilityBuckets.length, 5);
+      expect(adv.forecast7.length, 7);
+      expect(adv.weekStrip.length, 7);
+      expect(adv.activeDays, greaterThan(0));
+      expect(adv.bestStreak, greaterThanOrEqualTo(adv.currentStreak));
+      expect(adv.stabilityBuckets.fold<int>(0, (a, b) => a + b), greaterThan(0));
     });
   });
 
-  group('Widget smoke tests for Speaking Hub, Shadowing, and Daily Talk', () {
-    testWidgets('HskkScreen opens ShadowingScreen and DailyTalkScreen cleanly', (t) async {
+  group('Widget smoke tests for HSK/BCT Shadowing split, Daily Talk, and Soul Sea Statistics', () {
+    testWidgets('HSKK -> HSK Shadowing & Daily Talk, Speak BCT -> BCT Shadowing, Soul -> Statistics', (t) async {
       t.view.physicalSize = const Size(412, 1200);
       t.view.devicePixelRatio = 1.0;
       addTearDown(t.view.resetPhysicalSize);
       addTearDown(t.view.resetDevicePixelRatio);
 
       await t.runAsync(() async {
-        await bootApp({'xc_onb': '1'}, lang: 'en');
+        await bootApp(sample(), lang: 'en');
         await app.ensureDailyTalk();
       });
 
+      // 1. HSKK hub shows HSK-only Shadowing and 120-topic Daily Talk.
       app.go('hskk');
       await t.pumpWidget(const XueCiApp());
       await t.pump(const Duration(milliseconds: 500));
 
       await t.scrollUntilVisible(find.text('HSK Daily Conversation'), 240, scrollable: find.byType(Scrollable).first);
       await t.pump(const Duration(milliseconds: 300));
-      expect(find.text('Sentence Shadowing'), findsOneWidget);
+      expect(find.text('HSK Sentence Shadowing'), findsOneWidget);
       expect(find.text('HSK Daily Conversation'), findsOneWidget);
 
-      // Navigate to ShadowingScreen.
+      // 2. HSK Shadowing shows HSK 1-6 only (NOT BCT A/B) and hides pinyin on HSK 4.
       app.go('shadowing');
       await t.pump(const Duration(milliseconds: 500));
-      expect(find.text('HSK 1–6'), findsOneWidget);
+      expect(find.text('HSK 1'), findsOneWidget);
+      expect(find.text('HSK 6'), findsOneWidget);
+      expect(find.text('BCT A'), findsNothing);
+      await t.tap(find.text('HSK 4'));
+      await t.pump(const Duration(milliseconds: 300));
+      expect(find.text('Hanzi Only · No Pinyin'), findsOneWidget);
+
+      // 3. Speak BCT hosts BCT Sentence Shadowing (BCT A & BCT B only).
+      app.go('talk');
+      await t.pump(const Duration(milliseconds: 500));
+      expect(find.text('BCT Sentence Shadowing'), findsOneWidget);
+      app.go('bctshadow');
+      await t.pump(const Duration(milliseconds: 500));
       expect(find.text('BCT A'), findsOneWidget);
       expect(find.text('BCT B'), findsOneWidget);
+      expect(find.text('HSK 1'), findsNothing);
 
-      // Navigate to DailyTalkScreen and verify HSK 1 topic list renders.
+      // 4. DailyTalkScreen opens HSK 1 topic list and Local AI chat cleanly.
       app.go('dailytalk');
       await t.pump(const Duration(milliseconds: 500));
       expect(find.text('HSK Daily Conversation'), findsOneWidget);
+      await t.tap(find.text('HSK 1'));
+      await t.pump(const Duration(milliseconds: 300));
       expect(find.text('Self-introduction'), findsOneWidget);
-
-      // Open first topic.
       await t.tap(find.text('Self-introduction'));
       await t.pump(const Duration(milliseconds: 400));
       expect(find.text('你好！请问你叫什么名字？'), findsOneWidget);
+      expect(find.text('Local AI'), findsOneWidget);
+
+      // 5. Soul Sea contains segmented "Soul Sea" | "Statistics" tab with Advanced Analytics.
+      app.go('soul');
+      await t.pump(const Duration(milliseconds: 500));
+      expect(find.text('Soul Sea'), findsWidgets);
+      expect(find.text('Statistics'), findsOneWidget);
+      await t.tap(find.text('Statistics'));
+      await t.pump(const Duration(milliseconds: 500));
+      expect(find.text('12-Week Activity Heatmap'), findsOneWidget);
+      expect(find.text('14-Day Activity & Accuracy'), findsOneWidget);
 
       // Cleanly drain startTasks timers.
       await t.pumpWidget(const SizedBox());

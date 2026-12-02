@@ -12,6 +12,7 @@ import 'package:flutter/scheduler.dart';
 
 import '../app/app.dart';
 import '../app/runner.dart';
+import '../app/speaking_i18n.dart';
 import '../data/words.dart';
 import '../engine/fsrs.dart' as fsrs;
 import '../engine/learn.dart';
@@ -22,6 +23,7 @@ import 'focus.dart';
 import 'glass.dart';
 import 'icons.dart';
 import 'realm.dart';
+import 'stats.dart';
 import 'theme.dart';
 import 'widgets.dart';
 import 'word_ui.dart';
@@ -622,6 +624,7 @@ class _SoulScreenState extends State<SoulScreen> {
   final _picked = ValueNotifier<Word?>(null);
   final _scroll = ScrollController();
   int _top = app.scrollTop;
+  int _tab = 0; // 0 = Soul Sea, 1 = Advanced Statistics
 
   @override
   void dispose() {
@@ -636,6 +639,7 @@ class _SoulScreenState extends State<SoulScreen> {
     final p = th.p;
     final t = app.t;
     final lm = app.lm;
+    final spk = SpeakingCopy(app.lang);
     if (_top != app.scrollTop) {
       _top = app.scrollTop;
       if (_scroll.hasClients) _scroll.animateTo(0, duration: motion(context, 300), curve: Curves.easeOut);
@@ -646,6 +650,82 @@ class _SoulScreenState extends State<SoulScreen> {
     final pad = MediaQuery.paddingOf(context);
     final size = MediaQuery.sizeOf(context);
     final wide = size.width >= 900 && size.height >= 540 && size.width > size.height;
+
+    final head = Capsule(
+      title: t.tabSoul,
+      onBack: () => app.go('home'),
+      trailing: [
+        CapBtn(label: t.shareL, onTap: () => app.openShare?.call(context), child: Icon2(I.share, size: 19, color: p.fg)),
+        CapBtn(
+          label: t.helpT,
+          onTap: () => app.openInfo?.call(context, 'soul'),
+          child: Text('?', style: F.s(17, w: FontWeight.w800, c: p.fg)),
+        ),
+      ],
+    );
+
+    Widget segBtn(int idx, String label) {
+      final on = _tab == idx;
+      return Expanded(
+        child: Press(
+          onTap: () => setState(() => _tab = idx),
+          label: label,
+          selected: on,
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 9),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(999),
+              color: on ? th.acc.withValues(alpha: .2) : Colors.transparent,
+            ),
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: F.s(13.5, w: on ? FontWeight.w800 : FontWeight.w600, c: on ? th.acc : p.soft),
+            ),
+          ),
+        ),
+      );
+    }
+
+    final segBar = Glass(
+      radius: 999,
+      padding: const EdgeInsets.all(4),
+      child: Row(
+        children: [
+          segBtn(0, spk.segSoul),
+          segBtn(1, spk.segStats),
+        ],
+      ),
+    );
+
+    if (_tab == 1) {
+      final hp = math.max(16.0, (size.width - 680) / 2);
+      return Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(hp, pad.top + 10, hp, 8),
+            child: Column(
+              children: [
+                head,
+                const SizedBox(height: 10),
+                segBar,
+              ],
+            ),
+          ),
+          Expanded(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 680),
+                child: const StatsScreen(embedded: true),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+
     final hero = _hero(context, r, st?.i ?? 0, s);
     final cards = <Widget>[
       _Card(
@@ -669,18 +749,6 @@ class _SoulScreenState extends State<SoulScreen> {
       _rest(context),
       _history(context, r),
     ];
-    final head = Capsule(
-      title: t.tabSoul,
-      onBack: () => app.go('home'),
-      trailing: [
-        CapBtn(label: t.shareL, onTap: () => app.openShare?.call(context), child: Icon2(I.share, size: 19, color: p.fg)),
-        CapBtn(
-          label: t.helpT,
-          onTap: () => app.openInfo?.call(context, 'soul'),
-          child: Text('?', style: F.s(17, w: FontWeight.w800, c: p.fg)),
-        ),
-      ],
-    );
     final bottom = pad.bottom + 96;
     if (wide) {
       return Padding(
@@ -688,6 +756,8 @@ class _SoulScreenState extends State<SoulScreen> {
         child: Column(
           children: [
             head,
+            const SizedBox(height: 10),
+            Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 420), child: segBar)),
             const SizedBox(height: 12),
             Expanded(
               child: Row(
@@ -718,6 +788,8 @@ class _SoulScreenState extends State<SoulScreen> {
           padding: EdgeInsets.fromLTRB(16, pad.top + 10, 16, bottom),
           children: [
             head,
+            const SizedBox(height: 10),
+            segBar,
             const SizedBox(height: 12),
             hero,
             for (final c in cards) ...[const SizedBox(height: 12), c],

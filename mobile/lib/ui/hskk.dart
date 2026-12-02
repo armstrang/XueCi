@@ -184,8 +184,8 @@ class HskkScreen extends StatelessWidget {
                   children: [
                     freeCard(
                       icon: I.speaker,
-                      title: spk.shadowTitle,
-                      sub: spk.shadowSub,
+                      title: spk.shadowHskTitle,
+                      sub: spk.shadowHskSub,
                       onTap: () => app.go('shadowing'),
                     ),
                     const SizedBox(height: 10),

@@ -1,5 +1,8 @@
-/// Sentence Shadowing Station: practice speaking full HSK 1–6 (5,334 sentences) or BCT A/B (1,100 sentences)
-/// completely offline using `NeuralAsr`, with per-character green/red feedback and session averages.
+/// Sentence Shadowing Station:
+/// - HSK mode (`bctOnly: false`, launched from HSKK): 5,334 HSK 1–6 sentences with graduated difficulty
+///   (HSK 1–2: Pinyin + Meaning; HSK 3: Pinyin + Tap-to-Peek Meaning; HSK 4–6: Pure Hanzi, NO Pinyin + Tap-to-Peek).
+/// - BCT mode (`bctOnly: true`, launched from Speak BCT): 1,100 BCT A/B sentences with graduated difficulty
+///   (BCT A: Pinyin + Meaning; BCT B: Pure Hanzi, NO Pinyin + Tap-to-Peek).
 /// Free practice only: never mutates FSRS memory states or schema keys.
 library;
 
@@ -8,6 +11,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../app/app.dart';
+import '../app/daily_talk.dart' show DailyDifficulty;
 import '../app/speaking_i18n.dart';
 import '../app/speech.dart';
 import 'glass.dart';
@@ -22,7 +26,8 @@ class _ShadowItem {
 }
 
 class ShadowingScreen extends StatefulWidget {
-  const ShadowingScreen({super.key});
+  final bool bctOnly;
+  const ShadowingScreen({super.key, this.bctOnly = false});
   @override
   State<ShadowingScreen> createState() => _ShadowingState();
 }
@@ -32,14 +37,18 @@ class _ShadowingState extends State<ShadowingScreen> {
   static final _braceRe = RegExp('[{}]');
   final _rnd = math.Random();
 
-  // 'hsk' | 'bcta' | 'bctb'
-  String _src = 'hsk';
+  // In HSK mode: _hskLv = 1..6. In BCT mode: _bctBook = 'a' | 'b'.
   late int _hskLv = app.level.clamp(1, 6);
+  String _bctBook = 'a';
   List<_ShadowItem> _round = const [];
   int _idx = 0;
   bool _loading = false;
   bool _done = false;
+  bool _peekTr = false;
   final Map<int, int> _scores = {};
+
+  bool get _showPinyin => widget.bctOnly ? _bctBook == 'a' : DailyDifficulty.forLevel(_hskLv).showPinyin;
+  bool get _autoShowTr => widget.bctOnly ? _bctBook == 'a' : DailyDifficulty.forLevel(_hskLv).showTransByDefault;
 
   @override
   void initState() {
@@ -57,13 +66,13 @@ class _ShadowingState extends State<ShadowingScreen> {
 
   bool _back() {
     app.stopSpeaking();
-    app.go('hskk');
+    app.go(widget.bctOnly ? 'talk' : 'hskk');
     return true;
   }
 
   Future<void> _buildRound() async {
     app.stopSpeaking();
-    if (_src == 'hsk') {
+    if (!widget.bctOnly) {
       final pool = [
         for (final w in app.vocab.data)
           if (w.l == _hskLv && w.z.trim().isNotEmpty)
@@ -80,12 +89,13 @@ class _ShadowingState extends State<ShadowingScreen> {
         _round = pool.take(_roundSize).toList();
         _idx = 0;
         _done = false;
+        _peekTr = false;
         _scores.clear();
       });
       return;
     }
 
-    final book = _src == 'bcta' ? 'a' : 'b';
+    final book = _bctBook;
     var bank = app.lm.bct;
     if (bank == null) {
       setState(() => _loading = true);
@@ -109,19 +119,19 @@ class _ShadowingState extends State<ShadowingScreen> {
       _round = pool.take(_roundSize).toList();
       _idx = 0;
       _done = false;
+      _peekTr = false;
       _scores.clear();
     });
   }
 
-  void _pickSrc(String src) {
-    if (_src == src) return;
-    _src = src;
+  void _pickBct(String book) {
+    if (_bctBook == book) return;
+    _bctBook = book;
     _buildRound();
   }
 
   void _pickHskLv(int lv) {
-    if (_src == 'hsk' && _hskLv == lv) return;
-    _src = 'hsk';
+    if (_hskLv == lv) return;
     _hskLv = lv;
     _buildRound();
   }
@@ -141,7 +151,10 @@ class _ShadowingState extends State<ShadowingScreen> {
       app.playSfx('done');
       setState(() => _done = true);
     } else {
-      setState(() => _idx++);
+      setState(() {
+        _idx++;
+        _peekTr = false;
+      });
     }
   }
 
@@ -151,6 +164,12 @@ class _ShadowingState extends State<ShadowingScreen> {
     return (sum / _scores.length).round();
   }
 
+  String _diffBadge(SpeakingCopy c) {
+    if (!_showPinyin) return c.noPinyinBadge;
+    if (!_autoShowTr) return c.midBadge;
+    return c.guidedBadge;
+  }
+
   @override
   Widget build(BuildContext context) {
     final th = Th.of(context);
@@ -158,19 +177,19 @@ class _ShadowingState extends State<ShadowingScreen> {
     final c = SpeakingCopy(app.lang);
     final bottom = MediaQuery.paddingOf(context).bottom;
 
-    Widget srcChip(String key, String label) {
-      final on = _src == key;
+    Widget bctChip(String key, String label) {
+      final on = _bctBook == key;
       return Press(
-        onTap: () => _pickSrc(key),
+        onTap: () => _pickBct(key),
         label: label,
         selected: on,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(999),
             color: on ? th.acc.withValues(alpha: .18) : Colors.transparent,
           ),
-          child: Text(label, style: F.s(13, w: on ? FontWeight.w800 : FontWeight.w600, c: on ? th.acc : p.soft)),
+          child: Text(label, style: F.s(13.5, w: on ? FontWeight.w800 : FontWeight.w600, c: on ? th.acc : p.soft)),
         ),
       );
     }
@@ -201,7 +220,10 @@ class _ShadowingState extends State<ShadowingScreen> {
                         children: [
                           Semantics(
                             header: true,
-                            child: Text(c.shadowTitle, style: F.s(22, w: FontWeight.w800, c: p.fg, ls: -.4)),
+                            child: Text(
+                              widget.bctOnly ? c.shadowBctTitle : c.shadowHskTitle,
+                              style: F.s(21, w: FontWeight.w800, c: p.fg, ls: -.4),
+                            ),
                           ),
                           if (_round.isNotEmpty && !_done)
                             Text(
@@ -227,23 +249,21 @@ class _ShadowingState extends State<ShadowingScreen> {
                 child: ListView(
                   padding: EdgeInsets.fromLTRB(16, 8, 16, bottom + 24),
                   children: [
-                    // Source selector: HSK 1–6 | BCT A | BCT B
-                    Center(
-                      child: Glass(
-                        radius: 999,
-                        padding: const EdgeInsets.all(4),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            srcChip('hsk', 'HSK 1–6'),
-                            srcChip('bcta', 'BCT A'),
-                            srcChip('bctb', 'BCT B'),
-                          ],
+                    if (widget.bctOnly)
+                      Center(
+                        child: Glass(
+                          radius: 999,
+                          padding: const EdgeInsets.all(4),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              bctChip('a', 'BCT A'),
+                              bctChip('b', 'BCT B'),
+                            ],
+                          ),
                         ),
-                      ),
-                    ),
-                    if (_src == 'hsk') ...[
-                      const SizedBox(height: 10),
+                      )
+                    else
                       SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
                         child: Row(
@@ -257,10 +277,10 @@ class _ShadowingState extends State<ShadowingScreen> {
                                 child: Glass(
                                   radius: 999,
                                   color: _hskLv == lv ? p.l(lv).withValues(alpha: .2) : null,
-                                  padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
+                                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                                   child: Text(
                                     'HSK $lv',
-                                    style: F.s(12.5, w: _hskLv == lv ? FontWeight.w800 : FontWeight.w600, c: _hskLv == lv ? p.l(lv) : p.soft),
+                                    style: F.s(13, w: _hskLv == lv ? FontWeight.w800 : FontWeight.w600, c: _hskLv == lv ? p.l(lv) : p.soft),
                                   ),
                                 ),
                               ),
@@ -268,7 +288,21 @@ class _ShadowingState extends State<ShadowingScreen> {
                           ],
                         ),
                       ),
-                    ],
+                    const SizedBox(height: 10),
+                    // Clear graduated difficulty badge
+                    Center(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(999),
+                          color: (_showPinyin ? th.acc : p.gold).withValues(alpha: .14),
+                        ),
+                        child: Text(
+                          _diffBadge(c),
+                          style: F.s(12, w: FontWeight.w700, c: _showPinyin ? th.acc : p.gold),
+                        ),
+                      ),
+                    ),
                     const SizedBox(height: 14),
                     if (_loading)
                       const Padding(
@@ -298,8 +332,9 @@ class _ShadowingState extends State<ShadowingScreen> {
     final p = th.p;
     final t = app.t;
     final tried = _scores.containsKey(_idx);
+    final showTr = _autoShowTr || _peekTr || tried;
     return SpeakArea(
-      key: ValueKey('sh-$_src-$_hskLv-$_idx-${item.zh}'),
+      key: ValueKey('sh-${widget.bctOnly ? _bctBook : _hskLv}-$_idx-${item.zh}'),
       target: item.zh,
       onResult: _onSpoken,
       top: (ctx, res, busy, heard) => Glass(
@@ -308,23 +343,38 @@ class _ShadowingState extends State<ShadowingScreen> {
         padding: const EdgeInsets.fromLTRB(20, 22, 20, 22),
         child: Column(
           children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(999),
-                color: th.acc.withValues(alpha: .15),
-              ),
-              child: Text(item.badge, style: F.s(11.5, w: FontWeight.w800, c: th.acc)),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Spk(item.zh, size: 36),
+                const SizedBox(width: 8),
+                Text(item.badge, style: F.s(12.5, w: FontWeight.w800, c: th.acc)),
+              ],
             ),
             const SizedBox(height: 14),
-            SpokenText(item.zh, res?.ok, size: 25),
-            if (item.py.isNotEmpty) ...[
+            SpokenText(item.zh, res?.ok, size: item.zh.length > 16 ? 24 : 30),
+            if (_showPinyin && item.py.isNotEmpty) ...[
               const SizedBox(height: 10),
-              Text(item.py, textAlign: TextAlign.center, style: F.s(14, w: FontWeight.w600, c: p.soft, h: 1.4)),
+              Text(item.py, textAlign: TextAlign.center, style: F.s(14.5, c: p.soft, h: 1.4)),
             ],
             if (item.tr.isNotEmpty) ...[
-              const SizedBox(height: 6),
-              Text(item.tr, textAlign: TextAlign.center, style: F.s(13.5, c: p.mute, h: 1.4)),
+              const SizedBox(height: 8),
+              if (showTr)
+                Text(item.tr, textAlign: TextAlign.center, style: F.s(14, c: p.fg, h: 1.4))
+              else
+                Press(
+                  onTap: () => setState(() => _peekTr = true),
+                  label: c.peekTr,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(999),
+                      color: p.fgA(.06),
+                      border: Border.all(color: p.line),
+                    ),
+                    child: Text(c.peekTr, style: F.s(12.5, w: FontWeight.w700, c: p.soft)),
+                  ),
+                ),
             ],
             if (busy) ...[
               const SizedBox(height: 12),
