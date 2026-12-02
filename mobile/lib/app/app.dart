@@ -908,6 +908,7 @@ class App extends ChangeNotifier {
       mockPick = '';
     }
     if (s != 'talk') talkActive = false;
+    if (s != 'dailytalk') dailyTalkActive = false;
     runner.reset();
     menuOpen = false;
     screen = s;
