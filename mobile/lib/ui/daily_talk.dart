@@ -25,8 +25,8 @@ class DailyTalkScreen extends StatefulWidget {
 }
 
 class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver {
-  DailyBank? _bank;
-  bool _loading = true;
+  DailyBank? _bank = app.dailyTalk;
+  late bool _loading = _bank == null;
   late int _lv = app.level.clamp(1, 6);
   DailyScenario? _active;
   DailySession? _session;
@@ -52,7 +52,7 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
     Native.I.talkAudioSupported().then((ok) {
       if (mounted) setState(() => _audioReview = ok);
     });
-    _loadBank();
+    if (_bank == null) _loadBank();
   }
 
   Future<void> _loadBank() async {
