@@ -94,6 +94,11 @@ void main() {
 
   group('Widget smoke tests for Speaking Hub, Shadowing, and Daily Talk', () {
     testWidgets('HskkScreen opens ShadowingScreen and DailyTalkScreen cleanly', (t) async {
+      t.view.physicalSize = const Size(412, 1200);
+      t.view.devicePixelRatio = 1.0;
+      addTearDown(t.view.resetPhysicalSize);
+      addTearDown(t.view.resetDevicePixelRatio);
+
       await t.runAsync(() async {
         await bootApp({'xc_onb': '1'}, lang: 'en');
         await app.ensureDailyTalk();
@@ -103,6 +108,8 @@ void main() {
       await t.pumpWidget(const XueCiApp());
       await t.pump(const Duration(milliseconds: 500));
 
+      await t.scrollUntilVisible(find.text('HSK Daily Conversation'), 240, scrollable: find.byType(Scrollable).first);
+      await t.pump(const Duration(milliseconds: 300));
       expect(find.text('Sentence Shadowing'), findsOneWidget);
       expect(find.text('HSK Daily Conversation'), findsOneWidget);
 
