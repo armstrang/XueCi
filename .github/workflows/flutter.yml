@@ -107,6 +107,14 @@ jobs:
             cat build/app/outputs/mapping/release/missing_rules.txt >> ../ci-out/build.txt
           fi
           ls -lh build/app/outputs/flutter-apk/ >> ../ci-out/build.txt 2>&1 || true
+          if [ -f build/app/outputs/flutter-apk/app-release.apk ]; then
+            echo "=== APK top 30 entries (by stored size) ===" >> ../ci-out/build.txt
+            unzip -v build/app/outputs/flutter-apk/app-release.apk | awk 'NF>=8 && $1 ~ /^[0-9]+$/' | sort -k3 -nr | head -n 30 >> ../ci-out/build.txt 2>&1 || true
+          fi
+          if [ -f android/app/libs/sherpa-onnx.aar ]; then
+            echo "=== sherpa-onnx.aar jni entries ===" >> ../ci-out/build.txt
+            unzip -v android/app/libs/sherpa-onnx.aar | grep -E '\.so$' >> ../ci-out/build.txt 2>&1 || true
+          fi
           cp build/app/outputs/flutter-apk/app-release.apk ../XueCiMandarin-alpha.apk 2>/dev/null || true
           exit $rc
 
