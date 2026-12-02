@@ -81,7 +81,8 @@ class SpeechEngine(
     }
 
     fun setPreferredVoice(name: String?) {
-        preferredVoiceName = name?.takeIf { it.isNotBlank() }
+        val clean = name?.takeIf { it.isNotBlank() && it != "system" && !it.startsWith("neural:") }
+        preferredVoiceName = clean
         val t = tts ?: return
         if (state == "ready") selectBestVoice(t)
     }
@@ -264,15 +265,25 @@ class SpeechEngine(
         return country == "CN" || script.equals("Hans", ignoreCase = true) || country.isEmpty()
     }
 
+    private fun isAnyMandarin(locale: Locale?): Boolean {
+        if (locale == null) return false
+        val lang = locale.language.lowercase(Locale.US)
+        if (lang != "zh" && lang != "cmn") return false
+        val country = locale.country.uppercase(Locale.US)
+        // Exclude Cantonese (HK/MO/yue); allow Mainland, Singapore, Taiwan Mandarin as fallback.
+        return country != "HK" && country != "MO"
+    }
+
     private fun installedMandarinVoices(t: TextToSpeech): List<Voice> {
         val voices = runCatching { t.voices.orEmpty() }.getOrDefault(emptyList())
         return voices
             .filter { v ->
-                isMandarinCn(v.locale) &&
+                isAnyMandarin(v.locale) &&
                     !v.features.orEmpty().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)
             }
             .sortedWith(
                 compareByDescending<Voice> { !it.isNetworkConnectionRequired }
+                    .thenByDescending { isMandarinCn(it.locale) }
                     .thenByDescending { it.locale.country.equals("CN", ignoreCase = true) }
                     .thenByDescending { it.quality }
                     .thenBy { it.latency }

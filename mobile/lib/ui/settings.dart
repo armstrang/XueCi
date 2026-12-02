@@ -314,11 +314,7 @@ class _SettingsState extends State<_Settings> {
             SRow(
               icon: Icon2(I.speaker, size: 22, color: Native.I.ttsNow == 'ready' ? th.acc : p.sYellow),
               title: t.ttsRow,
-              sub: Native.I.ttsNow == 'ready'
-                  ? (app.hasBuiltinTts && (curVoice == null || curVoice.startsWith('neural:'))
-                      ? t.ttsBuiltinOk
-                      : t.ttsOk)
-                  : t.ttsNo,
+              sub: Native.I.ttsNow == 'ready' ? t.ttsOk : t.ttsNo,
               chev: '↗',
               onTap: Native.I.openTtsSettings,
             ),
@@ -624,9 +620,7 @@ class _VoiceList extends StatelessWidget {
     final p = th.p;
     final t = app.t;
     final voices = app.ttsVoices;
-    final builtin = [for (final v in voices) if (v.builtin) v];
     final sysVoices = [for (final v in voices) if (!v.builtin) v];
-    final hasBuiltin = builtin.isNotEmpty;
 
     Widget row(String? name, String title, String? sub, {bool selected = false}) {
       return Semantics(
@@ -680,26 +674,14 @@ class _VoiceList extends StatelessWidget {
 
     return Column(
       children: [
-        if (hasBuiltin) ...[
-          for (final v in builtin)
-            row(
-              v.name,
-              app.ttsVoiceLabel(v.name),
-              'zh-CN · Offline',
-              selected: app.ttsVoice == v.name || (app.ttsVoice == null && v.name == 'neural:f1'),
-            ),
-          Container(height: 1, color: p.line, margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 8)),
-          row('system', t.ttsVoiceSys, null, selected: app.ttsVoice == 'system'),
-        ] else
-          row(null, t.ttsVoiceDef, null, selected: app.ttsVoice == null),
-        if (loading && voices.isEmpty)
+        row(null, t.ttsVoiceDef, null, selected: app.ttsVoice == null),
+        if (loading && sysVoices.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: Text('…', style: F.s(14, c: p.soft)),
           ),
         if (sysVoices.isNotEmpty) ...[
-          if (!hasBuiltin)
-            Container(height: 1, color: p.line, margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 8)),
+          Container(height: 1, color: p.line, margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 8)),
           for (final v in sysVoices)
             row(
               v.name,

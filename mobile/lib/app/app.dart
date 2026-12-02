@@ -368,7 +368,9 @@ class App extends ChangeNotifier {
       final tr = ui['tr'];
       if (tr is num && tr.isFinite) ttsRate = tr.toDouble().clamp(0.65, 1.25);
       final tv = ui['tv'];
-      if (tv is String && tv.isNotEmpty) ttsVoice = tv;
+      if (tv is String && tv.isNotEmpty && tv != 'system' && !tv.startsWith('neural:')) {
+        ttsVoice = tv;
+      }
       if (ui['sfx'] == 0) sfx = false;
     }
     final th = store.get('hsk16_theme', null);
@@ -590,31 +592,18 @@ class App extends ChangeNotifier {
     if (!silent) toast('${clamped.toStringAsFixed(clamped == 1.05 ? 2 : 1)}×');
   }
 
-  bool get hasBuiltinTts => ttsVoices.any((v) => v.builtin);
-
   String ttsVoiceLabel(String? id) {
     final v = (id != null && id.isNotEmpty) ? id : null;
-    if (v == null) return hasBuiltinTts ? t.ttsVoiceF1 : t.ttsVoiceDef;
-    switch (v) {
-      case 'neural:f1':
-        return t.ttsVoiceF1;
-      case 'neural:f2':
-        return t.ttsVoiceF2;
-      case 'neural:m1':
-        return t.ttsVoiceM1;
-      case 'neural:m2':
-        return t.ttsVoiceM2;
-      case 'system':
-        return t.ttsVoiceSys;
-      default:
-        final m = RegExp(r'^(?:cmn|zh)[-_][a-zA-Z]{2,4}[-_]x[-_](.+)$').firstMatch(v);
-        if (m != null) return m.group(1)!.replaceAll('-local', '').replaceAll('-network', '');
-        return v;
-    }
+    if (v == null || v == 'system' || v.startsWith('neural:')) return t.ttsVoiceDef;
+    final m = RegExp(r'^(?:cmn|zh)[-_][a-zA-Z]{2,4}[-_]x[-_](.+)$').firstMatch(v);
+    if (m != null) return m.group(1)!.replaceAll('-local', '').replaceAll('-network', '');
+    return v;
   }
 
   Future<void> setTtsVoice(String? name, {bool silent = false}) async {
-    final clean = (name != null && name.isNotEmpty) ? name : null;
+    final clean = (name != null && name.isNotEmpty && name != 'system' && !name.startsWith('neural:'))
+        ? name
+        : null;
     ttsVoice = clean;
     saveUI();
     if (Native.I.isAndroid) await Native.I.ttsSetVoice(clean);
@@ -647,7 +636,7 @@ class App extends ChangeNotifier {
     Native.I.stopSpeaking();
   }
 
-  /// Pre-synthesizes upcoming Mandarin card/quiz items into NeuralTts's LRU PCM cache so repeat/next taps fire in <4 ms.
+  /// Hints upcoming Mandarin card/quiz items to the native speech bridge (currently a no-op for system TTS).
   void prefetchSpeech(Iterable<({String text, String? pinyin})> items, {double? rate}) {
     if (!Native.I.isAndroid || !ttsOK) return;
     final out = <String>[];
