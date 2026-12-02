@@ -152,3 +152,27 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
 - Tujuan: menyiapkan APK final dan AAB bertanda tangan Play dari optimasi desain yang telah diverifikasi.
 - Perubahan rilis: catatan versi di `CHANGELOG.md`. Setelah CI mendeteksi kontras rendah pada Statistik HSK tema gelap dan hitam, `mobile/lib/ui/stats.dart` menambahkan dasar gelap di bawah pemilih level dan meningkatkan kontras ringkasan serta teks band.
 - Handoff: gunakan workflow `Build APK` pada commit persis rilis ini. Verifikasi hasil workflow, APK yang diterbitkan, dan checksum AAB dari transport terenkripsi sebelum mengirim. Belum ada validasi pengenal suara di perangkat pengguna. Publikasi ke Google Play memerlukan instruksi terpisah.
+
+## AUTO-CHECKPOINT · 1 Desember 2026 · Perbaikan R8 Release Build & Dokumentasi Build (Antigravity)
+- Sedang dikerjakan oleh: *(kosong — selesai, siap digabung ke `main`)*
+- Tujuan: memperbaiki kegagalan R8 pada build rilis v1.14 (`build-apk.yml` run `46770629391`, missing Play Core classes dari embedding deferred components Flutter), mengaudit semua risiko R8 `fullMode`, memperbaiki `flutter.yml` agar tidak gagal push APK >100 MB ke cabang git `ci-out/`, serta mendokumentasikan `Android release build` di `CLAUDE.md`.
+- Cabang & commit: cabang `antigravity/fix-r8-rules` (di atas `main` `336bbf8`; push langsung ke `main` diblokir kebijakan sandbox `HTTP 403`):
+  - `34d7293` — `[Antigravity] fix(android): R8 rules for Play Core and release build`
+  - `bf37d43` — `[Antigravity] fix(ci): keep release APK out of ci-out git branch and capture R8 missing_rules`
+- File yang berubah:
+  - `mobile/android/app/proguard-rules.pro`: tambah `-dontwarn com.google.android.play.core.{splitcompat,splitinstall,tasks}.**` (terverifikasi lewat `jdeps -v flutter.jar`), perketat `@android.webkit.JavascriptInterface` menjadi `-keepclasseswithmembers` + `-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod` untuk R8 `fullMode`, tambah `-keepclasseswithmembernames,includedescriptorclasses` untuk `native <methods>` di `sherpa-onnx`.
+  - `.github/workflows/flutter.yml`: simpan APK rilis di root workspace (`XueCiMandarin-alpha.apk`) agar `ci-out/<branch>` hanya memuat log/screenshot (tidak menabrak batas file git 100 MB GitHub), serta catat ukuran APK di `summary.txt` dan `missing_rules.txt` di `build.txt`.
+  - `CLAUDE.md`: tambah bagian `## Android release build`.
+  - `mobile/assets/legal/licenses.txt`: sudah memuat lisensi Apache-2.0 untuk `sherpa-onnx`, `vits-icefall-zh-aishell3`, dan `sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23` (tidak perlu diubah).
+  - File milik Claude (`store/listing.md`, `docs/privacy/`, `CHANGELOG.md`) tidak disentuh.
+- Hasil CI:
+  - Workflow `flutter.yml` run `46774912600` (https://github.com/armstrang/XueCi/actions/runs/46774912600) pada `antigravity/fix-r8-rules` (`bf37d43`): **HIJAU (success, 9m25s)**.
+  - Ringkasan `ci-out/antigravity/fix-r8-rules:summary.txt`: `assets: success`, `pub: success`, `analyze: success`, `test: success` (`+541 ~226: All tests passed!`), `apk: success`.
+  - Ukuran APK rilis `arm64-v8a` dengan R8 `fullMode`: **173 MiB (`181.096.588 bytes` / 181,1 MB)**.
+  - Catatan: `build-apk.yml` (rilis resmi) tidak dijalankan dan tidak ada tag dibuat (menunggu Claude).
+- Uji perangkat: **belum diuji di perangkat** (VM ini tidak memiliki perangkat/emulator Android dan tidak punya akses internet ke Maven/GitHub releases).
+- Risiko yang tersisa & langkah berikutnya:
+  1. Gabungkan PR `antigravity/fix-r8-rules` → `main` (oleh Josh atau Claude) agar `flutter.yml` berjalan di `main` dan menerbitkan pre-release `v1.0-alpha-N` untuk uji perangkat Josh, sebelum Claude menjalankan ulang `build-apk.yml` v1.14.
+  2. Uji APK rilis hasil R8 `fullMode` di HP Josh: buka aplikasi, putar suara offline `NeuralTts`, rekam & transkripsi di Bicara BCT (`NeuralAsr`), pasang `XueciWidget` & `XueciWordWidget`, buka sheet donasi (`Donate.kt`), dan buka latihan tulis Hanzi (`田字格`).
+  3. Ukuran APK `arm64-v8a` mencapai 173 MiB (181,1 MB) terutama karena model TTS `vits-icefall-zh-aishell3` (~203,6 MB terekstrak). Masih di bawah batas unduhan 200 MB per perangkat Google Play untuk AAB split-ABI, namun mendekati ambang — patut dipantau untuk rilis berikutnya.
+
