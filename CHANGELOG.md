@@ -4,10 +4,12 @@ Regular changes to main produce alpha test builds. An explicitly authorized fina
 
 ## v1.14
 
-- Offline Mandarin voice: a built-in neural voice and speech recognizer run on the phone, so pronunciation and speaking practice work without internet.
+- Daily Conversation: 120 everyday scenes for HSK 1–6, spoken turn by turn with an on-device coach.
+- Speaking practice works offline: the app's own Mandarin speech recognizer runs on the phone, with the phone's recognizer as a fallback. Shadowing for grammar and BCT, and more Speak BCT client situations.
 - Hanzi writing practice in a 田字格 grid with stroke order.
-- A newer memory engine (FSRS-6) for review scheduling.
-- Faster cold start, smoother scrolling on 120 Hz screens, a lighter grammar list, and clearer cues in study flows.
+- Soul Sea statistics with interactive charts, and a streak widget for the home screen.
+- A newer memory engine (FSRS-6); earlier progress carries over.
+- Faster start, smoother scrolling on 120 Hz screens, and a lighter grammar list.
 
 ## v1.13.2
 
