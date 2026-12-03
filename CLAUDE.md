@@ -286,7 +286,7 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   never latest; the first was plain `v1.0-alpha`). `[skip ci]` in a commit message = no build, no alpha.
 - `.github/workflows/build-apk.yml`: the official release, triggered manually or with an explicitly authorized `[release final 1.N]` commit on main (APK + Play bundle,
   release `v1.N`, notes from `CHANGELOG.md`; since v1.4 the release carries the APK only: the Play bundle is
-  encrypted for `.github/aab-public.pem` (AES-256 + RSA-OAEP key) and force-pushed alone to branch `aab-out`; the
+  encrypted for `.github/aab-public.pem` (AES-256 + RSA-OAEP key), cut into 90 MB parts `XueCiMandarin.aab.enc.00`, `.01`… (GitHub's 100 MB file limit; `cat` them in order before `openssl enc -d`) and force-pushed alone to branch `aab-out`; the
   session that made the key pair decrypts it and sends it to Josh in chat (a new session: new key pair, commit the
   new public key); refuses an existing tag; inputs `version` + `replace` rebuild a release in
   place, moving its tag, only when Josh asks: v1.0 was rebuilt this way before it reached Play).

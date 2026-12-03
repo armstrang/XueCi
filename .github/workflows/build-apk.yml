@@ -144,6 +144,10 @@ jobs:
             openssl enc -aes-256-cbc -pbkdf2 -salt -in "$GITHUB_WORKSPACE/XueCiMandarin.aab" -out XueCiMandarin.aab.enc -pass file:key.bin
             openssl pkeyutl -encrypt -pubin -inkey "$GITHUB_WORKSPACE/.github/aab-public.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in key.bin -out key.enc
             rm key.bin
+            # GitHub refuses files over 100 MB in git: cut the encrypted bundle into 90 MB parts
+            # (XueCiMandarin.aab.enc.00, .01, ...); join them in order with cat before decrypting.
+            split -b 90m -d -a 2 XueCiMandarin.aab.enc XueCiMandarin.aab.enc.
+            rm XueCiMandarin.aab.enc
             sha256sum "$GITHUB_WORKSPACE/XueCiMandarin.aab" | cut -d' ' -f1 > XueCiMandarin.aab.sha256
             echo "v$VER (versionCode $CODE)" > VERSION
             git init -q -b aab-out && git add -A
