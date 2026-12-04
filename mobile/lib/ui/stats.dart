@@ -217,8 +217,14 @@ class StatsScreenState extends State<StatsScreen> {
           Text.rich(
             TextSpan(
               children: [
-                TextSpan(text: '${t.unit.toUpperCase()} ${u.toString().padLeft(2, '0')}', style: F.s(11.5, w: FontWeight.w800, c: p.fg, ls: .5)),
-                TextSpan(text: ' · ${app.pctTxt(su.p)} · ${plainText(t.matureOf(su.mature, su.n))}', style: F.s(11.5, c: p.soft)),
+                TextSpan(
+                  text: '${t.unit} ${u.toString().padLeft(2, '0')}',
+                  style: F.s(12, w: FontWeight.w700, c: p.fg),
+                ),
+                TextSpan(
+                  text: ' · ${app.pctTxt(su.p)} · ${plainText(t.matureOf(su.mature, su.n))}',
+                  style: F.s(11.5, c: p.soft),
+                ),
               ],
             ),
           ),

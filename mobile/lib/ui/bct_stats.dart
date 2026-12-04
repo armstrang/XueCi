@@ -8,8 +8,12 @@ import '../app/bct_rank.dart';
 import '../data/bct.dart';
 import 'focus.dart';
 import 'glass.dart';
+import 'kit.dart';
+import 'splash.dart' show Rise;
 import 'theme.dart';
 import 'widgets.dart';
+import 'niaga.dart';
+import 'word_city.dart';
 
 String rankMeaning(int r) => switch (r) {
   0 => app.t.br0,
@@ -30,10 +34,14 @@ String stageName(int s) => switch (s) {
 class RankSeal extends StatelessWidget {
   final int rank;
   final double size;
-  const RankSeal({super.key, required this.rank, this.size = 56});
+
+  /// a rank not reached yet: an empty seal drawn in ink (readable, not faded)
+  final bool locked;
+  const RankSeal({super.key, required this.rank, this.size = 56, this.locked = false});
   @override
   Widget build(BuildContext context) {
     final chars = BctRank.names[rank].characters.toList();
+    final p = Th.of(context).p;
     return ExcludeSemantics(
       child: Transform.rotate(
         angle: -.045,
@@ -41,17 +49,36 @@ class RankSeal extends StatelessWidget {
           width: size,
           height: size,
           padding: EdgeInsets.all(size * .09),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(size * .2),
-            gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Pal.sealGoldA, Pal.sealGoldB]),
-          ),
+          decoration: locked
+              ? BoxDecoration(
+                  borderRadius: BorderRadius.circular(size * .2),
+                  border: Border.all(color: p.soft.withValues(alpha: .5), width: 1.2),
+                )
+              : BoxDecoration(
+                  borderRadius: BorderRadius.circular(size * .2),
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Pal.sealGoldA, Pal.sealGoldB],
+                  ),
+                ),
           child: FittedBox(
             child: MediaQuery.withNoTextScaling(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   for (final c in chars)
-                    Text(c, locale: const Locale('zh', 'CN'), style: F.s(size * .34, w: FontWeight.w900, family: F.hz, c: Pal.sealInk, h: 1.02)),
+                    Text(
+                      c,
+                      locale: const Locale('zh', 'CN'),
+                      style: F.s(
+                        size * .34,
+                        w: FontWeight.w900,
+                        family: F.hz,
+                        c: locked ? p.soft : Pal.sealInk,
+                        h: 1.02,
+                      ),
+                    ),
                 ],
               ),
             ),
@@ -171,10 +198,7 @@ class _BctStatsState extends State<BctStatsScreen> {
       });
     }
     final bottom = MediaQuery.paddingOf(context).bottom + 98;
-    Widget head(String s) => Padding(
-      padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
-      child: Text(s.toUpperCase(), style: F.s(12.5, w: FontWeight.w800, c: p.mute, ls: 1.2)),
-    );
+    Widget head(String s) => SecTitle(s);
     Widget bar(String label, int a, int b) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Column(
@@ -182,13 +206,16 @@ class _BctStatsState extends State<BctStatsScreen> {
         children: [
           Row(
             children: [
-              Text(label, style: F.s(15, w: FontWeight.w800, c: p.fg)),
+              Text(
+                label,
+                style: F.s(15, w: FontWeight.w600, c: p.fg),
+              ),
               const SizedBox(width: 8),
               Expanded(child: Text(t.bstSolid(app.fmt(a), app.fmt(b)), textAlign: TextAlign.end, style: F.s(13, w: FontWeight.w600, c: p.soft, feat: F.tab))),
             ],
           ),
           const SizedBox(height: 6),
-          StackBar([(b == 0 ? 0.0 : (a / b).clamp(0.0, 1.0), p.bctAccent)], height: 8),
+          FillBar(value: b == 0 ? 0.0 : (a / b).clamp(0.0, 1.0), color: bctSeal[0], height: 8),
         ],
       ),
     );
@@ -198,7 +225,7 @@ class _BctStatsState extends State<BctStatsScreen> {
       for (final m in app.lm.mocks)
         if (m.length > 3 && (m[1] as num) >= 100) m,
     ].reversed.take(5).toList();
-    return SingleChildScrollView(
+    final page = SingleChildScrollView(
       controller: _scroll,
       padding: EdgeInsets.fromLTRB(16, MediaQuery.paddingOf(context).top + 10, 16, bottom),
       child: Center(
@@ -207,12 +234,17 @@ class _BctStatsState extends State<BctStatsScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Capsule(title: t.bstTitle, onBack: () => app.go('home')),
-              const SizedBox(height: 14),
-              const BctRankCard(),
+              // v14 (prototype): the sea of trade, named on the painting with how many lamps are lit
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 8, 4, 12),
+                child: ScreenTitle(over: t.niagaOver(app.fmt(i.solid)), title: t.niagaT, brush: '商海', size: 29),
+              ),
+              Rise(1, child: const WordCity()),
+              const NiagaAbacus(),
+              const NiagaLedger(),
               head(t.bstBooks),
-              Glass(
-                radius: 24,
+              Paper(
+                radius: 26,
                 padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
                 child: Column(
                   children: [
@@ -243,61 +275,9 @@ class _BctStatsState extends State<BctStatsScreen> {
                   ],
                 ),
               ),
-              head(t.bstPath),
-              Glass(
-                radius: 24,
-                padding: const EdgeInsets.fromLTRB(12, 14, 12, 14),
-                child: Row(
-                  children: [
-                    for (var r = 0; r < BctRank.names.length; r++)
-                      Expanded(
-                        child: Semantics(
-                          label: '${rankMeaning(r)}${r == i.rank ? ', ✓' : ''}',
-                          child: Opacity(
-                            opacity: r <= i.rank ? 1 : .45,
-                            child: Column(
-                              children: [
-                                RankSeal(rank: r, size: r == i.rank ? 50 : 40),
-                                const SizedBox(height: 6),
-                                FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(rankMeaning(r), maxLines: 1, style: F.s(11.5, w: r == i.rank ? FontWeight.w800 : FontWeight.w600, c: p.fg)),
-                                ),
-                                FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(BctRank.pinyin[r], maxLines: 1, style: F.s(10, c: p.mute)),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              if (!i.top) ...[
-                const SizedBox(height: 10),
-                Text(
-                  i.waitExam ? t.brExam(i.examBook.toUpperCase()) : t.bstNeed(app.fmt(i.toNext), rankMeaning(i.rank + 1)),
-                  style: F.s(13.5, c: p.soft, h: 1.4),
-                ),
-                if (i.waitExam) ...[
-                  const SizedBox(height: 10),
-                  GhostBtn(
-                    t.bsExam,
-                    wide: true,
-                    onTap: () {
-                      app.mockMode = true;
-                      app.mockPick = 'bct';
-                      app.mockSec = null;
-                      app.go('quiz');
-                    },
-                  ),
-                ],
-              ],
               head(t.bstMocks),
-              Glass(
-                radius: 22,
+              Paper(
+                radius: 26,
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                 child: mocks.isEmpty
                     ? Padding(padding: const EdgeInsets.symmetric(vertical: 14), child: Text(t.bstNoMock, style: F.s(14, c: p.soft)))
@@ -330,6 +310,12 @@ class _BctStatsState extends State<BctStatsScreen> {
           ),
         ),
       ),
+    );
+    return Stack(
+      children: [
+        page,
+        FloatTitle(controller: _scroll, title: t.niagaT, onBack: () => app.go('home')),
+      ],
     );
   }
 }

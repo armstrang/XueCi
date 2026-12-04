@@ -130,7 +130,10 @@ class _GoalState extends State<_Goal> {
         children: [
           Padding(
             padding: const EdgeInsets.only(bottom: 6),
-            child: Text(label.toUpperCase(), style: F.s(11.5, w: FontWeight.w800, c: p.soft, ls: .6)),
+            child: Text(
+              label,
+              style: F.s(13, w: FontWeight.w700, c: p.soft),
+            ),
           ),
           ...c,
         ],

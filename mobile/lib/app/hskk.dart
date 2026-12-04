@@ -330,6 +330,15 @@ class SpkLog {
     j['c'] = c;
   }
 
+  /// the item a practice of [list] would start with now (without moving the walk on)
+  SpkItem? peek(List<SpkItem> list) {
+    if (list.isEmpty) return null;
+    final key = 'p${list.first.lv}${list.first.k}';
+    final order = [for (var i = 0; i < list.length; i++) i]..shuffle(math.Random(list.length * 31 + list.first.lv));
+    final at = ((_n[key] as num?) ?? 0).toInt();
+    return list[order[at % list.length]];
+  }
+
   List<SpkItem> take(List<SpkItem> list, int n, {bool mock = false}) {
     if (list.isEmpty) return const [];
     final key = '${mock ? 'm' : 'p'}${list.first.lv}${list.first.k}';
@@ -345,6 +354,28 @@ class SpkLog {
     nn[key] = at % list.length;
     j['n'] = nn;
     return out;
+  }
+
+  /// v14 · hidup: one spoken answer of [day] (any speaking practice: HSKK, shadowing, a conversation) with its score
+  /// 0–100; kept as d: {day: [answers, sum of scores]} for the last 30 days
+  void spoke(int day, int score) {
+    final d = j['d'] is Map ? Map<String, dynamic>.from(j['d'] as Map) : <String, dynamic>{};
+    final cur = d['$day'] is List ? d['$day'] as List : const [0, 0];
+    d['$day'] = [(cur[0] as num).toInt() + 1, (cur[1] as num).toInt() + score.clamp(0, 100)];
+    final keep = d.keys.map(int.tryParse).whereType<int>().toList()..sort();
+    for (final k in keep.take(math.max(0, keep.length - 30))) {
+      d.remove('$k');
+    }
+    j['d'] = d;
+  }
+
+  /// answers and their mean score per day, the last [n] days up to [today] (oldest first)
+  List<(int, int)> days(int today, {int n = 7}) {
+    final d = j['d'] is Map ? j['d'] as Map : const {};
+    return [
+      for (var i = n - 1; i >= 0; i--)
+        if (d['${today - i}'] case [final num c, final num sum] when c > 0) (c.toInt(), (sum / c).round()) else (0, 0),
+    ];
   }
 
   void saveMock(HkMock m, int now) {
@@ -368,7 +399,23 @@ class SpkLog {
     }
     for (final key in const ['n', 'c']) {
       final v = raw[key];
-      if (v is Map) out[key] = {for (final e in v.entries) if (e.value is num) '${e.key}': (e.value as num).toInt()};
+      if (v is Map) {
+        out[key] = {
+          for (final e in v.entries)
+            if (e.value is num) '${e.key}': (e.value as num).toInt(),
+        };
+      }
+    }
+    final d = raw['d'];
+    if (d is Map) {
+      out['d'] = {
+        for (final e in d.entries)
+          if (int.tryParse('${e.key}') != null &&
+              e.value is List &&
+              (e.value as List).length == 2 &&
+              (e.value as List).every((x) => x is num))
+            '${e.key}': [((e.value as List)[0] as num).toInt(), ((e.value as List)[1] as num).toInt()],
+      };
     }
     return out;
   }

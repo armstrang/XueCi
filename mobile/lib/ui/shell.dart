@@ -2,27 +2,35 @@
 library;
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import '../app/app.dart';
+import '../i18n/l10.dart' show jsTruthy;
 import '../app/bct_rank.dart';
 import '../app/native.dart';
 import 'bct_study.dart';
 import 'daily_talk.dart';
 import 'exam.dart';
 import 'fx.dart';
+import 'flight.dart' show SealFlight;
 import 'glass.dart';
 import 'hskk.dart';
 import 'home.dart';
-import 'icons.dart';
+import 'kit.dart';
 import 'lens.dart';
 import 'qi.dart';
 import 'screens.dart';
+import 'gate_rite.dart' show realmSealColors;
+import 'motion.dart';
 import 'shadowing.dart';
+import 'sky.dart';
 import 'splash.dart';
+import 'stage.dart';
+import 'world_shift.dart';
 import 'talk.dart';
 import 'theme.dart';
 
@@ -106,8 +114,9 @@ class _XueCiAppState extends State<XueCiApp> with WidgetsBindingObserver {
       listenable: app,
       builder: (context, _) {
         final platform = WidgetsBinding.instance.platformDispatcher.platformBrightness;
-        final p = palFor(app.theme, platform);
-        final acc = app.bctMode ? p.bctAccent : p.l(app.level);
+        final p = palFor(app.theme, platform, now: DateTime.fromMillisecondsSinceEpoch(app.nowMs()));
+        // v14: the theme's own ink colour is the accent in both worlds (the level keeps its colour in the HSK lens)
+        final acc = p.sky.primary;
         final r = app.lm.realm();
         return MaterialApp(
           navigatorKey: navKey,
@@ -176,23 +185,42 @@ class Shell extends StatefulWidget {
 class _ShellState extends State<Shell> {
   bool _readySent = false;
   String? _shown;
+  double? _world;
   // the opening plays once, on a start that opens on Home
   late bool _splash = splashOn && app.screen == 'home';
 
   void _on() => setState(() {});
 
+  int _splashN = 0;
+
   @override
   void initState() {
     super.initState();
     app.addListener(_on);
+    splashReplay.addListener(_replay);
     // before Home is built, so its pieces start hidden
     splashT.value = _splash ? 0 : splashDone;
     splashPlaying.value = _splash;
   }
 
+  // Settings › Play the opening: back on Home, its pieces hidden, the opening again
+  void _replay() {
+    if (splashReplay.value == null || !mounted || _splash) return;
+    app.go('home');
+    splashT.value = 0;
+    splashOrb.value = 0;
+    sky.rise.jump(0);
+    splashPlaying.value = true;
+    setState(() {
+      _splash = true;
+      _splashN++;
+    });
+  }
+
   @override
   void dispose() {
     app.removeListener(_on);
+    splashReplay.removeListener(_replay);
     super.dispose();
   }
 
@@ -208,11 +236,30 @@ class _ShellState extends State<Shell> {
       });
     }
     final s = app.screen;
+    final calm = calmOf(context);
     if (s != _shown) {
       // ink washes across as the new screen comes in (not on the first one, not between questions)
       if (_shown != null && !_splash) qiSweep(th.p.dark ? Colors.white : const Color(0xff1b1d27));
+      // the painting stands tall on Home and low elsewhere
+      final mode = SkyCtl.modeOf(s);
+      if (_shown == null) {
+        sky.m.jump(mode);
+      } else if (sky.m.target != mode) {
+        sky.m.to(mode, Spr.glide, calm: calm);
+      }
       _shown = s;
     }
+    // above the clouds once the gate is open (the rite springs it itself)
+    // (before the rite is seen the valley stays: the rite raises the clouds itself)
+    final gTarget = app.band && jsTruthy(app.lm.lvInfo?['gs']) ? 1.0 : 0.0;
+    if (!sky.gating.value && sky.gate.target != gTarget) sky.gate.jump(gTarget);
+    final wTarget = app.bctMode ? 1.0 : 0.0;
+    if (_world == null) {
+      sky.world.jump(wTarget);
+    } else if (_world != wTarget) {
+      sky.world.to(wTarget, Spr.world, calm: calm);
+    }
+    _world = wTarget;
     final tabs = _showTabs(context);
     final tabDur = motion(context, 220);
     return PopScope(
@@ -227,30 +274,19 @@ class _ShellState extends State<Shell> {
           resizeToAvoidBottomInset: false,
           body: Stack(
             children: [
-              Positioned.fill(child: GlowBackground(tone: th.acc)),
-              // the drifting glow only on the light theme: dark and true black keep the mockup's still, deep background
-              if (th.full && !th.p.dark && !const ['session', 'placement', 'bt'].contains(s))
-                const Positioned.fill(child: DriftGlow()),
+              // v14: the painted sky, tall on Home and low elsewhere, fading into the page
+              const Positioned.fill(child: PaintedSky()),
               // qi in the air (storm clouds during a tribulation); not in an HSK simulation
               if (!app.inExam) Positioned.fill(child: QiField(storm: s == 'bt')),
+              // v14: the stage (swipes between the tab screens, pages that grow out of their buttons); it steps aside
+              // while the gate's rite shows the sky alone
               Positioned.fill(
-                // only the new screen comes in (the old one leaves at once, so no two screens are drawn together):
-                // a short fade and rise, transform and opacity only
-                child: AnimatedSwitcher(
-                  duration: motion(context, 220),
-                  reverseDuration: Duration.zero,
-                  layoutBuilder: (cur, prev) => cur ?? const SizedBox.shrink(),
-                  switchInCurve: Curves.easeOutCubic,
-                  transitionBuilder: (child, a) => FadeTransition(
-                    opacity: a,
-                    child: SlideTransition(
-                      position: Tween(begin: const Offset(0, .012), end: Offset.zero).animate(a),
-                      child: child,
-                    ),
-                  ),
-                  child: RepaintBoundary(
-                    key: ValueKey(s == 'list' || focusScreens.contains(s) ? 'f:$s' : (s == 'home' && app.bctMode ? 'home:bct' : s)),
-                    child: screenFor(s),
+                child: _Gated(
+                  child: ScreenStage(
+                    build: screenFor,
+                    keyOf: (s) => s == 'list' || focusScreens.contains(s)
+                        ? 'f:$s'
+                        : (s == 'home' && app.bctMode ? 'home:bct' : s),
                   ),
                 ),
               ),
@@ -267,17 +303,27 @@ class _ShellState extends State<Shell> {
                     child: AnimatedOpacity(
                       opacity: tabs ? 1 : 0,
                       duration: tabDur,
-                      child: const Rise(4, child: RepaintBoundary(child: TabBar2())),
+                      child: const _Gated(
+                        child: Rise(4, child: RepaintBoundary(child: TabBar2())),
+                      ),
                     ),
                   ),
                 ),
               ),
-              const Positioned(left: 0, right: 0, bottom: 0, child: RepaintBoundary(child: ToastHost())),
+              const Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: _Gated(child: RepaintBoundary(child: ToastHost())),
+              ),
               const Positioned.fill(child: QiOver()),
+              // HSK ↔ BCT: the mist wall over everything
+              const Positioned.fill(child: WorldShiftLayer()),
               if (_splash)
                 Positioned.fill(
                   child: RepaintBoundary(
                     child: Splash(
+                      key: ValueKey(_splashN),
                       onDone: () {
                         if (!mounted) return;
                         splashPlaying.value = false;
@@ -320,16 +366,17 @@ void back(BuildContext context) {
   app.go(app.screen == 'stats' ? app.prevScreen : 'home');
 }
 
-/// the tab bar (v1.4, like Gala's): a frosted capsule with Study/BCT, HSKK/Bicara and Tests, each an icon over its
-/// name with a glass lens under the open one; beside it, apart, the realm/rank seal button.
+/// the tab bar (v14, prototype): a frosted pill with Study, HSKK (Bicara in the BCT world) and Tests, each a hanzi and
+/// its name on one line; the open one sits on a pill of the theme's accent that stretches as it slides and can be
+/// dragged. Beside it, apart, the realm's (or the rank's) seal.
 class TabBar2 extends StatelessWidget {
   const TabBar2({super.key});
   static const tabs = ['home', 'hskk', 'exam'];
-  static const height = 64.0;
+  static const height = 62.0;
 
   /// the tab a screen belongs to (List, Cards and Quiz live under Study)
   static int tabOf(String s) => switch (s) {
-    'home' || 'list' || 'card' || 'quiz' || 'grammar' || 'bct' || 'bctstats' => 0,
+    'home' || 'list' || 'card' || 'quiz' || 'grammar' || 'bct' => 0,
     'hskk' || 'talk' || 'shadowing' || 'bctshadow' || 'dailytalk' => 1,
     'exam' => 2,
     _ => -1,
@@ -341,19 +388,16 @@ class TabBar2 extends StatelessWidget {
     final p = th.p;
     final t = app.t;
     final bct = app.bctMode;
-    final names = [bct ? t.tabBct : t.tabHsk, bct ? t.talkTitle : t.tabHskk, t.tabExam];
+    final names = [t.tabHsk, bct ? t.tabTalk : t.tabHskk, t.tabExam];
+    final han = ['学', bct ? '谈' : '听', '考'];
     final destinations = [tabs[0], bct ? 'talk' : tabs[1], tabs[2]];
-    const icons = [I.cards, I.mic, I.qExam];
     final cur = tabOf(app.screen);
     final bottom = MediaQuery.paddingOf(context).bottom;
     final w = MediaQuery.sizeOf(context).width;
-    final barW = (w - 28).clamp(0, 460).toDouble();
-    const shadow = [
-      BoxShadow(color: Color.fromRGBO(0, 0, 0, .40), offset: Offset(0, 18), blurRadius: 40, spreadRadius: -18),
-      BoxShadow(color: Color.fromRGBO(0, 0, 0, .16), offset: Offset(0, 2), blurRadius: 8, spreadRadius: -4),
-    ];
+    final barW = (w - 32).clamp(0, 460).toDouble();
+    final on = onAccOf(th);
     return Padding(
-      padding: EdgeInsets.only(bottom: bottom + 10),
+      padding: EdgeInsets.only(bottom: bottom + 14),
       child: Center(
         child: SizedBox(
           width: barW,
@@ -367,22 +411,21 @@ class TabBar2 extends StatelessWidget {
                   child: Glass(
                     radius: 999,
                     frost: true,
-                    shadow: shadow,
                     child: Compact(
                       max: 1.1,
                       child: LensRow(
                         count: tabs.length,
                         selected: cur,
                         height: height,
-                        padding: const EdgeInsets.all(5),
+                        padding: const EdgeInsets.all(6),
                         widths: (total, sel) {
                           final u = total / 3;
                           return [u, u, u];
                         },
                         onSelect: (i) => app.go(destinations[i]),
-                        lens: (c, sel, drag) => sel < 0 ? const SizedBox() : TabLens(lc: th.acc),
-                        item: (c, i, on) {
-                          final col = on ? th.acc : p.soft;
+                        lens: (c, sel, drag) => sel < 0 ? const SizedBox() : const PriLens(),
+                        item: (c, i, o) {
+                          final col = o ? on : p.soft;
                           return Press(
                             onTap: () {
                               if (app.screen == destinations[i]) {
@@ -392,30 +435,31 @@ class TabBar2 extends StatelessWidget {
                                 app.go(destinations[i]);
                               }
                             },
-                            scale: .9,
+                            scale: .92,
                             label: names[i],
-                            selected: on,
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 2),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon2(icons[i], size: 23, color: col, width: on ? 2.1 : 1.9),
-                                  const SizedBox(height: 3),
-                                  FittedBox(
-                                    fit: BoxFit.scaleDown,
-                                    child: Text(
-                                      names[i],
-                                      maxLines: 1,
-                                      style: F.s(
-                                        10.5,
-                                        w: on ? FontWeight.w800 : FontWeight.w600,
-                                        c: on && p.dark ? Color.lerp(col, p.fg, .65) : col,
-                                        ls: -.1,
+                            selected: o,
+                            child: Center(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      AnimatedDefaultTextStyle(
+                                        duration: motion(context, 200),
+                                        style: F.s(15, family: F.hz, w: FontWeight.w700, c: col, h: 1),
+                                        child: Text(han[i], locale: const Locale('zh', 'CN')),
                                       ),
-                                    ),
+                                      const SizedBox(width: 6),
+                                      AnimatedDefaultTextStyle(
+                                        duration: motion(context, 200),
+                                        style: F.s(13, w: FontWeight.w600, c: col),
+                                        child: Text(names[i], maxLines: 1),
+                                      ),
+                                    ],
                                   ),
-                                ],
+                                ),
                               ),
                             ),
                           );
@@ -447,8 +491,21 @@ class SoulOrbButton extends StatefulWidget {
 /// askew like a stamp pressed by hand; a new realm stamps it again (≈250 ms; a fade with "remove animations"), a
 /// thin gold line round it while the Soul Sea is open. HSK realm and BCT rank track separately so switching modes
 /// never fires a false breakthrough stamp.
-class _SoulStampState extends State<SoulOrbButton> with SingleTickerProviderStateMixin {
-  late final AnimationController _a = AnimationController(vsync: this, duration: const Duration(milliseconds: 250), value: 1);
+class _SoulStampState extends State<SoulOrbButton> with TickerProviderStateMixin {
+  late final AnimationController _a = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 250),
+    value: 1,
+  );
+  // v14 · hidup: words that grew land in the seal and it swells once
+  late final AnimationController _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 560));
+
+  void _onPulse() {
+    if (!mounted || (MediaQuery.maybeDisableAnimationsOf(context) ?? false)) return;
+    HapticFeedback.lightImpact();
+    _pulse.forward(from: 0);
+  }
+
   static int? _shownHsk;
   static int? _shownBct;
 
@@ -456,6 +513,7 @@ class _SoulStampState extends State<SoulOrbButton> with SingleTickerProviderStat
   void initState() {
     super.initState();
     app.addListener(_onApp);
+    SealFlight.pulse.addListener(_onPulse);
     _shownHsk ??= app.lm.realm();
     _shownBct ??= app.bctInfo.rank;
   }
@@ -481,6 +539,8 @@ class _SoulStampState extends State<SoulOrbButton> with SingleTickerProviderStat
   @override
   void dispose() {
     app.removeListener(_onApp);
+    SealFlight.pulse.removeListener(_onPulse);
+    _pulse.dispose();
     _a.dispose();
     super.dispose();
   }
@@ -495,27 +555,36 @@ class _SoulStampState extends State<SoulOrbButton> with SingleTickerProviderStat
     final name = bct ? BctRank.names[app.bctInfo.rank] : (r >= 0 && r < app.rn.length ? app.rn[r] : app.rn.first);
     final calm = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     final size = widget.size;
-    final w = size * .86;
+    final w = size * .87, hgt = size * .97;
     final chars = name.characters.toList();
-    final fs = w * (chars.length > 2 ? .26 : .34);
+    final fs = w * (chars.length > 2 ? .3 : .39);
+    // v14: past the mortal world each realm has its own seal (飞升 turns gold once the gate is open)
+    final rs = !bct && r >= 7 ? realmSealColors(r, open: app.band) : null;
+    final sealInk = rs != null ? rs[2] : (bct ? bctSealInk : const Color(0xFFFBEBDA));
     final seal = Transform.rotate(
-      angle: -.045,
+      angle: on ? 0 : -.07,
       child: Container(
         width: w,
-        height: w,
+        height: hgt,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(w * .2),
+          borderRadius: BorderRadius.circular(10),
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: bct ? const [Pal.sealGoldA, Pal.sealGoldB] : const [Pal.sealRedA, Pal.sealRedB],
+            colors: bct ? bctSeal : (rs != null ? [rs[0], rs[1]] : const [Color(0xFFD14A37), Color(0xFF9A2217)]),
           ),
-          border: on ? Border.all(color: th.p.gold, width: 2) : null,
+          border: on
+              ? Border.all(color: th.p.sky.goldBar, width: 2)
+              : (rs != null && rs[3].a > 0
+                    ? Border.all(color: rs[3], width: 1.5)
+                    : Border.all(color: (bct ? bctSealInk : const Color(0xFFFBEBDA)).withValues(alpha: .35), width: 2)),
           boxShadow: th.low
               ? const []
               : [
                   BoxShadow(
-                    color: (bct ? Pal.sealGoldB : Pal.sealRedB).withValues(alpha: th.p.dark ? .55 : .35),
+                    color: (bct ? bctSeal[1] : (rs != null ? rs[1] : Pal.sealRedB)).withValues(
+                      alpha: th.p.dark ? .55 : .35,
+                    ),
                     blurRadius: 18,
                     offset: const Offset(0, 6),
                     spreadRadius: -4,
@@ -531,7 +600,11 @@ class _SoulStampState extends State<SoulOrbButton> with SingleTickerProviderStat
               mainAxisSize: MainAxisSize.min,
               children: [
                 for (final c in chars)
-                  Text(c, locale: const Locale('zh', 'CN'), style: F.s(fs, w: FontWeight.w900, family: F.hz, c: Pal.sealInk, h: 1.02)),
+                  Text(
+                    c,
+                    locale: const Locale('zh', 'CN'),
+                    style: F.s(fs, family: F.brush, c: sealInk, h: .98),
+                  ),
               ],
             ),
           ),
@@ -556,17 +629,22 @@ class _SoulStampState extends State<SoulOrbButton> with SingleTickerProviderStat
       selected: on,
       child: RepaintBoundary(
         child: SizedBox(
+          key: SealFlight.seal,
           width: size,
           height: size,
           child: Center(
             child: AnimatedBuilder(
-              animation: _a,
+              animation: Listenable.merge([_a, _pulse]),
               child: seal,
               builder: (c, child) {
                 final v = Curves.easeOutBack.transform(_a.value.clamp(0, 1).toDouble());
                 if (calm) return Opacity(opacity: _a.value, child: child);
-                // pressed down from above: big and faint, then down onto the bar
-                return Opacity(opacity: (_a.value * 2).clamp(0, 1).toDouble(), child: Transform.scale(scale: 1.45 - .45 * v, child: child));
+                // pressed down from above: big and faint, then down onto the bar; a landing word swells it once
+                final sw = _pulse.isAnimating ? math.sin(math.pi * _pulse.value) : 0.0;
+                return Opacity(
+                  opacity: (_a.value * 2).clamp(0, 1).toDouble(),
+                  child: Transform.scale(scale: (1.45 - .45 * v) * (1 + .14 * sw), child: child),
+                );
               },
             ),
           ),
@@ -632,4 +710,17 @@ void startTasks(BuildContext context) {
   for (final f in app.startHooks) {
     f(context);
   }
+}
+
+/// hidden (state kept) while the gate's rite plays
+class _Gated extends StatelessWidget {
+  final Widget child;
+  const _Gated({required this.child});
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+    valueListenable: sky.gating,
+    child: child,
+    builder: (c, g, child) =>
+        Visibility(visible: !g, maintainState: true, maintainAnimation: true, maintainSize: true, child: child!),
+  );
 }

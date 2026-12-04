@@ -17,12 +17,8 @@ class SpeakingCopy {
   String _t(String id, String en, String th, String vi) => spkText(lang, id, en, th, vi);
 
   // ---- Speaking Hub & Shadowing (HSK vs BCT separated) ----
-  String get freeSection => _t(
-    'LATIHAN BEBAS OFFLINE',
-    'OFFLINE FREE PRACTICE',
-    'ฝึกพูดอิสระแบบออฟไลน์',
-    'LUYỆN NÓI TỰ DO NGOẠI TUYẾN',
-  );
+  String get freeSection =>
+      _t('Latihan bebas offline', 'Offline free practice', 'ฝึกพูดอิสระแบบออฟไลน์', 'Luyện nói tự do ngoại tuyến');
 
   String get shadowHskTitle => _t('Shadowing Kalimat HSK', 'HSK Sentence Shadowing', 'ฝึกพูดตามประโยค HSK', 'Đọc đuổi theo câu HSK');
   String get shadowHskSub => _t(
@@ -70,10 +66,22 @@ class SpeakingCopy {
   String get dailyPick => _t('Pilih topik percakapan', 'Pick a conversation topic', 'เลือกหัวข้อสนทนา', 'Chọn chủ đề hội thoại');
   String dailyCount(int n) => _t('$n topik · 4 babak · varian acak', '$n topics · 4 turns · random variants', '$n หัวข้อ · 4 รอบ · สุ่มรายละเอียด', '$n chủ đề · 4 lượt · biến thể ngẫu nhiên');
   String get dailyNextTopic => _t('Topik Berikutnya', 'Next Topic', 'หัวข้อถัดไป', 'Chủ đề tiếp theo');
-  String get dailyReplay => _t('Ulangi (Varian Baru)', 'Try Again (New Variant)', 'ฝึกอีกครั้ง (สุ่มรายละเอียดใหม่)', 'Luyện lại (Biến thể mới)');
-  String get dailyResultTitle => _t('Ringkasan Pelatih AI Lokal', 'Local AI Coach Summary', 'สรุปจากโค้ช AI ออฟไลน์', 'Tổng kết từ AI nội bộ');
-  String get dailyModels => _t('KALIMAT CONTOH NATURAL', 'NATURAL MODEL REPLIES', 'ประโยคตัวอย่างที่เป็นธรรมชาติ', 'CÂU TRẢ LỜI MẪU TỰ NHIÊN');
-  String dailyTurnBadge(int cur, int total) => _t('Babak $cur/$total', 'Turn $cur/$total', 'รอบ $cur/$total', 'Lượt $cur/$total');
+  String get dailyReplay => _t(
+    'Ulangi (Varian Baru)',
+    'Try Again (New Variant)',
+    'ฝึกอีกครั้ง (สุ่มรายละเอียดใหม่)',
+    'Luyện lại (Biến thể mới)',
+  );
+  String get dailyResultTitle =>
+      _t('Ringkasan Pelatih AI Lokal', 'Local AI Coach Summary', 'สรุปจากโค้ช AI ออฟไลน์', 'Tổng kết từ AI nội bộ');
+  String get dailyModels => _t(
+    'Kalimat contoh natural',
+    'Natural model replies',
+    'ประโยคตัวอย่างที่เป็นธรรมชาติ',
+    'Câu trả lời mẫu tự nhiên',
+  );
+  String dailyTurnBadge(int cur, int total) =>
+      _t('Babak $cur/$total', 'Turn $cur/$total', 'รอบ $cur/$total', 'Lượt $cur/$total');
   String get dailyGood => _t('Lancar & Tepat', 'Natural & On-Point', 'คล่องแคล่วและตรงประเด็น', 'Tự nhiên & đúng ý');
   String get dailyFair => _t('Cukup Dipahami', 'Understood Well', 'สื่อสารเข้าใจได้', 'Hiểu được ý chính');
   String get dailyKeepGoing => _t('Perlu Latihan Lagi', 'Keep Practicing', 'ฝึกเพิ่มเติมอีกนิด', 'Cần luyện thêm');
@@ -101,10 +109,21 @@ class SpeakingCopy {
   String get advTrend14 => _t('Tren 14 Hari Terakhir', '14-Day Activity & Accuracy', 'แนวโน้ม 14 วันล่าสุด', 'Xu hướng 14 ngày qua');
   String get advAcc14 => _t('Akurasi 14h', '14d accuracy', 'ความแม่นยำ 14 วัน', 'Độ chính xác 14 ngày');
   String get advSpeed => _t('Kecepatan median', 'Median speed', 'ความเร็วเฉลี่ย', 'Tốc độ trung vị');
-  String get advMemory => _t('Daya Ingat FSRS & Proyeksi 7 Hari', 'FSRS Memory & 7-Day Forecast', 'ความจำ FSRS และคาดการณ์ 7 วัน', 'Trí nhớ FSRS & Dự báo 7 ngày');
-  String get advStability => _t('STABILITAS MEMORI', 'MEMORY STABILITY', 'ความเสถียรของความจำ', 'ĐỘ BỀN TRÍ NHỚ');
-  String get advForecast => _t('BEBAN ULANG 7 HARI KE DEPAN', 'NEXT 7 DAYS REVIEW LOAD', 'ปริมาณทบทวน 7 วันข้างหน้า', 'LỊCH ÔN TẬP 7 NGÀY TỚI');
-  String get advCrossMode => _t('Peta Penguasaan Lintas Mode', 'Cross-Mode Mastery', 'ความก้าวหน้าทุกโหมด', 'Tổng quan tiến độ các chế độ');
+  String get advMemory => _t(
+    'Daya Ingat FSRS & Proyeksi 7 Hari',
+    'FSRS Memory & 7-Day Forecast',
+    'ความจำ FSRS และคาดการณ์ 7 วัน',
+    'Trí nhớ FSRS & Dự báo 7 ngày',
+  );
+  String get advStability => _t('Stabilitas memori', 'Memory stability', 'ความเสถียรของความจำ', 'Độ bền trí nhớ');
+  String get advForecast => _t(
+    'Beban ulang 7 hari ke depan',
+    'Next 7 days review load',
+    'ปริมาณทบทวน 7 วันข้างหน้า',
+    'Lịch ôn tập 7 ngày tới',
+  );
+  String get advCrossMode =>
+      _t('Peta Penguasaan Lintas Mode', 'Cross-Mode Mastery', 'ความก้าวหน้าทุกโหมด', 'Tổng quan tiến độ các chế độ');
   String get advGrammar => _t('Tata Bahasa', 'Grammar', 'ไวยากรณ์', 'Ngữ pháp');
   String get advBctWords => _t('Kosakata BCT', 'BCT Vocab', 'คำศัพท์ BCT', 'Từ vựng BCT');
   String get advHskk => _t('Latihan HSKK', 'HSKK Practice', 'ฝึกพูด HSKK', 'Luyện nói HSKK');

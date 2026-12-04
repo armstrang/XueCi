@@ -1,0 +1,216 @@
+/// v14 motion: everything that can be touched moves on springs (SwiftUI-style: response = period in seconds,
+/// damping = ratio). A spring has a position and a velocity, so it can be stopped, reversed and handed the finger's
+/// speed at any moment. Light motion (the phone's "remove animations" or low effects) turns every spring into a
+/// critically damped .24 s one: no bounce, no inherited speed.
+library;
+
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/physics.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
+
+import '../app/app.dart';
+
+class Spr {
+  final double response, damping;
+  const Spr(this.response, this.damping);
+
+  /// press in (scale .955)
+  static const pin = Spr(.15, 1);
+
+  /// press out, a small bounce
+  static const pout = Spr(.36, .5);
+
+  /// a question leaves, feedback comes down
+  static const snap = Spr(.32, .92);
+
+  /// tab change, summary comes in
+  static const glide = Spr(.38, .86);
+
+  /// a new question, a card coming back, the painting let go, a word peek
+  static const bounce = Spr(.42, .68);
+
+  /// segment lenses
+  static const lens = Spr(.34, .72);
+
+  /// sheets and feedback cards rising
+  static const sheet = Spr(.44, .82);
+
+  /// a page growing out of its button
+  static const zoom = Spr(.5, .86);
+
+  /// a page shrinking back into its button, a sheet going down
+  static const close = Spr(.42, .9);
+
+  /// a calm, critically damped move
+  static const soft = Spr(.5, 1);
+
+  /// the HSK ↔ BCT world change (≈1 s)
+  static const world = Spr(.92, .96);
+
+  /// a card flipping in 3D
+  static const flip = Spr(.55, .72);
+
+  /// light motion
+  static const calm = Spr(.24, 1);
+
+  SpringDescription get desc => SpringDescription.withDampingRatio(
+    mass: 1,
+    stiffness: math.pow(2 * math.pi / response, 2).toDouble(),
+    ratio: damping,
+  );
+}
+
+/// light motion: the phone asks for no animations, or the low-effects setting is on
+bool calmOf(BuildContext c) => (MediaQuery.maybeDisableAnimationsOf(c) ?? false) || app.fx == 'low';
+
+/// Runs [c] (an unbounded controller) to [to] on spring [s], starting with velocity [v] (value units per second).
+/// Calm: the critically damped .24 s spring without the inherited velocity.
+TickerFuture springTo(AnimationController c, double to, Spr s, {double v = 0, bool calm = false, double eps = .001}) {
+  final sp = calm ? Spr.calm : s;
+  final sim = SpringSimulation(
+    sp.desc,
+    c.value,
+    to,
+    calm ? 0 : v,
+    tolerance: Tolerance(distance: eps, velocity: eps * 20),
+  );
+  return c.animateWith(sim);
+}
+
+/// rubber band past an edge: the further you pull, the less it moves (iOS feel)
+double rubber(double over, double dim, {double k = .55}) {
+  if (over == 0) return 0;
+  final s = over.sign, x = over.abs();
+  return s * (1 - 1 / (x * k / dim + 1)) * dim;
+}
+
+/// a smoothstep between [a] and [b]
+double ss(double a, double b, double x) {
+  final t = ((x - a) / (b - a)).clamp(0.0, 1.0);
+  return t * t * (3 - 2 * t);
+}
+
+double lerpD(double a, double b, double t) => a + (b - a) * t;
+
+/// A spring-driven value that is not tied to a widget's life: the sky's mode, the world, a pull. Listeners read
+/// [value]; [to] springs it, [jump] sets it. One ticker, alive only while it moves.
+class SpringValue extends ChangeNotifier implements ValueListenable<double> {
+  double _x;
+  double _v = 0;
+  Simulation? _sim;
+  Ticker? _ticker;
+  Duration _t0 = Duration.zero;
+  VoidCallback? _done;
+  double _target = 0;
+  SpringValue(this._x);
+
+  double get target => _sim == null ? _x : _target;
+
+  @override
+  double get value => _x;
+  double get velocity => _v;
+  bool get moving => _sim != null;
+
+  void jump(double x) {
+    _stop();
+    _x = x;
+    _v = 0;
+    notifyListeners();
+  }
+
+  void to(double target, Spr s, {double? v, bool calm = false, VoidCallback? done, double eps = .001}) {
+    final sp = calm ? Spr.calm : s;
+    _sim = SpringSimulation(
+      sp.desc,
+      _x,
+      target,
+      calm ? 0 : (v ?? _v),
+      tolerance: Tolerance(distance: eps, velocity: eps * 20),
+    );
+    _done = done;
+    _target = target;
+    _ticker ??= Ticker(_tick, debugLabel: 'SpringValue');
+    if (!_ticker!.isActive) {
+      _t0 = Duration.zero;
+      _ticker!.start();
+    } else {
+      // restart the clock for the new simulation
+      _ticker!.stop();
+      _t0 = Duration.zero;
+      _ticker!.start();
+    }
+  }
+
+  void _tick(Duration el) {
+    final sim = _sim;
+    if (sim == null) return;
+    final t = (el - _t0).inMicroseconds / 1e6;
+    _x = sim.x(t);
+    _v = sim.dx(t);
+    if (sim.isDone(t)) {
+      _x = _target;
+      _v = 0;
+      final d = _done;
+      _stop();
+      notifyListeners();
+      d?.call();
+      return;
+    }
+    notifyListeners();
+  }
+
+  void _stop() {
+    _sim = null;
+    _done = null;
+    _ticker?.stop();
+  }
+
+  @override
+  void dispose() {
+    _ticker?.dispose();
+    super.dispose();
+  }
+}
+
+/// A velocity tracker for pointer moves: the last 100 ms (like the prototype's tracker()).
+class VTrack {
+  final _pts = <(double, double, int)>[];
+  void reset() => _pts.clear();
+  void add(Offset p, Duration t) {
+    final us = t.inMicroseconds;
+    _pts.add((p.dx, p.dy, us));
+    while (_pts.length > 2 && us - _pts.first.$3 > 100000) {
+      _pts.removeAt(0);
+    }
+  }
+
+  Offset get v {
+    if (_pts.length < 2) return Offset.zero;
+    final a = _pts.first, b = _pts.last;
+    final dt = math.max(.008, (b.$3 - a.$3) / 1e6);
+    return Offset((b.$1 - a.$1) / dt, (b.$2 - a.$2) / dt);
+  }
+}
+
+/// Pressed buttons note where they are, so a page can grow out of the one that opened it.
+class TapOrigin {
+  static Rect? rect;
+  static int at = 0;
+  static void note(Rect r) {
+    rect = r;
+    at = DateTime.now().millisecondsSinceEpoch;
+  }
+
+  /// the rect of a press in the last moment (a tap that led to a new screen)
+  static Rect? fresh() => rect != null && DateTime.now().millisecondsSinceEpoch - at < 1200 ? rect : null;
+
+  /// the press that led to this change of screen, used once (a later change of screen never grows out of it)
+  static Rect? take() {
+    final r = fresh();
+    rect = null;
+    return r;
+  }
+}

@@ -64,6 +64,9 @@ class Run {
   bool quick = false; // today's practice, the two-minute version
   final List<bool> recent = []; // answers in this run, for the easy word after a run of misses
   int eased = 0, easedAt = -9;
+  // v14 · hidup: how long the round took and how the last round of the same kind went (for the result screen)
+  final int t0 = nowMs();
+  int? t1, prevPct;
   Run(this.mode, this.items, {this.exam = false, required this.lv, this.after, this.mock});
   Item? get cur => i < items.length ? items[i] : null;
 }
@@ -113,7 +116,7 @@ class Runner {
       after = pending!.after;
       pending = null;
     } else if (mode == 'card') {
-      items = [for (final d in lm.cardDeck(a.pool(), roundC)) Item.card(d)];
+      items = [for (final d in lm.cardDeck(a.runPool(), a.cN)) Item.card(d)];
     } else if (mode == 'session') {
       items = lm.session(a.sessionExtra);
       if (a.sessionQuick) items = quickOf(items);
@@ -122,7 +125,7 @@ class Runner {
       mock = MockRun(a.mockBook.isEmpty ? lm.mockExam(lv, short: a.mockShort) : lm.bctExam(a.mockBook, short: a.mockShort, only: a.mockSec));
       items = mock.m.items;
     } else {
-      items = lm.quizRound(a.pool(), roundQ, a.qType);
+      items = lm.quizRound(a.runPool(), a.qN, a.qType);
     }
     return run = Run(mode, items, exam: exam, lv: lv, after: after, mock: mock)..quick = mode == 'session' && a.sessionQuick;
   }
@@ -152,13 +155,22 @@ class Runner {
     final last = r.recent.sublist(math.max(0, n - 8));
     if (last.where((x) => x).length / last.length >= .7) return;
     final skip = {for (final it in r.items) it.d.id};
-    final d = lm.easyWord(r.mode == 'session' ? lm.data : a.pool(), skip);
+    final d = lm.easyWord(r.mode == 'session' ? lm.data : a.runPool(), skip);
     if (d == null) return;
     final q = r.mode == 'quiz' && qTypes.contains(a.qType) ? a.qType : 'm';
     final easeItem = r.mode == 'card' ? Item.card(d) : Item.q(d, q);
     r.items.insert(math.min(r.items.length, r.i + 1), easeItem);
     r.eased++;
     r.easedAt = r.i;
+  }
+
+  /// the missed words of the round just finished, again at once (cards stay cards, questions keep the quiz type)
+  void redoMissed(Run r) {
+    final w = r.wrong.values.toList();
+    if (w.isEmpty) return;
+    pending = Pending(r.mode, [for (final d in lm.spread(w)) r.mode == 'card' ? Item.card(d) : Item.q(d, a.qType)]);
+    reset();
+    a.changed();
   }
 
   /// the run of the screen, made when needed; the item to show next (null = the summary)
@@ -566,6 +578,17 @@ class Runner {
     r.timer?.cancel();
     if (r.closed) return;
     r.closed = true;
+    r.t1 = nowMs();
+    // the last round's score of the same kind, then this one in its place (xc_note.rq)
+    if (!r.exam && r.tot > 0) {
+      final kind = r.quick ? 'quick' : r.mode;
+      final rq = a.note['rq'] is Map ? Map<String, dynamic>.from(a.note['rq'] as Map) : <String, dynamic>{};
+      final prev = rq[kind];
+      r.prevPct = prev is num ? prev.toInt() : null;
+      rq[kind] = (r.ok * 100 / r.tot).round();
+      a.note['rq'] = rq;
+      a.saveNote();
+    }
     lm.updWeak();
     r.notes = sumNotes();
     if (!r.exam && r.tot > 0) a.playSfx('done');

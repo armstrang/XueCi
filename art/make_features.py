@@ -68,7 +68,7 @@ def page(lang):
     shots = ROOT / 'store/shots' / lang
     icon = data_url(ROOT / 'art/play-icon-512.png', 360, 'PNG')
     faces = ''.join([
-        font('J', 'pjs-500.ttf', 500), font('J', 'pjs-700.ttf', 700), font('J', 'pjs-800.ttf', 800),
+        font('J', 'hg-500.ttf', 500), font('J', 'hg-700.ttf', 700), font('J', 'hg-800.ttf', 800),
         font('S', 'serif-sc-900.ttf', 900),
     ])
     cells = []

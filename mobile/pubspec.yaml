@@ -27,19 +27,21 @@ flutter:
     - assets/i18n/
     - assets/legal/
   fonts:
-    - family: Jakarta
+    - family: Hanken
       fonts:
-        - asset: assets/fonts/pjs-400.ttf
+        - asset: assets/fonts/hg-300.ttf
+          weight: 300
+        - asset: assets/fonts/hg-400.ttf
           weight: 400
-        - asset: assets/fonts/pjs-500.ttf
+        - asset: assets/fonts/hg-500.ttf
           weight: 500
-        - asset: assets/fonts/pjs-600.ttf
+        - asset: assets/fonts/hg-600.ttf
           weight: 600
-        - asset: assets/fonts/pjs-700.ttf
+        - asset: assets/fonts/hg-700.ttf
           weight: 700
-        - asset: assets/fonts/pjs-800.ttf
+        - asset: assets/fonts/hg-800.ttf
           weight: 800
-        - asset: assets/fonts/pjs-italic-500.ttf
+        - asset: assets/fonts/hg-italic-500.ttf
           weight: 500
           style: italic
     - family: NotoSansThai
@@ -62,3 +64,11 @@ flutter:
           weight: 700
         - asset: assets/fonts/serif-sc-900.ttf
           weight: 900
+    # v14: the brush for realm names and seals (Ma Shan Zheng, a subset), the serif for greetings and titles
+    - family: Brush
+      fonts:
+        - asset: assets/fonts/brush.ttf
+    - family: News
+      fonts:
+        - asset: assets/fonts/news-500.ttf
+          weight: 500

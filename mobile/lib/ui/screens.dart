@@ -23,6 +23,7 @@ import 'run_view.dart';
 import 'share.dart';
 import 'soul.dart';
 import 'tests.dart';
+import 'widget_sky.dart';
 
 class StatsScreenHost extends StatelessWidget {
   const StatsScreenHost({super.key});
@@ -77,6 +78,8 @@ void wireSheets() {
     Native.I.takeWord().then((w) {
       if (w != null && w.isNotEmpty) app.openWidgetWord(w);
     });
+    // v14: the realm widget's skies, painted by the app once per version of the painting (after the opening)
+    if (Native.I.isAndroid) Timer(const Duration(seconds: 4), () => writeWidgetSkies());
     // v1.4: List, Cards and Quiz left the tab bar for the HSK tab (said once, to learners who knew the old bar)
     if (app.note['nav14'] == null) {
       app.note['nav14'] = 1;

@@ -14,6 +14,9 @@ import '../data/words.dart';
 import '../i18n/l10.dart';
 import 'glass.dart';
 import 'icons.dart';
+import 'kit.dart';
+import 'motion.dart' show calmOf;
+import 'stage.dart' show NoPager;
 import 'theme.dart';
 import 'widgets.dart';
 import 'word_ui.dart';
@@ -30,7 +33,19 @@ class Capsule extends StatelessWidget {
 
   /// at the right end of the pill row (a run's count)
   final Widget? pillTrail;
-  const Capsule({super.key, required this.title, this.pickers = false, this.trailing = const [], this.onBack, this.lead = const [], this.pillTrail});
+
+  /// v14: a short line under the title (what this page is)
+  final String? sub;
+  const Capsule({
+    super.key,
+    required this.title,
+    this.sub,
+    this.pickers = false,
+    this.trailing = const [],
+    this.onBack,
+    this.lead = const [],
+    this.pillTrail,
+  });
 
   /// where the picker menus drop from (under the pill row)
   static double menuTop(BuildContext c) => MediaQuery.paddingOf(c).top + 10 + 48 + 4 + 8 + 44 + 8;
@@ -47,77 +62,101 @@ class Capsule extends StatelessWidget {
         HeadPill(
           label: '${t.pickLv}: HSK ${app.level}',
           onTap: () => openLevelMenu(context),
-          child: Text('HSK ${app.level}', style: F.s(15, w: FontWeight.w800, c: p.dark ? Color.lerp(th.acc, Colors.white, .45)! : th.acc)),
+          child: Text(
+            'HSK ${app.level}',
+            style: F.s(15, w: FontWeight.w700, c: th.acc),
+          ),
         ),
         HeadPill(
           label: '${t.pickU}: ${u != 0 ? '${t.unit} $u' : t.allU}',
           onTap: () => openUnitMenu(context),
           // beside the quiz type there is less room: the unit's number alone
           child: Text(
-            u != 0 ? (lead.isNotEmpty ? u.toString().padLeft(2, '0') : '${t.unit} ${u.toString().padLeft(2, '0')}') : t.allShort,
+            u != 0
+                ? (lead.isNotEmpty ? u.toString().padLeft(2, '0') : '${t.unit} ${u.toString().padLeft(2, '0')}')
+                : t.allShort,
             style: F.s(15, w: FontWeight.w700, c: p.fg),
           ),
         ),
       ],
     ];
-    // iOS: a back chevron and a large title; the pickers as glass pills under it
-    return Compact(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SizedBox(
-            height: 48,
-            child: Row(
-              children: [
-                Press(
-                  onTap: onBack ?? () => backFrom(context),
-                  scale: .9,
-                  label: t.back,
-                  child: SizedBox(width: 40, height: 48, child: Align(alignment: Alignment.centerLeft, child: Icon2(I.back, size: 26, color: p.fg, width: 2.5))),
-                ),
-                Expanded(
-                  child: Semantics(
-                    header: true,
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(title, maxLines: 1, style: F.s(31, w: FontWeight.w800, c: p.fg, ls: -.9, h: 1.1)),
-                    ),
-                  ),
-                ),
-                if (trailing.isNotEmpty)
-                  Glass(
-                    radius: 999,
-                    frost: true,
-                    padding: const EdgeInsets.symmetric(horizontal: 2),
-                    child: Row(mainAxisSize: MainAxisSize.min, children: trailing),
-                  ),
-              ],
-            ),
-          ),
-          if (pills.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
+    // v14 (prototype): a round mist back button, the Newsreader title with its line, trailing buttons in one
+    // frosted capsule; the pickers as glass pills under it. Written on the painting
+    final pk = p.skyInk();
+    return SkyZone(
+      child: Compact(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
               child: Row(
                 children: [
+                  RoundBtn(icon: I.back, onTap: onBack ?? () => backFrom(context), label: t.back),
+                  const SizedBox(width: 12),
                   Expanded(
-                    child: SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      clipBehavior: pillTrail == null ? Clip.none : Clip.hardEdge,
-                      // room for the pills' shadows inside the clip
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Row(
-                        children: [
-                          for (var i = 0; i < pills.length; i++) ...[if (i > 0) const SizedBox(width: 8), pills[i]],
-                        ],
+                    child: Semantics(
+                      header: true,
+                      child: FoldTitle(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: Text(
+                                title,
+                                maxLines: 1,
+                                style: F.s(24, family: F.news, w: FontWeight.w500, c: pk.fg, ls: -.2, h: 1.15),
+                              ),
+                            ),
+                            if (sub != null)
+                              Text(
+                                sub!,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: F.s(12.5, c: pk.soft),
+                              ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                  ?pillTrail,
+                  if (trailing.isNotEmpty)
+                    Glass(
+                      radius: 999,
+                      frost: true,
+                      padding: const EdgeInsets.symmetric(horizontal: 2),
+                      child: Row(mainAxisSize: MainAxisSize.min, children: trailing),
+                    ),
                 ],
               ),
             ),
-        ],
+            if (pills.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        clipBehavior: pillTrail == null ? Clip.none : Clip.hardEdge,
+                        // room for the pills' shadows inside the clip
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        child: Row(
+                          children: [
+                            for (var i = 0; i < pills.length; i++) ...[if (i > 0) const SizedBox(width: 8), pills[i]],
+                          ],
+                        ),
+                      ),
+                    ),
+                    ?pillTrail,
+                  ],
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -208,7 +247,10 @@ Future<T?> openMenu<T>(BuildContext context, Widget Function(BuildContext) body,
             padding: EdgeInsets.fromLTRB(leftPad, top, 16, 16),
             child: ConstrainedBox(
               constraints: BoxConstraints(maxWidth: width, maxHeight: MediaQuery.sizeOf(c).height - top - 24),
-              child: Material(type: MaterialType.transparency, child: _MenuBox(child: Builder(builder: body))),
+              child: Material(
+                type: MaterialType.transparency,
+                child: _MenuBox(child: Builder(builder: body)),
+              ),
             ),
           ),
         ),
@@ -218,7 +260,10 @@ Future<T?> openMenu<T>(BuildContext context, Widget Function(BuildContext) body,
       opacity: a,
       child: ScaleTransition(
         alignment: Alignment.topLeft,
-        scale: Tween(begin: .9, end: 1.0).animate(CurvedAnimation(parent: a, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic)),
+        scale: Tween(
+          begin: .9,
+          end: 1.0,
+        ).animate(CurvedAnimation(parent: a, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic)),
         child: child,
       ),
     ),
@@ -237,7 +282,10 @@ class _MenuBox extends StatelessWidget {
       borderRadius: r,
       radius: 22,
       padding: const EdgeInsets.all(6),
-      shadow: th.low ? const [] : (sh(const [BoxShadow(color: Color.fromRGBO(22, 26, 34, .28), offset: Offset(0, 18), blurRadius: 50)]) ?? const []),
+      shadow: th.low
+          ? const []
+          : (sh(const [BoxShadow(color: Color.fromRGBO(22, 26, 34, .28), offset: Offset(0, 18), blurRadius: 50)]) ??
+                const []),
       child: child,
     );
   }
@@ -254,10 +302,15 @@ class MiniBar extends StatelessWidget {
     return SizedBox(
       width: width,
       height: 6,
-      child: StackBar([
-        for (var k = maxL; k >= 0; k--)
-          if (s.lv[k] > 0) (s.lv[k] / s.n, levelColor(p, k)),
-      ], height: 6, gap: 0, track: p.sNone),
+      child: StackBar(
+        [
+          for (var k = maxL; k >= 0; k--)
+            if (s.lv[k] > 0) (s.lv[k] / s.n, levelColor(p, k)),
+        ],
+        height: 6,
+        gap: 0,
+        track: p.sNone,
+      ),
     );
   }
 }
@@ -302,7 +355,10 @@ void openLevelMenu(BuildContext context) {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('HSK $l', style: F.s(14.5, w: FontWeight.w700, c: p.fg)),
+                              Text(
+                                'HSK $l',
+                                style: F.s(14.5, w: FontWeight.w700, c: p.fg),
+                              ),
                               Text(t.words(app.fmt(s.n)), style: F.s(11.5, c: p.soft)),
                             ],
                           ),
@@ -311,7 +367,11 @@ void openLevelMenu(BuildContext context) {
                         const SizedBox(width: 10),
                         SizedBox(
                           width: 44,
-                          child: Text(app.pctTxt(s.p), textAlign: TextAlign.right, style: F.s(12.5, w: FontWeight.w700, c: p.fg, feat: F.tab)),
+                          child: Text(
+                            app.pctTxt(s.p),
+                            textAlign: TextAlign.right,
+                            style: F.s(12.5, w: FontWeight.w700, c: p.fg, feat: F.tab),
+                          ),
                         ),
                       ],
                     ),
@@ -331,7 +391,12 @@ void openLevelMenu(BuildContext context) {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               child: Row(
                 children: [
-                  Expanded(child: Text(t.fullStats, style: F.s(14, w: FontWeight.w700, c: Th.of(c).acc))),
+                  Expanded(
+                    child: Text(
+                      t.fullStats,
+                      style: F.s(14, w: FontWeight.w700, c: Th.of(c).acc),
+                    ),
+                  ),
                   Icon2(I.chevRight, size: 14, color: Th.of(c).acc),
                 ],
               ),
@@ -375,10 +440,16 @@ void openUnitMenu(BuildContext context) {
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
-                child: Text(all ? t.allU : '${t.uS}${u.toString().padLeft(2, '0')}', maxLines: 1, style: F.s(14, w: FontWeight.w800, c: p.fg)),
+                child: Text(
+                  all ? t.allU : '${t.uS}${u.toString().padLeft(2, '0')}',
+                  maxLines: 1,
+                  style: F.s(14, w: FontWeight.w800, c: p.fg),
+                ),
               ),
               Text(
-                all ? '${t.words(app.fmt(s.n))} · ${app.pctTxt(s.p)} · ${plainText(t.matureOf(app.fmt(s.mature), app.fmt(s.n)))}' : app.pctTxt(s.p),
+                all
+                    ? '${t.words(app.fmt(s.n))} · ${app.pctTxt(s.p)} · ${plainText(t.matureOf(app.fmt(s.mature), app.fmt(s.n)))}'
+                    : app.pctTxt(s.p),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: F.s(11, c: p.soft),
@@ -423,6 +494,50 @@ class ListScreen extends StatefulWidget {
 class _ListScreenState extends State<ListScreen> {
   final _q = TextEditingController(text: app.q);
   final _scroll = ScrollController();
+  final _heads = <int, GlobalKey>{};
+  final _inView = ValueNotifier<int?>(null);
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_whichUnit);
+  }
+
+  /// where each unit's divider sits in the list (scroll offset at which it reaches the floating title), noted while
+  /// it is on screen: the list drops rows that scrolled far away, so their positions are kept here
+  final _at = <int, double>{};
+  String _atFor = '';
+
+  /// the unit whose divider has passed under the floating title (the one before the first divider still below it)
+  void _whichUnit() {
+    if (!mounted) return;
+    if (app.unit != 0 || app.q.isNotEmpty || !_scroll.hasClients) {
+      _inView.value = null;
+      return;
+    }
+    final sig = '${app.level}|${app.weak}|${app.vocab.levels.length}';
+    if (sig != _atFor) {
+      _atFor = sig;
+      _at.clear();
+    }
+    final top = MediaQuery.paddingOf(context).top + 64;
+    final off = _scroll.offset;
+    for (final e in _heads.entries) {
+      final b = e.value.currentContext?.findRenderObject() as RenderBox?;
+      if (b == null || !b.attached || !b.hasSize) continue;
+      _at[e.key] = off + b.localToGlobal(Offset.zero).dy - top;
+    }
+    int? above, below;
+    for (final e in _at.entries) {
+      if (e.value <= off) {
+        if (above == null || e.key > above) above = e.key;
+      } else if (below == null || e.key < below) {
+        below = e.key;
+      }
+    }
+    _inView.value = above ?? (below != null && below > 1 ? below - 1 : null);
+  }
+
   Timer? _debounce;
   int _top = app.scrollTop;
 
@@ -431,6 +546,7 @@ class _ListScreenState extends State<ListScreen> {
     _debounce?.cancel();
     _q.dispose();
     _scroll.dispose();
+    _inView.dispose();
     super.dispose();
   }
 
@@ -459,13 +575,20 @@ class _ListScreenState extends State<ListScreen> {
     final p = th.p;
     final t = app.t;
     if (_debounce == null && _q.text != app.q) {
-      _q.value = TextEditingValue(text: app.q, selection: TextSelection.collapsed(offset: app.q.length));
+      _q.value = TextEditingValue(
+        text: app.q,
+        selection: TextSelection.collapsed(offset: app.q.length),
+      );
     }
     if (_top != app.scrollTop) {
       _top = app.scrollTop;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (_scroll.hasClients) _scroll.animateTo(0, duration: motion(context, 300), curve: Curves.easeOut);
       });
+    }
+    // a search or one unit: the title says only the screen's name again
+    if (_inView.value != null && (app.unit != 0 || app.q.isNotEmpty)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _whichUnit());
     }
     final q = app.q.trim().toLowerCase();
     final qp = _latinOnly.hasMatch(app.q) ? plain(app.q) : '';
@@ -480,165 +603,313 @@ class _ListScreenState extends State<ListScreen> {
         ? t.results(app.fmt(total), app.q)
         : '${u != 0 ? 'No. ${(u - 1) * 50 + 1}–${(u * 50).clamp(0, app.by(L).length)} · ' : ''}${t.words(app.fmt(total))}';
     final bottom = MediaQuery.paddingOf(context).bottom + 90;
-    return Stack(children: [CustomScrollView(
-      controller: _scroll,
-      slivers: [
-        SliverToBoxAdapter(child: SizedBox(height: MediaQuery.paddingOf(context).top + 10)),
-        SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          sliver: SliverToBoxAdapter(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Capsule(title: t.list, pickers: true),
-                const SizedBox(height: 4),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  crossAxisAlignment: WrapCrossAlignment.center,
+    return Stack(
+      children: [
+        CustomScrollView(
+          controller: _scroll,
+          slivers: [
+            SliverToBoxAdapter(child: SizedBox(height: MediaQuery.paddingOf(context).top + 10)),
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              sliver: SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    ConstrainedBox(
-                      constraints: BoxConstraints(
-                        minHeight: 42,
-                        maxWidth: MediaQuery.sizeOf(context).width > 520 ? 320 : double.infinity,
-                      ),
-                      child: Glass(
-                        radius: 999,
-                        child: Row(
-                          children: [
-                            Padding(padding: const EdgeInsets.only(left: 14, right: 6), child: Icon2(I.search, size: 15, color: p.mute)),
-                            Expanded(
-                              child: TextField(
-                                controller: _q,
-                                onChanged: _onSearchChanged,
-                                style: F.s(14, c: p.fg),
-                                textInputAction: TextInputAction.search,
-                                decoration: InputDecoration(
-                                  isDense: true,
-                                  border: InputBorder.none,
-                                  hintText: t.search,
-                                  hintStyle: F.s(14, c: p.mute),
-                                  contentPadding: const EdgeInsets.symmetric(vertical: 11),
-                                ),
-                              ),
-                            ),
-                            if (_q.text.isNotEmpty || app.q.isNotEmpty)
-                              Press(
-                                label: t.close,
-                                onTap: () {
-                                  _debounce?.cancel();
-                                  _debounce = null;
-                                  _q.clear();
-                                  app.q = '';
-                                  app.shown = 60;
-                                  app.changed();
-                                },
-                                child: SizedBox(
-                                  width: 38,
-                                  height: 38,
-                                  child: Center(child: Icon2(I.close, size: 15, color: p.soft)),
-                                ),
-                              )
-                            else
-                              const SizedBox(width: 12),
-                          ],
+                    // v14 · hidup: the level stays one pill; the units are a rail of one-tap chips (no menu), and with
+                    // every unit shown the list carries a divider per unit
+                    Capsule(
+                      title: t.list,
+                      lead: [
+                        HeadPill(
+                          label: '${t.pickLv}: HSK ${app.level}',
+                          onTap: () => openLevelMenu(context),
+                          child: Text(
+                            'HSK ${app.level}',
+                            style: F.s(15, w: FontWeight.w700, c: th.acc),
+                          ),
                         ),
-                      ),
+                      ],
                     ),
-                    _ToggleChip(
-                      on: app.hide,
-                      label: t.hide_,
-                      icon: Icon2(I.eyeOff, size: 14, color: app.hide ? th.acc : p.soft),
-                      onTap: () {
-                        app.hide = !app.hide;
-                        app.changed();
-                      },
+                    if (q.isEmpty) ...[const SizedBox(height: 2), const _UnitRail(), const SizedBox(height: 10)],
+                    const SizedBox(height: 4),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minHeight: 42,
+                            maxWidth: MediaQuery.sizeOf(context).width > 520 ? 320 : double.infinity,
+                          ),
+                          child: Glass(
+                            radius: 999,
+                            child: Row(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(left: 14, right: 6),
+                                  child: Icon2(I.search, size: 15, color: p.mute),
+                                ),
+                                Expanded(
+                                  child: TextField(
+                                    controller: _q,
+                                    onChanged: _onSearchChanged,
+                                    style: F.s(14, c: p.fg),
+                                    textInputAction: TextInputAction.search,
+                                    decoration: InputDecoration(
+                                      isDense: true,
+                                      border: InputBorder.none,
+                                      hintText: t.search,
+                                      hintStyle: F.s(14, c: p.mute),
+                                      contentPadding: const EdgeInsets.symmetric(vertical: 11),
+                                    ),
+                                  ),
+                                ),
+                                if (_q.text.isNotEmpty || app.q.isNotEmpty)
+                                  Press(
+                                    label: t.close,
+                                    onTap: () {
+                                      _debounce?.cancel();
+                                      _debounce = null;
+                                      _q.clear();
+                                      app.q = '';
+                                      app.shown = 60;
+                                      app.changed();
+                                    },
+                                    child: SizedBox(
+                                      width: 38,
+                                      height: 38,
+                                      child: Center(child: Icon2(I.close, size: 15, color: p.soft)),
+                                    ),
+                                  )
+                                else
+                                  const SizedBox(width: 12),
+                              ],
+                            ),
+                          ),
+                        ),
+                        _ToggleChip(
+                          on: app.hide,
+                          label: t.hide_,
+                          icon: Icon2(I.eyeOff, size: 14, color: app.hide ? th.acc : p.soft),
+                          onTap: () {
+                            app.hide = !app.hide;
+                            app.changed();
+                          },
+                        ),
+                        _ToggleChip(
+                          on: app.weak,
+                          label: t.weak,
+                          icon: Dot(p.sYellow),
+                          onTap: () {
+                            app.weak = !app.weak;
+                            app.shown = 60;
+                            app.changed();
+                          },
+                        ),
+                      ],
                     ),
-                    _ToggleChip(
-                      on: app.weak,
-                      label: t.weak,
-                      icon: Dot(p.sYellow),
-                      onTap: () {
-                        app.weak = !app.weak;
-                        app.shown = 60;
-                        app.changed();
-                      },
-                    ),
+                    // with no search the rail and the dividers say it; a search names its results
+                    if (q.isNotEmpty || u != 0)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(0, 10, 4, 6),
+                        child: SkyNote(label, style: F.s(12.5, w: FontWeight.w600)),
+                      )
+                    else
+                      const SizedBox(height: 6),
                   ],
                 ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(4, 12, 4, 8),
-                  child: Text(label, style: F.s(12.5, c: p.soft)),
+              ),
+            ),
+            if (total == 0)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.all(32),
+                  child: Text(
+                    t.empty,
+                    textAlign: TextAlign.center,
+                    style: F.s(14, c: p.soft),
+                  ),
+                ),
+              )
+            else
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                sliver: SliverLayoutBuilder(
+                  builder: (c, sc) {
+                    final cols = sc.crossAxisExtent >= 1100 ? 3 : (sc.crossAxisExtent >= 700 ? 2 : 1);
+                    if (cols == 1) {
+                      // every unit at once: a divider where a unit begins
+                      final rows = <Object>[];
+                      int? last;
+                      for (final d in shown) {
+                        if (q.isEmpty && u == 0 && d.u != last) rows.add(d.u);
+                        last = d.u;
+                        rows.add(d);
+                      }
+                      return SliverList.separated(
+                        itemCount: rows.length,
+                        separatorBuilder: (_, _) => const SizedBox(height: 10),
+                        itemBuilder: (c, i) => switch (rows[i]) {
+                          final Word d => WordCard(d, showLevel: q.isNotEmpty, hide: app.hide),
+                          final int unit => _UnitHead(unit, key: _heads.putIfAbsent(unit, GlobalKey.new)),
+                          _ => const SizedBox.shrink(),
+                        },
+                      );
+                    }
+                    final rows = (shown.length / cols).ceil();
+                    return SliverList.builder(
+                      itemCount: rows,
+                      itemBuilder: (c, r) => Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              for (var k = 0; k < cols; k++) ...[
+                                if (k > 0) const SizedBox(width: 10),
+                                Expanded(
+                                  child: r * cols + k < shown.length
+                                      ? RepaintBoundary(
+                                          child: WordCard(shown[r * cols + k], showLevel: q.isNotEmpty, hide: app.hide),
+                                        )
+                                      : const SizedBox(),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            if (total > app.shown)
+              SliverToBoxAdapter(
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 16),
+                    child: GhostBtn(
+                      t.more((total - app.shown).clamp(0, 60)),
+                      onTap: () {
+                        app.shown += 60;
+                        app.changed();
+                      },
+                    ),
+                  ),
+                ),
+              ),
+            SliverToBoxAdapter(child: _Foot(bottom: bottom)),
+          ],
+        ),
+        // the floating title names the unit in view while every unit shows
+        ValueListenableBuilder<int?>(
+          valueListenable: _inView,
+          builder: (c, iu, _) => FloatTitle(
+            controller: _scroll,
+            title: iu == null ? t.list : '${t.list} · ${t.unit} ${iu.toString().padLeft(2, '0')}',
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// the units of the level as one row of chips: every unit, or one of them, in one tap
+class _UnitRail extends StatelessWidget {
+  const _UnitRail();
+  @override
+  Widget build(BuildContext context) {
+    final th = Th.of(context);
+    final p = th.p;
+    final t = app.t;
+    final L = app.level;
+    final units = app.vocab.units[L] ?? 1;
+    Widget chip(int u) {
+      final on = app.unit == u;
+      final s = app.summary(u == 0 ? app.by(L) : app.unitItems(u));
+      return Padding(
+        padding: const EdgeInsets.only(right: 6),
+        child: Press(
+          onTap: () {
+            if (!on) app.setUnit(u);
+          },
+          scale: .94,
+          selected: on,
+          label: u == 0 ? '${t.allU}, ${app.pctTxt(s.p)}' : '${t.unit} $u, ${app.pctTxt(s.p)}',
+          child: AnimatedContainer(
+            duration: motion(context, 200),
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 40),
+            padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
+            decoration: BoxDecoration(
+              color: on ? th.acc : p.cardC.withValues(alpha: .9),
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: on ? th.acc : p.line),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  u == 0 ? t.allShort : u.toString().padLeft(2, '0'),
+                  style: F.s(13, w: FontWeight.w700, c: on ? onAccOf(th) : p.fg, feat: F.tab, h: 1.1),
+                ),
+                const SizedBox(height: 3),
+                SizedBox(
+                  width: 22,
+                  child: FillBar(
+                    value: s.p / 100,
+                    color: on ? onAccOf(th) : th.acc,
+                    track: on ? onAccOf(th).withValues(alpha: .3) : null,
+                    height: 2.5,
+                  ),
                 ),
               ],
             ),
           ),
         ),
-        if (total == 0)
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.all(32),
-              child: Text(t.empty, textAlign: TextAlign.center, style: F.s(14, c: p.soft)),
-            ),
-          )
-        else
-          SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            sliver: SliverLayoutBuilder(
-              builder: (c, sc) {
-                final cols = sc.crossAxisExtent >= 1100 ? 3 : (sc.crossAxisExtent >= 700 ? 2 : 1);
-                if (cols == 1) {
-                  return SliverList.separated(
-                    itemCount: shown.length,
-                    separatorBuilder: (_, _) => const SizedBox(height: 10),
-                    itemBuilder: (c, i) => WordCard(shown[i], showLevel: q.isNotEmpty, hide: app.hide),
-                  );
-                }
-                final rows = (shown.length / cols).ceil();
-                return SliverList.builder(
-                  itemCount: rows,
-                  itemBuilder: (c, r) => Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: IntrinsicHeight(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          for (var k = 0; k < cols; k++) ...[
-                            if (k > 0) const SizedBox(width: 10),
-                            Expanded(
-                              child: r * cols + k < shown.length
-                                  ? RepaintBoundary(
-                                      child: WordCard(shown[r * cols + k], showLevel: q.isNotEmpty, hide: app.hide),
-                                    )
-                                  : const SizedBox(),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
+      );
+    }
+
+    return NoPager(
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        clipBehavior: Clip.none,
+        child: Row(children: [for (var u = 0; u <= units; u++) chip(u)]),
+      ),
+    );
+  }
+}
+
+/// where a unit begins in a list of every unit: its number, how much of it is learned
+class _UnitHead extends StatelessWidget {
+  final int u;
+  const _UnitHead(this.u, {super.key});
+  @override
+  Widget build(BuildContext context) {
+    final th = Th.of(context);
+    final p = th.p;
+    final t = app.t;
+    final s = app.summary(app.unitItems(u));
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 10, 4, 0),
+      child: Row(
+        children: [
+          Text(
+            '${t.unit} ${u.toString().padLeft(2, '0')}',
+            style: F.s(18, family: F.news, w: FontWeight.w500, c: p.fg),
           ),
-        if (total > app.shown)
-          SliverToBoxAdapter(
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.only(top: 16),
-                child: GhostBtn(
-                  t.more((total - app.shown).clamp(0, 60)),
-                  onTap: () {
-                    app.shown += 60;
-                    app.changed();
-                  },
-                ),
-              ),
-            ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: FillBar(value: s.p / 100, color: th.acc, height: 4),
           ),
-        SliverToBoxAdapter(child: _Foot(bottom: bottom)),
-      ],
-    ), FloatTitle(controller: _scroll, title: t.list)]);
+          const SizedBox(width: 10),
+          Text(
+            app.pctTxt(s.p),
+            style: F.s(12.5, w: FontWeight.w600, c: p.soft, feat: F.tab),
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -666,7 +937,10 @@ class _ToggleChip extends StatelessWidget {
           children: [
             icon,
             const SizedBox(width: 6),
-            Text(label, style: F.s(12.5, w: FontWeight.w700, c: on ? th.acc : th.p.soft)),
+            Text(
+              label,
+              style: F.s(12.5, w: FontWeight.w700, c: on ? th.acc : th.p.soft),
+            ),
           ],
         ),
       ),
@@ -698,7 +972,10 @@ class _Foot extends StatelessWidget {
                   Text.rich(
                     TextSpan(
                       children: [
-                        TextSpan(text: tones[i].$1, style: F.s(14, w: FontWeight.w900, family: F.hz, c: p.t(i + 1))),
+                        TextSpan(
+                          text: tones[i].$1,
+                          style: F.s(14, w: FontWeight.w900, family: F.hz, c: p.t(i + 1)),
+                        ),
                         TextSpan(text: ' ${tones[i].$2} ${i < 4 ? t.tone(i + 1) : t.neutral}'),
                       ],
                     ),
@@ -708,7 +985,11 @@ class _Foot extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          Text(t.foot.replaceAll('{src}', 'hsk30'), textAlign: TextAlign.center, style: F.s(12, c: p.mute, h: 1.45)),
+          Text(
+            t.foot.replaceAll('{src}', 'hsk30'),
+            textAlign: TextAlign.center,
+            style: F.s(12, c: p.mute, h: 1.45),
+          ),
         ],
       ),
     );
@@ -737,7 +1018,14 @@ class WordChips extends StatelessWidget {
               children: [
                 Hz(d, size: 16, weight: FontWeight.w900, family: F.hz),
                 const SizedBox(width: 6),
-                Flexible(child: Text(app.m1(d), maxLines: 1, overflow: TextOverflow.ellipsis, style: F.s(12.5, c: p.fg))),
+                Flexible(
+                  child: Text(
+                    app.m1(d),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: F.s(12.5, c: p.fg),
+                  ),
+                ),
               ],
             ),
           ),
@@ -750,6 +1038,46 @@ String langLabel(String l) => L10.text(app.texts[l]!.name);
 
 /// iOS: once the large title has scrolled away, a small title fades in on a bar at the top (with the back
 /// chevron); avoids Opacity over BackdropFilter by only engaging blur once fully opaque
+/// v14 folding title: the large title folds away as its page scrolls (a little smaller, fading, sinking into the
+/// top edge), while [FloatTitle] brings the small one in. Transform and opacity only, driven by the scroll position
+/// itself (no animation of its own, so it follows the finger exactly). Outside a vertical scroll it stays as it is.
+class FoldTitle extends StatefulWidget {
+  final Widget child;
+  const FoldTitle({super.key, required this.child});
+  @override
+  State<FoldTitle> createState() => _FoldTitleState();
+}
+
+class _FoldTitleState extends State<FoldTitle> {
+  ScrollPosition? _pos;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final s = Scrollable.maybeOf(context);
+    _pos = s != null && s.axisDirection == AxisDirection.down ? s.position : null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pos = _pos;
+    if (pos == null || calmOf(context)) return widget.child;
+    return ListenableBuilder(
+      listenable: pos,
+      child: widget.child,
+      builder: (c, child) {
+        final px = pos.hasPixels ? pos.pixels : 0.0;
+        final k = (px / 64).clamp(0.0, 1.0);
+        if (k <= 0) return child!;
+        return Opacity(
+          opacity: 1 - k * .85,
+          child: Transform.scale(scale: 1 - .1 * k, alignment: Alignment.centerLeft, child: child),
+        );
+      },
+    );
+  }
+}
+
 class FloatTitle extends StatelessWidget {
   final ScrollController controller;
   final String title;
@@ -768,7 +1096,7 @@ class FloatTitle extends StatelessWidget {
           listenable: controller,
           builder: (c, _) {
             final off = controller.hasClients && controller.positions.length == 1 ? controller.offset : 0.0;
-            final k = ((off - 44) / 28).clamp(0.0, 1.0);
+            final k = ((off - 40) / 24).clamp(0.0, 1.0);
             if (k <= 0.01) return const SizedBox.shrink();
             final fg = p.fg.withValues(alpha: k);
             final row = SizedBox(
@@ -781,10 +1109,23 @@ class FloatTitle extends StatelessWidget {
                       onTap: onBack ?? () => backFrom(context),
                       scale: .9,
                       label: app.t.back,
-                      child: SizedBox(width: 52, height: 48, child: Center(child: Icon2(I.back, size: 22, color: fg, width: 2.4))),
+                      child: SizedBox(
+                        width: 52,
+                        height: 48,
+                        child: Center(child: Icon2(I.back, size: 22, color: fg, width: 2.4)),
+                      ),
                     ),
                     Expanded(
-                      child: Text(title, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: F.s(17, w: FontWeight.w800, c: fg)),
+                      child: Transform.translate(
+                        offset: Offset(0, 8 * (1 - k)),
+                        child: Text(
+                          title,
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: F.s(18, family: F.news, w: FontWeight.w500, c: fg),
+                        ),
+                      ),
                     ),
                     const SizedBox(width: 52),
                   ],

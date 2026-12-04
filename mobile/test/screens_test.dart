@@ -17,6 +17,7 @@ import 'package:xueci/data/store.dart';
 import 'package:xueci/engine/fsrs.dart' as fsrs;
 import 'package:xueci/engine/js.dart';
 import 'package:xueci/ui/glass.dart';
+import 'package:xueci/ui/home14.dart' show WorldSwitch;
 import 'package:xueci/ui/backup_sheet.dart';
 import 'package:xueci/ui/bct_study.dart' show StudyPick, bctStudySeed;
 import 'package:xueci/ui/qi.dart' show qiOn, qiT;
@@ -27,13 +28,16 @@ import 'package:xueci/ui/splash.dart';
 import 'package:xueci/ui/talk.dart' show talkScenarioOverride, talkSeed, talkListen;
 import 'package:xueci/ui/tests.dart' show boltV, btJump, gateShow, ptJump;
 import 'package:xueci/ui/run_view.dart' show OptBtn;
+import 'package:xueci/ui/widgets.dart' show MainBtn;
 
 Future<void> loadFonts() async {
   final fams = {
-    'Jakarta': ['pjs-400', 'pjs-500', 'pjs-600', 'pjs-700', 'pjs-800', 'pjs-italic-500'],
+    'Hanken': ['hg-300', 'hg-400', 'hg-500', 'hg-600', 'hg-700', 'hg-800', 'hg-italic-500'],
     'NotoSansThai': ['thai-400', 'thai-600', 'thai-700'],
     'NotoSansSC': ['sans-sc-400', 'sans-sc-700'],
     'NotoSerifSC': ['serif-sc-700', 'serif-sc-900'],
+    'Brush': ['brush'],
+    'News': ['news-500'],
   };
   for (final e in fams.entries) {
     final l = FontLoader(e.key);
@@ -129,7 +133,7 @@ void main() {
     await shot(t, 'home-small-black', size: const Size(360, 680));
   });
 
-  // the opening: the drop of ink and the letters, everything in, the lockup on its way, Home
+  // the opening (v14): 学词 writes itself, the brush adds the dot, the ink flies into the orb, Home
   for (final (th, bct) in [('dark', false), ('light', false), ('dark', true)]) {
     final name = bct ? '$th-bct' : th;
     testWidgets('splash, $name', (t) async {
@@ -141,11 +145,14 @@ void main() {
       splashOn = true;
       await t.pumpWidget(const XueCiApp());
       var at = 0;
-      for (final ms in th == 'dark' ? [300, 1000, 1380, 2000] : [1000, 1380]) {
+      for (final ms in th == 'dark' ? [300, 700, 1000, 1400, 2100] : [700, 1400]) {
         await t.pump(Duration(milliseconds: ms - at));
         at = ms;
-        expect(splashPlaying.value, ms < 1760);
-        expect(find.byType(StudyPick).hitTestable(), ms < 1760 ? findsNothing : findsOneWidget);
+        expect(splashPlaying.value, ms < 1820);
+        expect(
+          find.byWidgetPredicate((w) => w is WorldSwitch || w is StudyPick).hitTestable(),
+          ms < 1820 ? findsNothing : findsOneWidget,
+        );
         await expectLater(find.byType(XueCiApp), matchesGoldenFile('goldens/splash-$name-$ms.png'));
       }
       splashOn = false;
@@ -296,44 +303,72 @@ void runs() {
     await t.runAsync(() async {
       await bootApp({...sample(), 'hsk16_theme': '"dark"'}, lang: 'id');
     });
-    await shot(t, 'bct-study', before: () => app.setStudy('bct'), act: () async {
-      expect(find.text('Jadwal ulang'), findsOneWidget);
-      expect(find.text('Belum ada kata yang dijadwalkan dalam 7 hari.'), findsOneWidget);
-    });
-    await shot(t, 'bct-study-cards', before: () => app.setStudy('bct'), act: () async {
-      await t.tap(find.text('Kartu'));
-      await t.pump(const Duration(milliseconds: 300));
-    });
-    await shot(t, 'bct-study-card-retry', before: () => app.setStudy('bct'), act: () async {
-      await t.tap(find.text(app.t.card));
-      await t.pump(const Duration(milliseconds: 400));
-      expect(find.text(app.t.fcHint), findsOneWidget);
-      expect(find.text('1/12'), findsOneWidget);
-      await t.ensureVisible(find.text(app.t.fcDont));
-      await t.tap(find.text(app.t.fcDont));
-      await t.pump(const Duration(milliseconds: 400));
-      expect(find.text('1/13'), findsOneWidget);
-      expect(find.text(app.t.next), findsOneWidget);
-      expect(find.text(app.t.fcDont), findsNothing);
-    });
-    await shot(t, 'bct-study-quiz', before: () => app.setStudy('bct'), act: () async {
-      await t.tap(find.text('Kuis'));
-      await t.pump(const Duration(milliseconds: 300));
-    });
+    await shot(
+      t,
+      'bct-study',
+      before: () => app.setStudy('bct'),
+      act: () async {
+        // v14 · 100 %: today's work on paper, then the four tiles (the review schedule left with the prototype)
+        expect(find.text(app.t.bctTodayT), findsOneWidget);
+        expect(find.text(app.t.bctWordsT), findsOneWidget);
+      },
+    );
+    await shot(
+      t,
+      'bct-study-cards',
+      before: () => app.setStudy('bct'),
+      act: () async {
+        await t.tap(find.text('Kartu'));
+        await t.pump(const Duration(milliseconds: 300));
+      },
+    );
+    await shot(
+      t,
+      'bct-study-card-retry',
+      before: () => app.setStudy('bct'),
+      act: () async {
+        await t.tap(find.text(app.t.card));
+        await t.pump(const Duration(milliseconds: 400));
+        expect(find.text(app.t.fcHint), findsOneWidget);
+        expect(find.text('1/12'), findsOneWidget);
+        await t.ensureVisible(find.text(app.t.fcDont));
+        await t.tap(find.text(app.t.fcDont));
+        await t.pump(const Duration(milliseconds: 400));
+        expect(find.text('1/13'), findsOneWidget);
+        expect(find.text(app.t.next), findsOneWidget);
+        expect(find.text(app.t.fcDont), findsNothing);
+      },
+    );
+    await shot(
+      t,
+      'bct-study-quiz',
+      before: () => app.setStudy('bct'),
+      act: () async {
+        await t.tap(find.text('Kuis'));
+        await t.pump(const Duration(milliseconds: 300));
+      },
+    );
   });
   testWidgets('Bicara BCT: level cards on a small phone', (t) async {
     freezeBctBackground();
     await t.runAsync(() => bootApp({...sample(), 'hsk16_theme': '"dark"'}, lang: 'id'));
-    await shot(t, 'talk-level-small', size: const Size(360, 680), fs: 1.2, before: () {
-      app.setStudy('bct');
-      app.go('talk');
-    }, act: () async {
-      expect(find.text(app.t.talkLevelPick), findsOneWidget);
-      final a = t.getCenter(find.text('BCT A'));
-      final b = t.getCenter(find.text('BCT B'));
-      expect((a.dy - b.dy).abs(), lessThan(1));
-      expect(a.dy, inInclusiveRange(240, 450));
-    });
+    await shot(
+      t,
+      'talk-level-small',
+      size: const Size(360, 680),
+      fs: 1.2,
+      before: () {
+        app.setStudy('bct');
+        app.go('talk');
+      },
+      act: () async {
+        expect(find.text(app.t.talkLevelPick), findsOneWidget);
+        final a = t.getCenter(find.text('BCT A'));
+        final b = t.getCenter(find.text('BCT B'));
+        expect((a.dy - b.dy).abs(), lessThan(1));
+        expect(a.dy, inInclusiveRange(200, 450));
+      },
+    );
   });
   testWidgets('Bicara BCT: entry, thread, report', (t) async {
     freezeBctBackground();
@@ -354,20 +389,29 @@ void runs() {
         onEvent?.call({'t': 'partial', 'v': text.substring(0, text.length ~/ 2)});
         return [text];
       };
-      await t.tap(find.text('Bicara'));
+      await t.tap(find.byType(BigMic));
       await t.pump(const Duration(milliseconds: 400));
       await t.tap(find.text(app.t.talkSend));
       await t.pump(const Duration(milliseconds: 400));
     }
 
-    await shot(t, 'talk-nomic', before: () {
-      app.canListen = false;
-      app.go('talk');
-    }, after: () => expect(find.text('Bicara'), findsNothing));
-    await shot(t, 'talk-start', before: () {
-      app.canListen = true;
-      app.go('talk');
-    });
+    await shot(
+      t,
+      'talk-nomic',
+      before: () {
+        app.canListen = false;
+        app.go('talk');
+      },
+      after: () => expect(find.byType(BigMic), findsNothing),
+    );
+    await shot(
+      t,
+      'talk-start',
+      before: () {
+        app.canListen = true;
+        app.go('talk');
+      },
+    );
     await t.runAsync(() => Future.delayed(const Duration(milliseconds: 300)));
     await shot(t, 'talk-thread', size: const Size(412, 1100), before: () {
       app.canListen = true;
@@ -666,11 +710,26 @@ void gateShots() {
     await t.pump(const Duration(milliseconds: 600));
     gateShow(navKey.currentContext!);
     var at = 0;
-    for (final ms in [1100, 2400, 4800, 6900, 8900, 12400]) {
-      await t.pump(Duration(milliseconds: ms - at));
-      at = ms;
+    // v14: the rite, about 5.6 s to the card
+    for (final ms in [400, 1150, 2000, 2900, 3800, 4500, 6200]) {
+      while (at < ms) {
+        final step = math.min(50, ms - at);
+        await t.pump(Duration(milliseconds: step));
+        at += step;
+      }
       await expectLater(find.byType(XueCiApp), matchesGoldenFile('gate/gate-$ms.png'));
     }
+    // in: the new sky behind Home and the Soul Sea with its shell
+    await t.tap(find.widgetWithText(MainBtn, app.t.gateIn).first);
+    for (var i = 0; i < 30; i++) {
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    await expectLater(find.byType(XueCiApp), matchesGoldenFile('gate/after-home.png'));
+    app.go('soul');
+    for (var i = 0; i < 30; i++) {
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    await expectLater(find.byType(XueCiApp), matchesGoldenFile('gate/after-soul.png'));
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 8));
   });

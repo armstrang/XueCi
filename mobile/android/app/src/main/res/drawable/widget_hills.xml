@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the far and near mountains of the painting, for the realm widget's foot -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="380dp"
+    android:height="44dp"
+    android:viewportWidth="380"
+    android:viewportHeight="44">
+    <path
+        android:fillColor="@color/wr_far"
+        android:pathData="M0,26 C26,14 50,4 78,6 C98,8 110,20 128,22 C150,10 176,0 204,2 C228,4 240,18 262,20 C284,12 306,6 330,9 C352,12 366,18 380,20 L380,44 L0,44 Z" />
+    <path
+        android:fillColor="@color/wr_near"
+        android:pathData="M0,36 C50,30 92,26 136,30 C172,33 206,38 250,35 C296,31 340,29 380,32 L380,44 L0,44 Z" />
+</vector>

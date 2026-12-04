@@ -3,6 +3,8 @@
 /// research code, help and privacy.
 library;
 
+import 'dart:math' as math;
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -14,11 +16,14 @@ import '../app/speech.dart';
 import '../app/native.dart';
 import '../i18n/l10.dart';
 import 'glass.dart';
+import 'kit.dart';
+import 'sky.dart';
+import 'motion.dart';
 import 'home.dart' show Incense;
 import 'icons.dart';
-import 'lens.dart' show LensPill;
 import 'backup_sheet.dart';
 import 'sheet.dart';
+import 'splash.dart' show splashReplay;
 import 'stats.dart' show openResearch;
 import 'theme.dart';
 import 'widgets.dart';
@@ -45,8 +50,8 @@ class SGroup extends StatelessWidget {
             child: Semantics(
               header: true,
               child: Text(
-                title.toUpperCase(),
-                style: F.s(12, w: FontWeight.w800, c: p.soft, ls: .7),
+                title,
+                style: F.s(18, family: F.news, w: FontWeight.w500, c: p.fg),
               ),
             ),
           ),
@@ -144,71 +149,81 @@ class Seg extends StatelessWidget {
   const Seg({super.key, required this.options, required this.value, required this.onPick, this.label});
   @override
   Widget build(BuildContext context) {
-    final p = Th.pal(context);
+    final th = Th.of(context);
+    final p = th.p;
+    final n = options.length;
+    final sel = math.max(0, options.indexWhere((o) => o.$1 == value));
+    final on = onAccOf(th);
+    // v14 (prototype segCtl): a pill track, the accent's thumb sliding to the choice on a spring
     return Semantics(
       label: label,
       child: Container(
         padding: const EdgeInsets.all(3),
-        decoration: BoxDecoration(color: p.fgA(.06), borderRadius: BorderRadius.circular(14)),
-        child: Row(
+        decoration: BoxDecoration(color: p.sunk, borderRadius: BorderRadius.circular(999)),
+        child: Stack(
           children: [
-            for (final (v, l, ic) in options)
-              Expanded(
-                child: Semantics(
-                  inMutuallyExclusiveGroup: true,
-                  checked: v == value,
-                  button: true,
-                  label: l,
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () {
-                      if (v != value) HapticFeedback.selectionClick();
-                      onPick(v);
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 2),
-                      child: Stack(
-                        children: [
-                          Positioned.fill(
-                            child: AnimatedOpacity(
-                              opacity: v == value ? 1 : 0,
+            Positioned.fill(
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(end: sel.toDouble()),
+                duration: motion(context, 380),
+                curve: const Cubic(.3, 1.35, .5, 1),
+                builder: (c, x, _) => FractionallySizedBox(
+                  alignment: Alignment(n == 1 ? 0 : -1 + 2 * x / (n - 1), 0),
+                  widthFactor: 1 / n,
+                  child: const PriLens(),
+                ),
+              ),
+            ),
+            Row(
+              children: [
+                for (final (v, l, ic) in options)
+                  Expanded(
+                    child: Semantics(
+                      inMutuallyExclusiveGroup: true,
+                      checked: v == value,
+                      button: true,
+                      label: l,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () {
+                          if (v != value) HapticFeedback.selectionClick();
+                          onPick(v);
+                        },
+                        child: Container(
+                          constraints: const BoxConstraints(minHeight: 40),
+                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                          alignment: Alignment.center,
+                          child: ExcludeSemantics(
+                            child: AnimatedDefaultTextStyle(
                               duration: motion(context, 200),
-                              child: const LensPill(),
-                            ),
-                          ),
-                          Container(
-                            constraints: const BoxConstraints(minHeight: 40),
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-                            alignment: Alignment.center,
-                            child: ExcludeSemantics(
+                              style: F.s(13, w: FontWeight.w700, c: v == value ? on : p.soft, h: 1.2),
                               // with an icon: the icon over its name, so every label keeps the same full size
                               child: Flex(
                                 direction: ic != null ? Axis.vertical : Axis.horizontal,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 mainAxisSize: ic != null ? MainAxisSize.min : MainAxisSize.max,
                                 children: [
-                                  if (ic != null) ...[ic, const SizedBox(height: 3)],
+                                  if (ic != null) ...[
+                                    IconTheme.merge(
+                                      data: IconThemeData(color: v == value ? on : p.soft),
+                                      child: ic,
+                                    ),
+                                    const SizedBox(height: 3),
+                                  ],
                                   // one line, never broken inside a word: a label too long even so gets a little smaller
                                   Flexible(
-                                    child: FittedBox(
-                                      fit: BoxFit.scaleDown,
-                                      child: Text(
-                                        l,
-                                        maxLines: 1,
-                                        style: F.s(13, w: FontWeight.w700, c: v == value ? p.fg : p.soft, h: 1.2),
-                                      ),
-                                    ),
+                                    child: FittedBox(fit: BoxFit.scaleDown, child: Text(l, maxLines: 1)),
                                   ),
                                 ],
                               ),
                             ),
                           ),
-                        ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ),
+              ],
+            ),
           ],
         ),
       ),
@@ -279,7 +294,6 @@ class _SettingsState extends State<_Settings> {
     final p = th.p;
     final t = app.t;
     final ctx = Navigator.of(context).context;
-    final themeIc = {'auto': I.themeAuto, 'light': I.themeLight, 'dark': I.themeDark, 'black': I.themeBlack};
     final due = app.bkDue();
     final speedLabels = t.ttsSpeedL;
     final curVoice = app.ttsVoice;
@@ -441,17 +455,7 @@ class _SettingsState extends State<_Settings> {
                   style: F.s(15, w: FontWeight.w700, c: p.fg),
                 ),
                 const SizedBox(height: 8),
-                Seg(
-                  label: t.theme,
-                  value: app.theme,
-                  options: [
-                    for (final k in themes)
-                      (k, L10.text(t.th[k]), Icon2(themeIc[k]!, size: 15, color: k == app.theme ? p.fg : p.soft)),
-                  ],
-                  onPick: (v) {
-                    if (v != app.theme) app.setTheme(v);
-                  },
-                ),
+                const ThemeSwatches(),
               ],
             ),
           ),
@@ -482,6 +486,28 @@ class _SettingsState extends State<_Settings> {
           ),
         ]),
         SGroup(t.setHelp, [
+          SRow(
+            icon: Icon2(I.replay, size: 22, color: th.acc),
+            title: t.openingRow,
+            subW: Align(
+              alignment: Alignment.centerLeft,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => from(() => splashReplay.value = 'short'),
+                child: Semantics(
+                  button: true,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Text(
+                      t.openingShort,
+                      style: F.s(13, w: FontWeight.w700, c: p.fg).copyWith(decoration: TextDecoration.underline),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            onTap: () => from(() => splashReplay.value = 'full'),
+          ),
           SRow(
             icon: Icon2(I.tour, size: 22, color: th.acc),
             title: t.tourRow,
@@ -1080,4 +1106,144 @@ void eggTap(BuildContext context) {
       ),
     ),
   ).then((_) => tm?.cancel());
+}
+
+/// v14: the themes as small paintings (sky and the theme's ink); a pick makes time pass: the sun or moon sets behind
+/// the mountains, the colours change while it is down, the new one rises with a little bounce (light motion: the
+/// colours only)
+class ThemeSwatches extends StatelessWidget {
+  const ThemeSwatches({super.key});
+
+  static void pick(BuildContext context, String k) {
+    if (k == app.theme) return;
+    HapticFeedback.selectionClick();
+    if (calmOf(context)) {
+      app.setTheme(k);
+      return;
+    }
+    sky.dip.to(
+      1,
+      Spr.soft,
+      done: () {
+        app.setTheme(k);
+        sky.dip.to(0, Spr.bounce);
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final th = Th.of(context);
+    final p = th.p;
+    final t = app.t;
+    Widget pv(String k) {
+      if (k == 'auto') {
+        return Row(
+          children: [
+            for (final s in const [SkyPal.pagi, SkyPal.sore, SkyPal.malam])
+              Expanded(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [s.sky1, s.sky2, s.sky3],
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        );
+      }
+      final q = Pal.byKey(k);
+      final s = q.sky;
+      return Stack(
+        children: [
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [s.sky1, s.sky2, s.sky3],
+                  stops: const [0, .6, 1],
+                ),
+              ),
+            ),
+          ),
+          if (q.black) Positioned(left: 0, right: 0, bottom: 0, height: 14, child: ColoredBox(color: q.bg)),
+          Positioned(
+            right: 10,
+            top: 8,
+            child: Container(
+              width: 10,
+              height: 10,
+              decoration: BoxDecoration(shape: BoxShape.circle, color: s.sun),
+            ),
+          ),
+          Positioned(
+            left: 8,
+            bottom: 8,
+            child: Container(
+              width: 26,
+              height: 10,
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(5), color: s.primary),
+            ),
+          ),
+        ],
+      );
+    }
+
+    return Semantics(
+      container: true,
+      label: t.theme,
+      child: LayoutBuilder(
+        builder: (c, bc) {
+          const gap = 8.0;
+          final w = (bc.maxWidth - gap * 2) / 3;
+          return Wrap(
+            spacing: gap,
+            runSpacing: gap,
+            children: [
+              for (final k in themes)
+                SizedBox(
+                  width: w,
+                  child: Press(
+                    onTap: () => pick(context, k),
+                    scale: .95,
+                    selected: k == app.theme,
+                    label: L10.text(t.th[k]),
+                    child: AnimatedContainer(
+                      duration: motion(context, 250),
+                      padding: const EdgeInsets.all(7),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16),
+                        color: p.cardC,
+                        border: Border.all(color: k == app.theme ? th.acc : p.line, width: k == app.theme ? 2 : 1),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(10),
+                            child: SizedBox(height: 46, child: pv(k)),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            L10.text(t.th[k]),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: F.s(12.5, w: FontWeight.w700, c: p.fg),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
 }

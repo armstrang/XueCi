@@ -15,15 +15,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/daily_talk.dart';
 import '../app/hskk.dart';
 import '../app/native.dart';
 import '../app/speaking_i18n.dart';
 import '../app/speech.dart';
+import '../i18n/l10.dart';
 import 'glass.dart';
 import 'icons.dart';
-import 'lens.dart';
+import 'kit.dart';
 import 'sheet.dart';
 import 'splash.dart';
+import 'stage.dart' show NoPager;
+import 'shadowing.dart' show shadowStart;
+import 'daily_talk.dart' show dailyStart;
 import 'theme.dart';
 import 'widgets.dart';
 import 'word_ui.dart';
@@ -48,7 +53,7 @@ String hkKindShort(String k) => switch (k) {
   _ => app.t.hkSq,
 };
 
-String _kindHan(String k) => const {'r': '听', 'x': '听', 's': '述', 't': '读', 'q': '答'}[k] ?? '说';
+String _kindHan(String k) => const {'r': '跟', 'x': '词', 's': '复', 't': '读', 'q': '答'}[k] ?? '说';
 
 /// about how long a mock test takes, in minutes
 int hkMockMin(int lv) => const [0, 13, 16, 20][lv];
@@ -56,8 +61,100 @@ int hkMockMin(int lv) => const [0, 13, 16, 20][lv];
 int hkMockN(int lv) => hkPaper(lv).fold(0, (a, p) => a + p.$2);
 
 // =================================================================== the tab
-class HskkScreen extends StatelessWidget {
+/// v14 (prototype "Ucapkan"): the level as a segmented pill on the painting, the kinds of practice as four cards
+/// with their hanzi (跟 复 读 答 词), the chosen kind's next item laid out with its pinyin (listen to it), the big
+/// microphone that starts it; the free offline practice below.
+class HskkScreen extends StatefulWidget {
   const HskkScreen({super.key});
+  @override
+  State<HskkScreen> createState() => _HskkScreenState();
+}
+
+/// v14 · hidup: today's speaking at a glance (answers and their mean score, all three modes) and the last 7 days as
+/// small bars; nothing when there was no speaking this week
+class _SpeakStrip extends StatelessWidget {
+  const _SpeakStrip();
+  @override
+  Widget build(BuildContext context) {
+    final th = Th.of(context);
+    final p = th.p;
+    final t = app.t;
+    final days = app.spkLog.days(app.lm.today());
+    if (days.every((d) => d.$1 == 0)) return const SizedBox.shrink();
+    final today = days.last;
+    final hi = days.fold<int>(1, (a, d) => math.max(a, d.$1));
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Semantics(
+        label:
+            '${today.$1 > 0 ? t.spkToday(today.$1, today.$2) : t.spkTodayNone}. ${t.spkWeekL}: ${days.map((d) => d.$1).join(', ')}',
+        child: ExcludeSemantics(
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(14, 9, 12, 9),
+            decoration: BoxDecoration(
+              color: p.cardC.withValues(alpha: .92),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: p.line),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    today.$1 > 0 ? t.spkToday(today.$1, today.$2) : t.spkTodayNone,
+                    maxLines: 2,
+                    style: F.s(13, w: FontWeight.w600, c: p.fg, feat: F.tab),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                SizedBox(
+                  height: 22,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      for (var i = 0; i < days.length; i++) ...[
+                        if (i > 0) const SizedBox(width: 3),
+                        TweenAnimationBuilder<double>(
+                          tween: Tween(begin: 0, end: days[i].$1 / hi),
+                          duration: motion(context, 600 + 60 * i),
+                          curve: Curves.easeOutCubic,
+                          builder: (c, v, _) => Container(
+                            width: 6,
+                            height: math.max(3, 22 * v),
+                            decoration: BoxDecoration(
+                              color: i == days.length - 1 ? th.acc : th.acc.withValues(alpha: .35),
+                              borderRadius: BorderRadius.circular(2),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// the hub's mode while the app runs (0 HSKK, 1 shadowing, 2 conversation)
+int hskkHubMode = 0;
+
+class _HskkScreenState extends State<HskkScreen> {
+  String? _k;
+  int _shLv = app.level.clamp(1, 6);
+
+  @override
+  void initState() {
+    super.initState();
+    if (app.spkBank == null) {
+      app.loadSpk().then((_) {
+        if (mounted) setState(() {});
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -70,142 +167,493 @@ class HskkScreen extends StatelessWidget {
     final locked = lv > open;
     final bottom = MediaQuery.paddingOf(context).bottom + 10 + 64 + 18;
     final kinds = [...hkKinds(lv), if (lv > 1) 'x'];
+    final k = kinds.contains(_k) ? _k! : kinds.first;
+    final bank = app.spkBank;
+    final next = bank == null ? null : app.spkLog.peek(bank.of(lv, k));
+    final paperN = {for (final (kk, n) in hkPaper(lv)) kk: n};
 
-    Widget freeCard({
-      required Ic icon,
-      required String title,
-      required String sub,
-      required VoidCallback onTap,
-    }) => Press(
-      onTap: onTap,
-      label: '$title. $sub',
-      child: Glass(
-        radius: 22,
-        padding: const EdgeInsets.fromLTRB(14, 13, 14, 13),
-        child: Row(
-          children: [
-            Container(
-              width: 40,
-              height: 40,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
-                color: th.acc.withValues(alpha: .16),
+    void start() => locked ? app.toast(t.hkLocked(hkBand(lv))) : app.startHk(lv, k: k);
+
+    final preview = Paper(
+      radius: 26,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              SoftPill(hkKindName(k)),
+              const Spacer(),
+              Text(
+                paperN[k] != null ? t.hkPaperN(paperN[k]!) : t.hkDone(app.spkLog.count(lv, k)),
+                style: F.s(12, c: p.soft),
               ),
-              child: Icon2(icon, size: 20, color: th.acc),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title, style: F.s(15.5, w: FontWeight.w800, c: p.fg)),
-                  const SizedBox(height: 2),
-                  Text(sub, style: F.s(12.5, c: p.soft, h: 1.35)),
-                ],
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              for (var j = 0; j < math.max(1, paperN[k] ?? 1); j++) ...[
+                if (j > 0) const SizedBox(width: 4),
+                Expanded(
+                  child: Container(
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: j < (app.spkLog.count(lv, k) % math.max(1, paperN[k] ?? 1)) ? p.sky.goldBar : p.fgA(.12),
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+          const SizedBox(height: 14),
+          if (next == null)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 18),
+              child: Text(
+                L10.text(_kindDesc(k)),
+                textAlign: TextAlign.center,
+                style: F.s(14, c: p.soft, h: 1.4),
               ),
+            )
+          else ...[
+            Center(
+              child: Ruby(zh: next.zh, py: next.py, size: k == 't' || k == 's' ? 20 : 28),
             ),
-            const SizedBox(width: 6),
-            Icon2(I.chevRight, size: 17, color: p.mute),
+            const SizedBox(height: 6),
+            Text(
+              next.trIn(app.lang),
+              textAlign: TextAlign.center,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: F.s(13, c: p.soft, h: 1.4),
+            ),
+            if (app.ttsOK) ...[
+              const SizedBox(height: 12),
+              Center(
+                child: Tonal(
+                  label: t.hkListen2,
+                  height: 42,
+                  lead: Icon2(I.speaker, size: 16, color: p.sky.onPc),
+                  onTap: () => speak(next.zh),
+                ),
+              ),
+            ],
           ],
-        ),
+        ],
       ),
     );
 
+    // v14 · hidup (Josh: the free practice at the bottom was messy): three modes at the top, one big action each
+    final mode = hskkHubMode;
+    final List<Widget> body;
+    if (mode == 0) {
+      body = [
+        Rise(
+          1,
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: SegPill(
+              items: [hkName(1), hkName(2), hkName(3)],
+              selected: lv - 1,
+              locked: {
+                for (var l = 1; l <= 3; l++)
+                  if (l > open) l - 1,
+              },
+              onSky: true,
+              label: t.hkTitle,
+              onSelect: (i) {
+                if (i + 1 > open) {
+                  app.toast(t.hkLocked(hkBand(i + 1)));
+                  return;
+                }
+                HapticFeedback.selectionClick();
+                app.hkLv = i + 1;
+                app.saveUI();
+                app.changed();
+              },
+            ),
+          ),
+        ),
+        const SizedBox(height: 14),
+        Rise(
+          2,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (var i = 0; i < kinds.length; i++) ...[
+                if (i > 0) const SizedBox(width: 8),
+                Expanded(
+                  child: KindCard(
+                    han: _kindHan(kinds[i]),
+                    name: hkKindShort(kinds[i]),
+                    sub: paperN[kinds[i]] != null ? t.hkPaperN(paperN[kinds[i]]!) : t.hkFree,
+                    on: kinds[i] == k,
+                    onTap: () => setState(() => _k = kinds[i]),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        Rise(
+          3,
+          child: AnimatedSwitcher(
+            duration: motion(context, 220),
+            reverseDuration: Duration.zero,
+            layoutBuilder: (cur, prev) => cur ?? const SizedBox.shrink(),
+            child: KeyedSubtree(key: ValueKey('$lv$k${next?.id}'), child: preview),
+          ),
+        ),
+        const SizedBox(height: 22),
+        Center(child: BigMic(onTap: start)),
+        // what the kind asks (the preview says it itself when there is nothing to show yet)
+        if (locked || next != null) ...[
+          const SizedBox(height: 10),
+          Text(
+            locked ? t.hkLocked(hkBand(lv)) : L10.text(_kindDesc(k)),
+            textAlign: TextAlign.center,
+            style: F.s(12.5, c: p.soft, h: 1.4),
+          ),
+        ],
+      ];
+    } else if (mode == 1) {
+      body = _shadowMode(context, spk);
+    } else {
+      body = _talkMode(context, spk);
+    }
     return SafeArea(
       bottom: false,
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 680),
           child: ListView(
-            padding: EdgeInsets.fromLTRB(16, 14, 16, bottom),
+            padding: EdgeInsets.fromLTRB(16, 30, 16, bottom),
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Semantics(header: true, child: Text(t.hkTitle, style: F.s(31, w: FontWeight.w800, c: p.fg, ls: -.6))),
-                        const SizedBox(height: 2),
-                        Text(t.hkSub, style: F.s(14, c: p.soft)),
-                      ],
-                    ),
+              ScreenTitle(title: t.hkTitle2, sub: t.hkSub2),
+              const SizedBox(height: 14),
+              Rise(
+                0,
+                child: SegPill(
+                  items: [t.hubHskk, t.hubShadow, t.hubTalk],
+                  selected: mode,
+                  onSky: true,
+                  label: t.hkTitle2,
+                  onSelect: (i) {
+                    HapticFeedback.selectionClick();
+                    setState(() => hskkHubMode = i);
+                  },
+                ),
+              ),
+              const _SpeakStrip(),
+              const SizedBox(height: 14),
+              // the mode's page comes in alone, a short slide and fade
+              AnimatedSwitcher(
+                duration: motion(context, 260),
+                reverseDuration: Duration.zero,
+                layoutBuilder: (cur, prev) => cur ?? const SizedBox.shrink(),
+                transitionBuilder: (w, a) => FadeTransition(
+                  opacity: a,
+                  child: SlideTransition(
+                    position: Tween(begin: const Offset(.03, 0), end: Offset.zero).animate(a),
+                    child: w,
                   ),
-                  const _Seal('声', size: 46),
-                ],
+                ),
+                child: Column(
+                  key: ValueKey('hub$mode'),
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: body,
+                ),
               ),
               if (!app.canListen) ...[
-                const SizedBox(height: 12),
-                _Note(t.hkNoListen, warn: true),
+                const SizedBox(height: 10),
+                Text(
+                  t.hkNoListen,
+                  textAlign: TextAlign.center,
+                  style: F.s(12, c: p.mute, h: 1.4),
+                ),
               ],
-              const SizedBox(height: 16),
-              Rise(1, child: _LevelLens(lv: lv, open: open)),
-              const SizedBox(height: 8),
-              Text(
-                locked ? t.hkLocked(hkBand(lv)) : t.hkFollows(hkBand(lv)),
-                style: F.s(12.5, c: locked ? p.bad : p.mute, h: 1.4),
-              ),
               const SizedBox(height: 18),
-              Text(t.hkPath, style: F.s(12.5, w: FontWeight.w800, c: p.mute, ls: 1.2)),
-              const SizedBox(height: 10),
-              Rise(
-                2,
-                child: Stack(
-                  children: [
-                    Positioned(
-                      left: 21,
-                      top: 28,
-                      bottom: 28,
-                      child: Container(
-                        width: 2,
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [th.acc, p.line]),
-                        ),
-                      ),
-                    ),
-                    Column(
-                      children: [
-                        for (var i = 0; i < kinds.length; i++) ...[
-                          if (i > 0) const SizedBox(height: 10),
-                          _Station(lv: lv, k: kinds[i], first: i == 0, locked: locked),
-                        ],
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 20),
-              Text(spk.freeSection, style: F.s(12.5, w: FontWeight.w800, c: p.mute, ls: 1.2)),
-              const SizedBox(height: 10),
-              Rise(
-                3,
-                child: Column(
-                  children: [
-                    freeCard(
-                      icon: I.speaker,
-                      title: spk.shadowHskTitle,
-                      sub: spk.shadowHskSub,
-                      onTap: () => app.go('shadowing'),
-                    ),
-                    const SizedBox(height: 10),
-                    freeCard(
-                      icon: I.mic,
-                      title: spk.dailyTitle,
-                      sub: spk.dailySub,
-                      onTap: () => app.go('dailytalk'),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 18),
-              Text(t.hkNote, style: F.s(12, c: p.mute, h: 1.4)),
+              if (mode == 0) Text(t.hkNote, style: F.s(12, c: p.mute, h: 1.4)),
             ],
           ),
         ),
       ),
     );
   }
+
+  /// a level of HSK 1–6 for the free practice: "HSK" then the six numbers
+  Widget _hskPick(int lv, ValueChanged<int> pick) {
+    final pk = Th.of(context).p.skyInk();
+    return Row(
+      children: [
+        SkyZone(
+          child: Text(
+            'HSK',
+            style: F.s(13, w: FontWeight.w700, c: pk.fg),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: SegPill(
+              items: [for (var l = 1; l <= 6; l++) '$l'],
+              selected: lv - 1,
+              onSky: true,
+              label: 'HSK',
+              onSelect: (i) {
+                HapticFeedback.selectionClick();
+                pick(i + 1);
+              },
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// shadowing: the level, today's sentence of that level laid out with its pinyin, the microphone that starts a round
+  List<Widget> _shadowMode(BuildContext context, SpeakingCopy spk) {
+    final p = Th.of(context).p;
+    final t = app.t;
+    final lv = _shLv;
+    final pool = [
+      for (final w in app.vocab.data)
+        if (w.l == lv && w.z.trim().isNotEmpty) w,
+    ];
+    final w = pool.isEmpty ? null : pool[(app.lm.today() * 7919).abs() % pool.length];
+    final py = (w?.zp ?? '').replaceAll(RegExp('[{}]'), '').trim();
+    final showPy = lv <= 3;
+    return [
+      Rise(1, child: _hskPick(lv, (l) => setState(() => _shLv = l))),
+      const SizedBox(height: 14),
+      Rise(
+        2,
+        child: Paper(
+          radius: 26,
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  SoftPill(t.hubTodaySent),
+                  const Spacer(),
+                  Text(
+                    t.hubSentences(app.fmt(pool.length)),
+                    style: F.s(12, c: p.soft, feat: F.tab),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              if (w != null) ...[
+                Center(
+                  child: showPy
+                      ? Ruby(zh: w.z.trim(), py: py, size: 22)
+                      : Text(
+                          w.z.trim(),
+                          textAlign: TextAlign.center,
+                          locale: const Locale('zh', 'CN'),
+                          style: F.s(22, family: F.hz, w: FontWeight.w500, c: p.fg, h: 1.45),
+                        ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  app.tr(w),
+                  textAlign: TextAlign.center,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: F.s(13, c: p.soft, h: 1.4),
+                ),
+                if (app.ttsOK) ...[
+                  const SizedBox(height: 12),
+                  Center(
+                    child: Tonal(
+                      label: t.hkListen2,
+                      height: 42,
+                      lead: Icon2(I.speaker, size: 16, color: p.sky.onPc),
+                      onTap: () => speak(w.z.trim()),
+                    ),
+                  ),
+                ],
+              ],
+            ],
+          ),
+        ),
+      ),
+      const SizedBox(height: 22),
+      Center(
+        child: BigMic(
+          onTap: () {
+            shadowStart = lv;
+            app.go('shadowing');
+          },
+        ),
+      ),
+      const SizedBox(height: 10),
+      Text(
+        spk.shadowHskSub,
+        textAlign: TextAlign.center,
+        style: F.s(12.5, c: p.soft, h: 1.4),
+      ),
+    ];
+  }
+
+  /// conversation: the level, today's situation (who you talk to, how it opens), the microphone that starts it, and
+  /// the other situations of the level in a row
+  List<Widget> _talkMode(BuildContext context, SpeakingCopy spk) {
+    final p = Th.of(context).p;
+    final t = app.t;
+    final lv = _shLv;
+    final bank = app.dailyTalk;
+    if (bank == null) {
+      app.ensureDailyTalk().then((_) {
+        if (mounted) setState(() {});
+      });
+    }
+    final list = bank?.byLevel(lv) ?? const <DailyScenario>[];
+    final sc = list.isEmpty ? null : list[(app.lm.today() * 31).abs() % list.length];
+    void go(DailyScenario s) {
+      dailyStart = s.id;
+      app.go('dailytalk');
+    }
+
+    final first = sc != null && sc.turns.isNotEmpty ? sc.turns.first : null;
+    return [
+      Rise(1, child: _hskPick(lv, (l) => setState(() => _shLv = l))),
+      const SizedBox(height: 14),
+      Rise(
+        2,
+        child: Paper(
+          radius: 26,
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+          child: sc == null
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 24),
+                  child: Text(
+                    spk.dailySub,
+                    textAlign: TextAlign.center,
+                    style: F.s(13.5, c: p.soft, h: 1.4),
+                  ),
+                )
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        SoftPill(t.hubToday),
+                        const Spacer(),
+                        Text(
+                          t.hubTopics(app.fmt(list.length)),
+                          style: F.s(12, c: p.soft, feat: F.tab),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      sc.titleIn(app.lang),
+                      style: F.s(21, family: F.news, w: FontWeight.w500, c: p.fg, h: 1.2),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(sc.roleIn(app.lang), style: F.s(13, c: p.soft, h: 1.35)),
+                    if (first != null) ...[
+                      const SizedBox(height: 14),
+                      Container(
+                        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                        decoration: BoxDecoration(
+                          color: p.sunk.withValues(alpha: .7),
+                          borderRadius: const BorderRadius.only(
+                            topLeft: Radius.circular(6),
+                            topRight: Radius.circular(18),
+                            bottomLeft: Radius.circular(18),
+                            bottomRight: Radius.circular(18),
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (lv <= 3 && first.py.isNotEmpty) Text(first.py, style: F.s(12.5, c: p.soft, h: 1.3)),
+                            Text(
+                              first.zh,
+                              locale: const Locale('zh', 'CN'),
+                              style: F.s(19, family: F.hz, w: FontWeight.w500, c: p.fg, h: 1.4),
+                            ),
+                            Text(first.tr[app.lang] ?? first.tr['en'] ?? '', style: F.s(12.5, c: p.soft, h: 1.35)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+        ),
+      ),
+      const SizedBox(height: 22),
+      Center(child: BigMic(onTap: sc == null ? null : () => go(sc))),
+      const SizedBox(height: 10),
+      Text(
+        spk.dailySub,
+        textAlign: TextAlign.center,
+        style: F.s(12.5, c: p.soft, h: 1.4),
+      ),
+      if (list.length > 1) ...[
+        SecTitle(t.hubOther),
+        NoPager(
+          child: SizedBox(
+            height: 92,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              clipBehavior: Clip.none,
+              itemCount: math.min(12, list.length),
+              separatorBuilder: (_, _) => const SizedBox(width: 10),
+              itemBuilder: (c, i) {
+                final s = list[i];
+                return Press(
+                  onTap: () => go(s),
+                  scale: .96,
+                  label: s.titleIn(app.lang),
+                  child: SizedBox(
+                    width: 168,
+                    child: Paper(
+                      radius: 20,
+                      padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            s.titleIn(app.lang),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: F.s(14, w: FontWeight.w600, c: p.fg, h: 1.25),
+                          ),
+                          const Spacer(),
+                          Text(
+                            s.roleIn(app.lang),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: F.s(11.5, c: p.soft),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      ],
+    ];
+  }
+
+  Object _kindDesc(String k) => switch (k) {
+    'r' || 'x' => app.t.hkDr,
+    's' => app.t.hkDs,
+    't' => app.t.hkDt,
+    _ => app.t.hkDq,
+  };
 }
 
 class _Seal extends StatelessWidget {
@@ -247,121 +695,6 @@ class _Note extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       color: (warn ? p.gold : p.good).withValues(alpha: .12),
       child: Text(text, style: F.s(13.5, c: p.fg, h: 1.4)),
-    );
-  }
-}
-
-class _LevelLens extends StatelessWidget {
-  final int lv, open;
-  const _LevelLens({required this.lv, required this.open});
-  @override
-  Widget build(BuildContext context) {
-    final th = Th.of(context);
-    final p = th.p;
-    const hz = ['初', '中', '高'];
-    return Glass(
-      radius: 999,
-      child: LensRow(
-        count: 3,
-        selected: lv - 1,
-        height: 52,
-        onSelect: (i) => _pick(i + 1),
-        lens: (c, sel, drag) => HskLens(lc: th.acc, radius: 22),
-        item: (c, i, on) {
-          final l = i + 1;
-          final shut = l > open;
-          return Press(
-            onTap: () => _pick(l),
-            label: '${hkName(l)}, ${hkBand(l)}',
-            selected: on,
-            child: Center(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (shut) ...[Icon2(I.lock, size: 13, color: p.mute), const SizedBox(width: 4)],
-                    Text(hz[i], style: F.s(13, family: F.hz, w: FontWeight.w600, c: on ? p.fg : p.soft)),
-                    const SizedBox(width: 4),
-                    Text(hkName(l), style: F.s(14, w: on ? FontWeight.w800 : FontWeight.w600, c: shut ? p.mute : (on ? p.fg : p.soft))),
-                  ],
-                ),
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
-
-  void _pick(int l) {
-    HapticFeedback.selectionClick();
-    app.hkLv = l;
-    app.saveUI();
-    app.changed();
-  }
-}
-
-class _Station extends StatelessWidget {
-  final int lv;
-  final String k;
-  final bool first, locked;
-  const _Station({required this.lv, required this.k, required this.first, required this.locked});
-  @override
-  Widget build(BuildContext context) {
-    final th = Th.of(context);
-    final p = th.p;
-    final t = app.t;
-    final n = app.spkLog.count(lv, k);
-    final desc = switch (k) {
-      'r' || 'x' => t.hkDr,
-      's' => t.hkDs,
-      't' => t.hkDt,
-      _ => t.hkDq,
-    };
-    return Press(
-      onTap: locked ? () => app.toast(t.hkLocked(hkBand(lv))) : () => app.startHk(lv, k: k),
-      label: '${hkKindName(k)}. $desc',
-      child: Row(
-        children: [
-          Container(
-            width: 44,
-            height: 44,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: first ? th.acc : p.bg,
-              border: Border.all(color: first ? th.acc : p.line, width: 1.5),
-              boxShadow: first ? [BoxShadow(color: th.acc.withValues(alpha: .25), spreadRadius: 5)] : null,
-            ),
-            child: Text(_kindHan(k), style: F.s(20, family: F.hz, w: FontWeight.w600, c: first ? p.onAcc : p.fg, h: 1)),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Glass(
-              radius: 20,
-              padding: const EdgeInsets.fromLTRB(14, 11, 12, 11),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(hkKindName(k), style: F.s(15.5, w: FontWeight.w800, c: p.fg)),
-                        const SizedBox(height: 2),
-                        Text(desc, style: F.s(12.5, c: p.soft, h: 1.3)),
-                      ],
-                    ),
-                  ),
-                  if (n > 0) Text(t.hkDone(n), style: F.s(12, w: FontWeight.w700, c: th.acc)),
-                  const SizedBox(width: 4),
-                  Icon2(I.chevRight, size: 14, color: p.mute, width: 2.2),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -658,6 +991,7 @@ class _HkRunState extends State<HkRunScreen> {
     }
     t.done = true;
     app.spkLog.counted(it.lv, it.k);
+    app.spkLog.spoke(app.lm.today(), t.score);
     app.saveSpk();
     if (run.mock) {
       _nextMock();
@@ -839,7 +1173,10 @@ class _HkRunState extends State<HkRunScreen> {
           _Note(t.ttsNo, warn: true),
         ],
         const SizedBox(height: 18),
-        Text(t.hkParts, style: F.s(12.5, w: FontWeight.w800, c: p.mute, ls: 1.2)),
+        Text(
+          t.hkParts,
+          style: F.s(20, family: F.news, w: FontWeight.w500, c: p.fg),
+        ),
         const SizedBox(height: 10),
         for (final (k, n) in hkPaper(run.lv)) ...[
           Glass(
@@ -857,7 +1194,10 @@ class _HkRunState extends State<HkRunScreen> {
           const SizedBox(height: 8),
         ],
         const SizedBox(height: 10),
-        Text(t.hkBefore, style: F.s(12.5, w: FontWeight.w800, c: p.mute, ls: 1.2)),
+        Text(
+          t.hkBefore,
+          style: F.s(20, family: F.news, w: FontWeight.w500, c: p.fg),
+        ),
         const SizedBox(height: 8),
         for (final (ok, label) in checks)
           Padding(
@@ -1053,7 +1393,10 @@ class _HkRunState extends State<HkRunScreen> {
       final said = task.talk?.hit ?? [for (final w in it.kw) if (partial.isNotEmpty && saysWord(partial, w, app.sounds)) w];
       kids.addAll([
         const SizedBox(height: 14),
-        Text(k == 'q' ? t.hkKwQ : t.hkKw, style: F.s(12.5, w: FontWeight.w800, c: p.mute, ls: 1.1)),
+        Text(
+          k == 'q' ? t.hkKwQ : t.hkKw,
+          style: F.s(13, w: FontWeight.w700, c: p.soft),
+        ),
         const SizedBox(height: 8),
         Wrap(spacing: 8, runSpacing: 8, children: [for (final w in it.kw) _KwChip(w, said.contains(w))]),
       ]);
@@ -1496,7 +1839,10 @@ class _HkResult extends StatelessWidget {
                 GhostBtn(t.hkTrain, wide: true, onTap: () => onTrain(weak.key)),
               ],
               const SizedBox(height: 16),
-              Text(t.hkHeard, style: F.s(12.5, w: FontWeight.w800, c: p.mute, ls: 1.1)),
+              Text(
+                t.hkHeard,
+                style: F.s(13, w: FontWeight.w700, c: p.soft),
+              ),
               const SizedBox(height: 8),
               for (final x in mock.tasks)
                 Padding(
@@ -1529,7 +1875,10 @@ class _HkResult extends StatelessWidget {
                 ),
               if (hist.length > 1) ...[
                 const SizedBox(height: 10),
-                Text(t.hkHist, style: F.s(12.5, w: FontWeight.w800, c: p.mute, ls: 1.1)),
+                Text(
+                  t.hkHist,
+                  style: F.s(20, family: F.news, w: FontWeight.w500, c: p.fg),
+                ),
                 const SizedBox(height: 6),
                 Text(hist.reversed.take(8).join(' · '), style: F.s(14, w: FontWeight.w700, c: p.soft, feat: F.tab)),
               ],

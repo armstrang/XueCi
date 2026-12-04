@@ -373,8 +373,8 @@ class _GrammarState extends State<GrammarScreen> {
             child: Semantics(
               header: true,
               child: Text(
-                item.toUpperCase(),
-                style: F.s(12, w: FontWeight.w800, c: p.soft, ls: .7),
+                item,
+                style: F.s(20, family: F.news, w: FontWeight.w500, c: p.fg),
               ),
             ),
           );
@@ -562,8 +562,8 @@ class _GrammarState extends State<GrammarScreen> {
               Row(
                 children: [
                   Text(
-                    t.gramFormula.toUpperCase(),
-                    style: F.s(11.5, w: FontWeight.w800, c: p.soft, ls: .8),
+                    t.gramFormula,
+                    style: F.s(12.5, w: FontWeight.w700, c: p.soft),
                   ),
                   const Spacer(),
                   if (st.$2 != null) ...[
@@ -590,8 +590,8 @@ class _GrammarState extends State<GrammarScreen> {
               if (u != null && u.isNotEmpty) ...[
                 const SizedBox(height: 14),
                 Text(
-                  t.gramUse.toUpperCase(),
-                  style: F.s(11.5, w: FontWeight.w800, c: p.soft, ls: .8),
+                  t.gramUse,
+                  style: F.s(12.5, w: FontWeight.w700, c: p.soft),
                 ),
                 const SizedBox(height: 6),
                 Rich(u, style: F.s(14.5, c: p.fg, h: 1.5)),
@@ -726,8 +726,8 @@ class _GrammarState extends State<GrammarScreen> {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: Text(
-                      '${app.t.gramCtx[e.c] ?? ''}'.toUpperCase(),
-                      style: F.s(11, w: FontWeight.w800, c: p.soft, ls: .7),
+                      app.t.gramCtx[e.c] ?? '',
+                      style: F.s(12, w: FontWeight.w700, c: p.soft),
                     ),
                   ),
                 Semantics(

@@ -14,6 +14,7 @@ import 'package:xueci/app/daily_talk.dart';
 import 'package:xueci/app/speaking_i18n.dart';
 import 'package:xueci/app/stats_analytics.dart';
 import 'package:xueci/data/bct.dart';
+import 'package:xueci/ui/kit.dart' show SegPill;
 import 'package:xueci/ui/shell.dart';
 
 import 'screens_test.dart' show bootApp, sample;
@@ -151,10 +152,17 @@ void main() {
       await t.pumpWidget(const XueCiApp());
       await t.pump(const Duration(milliseconds: 500));
 
-      await t.scrollUntilVisible(find.text('HSK Daily Conversation'), 240, scrollable: find.byType(Scrollable).first);
-      await t.pump(const Duration(milliseconds: 300));
-      expect(find.text('HSK Sentence Shadowing'), findsOneWidget);
-      expect(find.text('HSK Daily Conversation'), findsOneWidget);
+      // v14 · hidup: the free practice is two modes at the top of the hub
+      expect(find.text('Shadowing'), findsOneWidget);
+      expect(find.text('Conversation'), findsOneWidget);
+      await t.tap(find.text('Conversation'));
+      await t.pump(const Duration(milliseconds: 400));
+      expect(find.text("Today's situation"), findsOneWidget);
+      await t.tap(find.text('Shadowing'));
+      await t.pump(const Duration(milliseconds: 400));
+      expect(find.text("Today's sentence"), findsOneWidget);
+      await t.tap(find.descendant(of: find.byType(SegPill), matching: find.text('HSKK')));
+      await t.pump(const Duration(milliseconds: 400));
 
       // 2. HSK Shadowing shows HSK 1-6 only (NOT BCT A/B) and hides pinyin on HSK 4.
       app.go('shadowing');
@@ -169,7 +177,7 @@ void main() {
       // 3. Speak BCT hosts BCT Sentence Shadowing (BCT A & BCT B only).
       app.go('talk');
       await t.pump(const Duration(milliseconds: 500));
-      expect(find.text('BCT Sentence Shadowing'), findsOneWidget);
+      expect(find.text('Shadowing'), findsOneWidget);
       app.go('bctshadow');
       await t.pump(const Duration(milliseconds: 500));
       expect(find.text('BCT A'), findsAtLeastNWidgets(1));
@@ -193,10 +201,14 @@ void main() {
       await t.pump(const Duration(milliseconds: 500));
       expect(app.soulTab, 0);
       expect(find.text('Soul Sea'), findsWidgets);
-      expect(find.text('Statistics'), findsOneWidget);
-      await t.tap(find.text('Statistics'));
+      // v14 · 100 %: the full statistics open from the journey card under the dial
+      await t.scrollUntilVisible(find.text(app.t.jrMore), 300, scrollable: find.byType(Scrollable).first);
+      Scrollable.ensureVisible(t.element(find.text(app.t.jrMore)), alignment: .5);
+      await t.pump(const Duration(milliseconds: 300));
+      await t.tap(find.text(app.t.jrMore));
       await t.pump(const Duration(milliseconds: 500));
       expect(app.soulTab, 1);
+      expect(find.text('Statistics'), findsOneWidget);
       expect(find.text('12-Week Activity Heatmap'), findsOneWidget);
       expect(find.text('Less'), findsOneWidget);
       expect(find.text('More'), findsOneWidget);

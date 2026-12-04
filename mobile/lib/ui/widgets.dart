@@ -143,20 +143,29 @@ class MainBtn extends StatelessWidget {
   Widget build(BuildContext context) {
     final th = Th.themeOf(context);
     final c = color ?? th.acc;
-    final padding = big ? const EdgeInsets.symmetric(horizontal: 20, vertical: 16) : this.padding;
-    final fontSize = big ? 17.0 : this.fontSize;
+    // v14 (prototype): a solid pill of the theme's ink colour, its own text colour on it, a soft coloured shadow
+    final padding = big ? const EdgeInsets.symmetric(horizontal: 22, vertical: 17) : this.padding;
+    final fontSize = big ? 16.5 : this.fontSize;
     final on = onTap != null;
-    final fg = th.p.dark ? th.p.fg : th.p.onAcc; // on dark, the tinted glass stays deep: light text
-    final drop = th.low
-        ? null
-        : sh([BoxShadow(color: c.withValues(alpha: .38), offset: const Offset(0, 10), blurRadius: 24, spreadRadius: -10)]);
-    Widget body = Glass(
-      inner: true,
-      radius: radius,
+    final fg = color == null && th.acc == th.p.sky.primary ? th.p.sky.onPrimary : Pal.on(c);
+    final body = Container(
       width: wide ? double.infinity : null,
       padding: padding,
-      shadow: const [],
-      color: tintFill(th, c),
+      decoration: BoxDecoration(
+        color: c,
+        borderRadius: BorderRadius.circular(999),
+        border: Border(top: BorderSide(color: Colors.white.withValues(alpha: .22), width: 1)),
+        boxShadow: th.low
+            ? null
+            : sh([
+                BoxShadow(
+                  color: c.withValues(alpha: .45),
+                  offset: const Offset(0, 12),
+                  blurRadius: 24,
+                  spreadRadius: -14,
+                ),
+              ]),
+      ),
       child: Row(
         mainAxisSize: wide ? MainAxisSize.max : MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
@@ -166,7 +175,7 @@ class MainBtn extends StatelessWidget {
           Flexible(
             child: Text(
               label,
-              style: F.s(fontSize, w: FontWeight.w800, c: fg),
+              style: F.s(fontSize, w: FontWeight.w700, c: fg),
               overflow: TextOverflow.ellipsis,
               maxLines: 2,
               textAlign: TextAlign.center,
@@ -175,17 +184,9 @@ class MainBtn extends StatelessWidget {
         ],
       ),
     );
-    if (drop != null && drop.isNotEmpty) {
-      body = CustomPaint(painter: OuterShadow(drop, radius), child: body);
-    }
     return Opacity(
       opacity: on ? 1 : .45,
-      child: Press(
-        onTap: onTap,
-        scale: .97,
-        label: semantics ?? label,
-        child: body,
-      ),
+      child: Press(onTap: onTap, scale: .955, ripple: 999, rippleColor: fg, label: semantics ?? label, child: body),
     );
   }
 }
@@ -216,8 +217,10 @@ class GhostBtn extends StatelessWidget {
     final th = Th.themeOf(context);
     final on = onTap != null;
     final pad = big ? const EdgeInsets.symmetric(horizontal: 20, vertical: 16) : padding;
-    final fs = big ? 17.0 : fontSize;
-    final fg = pri ? (th.p.dark ? th.p.fg : th.p.onAcc) : th.p.fg;
+    final fs = big ? 16.5 : fontSize;
+    final s = th.p.sky;
+    final bg = pri ? th.acc : s.pc;
+    final fg = pri ? (th.acc == s.primary ? s.onPrimary : Pal.on(th.acc)) : s.onPc;
     final child = Row(
       mainAxisSize: wide ? MainAxisSize.max : MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
@@ -227,7 +230,7 @@ class GhostBtn extends StatelessWidget {
           child: Text(
             label,
             textAlign: TextAlign.center,
-            style: F.s(fs, w: FontWeight.w800, c: fg),
+            style: F.s(fs, w: FontWeight.w700, c: fg),
           ),
         ),
       ],
@@ -236,19 +239,16 @@ class GhostBtn extends StatelessWidget {
       opacity: on ? 1 : .45,
       child: Press(
         onTap: onTap,
-        scale: wide ? .98 : 1.04,
+        scale: .97,
+        ripple: 999,
+        rippleColor: fg,
         label: label,
-        child: pri
-            ? Glass(
-                inner: true,
-                radius: big ? 20 : 16,
-                padding: pad,
-                width: wide ? double.infinity : null,
-                shadow: const [],
-                color: tintFill(th, th.acc),
-                child: child,
-              )
-            : Glass(radius: big ? 20 : (wide ? 16 : 999), padding: pad, width: wide ? double.infinity : null, child: child),
+        child: Container(
+          width: wide ? double.infinity : null,
+          padding: pad,
+          decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
+          child: child,
+        ),
       ),
     );
   }
