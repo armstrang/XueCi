@@ -185,6 +185,17 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
     听后重复 10 (`x`) · 朗读 2 (for 看图说话) · 回答问题 2; Lanjutan 听后复述 3 · 朗读 1 · 回答问题 2; heard parts
     (`hkHeard`) show no text before the answer, also on the hub; question pinyin for Dasar and Menengah; Dasar's read
     aloud stays as free practice. BCT B tasks show two harder hanzi-only words (the recipe's hint slot).
+  - **v14 · tinta** (Dec 2026, Josh: the alpha-59 motion "uglier", "make it one with the app"): one motion language
+    replaces the zoom out of the tile. A page **rises like paper** on the painting (24 dp + fade, `Spr.rise` .3/1; it
+    brings its own still low painting `_PageGround`), the screen under it steps back to .97 and dims 8 %; it **sinks**
+    (18 dp, `Spr.sink` .22/1) from a picture of its last look; the tile's hanzi seal flies on an arc to the page's back
+    button and back into the tile (`SealHop` armed by `HanTile`, landing on `HopTarget` measured at rest, `_Hop` in
+    stage.dart); tab screens cross-fade with a 16 dp shift (`Spr.tab`); the edge swipe slides the page right; content
+    inside a page swaps with `inkSwap` (8 dp, 180 ms: quiz/cards runs, BCT study, grammar); BCT study modes rise and
+    sink the same way (`ZoomSwap`). Quiet background: the sky stirs only on Home (`PaintedSky(live:)`, still
+    elsewhere), qi only on Home and in a tribulation (its slot stays in the shell's Stack: a missing child shifted the
+    stage and rebuilt it), the orb holds while pages move. `preview_film_test` (PREVIEW=1 → `test/preview/`, joined
+    into a video with ffmpeg) films it for Josh before a build.
 - **Glass** (Josh: Samsung Galaxy "Fluid AI" glass + Apple Liquid Glass; the earlier flat cards looked cheap):
   `paintGlass()` in `glass.dart` is the one material — milky fill (`Pal.glassA/B`, `innerA/B`), light from the top left
   (`sheen`), a white glow inside the edge (top-weighted on dark), a rim bright along the top with a glint at the

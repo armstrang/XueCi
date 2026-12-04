@@ -19,6 +19,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+
 import 'glass.dart';
 import 'motion.dart';
 import 'qi.dart';
@@ -60,15 +61,19 @@ final sky = SkyCtl();
 
 /// the painting, behind everything
 class PaintedSky extends StatelessWidget {
-  const PaintedSky({super.key});
+  /// whether Home shows: only there the painting stirs
+  final bool live;
+  const PaintedSky({super.key, this.live = true});
   @override
   Widget build(BuildContext context) {
     final th = Th.themeOf(context);
     final calm = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    // v14 · tinta: the painting only stirs (stars, cranes) on Home; elsewhere it is still and is drawn again only
+    // when its mode moves, not 30 times a second
     return IgnorePointer(
       child: RepaintBoundary(
         child: CustomPaint(
-          painter: SkyPainter(th.p, low: th.low, still: calm || th.low),
+          painter: SkyPainter(th.p, low: th.low, still: calm || th.low || !live),
           size: Size.infinite,
           isComplex: true,
           willChange: true,

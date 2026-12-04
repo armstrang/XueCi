@@ -44,6 +44,11 @@ class Spr {
   /// a page shrinking back into its button, a sheet going down (v14 · mulus: was .42/.9)
   static const close = Spr(.3, 1);
 
+  /// v14 · tinta: a page rising like paper (280 ms, no bounce), sinking away (200 ms), tab screens cross-fading
+  static const rise = Spr(.3, 1);
+  static const sink = Spr(.22, 1);
+  static const tab = Spr(.26, 1);
+
   /// a calm, critically damped move
   static const soft = Spr(.5, 1);
 
@@ -196,6 +201,34 @@ class VTrack {
 }
 
 /// Pressed buttons note where they are, so a page can grow out of the one that opened it.
+/// v14 · tinta: the hanzi seal of the tile that opened a page (卡 问 列 语 …). The stage flies it from the tile to the
+/// page's title as the page rises, and back into the tile when the page goes, so one thing moves clearly while the rest
+/// stays calm.
+class SealHop {
+  final String han;
+  final Color bg, ink;
+  final Rect from;
+  const SealHop(this.han, this.bg, this.ink, this.from);
+  static SealHop? _armed;
+  static int _at = 0;
+  static void arm(SealHop h) {
+    _armed = h;
+    _at = DateTime.now().millisecondsSinceEpoch;
+  }
+
+  /// where the open page's back button stands (the seal lands on it: the way back); set by [HopTarget]
+  static Rect? target;
+
+  /// set by the stage: whether pages are standing still
+  static bool Function() resting = () => true;
+
+  static SealHop? take() {
+    final h = _armed;
+    _armed = null;
+    return h != null && DateTime.now().millisecondsSinceEpoch - _at < 1200 ? h : null;
+  }
+}
+
 class TapOrigin {
   static Rect? rect;
   static int at = 0;
@@ -228,7 +261,6 @@ class ZoomSwap extends StatefulWidget {
 
 class _ZoomSwapState extends State<ZoomSwap> with SingleTickerProviderStateMixin {
   late final _t = AnimationController.unbounded(vsync: this, value: 1);
-  Rect? _from;
   bool _open = true;
 
   @override
@@ -236,10 +268,11 @@ class _ZoomSwapState extends State<ZoomSwap> with SingleTickerProviderStateMixin
     super.didUpdateWidget(old);
     if (old.name == widget.name) return;
     final calm = calmOf(context);
-    _from = calm ? null : TapOrigin.take();
-    _open = _from != null;
+    // v14 · tinta: the same paper rise as a page of the stage (into a run) and the same sink (back home)
+    _open = widget.name != 'home';
+    SealHop.take();
     _t.value = 0;
-    springTo(_t, 1, _open ? Spr.zoom : Spr.close, calm: calm);
+    springTo(_t, 1, _open ? Spr.rise : Spr.sink, calm: calm, eps: .004);
   }
 
   @override
@@ -253,18 +286,42 @@ class _ZoomSwapState extends State<ZoomSwap> with SingleTickerProviderStateMixin
     animation: _t,
     child: RepaintBoundary(child: widget.child),
     builder: (c, child) {
-      final k = _t.value;
+      final k = _t.value.clamp(0.0, 1.0);
       if (k >= .999) return child!;
-      final size = MediaQuery.sizeOf(c);
-      final o = _from;
-      final a = o == null
-          ? Alignment.topCenter
-          : Alignment((o.center.dx / size.width) * 2 - 1, ((o.center.dy / size.height) * 2 - 1).clamp(-1.0, 1.0));
-      final s = _open ? .86 + .14 * k : .97 + .03 * k;
       return Opacity(
-        opacity: k.clamp(0.0, 1.0),
-        child: Transform.scale(scale: s, alignment: a, child: child),
+        opacity: ss(0, .5, k),
+        child: Transform.translate(offset: Offset(0, (1 - k) * (_open ? 24 : -12)), child: child),
       );
     },
   );
 }
+
+/// marks the page's back button as the place the seal lands
+class HopTarget extends StatelessWidget {
+  final Widget child;
+  const HopTarget({super.key, required this.child});
+  @override
+  Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final rb = context.findRenderObject();
+      // only at rest: while the page moves its place is not yet its place
+      if (rb is RenderBox && rb.attached && rb.hasSize && SealHop.resting()) {
+        // the page may still be moving: the place it will rest at is its layout box, without the move
+        final at = rb.localToGlobal(Offset.zero);
+        SealHop.target = Rect.fromLTWH(at.dx, at.dy, rb.size.width, rb.size.height);
+      }
+    });
+    return child;
+  }
+}
+
+/// v14 · tinta: the one way content changes inside a page (the next question, the next card, a grammar view): it
+/// rises 8 dp as it appears (180 ms); the old one leaves at once
+Widget inkSwap(Widget w, Animation<double> a) => AnimatedBuilder(
+  animation: a,
+  child: w,
+  builder: (c, child) => Opacity(
+    opacity: a.value.clamp(0.0, 1.0),
+    child: Transform.translate(offset: Offset(0, (1 - a.value) * 8), child: child),
+  ),
+);

@@ -19,7 +19,7 @@ import 'bct_words.dart';
 import 'focus.dart';
 import 'glass.dart';
 import 'kit.dart';
-import 'motion.dart' show ZoomSwap;
+import 'motion.dart' show ZoomSwap, inkSwap;
 import 'home14.dart' show HomeTop14;
 import 'icons.dart';
 import 'run_view.dart' show CardFlip, CardSwipe, OptBtn, qtIcon;
@@ -604,10 +604,12 @@ class _BctStudyState extends State<BctStudyScreen> {
                   body
                 else
                   AnimatedSwitcher(
-                    duration: motion(context, 200),
+                    duration: motion(context, 180),
                     reverseDuration: Duration.zero,
                     layoutBuilder: (cur, prev) => cur ?? const SizedBox.shrink(),
-                    child: KeyedSubtree(key: ValueKey('$mode:$i:${qs.length}:${deck.length}'), child: body),
+                    switchInCurve: Curves.easeOutCubic,
+                    transitionBuilder: inkSwap,
+                    child: RepaintBoundary(key: ValueKey('$mode:$i:${qs.length}:${deck.length}'), child: body),
                   ),
               ],
             ),

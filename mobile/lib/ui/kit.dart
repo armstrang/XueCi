@@ -323,7 +323,18 @@ class HanTile extends StatelessWidget {
       ),
     );
     return Press(
-      onTap: onTap,
+      onTap: () {
+        // the badge's place on screen, from the tile's (the stage flies the seal from here)
+        final r = TapOrigin.fresh();
+        if (r != null) {
+          final b = short ? 30.0 : 34.0;
+          final at = short
+              ? Rect.fromLTWH(r.center.dx - b / 2, r.center.dy - b / 2 - 10, b, b)
+              : Rect.fromLTWH(r.left + 12, r.center.dy - b / 2, b, b);
+          SealHop.arm(SealHop(han, p.cardC, ink, at));
+        }
+        onTap();
+      },
       scale: .96,
       ripple: 18,
       rippleColor: ink,

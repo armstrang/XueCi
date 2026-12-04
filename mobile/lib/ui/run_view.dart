@@ -22,7 +22,7 @@ import 'bct_words.dart';
 import 'glass.dart';
 import 'icons.dart';
 import 'kit.dart';
-import 'motion.dart' show lerpD, calmOf;
+import 'motion.dart' show lerpD, calmOf, inkSwap;
 import 'theme.dart';
 import 'tune.dart';
 import 'widgets.dart';
@@ -240,17 +240,11 @@ class _RunScreenState extends State<RunScreen> {
                   if (it != null || r.brk != null) _RunHead(r, barOnly: trail),
                   // the next card or question comes in alone (the old one leaves at once): one glass card drawn, not two
                   AnimatedSwitcher(
-                    duration: motion(context, 220),
+                    duration: motion(context, 180),
                     reverseDuration: Duration.zero,
                     layoutBuilder: (cur, prev) => cur ?? const SizedBox.shrink(),
                     switchInCurve: Curves.easeOutCubic,
-                    transitionBuilder: (w, a) => FadeTransition(
-                      opacity: a,
-                      child: SlideTransition(
-                        position: Tween(begin: const Offset(0, .015), end: Offset.zero).animate(a),
-                        child: w,
-                      ),
-                    ),
+                    transitionBuilder: inkSwap,
                     child: RepaintBoundary(key: ValueKey('${r.hashCode}:${r.i}:${r.brk != null}'), child: body),
                   ),
                 ],

@@ -179,6 +179,8 @@ void main() {
       await t.pump(const Duration(milliseconds: 500));
       expect(find.text('Shadowing'), findsOneWidget);
       app.go('bctshadow');
+      // v14 · tinta: the page rises over Bicara BCT; once it rests the screen under it is gone
+      await t.pump(const Duration(milliseconds: 500));
       await t.pump(const Duration(milliseconds: 500));
       expect(find.text('BCT A'), findsAtLeastNWidgets(1));
       expect(find.text('BCT B'), findsOneWidget);

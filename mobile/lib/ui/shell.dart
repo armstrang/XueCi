@@ -277,9 +277,13 @@ class _ShellState extends State<Shell> {
           body: Stack(
             children: [
               // v14: the painted sky, tall on Home and low elsewhere, fading into the page
-              const Positioned.fill(child: PaintedSky()),
-              // qi in the air (storm clouds during a tribulation); not in an HSK simulation
-              if (!app.inExam) Positioned.fill(child: QiField(storm: s == 'bt')),
+              const Positioned.fill(child: _SkyHost()),
+              // qi in the air: on Home (v14 · tinta: only there, so other screens draw nothing behind them) and as
+              // storm clouds during a tribulation; never in an HSK simulation
+              // (the slot is always there: a missing child would shift the stage below and rebuild it)
+              Positioned.fill(
+                child: !app.inExam && (s == 'home' || s == 'bt') ? QiField(storm: s == 'bt') : const SizedBox.shrink(),
+              ),
               // v14: the stage (swipes between the tab screens, pages that grow out of their buttons); it steps aside
               // while the gate's rite shows the sky alone
               Positioned.fill(
@@ -725,5 +729,15 @@ class _Gated extends StatelessWidget {
     child: child,
     builder: (c, g, child) =>
         Visibility(visible: !g, maintainState: true, maintainAnimation: true, maintainSize: true, child: child!),
+  );
+}
+
+/// the painting, built again when the screen changes (it stirs only on Home)
+class _SkyHost extends StatelessWidget {
+  const _SkyHost();
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: app,
+    builder: (c, _) => PaintedSky(live: app.screen == 'home'),
   );
 }
