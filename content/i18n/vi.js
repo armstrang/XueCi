@@ -748,6 +748,14 @@ I18N.vi = {
     low: 'Tiết kiệm',
     full: 'Đầy đủ',
   },
+  hxT: 'Rung',
+  hxM: { full: 'Đầy đủ', soft: 'Nhẹ', off: 'Tắt' },
+  hxNote: (m) =>
+    m === 'off'
+      ? 'Điện thoại không rung trong ứng dụng này.'
+      : m === 'soft'
+        ? 'Rung nhẹ hơn.'
+        : 'Một lần rung cho mỗi lần chạm, trang, câu trả lời và bài thi. Theo cài đặt rung khi chạm của điện thoại.',
   fxNote: (m, d) =>
     m === 'auto'
       ? `Theo điện thoại này: hiện là ${d === 'low' ? 'nhẹ' : 'đầy đủ'}.`

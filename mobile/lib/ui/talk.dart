@@ -7,9 +7,9 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import '../app/native.dart';
 import '../data/bct.dart' show BctS;
 import '../app/speaking_i18n.dart';
@@ -859,7 +859,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
                       onSky: true,
                       label: t.talkTitle,
                       onSelect: (i) {
-                        HapticFeedback.selectionClick();
+                        Hx.tick();
                         setState(() => talkHubMode = i);
                       },
                     ),
@@ -1781,7 +1781,7 @@ class _GoodSealState extends State<_GoodSeal> with SingleTickerProviderStateMixi
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final calm = calmOf(context);
-      if (!calm) HapticFeedback.mediumImpact();
+      Hx.seal();
       springTo(_c, 1, const Spr(.4, .62), calm: calm);
     });
   }

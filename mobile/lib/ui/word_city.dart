@@ -14,9 +14,9 @@ import 'dart:math' as math;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import '../app/bct_engine.dart' show BctEngine;
 import '../data/bct.dart';
 import '../data/bct_topics.dart';
@@ -255,7 +255,7 @@ class _WordCityState extends State<WordCity> with TickerProviderStateMixin {
     if (l.b.isEmpty) return;
     k = k.clamp(0, l.b.length - 1);
     if (k != _bi) {
-      HapticFeedback.selectionClick();
+      Hx.tick();
       setState(() {
         _bi = k;
         if (_sel != null && _sel!.$1 != k) _sel = null;
@@ -285,7 +285,7 @@ class _WordCityState extends State<WordCity> with TickerProviderStateMixin {
     final hit = _lay.hitWindow(_city(local));
     if (hit == null) return;
     if (hit != _sel) {
-      if (tick) HapticFeedback.selectionClick();
+      if (tick) Hx.tick();
       setState(() => _sel = hit);
     }
   }
@@ -295,7 +295,7 @@ class _WordCityState extends State<WordCity> with TickerProviderStateMixin {
     final c = _city(local);
     final hit = _lay.hitWindow(c);
     if (hit != null) {
-      HapticFeedback.selectionClick();
+      Hx.tick();
       setState(() => _sel = hit);
       if (hit.$1 != _bi) _glideTo(hit.$1);
       return;
@@ -402,7 +402,7 @@ class _WordCityState extends State<WordCity> with TickerProviderStateMixin {
                         ..onLongPressStart = (d) {
                           _holding = true;
                           _wake();
-                          HapticFeedback.lightImpact();
+                          Hx.grab();
                           _pickAt(d.localPosition, tick: false);
                         }
                         ..onLongPressMoveUpdate = (d) {

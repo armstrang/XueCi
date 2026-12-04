@@ -13,6 +13,7 @@ import '../engine/model.dart';
 import '../i18n/l10.dart';
 import 'app.dart';
 import 'grammar.dart';
+import 'haptics.dart';
 import 'speech.dart';
 import 'native.dart';
 
@@ -637,6 +638,7 @@ class Runner {
     m.adv = mockAdvice(m);
     lm.updWeak();
     a.inExam = false;
+    Hx.seal();
   }
 
   List<({String t, String? bk, String? bl})> mockAdvice(MockRun m) {

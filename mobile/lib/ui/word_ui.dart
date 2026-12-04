@@ -6,9 +6,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import '../app/mastery.dart';
 import '../app/native.dart';
 import '../app/speech.dart';
@@ -78,7 +78,7 @@ class Spk extends StatelessWidget {
             speak(text, pinyin: pinyin, id: key);
           },
           onLongPress: () {
-            HapticFeedback.lightImpact();
+            Hx.grab();
             if (app.ttsOK) onSpoken?.call();
             speak(text, pinyin: pinyin, slow: true, id: key);
           },
@@ -833,11 +833,11 @@ class _SpeakAreaState extends State<SpeakArea> {
 
   Future<void> _tap() async {
     if (busy) {
-      HapticFeedback.selectionClick();
+      Hx.tick();
       Native.I.listenStop();
       return;
     }
-    HapticFeedback.lightImpact();
+    Hx.sheet();
     app.stopSpeaking();
     setState(() {
       busy = true;
@@ -869,7 +869,7 @@ class _SpeakAreaState extends State<SpeakArea> {
     });
     if (r != null && r.heard.isNotEmpty) {
       final sc = speakScore(r, widget.target);
-      sc >= 76 ? HapticFeedback.lightImpact() : HapticFeedback.mediumImpact();
+      sc >= 76 ? Hx.ok() : Hx.no();
       widget.onResult?.call(r);
     }
   }

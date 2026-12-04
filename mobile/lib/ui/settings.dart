@@ -8,10 +8,10 @@ import 'dart:math' as math;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import '../app/speech.dart';
 import '../app/native.dart';
 import '../i18n/l10.dart';
@@ -186,7 +186,7 @@ class Seg extends StatelessWidget {
                       child: GestureDetector(
                         behavior: HitTestBehavior.opaque,
                         onTap: () {
-                          if (v != value) HapticFeedback.selectionClick();
+                          if (v != value) Hx.tick();
                           onPick(v);
                         },
                         child: Container(
@@ -391,14 +391,14 @@ class _SettingsState extends State<_Settings> {
               value: app.sfx,
               activeTrackColor: th.acc,
               onChanged: (v) {
-                HapticFeedback.selectionClick();
+                Hx.tick();
                 app.setSfx(v);
                 if (v) app.playSfx('ok');
               },
             ),
             onTap: () {
               final next = !app.sfx;
-              HapticFeedback.selectionClick();
+              Hx.tick();
               app.setSfx(next);
               if (next) app.playSfx('ok');
             },
@@ -481,6 +481,33 @@ class _SettingsState extends State<_Settings> {
                 ),
                 const SizedBox(height: 8),
                 Text(t.fxNote(app.fxPref, app.fxDetect()), style: F.s(13.5, c: p.soft, h: 1.45)),
+              ],
+            ),
+          ),
+          Glass(
+            solid: true,
+            radius: 18,
+            padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(t.hxT, style: F.s(15, w: FontWeight.w700, c: p.fg)),
+                const SizedBox(height: 8),
+                Seg(
+                  label: t.hxT,
+                  value: app.hx,
+                  options: [for (final k in const ['full', 'soft', 'off']) (k, L10.text(t.hxM[k]), null)],
+                  onPick: (v) {
+                    if (v == app.hx) return;
+                    app.hx = v;
+                    app.saveUI();
+                    app.changed();
+                    // the new strength, felt at once
+                    Hx.tick();
+                  },
+                ),
+                const SizedBox(height: 8),
+                Text(t.hxNote(app.hx), style: F.s(13.5, c: p.soft, h: 1.45)),
               ],
             ),
           ),
@@ -1019,7 +1046,7 @@ void eggTap(BuildContext context) {
   _eggTaps.add(now);
   if (_eggTaps.length < 7) return;
   _eggTaps.clear();
-  HapticFeedback.mediumImpact();
+  Hx.seal();
   app.note['egg'] = ((app.note['egg'] as num?) ?? 0) + 1;
   app.saveNote();
   final open = app.band;
@@ -1116,7 +1143,7 @@ class ThemeSwatches extends StatelessWidget {
 
   static void pick(BuildContext context, String k) {
     if (k == app.theme) return;
-    HapticFeedback.selectionClick();
+    Hx.tick();
     if (calmOf(context)) {
       app.setTheme(k);
       return;

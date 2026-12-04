@@ -13,9 +13,9 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import '../app/bct_rank.dart';
 import 'glass.dart';
 import 'icons.dart';
@@ -130,7 +130,7 @@ class _NiagaAbacusState extends State<NiagaAbacus> with TickerProviderStateMixin
       _timers.add(
         Timer(Duration(milliseconds: 120 + i * 140), () {
           if (!mounted) return;
-          HapticFeedback.selectionClick();
+          Hx.tick();
           springTo(_rod[i], 1, const Spr(.46, .8));
         }),
       );
@@ -155,7 +155,7 @@ class _NiagaAbacusState extends State<NiagaAbacus> with TickerProviderStateMixin
       _sel >= 0 ? _sel : [for (var i = 0; i < 5; i++) i].reduce((a, b) => v.r[b] < v.r[a] ? b : a);
 
   void _pick(int i) {
-    HapticFeedback.selectionClick();
+    Hx.tick();
     setState(() => _sel = (i + 5) % 5);
   }
 
@@ -593,7 +593,7 @@ class _NiagaLedgerState extends State<NiagaLedger> {
   void _pick(double x, double w) {
     final i = (x / w * 14).floor().clamp(0, 13);
     if (i != _sel) {
-      HapticFeedback.selectionClick();
+      Hx.tick();
       setState(() => _sel = i);
     }
   }

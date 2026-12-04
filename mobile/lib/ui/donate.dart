@@ -4,9 +4,9 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import '../app/native.dart';
 import 'glass.dart';
 import 'icons.dart';
@@ -247,7 +247,7 @@ class _ThanksState extends State<_Thanks> with SingleTickerProviderStateMixin {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final calm = calmOf(context);
-      if (!calm) HapticFeedback.mediumImpact();
+      Hx.seal();
       springTo(_c, 1, const Spr(.42, .6), calm: calm);
     });
   }

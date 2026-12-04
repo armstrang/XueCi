@@ -14,9 +14,9 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import '../data/words.dart';
 import '../engine/fsrs.dart' as fsrs;
 import 'glass.dart';
@@ -447,7 +447,7 @@ class WordOrbState extends State<WordOrb> with SingleTickerProviderStateMixin {
             dragging = false;
             _wake();
             if (widget.home) {
-              HapticFeedback.lightImpact();
+              Hx.open();
               widget.onTap?.call();
               return;
             }
@@ -462,7 +462,7 @@ class WordOrbState extends State<WordOrb> with SingleTickerProviderStateMixin {
                 best = i;
               }
             }
-            if (best >= 0) HapticFeedback.selectionClick();
+            if (best >= 0) Hx.tick();
             if (best != tipI) setState(() => tipI = best);
             widget.onPick?.call(
               best >= 0 ? lights[best].d : null,

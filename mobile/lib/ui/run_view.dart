@@ -10,6 +10,7 @@ import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import '../data/pinyin.dart';
 import '../app/runner.dart';
 import '../data/words.dart';
@@ -861,7 +862,7 @@ class _CardSwipeState extends State<CardSwipe> with SingleTickerProviderStateMix
       return;
     }
     _gone = true;
-    HapticFeedback.mediumImpact();
+    Hx.snap();
     final right = x != 0 ? x > 0 : v > 0;
     if (still) {
       _a.value = 0;
@@ -899,7 +900,7 @@ class _CardSwipeState extends State<CardSwipe> with SingleTickerProviderStateMix
                 final right = x > 0;
                 if (k >= 1 && !_buzzed) {
                   _buzzed = true;
-                  HapticFeedback.selectionClick();
+                  Hx.tick();
                 } else if (k < 1) {
                   _buzzed = false;
                 }
@@ -1096,9 +1097,13 @@ class _OptBtnState extends State<OptBtn> with SingleTickerProviderStateMixin {
     }
     if (widget.picked) {
       if (widget.state == true) {
-        HapticFeedback.lightImpact();
+        // the third right answer in a row: a little spin instead of the click (where the bar turns gold)
+        final rc = app.runner.run?.recent ?? const <bool>[];
+        final n = rc.length;
+        final third = n >= 3 && rc[n - 1] && rc[n - 2] && rc[n - 3] && (n == 3 || !rc[n - 4]);
+        (third ? Hx.streak : Hx.ok).play();
       } else {
-        HapticFeedback.mediumImpact();
+        Hx.no();
       }
     }
   }

@@ -8,7 +8,8 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+
+import '../app/haptics.dart';
 
 import 'glass.dart';
 import 'theme.dart';
@@ -203,7 +204,7 @@ class _LensRowState extends State<LensRow> with SingleTickerProviderStateMixin {
     _fromDrag = true;
     setState(() => _dragL = null);
     if (best != _to) {
-      HapticFeedback.selectionClick();
+      Hx.tick();
       widget.onSelect(best);
     } else {
       _from = _to;

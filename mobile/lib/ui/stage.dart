@@ -4,7 +4,8 @@
 ///   finger's speed to the spring. A tap on a tab more than one away starts half-way (only the two screens involved
 ///   are drawn, the ones between never flash past).
 /// - v14 · tinta (Josh: "make the motion one with the app"): a page (List, Cards, Quiz, …) rises like a sheet of paper
-///   laid on the painting (24 dp and a fade, 280 ms, no bounce), the screen under it steps back to .97 and dims 8 %;
+///   laid on the painting (56 dp, ≈450 ms, no bounce; v14 · sutra), the screen under it steps back to .94, dims 15 % and
+///   rounds its corners like a card;
 ///   the tile's hanzi seal flies to the page's title as it rises and back into the tile when the page sinks (200 ms).
 ///   Tab screens cross-fade with a 16 dp shift. Drag from the left edge (≤ 30 dp) to close a page: it follows the
 ///   finger to the right; past 110 dp or faster than 750 dp/s it slides away with the finger's speed, otherwise it
@@ -16,9 +17,9 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import 'frame_meter.dart';
 import 'glass.dart';
 import 'motion.dart';
@@ -148,6 +149,8 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
     final a = rootIndex(from), b = rootIndex(s);
     TapOrigin.take(); // used once: a later change of screen never grows out of it
     FrameMeter.mark('$from→$s');
+    // v14 · sutra: a move that is still running turns round where it is (Apple: every motion can be interrupted)
+    final wasK = _kind, wasPrev = _prev, wasT = _t.value, wasV = _t.velocity, moving = _t.isAnimating;
     _prev = from;
     _cur = s;
     if (_paging) {
@@ -183,16 +186,19 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
       _kind = _Kind.rise;
       _hop = SealHop.take();
       if (_hop != null) _hops[s] = _hop!;
-      _t.value = 0;
-      springTo(_t, 1, Spr.rise, eps: .004);
-      HapticFeedback.lightImpact();
+      final back = wasK == _Kind.sink && moving && wasPrev == s;
+      _t.value = back ? wasT : 0;
+      springTo(_t, 1, Spr.rise, v: back ? wasV : 0, eps: .004);
+      Hx.open();
     } else if (a < 0) {
       // a page sinks back (to a tab screen or to the page that opened it)
       _takeShot(from);
       _kind = _Kind.sink;
       _hop = _hops.remove(from);
-      _t.value = 1;
-      springTo(_t, 0, Spr.sink, eps: .004);
+      final back = wasK == _Kind.rise && moving && wasPrev == s;
+      _t.value = back ? wasT : 1;
+      springTo(_t, 0, Spr.sink, v: back ? wasV : 0, eps: .004);
+      Hx.close();
     } else {
       _kind = _Kind.fade;
       _t.value = 0;
@@ -251,7 +257,7 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
     var target = 0.0;
     if (_nb != null && (x.abs() > .5 || (v.abs() > .9 && v.sign == x.sign))) target = x.sign;
     final calm = _calm;
-    if (target != 0) HapticFeedback.selectionClick();
+    if (target != 0) Hx.tick();
     final ctl = springTo(_drag, target, Spr.glide, v: v, calm: calm);
     void tick() {
       pagerPos.value = i - _drag.value;
@@ -267,7 +273,7 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
         _paging = true;
         _drag.value = 0;
         app.go(to);
-        if (to == 'soul' || to == 'bctstats') HapticFeedback.lightImpact();
+        if (to == 'soul' || to == 'bctstats') Hx.open();
       } else {
         setState(() => _nb = null);
         _drag.value = 0;
@@ -308,7 +314,7 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
     final moved = (1 - _t.value) * w * .9;
     if (moved > 110 || v > 750) {
       _edgeV = -v / (w * .9);
-      HapticFeedback.selectionClick();
+      Hx.close();
       _goBack();
     } else {
       _edging = false;
@@ -418,25 +424,36 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
         builder: (c, child) {
           final k = _t.value.clamp(0.0, 1.0);
           final x = side ? (1 - k) * size.width : 0.0;
-          final y = side ? 0.0 : (1 - k) * (sinking ? 20 : 32);
-          // the fade runs with the move (rising: over 70 % of it), so the page is seen rising, not just there
-          final o = side ? 1.0 : (sinking ? ss(.04, .8, k) : ss(0, .7, k));
+          final y = side ? 0.0 : (1 - k) * (sinking ? 40 : 56);
+          // v14 · sutra: the page is there almost at once and then seen travelling the whole way (a fade that runs
+          // with the move reads as a blink); it goes only at the very end of a sink
+          final o = side ? 1.0 : (sinking ? ss(0, .3, k) : ss(0, .22, k));
+          // the screen under it steps back like a card: smaller, darker, its corners rounding
+          final r = 26 * k;
+          final pr = side ? 0.0 : 26 * (1 - k);
+          Widget moved = Transform.translate(offset: Offset(x, y), child: child);
+          if (pr > .5) {
+            moved = ClipRRect(borderRadius: BorderRadius.vertical(top: Radius.circular(pr)), child: moved);
+          }
           return Stack(
             children: [
-              Transform.scale(scale: lerpD(1, .97, k), child: _page(under)),
+              const ColoredBox(color: Color(0xFF000000), child: SizedBox.expand()),
+              Transform.scale(
+                scale: lerpD(1, .94, k),
+                child: r > .5
+                    ? ClipRRect(borderRadius: BorderRadius.circular(r), child: _page(under))
+                    : _page(under),
+              ),
               IgnorePointer(
                 child: ColoredBox(
-                  color: Colors.black.withValues(alpha: .08 * k),
+                  color: Colors.black.withValues(alpha: .15 * k),
                   child: const SizedBox.expand(),
                 ),
               ),
               // a sinking page is only a picture: touches go to the screen under it
               IgnorePointer(
                 ignoring: sinking,
-                child: Opacity(
-                  opacity: o,
-                  child: Transform.translate(offset: Offset(x, y), child: child),
-                ),
+                child: Opacity(opacity: o, child: moved),
               ),
               if (hop != null && !side) _Hop(hop: hop, k: k, top: MediaQuery.paddingOf(c).top, sinking: sinking),
             ],

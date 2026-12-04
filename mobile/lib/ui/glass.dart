@@ -7,7 +7,8 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+
+import '../app/haptics.dart';
 
 import '../app/app.dart';
 import 'motion.dart';
@@ -446,7 +447,7 @@ class Press extends StatefulWidget {
     required this.child,
     this.onTap,
     this.onLongPress,
-    this.scale = .955,
+    this.scale = .965,
     this.label,
     this.button = true,
     this.selected = false,
@@ -522,10 +523,7 @@ class _PressState extends State<Press> with TickerProviderStateMixin {
       onTapUp: on ? (_) => _up() : null,
       onTapCancel: on ? _up : null,
       onTap: on
-          ? () {
-              HapticFeedback.selectionClick();
-              widget.onTap!();
-            }
+          ? () => Hx.touch(widget.onTap!)
           : null,
       onLongPress: widget.onLongPress,
       child: w,

@@ -95,6 +95,13 @@ class Native {
     }
   }
 
+  /// v14 · sutra: one haptic word (Haptics.kt); false when the phone side is not there (tests, other platforms)
+  bool haptic(String word, double scale) {
+    if (callTest != null || off || kIsWeb || !Platform.isAndroid) return false;
+    _ch.invokeMethod<void>('haptic', {'w': word, 's': scale}).catchError((_) {});
+    return true;
+  }
+
   /// the app's own files folder (the store lives in `files/store`)
   Future<String?> filesDir() => _call<String>('filesDir');
 

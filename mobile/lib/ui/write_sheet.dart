@@ -6,9 +6,9 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import '../data/strokes.dart';
 import 'glass.dart';
 import 'icons.dart';
@@ -332,7 +332,7 @@ class _WriteSheetState extends State<_WriteSheet> with TickerProviderStateMixin 
       final finishedChar = nextDone >= sc.count;
       _hintCtrl.stop();
       if (finishedChar) {
-        HapticFeedback.mediumImpact();
+        Hx.ok();
         app.playSfx('done');
         if (MediaQuery.disableAnimationsOf(context)) {
           _sealCtrl.value = 1.0;
@@ -340,7 +340,7 @@ class _WriteSheetState extends State<_WriteSheet> with TickerProviderStateMixin 
           _sealCtrl.forward(from: 0);
         }
       } else {
-        HapticFeedback.selectionClick();
+        Hx.tick();
         app.playSfx('tick');
       }
       setState(() {
@@ -361,7 +361,7 @@ class _WriteSheetState extends State<_WriteSheet> with TickerProviderStateMixin 
         }
       }
     } else {
-      HapticFeedback.lightImpact();
+      Hx.no();
       final nextMisses = _misses + 1;
       final reduced = MediaQuery.disableAnimationsOf(context);
       setState(() {

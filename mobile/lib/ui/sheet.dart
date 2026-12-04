@@ -7,9 +7,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import 'glass.dart';
 import 'icons.dart';
 import 'motion.dart';
@@ -23,6 +23,7 @@ Future<T?> openSheet<T>(
   String? name,
 }) {
   final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+  Hx.sheet();
   return showGeneralDialog<T>(
     context: context,
     barrierDismissible: dismissible,
@@ -38,7 +39,7 @@ Future<T?> openSheet<T>(
       child: ListenableBuilder(listenable: app, builder: (c, _) => Builder(builder: body)),
     ),
     transitionBuilder: (c, a, _, child) => child,
-  );
+  ).whenComplete(Hx.unsheet.play);
 }
 
 /// how far a sheet is open (0 → 1); its content opens a step behind it
@@ -188,7 +189,7 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
           _y.value = (px >= 0 ? px : -rubber(-px, 50)) / h;
           if (!_ticked && _y.value > .32) {
             _ticked = true;
-            HapticFeedback.selectionClick();
+            Hx.tick();
           } else if (_ticked && _y.value < .3) {
             _ticked = false;
           }

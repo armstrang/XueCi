@@ -11,9 +11,9 @@ library;
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import '../i18n/l10.dart';
 import 'flight.dart';
 import 'glass.dart';
@@ -86,7 +86,7 @@ class _Home14State extends State<Home14> {
     sky.pull.jump(p);
     if (!_ticked && p > 84) {
       _ticked = true;
-      HapticFeedback.selectionClick();
+      Hx.tick();
       app.toast(app.t.pullToast);
     }
   }

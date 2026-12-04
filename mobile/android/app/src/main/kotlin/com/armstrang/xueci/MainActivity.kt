@@ -163,6 +163,12 @@ class MainActivity : FlutterActivity() {
         channel.setMethodCallHandler { call, result ->
             when (call.method) {
                 "filesDir" -> result.success(filesDir.absolutePath)
+                "haptic" -> {
+                    val w = call.argument<String>("w") ?: "tap"
+                    val sc = (call.argument<Double>("s") ?: 1.0).toFloat()
+                    Haptics.play(applicationContext, w, sc)
+                    result.success(null)
+                }
                 "refreshWidgets" -> {
                     XueciWidget.update(applicationContext)
                     result.success(null)

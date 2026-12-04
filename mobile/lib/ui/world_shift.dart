@@ -8,9 +8,9 @@ library;
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import 'glass.dart';
 import 'motion.dart';
 import 'theme.dart';
@@ -23,7 +23,7 @@ class WorldShift {
 
   static void go(BuildContext context, bool bct) {
     if (bct == app.bctMode || busy) return;
-    HapticFeedback.selectionClick();
+    Hx.tick();
     if (calmOf(context)) {
       app.setStudy(bct ? 'bct' : 'hsk');
       return;
@@ -36,7 +36,7 @@ class WorldShift {
       eps: .004,
       done: () {
         app.setStudy(bct ? 'bct' : 'hsk');
-        HapticFeedback.lightImpact();
+        Hx.snap();
         cover.to(2, const Spr(.6, 1), eps: .004, done: () => cover.jump(0));
       },
     );

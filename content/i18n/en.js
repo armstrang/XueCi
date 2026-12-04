@@ -763,6 +763,14 @@ I18N.en = {
     low: 'Light',
     full: 'Full',
   },
+  hxT: 'Haptics',
+  hxM: { full: 'Full', soft: 'Soft', off: 'Off' },
+  hxNote: (m) =>
+    m === 'off'
+      ? 'The phone does not vibrate in this app.'
+      : m === 'soft'
+        ? 'Lighter vibrations.'
+        : 'One vibration for each touch, page, answer and test. Follows your phone\'s touch vibration setting.',
   fxNote: (m, d) =>
     m === 'auto'
       ? `Matched to this phone: now ${d === 'low' ? 'light' : 'full'}.`

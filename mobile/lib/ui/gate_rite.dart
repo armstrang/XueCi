@@ -21,9 +21,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import '../data/strokes.dart' show parseStrokeSvg;
 import 'glass.dart';
 import 'motion.dart';
@@ -100,7 +100,7 @@ class _GateRiteState extends State<GateRite> with SingleTickerProviderStateMixin
     final t = _t0 + el.inMicroseconds / 1e6;
     if (!_stamped && t >= 1.12) {
       _stamped = true;
-      HapticFeedback.mediumImpact();
+      Hx.seal();
     }
     if (!_sky && t >= 2.35) {
       _sky = true;
@@ -108,7 +108,7 @@ class _GateRiteState extends State<GateRite> with SingleTickerProviderStateMixin
     }
     if (!_opened && t >= 4.3) {
       _opened = true;
-      HapticFeedback.mediumImpact();
+      Hx.win();
     }
     _clock.value = math.min(t, end + 2);
     if (t > end + 2) _ticker.stop();
@@ -128,7 +128,7 @@ class _GateRiteState extends State<GateRite> with SingleTickerProviderStateMixin
   Future<void> _enter() async {
     if (_closing) return;
     _closing = true;
-    HapticFeedback.selectionClick();
+    Hx.tick();
     sky.gating.value = false;
     if (mounted) Navigator.of(context).pop();
   }

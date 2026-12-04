@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import '../i18n/l10.dart' show jsTruthy;
 import '../app/bct_rank.dart';
 import '../app/native.dart';
@@ -513,7 +514,7 @@ class _SoulStampState extends State<SoulOrbButton> with TickerProviderStateMixin
 
   void _onPulse() {
     if (!mounted || (MediaQuery.maybeDisableAnimationsOf(context) ?? false)) return;
-    HapticFeedback.lightImpact();
+    Hx.seal();
     _pulse.forward(from: 0);
   }
 

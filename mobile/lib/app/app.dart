@@ -344,6 +344,7 @@ class App extends ChangeNotifier {
   bool sfx = true; // crisp offline UI sound cues (jade/wood tones; toggleable in Settings)
   String theme = 'auto';
   String fxPref = 'full'; // Josh: glassy by default; auto and low stay in Settings
+  String hx = 'full'; // v14 · sutra: haptics full / soft / off (hsk16_ui 'hx')
   bool fxDown = false; // the frame watcher stepped down once (xc_fxd)
   Map<String, dynamic> note = {};
 
@@ -363,6 +364,7 @@ class App extends ChangeNotifier {
     if ((ttsRate - 0.9).abs() > 0.01) 'tr': ttsRate,
     if (ttsVoice != null && ttsVoice!.isNotEmpty) 'tv': ttsVoice,
     if (!sfx) 'sfx': 0,
+    if (hx != 'full') 'hx': hx,
   });
   void saveNote() => store.set('xc_note', note);
 
@@ -395,6 +397,7 @@ class App extends ChangeNotifier {
       if (qn is num && qSizes.contains(qn.toInt())) qN = qn.toInt();
       if (cn is num && cSizes.contains(cn.toInt())) cN = cn.toInt();
       mockShort = ui['mks'] == 1;
+      if (const ['full', 'soft', 'off'].contains(ui['hx'])) hx = ui['hx'] as String;
       if (spkLevels.contains(ui['spk'])) spk = ui['spk'] as String;
       final hk = ui['hk'];
       if (hk is num && hkLevels.contains(hk.toInt())) hkLv = hk.toInt();

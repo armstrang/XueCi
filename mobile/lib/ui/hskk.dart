@@ -12,9 +12,9 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import '../app/daily_talk.dart';
 import '../app/hskk.dart';
 import '../app/native.dart';
@@ -281,7 +281,7 @@ class _HskkScreenState extends State<HskkScreen> {
                   app.toast(t.hkLocked(hkBand(i + 1)));
                   return;
                 }
-                HapticFeedback.selectionClick();
+                Hx.tick();
                 app.hkLv = i + 1;
                 app.saveUI();
                 app.changed();
@@ -355,7 +355,7 @@ class _HskkScreenState extends State<HskkScreen> {
                   onSky: true,
                   label: t.hkTitle2,
                   onSelect: (i) {
-                    HapticFeedback.selectionClick();
+                    Hx.tick();
                     setState(() => hskkHubMode = i);
                   },
                 ),
@@ -418,7 +418,7 @@ class _HskkScreenState extends State<HskkScreen> {
               onSky: true,
               label: 'HSK',
               onSelect: (i) {
-                HapticFeedback.selectionClick();
+                Hx.tick();
                 pick(i + 1);
               },
             ),
@@ -1010,7 +1010,7 @@ class _HkRunState extends State<HkRunScreen> {
     if (run.mock) {
       _nextMock();
     } else {
-      t.score >= 76 ? HapticFeedback.lightImpact() : HapticFeedback.mediumImpact();
+      t.score >= 76 ? Hx.ok() : Hx.no();
       setState(() => ph = _Ph.result);
     }
   }
