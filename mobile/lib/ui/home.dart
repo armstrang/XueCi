@@ -13,6 +13,7 @@ import '../engine/learn.dart' show Stage;
 import '../i18n/l10.dart';
 import 'bct_study.dart';
 import 'glass.dart';
+import 'home14.dart';
 import 'icons.dart';
 import 'lens.dart';
 import 'qi.dart';
@@ -30,8 +31,14 @@ class HomeScreen extends StatelessWidget {
     final mq = MediaQuery.of(context);
     final bottom = mq.padding.bottom + 10 + 64 + 14; // above the tab bar
     final size = mq.size;
-    if (size.width >= 900 && size.height >= 540 && size.width > size.height) return const _HomeWide();
-    if (size.shortestSide >= 600) return const _HomeTall();
+    // v14 tablets: the phone's Home in a centred column on the painting, word mastery opened out beside it (landscape)
+    // or under it (upright)
+    if (size.width >= 900 && size.height >= 540 && size.width > size.height) {
+      return const Home14(maxW: 560, side: MasteryFull());
+    }
+    if (size.shortestSide >= 600) return const Home14(maxW: 600, extra: MasteryFull());
+    // v14 "Kabut Hidup": phones upright (a phone on its side keeps the scrolling layout below)
+    if (size.height >= 560) return const Home14();
     return SafeArea(
       bottom: false,
       child: Padding(
@@ -84,103 +91,6 @@ class HomeScreen extends StatelessWidget {
               ],
             );
           },
-        ),
-      ),
-    );
-  }
-}
-
-/// tablets in landscape: the realm and today on the left, word mastery with the HSK lens and counts on the right
-class _HomeWide extends StatelessWidget {
-  const _HomeWide();
-  @override
-  Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context);
-    return SafeArea(
-      bottom: false,
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(28, 10, 28, mq.padding.bottom + 92),
-        child: Column(
-          children: [
-            const HomeHeader(short: false),
-            const SizedBox(height: 16),
-            Expanded(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Expanded(
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 560),
-                        child: const Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Rise(1, child: RealmRow(tight: false)),
-                            SizedBox(height: 20),
-                            Rise(2, child: PlanCard(tight: false)),
-                            SizedBox(height: 14),
-                            Rise(3, child: StudyRow(tight: false)),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 28),
-                  Expanded(
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 560),
-                        child: const Rise(3, child: MasteryFull()),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// tablets upright: the phone's order in a centred column, word mastery opened out (HSK lens and counts)
-class _HomeTall extends StatelessWidget {
-  const _HomeTall();
-  @override
-  Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context);
-    return SafeArea(
-      bottom: false,
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(28, 10, 28, mq.padding.bottom + 92),
-        child: Column(
-          children: [
-            const HomeHeader(short: false),
-            Expanded(
-              child: Center(
-                child: SingleChildScrollView(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 600),
-                    child: const Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Rise(1, child: RealmRow(tight: false)),
-                        SizedBox(height: 22),
-                        Rise(2, child: PlanCard(tight: false)),
-                        SizedBox(height: 16),
-                        Rise(3, child: StudyRow(tight: false)),
-                        SizedBox(height: 22),
-                        Rise(3, child: MasteryFull()),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
         ),
       ),
     );

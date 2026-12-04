@@ -12,11 +12,14 @@ import '../app/bct_engine.dart';
 import '../app/speech.dart' show SpeakResult;
 import '../data/bct.dart';
 import '../data/pinyin.dart';
+import '../i18n/l10.dart';
 import 'bct_stats.dart';
+import 'bct_tower.dart';
 import 'bct_words.dart';
 import 'focus.dart';
 import 'glass.dart';
-import 'home.dart' show HomeHeader;
+import 'kit.dart';
+import 'home14.dart' show HomeTop14;
 import 'icons.dart';
 import 'run_view.dart' show CardFlip, CardSwipe, OptBtn, qtIcon;
 import 'splash.dart';
@@ -197,6 +200,7 @@ class _BctStudyState extends State<BctStudyScreen> {
       _openCards(BctEngine.reviewDeck(_words, app.bprog), 'review');
 
   void _openCards(List<BctW> words, String type) {
+    BctGain.mark();
     deck = words;
     i = 0;
     right = 0;
@@ -233,6 +237,7 @@ class _BctStudyState extends State<BctStudyScreen> {
   }
 
   void _startQuiz() {
+    BctGain.mark();
     final available = _available;
     final selected = _quizKind;
     final modes = selected != null && available.contains(selected)
@@ -503,9 +508,36 @@ class _BctStudyState extends State<BctStudyScreen> {
   @override
   Widget build(BuildContext context) {
     final th = Th.of(context);
-    final p = th.p;
     final t = app.t;
     app.backHook = _back;
+    // 商海 asked to practise one building: cards on its words
+    final topic = app.bctPendingTopic;
+    if (topic != null) {
+      app.bctPendingTopic = null;
+      final words = _words.where((w) => w.s == topic).toList();
+      if (words.isNotEmpty) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _openCards(BctEngine.pickDeck(words, app.bprog, _rnd, count: 12), 'cards');
+        });
+      }
+    }
+    // the trade abacus asked for one kind of practice
+    final act = app.bctPendingAct;
+    if (act != null) {
+      app.bctPendingAct = null;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        switch (act) {
+          case 'review':
+            final now = app.lm.now();
+            _words.any((w) => (app.bprog.reviewAt(w.h) ?? double.infinity) <= now) ? _startReview() : _startCards();
+          case 'quiz':
+            _startQuiz();
+          default:
+            _startCards();
+        }
+      });
+    }
     if (_top != app.scrollTop) {
       _top = app.scrollTop;
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -539,18 +571,11 @@ class _BctStudyState extends State<BctStudyScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (mode == 'home') ...[
-                const HomeHeader(short: false),
-                const SizedBox(height: 16),
-                Rise(
-                  1,
-                  child: Semantics(
-                    header: true,
-                    child: Text(
-                      t.bsTitle,
-                      style: F.s(28, w: FontWeight.w800, c: p.fg, ls: -.5),
-                    ),
-                  ),
-                ),
+                const HomeTop14(short: false),
+                const SizedBox(height: 22),
+                // v14: the rank tower stands where the orb stands in the HSK world
+                const Rise(1, child: BctTowerMark()),
+                const SizedBox(height: 4),
               ] else
                 Capsule(
                   title: mode == 'cards'
@@ -578,7 +603,7 @@ class _BctStudyState extends State<BctStudyScreen> {
                 ),
               const SizedBox(height: 14),
               if (mode == 'home')
-                Rise(2, child: body)
+                body
               else
                 AnimatedSwitcher(
                   duration: motion(context, 200),
@@ -597,212 +622,188 @@ class _BctStudyState extends State<BctStudyScreen> {
   }
 
   // ------------------------------------------------------------ home
-  Widget _reviewSchedule(Th th) {
-    final t = app.t;
-    final ids = _words.map(_id).toSet();
-    final now = app.lm.now();
-    final ready = ids
-        .where((id) => (app.bprog.reviewAt(id) ?? double.infinity) <= now)
-        .length;
-    final counts = app.bprog.reviewDays(ids);
-    final n = app.fmt(ready);
-    final highest = counts.fold<int>(0, math.max);
-    final p = th.p;
-    return Glass(
-      radius: 22,
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            t.bsSchedT,
-            style: F.s(16, w: FontWeight.w800, c: p.fg),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            '${t.bsReadyNow} · $n',
-            style: F.s(13, c: p.soft),
-          ),
-          const SizedBox(height: 6),
-          if (highest > 0) ...[
-            Text(
-              '${t.bsScheduled} · ${t.bsToday} ${app.fmt(counts[0])} · ${t.bsTomorrow} ${app.fmt(counts[1])}',
-              style: F.s(12.5, c: p.soft),
-            ),
-            const SizedBox(height: 8),
-          ],
-          if (highest == 0)
-            Text(t.bsSchedEmpty, style: F.s(12.5, c: p.mute))
-          else
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                for (final (day, count) in counts.indexed)
-                  Expanded(
-                    child: Semantics(
-                      label:
-                          '${day == 0
-                              ? t.bsToday
-                              : day == 1
-                              ? t.bsTomorrow
-                              : '+$day'} · $count',
-                      child: Column(
-                        children: [
-                          Text(app.fmt(count), style: F.s(11, c: p.soft, feat: F.tab)),
-                          const SizedBox(height: 4),
-                          Container(
-                            width: 10,
-                            height: count == 0 ? 2 : 4 + 40 * count / highest,
-                            decoration: BoxDecoration(
-                              color: count == 0 ? p.line : th.acc,
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            day == 0 ? '0' : '+$day',
-                            style: F.s(11, c: p.mute, feat: F.tab),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          if (ready > 0) ...[
-            const SizedBox(height: 12),
-            MainBtn(t.bsReviewN(n), wide: true, radius: 16, onTap: _startReview),
-          ],
-        ],
-      ),
-    );
-  }
-
+  /// v14 (prototype): the BCT home mirrors Home: the book switch, "Latihan kerja" on paper (the words waiting or new,
+  /// Start, the first due words), four pastel tiles
   Widget _home(Th th) {
     final p = th.p;
     final t = app.t;
     final ws = _words;
-    Widget book(String b) {
-      final on = app.bctBook == b;
-      final n = app.lm.bct?.wordsOf(b).length ?? 0;
-      return Expanded(
-        child: Press(
-          onTap: () => setState(() => app.bctBook = b),
-          scale: .96,
-          selected: on,
-          label: '${t.bsBook(b.toUpperCase())}, ${t.bwCount(app.fmt(n))}',
-          child: Tile(
-            radius: 20,
-            color: on ? th.acc.withValues(alpha: .14) : null,
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Column(
-              children: [
-                Text(
-                  t.bsBook(b.toUpperCase()),
-                  style: F.s(17, w: FontWeight.w800, c: on ? th.acc : p.fg),
-                ),
-                Text(t.bwCount(app.fmt(n)), style: F.s(12.5, c: p.soft)),
-              ],
+    final now = app.lm.now();
+    final ready = ws.where((w) => (app.bprog.reviewAt(w.h) ?? double.infinity) <= now).toList();
+    final rev = ready.length;
+    final neu = rev > 0 ? 0 : math.min(12, ws.where((w) => !app.bprog.seen(w.h)).length);
+    final n = rev > 0 ? rev : neu;
+    final min = math.max(1, (n * 7 / 60).round());
+    final held = ws.where((w) => app.bprog.held(w.h)).length;
+    final info = app.bctInfo;
+    final acc = info.answers >= 10 ? (info.right * 100 / info.answers).round() : -1;
+    final chips = (rev > 0 ? ready : ws.where((w) => !app.bprog.seen(w.h)).toList()).take(4).toList();
+    Widget chip(BctW w) => Container(
+      height: 32,
+      padding: const EdgeInsets.symmetric(horizontal: 11),
+      decoration: BoxDecoration(color: p.sky.pc, borderRadius: BorderRadius.circular(11)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 6,
+            height: 6,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: app.bprog.held(w.h) ? p.good : (app.bprog.seen(w.h) ? p.sYellow : p.bad),
             ),
           ),
-        ),
-      );
-    }
-
-    Widget tile(String label, Widget icon, VoidCallback f) => Expanded(
-      child: Press(
-        onTap: ws.isEmpty ? () {} : f,
-        label: label,
-        child: Glass(
-          radius: 22,
-          height: 74,
-          padding: const EdgeInsets.symmetric(horizontal: 6),
-          child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                icon,
-                const SizedBox(height: 4),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    style: F.s(13, w: FontWeight.w800, c: p.fg),
-                  ),
-                ),
-              ],
-            ),
+          const SizedBox(width: 7),
+          Text(
+            w.h,
+            locale: const Locale('zh', 'CN'),
+            style: F.s(15.5, family: F.hz, w: FontWeight.w700, c: p.sky.onPc),
           ),
-        ),
+        ],
       ),
     );
-
+    final today = Paper(
+      padding: const EdgeInsets.fromLTRB(18, 16, 16, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    t.bctTodayT,
+                    style: F.s(23, family: F.news, w: FontWeight.w500, c: p.fg, ls: -.2, h: 1.15),
+                  ),
+                ),
+              ),
+              if (n > 0) SoftPill(t.todoMin(min)),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.baseline,
+                        textBaseline: TextBaseline.alphabetic,
+                        children: [
+                          RollNum(
+                            n,
+                            format: app.fmt,
+                            style: F.s(46, w: FontWeight.w300, c: p.fg, feat: F.tab, h: 1, ls: -1),
+                          ),
+                          const SizedBox(width: 6),
+                          Text(t.bctWordsUnit, style: F.s(14, c: p.soft)),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Rich(
+                      n == 0 ? t.bctAllDone : t.todoSub(rev, neu),
+                      style: F.s(12.5, c: p.soft),
+                      boldColor: p.good,
+                    ),
+                  ],
+                ),
+              ),
+              GoBtn(label: t.todoGo, onTap: ws.isEmpty ? null : (rev > 0 ? _startReview : _startCards)),
+            ],
+          ),
+          if (chips.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            SizedBox(
+              height: 32,
+              child: ClipRect(
+                child: OverflowBox(
+                  alignment: Alignment.centerLeft,
+                  maxWidth: double.infinity,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (final w in chips) ...[chip(w), const SizedBox(width: 6)],
+                      if (n > chips.length)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                          child: Text(
+                            t.todoMore(n - chips.length),
+                            style: F.s(12.5, w: FontWeight.w600, c: p.soft),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(t.bsSub, style: F.s(14, c: p.soft, h: 1.4)),
-            const SizedBox(height: 14),
-            Row(children: [book('a'), const SizedBox(width: 10), book('b')]),
-            const SizedBox(height: 14),
-            const BctRankCard(),
-            const SizedBox(height: 14),
-            _reviewSchedule(th),
-            const SizedBox(height: 14),
-          ],
+        Align(
+          alignment: Alignment.centerLeft,
+          child: SegPill(
+            items: [t.bsBook('A'), t.bsBook('B')],
+            selected: app.bctBook == 'b' ? 1 : 0,
+            // it sits where the painting has faded into the page: page ink, not sky ink
+            height: 34,
+            label: t.bwBookL,
+            onSelect: (k) => setState(() => app.bctBook = k == 1 ? 'b' : 'a'),
+          ),
         ),
-        Column(
-          children: [
-            Row(
-              children: [
-                tile(
-                  t.list,
-                  Icon2(I.list, size: 22, color: th.acc, width: 1.9),
-                  _openWords,
-                ),
-                const SizedBox(width: 10),
-                tile(
-                  t.card,
-                  Icon2(I.cards, size: 22, color: th.acc, width: 1.9),
-                  _startCards,
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                tile(
-                  t.quiz,
-                  Icon2(I.quiz, size: 22, color: th.acc, width: 1.9),
-                  _startQuiz,
-                ),
-                const SizedBox(width: 10),
-                tile(
-                  t.gram,
-                  MediaQuery.withNoTextScaling(
-                    child: Text(
-                      '语',
-                      locale: const Locale('zh', 'CN'),
-                      style: F.s(
-                        21,
-                        w: FontWeight.w800,
-                        c: th.acc,
-                        family: F.zh,
-                        h: 1.05,
-                      ),
-                    ),
-                  ),
-                  () {
-                    app.gramBook = 'bct';
-                    app.go('grammar');
-                  },
-                ),
-              ],
-            ),
-          ],
+        const SizedBox(height: 12),
+        Rise(3, child: today),
+        const SizedBox(height: 10),
+        Rise(
+          4,
+          child: TileGrid(
+            short: false,
+            label: t.studyL,
+            tiles: [
+              HanTile(
+                han: '词',
+                name: t.bctWordsT,
+                sub: t.tileSolid(app.fmt(held)),
+                tone: Pastel.sky,
+                onTap: _openWords,
+              ),
+              HanTile(
+                han: '卡',
+                name: t.card,
+                sub: rev > 0 ? t.tileDue(rev) : L10.text(t.tileSub[0]),
+                tone: Pastel.lav,
+                onTap: _startCards,
+              ),
+              HanTile(
+                han: '问',
+                name: t.quiz,
+                sub: acc >= 0 ? t.tileAcc(acc) : L10.text(t.tileSub[1]),
+                tone: Pastel.mint,
+                onTap: _startQuiz,
+              ),
+              HanTile(
+                han: '语',
+                name: t.gram,
+                sub: L10.text(t.tileSub[2]),
+                tone: Pastel.pea,
+                onTap: () {
+                  app.gramBook = 'bct';
+                  app.go('grammar');
+                },
+              ),
+            ],
+          ),
         ),
       ],
     );

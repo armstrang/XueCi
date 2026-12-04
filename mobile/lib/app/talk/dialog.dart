@@ -178,6 +178,18 @@ class TalkDialog {
     return buf.toString();
   }
 
+  /// v14 step chips: which good steps a practice reply shows (the action asked for, its detail, a polite word);
+  /// display only, the reply is still judged by [practiceAccepted]
+  ({bool action, bool detail, bool polite}) practiceSteps(String text) {
+    final goal = sc.practice!;
+    final norm = _normalizePractice(text);
+    return (
+      action: goal.action.hasMatch(norm),
+      detail: goal.detail.hasMatch(norm),
+      polite: _practicePoliteCue.hasMatch(text),
+    );
+  }
+
   bool practiceAccepted(String text) {
     final goal = sc.practice!;
     final norm = _normalizePractice(text);

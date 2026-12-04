@@ -1,7 +1,7 @@
 <resources>
-    <color name="mm_bg">#23262C</color>
+    <color name="mm_bg">#141119</color>
     <!-- v1.4 word widget: "Kertas" (paper) by day, "Malam" (night) in dark mode -->
-    <color name="ww_card">#F2181520</color>
+    <color name="ww_card">#E01B1830</color>
     <color name="ww_line">#1AFFFFFF</color>
     <color name="ww_fg">#FFF2EEE8</color>
     <color name="ww_soft">#FFA9A3B4</color>
@@ -11,4 +11,17 @@
     <color name="ww_btn_on_fg">#FF1A1424</color>
     <color name="ww_seal">#FFC2452F</color>
     <color name="ww_seal_fg">#FFFBEEDD</color>
+    <!-- v14 realm widget: the night painting -->
+    <color name="wr_sky1">#FF0D1227</color>
+    <color name="wr_sky2">#FF262041</color>
+    <color name="wr_sky3">#FF4D3450</color>
+    <color name="wr_far">#993B3255</color>
+    <color name="wr_near">#FF120E1A</color>
+    <color name="wr_fg">#FFF7EDE8</color>
+    <color name="wr_soft">#FFC9BBC6</color>
+    <color name="wr_gold">#FFF2CC74</color>
+    <color name="wr_track">#40FFFFFF</color>
+    <!-- v14 · 100 %: Start in the theme's accent (terracotta by day, peach at night), as in the app -->
+    <color name="wr_go">#FFF2A68C</color>
+    <color name="wr_go_fg">#FF1B1830</color>
 </resources>

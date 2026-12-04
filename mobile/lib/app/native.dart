@@ -78,7 +78,15 @@ class Native {
 
   Completer<bool>? _notif;
 
+  /// in tests: answers a method call instead of the phone (null = not handled)
+  static Future<Object?> Function(String method, Object? argument)? callTest;
+
   Future<T?> _call<T>(String m, [Object? a]) async {
+    final fake = callTest;
+    if (fake != null) {
+      final r = await fake(m, a);
+      if (r != null) return r as T?;
+    }
     if (off || kIsWeb || !Platform.isAndroid) return null;
     try {
       return await _ch.invokeMethod<T>(m, a);
@@ -89,6 +97,9 @@ class Native {
 
   /// the app's own files folder (the store lives in `files/store`)
   Future<String?> filesDir() => _call<String>('filesDir');
+
+  /// v14: draw the home-screen widgets again (their skies were just painted)
+  Future<void> refreshWidgets() => _call<void>('refreshWidgets');
 
   Future<Map<String, String>?> legacy() async {
     final s = await _call<String>('legacy');

@@ -15,6 +15,7 @@ import '../app/speech.dart';
 import '../data/words.dart';
 import '../i18n/l10.dart';
 import 'glass.dart';
+import 'motion.dart';
 import 'icons.dart';
 import 'sheet.dart';
 import 'shell.dart' show navKey;
@@ -512,13 +513,15 @@ class SpokenText extends StatelessWidget {
 
 /// the big round microphone: tinted liquid glass. While the app listens it breathes with your voice ([levelListenable]
 /// or [level] 0–1), rings of light go out from it and a thin arc counts down the listening window; tapping it again stops.
+/// v14: the record button. Still, a round microphone; listening, the circle opens into a pill (a spring, ≈ .6 s) that
+/// holds a stop square, the voice as a live wave and the clock running down. Tap again to stop.
 class BigMic extends StatefulWidget {
   final VoidCallback? onTap;
   final bool busy;
   final double level;
   final ValueListenable<double>? levelListenable;
 
-  /// how long one listening may last (the ring runs down with it)
+  /// how long one listening may last (the clock runs down with it)
   final int seconds;
   const BigMic({super.key, this.onTap, this.busy = false, this.level = 0, this.levelListenable, this.seconds = 15});
   @override
@@ -526,43 +529,63 @@ class BigMic extends StatefulWidget {
 }
 
 class _BigMicState extends State<BigMic> with TickerProviderStateMixin {
-  late final AnimationController _ring = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
-  late final AnimationController _count = AnimationController(vsync: this, duration: Duration(seconds: widget.seconds));
-  late final Listenable _both = Listenable.merge([_ring, _count]);
+  late final AnimationController _open = AnimationController.unbounded(vsync: this, value: widget.busy ? 1 : 0);
+  late final AnimationController _count = AnimationController(
+    vsync: this,
+    duration: Duration(seconds: widget.seconds),
+  );
+  // the last levels heard, newest last (the wave)
+  final _hist = List<double>.filled(18, 0);
+  final _wave = ValueNotifier<int>(0);
   bool _was = false;
 
   @override
   void didUpdateWidget(BigMic o) {
     super.didUpdateWidget(o);
+    if (o.levelListenable != widget.levelListenable) {
+      o.levelListenable?.removeListener(_onLevel);
+      widget.levelListenable?.addListener(_onLevel);
+    }
     _sync();
   }
 
   @override
   void initState() {
     super.initState();
+    widget.levelListenable?.addListener(_onLevel);
+    _was = !widget.busy;
     _sync();
+  }
+
+  void _onLevel() {
+    _hist
+      ..removeAt(0)
+      ..add((widget.levelListenable?.value ?? 0).clamp(0.0, 1.0));
+    _wave.value++;
   }
 
   void _sync() {
     if (widget.busy == _was) return;
     _was = widget.busy;
-    final reduce = WidgetsBinding.instance.platformDispatcher.accessibilityFeatures.disableAnimations;
+    final calm = WidgetsBinding.instance.platformDispatcher.accessibilityFeatures.disableAnimations;
     if (widget.busy) {
-      if (!reduce) _ring.repeat();
+      springTo(_open, 1, const Spr(.6, .8), calm: calm);
       _count.duration = Duration(seconds: widget.seconds);
       _count.forward(from: 0);
     } else {
-      _ring.stop();
-      _ring.value = 0;
+      springTo(_open, 0, Spr.close, calm: calm);
       _count.stop();
       _count.value = 0;
+      _hist.fillRange(0, _hist.length, 0);
     }
   }
 
   @override
   void dispose() {
-    _ring.dispose();
+    widget.levelListenable?.removeListener(_onLevel);
+    _open.dispose();
     _count.dispose();
+    _wave.dispose();
     super.dispose();
   }
 
@@ -571,85 +594,98 @@ class _BigMicState extends State<BigMic> with TickerProviderStateMixin {
     final th = Th.themeOf(context);
     final c = th.acc;
     final busy = widget.busy;
-    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final drop = th.low
-        ? null
-        : sh([BoxShadow(color: c.withValues(alpha: busy ? .6 : .45), offset: const Offset(0, 12), blurRadius: busy ? 34 : 28, spreadRadius: -10)]);
-    Widget btn = Glass(
-      inner: true,
-      radius: 44,
-      width: 88,
-      height: 88,
-      shadow: const [],
-      color: tintFill(th, busy ? Color.lerp(c, th.p.bad, .55)! : c),
-      child: Center(
-        child: AnimatedSwitcher(
-          duration: motion(context, 180),
-          transitionBuilder: (w, a) => ScaleTransition(scale: a, child: FadeTransition(opacity: a, child: w)),
-          child: busy
-              // listening: a rounded square = stop
-              ? Container(
-                  key: const ValueKey('stop'),
-                  width: 26,
-                  height: 26,
-                  decoration: BoxDecoration(color: th.p.dark ? th.p.fg : th.p.onAcc, borderRadius: BorderRadius.circular(7)),
-                )
-              : Icon2(I.mic, key: const ValueKey('mic'), size: 40, color: th.p.dark ? th.p.fg : th.p.onAcc, width: 2.2),
-        ),
-      ),
-    );
-    if (drop != null && drop.isNotEmpty) {
-      btn = CustomPaint(painter: OuterShadow(drop, 44), child: btn);
-    }
-    Widget scaledBtn;
-    if (widget.levelListenable != null && !reduce) {
-      scaledBtn = RepaintBoundary(
-        child: ValueListenableBuilder<double>(
-          valueListenable: widget.levelListenable!,
-          child: btn,
-          builder: (ctx, lv, child) => TweenAnimationBuilder<double>(
-            tween: Tween(end: busy ? 1.03 + .1 * lv.clamp(0, 1) : 1),
-            duration: const Duration(milliseconds: 110),
-            curve: Curves.easeOut,
-            builder: (ctx, v, ch) => Transform.scale(scale: v, child: ch),
-            child: child,
-          ),
-        ),
-      );
-    } else {
-      scaledBtn = RepaintBoundary(
-        child: TweenAnimationBuilder<double>(
-          tween: Tween(end: busy && !reduce ? 1.03 + .1 * widget.level.clamp(0, 1) : 1),
-          duration: reduce ? Duration.zero : const Duration(milliseconds: 110),
-          curve: Curves.easeOut,
-          builder: (ctx, v, child) => Transform.scale(scale: v, child: child),
-          child: btn,
-        ),
-      );
-    }
+    final on = c == th.p.sky.primary ? th.p.sky.onPrimary : Pal.on(c);
+    final stopC = Color.lerp(c, th.p.bad, .55)!;
     return Semantics(
       button: true,
       label: busy ? app.t.spkStop : app.t.spkMic,
       child: Press(
         onTap: widget.onTap,
-        scale: .92,
+        scale: .94,
+        label: busy ? app.t.spkStop : app.t.spkMic,
         child: SizedBox(
-          width: 140,
-          height: 140,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              if (busy)
-                Positioned.fill(
-                  child: RepaintBoundary(
-                    child: AnimatedBuilder(
-                      animation: _both,
-                      builder: (ctx, _) => CustomPaint(painter: _Rings(_ring.value, _count.value, c, th.p.fgA(.12))),
+          height: 104,
+          child: Center(
+            child: AnimatedBuilder(
+              animation: _open,
+              builder: (ctx, _) {
+                final o = _open.value;
+                final oc = o.clamp(0.0, 1.0);
+                final w = lerpD(88, 264, o).clamp(60.0, 320.0);
+                final col = Color.lerp(c, stopC, oc)!;
+                return Container(
+                  width: w,
+                  height: 88,
+                  decoration: BoxDecoration(
+                    color: col,
+                    borderRadius: BorderRadius.circular(44),
+                    boxShadow: th.low
+                        ? null
+                        : sh([
+                            BoxShadow(
+                              color: col.withValues(alpha: .5),
+                              offset: const Offset(0, 12),
+                              blurRadius: 28,
+                              spreadRadius: -10,
+                            ),
+                          ]),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: OverflowBox(
+                    maxWidth: 264,
+                    minWidth: 264,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        // the microphone, while round
+                        Opacity(
+                          opacity: (1 - oc * 2.5).clamp(0.0, 1.0),
+                          child: Icon2(I.mic, size: 40, color: on, width: 2.2),
+                        ),
+                        // the stop square, the wave and the clock, as it opens
+                        if (oc > .3)
+                          Opacity(
+                            opacity: ((oc - .3) / .5).clamp(0.0, 1.0),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 26),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 24,
+                                    height: 24,
+                                    decoration: BoxDecoration(color: on, borderRadius: BorderRadius.circular(7)),
+                                  ),
+                                  const SizedBox(width: 16),
+                                  Expanded(
+                                    child: SizedBox(
+                                      height: 40,
+                                      child: RepaintBoundary(
+                                        child: CustomPaint(painter: _WavePainter(_hist, _wave, on)),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 14),
+                                  AnimatedBuilder(
+                                    animation: _count,
+                                    builder: (c2, _) {
+                                      final left = (widget.seconds * (1 - _count.value)).ceil();
+                                      return Text(
+                                        '${left ~/ 60}:${(left % 60).toString().padLeft(2, '0')}',
+                                        textScaler: TextScaler.noScaling,
+                                        style: F.s(17, w: FontWeight.w700, c: on, feat: F.tab),
+                                      );
+                                    },
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
-                ),
-              scaledBtn,
-            ],
+                );
+              },
+            ),
           ),
         ),
       ),
@@ -657,42 +693,30 @@ class _BigMicState extends State<BigMic> with TickerProviderStateMixin {
   }
 }
 
-/// rings of light going out from the microphone, and the arc of the 15 seconds
-class _Rings extends CustomPainter {
-  final double t, count;
-  final Color c, track;
-  _Rings(this.t, this.count, this.c, this.track);
+/// the voice as a row of bars, newest on the right
+class _WavePainter extends CustomPainter {
+  final List<double> h;
+  final Color c;
+  _WavePainter(this.h, Listenable rep, this.c) : super(repaint: rep);
   @override
   void paint(Canvas canvas, Size s) {
-    final ctr = s.center(Offset.zero);
-    for (final k in [t, (t + .5) % 1]) {
-      final r = 44 + 20 * Curves.easeOut.transform(k);
-      canvas.drawCircle(
-        ctr,
-        r,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.2 * (1 - k) + .4
-          ..color = c.withValues(alpha: .5 * (1 - k)),
-      );
+    final n = h.length;
+    final gap = s.width / n;
+    final bw = math.max(2.0, gap * .45);
+    final p = Paint()
+      ..color = c
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = bw;
+    for (var i = 0; i < n; i++) {
+      final v = .12 + .88 * h[i];
+      final x = gap * (i + .5), half = s.height / 2 * v;
+      p.color = c.withValues(alpha: .45 + .55 * (i / n));
+      canvas.drawLine(Offset(x, s.height / 2 - half), Offset(x, s.height / 2 + half), p);
     }
-    final rect = Rect.fromCircle(center: ctr, radius: 66);
-    canvas.drawCircle(ctr, 66, Paint()..style = PaintingStyle.stroke..strokeWidth = 3..color = track);
-    canvas.drawArc(
-      rect,
-      -math.pi / 2,
-      math.pi * 2 * (1 - count),
-      false,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
-        ..strokeCap = StrokeCap.round
-        ..color = c,
-    );
   }
 
   @override
-  bool shouldRepaint(_Rings o) => o.t != t || o.count != count || o.c != c;
+  bool shouldRepaint(_WavePainter o) => o.c != c;
 }
 
 /// the score: a ring that fills to 0–100 with the number counting up; the colour and the word say the band

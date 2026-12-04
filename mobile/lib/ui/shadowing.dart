@@ -25,6 +25,12 @@ class _ShadowItem {
   const _ShadowItem({required this.badge, required this.zh, required this.py, required this.tr});
 }
 
+/// the HSK level a round opens on, set by the HSKK hub just before it goes here (read once)
+int? shadowStart;
+
+/// the BCT book a round opens on, set by the BCT talk hub (read once)
+String? shadowStartBook;
+
 class ShadowingScreen extends StatefulWidget {
   final bool bctOnly;
   const ShadowingScreen({super.key, this.bctOnly = false});
@@ -38,8 +44,8 @@ class _ShadowingState extends State<ShadowingScreen> {
   final _rnd = math.Random();
 
   // In HSK mode: _hskLv = 1..6. In BCT mode: _bctBook = 'a' | 'b'.
-  late int _hskLv = app.level.clamp(1, 6);
-  String _bctBook = 'a';
+  late int _hskLv = (shadowStart ?? app.level).clamp(1, 6);
+  String _bctBook = shadowStartBook ?? 'a';
   List<_ShadowItem> _round = const [];
   int _idx = 0;
   bool _loading = false;
@@ -53,6 +59,8 @@ class _ShadowingState extends State<ShadowingScreen> {
   @override
   void initState() {
     super.initState();
+    shadowStart = null;
+    shadowStartBook = null;
     app.backHook = _back;
     _buildRound();
   }
@@ -139,6 +147,11 @@ class _ShadowingState extends State<ShadowingScreen> {
   void _onSpoken(SpeakResult r) {
     if (_idx >= _round.length) return;
     final sc = speakScore(r, _round[_idx].zh);
+    // the first try of a sentence counts in the day's speaking
+    if (_scores[_idx] == null) {
+      app.spkLog.spoke(app.lm.today(), sc);
+      app.saveSpk();
+    }
     setState(() {
       final prev = _scores[_idx];
       _scores[_idx] = prev == null ? sc : math.max(prev, sc);

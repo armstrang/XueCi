@@ -543,7 +543,10 @@ class _AdvStatsSectionState extends State<AdvStatsSection> {
         children: [
           Text(c.advMemory, style: F.s(16.5, w: FontWeight.w800, c: p.fg)),
           const SizedBox(height: 10),
-          Text(c.advStability, style: F.s(11.5, w: FontWeight.w800, c: detailColor, ls: 1.0)),
+          Text(
+            c.advStability,
+            style: F.s(12.5, w: FontWeight.w700, c: detailColor),
+          ),
           const SizedBox(height: 6),
           if (totalMem == 0)
             Text(c.advNoData, style: F.s(13, c: p.soft, h: 1.4))
@@ -572,7 +575,10 @@ class _AdvStatsSectionState extends State<AdvStatsSection> {
             ),
           ],
           const SizedBox(height: 14),
-          Text(c.advForecast, style: F.s(11.5, w: FontWeight.w800, c: detailColor, ls: 1.0)),
+          Text(
+            c.advForecast,
+            style: F.s(12.5, w: FontWeight.w700, c: detailColor),
+          ),
           const SizedBox(height: 8),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,

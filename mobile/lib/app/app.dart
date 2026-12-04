@@ -43,7 +43,7 @@ late App app;
 /// screens: home, list, card, quiz, session, placement, bt, stats, soul, hskk (speaking), exam (every test), hkrun
 /// (an HSKK practice or mock test: no tab bar)
 const focusScreens = ['list', 'card', 'quiz', 'session', 'placement', 'bt'];
-const themes = ['auto', 'light', 'dark', 'black'];
+const themes = ['auto', 'light', 'sore', 'dark', 'giok', 'giokm', 'black'];
 const fxModes = ['auto', 'low', 'full'];
 // 'auto' (guided) was dropped (Josh, Oct 2026): a saved 'auto' falls back to Recognise
 // a saved 'exam' (the quick exam, removed) and 'u' (speaking, moved to the HSKK tab in v1.4) fall back to 'm'
@@ -293,13 +293,38 @@ class App extends ChangeNotifier {
 
   // ---------------------------------------------------------------- the screen state (state.js)
   int level = 1;
-  Map<int, int> unitBy = {for (var l = 1; l <= 9; l++) l: 1};
+  Map<int, int> unitBy = {for (var l = 1; l <= 9; l++) l: 0}; // v14 · hidup: the list opens on every unit
   String q = '';
   int shown = 60;
   bool hide = false, weak = false;
   String screen = 'home';
   String prevScreen = 'home';
   String qType = 'm';
+
+  /// v14 · hidup (Josh: "people want it instant and measured"): Quiz and Cards start at once on every unit of the
+  /// level; the 'Atur' sheet can narrow them to one unit and change the round's size (hsk16_ui qsc / qn / cn)
+  int qUnit = 0;
+  int qN = 10, cN = 15;
+  static const qSizes = [5, 10, 20], cSizes = [10, 15, 25];
+
+  /// the words a Quiz or Cards round is drawn from
+  List<Word> runPool() {
+    if (qUnit != 0) {
+      final u = by(level).where((d) => d.u == qUnit).toList();
+      if (u.isNotEmpty) return u;
+    }
+    return by(level);
+  }
+
+  void setRun({int? unit, int? n, int? c, String? type}) {
+    if (unit != null) qUnit = unit;
+    if (n != null && qSizes.contains(n)) qN = n;
+    if (c != null && cSizes.contains(c)) cN = c;
+    if (type != null && qTypes.contains(type)) qType = type;
+    saveUI();
+    runner.reset();
+    notifyListeners();
+  }
 
   /// the Quiz screen shows the HSK simulation (started from the Tests tab); not saved, and off again on any other screen
   bool mockMode = false;
@@ -327,6 +352,9 @@ class App extends ChangeNotifier {
     'level': level,
     'unitBy': {for (final e in unitBy.entries) '${e.key}': e.value},
     'qt': qType,
+    if (qUnit != 0) 'qsc': qUnit,
+    if (qN != 10) 'qn': qN,
+    if (cN != 15) 'cn': cN,
     if (mockShort) 'mks': 1,
     if (spk != 'n') 'spk': spk,
     if (hkLv != 1) 'hk': hkLv,
@@ -362,6 +390,10 @@ class App extends ChangeNotifier {
         });
       }
       if (qTypes.contains(ui['qt'])) qType = ui['qt'] as String;
+      final qsc = ui['qsc'], qn = ui['qn'], cn = ui['cn'];
+      if (qsc is num && qsc >= 0) qUnit = qsc.toInt();
+      if (qn is num && qSizes.contains(qn.toInt())) qN = qn.toInt();
+      if (cn is num && cSizes.contains(cn.toInt())) cN = cn.toInt();
       mockShort = ui['mks'] == 1;
       if (spkLevels.contains(ui['spk'])) spk = ui['spk'] as String;
       final hk = ui['hk'];
@@ -446,7 +478,7 @@ class App extends ChangeNotifier {
   String get intlLoc => _intlLoc(lang);
   String _fmtLoc = '';
   late NumberFormat _nf0, _nf1;
-  late DateFormat _dfMMMd, _dfYMMMd, _dfE, _dfEEEE;
+  late DateFormat _dfMMMd, _dfYMMMd, _dfE, _dfEEEE, _dfLong;
 
   void _ensureFmt() {
     final loc = intlLoc;
@@ -458,6 +490,29 @@ class App extends ChangeNotifier {
     _dfYMMMd = DateFormat.yMMMd(loc);
     _dfE = DateFormat.E(loc);
     _dfEEEE = DateFormat.EEEE(loc);
+    _dfLong = DateFormat.MMMMEEEEd(loc);
+  }
+
+  /// today as Home's greeting writes it ("Kamis, 3 Desember")
+  String todayLong() {
+    _ensureFmt();
+    return _dfLong.format(lm.dayDate(lm.today()));
+  }
+
+  /// the part of the day (v14 greetings): 0 morning 05–15, 1 afternoon 15–18, 2 evening
+  /// 0 morning, 1 afternoon, 2 night: the painting's when a theme is chosen (the greeting matches what is seen),
+  /// the clock's on auto
+  int dayPart() {
+    switch (theme) {
+      case 'light' || 'giok':
+        return 0;
+      case 'sore':
+        return 1;
+      case 'dark' || 'black' || 'giokm':
+        return 2;
+    }
+    final h = DateTime.fromMillisecondsSinceEpoch(nowMs()).hour;
+    return h >= 5 && h < 15 ? 0 : (h >= 15 && h < 18 ? 1 : 2);
   }
 
   String fmt(num n) {
@@ -496,6 +551,7 @@ class App extends ChangeNotifier {
 
   // ---------------------------------------------------------------- level, unit, language, theme
   void setLevel(int l) {
+    if (l != level) qUnit = 0; // a unit belongs to its level
     level = l;
     shown = 60;
     q = '';
@@ -753,6 +809,12 @@ class App extends ChangeNotifier {
   late GProg gprog;
   late BProg bprog;
   String bctBook = 'a'; // the BCT study screen's book (not saved)
+
+  /// v14 商海: practise one building (topic) of the book; the BCT study screen takes it on its next build (not saved)
+  String? bctPendingTopic;
+
+  /// the trade abacus asked for a practice: 'new' (cards), 'review' (words waiting), 'quiz'
+  String? bctPendingAct;
   late GPractice gpr;
 
   Future<void> _initGram({bool lazy = false}) async {
@@ -899,6 +961,12 @@ class App extends ChangeNotifier {
   /// Active segmented tab inside SoulScreen: 0 = Lautan Jiwa (Soul Sea), 1 = Statistik.
   int soulTab = 0;
 
+  /// the Soul Sea's full statistics (from Perjalananmu)
+  void openStatsFull() {
+    soulTab = 1;
+    changed();
+  }
+
   void go(String s) {
     if (s == 'hskk' && bctMode) s = 'home';
     if (s == 'stats') {
@@ -997,6 +1065,36 @@ class App extends ChangeNotifier {
   }
 
   /// the goal in a few words (plan card chip, Settings)
+  /// v14 Home tiles: words waiting today, the quiz accuracy of the last 7 days (-1: too few answers), grammar points
+  /// held at the level, the level's words
+  ({int due, int acc, int gHeld, int gTotal, int words}) tileLive() {
+    final P = memo('plan', () => lm.plan());
+    final t = lm.now();
+    var n = 0, ok = 0;
+    for (final list in [lm.logR, lm.logA]) {
+      for (var i = list.length - 1; i >= 0; i--) {
+        final e = list[i];
+        if (t - e.t > 7 * 1440) break;
+        if (e.f & (8 | 16 | 32) != 0) continue;
+        n++;
+        if (e.g > 1) ok++;
+      }
+    }
+    final g = gram;
+    final pts = g == null ? const [] : g.level(level);
+    var held = 0;
+    for (final x in pts) {
+      if (gprog.held(x.id)) held++;
+    }
+    return (
+      due: P.revToday,
+      acc: n >= 10 ? (ok * 100 / n).round() : -1,
+      gHeld: held,
+      gTotal: pts.length,
+      words: by(level).length,
+    );
+  }
+
   String goalChip() {
     final g = lm.goal;
     if (g == null) return t.planSet;
@@ -1125,6 +1223,7 @@ class App extends ChangeNotifier {
       'd': t.strDays(fmt(k.days)),
       'lit': k.today,
       'c': cardColour(r),
+      'go': t.todoGo, // v14: the widget's Start (opens today's practice)
       // Duolingo-style Streak Widget payload
       'streak': adv.currentStreak,
       'best': adv.bestStreak,
@@ -1173,6 +1272,13 @@ class App extends ChangeNotifier {
 
   /// the word widget opened a word: its level and unit in the List, the word found by its hanzi
   void openWidgetWord(String id) {
+    // v14: the realm widget's Start
+    if (id == '!session') {
+      if (bctMode) setStudy('hsk');
+      go('home');
+      startSession(false);
+      return;
+    }
     final d = vocab.idx[id];
     if (d == null || !vocab.levels.contains(d.l)) return;
     level = d.l;
@@ -1200,6 +1306,21 @@ class App extends ChangeNotifier {
   final Map<String, Object?> _memo = {};
   int _memoVer = -1, _memoMin = -1;
   bool _memoTts = false, _memoBand = false;
+
+  /// v14 Home: the words that are due now, most faded first (the chips under today's card)
+  List<Word> dueWords(int n) => memo('dueW$n', () {
+    final t = lm.now(), r = lm.dr();
+    final l = <(double, Word)>[];
+    lm.mem.forEach((id, e) {
+      final d = lm.idx[id];
+      if (d == null) return;
+      final rr = lm.rEff(id, e, t);
+      if (rr < r) l.add((rr, d));
+    });
+    l.sort((a, b) => a.$1.compareTo(b.$1));
+    return [for (final x in l.take(n)) x.$2];
+  });
+
   T memo<T>(String key, T Function() f) {
     final v = store.progressVer, m = lm.now(), ts = ttsOK, bd = band;
     if (v != _memoVer || m != _memoMin || ts != _memoTts || bd != _memoBand) {

@@ -320,5 +320,66 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
   4. Jalankan ulang `store_device_test` untuk memperbarui screenshot `8-stats`.
 - Uji perangkat: **belum diuji di HP fisik** (menunggu `v1.0-alpha-55` selesai dibangun dari `main`).
 
+## AUTO-CHECKPOINT · 4 Desember 2026 · Desain v14 (Fase 0–6) di Flutter, semua putaran prototipe (Claude)
 
+Status: **belum di-commit**. Josh menyetujui "fase 0 sampai 6 kerjakan sekarang" lalu "Terapkan semuanya" untuk sisa daftar. Commit dan push menunggu kata **Simpan**. Build menunggu **build sekarang**.
 
+Yang dikerjakan (semua di `mobile/lib/ui/`, catatan arsitektur di `CLAUDE.md` › *Look and motion* › v14):
+- **Fondasi gerak** `motion.dart`: pegas gaya SwiftUI (`Spr`), `SpringValue`, `TapOrigin`, mode gerak ringan.
+- **Langit lukis** `sky.dart` + `sky_pal.dart`: tema `pagi` (light), `sore`, `malam` (dark), `giok`, `giokm`, `black`, auto menurut jam/sistem.
+- **Panggung layar** `stage.dart`: geser antar-tab, halaman tumbuh dari tombol, tepi kiri untuk kembali. `sheet.dart` lembar berpegas.
+- **Home** `home14.dart` (ponsel dan sekarang juga tablet, kolom tengah + penguasaan kata), bola kata `orb.dart` dengan tip kata yang ikut berputar di Lautan Jiwa, bola Home terbang ke Lautan Jiwa (`flight.dart`), pindah dunia lewat kabut (`world_shift.dart`).
+- **Dunia BCT**: menara peringkat + lembar Jalan niaga + chip "+n kata kuat" + morf menara→kota (`bct_tower.dart`); 商海 lengkap (`word_city.dart`: gedung per topik, panel gedung, air, perahu, tahan-geser, latih per gedung); sempoa niaga dan buku besar (`niaga.dart`); Bicara BCT gaya chat (bilah kesabaran, langkah baik, chip petunjuk, stempel 好); Ujian BCT (`_BctHero`).
+- **Pembuka** tinta (`splash.dart`) + Pengaturan › Putar pembuka / versi singkat; judul besar melipat (`FoldTitle`); pilihan tema bergambar; mikrofon pil; kartu simulasi berdering kesiapan.
+- **Huruf UI** Hanken Grotesk 300–800 menggantikan Plus Jakarta Sans (+ Ma Shan Zheng untuk kuas, Newsreader untuk sapaan; semua OFL, lisensi di `assets/legal/licenses.txt`, skrip `mobile/tool/make_v14_fonts.py`). File `pjs-*.ttf` dihapus; skrip art ikut memakai `hg-*`.
+- **Widget Android**: langit lukis dari app (`widget_sky.dart` → `files/widget_sky_{pagi,sore,malam}.png`), widget ranah 4×2 dengan nama ranah kuas dan tombol Mulai, versi 2×2 dengan cincin tahap. **Kotlin/XML belum dikompilasi** (hanya CI).
+- **Fase 6**: upacara gerbang tersegel (`gate_rite.dart`). Teks di blok segel i18n. Tangkapan layarnya hanya dengan `GATE=1`, tidak di-commit.
+- Donasi 护法 dan HSKK per jenis soal ternyata sudah versi v14 di basis kode sebelumnya, jadi tidak diubah.
+- Dibersihkan: `SoulOrb`, `GlowBackground`, `DriftGlow`, `_HomeTall`/`_HomeWide`. Pangkat yang belum dicapai digambar dengan tinta.
+
+Tes: `flutter analyze` bersih. Run penuh terakhir di versi final: 702 lulus, 226 dilewati, 0 gagal. `contrast_test` mencakup enam tema plus Statistik BCT, Home BCT dan Ujian BCT. `test/v14_test.dart` (pegas, gestur, penerbangan bola, judul melipat, 商海, sempoa, menara, morf, tablet, putar ulang pembuka, tip bola), `test/widget_sky_test.dart`, layar chat di `test/talk_recognition_screen_test.dart`. Tangkapan layar di `test/v14/` (di-ignore).
+
+Belum teruji: semua di perangkat (kelancaran, widget, pembuka, huruf baru), dan kompilasi Kotlin widget.
+
+## AUTO-CHECKPOINT · 4 Desember 2026 · v14 "100 %": prototipe Kabut Hidup diterapkan ke semua layar (Claude)
+
+Status: **belum di-commit** (menunggu **Simpan**), tidak ada build (menunggu **build sekarang**). Josh menyetujui spesifikasi fase A–F dengan "ya".
+
+- **Warna aksen ikut lukisan**: `Th.acc` = `SkyPal.primary` (pagi terakota, sore biru, malam/hitam peach, giok hijau, giok malam mint). Sapaan ikut lukisan yang dipilih (`App.dayPart`, auto = jam). Tombol Mulai widget ranah memakai `wr_go` (terakota siang, peach malam; Kotlin/XML belum dikompilasi).
+- **Komponen bersama** `mobile/lib/ui/kit.dart`: judul layar Newsreader di atas langit, judul bagian, tombol Mulai berpil + riak tinta, tombol tonal, pil kecil, ubin pastel dengan angka hidup, segmen berlensa geser, kartu jenis, segel, chip kata yang bisa diintip (`peek.dart`), tombol bulat kabut, kertas, bilah isi, pinyin di atas hanzi.
+- **Layar**: Home (ubin 卡问语词), Home BCT (Latihan kerja + ubin), menara BCT, kuis (bilah segmen, stempel 对/错, umpan balik di kertas), kartu (tag geser), HSKK (kartu jenis, pratinjau, mikrofon besar), Ujian (hero, grafik, kartu ranah/peringkat), Bicara BCT (kartu klien, gelembung suara), Lautan Jiwa (`soul_dial.dart`: cincin lima unsur yang berputar, panel unsur, perjalanan 14 hari; statistik lengkap lewat "Statistik lengkap"), **Lautan Niaga** (judul + 商海 kuas, kota dengan atap berbeda, penanda gedung, panah bulat, panel dengan segel dua huruf dan nama topik dari `mobile/lib/data/bct_topics.dart` untuk 98 topik × 4 bahasa, sempoa kayu dengan manik berlian + panel tiang yang bisa digeser dan tombol latihan, buku besar). Lembar: pegangan tarik, judul Newsreader, donasi dengan segel 护法 emas.
+- **Huruf kuas** `brush.ttf` sekarang juga memuat segel topik dan 本时利信通海 (138 KB).
+- **Tes**: run penuh 718 lulus, 226 dilewati, 0 gagal. `contrast_test` 0 temuan di enam tema (tes kini menganggap teks di bawah bilah tab sebagai tertutup). Gerbang dicek dengan `GATE=1` (gambar di `test/gate/`, tidak di-commit). Tes yang menyesuaikan UI baru: `screens_test` (BCT/Bicara), `speaking_suite_test` (statistik dari Lautan Jiwa), `v14_test` (商海), `talk_recognition_screen_test`.
+- **Belum**: uji di HP (kelancaran pegas, sentuhan, widget), kompilasi Kotlin/XML (CI saja).
+
+## AUTO-CHECKPOINT · 4 Desember 2026 · v14 "hidup": kuis instan, hub HSKK, grafik kemajuan, gerak (Claude)
+
+Status: di-commit dan di-push ke `main` dengan `[skip ci]` setelah Josh bilang Simpan; tidak ada build. Josh menyetujui G1–G5 ("Ya G1-G5 kerjakan bergilir tanpa henti").
+
+- **G1 Kuis & Kartu instan**:
+  - Kuis langsung memakai semua unit di level: 10 soal (5/10/20). Kartu 15 (10/15/25).
+  - Pil HSK, unit, dan jenis soal diganti satu baris `ScopeChip` yang membuka lembar Atur (`mobile/lib/ui/tune.dart`).
+  - Layar hasil: cincin skor, stempel 好 dari 80%, perbandingan dengan ronde lalu (`xc_note.rq`), waktu, tombol "Ulangi yang salah" dan "n lagi".
+  - Daftar kata: rel chip unit dan pembatas per unit. `unitBy` sekarang bawaannya 0 (semua).
+- **G2 Hub HSKK**:
+  - Tiga mode di atas: HSKK, Shadowing, Percakapan. Tiap mode punya satu mikrofon besar dan pratinjau kalimat atau situasi hari ini.
+  - Bicara BCT memakai pola yang sama: Bicara klien dan Shadowing.
+- **G3 Ujian**:
+  - Kartu "Kemajuanmu" dengan tiga grafik yang menggambar diri dan bisa dibaca dengan jari:
+    - Kata kokoh per minggu dari `Mem.k`, ditambah dua minggu putus-putus.
+    - Simulasi dibanding batas 60.
+    - Akurasi harian.
+  - Kesiapan per bagian 听力/阅读/书写 di hero, jalur 初中后圆 dengan tanggal perkiraan 圆满.
+  - Fungsi mesin baru `LM.solidTrend`, `LM.dailyAcc`, `LM.skillReady`, `LM.progressLevel` (tanpa kunci baru), diuji di `test/progress_test.dart`.
+- **G4 Gerak**:
+  - Segmen terisi saat dijawab, "+1" naik, tiga benar beruntun bersinar emas.
+  - Kata yang tumbuh terbang ke segel Lautan Jiwa (`SealFlight`) dan segel membesar sekali.
+  - Angka menghitung naik (`Count`/`RollNum`).
+- **G5**: kontras tinta di atas lukisan, teks besar, label dobel dihapus.
+- **Sisa yang diselesaikan** (Josh: "Kerjakan sisanya, kalau sudah selesai Simpan"):
+  - Daftar: judul melayang menyebut unit yang sedang dilihat ("Daftar · Unit 03") saat semua unit tampil.
+  - Hub HSKK: strip bicara 7 hari (jumlah jawaban dan rata-rata skor per hari). Disimpan di `xc_spk` sebagai `d` (30 hari, ikut cadangan). Kebijakan privasi menyebutnya.
+  - Ujian BCT: kartu "Kemajuanmu" dengan tiga tab: pilar pangkat, latihan soal dibanding garis lulus pangkat berikutnya, buku besar 14 hari. Hanya data yang sudah ada.
+  - Grafik: label garis lulus pindah ke sisi yang tidak ditempati titik terakhir.
+- **Tes**: analyzer bersih. Run penuh 733 lulus, 226 dilewati, 0 gagal (termasuk kontras 6 tema, a11y, bigtext, secret).
+- **Belum**: uji di HP, kompilasi Kotlin (tidak berubah di putaran ini).

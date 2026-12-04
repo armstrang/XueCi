@@ -1,43 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- v1.17 home-screen widget (XueciWidget.java): realm on the left, meaning, stage, progress, today and days on the right -->
+<!-- v14 realm widget 4×2 (XueciWidget.kt): the app's painted sky (a PNG the app paints, picked by the hour), the realm
+     in brush (a bitmap: launchers cannot use the app's fonts), its meaning, the stage bar, today's practice and the
+     cultivation days, and Start. RemoteViews cannot blur: no glass, text straight on the painting. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/w_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg"
-    android:padding="14dp">
+    android:clipToOutline="true">
+
+    <ImageView
+        android:id="@+id/w_sky"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:padding="14dp">
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
-            android:minWidth="78dp"
+            android:minWidth="84dp"
             android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/w_realm"
+            <ImageView
+                android:id="@+id/w_realm_img"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="serif"
-                android:includeFontPadding="false"
-                android:text="学词"
-                android:textColor="#FFF6EADB"
-                android:textSize="30sp"
-                android:textStyle="bold" />
+                android:layout_height="40dp"
+                android:adjustViewBounds="true"
+                android:scaleType="fitCenter"
+                android:tint="@color/wr_fg" />
 
             <TextView
                 android:id="@+id/w_py"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="xuécí"
                 android:layout_marginTop="2dp"
-                android:textColor="#CCF6EADB"
+                android:text="xuécí"
+                android:textColor="@color/wr_soft"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -52,10 +60,10 @@
                 android:id="@+id/w_mean"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/app_name"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textColor="#FFFFFFFF"
+                android:text="@string/app_name"
+                android:textColor="@color/wr_fg"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -63,10 +71,10 @@
                 android:id="@+id/w_stage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/widget_empty"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textColor="#E6FFFFFF"
+                android:text="@string/widget_empty"
+                android:textColor="@color/wr_soft"
                 android:textSize="12sp" />
 
             <ProgressBar
@@ -85,18 +93,40 @@
                 android:layout_marginTop="6dp"
                 android:ellipsize="end"
                 android:maxLines="2"
-                android:textColor="#FFFFFFFF"
+                android:textColor="@color/wr_fg"
                 android:textSize="12sp" />
 
-            <TextView
-                android:id="@+id/w_days"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:maxLines="1"
-                android:textColor="#FFF5C04A"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/w_days"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:maxLines="1"
+                    android:textColor="@color/wr_gold"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/w_go"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/widget_go"
+                    android:minHeight="32dp"
+                    android:gravity="center"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:textColor="@color/wr_go_fg"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>

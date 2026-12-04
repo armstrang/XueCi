@@ -163,6 +163,10 @@ class MainActivity : FlutterActivity() {
         channel.setMethodCallHandler { call, result ->
             when (call.method) {
                 "filesDir" -> result.success(filesDir.absolutePath)
+                "refreshWidgets" -> {
+                    XueciWidget.update(applicationContext)
+                    result.success(null)
+                }
                 "legacy" -> readLegacy { result.success(it) }
                 "ready" -> {
                     ready = true

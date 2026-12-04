@@ -2870,6 +2870,64 @@ class LM {
   }
 
   /// when the next stage (and 圆满) is likely: new solid words of the level over the last 14 days
+  /// v14 · hidup: the level the realm's progress is counted on (the forecast's level)
+  int progressLevel() {
+    final r = realm();
+    return r < 1 ? baseLevel() : realmLevel(r);
+  }
+
+  /// v14 · hidup: the words of level [l] that are solid now, counted by the week they first became solid (Mem.k);
+  /// [weeks] + 1 week ends up to now, oldest first. Words solid before that time was kept count from the start.
+  List<int> solidTrend(int l, {int weeks = 8}) {
+    final t = now();
+    final out = List<int>.filled(weeks + 1, 0);
+    for (final d in by(l)) {
+      final e = mem[d.id];
+      if (!solid(e)) continue;
+      final k = e!.k ?? 0;
+      for (var i = 0; i <= weeks; i++) {
+        if (k <= t - (weeks - i) * week) out[i]++;
+      }
+    }
+    return out;
+  }
+
+  /// v14 · hidup: right answers and answers per day for the last [days] days, oldest first (tests and placement left
+  /// out, like the accuracy everywhere else)
+  List<(int, int)> dailyAcc({int days = 14}) {
+    final today = this.today();
+    final ok = List<int>.filled(days, 0), all = List<int>.filled(days, 0);
+    for (final list in [logR, logA]) {
+      for (var i = list.length - 1; i >= 0; i--) {
+        final e = list[i];
+        final d = days - 1 - (today - dayOf(e.t));
+        if (d < 0) break;
+        if (d >= days || e.f & (8 | 16 | 32) != 0) continue;
+        all[d]++;
+        if (e.g > 1) ok[d]++;
+      }
+    }
+    return [for (var i = 0; i < days; i++) (ok[i], all[i])];
+  }
+
+  /// v14 · hidup: how ready each skill of level [l] is now, in % (m meaning = reading, f recall = writing, s sound =
+  /// listening): the mean recall of the skill's state over the level's words, unseen words counting 0
+  Map<String, int> skillReady(int l) {
+    final t = now(), dec = _decay;
+    final ws = by(l);
+    final sum = {'m': 0.0, 'f': 0.0, 's': 0.0};
+    if (ws.isEmpty) return {'m': 0, 'f': 0, 's': 0};
+    for (final d in ws) {
+      final e = mem[d.id];
+      if (e == null) continue;
+      for (final k in const ['m', 'f', 's']) {
+        final se = e.sk(k);
+        if (se != null) sum[k] = sum[k]! + fsrs.rt((t - se[2]) / 1440, se[1], dec);
+      }
+    }
+    return {for (final e in sum.entries) e.key: jsRound(100 * e.value / ws.length)};
+  }
+
   Json? forecast() {
     final r = realm();
     final l = r < 1 ? baseLevel() : realmLevel(r);

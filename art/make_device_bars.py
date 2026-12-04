@@ -18,7 +18,7 @@ DEV = {  # name: (dpr, status bar dp)
     'oppopadmini-land': (2.1, 28),
 }
 INK = (17, 19, 25)
-FONT = R / 'mobile/assets/fonts/pjs-600.ttf'
+FONT = R / 'mobile/assets/fonts/hg-600.ttf'
 
 
 def bar(im, dpr, h):

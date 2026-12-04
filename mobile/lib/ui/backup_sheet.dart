@@ -130,7 +130,10 @@ class _BackupState extends State<_Backup> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(b, style: F.s(15, w: FontWeight.w800, c: p.fg)),
+                  Text(
+                    b,
+                    style: F.s(15, w: FontWeight.w800, c: p.fg),
+                  ),
                   Text(sub, style: F.s(13, c: p.soft, h: 1.35)),
                 ],
               ),
@@ -148,88 +151,97 @@ class _BackupState extends State<_Backup> {
         if (!did) setState(() => show('menu'));
       },
       child: SheetBody(
-      titleW: Text(title, style: F.s(19, w: FontWeight.w800, c: p.fg, h: 1.25)),
-      children: [
-        Padding(padding: const EdgeInsets.only(bottom: 12), child: Text(lead, style: F.s(13.5, c: p.soft, h: 1.45))),
-        if (menu) ...[
-          opt(I.upload, t.bkMake, t.bkMakeSub, 'make'),
-          const SizedBox(height: 8),
-          opt(I.download, t.bkRestore, t.bkRestoreSub, 'restore'),
+        titleW: Text(
+          title,
+          style: F.s(24, family: F.news, w: FontWeight.w500, c: p.fg, h: 1.2, ls: -.2),
+        ),
+        children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(2, 6, 2, 0),
-            child: Row(
-              children: [
-                if (due) ...[Dot(p.sYellow, size: 7), const SizedBox(width: 7)],
-                Expanded(
-                  child: Text(
-                    bkLastLine(),
-                    style: F.s(12.5, w: due ? FontWeight.w700 : FontWeight.w400, c: due ? p.soft : p.mute, h: 1.4),
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text(lead, style: F.s(13.5, c: p.soft, h: 1.45)),
+          ),
+          if (menu) ...[
+            opt(I.upload, t.bkMake, t.bkMakeSub, 'make'),
+            const SizedBox(height: 8),
+            opt(I.download, t.bkRestore, t.bkRestoreSub, 'restore'),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(2, 6, 2, 0),
+              child: Row(
+                children: [
+                  if (due) ...[Dot(p.sYellow, size: 7), const SizedBox(width: 7)],
+                  Expanded(
+                    child: Text(
+                      bkLastLine(),
+                      style: F.s(12.5, w: due ? FontWeight.w700 : FontWeight.w400, c: due ? p.soft : p.mute, h: 1.4),
+                    ),
                   ),
-                ),
-              ],
-            ),
-          ),
-        ] else ...[
-          Container(
-            decoration: BoxDecoration(
-              color: p.sunk,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: p.gEdge),
-            ),
-            child: TextField(
-              controller: code,
-              readOnly: make,
-              minLines: 4,
-              maxLines: 7,
-              autocorrect: false,
-              enableSuggestions: false,
-              style: F.s(12, c: p.fg, h: 1.45, family: 'monospace'),
-              decoration: InputDecoration(
-                border: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                hintText: make ? null : 'XUECI1:…',
-                hintStyle: F.s(12, c: p.mute),
+                ],
               ),
-              onChanged: (_) {
-                if (pending != null || msg.isNotEmpty) {
-                  setState(() {
-                    pending = null;
-                    msg = '';
-                  });
-                }
-              },
             ),
-          ),
-          Semantics(
-            liveRegion: true,
-            child: Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(msg, style: F.s(13, c: bad ? p.bad : p.soft, h: 1.45)),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            alignment: WrapAlignment.end,
-            spacing: 8,
-            runSpacing: 8,
-            children: make
-                ? [
-                    GhostBtn(t.bkCopy, onTap: copy),
-                    if (Native.I.isAndroid) GhostBtn(t.bkShare, pri: true, onTap: share),
-                  ]
-                : pending != null
-                ? [
-                    GhostBtn(t.cancel, onTap: () => setState(() {
+          ] else ...[
+            Container(
+              decoration: BoxDecoration(
+                color: p.sunk,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: p.gEdge),
+              ),
+              child: TextField(
+                controller: code,
+                readOnly: make,
+                minLines: 4,
+                maxLines: 7,
+                autocorrect: false,
+                enableSuggestions: false,
+                style: F.s(12, c: p.fg, h: 1.45, family: 'monospace'),
+                decoration: InputDecoration(
+                  border: InputBorder.none,
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  hintText: make ? null : 'XUECI1:…',
+                  hintStyle: F.s(12, c: p.mute),
+                ),
+                onChanged: (_) {
+                  if (pending != null || msg.isNotEmpty) {
+                    setState(() {
                       pending = null;
                       msg = '';
-                    })),
-                    MainBtn(t.bkApply, color: p.bad, radius: 16, onTap: apply),
-                  ]
-                : [GhostBtn(t.bkPaste, onTap: paste), GhostBtn(t.bkCheck, pri: true, onTap: check)],
-          ),
+                    });
+                  }
+                },
+              ),
+            ),
+            Semantics(
+              liveRegion: true,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(msg, style: F.s(13, c: bad ? p.bad : p.soft, h: 1.45)),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              alignment: WrapAlignment.end,
+              spacing: 8,
+              runSpacing: 8,
+              children: make
+                  ? [
+                      GhostBtn(t.bkCopy, onTap: copy),
+                      if (Native.I.isAndroid) GhostBtn(t.bkShare, pri: true, onTap: share),
+                    ]
+                  : pending != null
+                  ? [
+                      GhostBtn(
+                        t.cancel,
+                        onTap: () => setState(() {
+                          pending = null;
+                          msg = '';
+                        }),
+                      ),
+                      MainBtn(t.bkApply, color: p.bad, radius: 16, onTap: apply),
+                    ]
+                  : [GhostBtn(t.bkPaste, onTap: paste), GhostBtn(t.bkCheck, pri: true, onTap: check)],
+            ),
+          ],
         ],
-      ],
-    ),
+      ),
     );
   }
 }

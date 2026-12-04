@@ -22,6 +22,9 @@ import 'theme.dart';
 import 'widgets.dart';
 import 'word_ui.dart';
 
+/// the situation to open at once, set by the HSKK hub just before it goes here (read once)
+String? dailyStart;
+
 class DailyTalkScreen extends StatefulWidget {
   const DailyTalkScreen({super.key});
   @override
@@ -59,7 +62,13 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
     Native.I.talkAudioSupported().then((ok) {
       if (mounted) setState(() => _audioReview = ok);
     });
-    if (_bank == null) _loadBank();
+    _pendingStart = dailyStart;
+    dailyStart = null;
+    if (_bank == null) {
+      _loadBank();
+    } else {
+      _openPending();
+    }
     app.loadTalkNlu().then((v) {
       if (mounted) _nlu = v;
     });
@@ -71,6 +80,23 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
     setState(() {
       _bank = bank;
       _loading = false;
+    });
+    _openPending();
+  }
+
+  String? _pendingStart;
+
+  /// the hub chose a situation: open it as soon as the bank is here
+  void _openPending() {
+    final id = _pendingStart;
+    _pendingStart = null;
+    if (id == null) return;
+    final sc = _bank?.all.where((s) => s.id == id).firstOrNull;
+    if (sc == null) return;
+    _lv = sc.level;
+    _fromHub = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _startScenario(sc);
     });
   }
 
@@ -144,12 +170,19 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
         _listening = false;
         _sending = false;
       });
-      app.changed();
+      // opened from the hub: back goes straight home to it
+      if (_fromHub) {
+        app.go('hskk');
+      } else {
+        app.changed();
+      }
       return true;
     }
     app.go('hskk');
     return true;
   }
+
+  bool _fromHub = false;
 
   void _startScenario(DailyScenario sc) {
     app.stopSpeaking();
@@ -327,7 +360,9 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
     final text = _reviewHeard[_transcriptIndex.clamp(0, _reviewHeard.length - 1)];
     setState(() {
       _clearAudio();
-      s.submit(text);
+      final sc = s.submit(text);
+      app.spkLog.spoke(app.lm.today(), sc * 10);
+      app.saveSpk();
     });
     if (s.over) app.playSfx('done');
     _scrollDown();
@@ -703,7 +738,10 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(c.dailyResultTitle, style: F.s(12, w: FontWeight.w800, c: th.acc, ls: .8)),
+            Text(
+              c.dailyResultTitle,
+              style: F.s(13, w: FontWeight.w700, c: th.acc),
+            ),
             const SizedBox(height: 4),
             Row(
               children: [
@@ -734,7 +772,10 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
               ],
             ),
             const SizedBox(height: 14),
-            Text(c.dailyModels, style: F.s(12, w: FontWeight.w800, c: p.mute, ls: 1.1)),
+            Text(
+              c.dailyModels,
+              style: F.s(13, w: FontWeight.w700, c: p.soft),
+            ),
             const SizedBox(height: 8),
             for (final turn in ses.scenario.turns)
               Padding(

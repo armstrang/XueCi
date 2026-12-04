@@ -66,6 +66,100 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
 
 ## Look and motion (Josh notices)
 
+- **v14 (Dec 2026, Josh: prototype rounds 1–9, "ink & paper on a painted sky")** — the layer under everything:
+  - `sky.dart` `PaintedSky`/`SkyPainter`: a painted sky (sky, stars, sun/moon + halo, cranes, three mountain layers
+    with mist, city rows whose windows light up in the BCT world, fade to the page), drawn in 412×640 units scaled by
+    width, layers cached as Pictures per theme. One global `sky` (`SkyCtl`): `m` (tall on Home, low elsewhere,
+    `modeOf(screen)`), `pull` (Home pulled down shows 学而时习之), `world` (HSK ↔ BCT), `rise` (opening), `dip` (theme
+    pick), `ex` (Home's realm block height), `gate`, `gating`.
+  - Themes `auto` (system dark → malam, else by the hour: 05–15 pagi, 15–18 sore, else malam), `light` (pagi), `sore`,
+    `dark` (malam), `giok`, `giokm`, `black`; `sky_pal.dart` `SkyPal` + `CityPal` per theme, `Pal.sky`, `Pal.skyInk()`
+    for text written straight on the painting (`OnSky`, `SkyZone`, `SkyNote` = a mist pill for small lines). Glass on
+    the sky is `GK.mist`; panels are paper (`Pal.paper` restores page ink inside them). `contrast_test` covers all six.
+  - `motion.dart`: SwiftUI-style springs `Spr(response, damping)` (tokens pin pout snap glide bounce lens sheet zoom
+    close soft world flip calm), `springTo`, `SpringValue` (a global spring with its own ticker), `rubber`, `ss`,
+    `TapOrigin`; light motion (`calmOf`: remove animations or effects low) = short calm springs or fades. Springs
+    started outside a frame need several short pumps in tests (`settle()` in `v14_test`).
+  - `stage.dart` `ScreenStage` (in the shell): swipe between tab roots (rubber ends; `NoPager` marks areas that keep
+    their own drags), slide on a tab tap (a jump of more than one starts half-way, only the two pages move), pages
+    zoom out of the tapped control (`TapOrigin`) and back, edge swipe ≤30 dp goes back; one `GlobalKey` per screen.
+  - `orb.dart` `WordOrb`: the trackball word orb (Home and Soul Sea; momentum, slow turn that comes back, sleeps when
+    idle). `flight.dart`: the Home orb flies into the Soul Sea orb (`Flight.orbToSoul`, an `OverlayEntry`).
+    `home14.dart` = Home (phones ≥ 560 tall and tablets): greeting + date + `WorldSwitch`, mist capsule (days · 护 ·
+    Settings), realm in brush + `StageSeal`, orb at the halo (tap: it flies into the Soul Sea), mist band, paper Today
+    card, pastel tiles. Tablets: the same column at most 600 wide, word mastery (`MasteryFull`) under it upright
+    (`extra`, fixed 236 tall: the column measures itself) or beside it in landscape (`side`). The Soul Sea orb shows a
+    word tip that sticks to its point and turns with it (`WordOrb.tipI`).
+  - `world_shift.dart`: HSK ↔ BCT passes behind a mist wall with 商/修. BCT world:
+    - `bct_tower.dart`: the rank tower on the BCT home (five floors 实习→董事, lit by `BctRankInfo.prog`), brush rank
+      name + a mist pill, mist band; the band and the name open the 商路 sheet (`openRankPath`: every rank and what it
+      asks); `BctGain` (marked when a practice starts) makes a "+n" chip rise and the floor glow when solid words grew;
+      tapping the tower runs `TowerMorph` (its floors fly on 28 dp bows into the city's buildings, the city appears at
+      .84–.98 and lights up only after, `CityHooks`).
+    - `word_city.dart` (商海, BCT stats): one building per topic, one window per word, always the same window
+      (new/met/growing/solid, a breathing lamp = due); slides with a spring that stops at a building, far shore at
+      .4×, water with reflections, a junk with a lantern, lights up from the left; tap = nearest window ≤20 dp, hold
+      300 ms and slide = walk the windows; the panel: the building's seal, counts, what 60 % needs, its words as 44 dp
+      buttons, "practise this building" (`app.bctPendingTopic` → cards on that topic). Own ticker, ≤30 fps, asleep 12 s
+      after the last touch.
+    - `niaga.dart`: the trade abacus (本 capital 时 time 利 profit 信 trust 通 reach, beads counted rod by rod, a tap
+      explains, pushed beads slide back) and the ledger (14 days: solid words in / fading out). All from `xc_bct` and
+      the rank: nothing new is stored.
+    - Bicara BCT (`talk.dart`): the client's patience bar, bubbles that pop in, a recording bubble, hint chips (A: hanzi
+      + pinyin + meaning, B: hanzi), good-step chips that light in turn (`TalkDialog.practiceSteps` for practice tasks,
+      the client's flags for the full talks), a 好 seal on a good result. Ujian BCT: `_BctHero` in `exam.dart`.
+  - `sheet.dart`: spring sheets (drag down, rubber up, `SheetOpen`, `SheetStagger`). `focus.dart`: `FoldTitle` (the
+    large title folds away as its page scrolls) + `FloatTitle`. `splash.dart`: the ink opening (学词 strokes, the dot,
+    ink drops flying into the orb, the page opening from it; short after the first start of the day, `note['spd']`).
+  - Fonts (`tool/make_v14_fonts.py`): the interface is **Hanken Grotesk** 300–800 (`F.ui = 'Hanken'`, replaced Plus
+    Jakarta Sans; no ǖǘǚǜ → Noto Sans SC, the prime ′ → Newsreader), `F.brush` (Ma Shan Zheng subset, realm/rank names
+    and seals only: the script lists its characters) and `F.news` (Newsreader 500, greetings).
+  - Settings › Help › "Play the opening" / "See the short version" (`splashReplay`).
+  - Widgets: the realm widget (4×2, and a 2×2 ring version picked by size) shows the app's painting: `widget_sky.dart`
+    paints the plain HSK sky (`SkyPainter(plain: true)`, no city, nothing of the gate) for pagi/sore/malam into
+    `files/widget_sky_*.png` once per `skyArtVersion` (`note['wsky']`); `XueciWidget.kt` picks one (dark mode →
+    malam, else pagi before 15:00, sore after), scales it to 640 px, draws the realm with the app's brush as a bitmap,
+    Start = `!session` through the word widget's extra. Refreshes hourly. `gate_rite.dart`: the sealed ceremony (texts in seal blocks,
+    door characters from `app.sealedX`). `v14_test.dart` = springs, gestures, flights, every theme into `test/v14/`
+    (not committed).
+  - **v14 · 100 %** (Dec 2026, Josh: "terapkan semua … sampai 100%", the prototype "XueCi Kabut Hidup" on every
+    screen): the accent follows the painting (`Th.acc` = `SkyPal.primary`: pagi terracotta, sore blue, malam/black
+    peach, giok green, giok malam mint; the realm widget's Start is `wr_go`), the greeting follows the chosen
+    painting (`App.dayPart`, auto = the clock). Shared pieces in `kit.dart`: `ScreenTitle` (Newsreader on the sky,
+    `brush` for 商海), `SecTitle`, `GoBtn` (accent pill + light round mark, ink ripple from `Press(ripple:)`),
+    `Tonal`, `SoftPill`, `HanTile`/`TileGrid` (four pastel tiles with live lines, `App.tileLive`), `SegPill` (sliding
+    accent thumb), `KindCard`, `SealTile`, `WordChip` (tap/hold → `peek.dart` card grown from the chip), `RoundBtn`,
+    `Paper`, `FillBar`, `WriteIn`, `Ruby` (pinyin over hanzi). Sheets: grab handle, Newsreader titles. Quiz: `_Seg`
+    progress, `OptBtn` with a 对/错 stamp and shake, feedback on paper. Soul Sea: `soul_dial.dart` (`SoulDial` ring
+    that turns to the chosen element, `WordOrb` with `core`/`labels`/`feeds`, `ElPanel`, `Journey` 14-day bars).
+    商海 (`bct_stats.dart` = "Lautan Niaga"): city card with crowned buildings (pagoda, mast lamp, set-back, tank),
+    a pin over the chosen one, round arrows, panel with the topic's two-character seal and name from
+    `data/bct_topics.dart` (all 98 topics, 4 languages), the wooden 算盘 with diamond beads + a swipeable rod panel
+    (`bctPendingAct` new/review/quiz, 通 → the building nearest 60 %), the ledger. Brush subset now also holds the
+    topic seals and 本时利信通海 (`make_v14_fonts.py BRUSH`). Light ink on the painting (giok, night) gets a soft
+    dark shade, dark ink a sky halo (Home realm, BCT rank). `contrast_test` treats text scrolled under the tab bar
+    and the Soul Sea seal as covered.
+  - **v14 · hidup** (Dec 2026, Josh: "instant and measured", "HSKK messy", "Ujian lacks a progress picture", "not
+    alive yet"): Quiz and Cards start at once on every unit of the level (`App.runPool`, `qUnit` 0 = all, `qN`
+    5/10/20, `cN` 10/15/25 in `hsk16_ui` as `qsc`/`qn`/`cn`); the header shows one `ScopeChip` (tune.dart) that
+    opens the Atur sheet (type, level, unit, length); the result card (`_Summary`): `ResultRing`, a 好 `Stamp`
+    from 80 %, the change against the last round of that kind (`xc_note.rq`), time, grown/streak/again tiles,
+    "Redo the misses" (`Runner.redoMissed`) and "n more"; the grown words fly into the seal (`SealFlight`, the seal
+    swells on `SealFlight.pulse`). Segments fill the moment an item is answered, "+1" rises over a right one, three
+    right in a row glow gold. List: one level pill, a rail of unit chips, a divider per unit when every unit shows
+    (`unitBy` defaults to 0); the floating title names the unit under it ("Daftar · Unit 03", divider positions
+    noted while on screen in `_at`). HSKK is a hub of three modes (`hskkHubMode`: HSKK, Shadowing, Conversation)
+    with one big microphone each and a 7-day speaking strip (`_SpeakStrip`: `SpkLog.spoke/days`, kept in `xc_spk`
+    as `d` = {day: [answers, score sum]}, 30 days, in backups; fed by HSKK marks, the first try of each shadowing
+    sentence and each conversation reply); Shadowing/Conversation preview today's sentence/situation and open their
+    screens at that level/situation (`shadowStart`, `dailyStart`); Bicara BCT the same (`talkHubMode`,
+    `shadowStartBook`). Ujian: `_ProgressCard` (tabs solid words by week = `LM.solidTrend` from `Mem.k` with two
+    dashed weeks at the forecast's pace, simulations vs 60, accuracy by day = `LM.dailyAcc`), readiness per section
+    in the hero (`LM.skillReady`), `_StagePath` 初中后圆 with the 圆满 date; in the BCT world `_BctProgressCard`
+    (rank pillars `_RankPillars`, practice papers vs the next rank's pass line, the ledger's 14 days `ledgerDays()`;
+    nothing new stored). `TrendChart` (draws itself, finger reads a point, pass label on the far side of the last
+    point), `Count`/`RollNum` count numbers up. Tests: `progress_test`, `v14_test` hub/round/bct progress/list
+    unit shots.
 - **Glass** (Josh: Samsung Galaxy "Fluid AI" glass + Apple Liquid Glass; the earlier flat cards looked cheap):
   `paintGlass()` in `glass.dart` is the one material — milky fill (`Pal.glassA/B`, `innerA/B`), light from the top left
   (`sheen`), a white glow inside the edge (top-weighted on dark), a rim bright along the top with a glint at the
@@ -73,10 +167,12 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   `GK.lens` (chosen tab/level/segment: `TabLens`, `HskLens`, `LensPill`). Dark and true black use `_darkGlass`
   (the mockup Josh chose, Oct 2026): a thin white veil, one even hairline, light on the top edge, shade on the
   bottom, no milky glow; frost lets the blurred page through; no drifting glow on dark; the tab lens is a soft pill. `GlassFlat` = grouped rows in one glass
-  (`SGroup`). Background `_BgPainter` = aurora (level tone + `auroraWarm` + `auroraCool`). Shadows only outside shapes
+  (`SGroup`). Background = the v14 painted sky (above). Shadows only outside shapes
   (`OuterShadow`). `contrast_test` (WCAG 4.5:1, large text 3:1, light/dark/black) must stay at 0 findings: tune `Pal`
-  against it (`CDUMP=1` writes the measured images to `test/cdump/`).
-- **Motion**: transform/opacity only, 200–300 ms; a 1 s morph with staggered entrances was rejected. No light that
+  against it (`CDUMP=1` writes the measured images to `test/cdump/`). Locked/unreached things are drawn in ink
+  (`p.soft`), never faded with `Opacity` (the test reads them as text).
+- **Motion**: transform/opacity only; v14 springs (`Spr`) for anything a finger or a page moves, 200–300 ms
+  fades elsewhere; a 1 s morph with staggered entrances was rejected. No light that
   follows the finger, no tilt. Screen and question switches show only the incoming view (`reverseDuration: Duration.zero`,
   `layoutBuilder` = current) in a `RepaintBoundary`; `Press` springs inside its own boundary.
 - **Smoothness**: blur only on floating layers (tab bar, header capsule, sheets, menus, toasts), grouped with
@@ -84,16 +180,14 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   blur), never a blurred path; `paintGlass(rr:)` takes the RRect fast paths. Engine views go through `app.memo(key, f)`
   (kept while `Store.ver` and the minute are unchanged). Clocks redraw themselves, not the app. No `dynamic` in hot loops.
 - **Opening** (`splash.dart`, Josh Nov 2026: no app icon, it may change): the system splash is only the background
-  (`splash_none`, `mm_bg`; it fades out in 150 ms), then on a cold start that opens on Home: a gold ink ring, XueCi
-  letter by letter, gold line, MANDARIN, 天外有天 small bottom-right, the lockup flies into Home's wordmark
-  (`markKey`/`markSubKey`) and Home's pieces `Rise` (≈1.76 s, `splashT`); a tap skips to the flight; remove
-  animations = a fade. Start tasks (tour, goal sheet) wait for it. Tests set `splashOn = false`.
+  (`splash_none`, `mm_bg`; it fades out in 150 ms), then on a cold start that opens on Home the v14 ink opening
+  (above; ≈1.8 s, `splashT`, Home's pieces `Rise`); a tap skips; remove animations = a fade. Start tasks (tour, goal
+  sheet) wait for it. Tests set `splashOn = false`.
 - Home must fit one screen (360×680 up) and keeps its order (Apple redesign, Josh, Oct 2026): header (wordmark, one
   frosted capsule: cultivation days, 护法 coin, Settings) → `RealmRow` (small orb beside the realm name and stage bars,
   ? top right) → `PlanCard` (Today: big numbers, one wide Start, 2 min + 试 below, goal link; `tight` on small
   phones/large text puts them in one row) → word mastery (one line: % + bar + "HSK n · words ⌄"; a tap opens the sheet with the HSK lens and counts) → tab bar.
-  Tablets: `_HomeTall` (upright, a centred 600 dp column) and `_HomeWide` (landscape, two columns), both with
-  `MasteryFull` (HSK lens, bar, counts). Don't add rows to Home without taking space elsewhere. Text follows the phone's size (clamped 0.85–1.6; compact chrome
+  Tablets: Home14 in a centred column with `MasteryFull` (HSK lens, bar, counts) under or beside it (v14 above). Don't add rows to Home without taking space elsewhere. Text follows the phone's size (clamped 0.85–1.6; compact chrome
   uses `Compact`, half-way).
 - Tab bar (v1.4, Josh: like Gala): a capsule of three tabs **HSK · HSKK · Ujian** (`TabBar2`, `tabOf()`: home, list,
   card, quiz count as HSK) plus a separate **Soul Sea button** (`SoulOrbButton`, v1.6 Josh: a red seal with the realm's hanzi top to bottom, slightly askew, stamps again on a new realm (250 ms, fade with remove animations), gold line while open, label "<Soul Sea> · <realm>"; the black hole of v1.5 is gone, don't bring it back), 64 tall, icon with
@@ -103,7 +197,7 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
 - HSK lens (Josh: clear, "murim"): clear glass tinted by the level, the realm's colour glowing inside, a faint ring of
   the five elements, a thin gold line on top; the chosen number takes the level colour.
 - Focus header (`Capsule` in focus.dart, iOS large title): back chevron + 31 pt title (+ trailing buttons in one
-  frosted capsule), then a row of glass `HeadPill`s (quiz type, HSK, unit); menus drop from under the pills
+  frosted capsule), then a row of glass pills (Quiz/Cards: the one `ScopeChip`; List: the HSK `HeadPill`); menus drop from under the pills
   (`Capsule.menuTop`). Quiz: the prompt alone in its card, answers below (rows; a 2×2 `tile` grid for hanzi/tones),
   a line only where needed (typed pinyin, what you chose) + Listen again + a big Next; the run's count sits at the
   right of the pill row (`pillTrail`). Big actions are 56 tall (`MainBtn(big: true)`). Gestures: sheets drag down,

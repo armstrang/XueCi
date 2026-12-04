@@ -4,29 +4,26 @@
 library;
 
 import 'dart:math' as math;
-import 'dart:typed_data';
-import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 
 import '../app/app.dart';
 import '../app/runner.dart';
 import '../app/speaking_i18n.dart';
 import '../data/words.dart';
-import '../engine/fsrs.dart' as fsrs;
 import '../engine/learn.dart';
-import '../engine/model.dart' show Mem;
 import '../i18n/l10.dart';
 import 'donate.dart';
 import 'focus.dart';
 import 'glass.dart';
 import 'icons.dart';
+import 'kit.dart';
+import 'soul_dial.dart';
 import 'realm.dart';
+import 'splash.dart' show Rise;
 import 'stats.dart';
 import 'theme.dart';
 import 'widgets.dart';
-import 'word_ui.dart';
 
 // ---------------------------------------------------------------- the five elements
 /// [element, hanzi, attribute] in the order of the rows (earth first: the realm's root)
@@ -100,13 +97,27 @@ Color elColor(Pal p, String k) => switch (k) {
 class WheelPainter extends CustomPainter {
   final Json s;
   final Pal p;
-  WheelPainter(this.s, this.p);
+
+  /// 五行合一 (the last realm): the gaps close and a gold glow rings the wheel
+  final bool unite;
+  WheelPainter(this.s, this.p, {this.unite = false});
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width, c = w / 2;
     final r = w * .405, tk = w * .09, gr = w * .056;
     final (lo, hi) = weakStrongWheel(s);
-    final gap = math.asin((gr + w * .014) / r) * 180 / math.pi;
+    final gap = unite ? .6 : math.asin((gr + w * .014) / r) * 180 / math.pi;
+    if (unite) {
+      canvas.drawCircle(
+        Offset(c, c),
+        r,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = tk * 1.9
+          ..color = p.sky.goldBar.withValues(alpha: .32)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10),
+      );
+    }
     final span = 72 - 2 * gap;
     final ro = r + tk / 2, ri = r - tk / 2;
     Offset pt(double a, double rr) => Offset(c + math.cos(a * math.pi / 180) * rr, c + math.sin(a * math.pi / 180) * rr);
@@ -205,412 +216,8 @@ class WheelPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(WheelPainter o) => o.p != p || !_same(o.s, s);
+  bool shouldRepaint(WheelPainter o) => o.p != p || o.unite != unite || !_same(o.s, s);
   static bool _same(Json a, Json b) => el5.every((e) => a[e.$3] == b[e.$3]);
-}
-
-// ---------------------------------------------------------------- the orb
-/// The learner's word memory as a network on a sphere: one point per learned word (up to 900, the strongest), lines
-/// between words that share a character, brightness = chance of recalling the word now, colour = its HSK level. The
-/// core shows the realm (凡人 mist … 飞升 radiance), its size the stage. It turns slowly, can be spun with a finger
-/// (it keeps the spin and slows down), eases to a stop after 10 s without a touch; reduced motion = still.
-class SoulOrb extends StatefulWidget {
-  final int realm, stage;
-  final void Function(Word?) onPick;
-  const SoulOrb({super.key, required this.realm, required this.stage, required this.onPick});
-  @override
-  State<SoulOrb> createState() => _SoulOrbState();
-}
-
-class _Node {
-  final Word d;
-  final double r, s;
-  final int l;
-  final bool flash;
-  _Node(this.d, this.r, this.s, this.l, this.flash);
-}
-
-double _hash(String s) {
-  var h = 2166136261;
-  for (final c in s.codeUnits) {
-    h ^= c;
-    h = (h * 16777619) & 0xffffffff;
-  }
-  return h / 4294967296;
-}
-
-class _SoulOrbState extends State<SoulOrb> with SingleTickerProviderStateMixin {
-  static const base = 0.00018;
-  late final Ticker _ticker = createTicker(_frame);
-  final repaint = ValueNotifier<int>(0);
-  List<_Node> nodes = [];
-  late Float32List x, y, z, px, py, pz;
-  Float32List alphaBuf = Float32List(0);
-  Float32List edgeBuf = Float32List(0);
-  Int32List edges = Int32List(0);
-  double rot = 0, tilt = .38, vel = base, flash = 0;
-  double? last;
-  double idle = 0;
-  bool dragging = false, moved = false;
-  double vx = 0, lt = 0;
-  double time = 0;
-  bool low = false;
-  int built = -1;
-
-  /// the frame clock (deterministic in tests)
-  double get now => SchedulerBinding.instance.currentSystemFrameTimeStamp.inMicroseconds / 1000;
-
-  void _build(bool lowFx) {
-    final lm = app.lm;
-    final t = lm.now();
-    final list = <(Word, Mem)>[];
-    for (final d in app.vocab.data) {
-      final e = lm.mem[d.id];
-      if (e != null) list.add((d, e));
-    }
-    list.sort((a, b) => b.$2.w[1].compareTo(a.$2.w[1]));
-    final keep = list.take(lowFx ? 450 : 900).toList()
-      ..sort((a, b) => a.$1.l != b.$1.l ? a.$1.l - b.$1.l : a.$1.n - b.$1.n);
-    final n = keep.length;
-    final ga = math.pi * (3 - math.sqrt(5)), week = t - 7 * 1440;
-    x = Float32List(n);
-    y = Float32List(n);
-    z = Float32List(n);
-    px = Float32List(n);
-    py = Float32List(n);
-    pz = Float32List(n);
-    alphaBuf = Float32List(n);
-    nodes = [];
-    for (var i = 0; i < n; i++) {
-      final (d, e) = keep[i];
-      final yy = n > 1 ? 1 - (2 * (i + .5)) / n : 0.0;
-      final r = math.sqrt(1 - yy * yy);
-      final th = i * ga + _hash(d.id) * .6;
-      final mist = widget.realm == 0 ? .55 + .45 * _hash('${d.id}r') : 1.0;
-      x[i] = math.cos(th) * r * mist;
-      y[i] = yy * mist;
-      z[i] = math.sin(th) * r * mist;
-      final w = e.w;
-      final k = e.k;
-      nodes.add(
-        _Node(
-          d,
-          fsrs.rt((t - w[2]) / 1440, w[1]),
-          math.min(1, math.log(1 + w[1]) / math.log(121)),
-          d.l,
-          k != null && k > week,
-        ),
-      );
-    }
-    final byChar = <String, List<int>>{};
-    for (var i = 0; i < n; i++) {
-      for (final c in nodes[i].d.h.runes.map(String.fromCharCode).toSet()) {
-        (byChar[c] ??= []).add(i);
-      }
-    }
-    final deg = Uint8List(n);
-    final e = <int>[];
-    for (final a in byChar.values) {
-      for (var k = 1; k < a.length && e.length < 1400; k++) {
-        final i = a[k - 1], j = a[k];
-        if (deg[i] < 3 && deg[j] < 3) {
-          e
-            ..add(i)
-            ..add(j);
-          deg[i]++;
-          deg[j]++;
-        }
-      }
-    }
-    edges = Int32List.fromList(e);
-    edgeBuf = Float32List(edges.length * 2);
-    flash = nodes.any((q) => q.flash) ? 1 : 0;
-    vel = base;
-  }
-
-  bool get _reduce => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-
-  @override
-  void initState() {
-    super.initState();
-    Future.delayed(const Duration(milliseconds: 330), () {
-      if (mounted && !_reduce) _wake();
-    });
-  }
-
-  @override
-  void didUpdateWidget(SoulOrb o) {
-    super.didUpdateWidget(o);
-    if (o.realm != widget.realm) built = -1;
-  }
-
-  @override
-  void dispose() {
-    _ticker.dispose();
-    repaint.dispose();
-    super.dispose();
-  }
-
-  void _wake() {
-    idle = now;
-    if (!_ticker.isActive && !_reduce && mounted) {
-      last = null;
-      _ticker.start();
-    }
-  }
-
-  void _frame(Duration _) {
-    final t = now;
-    final dt = last != null ? math.min(50.0, t - last!) : 16.0;
-    last = t;
-    final calm = dragging ? 0.0 : ((10000 - (t - idle)) / 2000).clamp(0.0, 1.0);
-    if (!dragging) {
-      vel += (base * calm - vel) * math.min(1, dt / 450);
-      rot += vel * dt;
-    }
-    if (flash > 0) flash = math.max(0, flash - dt / 900);
-    time = t;
-    repaint.value++;
-    if (!(dragging || calm > 0 || vel.abs() > 2e-6 || flash > 0)) {
-      _ticker.stop();
-      last = null;
-    }
-  }
-
-  Size _size = Size.zero;
-
-  @override
-  Widget build(BuildContext context) {
-    final th = Th.themeOf(context);
-    if (built != widget.realm * 2 + (th.low ? 1 : 0)) {
-      built = widget.realm * 2 + (th.low ? 1 : 0);
-      _build(th.low);
-    }
-    return LayoutBuilder(
-      builder: (c, bc) {
-        _size = Size(bc.maxWidth, bc.maxWidth);
-        return GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onPanDown: (e) {
-            dragging = true;
-            moved = false;
-            vx = 0;
-            lt = now;
-            _wake();
-          },
-          onPanUpdate: (e) {
-            final dx = e.delta.dx, dy = e.delta.dy, t = now;
-            if (dx.abs() + dy.abs() > 0) moved = true;
-            rot += dx * .01;
-            tilt = (tilt + dy * .006).clamp(-1.1, 1.1);
-            vx = .7 * vx + .3 * ((dx * .01) / math.max(8, t - lt));
-            lt = t;
-            _wake();
-            if (_reduce) repaint.value++;
-          },
-          onPanEnd: (e) {
-            dragging = false;
-            final v = (now - lt < 80 ? vx : 0.0).clamp(-.012, .012);
-            vel = v == 0 ? base : v;
-            _wake();
-          },
-          onPanCancel: () {
-            dragging = false;
-            vel = base;
-            _wake();
-          },
-          onTapUp: (e) {
-            dragging = false;
-            vel = base;
-            _wake();
-            var best = -1;
-            var bd = 16.0 * 16;
-            for (var i = 0; i < nodes.length; i++) {
-              if (pz[i] < 0) continue;
-              final dx = px[i] - e.localPosition.dx;
-              final dy = py[i] - e.localPosition.dy;
-              final q = dx * dx + dy * dy;
-              if (q < bd) {
-                bd = q;
-                best = i;
-              }
-            }
-            widget.onPick(best >= 0 ? nodes[best].d : null);
-          },
-          child: Semantics(
-            image: true,
-            label: app.t.orbL(app.fmt(nodes.length)),
-            child: RepaintBoundary(
-              child: CustomPaint(
-                size: _size,
-                painter: _OrbPainter(this, th.p, th.acc, widget.realm, widget.stage),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-class _OrbPainter extends CustomPainter {
-  final _SoulOrbState s;
-  final Pal p;
-  final Color acc;
-  final int realm, stage;
-  _OrbPainter(this.s, this.p, this.acc, this.realm, this.stage) : super(repaint: s.repaint);
-
-  static const ab = [.14, .3, .5, .72, .95];
-  static final _edgePaint = Paint()..strokeWidth = .7;
-  static final _nodePaint = Paint();
-  static final _flashPaint = Paint()
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = 1;
-  static final _ringPaint = Paint()
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = 1.6;
-  static final _corePaint = Paint();
-
-  @override
-  void paint(Canvas c, Size size) {
-    final w = size.width, cx = w / 2, cy = size.height / 2, r = w * .44;
-    final ca = math.cos(s.rot), sa = math.sin(s.rot), ct = math.cos(s.tilt), st = math.sin(s.tilt);
-    final n = s.nodes.length;
-    final alpha = s.alphaBuf;
-    for (var i = 0; i < n; i++) {
-      final x = s.x[i] * ca + s.z[i] * sa, z1 = -s.x[i] * sa + s.z[i] * ca;
-      final y = s.y[i] * ct - z1 * st, z = s.y[i] * st + z1 * ct;
-      s.px[i] = cx + x * r;
-      s.py[i] = cy + y * r;
-      s.pz[i] = z;
-      final a = (.18 + .82 * s.nodes[i].r) * (.3 + (.7 * (z + 1)) / 2);
-      var k = 0;
-      while (k < ab.length - 1 && a > (ab[k] + ab[k + 1]) / 2) {
-        k++;
-      }
-      alpha[i] = ab[k];
-    }
-    _half(c, false, alpha);
-    _core(c, cx, cy, r);
-    _half(c, true, alpha);
-    if (s.flash > 0) {
-      for (var i = 0; i < n; i++) {
-        if (!s.nodes[i].flash || s.pz[i] < 0) continue;
-        _flashPaint.color = p.l(s.nodes[i].l).withValues(alpha: .6 * s.flash);
-        c.drawCircle(Offset(s.px[i], s.py[i]), 3 + 5 * (1 - s.flash), _flashPaint);
-      }
-    }
-  }
-
-  void _half(Canvas c, bool front, Float32List alpha) {
-    final e = s.edges;
-    final buf = s.edgeBuf;
-    var out = 0;
-    for (var k = 0; k < e.length; k += 2) {
-      final i = e[k], j = e[k + 1];
-      if ((s.pz[i] + s.pz[j] >= 0) != front) continue;
-      buf[out++] = s.px[i];
-      buf[out++] = s.py[i];
-      buf[out++] = s.px[j];
-      buf[out++] = s.py[j];
-    }
-    if (out > 0) {
-      _edgePaint.color = p.fg.withValues(alpha: front ? (p.dark ? .16 : .12) : (p.dark ? .07 : .05));
-      c.drawRawPoints(ui.PointMode.lines, Float32List.sublistView(buf, 0, out), _edgePaint);
-    }
-    for (var i = 0; i < s.nodes.length; i++) {
-      if ((s.pz[i] >= 0) != front) continue;
-      final dep = (s.pz[i] + 1) / 2;
-      final rr = (.9 + 1.9 * s.nodes[i].s) * (.7 + .5 * dep);
-      _nodePaint.color = p.l(s.nodes[i].l).withValues(alpha: alpha[i]);
-      c.drawCircle(Offset(s.px[i], s.py[i]), rr, _nodePaint);
-    }
-  }
-
-  void _core(Canvas c, double cx, double cy, double r) {
-    final k = .75 + .09 * stage;
-    final o = Offset(cx, cy);
-    final time = s.time;
-    void glow(double r0, double r1, Color col, double a) {
-      _corePaint
-        ..shader = ui.Gradient.radial(o, r1, [col.withValues(alpha: a), col.withValues(alpha: 0)], [r0 / r1, 1])
-        ..color = Colors.white;
-      c.drawCircle(o, r1, _corePaint);
-    }
-
-    if (realm == 0) {
-      glow(0, r * .5, p.fg, .1);
-      return;
-    }
-    if (realm >= 5) glow(r * .2, r * 1.35, acc, .22);
-    // Calm breathing indigo-gold halo for realm 6 (no lightning)
-    if (realm == 6) {
-      glow(r * .36, r * 1.15, const Color(0xFFB3A0FF), .13 + .05 * math.sin(time / 1100));
-    }
-    if (realm >= 7) {
-      final nr = 12 + 4 * (realm - 7);
-      c.save();
-      c.translate(cx, cy);
-      c.rotate(time / 9000);
-      final path = Path();
-      for (var i = 0; i < nr; i++) {
-        final a = 2 * math.pi * (i + 1) / nr;
-        final ca = math.cos(a), sa = math.sin(a);
-        Offset rt(double x, double y) => Offset(x * ca - y * sa, x * sa + y * ca);
-        path
-          ..moveTo(rt(0, -2).dx, rt(0, -2).dy)
-          ..lineTo(rt(r * 1.3, -.5).dx, rt(r * 1.3, -.5).dy)
-          ..lineTo(rt(r * 1.3, .5).dx, rt(r * 1.3, .5).dy)
-          ..lineTo(rt(0, 2).dx, rt(0, 2).dy)
-          ..close();
-      }
-      _corePaint
-        ..shader = null
-        ..color = realm >= 10 ? const Color.fromRGBO(255, 236, 170, .3) : const Color.fromRGBO(255, 240, 190, .22);
-      c.drawPath(path, _corePaint);
-      c.restore();
-    }
-    glow(0, r * .55 * k, realm >= 3 ? const Color(0xFFFFD76A) : acc, .55);
-    if (realm >= 2) {
-      _ringPaint.color = realm >= 3 ? const Color.fromRGBO(214, 170, 70, .75) : acc.withValues(alpha: .6);
-      c.drawOval(Rect.fromCenter(center: Offset(cx, cy + r * .32), width: r * .84 * k, height: r * .18 * k), _ringPaint);
-    }
-    if (realm >= 3) {
-      final pulse = realm >= 4 ? 1 + .05 * math.sin(time / 500) : 1.0;
-      final rr = r * .16 * k * pulse;
-      _corePaint
-        ..shader = ui.Gradient.radial(
-          Offset(cx - rr * .3, cy - rr * .3),
-          rr,
-          const [Color(0xFFFFF3C4), Color(0xFFFFD76A), Color(0xFFC9922B)],
-          const [.1, .45, 1],
-          TileMode.clamp,
-          null,
-          o,
-          rr * .1,
-        )
-        ..color = Colors.white;
-      c.drawCircle(o, rr, _corePaint);
-    }
-    if (realm >= 4) {
-      _corePaint
-        ..shader = null
-        ..color = const Color.fromRGBO(255, 255, 255, .9);
-      c.drawCircle(o, r * .055 * k, _corePaint);
-    }
-    if (realm == 1 || realm == 2) {
-      _corePaint
-        ..shader = null
-        ..color = acc.withValues(alpha: .8);
-      for (var i = 0; i < 3; i++) {
-        final a = time / 1400 + i * 2.1, rr = r * (.3 + .06 * i);
-        c.drawCircle(Offset(cx + math.cos(a) * rr, cy + math.sin(a) * rr * .45), 2.2, _corePaint);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_OrbPainter o) => o.p != p || o.acc != acc || o.realm != realm || o.stage != stage;
 }
 
 // ---------------------------------------------------------------- the page
@@ -622,6 +229,7 @@ class SoulScreen extends StatefulWidget {
 
 class _SoulScreenState extends State<SoulScreen> {
   final _picked = ValueNotifier<Word?>(null);
+  int? _sel;
   final _scroll = ScrollController();
   int _top = app.scrollTop;
 
@@ -650,54 +258,34 @@ class _SoulScreenState extends State<SoulScreen> {
     final size = MediaQuery.sizeOf(context);
     final wide = size.width >= 900 && size.height >= 540 && size.width > size.height;
 
-    final head = Capsule(
-      title: t.tabSoul,
-      onBack: () => app.go(app.screen == 'stats' ? app.prevScreen : 'home'),
-      trailing: [
-        CapBtn(label: t.shareL, onTap: () => app.openShare?.call(context), child: Icon2(I.share, size: 19, color: p.fg)),
-        CapBtn(
-          label: t.helpT,
-          onTap: () => app.openInfo?.call(context, 'soul'),
-          child: Text('?', style: F.s(17, w: FontWeight.w800, c: p.fg)),
-        ),
-      ],
-    );
-
-    Widget segBtn(int idx, String label) {
-      final on = app.soulTab == idx;
-      return Expanded(
-        child: Press(
-          onTap: () => setState(() => app.soulTab = idx),
-          label: label,
-          selected: on,
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 9),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(999),
-              color: on ? th.acc.withValues(alpha: .22) : Colors.transparent,
-              border: on ? Border.all(color: th.acc.withValues(alpha: .45)) : null,
-            ),
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: F.s(13.5, w: on ? FontWeight.w800 : FontWeight.w600, c: on ? p.fg : p.soft),
-            ),
+    final words = (s['words'] as num?)?.toInt() ?? 0;
+    // v14 (prototype): the title on the painting with how many words the sea holds; share and help as round mist
+    // buttons (the Soul Sea is reached from the seal: no back arrow)
+    final head = Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Expanded(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Flexible(
+                child: ScreenTitle(over: words > 0 ? t.soulOver(app.fmt(words)) : null, title: t.tabSoul, size: 29),
+              ),
+              const Padding(padding: EdgeInsets.only(left: 8, bottom: 6), child: PatronBadge()),
+            ],
           ),
         ),
-      );
-    }
-
-    final segBar = Glass(
-      radius: 999,
-      padding: const EdgeInsets.all(4),
-      child: Row(
-        children: [
-          segBtn(0, spk.segSoul),
-          segBtn(1, spk.segStats),
-        ],
-      ),
+        RoundBtn(icon: I.share, onTap: () => app.openShare?.call(context), label: t.shareL),
+        const SizedBox(width: 8),
+        RoundBtn(
+          label: t.helpT,
+          onTap: () => app.openInfo?.call(context, 'soul'),
+          child: Text(
+            '?',
+            style: F.s(18, w: FontWeight.w700, c: p.skyInk().fg),
+          ),
+        ),
+      ],
     );
 
     if (app.soulTab == 1) {
@@ -706,13 +294,7 @@ class _SoulScreenState extends State<SoulScreen> {
         children: [
           Padding(
             padding: EdgeInsets.fromLTRB(hp, pad.top + 10, hp, 8),
-            child: Column(
-              children: [
-                head,
-                const SizedBox(height: 10),
-                segBar,
-              ],
-            ),
+            child: Capsule(title: t.tabSoul, sub: spk.segStats, onBack: () => setState(() => app.soulTab = 0)),
           ),
           Expanded(
             child: Center(
@@ -726,8 +308,48 @@ class _SoulScreenState extends State<SoulScreen> {
       );
     }
 
-    final hero = _hero(context, r, st?.i ?? 0, s);
+    final sel = _sel ?? defaultEl(s);
+    final dial = Column(
+      children: [
+        SoulDial(
+          s: s,
+          realm: r,
+          stage: st?.i ?? 0,
+          sel: sel,
+          onPick: (i) => setState(() => _sel = i),
+          onWord: (w) => _picked.value = w,
+        ),
+        ValueListenableBuilder<Word?>(
+          valueListenable: _picked,
+          builder: (c, d, _) => Semantics(
+            liveRegion: true,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 2, bottom: 10),
+              child: d != null
+                  ? Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 6,
+                      children: [
+                        Hz(d, size: 18, weight: FontWeight.w700, family: F.hz),
+                        Py(d, size: 13),
+                        Text('· ${app.m1(d)}', style: F.s(13, c: p.soft)),
+                      ],
+                    )
+                  : Text(
+                      words > 0 ? t.soulHint : t.orbEmpty,
+                      textAlign: TextAlign.center,
+                      style: F.s(12, c: p.mute, h: 1.4),
+                    ),
+            ),
+          ),
+        ),
+        ElPanel(s: s, sel: sel, onPick: (i) => setState(() => _sel = i)),
+      ],
+    );
     final cards = <Widget>[
+      const Journey(),
+      const SizedBox(height: 10),
       _Card(
         children: [
           Shd('修炼之路', 'xiūliàn zhī lù', t.pathM, top: 0),
@@ -743,7 +365,6 @@ class _SoulScreenState extends State<SoulScreen> {
           const AdviceList(max: 6),
         ],
       ),
-      _Card(children: [Shd('五行', 'wǔxíng', t.elM, top: 0), ..._elRows(context, s)]),
       _challenge(context),
       _streak(context),
       _rest(context),
@@ -752,18 +373,21 @@ class _SoulScreenState extends State<SoulScreen> {
     final bottom = pad.bottom + 96;
     if (wide) {
       return Padding(
-        padding: EdgeInsets.fromLTRB(22, pad.top + 10, 22, 0),
+        padding: EdgeInsets.fromLTRB(22, pad.top + 14, 22, 0),
         child: Column(
           children: [
             head,
-            const SizedBox(height: 10),
-            Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 420), child: segBar)),
             const SizedBox(height: 12),
             Expanded(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(child: SingleChildScrollView(padding: EdgeInsets.only(bottom: bottom), child: hero)),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: EdgeInsets.only(bottom: bottom),
+                      child: dial,
+                    ),
+                  ),
                   const SizedBox(width: 22),
                   Expanded(
                     child: ListView.separated(
@@ -785,218 +409,17 @@ class _SoulScreenState extends State<SoulScreen> {
       children: [
         ListView(
           controller: _scroll,
-          padding: EdgeInsets.fromLTRB(16, pad.top + 10, 16, bottom),
+          padding: EdgeInsets.fromLTRB(16, pad.top + 18, 16, bottom),
           children: [
             head,
-            const SizedBox(height: 10),
-            segBar,
-            const SizedBox(height: 12),
-            hero,
+            const SizedBox(height: 6),
+            Rise(1, child: dial),
             for (final c in cards) ...[const SizedBox(height: 12), c],
           ],
         ),
         FloatTitle(controller: _scroll, title: t.tabSoul, onBack: () => app.go('home')),
       ],
     );
-  }
-
-  Widget _hero(BuildContext context, int r, int stage, Json s) {
-    final p = Th.pal(context);
-    final t = app.t;
-    final lc = rcol(context, r);
-    return Column(
-      children: [
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 340),
-            child: AspectRatio(
-              aspectRatio: 1,
-              child: LayoutBuilder(
-                builder: (c, bc) {
-                  final w = bc.maxWidth;
-                  return Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      Positioned(
-                        left: w * .22,
-                        top: w * .22,
-                        width: w * .56,
-                        height: w * .56,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: RadialGradient(colors: [lc.withValues(alpha: .18), lc.withValues(alpha: 0)], stops: const [0, .7]),
-                          ),
-                        ),
-                      ),
-                      Positioned.fill(child: ExcludeSemantics(child: CustomPaint(painter: WheelPainter(s, p)))),
-                      Positioned(
-                        left: w * .23,
-                        top: w * .23,
-                        width: w * .54,
-                        height: w * .54,
-                        child: ClipOval(
-                          child: SoulOrb(
-                            realm: r,
-                            stage: stage,
-                            onPick: (w) => _picked.value = w,
-                          ),
-                        ),
-                      ),
-                    ],
-                  );
-                },
-              ),
-            ),
-          ),
-        ),
-        RealmHead(r, big: true),
-        const PatronBadge(),
-        ValueListenableBuilder<Word?>(
-          valueListenable: _picked,
-          builder: (c, d, _) {
-            final Widget pick = d != null
-                ? Wrap(
-                    alignment: WrapAlignment.center,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: 6,
-                    runSpacing: 2,
-                    children: [
-                      Hz(d, size: 18, weight: FontWeight.w900, family: F.hz),
-                      Py(d, size: 13),
-                      Text('· ${app.m1(d)} ·', style: F.s(13, c: p.soft)),
-                      LevelLine(d),
-                    ],
-                  )
-                : Text(
-                    (s['words'] as num) > 0 ? t.orbHint : t.orbEmpty,
-                    textAlign: TextAlign.center,
-                    style: F.s(13, c: p.soft, h: 1.5),
-                  );
-            return Semantics(
-              liveRegion: true,
-              child: Padding(padding: const EdgeInsets.only(top: 4), child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 20), child: pick)),
-            );
-          },
-        ),
-      ],
-    );
-  }
-
-  List<Widget> _elRows(BuildContext context, Json s) {
-    final p = Th.pal(context);
-    final t = app.t;
-    final (lo, hi) = weakStrong(s);
-    final out = <Widget>[];
-    for (var i = 0; i < el5.length; i++) {
-      final (k, g, a) = el5[i];
-      final ec = elColor(p, k);
-      final v = s[a] as num?;
-      final weak = a == lo, strong = a == hi && v != null && v >= 60;
-      final val = v == null
-          ? t.unknownV
-          : a == 'cult'
-          ? t.cultV(app.fmt(s['cultDays'] as num))
-          : a == 'insight'
-          ? t.insightV(s['insightDays'])
-          : '$v%';
-      final stg = a == 'root' ? app.lm.stage(s['L'] as int) : null;
-      final x = v == null
-          ? ''
-          : a == 'root' && stg != null
-          ? L10.text(t.attrX['root'], [app.fmt(stg.solid), app.fmt(stg.test), app.fmt(stg.total)])
-          : a == 'sense'
-          ? L10.text(t.attrX['sense'], [app.fmt(s['senseN'] as num), app.fmt(s['senseOf'] as num), s['L']])
-          : a == 'dao'
-          ? L10.text(t.attrX['dao'], [app.fmt(s['daoOk'] as num), app.fmt(s['daoN'] as num)])
-          : '';
-      final emC = Color.lerp(ec, p.fg, .28)!;
-      out.add(
-        Container(
-          padding: EdgeInsets.only(top: i == 0 ? 0 : 9, bottom: 9),
-          decoration: i == 0 ? null : BoxDecoration(border: Border(top: BorderSide(color: p.line))),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ExcludeSemantics(
-                child: MediaQuery.withNoTextScaling(
-                  child: Container(
-                    width: 38,
-                    height: 38,
-                    decoration: BoxDecoration(shape: BoxShape.circle, color: ec.withValues(alpha: .09)),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(g, style: F.s(16, w: FontWeight.w900, family: F.hz, c: ec, h: 1)),
-                        const SizedBox(height: 2),
-                        Text(elp[k]!, style: F.s(9, w: FontWeight.w700, c: ec, h: 1)),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.baseline,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        Text(atz[a]!.$1, style: F.s(15, w: FontWeight.w900, family: F.hz, c: p.fg)),
-                        const SizedBox(width: 5),
-                        Text(atz[a]!.$2, style: F.s(11.5, w: FontWeight.w600, c: p.soft)),
-                        const SizedBox(width: 7),
-                        Expanded(child: Text(L10.text(t.attrN[a]), style: F.s(13, w: FontWeight.w700, c: p.fg))),
-                        Text(
-                          val,
-                          style: v == null
-                              ? F.s(12, w: FontWeight.w600, c: p.mute)
-                              : F.s(13, w: FontWeight.w800, c: emC, feat: F.tab),
-                        ),
-                      ],
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 5, bottom: 4),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(99),
-                        child: Container(
-                          height: 6,
-                          color: p.sunk,
-                          alignment: Alignment.centerLeft,
-                          child: FractionallySizedBox(
-                            widthFactor: v == null ? 0 : math.max(2, v.toDouble()) / 100,
-                            heightFactor: 1,
-                            child: DecoratedBox(decoration: BoxDecoration(color: ec, borderRadius: BorderRadius.circular(99))),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Text(L10.text(t.attrD[a]), style: F.s(13.5, c: p.soft, h: 1.45)),
-                    if (x.isNotEmpty) Text(x, style: F.s(12, w: FontWeight.w700, c: p.fg, h: 1.4)),
-                    if (weak)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 6),
-                        child: Text(L10.text(t.attrTip[a]), style: F.s(12.5, w: FontWeight.w700, c: ec, h: 1.45)),
-                      ),
-                    if (strong)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 6),
-                        child: Rich(
-                          t.titleL('${ttl[a]!.$1} ${ttl[a]!.$2} · ${L10.text(t.attrTitle[a])}'),
-                          style: F.s(12.5, w: FontWeight.w800, c: p.fg, h: 1.45),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-    return out;
   }
 
   Widget _challenge(BuildContext context) {
@@ -1187,7 +610,10 @@ class _SoulScreenState extends State<SoulScreen> {
             ),
         if (per is List) ...[
           const SizedBox(height: 8),
-          Text(t.ptPer.toUpperCase(), style: F.s(11.5, w: FontWeight.w800, c: p.soft, ls: .6)),
+          Text(
+            t.ptPer,
+            style: F.s(13, w: FontWeight.w700, c: p.soft),
+          ),
           const SizedBox(height: 6),
           PerBars(per),
         ],

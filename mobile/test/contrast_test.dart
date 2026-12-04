@@ -1,4 +1,5 @@
-// Readability: every piece of text on every main screen and sheet, in the light, dark and true-black themes, must
+// Readability: every piece of text on every main screen and sheet, in every theme (v14: pagi, sore, malam, giok,
+// giok malam, true black), must
 // stand out from what is really behind it (WCAG: 4.5:1 for normal text, 3:1 for large text). The screen is rendered,
 // and for each text the background is measured from the pixels around the letters.
 import 'dart:io';
@@ -11,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:xueci/app/app.dart';
 import 'package:xueci/ui/backup_sheet.dart';
 import 'package:xueci/ui/glass.dart';
+import 'package:xueci/ui/sheet.dart' show SheetOpen;
 import 'package:xueci/ui/qi.dart';
 import 'package:xueci/ui/shell.dart';
 
@@ -84,7 +86,7 @@ bool hidden(RenderObject r) {
   return false;
 }
 
-Future<List<Finding>> check(WidgetTester t, GlobalKey key, String where) async {
+Future<List<Finding>> check(WidgetTester t, GlobalKey key, String where, {RenderObject? only}) async {
   final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   final img = (await t.runAsync(() => boundary.toImage(pixelRatio: 1)))!;
   final data = (await t.runAsync(() => img.toByteData(format: ui.ImageByteFormat.rawRgba)))!;
@@ -96,6 +98,20 @@ Future<List<Finding>> check(WidgetTester t, GlobalKey key, String where) async {
   final px = data.buffer.asUint8List();
   final w = img.width, h = img.height;
   final out = <Finding>[];
+  // the floating tab bar and the Soul Sea seal cover the page's bottom: what scrolls under them is not shown there
+  final covers = <(RenderObject, Rect)>[
+    if (only == null)
+      for (final e in [...find.byType(TabBar2).evaluate(), ...find.byType(SoulOrbButton).evaluate()])
+        if (e.renderObject case final RenderBox b when b.hasSize)
+          (b, b.localToGlobal(Offset.zero, ancestor: boundary) & b.size),
+  ];
+  bool under(RenderObject r, RenderObject c) {
+    for (RenderObject? o = r; o != null; o = o.parent) {
+      if (o == c) return true;
+    }
+    return false;
+  }
+
   void visit(RenderObject r) {
     if (r is RenderParagraph) {
       final txt = r.text.toPlainText().trim();
@@ -108,6 +124,13 @@ Future<List<Finding>> check(WidgetTester t, GlobalKey key, String where) async {
           if (o is RenderViewportBase || o is RenderClipRRect || o is RenderClipRect) {
             final b = o as RenderBox;
             rect = rect.intersect(b.localToGlobal(Offset.zero, ancestor: boundary) & b.size);
+          }
+        }
+        for (final (c, cr) in covers) {
+          if (!under(r, c) && rect.overlaps(cr)) {
+            rect = cr.top > rect.top
+                ? Rect.fromLTRB(rect.left, rect.top, rect.right, math.min(rect.bottom, cr.top))
+                : Rect.zero;
           }
         }
         if (rect.width >= 4 && rect.height >= 4) {
@@ -138,7 +161,12 @@ Future<List<Finding>> check(WidgetTester t, GlobalKey key, String where) async {
     r.visitChildren(visit);
   }
 
-  boundary.visitChildren(visit);
+  // with a sheet open, only the sheet is read: the page under it is dimmed and inactive (and partly covered)
+  if (only != null) {
+    visit(only);
+  } else {
+    boundary.visitChildren(visit);
+  }
   img.dispose();
   return out;
 }
@@ -156,7 +184,7 @@ void main() {
     print('CONTRAST ${all.length} findings\n${all.join('\n')}');
   });
 
-  for (final theme in ['light', 'dark', 'black']) {
+  for (final theme in ['light', 'sore', 'dark', 'giok', 'giokm', 'black']) {
     for (final (name, go) in <(String, void Function())>[
       ('home', () => app.go('home')),
       ('home-new', () => app.go('home')),
@@ -175,12 +203,36 @@ void main() {
       ('backup', () {}),
       ('placement', () => app.go('placement')),
       ('bt', () => app.go('bt')),
+      (
+        'bctstats',
+        () {
+          app.setStudy('bct');
+          app.go('bctstats');
+        },
+      ),
+      (
+        'bctexam',
+        () {
+          app.setStudy('bct');
+          app.go('exam');
+        },
+      ),
+      (
+        'bcthome',
+        () {
+          app.setStudy('bct');
+          app.go('home');
+        },
+      ),
     ]) {
       testWidgets('contrast $theme $name', (t) async {
         final saved = name == 'home-new' || name == 'placement' ? <String, String>{'xc_onb': '1'} : {...sample(strong: name == 'bt'), 'xc_onb': '1'};
         saved['hsk16_theme'] = '"$theme"';
         await t.runAsync(() => bootApp(saved));
-        t.view.physicalSize = Size(412, name == 'soul' || name == 'stats' || name == 'info' ? 2400 : 892);
+        t.view.physicalSize = Size(
+          412,
+          name == 'soul' || name == 'stats' || name == 'info' || name == 'bctstats' ? 2400 : 892,
+        );
         t.view.devicePixelRatio = 1;
         go();
         final key = GlobalKey();
@@ -194,7 +246,15 @@ void main() {
         if (name == 'streak') app.openStreak!(c);
         if (name == 'backup') openBackup(c);
         await t.pump(const Duration(milliseconds: 700));
-        final f = await check(t, key, '$theme/$name');
+        // a sheet rises on a spring that starts with the frame that builds it: one more frame shows it in place
+        await t.pump(const Duration(milliseconds: 700));
+        final sheet = find.byType(SheetOpen);
+        final f = await check(
+          t,
+          key,
+          '$theme/$name',
+          only: sheet.evaluate().isEmpty ? null : t.renderObject(sheet.last),
+        );
         all.addAll(f);
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 8));

@@ -1,11 +1,11 @@
 <resources>
-    <color name="mm_bg">#ECEEF1</color>
+    <color name="mm_bg">#F7F2EE</color>
     <color name="mm_brand">#C62F2F</color>
     <!-- launcher icon background: matches the logo artwork -->
     <color name="ic_bg">#FDFDFD</color>
     <!-- v1.4 word widget: "Kertas" (paper) by day, "Malam" (night) in dark mode -->
-    <color name="ww_card">#FFFAF8F4</color>
-    <color name="ww_line">#17281A14</color>
+    <color name="ww_card">#E6FFFAF6</color>
+    <color name="ww_line">#1F2A2220</color>
     <color name="ww_fg">#FF1C1A17</color>
     <color name="ww_soft">#FF6B665F</color>
     <color name="ww_han">#FF16130F</color>
@@ -14,4 +14,17 @@
     <color name="ww_btn_on_fg">#FFFAF8F4</color>
     <color name="ww_seal">#FFB23A24</color>
     <color name="ww_seal_fg">#FFFBF3E8</color>
+    <!-- v14 realm widget: a piece of the painted sky (morning by day) -->
+    <color name="wr_sky1">#FF9CB5D8</color>
+    <color name="wr_sky2">#FFE2CAD2</color>
+    <color name="wr_sky3">#FFFCD7BC</color>
+    <color name="wr_far">#66A07077</color>
+    <color name="wr_near">#B35B3843</color>
+    <color name="wr_fg">#FF2A2220</color>
+    <color name="wr_soft">#FF4F3E3B</color>
+    <color name="wr_gold">#FF8C6110</color>
+    <color name="wr_track">#262A2220</color>
+    <!-- v14 · 100 %: Start in the theme's accent (terracotta by day, peach at night), as in the app -->
+    <color name="wr_go">#FFA23F26</color>
+    <color name="wr_go_fg">#FFFFF4EA</color>
 </resources>

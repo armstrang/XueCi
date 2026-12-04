@@ -97,7 +97,12 @@ class _InfoState extends State<_Info> {
             child: Text('!', style: F.s(13, w: FontWeight.w900, c: th.acc, h: 1)),
           ),
           const SizedBox(width: 10),
-          Expanded(child: Text(t.infoTitle, style: F.s(19, w: FontWeight.w800, c: p.fg, h: 1.25))),
+          Expanded(
+            child: Text(
+              t.infoTitle,
+              style: F.s(24, family: F.news, w: FontWeight.w500, c: p.fg, h: 1.2, ls: -.2),
+            ),
+          ),
         ],
       ),
       children: [
@@ -203,8 +208,13 @@ class _InfoState extends State<_Info> {
                 children: [
                   Icon2(I.github, size: 20, color: p.bg),
                   const SizedBox(width: 10),
-                  Expanded(child: Text('github.com/armstrang', style: F.s(14, w: FontWeight.w800, c: p.bg))),
-                  Text('↗', style: F.s(14, c: p.bg.withValues(alpha: .7))),
+                  Expanded(
+                    child: Text(
+                      'github.com/armstrang',
+                      style: F.s(14, w: FontWeight.w800, c: p.bg),
+                    ),
+                  ),
+                  Text('↗', style: F.s(14, c: p.bg)),
                 ],
               ),
             ),
