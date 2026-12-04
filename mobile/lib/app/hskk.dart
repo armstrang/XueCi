@@ -15,11 +15,24 @@ import 'speech.dart';
 /// the levels: 1 Dasar, 2 Menengah, 3 Lanjutan
 const hkLevels = [1, 2, 3];
 
-/// the parts of each level, in the paper's order
-List<String> hkKinds(int lv) => lv == 1 ? const ['r', 't', 'q'] : const ['s', 't', 'q'];
+/// the parts of each level, in the paper's order (v14 · mulus, Josh: "like the real exam"): 初级 听后重复 · 听后回答 ·
+/// 回答问题; 中级 听后重复 · 看图说话 (read aloud here: the app has no pictures, and says so) · 回答问题; 高级 听后复述 ·
+/// 朗读 · 回答问题. Listening parts show no text until answered; read-aloud Dasar texts stay as free practice
+List<String> hkKinds(int lv) => switch (lv) {
+  1 => const ['r', 'a', 'q', 't'],
+  2 => const ['x', 't', 'q'],
+  _ => const ['s', 't', 'q', 'x'],
+};
 
-/// the mock test: how many of each part
-List<(String, int)> hkPaper(int lv) => lv == 1 ? const [('r', 8), ('t', 1), ('q', 2)] : const [('s', 2), ('t', 1), ('q', 2)];
+/// the mock test: how many of each part, as on the real paper
+List<(String, int)> hkPaper(int lv) => switch (lv) {
+  1 => const [('r', 15), ('a', 10), ('q', 2)],
+  2 => const [('x', 10), ('t', 2), ('q', 2)],
+  _ => const [('s', 3), ('t', 1), ('q', 2)],
+};
+
+/// a part heard, not read: no text until it is answered
+bool hkHeard(String k) => k == 'r' || k == 'x' || k == 's' || k == 'a';
 
 /// the HSK band each level follows (what the learner's realm opens)
 String hkBand(int lv) => const ['', 'HSK 3', 'HSK 4', 'HSK 5–6'][lv];
@@ -29,7 +42,8 @@ int hkOpen(int hskLevel) => hskLevel <= 3 ? 1 : (hskLevel == 4 ? 2 : 3);
 
 /// seconds to answer one item (a text read aloud: by its length, about 1.6 characters a second plus a margin)
 int hkAnswerSec(String k, int lv, {int chars = 0}) => switch (k) {
-  'r' => 15,
+  'r' || 'x' => 15,
+  'a' => 15,
   's' => lv == 2 ? 45 : 90,
   't' => math.max(45, (chars / 1.6).round() + 20),
   _ => const [0, 90, 120, 150][lv],
@@ -250,7 +264,7 @@ TalkScore scoreTalk(String heard0, SpkItem it, int secs, CharSounds cs, Vocab v)
   final miss = [for (final k in it.kw) if (!hit.contains(k)) k];
   final band = bandWords(heard, it.lv, v);
   // For retells (#S), scale want to the actual source text length (Lanjutan #S texts are 87-113 hanzi, not 120+).
-  final baseWant = it.k == 's' ? (it.lv == 2 ? 60 : 120) : const [0, 50, 100, 160][it.lv];
+  final baseWant = it.k == 'a' ? 8 : (it.k == 's' ? (it.lv == 2 ? 60 : 120) : const [0, 50, 100, 160][it.lv]);
   final want = it.k == 's' && it.chars > 0 ? math.min(baseWant, math.max(15, (it.chars * 0.85).round())) : baseWant;
   final effChars = _effectiveChars(han);
   final len = math.min(1.0, effChars / want);
@@ -259,8 +273,15 @@ TalkScore scoreTalk(String heard0, SpkItem it, int secs, CharSounds cs, Vocab v)
       ? len
       : it.k == 'q'
       ? math.min(1.0, hit.length / math.min(it.kw.length, 3).clamp(1, 3))
+      : it.k == 'a'
+      ? math.min(1.0, hit.length / math.min(it.kw.length, 2).clamp(1, 2))
       : hit.length / it.kw.length;
-  final s = it.k == 's' ? .5 * kw + .35 * len + .15 * rich : .4 * len + .35 * kw + .25 * rich;
+  // a short answer to a heard question: answering it (its words) counts most, a whole short sentence next
+  final s = it.k == 'a'
+      ? .6 * kw + .3 * len + .1 * rich
+      : it.k == 's'
+      ? .5 * kw + .35 * len + .15 * rich
+      : .4 * len + .35 * kw + .25 * rich;
   final cpm = secs <= 0 ? 0 : (chars * 60 / secs).round();
   return TalkScore((s * 100).round().clamp(0, 100), hit, miss, chars, cpm, band, heard0);
 }
@@ -322,7 +343,7 @@ class SpkLog {
   Map<String, dynamic> get _c => j['c'] is Map ? Map<String, dynamic>.from(j['c'] as Map) : <String, dynamic>{};
 
   int count(int lv, String k) => ((_c['$lv$k'] as num?) ?? 0).toInt();
-  int countLevel(int lv) => [for (final k in const ['r', 's', 't', 'q', 'x']) count(lv, k)].fold(0, (a, b) => a + b);
+  int countLevel(int lv) => [for (final k in const ['r', 's', 't', 'q', 'x', 'a']) count(lv, k)].fold(0, (a, b) => a + b);
 
   void counted(int lv, String k) {
     final c = _c;

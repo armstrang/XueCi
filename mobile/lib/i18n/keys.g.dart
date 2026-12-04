@@ -433,6 +433,7 @@ mixin L10Keys {
   String get hkChkMic => s('hkChkMic');
   String get hkChkQuiet => s('hkChkQuiet');
   String get hkChkTts => s('hkChkTts');
+  String get hkDa => s('hkDa');
   String hkDone(Object? a0) => f('hkDone', [a0]);
   String get hkDq => s('hkDq');
   String get hkDr => s('hkDr');
@@ -441,8 +442,10 @@ mixin L10Keys {
   String hkFollows(Object? a0) => f('hkFollows', [a0]);
   String get hkFree => s('hkFree');
   String get hkHeard => s('hkHeard');
+  String get hkHeardHow => s('hkHeardHow');
   String get hkHist => s('hkHist');
   String hkItemN(Object? a0, Object? a1) => f('hkItemN', [a0, a1]);
+  String get hkKa => s('hkKa');
   String get hkKq => s('hkKq');
   String get hkKr => s('hkKr');
   String get hkKs => s('hkKs');
@@ -480,6 +483,7 @@ mixin L10Keys {
   String get hkResult => s('hkResult');
   String get hkRetellHow => s('hkRetellHow');
   String get hkRetry => s('hkRetry');
+  String get hkSa => s('hkSa');
   String hkSaid(Object? a0, Object? a1) => f('hkSaid', [a0, a1]);
   String get hkShowText => s('hkShowText');
   String get hkSlow => s('hkSlow');

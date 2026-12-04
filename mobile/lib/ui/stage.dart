@@ -17,6 +17,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import 'frame_meter.dart';
 import 'glass.dart';
 import 'motion.dart';
 import 'qi.dart';
@@ -126,6 +127,7 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
   }
 
   void _settle() {
+    FrameMeter.rest();
     _shot?.dispose();
     _shot = null;
     blurLive.value = true;
@@ -143,6 +145,7 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
     final from = _cur;
     final a = rootIndex(from), b = rootIndex(s);
     final tapped = TapOrigin.take();
+    FrameMeter.mark('$from→$s');
     _prev = from;
     _cur = s;
     if (_paging) {
@@ -167,7 +170,7 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
       _origin = tapped;
       _origins[s] = _origin!;
       _t.value = 0;
-      springTo(_t, 1, Spr.zoom);
+      springTo(_t, 1, Spr.zoom, eps: .004);
       HapticFeedback.lightImpact();
     } else if (a >= 0 && b < 0 || a < 0 && b < 0 || calm) {
       _kind = _Kind.fade;
@@ -184,7 +187,7 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
         _kind = _Kind.unzoom;
         _origin = o;
         _t.value = _edging ? _t.value : 1;
-        springTo(_t, 0, Spr.close, v: _edgeV);
+        springTo(_t, 0, Spr.close, v: _edgeV, eps: .004);
       } else {
         _kind = _Kind.fade;
         _t.value = 0;
@@ -412,7 +415,7 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
           }
           final s = (r.width / size.width).clamp(.05, 1.2);
           final rad = lerpD(edge ? 34 : 22, 0, k.clamp(0, 1));
-          final dim = .24 * k.clamp(0.0, 1.0);
+          final dim = .14 * k.clamp(0.0, 1.0);
           final homeS = lerpD(1, .945, k.clamp(0, 1));
           return Stack(
             children: [
@@ -442,9 +445,15 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
                         child: Stack(
                           children: [
                             // the page brings its own low painting while it moves
-                            Positioned.fill(child: _PageGround(p: th.p)),
+                            // closing, the page's own painting fades with it (it was the dark block over the tile)
+                            Positioned.fill(
+                              child: _kind == _Kind.unzoom
+                                  ? Opacity(opacity: ss(.35, .7, k), child: _PageGround(p: th.p))
+                                  : _PageGround(p: th.p),
+                            ),
                             Opacity(
-                              opacity: ss(.15, .6, k),
+                              // closing, the page is gone before it is small, so no dark block reaches the tile
+                              opacity: _kind == _Kind.unzoom ? ss(.42, .85, k) : ss(.08, .45, k),
                               child: _kind == _Kind.unzoom && _shot != null
                                   ? RawImage(image: _shot, width: size.width, height: size.height, fit: BoxFit.fill)
                                   : _page(page),

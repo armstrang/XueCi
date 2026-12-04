@@ -7,6 +7,7 @@ Sources, edited by hand:
       #R  repeat a sentence (Dasar)          #S  listen, then retell (Menengah, Lanjutan)
       #T  read aloud                         #Q  question | keyword keyword keyword
       #R-latihan  extra repeat practice (sentences from the word list)
+      #A  listen, then answer (Dasar 听后回答): a short spoken question | keyword keyword (what an answer says)
   content/speak/questions.tsv   question <tab> id <tab> en <tab> th <tab> vi
 
 Out (assets/data/speak.json): {"L": [level 1..3 → {"r": [...], "s": [...], "t": [...], "q": [...], "x": [...]}]}
@@ -262,14 +263,14 @@ def build(vocab):
     for li, name in enumerate(FILES, start=1):
         src = read_bank(os.path.join(SRC, name))
         lo, hi = BAND[li]
-        lv = {'r': [], 's': [], 't': [], 'q': [], 'x': []}
+        lv = {'r': [], 's': [], 't': [], 'q': [], 'x': [], 'a': []}
         for sec, items in src.items():
-            k = {'#R': 'r', '#S': 's', '#T': 't', '#Q': 'q', '#R-latihan': 'x'}[sec]
+            k = {'#R': 'r', '#S': 's', '#T': 't', '#Q': 'q', '#R-latihan': 'x', '#A': 'a'}[sec]
             for raw in items:
                 if k in 'rx' and raw in by_z:
                     lv[k].append({'w': by_z[raw]})
                     continue
-                if k == 'q':
+                if k in 'qa':
                     zh, _, kw = raw.partition('|')
                     zh = zh.strip()
                     it = {'zh': zh, 'py': rd.pinyin(zh), 'kw': kw.split()}

@@ -12,7 +12,12 @@ void main() {
         final pool = practicePool(level, Random(seed));
         expect(pool.map((item) => item.$1.id).toSet(), hasLength(15));
         for (final (scenario, hint) in pool) {
-          expect(hint.isNotEmpty, level == PracticeLevel.a);
+          expect(hint.isNotEmpty, isTrue);
+          // v14 · mulus (Josh): B gets two words too, hanzi only and harder
+          if (level == PracticeLevel.b) {
+            expect(hint.split('|'), hasLength(2));
+            expect(RegExp(r'[a-zA-Zāáǎàēéěèīíǐìōóǒòūúǔù]').hasMatch(hint), isFalse);
+          }
           final goal = scenario.practice;
           if (goal == null) continue;
           final prompts = variants.putIfAbsent(scenario.id, () => {});

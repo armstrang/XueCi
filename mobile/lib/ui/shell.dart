@@ -17,6 +17,7 @@ import 'daily_talk.dart';
 import 'exam.dart';
 import 'fx.dart';
 import 'flight.dart' show SealFlight;
+import 'frame_meter.dart';
 import 'glass.dart';
 import 'hskk.dart';
 import 'home.dart';
@@ -196,6 +197,7 @@ class _ShellState extends State<Shell> {
   @override
   void initState() {
     super.initState();
+    FrameMeter.boot();
     app.addListener(_on);
     splashReplay.addListener(_replay);
     // before Home is built, so its pieces start hidden
@@ -319,6 +321,7 @@ class _ShellState extends State<Shell> {
               const Positioned.fill(child: QiOver()),
               // HSK ↔ BCT: the mist wall over everything
               const Positioned.fill(child: WorldShiftLayer()),
+              const Positioned.fill(child: FrameMeterView()),
               if (_splash)
                 Positioned.fill(
                   child: RepaintBoundary(
