@@ -16,9 +16,9 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import '../app/bct_rank.dart';
 import 'bct_stats.dart' show RankSeal, rankMeaning, stageName;
 import 'glass.dart';
@@ -81,7 +81,7 @@ class _BctTowerMarkState extends State<BctTowerMark> with TickerProviderStateMix
       _g.value = 0;
       _later = Timer(const Duration(milliseconds: 260), () {
         if (!mounted) return;
-        HapticFeedback.lightImpact();
+        Hx.open();
         springTo(_g, 1, Spr.bounce, calm: calm);
       });
       _chip.forward(from: 0);

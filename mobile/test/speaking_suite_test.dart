@@ -182,6 +182,8 @@ void main() {
       // v14 · tinta: the page rises over Bicara BCT; once it rests the screen under it is gone
       await t.pump(const Duration(milliseconds: 500));
       await t.pump(const Duration(milliseconds: 500));
+      await t.pump(const Duration(milliseconds: 300));
+      await t.pump(); // v14 · sutra: the slower rise comes to rest in the last frame
       expect(find.text('BCT A'), findsAtLeastNWidgets(1));
       expect(find.text('BCT B'), findsOneWidget);
       expect(find.text('HSK 1'), findsNothing);

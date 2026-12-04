@@ -5,9 +5,9 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import '../data/words.dart';
 import 'glass.dart';
 import 'motion.dart';
@@ -28,7 +28,7 @@ class Peek {
     final from = rb.localToGlobal(Offset.zero) & rb.size;
     final calm = calmOf(context);
     final t = _t = SpringValue(0);
-    HapticFeedback.mediumImpact();
+    Hx.grab();
     hidden.value = w.id;
     final ov = Overlay.of(context, rootOverlay: true);
     final th = Th.of(context);

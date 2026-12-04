@@ -7,9 +7,9 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import '../app/hskk.dart' show hanSyls;
 import '../app/speech.dart' show isHan;
 import '../data/pinyin.dart' show tone;
@@ -494,7 +494,7 @@ class _SegPillState extends State<SegPill> with SingleTickerProviderStateMixin {
 
   void _pick(int i) {
     if (widget.locked.contains(i)) {
-      HapticFeedback.lightImpact();
+      Hx.no();
       widget.onSelect(i);
       return;
     }
@@ -1116,7 +1116,7 @@ class _StampState extends State<Stamp> with SingleTickerProviderStateMixin {
         if (!mounted) return;
         springTo(_c, 1, Spr.bounce);
         Timer(const Duration(milliseconds: 160), () {
-          if (mounted) HapticFeedback.mediumImpact();
+          if (mounted) Hx.seal();
         });
       });
     });
@@ -1218,7 +1218,7 @@ class _TrendChartState extends State<TrendChart> {
   void _pick(double x, double w) {
     final i = _at(x, w);
     if (i != _sel) {
-      HapticFeedback.selectionClick();
+      Hx.tick();
       setState(() => _sel = i);
     }
   }

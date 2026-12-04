@@ -508,6 +508,9 @@ mixin L10Keys {
   String get hubToday => s('hubToday');
   String get hubTodaySent => s('hubTodaySent');
   String hubTopics(Object? a0) => f('hubTopics', [a0]);
+  Map<String, dynamic> get hxM => (v('hxM') as Map?)?.cast<String, dynamic>() ?? const {};
+  String hxNote(Object? a0) => f('hxNote', [a0]);
+  String get hxT => s('hxT');
   String get idk => s('idk');
   String get infoBtn => s('infoBtn');
   String get infoLead => s('infoLead');

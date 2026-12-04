@@ -8,9 +8,9 @@ library;
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import '../data/words.dart';
 import '../engine/learn.dart';
 import '../i18n/l10.dart';
@@ -115,7 +115,7 @@ class _SoulDialState extends State<SoulDial> with SingleTickerProviderStateMixin
               onPanEnd: (d) {
                 final i = _nearest(_a.value);
                 if (i != widget.sel) {
-                  HapticFeedback.selectionClick();
+                  Hx.tick();
                   widget.onPick(i);
                 } else {
                   _turnTo(i);
@@ -434,7 +434,7 @@ class ElPanel extends StatelessWidget {
       onHorizontalDragEnd: (d) {
         final vx = d.velocity.pixelsPerSecond.dx;
         if (vx.abs() < 200) return;
-        HapticFeedback.selectionClick();
+        Hx.tick();
         onPick(((sel + (vx < 0 ? 1 : -1)) % 5 + 5) % 5);
       },
       child: Paper(
@@ -661,7 +661,7 @@ class _JourneyState extends State<Journey> {
                   void at(Offset o) {
                     final i = (o.dx / bc.maxWidth * 14).floor().clamp(0, 13);
                     if (i != _pick) {
-                      HapticFeedback.selectionClick();
+                      Hx.tick();
                       setState(() => _pick = i);
                     }
                   }

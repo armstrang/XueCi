@@ -17,11 +17,11 @@ class Spr {
   final double response, damping;
   const Spr(this.response, this.damping);
 
-  /// press in (scale .955)
-  static const pin = Spr(.15, 1);
+  /// press in (v14 · sutra: scale .965, the moment the finger lands)
+  static const pin = Spr(.12, 1);
 
-  /// press out, a small bounce
-  static const pout = Spr(.36, .5);
+  /// press out: a soft spring back with a trace of give (was .36/.5, which read as jelly)
+  static const pout = Spr(.34, .72);
 
   /// a question leaves, feedback comes down
   static const snap = Spr(.32, .92);
@@ -44,10 +44,11 @@ class Spr {
   /// a page shrinking back into its button, a sheet going down (v14 · mulus: was .42/.9)
   static const close = Spr(.3, 1);
 
-  /// v14 · tinta: a page rising like paper (280 ms, no bounce), sinking away (200 ms), tab screens cross-fading
-  static const rise = Spr(.36, 1);
-  static const sink = Spr(.26, 1);
-  static const tab = Spr(.3, 1);
+  /// v14 · sutra (Josh: "too fast, a placebo; smooth like an Apple device"): a page rising like paper (≈450 ms, no
+  /// bounce, seen the whole way), sinking away (≈380 ms), tab screens cross-fading (≈320 ms)
+  static const rise = Spr(.5, 1);
+  static const sink = Spr(.42, 1);
+  static const tab = Spr(.38, 1);
 
   /// a calm, critically damped move
   static const soft = Spr(.5, 1);

@@ -5,9 +5,9 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import 'glass.dart';
 import 'icons.dart';
 import 'kit.dart';
@@ -85,7 +85,7 @@ class _TuneState extends State<_Tune> {
   bool get _quiz => widget.mode == 'quiz';
 
   void _go() {
-    HapticFeedback.selectionClick();
+    Hx.tick();
     if (_lv != app.level) app.setLevel(_lv);
     app.setRun(unit: _unit, n: _quiz ? _n : null, c: _quiz ? null : _n, type: _quiz ? _type : null);
     Navigator.of(context).maybePop();
@@ -114,7 +114,7 @@ class _TuneState extends State<_Tune> {
       final on = _unit == u;
       return Press(
         onTap: () {
-          HapticFeedback.selectionClick();
+          Hx.tick();
           setState(() => _unit = u);
         },
         scale: .95,
@@ -165,7 +165,7 @@ class _TuneState extends State<_Tune> {
               for (final e in qt.entries)
                 Press(
                   onTap: () {
-                    HapticFeedback.selectionClick();
+                    Hx.tick();
                     setState(() => _type = e.key);
                   },
                   scale: .94,

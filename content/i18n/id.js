@@ -764,6 +764,14 @@ I18N.id = {
     low: 'Hemat',
     full: 'Penuh',
   },
+  hxT: 'Getar',
+  hxM: { full: 'Penuh', soft: 'Halus', off: 'Mati' },
+  hxNote: (m) =>
+    m === 'off'
+      ? 'Ponsel tidak bergetar di aplikasi ini.'
+      : m === 'soft'
+        ? 'Getar pelan, lebih sedikit terasa.'
+        : 'Satu getar untuk tiap sentuhan, halaman, jawaban dan ujian. Ikut setelan getar sentuh ponselmu.',
   fxNote: (m, d) =>
     m === 'auto'
       ? `Menyesuaikan HP ini: sekarang ${d === 'low' ? 'hemat' : 'penuh'}.`

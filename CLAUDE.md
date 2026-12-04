@@ -200,6 +200,18 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
     arc, tabs fade old-first (no double image, no bare painting), a closing page's screen has its painting in place
     at once (`sky.m.jump` when leaving a page; the ink wash only between tabs). The frame meter is on by default in
     release builds (`FrameMeter.defaultOn` = `kReleaseMode`; 5 taps turn it off): turn that off before Play.
+  - **v14 · sutra** (Dec 2026, Josh on alpha-60: "motion too fast, a placebo; smooth like an Apple device", haptics
+    everywhere, "never a double buzz", intuitive and magical): slower continuous page motion (`Spr.rise` .5/1 ≈450 ms,
+    `sink` .42/1 ≈380 ms, `tab` .38/1; the page is visible after 22 % and travels 56 dp; the screen under it steps back
+    to .94, dims 15 % and rounds its corners over black; a moving page can be turned round mid-way from its value and
+    speed), presses .965 with `pin` .12/1 and `pout` .34/.72. **Haptics** = one vocabulary `Hx` (`lib/app/haptics.dart`:
+    tap tick snap sheet unsheet close open grab ok no streak seal win lose; never call `HapticFeedback` directly):
+    `Press` runs its action through `Hx.touch`, which says "tap" only if the action said nothing by the end of the next
+    frame (a tile that opens a page buzzes "open" once); within 120 ms a second word is dropped unless it is an answer or
+    result that outranks the first. `Haptics.kt` plays each word with the motor's primitives (`VibrationEffect`
+    compositions, Android 11+; predefined effects before; `USAGE_TOUCH` follows the phone's touch-vibration setting);
+    method `haptic` on `xueci/native`. Settings › Getar: Penuh/Halus/Mati (`hsk16_ui` `hx`, soft = 60 %).
+    `haptics_test` checks one action = one word.
 - **Glass** (Josh: Samsung Galaxy "Fluid AI" glass + Apple Liquid Glass; the earlier flat cards looked cheap):
   `paintGlass()` in `glass.dart` is the one material — milky fill (`Pal.glassA/B`, `innerA/B`), light from the top left
   (`sheen`), a white glow inside the edge (top-weighted on dark), a rim bright along the top with a glint at the

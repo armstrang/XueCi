@@ -8,9 +8,9 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/haptics.dart';
 import '../app/runner.dart';
 import '../engine/learn.dart';
 import '../engine/model.dart';
@@ -507,6 +507,7 @@ class _PlacementScreenState extends State<PlacementScreen> {
     final lm = app.lm;
     final r = _ptRes = lm.ptResult(_pt!);
     lm.placementDone(r);
+    Hx.seal();
     app.runner.reset();
     final l = lm.baseLevel();
     if (l != app.level) {
@@ -713,7 +714,7 @@ class _SoulBtn extends StatelessWidget {
 final ValueNotifier<({String? hz, bool gold, int seed})?> boltV = ValueNotifier(null);
 void bolt(String? hz, {bool gold = false}) {
   boltV.value = (hz: hz, gold: gold, seed: DateTime.now().microsecondsSinceEpoch);
-  HapticFeedback.heavyImpact();
+  (gold ? Hx.win : Hx.seal).play();
 }
 
 class BoltLayer extends StatefulWidget {
@@ -887,6 +888,7 @@ class _TribScreenState extends State<TribScreen> {
     _btTimer?.cancel();
     final lm = app.lm;
     final res = _btRes = lm.btFinish(_bt!);
+    if (!res.pass) Hx.lose();
     if (res.pass) {
       bolt(null, gold: true);
       if (!res.gate) {
