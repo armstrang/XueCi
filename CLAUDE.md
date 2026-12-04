@@ -200,18 +200,42 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
     arc, tabs fade old-first (no double image, no bare painting), a closing page's screen has its painting in place
     at once (`sky.m.jump` when leaving a page; the ink wash only between tabs). The frame meter is on by default in
     release builds (`FrameMeter.defaultOn` = `kReleaseMode`; 5 taps turn it off): turn that off before Play.
-  - **v14 · sutra** (Dec 2026, Josh on alpha-60: "motion too fast, a placebo; smooth like an Apple device", haptics
-    everywhere, "never a double buzz", intuitive and magical): slower continuous page motion (`Spr.rise` .5/1 ≈450 ms,
-    `sink` .42/1 ≈380 ms, `tab` .38/1; the page is visible after 22 % and travels 56 dp; the screen under it steps back
-    to .94, dims 15 % and rounds its corners over black; a moving page can be turned round mid-way from its value and
-    speed), presses .965 with `pin` .12/1 and `pout` .34/.72. **Haptics** = one vocabulary `Hx` (`lib/app/haptics.dart`:
-    tap tick snap sheet unsheet close open grab ok no streak seal win lose; never call `HapticFeedback` directly):
-    `Press` runs its action through `Hx.touch`, which says "tap" only if the action said nothing by the end of the next
-    frame (a tile that opens a page buzzes "open" once); within 120 ms a second word is dropped unless it is an answer or
-    result that outranks the first. `Haptics.kt` plays each word with the motor's primitives (`VibrationEffect`
-    compositions, Android 11+; predefined effects before; `USAGE_TOUCH` follows the phone's touch-vibration setting);
-    method `haptic` on `xueci/native`. Settings › Getar: Penuh/Halus/Mati (`hsk16_ui` `hx`, soft = 60 %).
-    `haptics_test` checks one action = one word.
+  - **v14 · sutra** (Dec 2026, Josh on alpha-60/61: "too fast, a placebo; smooth like an Apple device", "blinking",
+    "appear where the button is, out of it and back into it, extraordinarily smooth, at 60 Hz too"):
+    - **Pages grow out of the button** (`stage.dart`, a container transform): the press's rect (`TapOrigin`, noted at
+      touch-down) opens as a rounded rect to the screen (`Spr.rise` .5/1, `v: 1.6`, ≈450 ms), the page scaled to its
+      width inside, fading in over its first fifth while still small; the screen under it leans 3 % towards the
+      button and dims 14 %; going back the picture shrinks into the same rect (`Spr.sink`, landing on the tile) and
+      fades out as it lands (`_origins`: rect + the screen it was opened on). No button (the app opened it): the page
+      **rises the full height** as paper and **falls** away (`Spr.fall` .56/1). Every move aims a little past its end
+      and rests the moment it arrives (`_fallen`); a move can be turned round half-way from its value and speed.
+    - **Pictures, not screens, move**: while anything moves, every screen on the stage and the painting are drawn from
+      a picture made once (`SnapshotWidget` + `stageSnap`; the shell's `_SkyHost` too); `MoveLook` (motion.dart) draws
+      a picture scaled/clipped/faded/dimmed straight onto the canvas (no offscreen layer); a closing page is its
+      picture taken before it was left (`ShotPainter`). A page's picture stands on a picture of the painting
+      (`skyGround`, per mode, `SkyPainter(asShell: true)` = exactly the live painting); between tab screens each
+      picture carries its own painting, so they cross-fade together (the stage jumps `sky.m` once pictured; the shell
+      leaves tab moves and opening pages to the stage). `_prepare`: frame 1 builds the new screen unseen, frame 2
+      pictures it (anything measured after a first frame is in place), frame 3 starts the spring. While moving,
+      screens get `TickerMode(false)` + `Arriving` → `motion(context, ms)` = zero, so counters, rings and bars arrive
+      finished and the live screen after the move looks like its picture. The arriving page takes touches from 85 %.
+    - `motion_steps_test` measures every frame at 60 and 120 Hz (largest edge step ≤ 75 / 40 dp, never backwards);
+      `preview_film_test` (`PREVIEW=1 PREVIEW_FPS=60 PREVIEW_THEME=dark`) films it; check films for dips/pops (a
+      frame-diff jump after calm frames = the picture and the live screen differ). Tests pump in big steps:
+      `bootApp` sets `stagePrepare = false` (moves start at once); the motion tests set it back to true.
+    - `BctStudy`'s `ZoomSwap` (now in stage.dart) does the same inside the BCT world (grow from the tile, shrink back).
+    - Sheets: `sheetHold` (counted in `openSheet`) pictures the stage and rests blur while a sheet moves; `blurOn`
+      (glass.dart) = nothing moves (blur, the orb's turn, the mist); `blurHold` for in-place views. The shell's tab
+      bar and notices keep their blur (`Glass(steady: true)`): blur switching at each move read as a blink.
+    - Frame meter: reads the display's refresh rate and counts frames late for it (`late`).
+    - Presses .965 with `pin` .12/1 and `pout` .34/.72. **Haptics** = one vocabulary `Hx` (`lib/app/haptics.dart`:
+      tap tick snap sheet unsheet close open grab ok no streak seal win lose; never call `HapticFeedback` directly):
+      `Press` runs its action through `Hx.touch`, which says "tap" only if the action said nothing by the end of the
+      next frame (a tile that opens a page buzzes "open" once); within 120 ms a second word is dropped unless it is an
+      answer or result that outranks the first. `Haptics.kt` plays each word with the motor's primitives
+      (`VibrationEffect` compositions, Android 11+; predefined effects before; `USAGE_TOUCH` follows the phone's
+      touch-vibration setting); method `haptic` on `xueci/native`. Settings › Getar: Penuh/Halus/Mati (`hsk16_ui`
+      `hx`, soft = 60 %). `haptics_test` checks one action = one word.
 - **Glass** (Josh: Samsung Galaxy "Fluid AI" glass + Apple Liquid Glass; the earlier flat cards looked cheap):
   `paintGlass()` in `glass.dart` is the one material — milky fill (`Pal.glassA/B`, `innerA/B`), light from the top left
   (`sheen`), a white glow inside the edge (top-weighted on dark), a rim bright along the top with a glint at the

@@ -70,7 +70,7 @@ class StatsScreenState extends State<StatsScreen> {
     if (_top != app.scrollTop) {
       _top = app.scrollTop;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (_scroll.hasClients) _scroll.animateTo(0, duration: motion(context, 280), curve: Curves.easeOutCubic);
+        if (_scroll.hasClients) scrollSoft(_scroll, 0, motion(context, 280), curve: Curves.easeOutCubic);
       });
     }
     final detailColor = p.dark ? p.fg : p.soft;

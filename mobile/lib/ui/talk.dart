@@ -206,11 +206,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
   void _down() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && _rep == null && _scroll.hasClients) {
-        _scroll.animateTo(
-          _scroll.position.maxScrollExtent,
-          duration: motion(context, 250),
-          curve: Curves.easeOut,
-        );
+        scrollSoft(_scroll, _scroll.position.maxScrollExtent, motion(context, 250), curve: Curves.easeOut);
       }
     });
   }

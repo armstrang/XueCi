@@ -249,8 +249,14 @@ class _ShellState extends State<Shell> {
       if (tabMove && !_splash) qiSweep(th.p.dark ? Colors.white : const Color(0xff1b1d27));
       // the painting stands tall on Home and low elsewhere
       final mode = SkyCtl.modeOf(s);
+      // v14 · sutra: a page rising from a tab screen leaves the painting still under it; the stage puts the page's
+      // mode in place once the page covers the screen (no full repaint of the painting every frame of the rise)
+      final opening = !closing && rootIndex(s) < 0 && !calm;
       if (_shown == null || closing) {
         sky.m.jump(mode);
+      } else if (opening || (tabMove && !calm)) {
+        // (the stage puts the painting in place: at its settle under an opened page, or once a tab change's
+        // pictures carry the paintings)
       } else if (sky.m.target != mode) {
         sky.m.to(mode, Spr.glide, calm: calm);
       }
@@ -423,6 +429,7 @@ class TabBar2 extends StatelessWidget {
                   child: Glass(
                     radius: 999,
                     frost: true,
+                    steady: true,
                     child: Compact(
                       max: 1.1,
                       child: LensRow(
@@ -700,6 +707,7 @@ class ToastHost extends StatelessWidget {
                       child: Glass(
                         radius: v.ms > 2000 ? 22 : 999,
                         frost: true,
+                        steady: true,
                         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                         child: Text(
                           v.msg,
@@ -737,12 +745,19 @@ class _Gated extends StatelessWidget {
   );
 }
 
-/// the painting, built again when the screen changes (it stirs only on Home)
+/// the painting, built again when the screen changes (it stirs only on Home). v14 · sutra: while anything on the stage
+/// (or a sheet) moves it is drawn from a picture, so a frame of a move never paints the mountains again
 class _SkyHost extends StatelessWidget {
   const _SkyHost();
   @override
-  Widget build(BuildContext context) => ListenableBuilder(
-    listenable: app,
-    builder: (c, _) => PaintedSky(live: app.screen == 'home'),
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: SnapshotWidget(
+      controller: stageSnap,
+      mode: SnapshotMode.permissive,
+      child: ListenableBuilder(
+        listenable: app,
+        builder: (c, _) => PaintedSky(live: app.screen == 'home'),
+      ),
+    ),
   );
 }

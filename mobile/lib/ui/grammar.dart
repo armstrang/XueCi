@@ -144,7 +144,7 @@ class _GrammarState extends State<GrammarScreen> {
     if (_topTick != app.scrollTop) {
       _topTick = app.scrollTop;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (_scroll.hasClients) _scroll.animateTo(0, duration: motion(context, 280), curve: Curves.easeOutCubic);
+        if (_scroll.hasClients) scrollSoft(_scroll, 0, motion(context, 280), curve: Curves.easeOutCubic);
       });
     }
     final pad = MediaQuery.paddingOf(context);

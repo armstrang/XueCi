@@ -160,7 +160,7 @@ class _WordsState extends State<BctWordsPage> {
       _top = app.scrollTop;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (_scroll.hasClients) {
-          _scroll.animateTo(0, duration: motion(context, 280), curve: Curves.easeOutCubic);
+          scrollSoft(_scroll, 0, motion(context, 280), curve: Curves.easeOutCubic);
         }
       });
     }

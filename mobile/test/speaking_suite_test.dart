@@ -167,6 +167,7 @@ void main() {
       // 2. HSK Shadowing shows HSK 1-6 only (NOT BCT A/B) and hides pinyin on HSK 4.
       app.go('shadowing');
       await t.pump(const Duration(milliseconds: 500));
+      await t.pump(const Duration(milliseconds: 500)); // (v14 · sutra: touches wait until the page has arrived)
       expect(find.text('HSK 1'), findsOneWidget);
       expect(find.text('HSK 6'), findsOneWidget);
       expect(find.text('BCT A'), findsNothing);
@@ -191,6 +192,7 @@ void main() {
       // 4. DailyTalkScreen opens HSK 1 topic list and Local AI chat cleanly.
       app.go('dailytalk');
       await t.pump(const Duration(milliseconds: 500));
+      await t.pump(const Duration(milliseconds: 500)); // (touches wait until the page has arrived)
       expect(find.text('HSK Daily Conversation'), findsOneWidget);
       await t.tap(find.text('HSK 1'));
       await t.pump(const Duration(milliseconds: 300));

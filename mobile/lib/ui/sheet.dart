@@ -24,6 +24,9 @@ Future<T?> openSheet<T>(
 }) {
   final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
   Hx.sheet();
+  // v14 · sutra: blur rests and the stage is pictured from the sheet's first frame (the frame takes it over; the
+  // count is let go when the sheet ends, whatever happened to its frame)
+  final count = _SheetCount(!reduce);
   return showGeneralDialog<T>(
     context: context,
     barrierDismissible: dismissible,
@@ -34,12 +37,29 @@ Future<T?> openSheet<T>(
     routeSettings: RouteSettings(name: name),
     // the route sits under the app's Th (MaterialApp.builder), so a theme change mid-sheet shows at once
     pageBuilder: (c, a1, a2) => _SheetFrame(
+      count: count,
       drag: draggable ?? dismissible,
       routeAnim: a1,
       child: ListenableBuilder(listenable: app, builder: (c, _) => Builder(builder: body)),
     ),
     transitionBuilder: (c, a, _, child) => child,
-  ).whenComplete(Hx.unsheet.play);
+  ).whenComplete(() {
+    count.set(false);
+    Hx.unsheet();
+  });
+}
+
+/// one sheet's place in [sheetHold]
+class _SheetCount {
+  bool _on = false;
+  _SheetCount(bool on) {
+    set(on);
+  }
+  void set(bool on) {
+    if (on == _on) return;
+    _on = on;
+    sheetHold.value += on ? 1 : -1;
+  }
 }
 
 /// how far a sheet is open (0 → 1); its content opens a step behind it
@@ -57,8 +77,9 @@ class SheetOpen extends InheritedWidget {
 class _SheetFrame extends StatefulWidget {
   final Widget child;
   final bool drag;
+  final _SheetCount count;
   final Animation<double> routeAnim;
-  const _SheetFrame({required this.child, required this.routeAnim, this.drag = true});
+  const _SheetFrame({required this.child, required this.routeAnim, required this.count, this.drag = true});
   @override
   State<_SheetFrame> createState() => _SheetFrameState();
 }
@@ -71,6 +92,10 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
   final _key = GlobalKey();
   bool _closing = false;
   bool _ticked = false;
+  bool _dragging = false;
+
+  /// v14 · sutra: while the sheet moves, blur rests and the stage behind is drawn from a picture
+  void _hold(bool on) => widget.count.set(on);
 
   double get _h => (_key.currentContext?.size?.height ?? 400).clamp(120.0, 2000.0);
 
@@ -92,6 +117,7 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
     if (calmOf(context)) {
       _y.value = 0;
     } else {
+      // (it comes in from below the screen: a long first frame only shows it a little further in)
       springTo(_y, 0, Spr.sheet);
     }
   }
@@ -104,10 +130,12 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
           : 0.0,
     );
     _open.value = (1 - y).clamp(0.0, 1.0);
+    _hold(_y.isAnimating || widget.routeAnim.isAnimating || _dragging);
   }
 
   @override
   void dispose() {
+    _hold(false);
     widget.routeAnim.removeListener(_sync);
     _y.dispose();
     _open.dispose();
@@ -115,6 +143,7 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
   }
 
   void _end(double v) {
+    _dragging = false;
     if (_closing) return;
     final vh = v / _h;
     if (_y.value > .32 || vh > 1.4) {
@@ -180,7 +209,11 @@ class _SheetFrameState extends State<_SheetFrame> with SingleTickerProviderState
     );
     if (widget.drag && !wide) {
       box = GestureDetector(
-        onVerticalDragStart: (_) => _ticked = false,
+        onVerticalDragStart: (_) {
+          _ticked = false;
+          _dragging = true;
+          _hold(true);
+        },
         onVerticalDragUpdate: (d) {
           if (_closing) return;
           final h = _h;
