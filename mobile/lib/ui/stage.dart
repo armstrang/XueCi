@@ -10,8 +10,10 @@
 library;
 
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 import '../app/app.dart';
@@ -100,13 +102,32 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
 
   @override
   void dispose() {
+    _shot?.dispose();
     app.removeListener(_onApp);
     _t.dispose();
     _drag.dispose();
     super.dispose();
   }
 
+  /// v14 · cepat: the closing page as it last looked. Leaving a run clears it at once (Cards closed as an empty
+  /// page), and a picture costs nothing to scale while the live page would be built and laid out every frame
+  ui.Image? _shot;
+
+  void _takeShot(String s) {
+    _shot?.dispose();
+    _shot = null;
+    final rb = _keys[widget.keyOf(s)]?.currentContext?.findRenderObject();
+    if (rb is! RenderRepaintBoundary || !rb.attached || !rb.hasSize) return;
+    try {
+      _shot = rb.toImageSync(pixelRatio: MediaQuery.devicePixelRatioOf(context));
+    } catch (_) {
+      _shot = null;
+    }
+  }
+
   void _settle() {
+    _shot?.dispose();
+    _shot = null;
     blurLive.value = true;
     if (!mounted) return;
     setState(() {
@@ -159,6 +180,7 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
       // let go from the edge: the page flies home to the right with the finger's speed
       if (_edging) o = Rect.fromLTWH(size.width * .95, size.height * .15, size.width * .7, size.height * .7);
       if (o != null && !calm) {
+        if (!_edging) _takeShot(from);
         _kind = _Kind.unzoom;
         _origin = o;
         _t.value = _edging ? _t.value : 1;
@@ -304,9 +326,13 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
   final _keys = <String, GlobalKey>{};
   Widget _page(String s) {
     final k = widget.keyOf(s);
-    return RepaintBoundary(
-      key: _keys.putIfAbsent(k, () => GlobalKey(debugLabel: 'screen:$k')),
-      child: widget.build(s),
+    // v14 · cepat: always the full screen. Inside the moving stacks a page got loose constraints and Home shrank to
+    // nothing, its content laid out far below the screen until the move ended (Josh's "lag" when going back Home)
+    return SizedBox.expand(
+      child: RepaintBoundary(
+        key: _keys.putIfAbsent(k, () => GlobalKey(debugLabel: 'screen:$k')),
+        child: widget.build(s),
+      ),
     );
   }
 
@@ -417,7 +443,12 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
                           children: [
                             // the page brings its own low painting while it moves
                             Positioned.fill(child: _PageGround(p: th.p)),
-                            Opacity(opacity: ss(.15, .6, k), child: _page(page)),
+                            Opacity(
+                              opacity: ss(.15, .6, k),
+                              child: _kind == _Kind.unzoom && _shot != null
+                                  ? RawImage(image: _shot, width: size.width, height: size.height, fit: BoxFit.fill)
+                                  : _page(page),
+                            ),
                           ],
                         ),
                       ),
