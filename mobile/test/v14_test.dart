@@ -619,6 +619,15 @@ void main() {
         await v14shot(t, 'hub$mode-$th', before: () => app.go('hskk'));
       });
     }
+    // v14 · mulus: HSKK like the real paper, Dasar (heard parts show no text) and Menengah
+    for (final lv in [1, 2]) {
+      testWidgets('v14 $th hub hskk $lv', (t) async {
+        await t.runAsync(() => bootApp({...sample(), 'hsk16_theme': '"$th"', 'xc_onb': '1'}, lang: 'id'));
+        hskkHubMode = 0;
+        app.hkLv = lv;
+        await v14shot(t, 'hubhskk$lv-$th', before: () => app.go('hskk'));
+      });
+    }
     testWidgets('v14 $th talk hub shadow', (t) async {
       await t.runAsync(() async {
         await bootApp({...sample(), 'hsk16_theme': '"$th"', 'xc_onb': '1'}, lang: 'id');

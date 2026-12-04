@@ -41,6 +41,7 @@ String hkName(int lv) => switch (lv) {
 
 String hkKindName(String k) => switch (k) {
   'r' || 'x' => app.t.hkKr,
+  'a' => app.t.hkKa,
   's' => app.t.hkKs,
   't' => app.t.hkKt,
   _ => app.t.hkKq,
@@ -48,15 +49,16 @@ String hkKindName(String k) => switch (k) {
 
 String hkKindShort(String k) => switch (k) {
   'r' || 'x' => app.t.hkSr,
+  'a' => app.t.hkSa,
   's' => app.t.hkSs,
   't' => app.t.hkSt,
   _ => app.t.hkSq,
 };
 
-String _kindHan(String k) => const {'r': '跟', 'x': '词', 's': '复', 't': '读', 'q': '答'}[k] ?? '说';
+String _kindHan(String k) => const {'r': '跟', 'x': '跟', 'a': '问', 's': '复', 't': '读', 'q': '答'}[k] ?? '说';
 
 /// about how long a mock test takes, in minutes
-int hkMockMin(int lv) => const [0, 13, 16, 20][lv];
+int hkMockMin(int lv) => const [0, 17, 21, 24][lv];
 
 int hkMockN(int lv) => hkPaper(lv).fold(0, (a, p) => a + p.$2);
 
@@ -166,7 +168,7 @@ class _HskkScreenState extends State<HskkScreen> {
     final open = app.hkOpenTo;
     final locked = lv > open;
     final bottom = MediaQuery.paddingOf(context).bottom + 10 + 64 + 18;
-    final kinds = [...hkKinds(lv), if (lv > 1) 'x'];
+    final kinds = hkKinds(lv);
     final k = kinds.contains(_k) ? _k! : kinds.first;
     final bank = app.spkBank;
     final next = bank == null ? null : app.spkLog.peek(bank.of(lv, k));
@@ -182,8 +184,8 @@ class _HskkScreenState extends State<HskkScreen> {
         children: [
           Row(
             children: [
-              SoftPill(hkKindName(k)),
-              const Spacer(),
+              Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: SoftPill(hkKindName(k)))),
+              const SizedBox(width: 8),
               Text(
                 paperN[k] != null ? t.hkPaperN(paperN[k]!) : t.hkDone(app.spkLog.count(lv, k)),
                 style: F.s(12, c: p.soft),
@@ -217,9 +219,20 @@ class _HskkScreenState extends State<HskkScreen> {
                 style: F.s(14, c: p.soft, h: 1.4),
               ),
             )
-          else ...[
+          else if (hkHeard(k)) ...[
+            // a heard part, as in the exam: no text before it is answered
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              child: Center(child: Icon2(I.speaker, size: 34, color: p.soft)),
+            ),
+            Text(
+              L10.text(_kindDesc(k)),
+              textAlign: TextAlign.center,
+              style: F.s(13.5, c: p.soft, h: 1.4),
+            ),
+          ] else ...[
             Center(
-              child: Ruby(zh: next.zh, py: next.py, size: k == 't' || k == 's' ? 20 : 28),
+              child: Ruby(zh: next.zh, py: k == 't' && lv > 1 ? '' : next.py, size: k == 't' || k == 's' ? 20 : 28),
             ),
             const SizedBox(height: 6),
             Text(
@@ -650,6 +663,7 @@ class _HskkScreenState extends State<HskkScreen> {
 
   Object _kindDesc(String k) => switch (k) {
     'r' || 'x' => app.t.hkDr,
+    'a' => app.t.hkDa,
     's' => app.t.hkDs,
     't' => app.t.hkDt,
     _ => app.t.hkDq,
@@ -798,7 +812,7 @@ class _HkRunState extends State<HkRunScreen> {
 
   void _practiceRound(SpkBank bank) {
     final n = switch (run.k) {
-      'r' || 'x' => 5,
+      'r' || 'x' || 'a' => 5,
       's' || 'q' => 2,
       _ => 1,
     };
@@ -826,7 +840,7 @@ class _HkRunState extends State<HkRunScreen> {
     noListen = false;
     _runes = it.zh.runes.map(String.fromCharCode).toList();
     final k = it.k;
-    if (k == 'r' || k == 'x' || k == 's') {
+    if (hkHeard(k)) {
       setState(() => ph = _Ph.listen);
       Future.delayed(const Duration(milliseconds: 450), () {
         if (mounted && ph == _Ph.listen && played == 0 && !_playingTts) _play();
@@ -979,7 +993,7 @@ class _HkRunState extends State<HkRunScreen> {
     final t = task;
     t.secs = secs;
     t.heard = heard.isEmpty ? '' : hanDigits(heard.first);
-    if (it.k == 's' || it.k == 'q') {
+    if (it.k == 's' || it.k == 'q' || it.k == 'a') {
       final ts = scoreTalkBest(heard, it, secs, app.sounds, app.vocab);
       t.talk = ts;
       t.score = ts.score;
@@ -1240,6 +1254,7 @@ class _HkRunState extends State<HkRunScreen> {
     final n = tasks.where((x) => x.it.k == k).length;
     final how = switch (k) {
       'r' || 'x' => t.hkRepeatHow,
+      'a' => t.hkHeardHow,
       's' => t.hkRetellHow,
       't' => t.hkReadHow,
       _ => t.hkAnswerHow,
@@ -1269,6 +1284,7 @@ class _HkRunState extends State<HkRunScreen> {
     final kids = <Widget>[];
     final how = switch (k) {
       'r' || 'x' => t.hkRepeatHow,
+      'a' => t.hkHeardHow,
       's' => t.hkRetellHow,
       't' => t.hkReadHow,
       _ => t.hkAnswerHow,
@@ -1277,7 +1293,7 @@ class _HkRunState extends State<HkRunScreen> {
     kids.add(const SizedBox(height: 12));
 
     // ---- the prompt
-    if (k == 'r' || k == 'x' || k == 's') {
+    if (hkHeard(k)) {
       final visible = result || showText;
       final canPlay = !_playingTts && !(k == 's' && played >= 2);
       kids.add(Glass(
@@ -1370,7 +1386,7 @@ class _HkRunState extends State<HkRunScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(it.zh, locale: const Locale('zh', 'CN'), style: F.s(20, family: F.zh, w: FontWeight.w600, c: p.fg, h: 1.5)),
-                      if (it.lv == 1 || showPy || result) ...[const SizedBox(height: 4), Text(it.py, style: F.s(13.5, c: p.soft, h: 1.4))],
+                      if (it.lv <= 2 || showPy || result) ...[const SizedBox(height: 4), Text(it.py, style: F.s(13.5, c: p.soft, h: 1.4))],
                       if (!run.mock || result) ...[const SizedBox(height: 6), Text(it.trIn(app.lang), style: F.s(13.5, c: p.mute, h: 1.4))],
                     ],
                   ),
@@ -1501,7 +1517,7 @@ class _HkRunState extends State<HkRunScreen> {
         if (showTr && it.trIn(app.lang).isNotEmpty) Text(it.trIn(app.lang), style: F.s(14, c: p.soft, h: 1.45)),
       ]);
     }
-    if (it.k == 'r' || it.k == 'x') {
+    if (it.k == 'r' || it.k == 'x' || it.k == 'a') {
       final tr = it.trIn(app.lang);
       if (tr.isNotEmpty) out.addAll([const SizedBox(height: 10), Text(tr, style: F.s(13.5, c: p.mute, h: 1.4))]);
     }

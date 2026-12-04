@@ -38,11 +38,11 @@ class Spr {
   /// sheets and feedback cards rising
   static const sheet = Spr(.44, .82);
 
-  /// a page growing out of its button
-  static const zoom = Spr(.5, .86);
+  /// a page growing out of its button (v14 · mulus: quicker, no long tail; was .5/.86)
+  static const zoom = Spr(.36, .92);
 
-  /// a page shrinking back into its button, a sheet going down
-  static const close = Spr(.42, .9);
+  /// a page shrinking back into its button, a sheet going down (v14 · mulus: was .42/.9)
+  static const close = Spr(.3, 1);
 
   /// a calm, critically damped move
   static const soft = Spr(.5, 1);

@@ -14,6 +14,7 @@ import 'realm.dart' show rcol;
 import 'settings.dart' show privacyUrl, termsUrl;
 import 'sheet.dart';
 import 'soul.dart' show el5, atz, elp, elColor;
+import 'frame_meter.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -194,7 +195,21 @@ class _InfoState extends State<_Info> {
             ),
         ]),
         isec([
-          h3(t.aboutT),
+          // five taps on the heading: the hidden frame meter (frame_meter.dart)
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () {
+              final now = DateTime.now().millisecondsSinceEpoch;
+              _fmTaps = now - _fmAt < 1500 ? _fmTaps + 1 : 1;
+              _fmAt = now;
+              if (_fmTaps >= 5) {
+                _fmTaps = 0;
+                FrameMeter.toggle();
+                app.toast(FrameMeter.on.value ? 'Frame meter: on' : 'Frame meter: off');
+              }
+            },
+            child: h3(t.aboutT),
+          ),
           Padding(padding: const EdgeInsets.only(bottom: 10), child: Rich(t.about, style: F.s(13, c: p.soft, h: 1.45))),
           Press(
             onTap: () => Native.I.openUrl('https://github.com/armstrang'),
@@ -438,3 +453,5 @@ class _ToneCurve extends CustomPainter {
   @override
   bool shouldRepaint(_ToneCurve o) => o.c != c || o.i != i;
 }
+
+int _fmTaps = 0, _fmAt = 0;

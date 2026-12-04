@@ -175,6 +175,16 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
     leaving a run clears it at once; `backHook` is taken in `build` only by the open screen (`app.screen` check), so
     a page built during a move no longer steals the back button (Bicara BCT A/B → Home). `page_motion_test`
     (FILM=1 → `test/film/`, not committed).
+  - **v14 · mulus** (Dec 2026, Josh's grill answers on alpha-58: "still laggy" on a Snapdragon 8s Gen 4, BCT B needs
+    guiding words, HSKK like the real exam): a hidden frame meter (`frame_meter.dart`; Help › About: tap the heading 5×;
+    `note['fm']`; each page change records Flutter's own frame timings on the phone, ui/gpu worst/median, in a pill at
+    the top); page springs quicker (`Spr.zoom` .36/.92, `Spr.close` .3/1, stage `eps` .004), a closing page and its
+    own painting fade before they are small (no dark block over the tile), Home dims less. HSKK follows the real
+    paper (`hkPaper`): Dasar 听后重复 15 · 听后回答 10 (new kind `a`, `#A` in 1-dasar.txt, 101 questions with
+    keywords and 4-language translations, scored by `scoreTalk` with a short-answer weighting) · 回答问题 2; Menengah
+    听后重复 10 (`x`) · 朗读 2 (for 看图说话) · 回答问题 2; Lanjutan 听后复述 3 · 朗读 1 · 回答问题 2; heard parts
+    (`hkHeard`) show no text before the answer, also on the hub; question pinyin for Dasar and Menengah; Dasar's read
+    aloud stays as free practice. BCT B tasks show two harder hanzi-only words (the recipe's hint slot).
 - **Glass** (Josh: Samsung Galaxy "Fluid AI" glass + Apple Liquid Glass; the earlier flat cards looked cheap):
   `paintGlass()` in `glass.dart` is the one material — milky fill (`Pal.glassA/B`, `innerA/B`), light from the top left
   (`sheen`), a white glow inside the edge (top-weighted on dark), a rim bright along the top with a glint at the
