@@ -75,18 +75,20 @@ void main() {
             final grows =
                 rects[i].width * rects[i].height >=
                 rects[i - 1].width * rects[i - 1].height - .5;
-            if (tr[i].$1 == 'zoom')
+            if (tr[i].$1 == 'zoom') {
               expect(
                 grows,
                 isTrue,
                 reason: '$what frame $i shrank while opening',
               );
-            if (tr[i].$1 == 'unzoom')
+            }
+            if (tr[i].$1 == 'unzoom') {
               expect(
                 !grows || rects[i] == rects[i - 1],
                 isTrue,
                 reason: '$what frame $i grew while closing',
               );
+            }
           }
           // ignore: avoid_print
           print(
