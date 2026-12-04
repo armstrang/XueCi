@@ -21,13 +21,53 @@ bool noBlur = false;
 /// during a page change; the stage turns it off while pages move (the glass keeps its frosted fill) and on again
 /// when they rest
 final blurLive = ValueNotifier<bool>(true);
+
+/// v14 · sutra: layers moving right now that want the background still: views changing in place ([blurHold]) and
+/// sheets ([sheetHold]; a sheet also has the stage drawn from pictures while it moves). [blurOn] = nothing moves:
+/// floating glass blurs, the orb turns and the mist drifts only then.
+final blurHold = ValueNotifier<int>(0);
+final sheetHold = ValueNotifier<int>(0);
+final blurOn = _BlurOn();
+
+class _BlurOn extends ValueNotifier<bool> {
+  _BlurOn() : super(true) {
+    blurLive.addListener(_sync);
+    blurHold.addListener(_sync);
+    sheetHold.addListener(_sync);
+  }
+  void _sync() => value = blurLive.value && blurHold.value <= 0 && sheetHold.value <= 0;
+}
 List<BoxShadow>? sh(List<BoxShadow>? s) => noBlur ? null : s;
 MaskFilter? blur(BlurStyle st, double sigma) =>
     noBlur ? const MaskFilter.blur(BlurStyle.normal, 0.01) : MaskFilter.blur(st, sigma);
 
-/// Motion duration helper respecting OS "Remove animations".
+/// Motion duration helper respecting OS "Remove animations". v14 · sutra: a screen built while the stage moves
+/// ([Arriving]) shows its pieces already in place (counters counted, rings and bars filled): its picture is what the
+/// finger sees during the move, and the live screen after it must look the same.
 Duration motion(BuildContext context, int ms) =>
-    (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ? Duration.zero : Duration(milliseconds: ms);
+    (MediaQuery.maybeDisableAnimationsOf(context) ?? false) || Arriving.on(context)
+    ? Duration.zero
+    : Duration(milliseconds: ms);
+
+/// a scroll that moves with [motion]: a zero duration (a screen arriving during a move, remove animations) jumps
+void scrollSoft(ScrollController c, double to, Duration d, {Curve curve = Curves.easeOutCubic}) {
+  if (!c.hasClients) return;
+  if (d == Duration.zero) {
+    c.jumpTo(to);
+  } else {
+    c.animateTo(to, duration: d, curve: curve);
+  }
+}
+
+/// v14 · sutra: set by the stage around a screen while it moves (read without a dependency: nothing rebuilds when
+/// the move ends)
+class Arriving extends InheritedWidget {
+  final bool moving;
+  const Arriving({super.key, required this.moving, required super.child});
+  static bool on(BuildContext c) => c.getInheritedWidgetOfExactType<Arriving>()?.moving ?? false;
+  @override
+  bool updateShouldNotify(Arriving o) => false;
+}
 
 enum ThAspect { theme, state }
 
@@ -210,6 +250,9 @@ class Glass extends StatelessWidget {
   final EdgeInsetsGeometry? padding;
   final bool solid;
   final bool frost; // real blur (floating layers only)
+  /// v14 · sutra: the shell's own floating chrome (tab bar, notices) keeps its blur while screens move: it is small,
+  /// and blur that switches off and on at each move reads as a blink
+  final bool steady;
   final Color? color; // a tint over the glass (a chosen or marked state)
   final List<BoxShadow>? shadow;
   final bool rim;
@@ -223,6 +266,7 @@ class Glass extends StatelessWidget {
     this.padding,
     this.solid = false,
     this.frost = false,
+    this.steady = false,
     this.color,
     this.shadow,
     this.rim = true,
@@ -284,13 +328,15 @@ class Glass extends StatelessWidget {
       final inner = box;
       box = ClipRRect(
         borderRadius: br,
-        child: ValueListenableBuilder<bool>(
-          valueListenable: blurLive,
-          child: inner,
-          builder: (c, on, child) => grouped
-              ? BackdropFilter.grouped(filter: f, enabled: on, child: child!)
-              : BackdropFilter(filter: f, enabled: on, child: child!),
-        ),
+        child: steady
+            ? (grouped ? BackdropFilter.grouped(filter: f, child: inner) : BackdropFilter(filter: f, child: inner))
+            : ValueListenableBuilder<bool>(
+                valueListenable: blurOn,
+                child: inner,
+                builder: (c, on, child) => grouped
+                    ? BackdropFilter.grouped(filter: f, enabled: on, child: child!)
+                    : BackdropFilter(filter: f, enabled: on, child: child!),
+              ),
       );
     }
     final shd =

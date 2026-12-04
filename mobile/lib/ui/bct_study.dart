@@ -19,11 +19,12 @@ import 'bct_words.dart';
 import 'focus.dart';
 import 'glass.dart';
 import 'kit.dart';
-import 'motion.dart' show ZoomSwap, inkSwap;
+import 'motion.dart' show inkSwap;
 import 'home14.dart' show HomeTop14;
 import 'icons.dart';
 import 'run_view.dart' show CardFlip, CardSwipe, OptBtn, qtIcon;
 import 'splash.dart';
+import 'stage.dart' show ZoomSwap;
 import 'theme.dart';
 import 'widgets.dart';
 import 'word_ui.dart';
@@ -545,7 +546,7 @@ class _BctStudyState extends State<BctStudyScreen> {
       _top = app.scrollTop;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (_scroll.hasClients) {
-          _scroll.animateTo(0, duration: motion(context, 280), curve: Curves.easeOutCubic);
+          scrollSoft(_scroll, 0, motion(context, 280), curve: Curves.easeOutCubic);
         }
       });
     }

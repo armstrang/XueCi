@@ -123,13 +123,13 @@ class _QiFieldState extends State<QiField> with SingleTickerProviderStateMixin {
       if (now - sweep.t0 > _Sweep.duration) {
         _sweep = null;
         _sweepT.value = -1;
-      } else if (blurLive.value) {
+      } else if (blurOn.value) {
         _sweepT.value = now;
       }
     }
     // v14 · cepat: while pages move the painting and the mist hold still (the stage turns blur off then too), so
     // the phone draws only the page that moves
-    if (now - _last >= 1 / 30 && blurLive.value) {
+    if (now - _last >= 1 / 30 && blurOn.value) {
       qiT.value = now;
       _last = now;
     }

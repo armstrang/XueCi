@@ -5,9 +5,11 @@
 library;
 
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/physics.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
@@ -44,11 +46,15 @@ class Spr {
   /// a page shrinking back into its button, a sheet going down (v14 · mulus: was .42/.9)
   static const close = Spr(.3, 1);
 
-  /// v14 · sutra (Josh: "too fast, a placebo; smooth like an Apple device"): a page rising like paper (≈450 ms, no
-  /// bounce, seen the whole way), sinking away (≈380 ms), tab screens cross-fading (≈320 ms)
+  /// v14 · sutra (Josh: "too fast, a placebo; smooth like an Apple device"): a page rising the full height like paper
+  /// (≈450 ms, no bounce), falling away (≈310 ms to out of sight, still moving), tab screens cross-fading (≈320 ms)
   static const rise = Spr(.5, 1);
   static const sink = Spr(.42, 1);
   static const tab = Spr(.38, 1);
+
+  /// v14 · sutra: a page with no button behind it falling away the full height (no frame steps more than ~70 dp at
+  /// 60 Hz over its ~970 dp way)
+  static const fall = Spr(.56, 1);
 
   /// a calm, critically damped move
   static const soft = Spr(.5, 1);
@@ -249,54 +255,6 @@ class TapOrigin {
   }
 }
 
-/// v14 · cepat (Josh: "the BCT tiles open with no motion at all"): a view that changes in place (the BCT study screen's
-/// home ↔ cards/quiz/words) grows out of the control that was tapped, like a page of the stage, and settles back
-/// with a short calm spring; only the incoming view is drawn, transform and opacity only
-class ZoomSwap extends StatefulWidget {
-  final String name;
-  final Widget child;
-  const ZoomSwap({super.key, required this.name, required this.child});
-  @override
-  State<ZoomSwap> createState() => _ZoomSwapState();
-}
-
-class _ZoomSwapState extends State<ZoomSwap> with SingleTickerProviderStateMixin {
-  late final _t = AnimationController.unbounded(vsync: this, value: 1);
-  bool _open = true;
-
-  @override
-  void didUpdateWidget(ZoomSwap old) {
-    super.didUpdateWidget(old);
-    if (old.name == widget.name) return;
-    final calm = calmOf(context);
-    // v14 · tinta: the same paper rise as a page of the stage (into a run) and the same sink (back home)
-    _open = widget.name != 'home';
-    SealHop.take();
-    _t.value = 0;
-    springTo(_t, 1, _open ? Spr.rise : Spr.sink, calm: calm, eps: .004);
-  }
-
-  @override
-  void dispose() {
-    _t.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: _t,
-    child: RepaintBoundary(child: widget.child),
-    builder: (c, child) {
-      final k = _t.value.clamp(0.0, 1.0);
-      if (k >= .999) return child!;
-      return Opacity(
-        opacity: ss(0, .5, k),
-        child: Transform.translate(offset: Offset(0, (1 - k) * (_open ? 24 : -12)), child: child),
-      );
-    },
-  );
-}
-
 /// marks the page's back button as the place the seal lands
 class HopTarget extends StatelessWidget {
   final Widget child;
@@ -326,3 +284,104 @@ Widget inkSwap(Widget w, Animation<double> a) => AnimatedBuilder(
     child: Transform.translate(offset: Offset(0, (1 - a.value) * 8), child: child),
   ),
 );
+
+/// v14 · sutra (Josh: "extraordinarily smooth, at 60 Hz too"): how a screen's picture is drawn this frame while it
+/// moves: scaled into [dst], clipped to [clip], faded by [alpha], over a [ground] picture (the painting a page stands
+/// on), with a soft shadow under the clip and a dim over everything. All straight onto the canvas (images, one clip,
+/// a paint alpha): no offscreen layer, so a frame of a move costs a few textured rectangles.
+class MoveLook extends SnapshotPainter {
+  Rect? dst;
+  RRect? clip;
+  double alpha = 1, dim = 0, shadow = 0;
+  ui.Image? ground;
+
+  bool get plain => dst == null && clip == null && alpha >= 1 && dim <= 0 && shadow <= 0;
+
+  void set({Rect? dst, RRect? clip, double alpha = 1, double dim = 0, double shadow = 0}) {
+    if (dst == this.dst && clip == this.clip && alpha == this.alpha && dim == this.dim && shadow == this.shadow) return;
+    this.dst = dst;
+    this.clip = clip;
+    this.alpha = alpha;
+    this.dim = dim;
+    this.shadow = shadow;
+    notifyListeners();
+  }
+
+  void reset() {
+    ground = null;
+    set();
+  }
+
+  void draw(Canvas c, Offset o, Size size, ui.Image img, Size src) {
+    final d = (dst ?? Offset.zero & size).shift(o);
+    final cl = clip?.shift(o);
+    if (shadow > .002 && cl != null) {
+      // (one radius on all corners: the GPU draws a blurred rounded rect in one pass)
+      c.drawRRect(
+        RRect.fromRectAndRadius(cl.outerRect.shift(const Offset(0, 10)), Radius.circular(cl.tlRadiusX)),
+        Paint()
+          ..color = Color.fromRGBO(0, 0, 0, shadow)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 22),
+      );
+    }
+    final a = alpha.clamp(0.0, 1.0);
+    if (a > .002) {
+      if (cl != null) {
+        c.save();
+        c.clipRRect(cl);
+      }
+      final paint = Paint()
+        ..filterQuality = FilterQuality.low
+        ..color = Color.fromRGBO(255, 255, 255, a);
+      final g = ground;
+      if (g != null) {
+        c.drawImageRect(g, Offset.zero & Size(g.width.toDouble(), g.height.toDouble()), d, paint);
+      }
+      c.drawImageRect(img, Offset.zero & src, d, paint);
+      if (cl != null) c.restore();
+    }
+    if (dim > .002) c.drawRect(o & size, Paint()..color = Color.fromRGBO(0, 0, 0, dim));
+  }
+
+  @override
+  void paintSnapshot(PaintingContext context, Offset offset, Size size, ui.Image image, Size sourceSize, double pr) =>
+      draw(context.canvas, offset, size, image, sourceSize);
+
+  @override
+  void paint(PaintingContext context, Offset offset, Size size, PaintingContextCallback painter) {
+    // the live view (at rest, and in the frame or two before its picture is taken): it can be moved and faded; a view
+    // that is scaled or rounded is not drawn live (it is unseen then: opening from nothing, or under a closing page)
+    final d = dst;
+    final moved = d != null && (d.width - size.width).abs() < .5 && (d.height - size.height).abs() < .5;
+    final rounded = clip != null && (clip!.tlRadiusX > .01 || clip!.trRadiusX > .01 || clip!.blRadiusX > .01);
+    if ((d != null && !moved) || rounded) return;
+    void draw(PaintingContext c, Offset o) {
+      if (alpha >= 1) {
+        painter(c, o);
+      } else if (alpha > .002) {
+        c.pushOpacity(o, (alpha * 255).round(), painter);
+      }
+    }
+
+    if (moved && d.topLeft != Offset.zero) {
+      context.pushTransform(true, offset, Matrix4.translationValues(d.left, d.top, 0), draw);
+    } else {
+      draw(context, offset);
+    }
+    if (dim > .002) context.canvas.drawRect(offset & size, Paint()..color = Color.fromRGBO(0, 0, 0, dim));
+  }
+
+  @override
+  bool shouldRepaint(covariant MoveLook old) => old != this;
+}
+
+/// a view that is closing: its picture, taken before it was left, drawn with a [MoveLook]
+class ShotPainter extends CustomPainter {
+  final ui.Image img;
+  final MoveLook look;
+  ShotPainter(this.img, this.look) : super(repaint: look);
+  @override
+  void paint(Canvas c, Size s) => look.draw(c, Offset.zero, s, img, Size(img.width.toDouble(), img.height.toDouble()));
+  @override
+  bool shouldRepaint(ShotPainter o) => o.img != img || o.look != look;
+}

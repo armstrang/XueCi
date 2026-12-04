@@ -293,7 +293,10 @@ class SkyPainter extends CustomPainter {
 
   /// the plain HSK painting whatever the app shows (the home-screen widget's skies): no city, nothing of the gate
   final bool plain;
-  SkyPainter(this.p, {this.low = false, this.still = false, this.mode, this.plain = false})
+  /// v14 · sutra: [asShell] draws the painting exactly as the screen shows it (its room on tall phones, the pull)
+  /// with only the mode given: the picture a moving screen carries must match the live painting when it lands
+  final bool asShell;
+  SkyPainter(this.p, {this.low = false, this.still = false, this.mode, this.plain = false, this.asShell = false})
     : super(repaint: Listenable.merge([if (mode == null) sky.all, if (!still) qiT]));
 
   @override
@@ -303,7 +306,7 @@ class SkyPainter extends CustomPainter {
     final sc = math.max(W / 412, 1.0);
     final x0 = (W - 412 * sc) / 2;
     final t = still ? 0.0 : qiT.value;
-    final fixed = mode != null;
+    final fixed = mode != null && !asShell;
     final m = (mode ?? sky.m.value).clamp(-.2, 1.2);
     final pl = fixed ? 0.0 : sky.pull.value;
     final kk = plain ? 0.0 : sky.world.value.clamp(0.0, 1.0);

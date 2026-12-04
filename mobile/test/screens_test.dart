@@ -24,6 +24,7 @@ import 'package:xueci/ui/qi.dart' show qiOn, qiT;
 import 'package:xueci/ui/settings.dart';
 import 'package:xueci/ui/share.dart';
 import 'package:xueci/ui/shell.dart';
+import 'package:xueci/ui/stage.dart' show stagePrepare;
 import 'package:xueci/ui/splash.dart';
 import 'package:xueci/ui/talk.dart' show talkScenarioOverride, talkSeed, talkListen;
 import 'package:xueci/ui/tests.dart' show boltV, btJump, gateShow, ptJump;
@@ -53,6 +54,8 @@ int clockMin = jsRound((DateTime.utc(2026, 10, 19, 9).millisecondsSinceEpoch - f
 Future<void> bootApp(Map<String, String> saved, {String lang = 'en'}) async {
   Native.off = true;
   splashOn = false;
+  // tests pump in large steps: a move starts at once (motion_steps_test and the films turn the waiting on again)
+  stagePrepare = false;
   app = await App.boot(
     backend: MemoryBackend(Map.of(saved)),
     random: LcgRandom(3),
@@ -329,6 +332,8 @@ void runs() {
       act: () async {
         await t.tap(find.text(app.t.card));
         await t.pump(const Duration(milliseconds: 400));
+        await t.pump(const Duration(milliseconds: 400)); // (v14 · sutra: touches wait until the view has arrived)
+        await t.pump();
         expect(find.text(app.t.fcHint), findsOneWidget);
         expect(find.text('1/12'), findsOneWidget);
         await t.ensureVisible(find.text(app.t.fcDont));

@@ -45,7 +45,7 @@ class _ExamScreenState extends State<ExamScreen> {
     if (_top != app.scrollTop) {
       _top = app.scrollTop;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (_scroll.hasClients) _scroll.animateTo(0, duration: motion(context, 280), curve: Curves.easeOutCubic);
+        if (_scroll.hasClients) scrollSoft(_scroll, 0, motion(context, 280), curve: Curves.easeOutCubic);
       });
     }
     final bottom = MediaQuery.paddingOf(context).bottom + 10 + 64 + 18;

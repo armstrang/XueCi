@@ -583,7 +583,7 @@ class _ListScreenState extends State<ListScreen> {
     if (_top != app.scrollTop) {
       _top = app.scrollTop;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (_scroll.hasClients) _scroll.animateTo(0, duration: motion(context, 300), curve: Curves.easeOut);
+        if (_scroll.hasClients) scrollSoft(_scroll, 0, motion(context, 300), curve: Curves.easeOut);
       });
     }
     // a search or one unit: the title says only the screen's name again

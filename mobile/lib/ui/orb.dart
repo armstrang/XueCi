@@ -284,7 +284,7 @@ class WordOrbState extends State<WordOrb> with SingleTickerProviderStateMixin {
 
   void _frame(Duration el) {
     // v14 · tinta: while pages move the orb holds still (nothing to draw), and picks up where it was after
-    if (!blurLive.value && !dragging) {
+    if (!blurOn.value && !dragging) {
       _last = el;
       return;
     }

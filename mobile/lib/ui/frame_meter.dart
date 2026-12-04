@@ -1,7 +1,8 @@
 /// v14 · mulus (Josh: "still lags" on a Snapdragon 8s Gen 4; tests here cannot measure a phone's GPU): a hidden
 /// frame meter. Help › About: tap the "About" heading 5× to turn it on (off the same way). Each page change records the time
 /// the phone spent per frame (build on the UI thread, raster on the GPU thread, from Flutter's own frame timings)
-/// and a small pill at the top shows the last few: worst / median, so a screenshot tells where the time goes.
+/// and a small pill at the top shows the last few: worst / median, so a screenshot tells where the time goes, and how
+/// many frames were late for the screen's refresh rate (v14 · sutra: 60 or 120 Hz, read from the display).
 library;
 
 
@@ -69,9 +70,16 @@ class FrameMeter {
     final gpu = [for (final f in _frames) ms(f.rasterDuration)]..sort();
     String w(List<double> v) => v.last.toStringAsFixed(0);
     String m(List<double> v) => v[v.length ~/ 2].toStringAsFixed(0);
-    final slow = total.where((v) => v > 16.7).length;
+    // v14 · sutra: late against the screen's own refresh (8.3 ms at 120 Hz, 16.7 ms at 60 Hz)
+    var hz = 60.0;
+    try {
+      final r = SchedulerBinding.instance.platformDispatcher.views.first.display.refreshRate;
+      if (r >= 30 && r <= 240) hz = r;
+    } catch (_) {}
+    final budget = 1000 / hz;
+    final late = total.where((v) => v > budget * 1.05).length;
     final line =
-        '$n ${_frames.length}f · all ${w(total)}/${m(total)} · ui ${w(ui)}/${m(ui)} · gpu ${w(gpu)}/${m(gpu)} ms · >16: $slow';
+        '$n ${hz.round()}Hz ${_frames.length}f · all ${w(total)}/${m(total)} · ui ${w(ui)}/${m(ui)} · gpu ${w(gpu)}/${m(gpu)} ms · late: $late';
     lines.value = [line, ...lines.value].take(6).toList();
     _frames.clear();
   }
