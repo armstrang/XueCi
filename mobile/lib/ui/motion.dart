@@ -214,3 +214,57 @@ class TapOrigin {
     return r;
   }
 }
+
+/// v14 · cepat (Josh: "the BCT tiles open with no motion at all"): a view that changes in place (the BCT study screen's
+/// home ↔ cards/quiz/words) grows out of the control that was tapped, like a page of the stage, and settles back
+/// with a short calm spring; only the incoming view is drawn, transform and opacity only
+class ZoomSwap extends StatefulWidget {
+  final String name;
+  final Widget child;
+  const ZoomSwap({super.key, required this.name, required this.child});
+  @override
+  State<ZoomSwap> createState() => _ZoomSwapState();
+}
+
+class _ZoomSwapState extends State<ZoomSwap> with SingleTickerProviderStateMixin {
+  late final _t = AnimationController.unbounded(vsync: this, value: 1);
+  Rect? _from;
+  bool _open = true;
+
+  @override
+  void didUpdateWidget(ZoomSwap old) {
+    super.didUpdateWidget(old);
+    if (old.name == widget.name) return;
+    final calm = calmOf(context);
+    _from = calm ? null : TapOrigin.take();
+    _open = _from != null;
+    _t.value = 0;
+    springTo(_t, 1, _open ? Spr.zoom : Spr.close, calm: calm);
+  }
+
+  @override
+  void dispose() {
+    _t.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _t,
+    child: RepaintBoundary(child: widget.child),
+    builder: (c, child) {
+      final k = _t.value;
+      if (k >= .999) return child!;
+      final size = MediaQuery.sizeOf(c);
+      final o = _from;
+      final a = o == null
+          ? Alignment.topCenter
+          : Alignment((o.center.dx / size.width) * 2 - 1, ((o.center.dy / size.height) * 2 - 1).clamp(-1.0, 1.0));
+      final s = _open ? .86 + .14 * k : .97 + .03 * k;
+      return Opacity(
+        opacity: k.clamp(0.0, 1.0),
+        child: Transform.scale(scale: s, alignment: a, child: child),
+      );
+    },
+  );
+}

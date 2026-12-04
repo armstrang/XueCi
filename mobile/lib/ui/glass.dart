@@ -15,6 +15,11 @@ import 'theme.dart';
 
 /// Tests: Flutter's test renderer draws blurred shadows sharp, so screenshots leave them out.
 bool noBlur = false;
+
+/// v14 · cepat: backdrop blur is read again on every frame a page moves under it, the heaviest work on a phone's GPU
+/// during a page change; the stage turns it off while pages move (the glass keeps its frosted fill) and on again
+/// when they rest
+final blurLive = ValueNotifier<bool>(true);
 List<BoxShadow>? sh(List<BoxShadow>? s) => noBlur ? null : s;
 MaskFilter? blur(BlurStyle st, double sigma) =>
     noBlur ? const MaskFilter.blur(BlurStyle.normal, 0.01) : MaskFilter.blur(st, sigma);
@@ -274,11 +279,17 @@ class Glass extends StatelessWidget {
       // the floating layers of a screen (tab bar, header, sheets) share one backdrop read (BackdropGroup in MaterialApp)
       final sg = k == GK.mist ? 14.0 : 16.0;
       final f = ui.ImageFilter.blur(sigmaX: sg, sigmaY: sg, tileMode: TileMode.clamp);
+      final grouped = BackdropGroup.of(context) != null;
+      final inner = box;
       box = ClipRRect(
         borderRadius: br,
-        child: BackdropGroup.of(context) != null
-            ? BackdropFilter.grouped(filter: f, child: box)
-            : BackdropFilter(filter: f, child: box),
+        child: ValueListenableBuilder<bool>(
+          valueListenable: blurLive,
+          child: inner,
+          builder: (c, on, child) => grouped
+              ? BackdropFilter.grouped(filter: f, enabled: on, child: child!)
+              : BackdropFilter(filter: f, enabled: on, child: child!),
+        ),
       );
     }
     final shd =

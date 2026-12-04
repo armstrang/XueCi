@@ -14,8 +14,62 @@ class PracticeGoal {
     this.hint,
     String action,
     String detail,
-  ) : action = RegExp(action),
+  ) : action = RegExp(widenAction(action)),
       detail = RegExp('(?<![0-9零一二两三四五六七八九十百千万])(?:$detail)');
+}
+
+/// v14 · cepat (Josh: a native speaker's creative but right answer scored low): each task's action words gain the
+/// other ways a business reply says the same thing, so the reply is judged by what it does, not by one verb
+const _sameAction = <String, String>{
+  '发': '发货|发出|寄出|出货|出库|送出|运出|先送|先运|装运',
+  '寄': '寄出|邮寄|快递|寄过去|发快递',
+  '送': '送到|送去|送过去|配送|运到|交付',
+  '退': '退还|返还|退给|退钱|退款|还给|退回|返回',
+  '换': '更换|调换|替换|换成|换为|改换|换货',
+  '替代': '替换|代替|顶替|换成',
+  '改': '改成|改为|调到|调成|调整为|修改|更改|变更为|换到',
+  '调整': '调到|调成|改成|改为|修改|更改',
+  '变更': '更改|修改|改成|改为',
+  '同意': '可以|没问题|答应|接受|认可|好的',
+  '接受': '同意|可以|没问题|认可|答应',
+  '确认': '核实|核对|确定|查实|落实|没问题',
+  '核实': '核对|确认|查实|查一下',
+  '联系': '联络|沟通|打电话|回电|回复|通知',
+  '完工': '完成|做好|做完|生产好|完成生产',
+  '完成': '做好|做完|完工|搞定',
+  '付款': '支付|付清|结算|打款|汇款|付钱',
+  '结款': '结算|付清|打款|付款',
+  '补发': '再发|重新发|补寄|重新寄|再寄',
+  '重发': '重新发|再发|补发',
+  '赔偿': '补偿|赔付|承担损失|赔',
+  '降到': '降价|降至|便宜到|优惠到|降低到|算您',
+  '续签': '续约|续订|再签|延长合同',
+  '延长': '延期|顺延|延到',
+  '安排': '约|定在|预约|订在|排在',
+  '会议': '开会|会面|见面|面谈',
+  '提供': '给您|附上|送上|准备',
+  '发给': '发送|传给|发到|寄给',
+  '送到': '运到|配送到|寄到|发到',
+  '改到': '改成|改为|调到|挪到|换到',
+  '有货': '有现货|有库存|现货充足|库存充足|备有|能供货|可以供货',
+  '报价': '价格|单价|每件|批发价',
+  '订单': '订货|下单|订购',
+  '收到': '到账|收妥|已收|收了',
+  '见面': '会面|面谈|碰面',
+  '取货': '提货|自提|来拿|来取',
+  '包括': '包含|含有|附带',
+  '承担': '负责|我们出|由我们付|我方承担',
+};
+
+String widenAction(String action) {
+  final parts = action.split('|');
+  final out = <String>{...parts};
+  for (final p in parts) {
+    for (final e in _sameAction.entries) {
+      if (p.contains(e.key)) out.addAll(e.value.split('|'));
+    }
+  }
+  return out.join('|');
 }
 
 typedef _L4 = ({String id, String en, String th, String vi});
