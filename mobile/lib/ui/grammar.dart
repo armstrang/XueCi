@@ -12,6 +12,7 @@ import '../app/grammar.dart';
 import '../data/words.dart';
 import 'focus.dart';
 import 'glass.dart';
+import 'motion.dart' show inkSwap;
 import 'icons.dart';
 import 'run_view.dart' show OptBtn, OrderPad;
 import 'settings.dart' show SGroup, Seg;
@@ -198,10 +199,12 @@ class _GrammarState extends State<GrammarScreen> {
             children: [
               capsule,
               AnimatedSwitcher(
-                duration: motion(context, 200),
+                duration: motion(context, 180),
                 reverseDuration: Duration.zero,
                 layoutBuilder: (cur, prev) => cur ?? const SizedBox.shrink(),
-                child: KeyedSubtree(key: ValueKey(bodyKey), child: body),
+                switchInCurve: Curves.easeOutCubic,
+                transitionBuilder: inkSwap,
+                child: RepaintBoundary(key: ValueKey(bodyKey), child: body),
               ),
             ],
           ),

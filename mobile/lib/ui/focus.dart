@@ -15,7 +15,7 @@ import '../i18n/l10.dart';
 import 'glass.dart';
 import 'icons.dart';
 import 'kit.dart';
-import 'motion.dart' show calmOf;
+import 'motion.dart' show calmOf, HopTarget;
 import 'stage.dart' show NoPager;
 import 'theme.dart';
 import 'widgets.dart';
@@ -92,7 +92,7 @@ class Capsule extends StatelessWidget {
               constraints: const BoxConstraints(minHeight: 48),
               child: Row(
                 children: [
-                  RoundBtn(icon: I.back, onTap: onBack ?? () => backFrom(context), label: t.back),
+                  HopTarget(child: RoundBtn(icon: I.back, onTap: onBack ?? () => backFrom(context), label: t.back)),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Semantics(

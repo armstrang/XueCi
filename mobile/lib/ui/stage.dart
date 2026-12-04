@@ -3,10 +3,12 @@
 ///   the first and last ends are elastic, the painting changes its mode under the finger, and the release hands the
 ///   finger's speed to the spring. A tap on a tab more than one away starts half-way (only the two screens involved
 ///   are drawn, the ones between never flash past).
-/// - A page (List, Cards, Quiz, …) grows out of the button that opened it, Home shrinks to .945 and dims 24 %; it
-///   shrinks back into that button when it closes. Drag from the left edge (≤ 30 dp) to close it: the page follows
-///   the finger and shrinks towards .70; past 110 dp or faster than 750 dp/s it goes home with the finger's speed,
-///   otherwise it springs back.
+/// - v14 · tinta (Josh: "make the motion one with the app"): a page (List, Cards, Quiz, …) rises like a sheet of paper
+///   laid on the painting (24 dp and a fade, 280 ms, no bounce), the screen under it steps back to .97 and dims 8 %;
+///   the tile's hanzi seal flies to the page's title as it rises and back into the tile when the page sinks (200 ms).
+///   Tab screens cross-fade with a 16 dp shift. Drag from the left edge (≤ 30 dp) to close a page: it follows the
+///   finger to the right; past 110 dp or faster than 750 dp/s it slides away with the finger's speed, otherwise it
+///   springs back.
 library;
 
 import 'dart:math' as math;
@@ -20,7 +22,6 @@ import '../app/app.dart';
 import 'frame_meter.dart';
 import 'glass.dart';
 import 'motion.dart';
-import 'qi.dart';
 import 'sky.dart';
 import 'theme.dart';
 
@@ -54,7 +55,7 @@ class NoPager extends StatelessWidget {
   );
 }
 
-enum _Kind { none, fade, slide, zoom, unzoom }
+enum _Kind { none, fade, slide, rise, sink, edgeOut }
 
 class ScreenStage extends StatefulWidget {
   final Widget Function(String s) build;
@@ -71,9 +72,9 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
   String? _prev;
   _Kind _kind = _Kind.none;
   int _dir = 1;
-  Rect? _origin;
-  // the origin each page grew from, so it can shrink back into it
-  final _origins = <String, Rect>{};
+  // the seal each page's tile sent up, so it can fly back into the tile
+  final _hops = <String, SealHop>{};
+  SealHop? _hop;
   // a swipe between tab screens: the neighbour drawn beside the current one
   String? _nb;
   bool _paging = false;
@@ -93,6 +94,7 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     app.addListener(_onApp);
+    SealHop.resting = () => _kind == _Kind.none && !_edging;
     _t.addListener(_slideTick);
     _t.addStatusListener((s) {
       if (s == AnimationStatus.completed || s == AnimationStatus.dismissed) {
@@ -144,7 +146,7 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
     if (s == _cur || !mounted) return;
     final from = _cur;
     final a = rootIndex(from), b = rootIndex(s);
-    final tapped = TapOrigin.take();
+    TapOrigin.take(); // used once: a later change of screen never grows out of it
     FrameMeter.mark('$from→$s');
     _prev = from;
     _cur = s;
@@ -158,41 +160,43 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
       return;
     }
     final calm = _calm;
-    if (a >= 0 && b >= 0 && a != b) {
-      _kind = _Kind.slide;
-      _dir = b > a ? 1 : -1;
-      // a jump of more than one tab starts half-way
-      _t.value = (b - a).abs() > 1 ? .5 : 0;
-      pagerPos.value = a.toDouble();
-      springTo(_t, 1, Spr.glide, calm: calm);
-    } else if (b < 0 && a >= 0 && tapped != null && !calm) {
-      _kind = _Kind.zoom;
-      _origin = tapped;
-      _origins[s] = _origin!;
-      _t.value = 0;
-      springTo(_t, 1, Spr.zoom, eps: .004);
-      HapticFeedback.lightImpact();
-    } else if (a >= 0 && b < 0 || a < 0 && b < 0 || calm) {
+    _hop = null;
+    if (calm) {
       _kind = _Kind.fade;
       _t.value = 0;
-      springTo(_t, 1, Spr.glide, calm: calm);
+      springTo(_t, 1, Spr.calm, calm: true);
+    } else if (a >= 0 && b >= 0 && a != b) {
+      // tab screens: a cross-fade with a short shift
+      _kind = _Kind.slide;
+      _dir = b > a ? 1 : -1;
+      _t.value = 0;
+      pagerPos.value = a.toDouble();
+      springTo(_t, 1, Spr.tab, eps: .004);
+    } else if (_edging) {
+      // let go from the edge: the page slides on to the right with the finger's speed
+      _takeShot(from);
+      _kind = _Kind.edgeOut;
+      springTo(_t, 0, Spr.sink, v: _edgeV, eps: .004);
+    } else if (b < 0 && (a >= 0 || app.cameFrom[from] != s)) {
+      // (a page opened from a page rises too; going back to the page it came from sinks)
+      // a page rises over the screen that opened it
+      _kind = _Kind.rise;
+      _hop = SealHop.take();
+      if (_hop != null) _hops[s] = _hop!;
+      _t.value = 0;
+      springTo(_t, 1, Spr.rise, eps: .004);
+      HapticFeedback.lightImpact();
+    } else if (a < 0) {
+      // a page sinks back (to a tab screen or to the page that opened it)
+      _takeShot(from);
+      _kind = _Kind.sink;
+      _hop = _hops.remove(from);
+      _t.value = 1;
+      springTo(_t, 0, Spr.sink, eps: .004);
     } else {
-      // a page closing back to a tab screen: into the button it came from
-      var o = _origins.remove(from);
-      final size = context.size ?? const Size(400, 800);
-      // let go from the edge: the page flies home to the right with the finger's speed
-      if (_edging) o = Rect.fromLTWH(size.width * .95, size.height * .15, size.width * .7, size.height * .7);
-      if (o != null && !calm) {
-        if (!_edging) _takeShot(from);
-        _kind = _Kind.unzoom;
-        _origin = o;
-        _t.value = _edging ? _t.value : 1;
-        springTo(_t, 0, Spr.close, v: _edgeV, eps: .004);
-      } else {
-        _kind = _Kind.fade;
-        _t.value = 0;
-        springTo(_t, 1, Spr.glide, calm: calm);
-      }
+      _kind = _Kind.fade;
+      _t.value = 0;
+      springTo(_t, 1, Spr.tab, eps: .004);
     }
     _edging = false;
     _edgeV = 0;
@@ -350,7 +354,6 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
       });
     }
     final size = MediaQuery.sizeOf(context);
-    final th = Th.themeOf(context);
     final cur = _page(_cur);
     Widget body;
     if (_nb != null && _kind == _Kind.none) {
@@ -369,102 +372,67 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
         },
       );
     } else if (_kind == _Kind.slide && _prev != null) {
+      // tab screens: the old one fades and drifts 16 dp away, the new one comes in from 16 dp
       final prev = _page(_prev!);
       body = AnimatedBuilder(
         animation: _t,
         builder: (c, _) {
-          final t = _t.value;
+          final t = _t.value.clamp(0.0, 1.0);
           return Stack(
             children: [
-              Transform.translate(offset: Offset(-_dir * t * size.width, 0), child: prev),
-              Transform.translate(offset: Offset(_dir * (1 - t) * size.width, 0), child: cur),
+              if (t < .99)
+                Opacity(
+                  opacity: 1 - ss(0, .6, t),
+                  child: Transform.translate(offset: Offset(-_dir * 16 * t, 0), child: prev),
+                ),
+              Opacity(
+                opacity: ss(.15, .85, t),
+                child: Transform.translate(offset: Offset(_dir * 16 * (1 - t), 0), child: cur),
+              ),
             ],
           );
         },
       );
-    } else if ((_kind == _Kind.zoom || _kind == _Kind.unzoom || _edging) && (_prev != null || _edging)) {
-      // the page grows out of its button (or shrinks back into it, or is held by its edge)
-      final under = _kind == _Kind.unzoom
-          ? _cur
-          : (_edging ? app.backTarget() : _prev!);
-      final page = _kind == _Kind.unzoom ? _prev! : _cur;
-      final o =
-          _origin ??
-          _origins[page] ??
-          Rect.fromCenter(center: size.center(Offset.zero), width: size.width * .7, height: size.height * .7);
+    } else if ((_kind == _Kind.rise || _kind == _Kind.sink || _kind == _Kind.edgeOut || _edging) &&
+        (_prev != null || _edging)) {
+      // a page lies over the screen under it like a sheet of paper on the painting
+      final sinking = _kind == _Kind.sink || _kind == _Kind.edgeOut;
+      final under = sinking ? _cur : (_edging ? app.backTarget() : _prev!);
+      final page = sinking ? _prev! : _cur;
+      final side = _kind == _Kind.edgeOut || (_edging && _kind == _Kind.none);
+      final pageW = sinking && _shot != null
+          ? RawImage(image: _shot, width: size.width, height: size.height, fit: BoxFit.fill)
+          : _page(page);
+      final sheet = Stack(
+        children: [
+          // the page brings its own low painting, so the screen under it never shows through
+          const Positioned.fill(child: _PageGround()),
+          Positioned.fill(child: pageW),
+        ],
+      );
+      final hop = _hop;
       body = AnimatedBuilder(
         animation: _t,
-        builder: (c, _) {
-          final t = _t.value;
-          final k = t.clamp(-.1, 1.1);
-          final edge = _edging && _kind == _Kind.none;
-          // held by the edge: towards .70 and rounder; otherwise the button's rect
-          final Rect r;
-          if (edge) {
-            final s = lerpD(.7, 1, k);
-            final w = size.width * s, h = size.height * s;
-            final dx = (1 - k) * size.width * .9;
-            r = Rect.fromLTWH(dx + (size.width - w) / 2 * .2, (size.height - h) / 2, w, h);
-          } else {
-            r = Rect.fromLTRB(
-              lerpD(o.left, 0, k),
-              lerpD(o.top, 0, k),
-              lerpD(o.right, size.width, k),
-              lerpD(o.bottom, size.height, k),
-            );
-          }
-          final s = (r.width / size.width).clamp(.05, 1.2);
-          final rad = lerpD(edge ? 34 : 22, 0, k.clamp(0, 1));
-          final dim = .14 * k.clamp(0.0, 1.0);
-          final homeS = lerpD(1, .945, k.clamp(0, 1));
+        child: RepaintBoundary(child: sheet),
+        builder: (c, child) {
+          final k = _t.value.clamp(0.0, 1.0);
+          final x = side ? (1 - k) * size.width : 0.0;
+          final y = side ? 0.0 : (1 - k) * (sinking ? 18 : 24);
+          final o = side ? 1.0 : (sinking ? ss(0, .55, k) : ss(0, .5, k));
           return Stack(
             children: [
-              Transform.scale(scale: homeS, child: _page(under)),
+              Transform.scale(scale: lerpD(1, .97, k), child: _page(under)),
               IgnorePointer(
                 child: ColoredBox(
-                  color: Colors.black.withValues(alpha: dim),
+                  color: Colors.black.withValues(alpha: .08 * k),
                   child: const SizedBox.expand(),
                 ),
               ),
-              Positioned.fromRect(
-                rect: r,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(rad),
-                  child: OverflowBox(
-                    alignment: Alignment.topLeft,
-                    minWidth: size.width,
-                    maxWidth: size.width,
-                    minHeight: size.height,
-                    maxHeight: size.height,
-                    child: Transform.scale(
-                      scale: s,
-                      alignment: Alignment.topLeft,
-                      child: SizedBox(
-                        width: size.width,
-                        height: size.height,
-                        child: Stack(
-                          children: [
-                            // the page brings its own low painting while it moves
-                            // closing, the page's own painting fades with it (it was the dark block over the tile)
-                            Positioned.fill(
-                              child: _kind == _Kind.unzoom
-                                  ? Opacity(opacity: ss(.35, .7, k), child: _PageGround(p: th.p))
-                                  : _PageGround(p: th.p),
-                            ),
-                            Opacity(
-                              // closing, the page is gone before it is small, so no dark block reaches the tile
-                              opacity: _kind == _Kind.unzoom ? ss(.42, .85, k) : ss(.08, .45, k),
-                              child: _kind == _Kind.unzoom && _shot != null
-                                  ? RawImage(image: _shot, width: size.width, height: size.height, fit: BoxFit.fill)
-                                  : _page(page),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+              Opacity(
+                opacity: o,
+                child: Transform.translate(offset: Offset(x, y), child: child),
               ),
+              if (hop != null && !side) _Hop(hop: hop, k: k, top: MediaQuery.paddingOf(c).top, sinking: sinking),
             ],
           );
         },
@@ -495,13 +463,59 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
   }
 }
 
-/// a page's own background while it grows or shrinks: the page colour and a low painting
+/// a page's own background while it moves: the page colour and the low painting, still (drawn once, then only moved)
 class _PageGround extends StatelessWidget {
-  final Pal p;
-  const _PageGround({required this.p});
+  const _PageGround();
   @override
-  Widget build(BuildContext context) => CustomPaint(
-    painter: SkyPainter(p, still: !qiOn, mode: 1),
-    child: const SizedBox.expand(),
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: CustomPaint(
+      painter: SkyPainter(Th.themeOf(context).p, still: true, mode: 1),
+      isComplex: true,
+      child: const SizedBox.expand(),
+    ),
   );
+}
+
+/// the tile's seal on its way to the page's title (rising) or back into the tile (sinking)
+class _Hop extends StatelessWidget {
+  final SealHop hop;
+  final double k, top;
+  final bool sinking;
+  const _Hop({required this.hop, required this.k, required this.top, required this.sinking});
+  @override
+  Widget build(BuildContext context) {
+    // where it lands: on the page's back button (the way back), else where that button usually stands
+    final b = SealHop.target ?? Rect.fromLTWH(16, top + 8, 44, 44);
+    final to = Rect.fromCenter(center: b.center, width: 34, height: 34);
+    final f = Curves.easeInOutCubic.transform(k);
+    final r = Rect.lerp(hop.from, to, f)!;
+    // rising: seen from the tile, gone into the title near the end; sinking: seen at once, gone as it lands
+    final o = sinking ? ss(0, .12, k) * (1 - ss(.85, 1, k)) : 1 - ss(.72, .95, k);
+    if (o <= .01) return const SizedBox.shrink();
+    // a gentle arc: up and over, never a straight slide
+    final lift = math.sin(math.pi * f) * 22;
+    return Positioned.fromRect(
+      rect: r.shift(Offset(0, -lift)),
+      child: IgnorePointer(
+        child: Opacity(
+          opacity: o.clamp(0.0, 1.0),
+          child: Container(
+            decoration: BoxDecoration(color: hop.bg, borderRadius: BorderRadius.circular(r.width * .32)),
+            alignment: Alignment.center,
+            child: FittedBox(
+              child: Padding(
+                padding: const EdgeInsets.all(6),
+                child: Text(
+                  hop.han,
+                  textScaler: TextScaler.noScaling,
+                  locale: const Locale('zh', 'CN'),
+                  style: F.s(16, family: F.hz, w: FontWeight.w700, c: hop.ink, h: 1),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
