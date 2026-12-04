@@ -195,7 +195,11 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
     sink the same way (`ZoomSwap`). Quiet background: the sky stirs only on Home (`PaintedSky(live:)`, still
     elsewhere), qi only on Home and in a tribulation (its slot stays in the shell's Stack: a missing child shifted the
     stage and rebuilt it), the orb holds while pages move. `preview_film_test` (PREVIEW=1 → `test/preview/`, joined
-    into a video with ffmpeg) films it for Josh before a build.
+    into a video with ffmpeg) films it for Josh before a build. Polish (8/10 → 10): rise 32 dp with the fade along
+    70 % of the move (`Spr.rise` .36/1, `sink` .26/1, `tab` .3/1), the seal 34→30 dp with a lifting shadow on a 36 dp
+    arc, tabs fade old-first (no double image, no bare painting), a closing page's screen has its painting in place
+    at once (`sky.m.jump` when leaving a page; the ink wash only between tabs). The frame meter is on by default in
+    release builds (`FrameMeter.defaultOn` = `kReleaseMode`; 5 taps turn it off): turn that off before Play.
 - **Glass** (Josh: Samsung Galaxy "Fluid AI" glass + Apple Liquid Glass; the earlier flat cards looked cheap):
   `paintGlass()` in `glass.dart` is the one material — milky fill (`Pal.glassA/B`, `innerA/B`), light from the top left
   (`sheen`), a white glow inside the edge (top-weighted on dark), a rim bright along the top with a glint at the

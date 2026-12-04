@@ -5,6 +5,7 @@
 library;
 
 
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
@@ -18,8 +19,13 @@ class FrameMeter {
   static final _frames = <FrameTiming>[];
   static bool _hooked = false;
 
+  /// v14 · tinta (Josh: measure on the phone): on by default in the measuring alphas, off once he taps it off
+  /// (note['fm'] = 0). Turn the default off before a Play release.
+  static bool get defaultOn => kReleaseMode;
+
   static void boot() {
-    on.value = app.note['fm'] == 1;
+    final n = app.note['fm'];
+    on.value = n == 1 || (n == null && defaultOn);
     if (on.value) _hook();
   }
 

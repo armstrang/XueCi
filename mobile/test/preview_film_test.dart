@@ -45,11 +45,10 @@ void main() {
       app.go(s);
       await film(16);
     }
-    // the BCT world: a tile opens its practice in place
-    app.setStudy('bct');
+    // the BCT world, through the mist wall as a finger does it: a tile opens its practice in place
     await t.runAsync(() => app.ensureBct());
-    await t.pump(const Duration(seconds: 3));
-    await film(10);
+    await t.tap(find.text('BCT').first);
+    await film(40);
     await t.tap(find.text(app.t.card).first);
     await film(20);
     await t.pumpWidget(const SizedBox());
