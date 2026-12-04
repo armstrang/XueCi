@@ -197,7 +197,7 @@ class HeadPill extends StatelessWidget {
 /// the back arrow of a focused screen (a running HSK simulation warns first)
 void backFrom(BuildContext context) {
   if (app.backHook != null && app.backHook!()) return;
-  app.go(app.screen == 'stats' ? app.prevScreen : 'home');
+  app.go(app.backTarget());
 }
 
 class CapBtn extends StatelessWidget {

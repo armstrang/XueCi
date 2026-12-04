@@ -107,6 +107,7 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
   }
 
   void _settle() {
+    blurLive.value = true;
     if (!mounted) return;
     setState(() {
       _kind = _Kind.none;
@@ -170,6 +171,7 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
     }
     _edging = false;
     _edgeV = 0;
+    blurLive.value = _kind == _Kind.none;
     setState(() {});
   }
 
@@ -293,7 +295,7 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
       springTo(_t, 1, Spr.bounce);
       return;
     }
-    app.go(app.screen == 'stats' ? app.prevScreen : 'home');
+    app.go(app.backTarget());
   }
 
   // ---------------------------------------------------------------- drawing
@@ -310,6 +312,14 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    // blur rests while a swipe or the edge moves pages too
+    final moving = _kind != _Kind.none || _nb != null || _edging;
+    if (blurLive.value == moving) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final m = _kind != _Kind.none || _nb != null || _edging;
+        if (mounted && blurLive.value == m) blurLive.value = !m;
+      });
+    }
     final size = MediaQuery.sizeOf(context);
     final th = Th.themeOf(context);
     final cur = _page(_cur);
@@ -347,7 +357,7 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
       // the page grows out of its button (or shrinks back into it, or is held by its edge)
       final under = _kind == _Kind.unzoom
           ? _cur
-          : (_edging ? (app.screen == 'stats' ? app.prevScreen : 'home') : _prev!);
+          : (_edging ? app.backTarget() : _prev!);
       final page = _kind == _Kind.unzoom ? _prev! : _cur;
       final o =
           _origin ??

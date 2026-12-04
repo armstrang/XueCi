@@ -139,7 +139,7 @@ class TalkDialog {
   }
 
   static final _practicePolite = RegExp(r'没有问题|没问题|没关系|不用谢|不好意思|不客气');
-  static final _practiceNeg = RegExp(r'不能|没法|不会|不行|不打算|不接受|不同意|没有|无货|还没|尚未|只能考虑|待确认');
+  static final _practiceNeg = RegExp(r'不能|没法|不会|不行|不打算|不接受|不同意|没有|无货|还没|尚未|只能考虑|待确认|不了|做不到|办不到');
   static final _practiceModelSpace = RegExp(r'([A-Za-zａ-ｚＡ-Ｚ])\s+型');
   static final _practiceColloquial = RegExp(r'(块钱|块)(?=[，。！？,!?]|$|的|每|一)');
   static final _practiceZheDot = RegExp(r'([零一二三四五六七八九])点([一二三四五六七八九])折');
@@ -204,6 +204,18 @@ class TalkDialog {
     if (firm.length >= 2) {
       final joined = firm.join('，');
       if (goal.action.hasMatch(joined) && goal.detail.hasMatch(joined)) return true;
+    }
+    return false;
+  }
+
+  /// the task's detail (the number, the model, the amount) in a firm clause that is not a question and not refused
+  bool practiceDetailFirm(String text) {
+    final goal = sc.practice!;
+    final norm = _normalizePractice(text);
+    for (final c in commitmentClauses(norm, firmOnly: true)) {
+      if (c.q || c.cond || quotedCommitment(c.text)) continue;
+      if (_practiceNeg.hasMatch(c.text.replaceAll(_practicePolite, ''))) continue;
+      if (goal.detail.hasMatch(c.text)) return true;
     }
     return false;
   }
@@ -348,6 +360,8 @@ class TalkDialog {
     final goal = sc.practice;
     if (goal != null) {
       if (practiceAccepted(text)) return _practicePoliteCue.hasMatch(text) ? 10 : 8;
+      // the task's detail said firmly in other words: close, and said so
+      if (practiceDetailFirm(text)) return 6;
       return goal.action.hasMatch(_normalizePractice(text)) ? 4 : (forwardOnly ? 0 : 1);
     }
     final frames = contextualFrames(text, recognized);
@@ -409,7 +423,8 @@ class TalkDialog {
               : !forwardOnly
                   ? goal.prompt
                   : st.turns == 1
-                      ? const Line('请说明你们具体能怎么安排。', 'Tolong jelaskan tindakan yang bisa kamu ambil.')
+                      // off the task: the client asks the same thing again, so the talk stays on it (no hint given)
+                      ? Line('我再问一次：${goal.prompt.zh}', goal.prompt.id)
                       : const Line('有哪些细节是现在就能确认的？', 'Detail apa yang bisa kamu konfirmasi sekarang?');
       final line = identical(rawLine, goal.prompt) ? rawLine : _formatLine(rawLine);
       turns.add(Turn(text, frames, line, passed ? 'settled' : 'open', st.mood));

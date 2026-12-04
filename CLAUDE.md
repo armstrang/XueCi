@@ -160,6 +160,15 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
     nothing new stored). `TrendChart` (draws itself, finger reads a point, pass label on the far side of the last
     point), `Count`/`RollNum` count numbers up. Tests: `progress_test`, `v14_test` hub/round/bct progress/list
     unit shots.
+  - **v14 · cepat** (Dec 2026, Josh on alpha-56: "back to Home lags", "BCT tiles have no motion", "back from inside
+    BCT A/B lands on Home", "a native's creative right answer scores low"): back returns to the screen a page was
+    opened from (`App.cameFrom`, `backTarget()`, cleared on tab roots; used by the back button, the arrow and the edge
+    swipe); BCT study modes (words/cards/quiz) grow out of the tapped tile (`ZoomSwap` in motion.dart); while the
+    stage moves pages `blurLive` turns backdrop blur off (frosted fill stays) and the qi clock, sky and ink wash hold
+    still, so only the moving page is drawn (`perf_nav_probe_test`, PERF=1). Bicara BCT practice: each task's action
+    words gain their other business ways of saying it (`widenAction`, `_sameAction` in practice.dart); the task's
+    detail said firmly in other words scores 6 (`practiceDetailFirm`); refusals (不了/做不到) never pass; off the task
+    the client asks the same question again (B keeps no hints). `talk_creative_test`, `nav_back_test`.
 - **Glass** (Josh: Samsung Galaxy "Fluid AI" glass + Apple Liquid Glass; the earlier flat cards looked cheap):
   `paintGlass()` in `glass.dart` is the one material — milky fill (`Pal.glassA/B`, `innerA/B`), light from the top left
   (`sheen`), a white glow inside the edge (top-weighted on dark), a rim bright along the top with a glint at the

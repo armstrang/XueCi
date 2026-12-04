@@ -967,6 +967,19 @@ class App extends ChangeNotifier {
     changed();
   }
 
+  static const _roots = {'home', 'hskk', 'talk', 'exam', 'stats', 'soul', 'bctstats'};
+
+  /// the screen each open screen was reached from (cleared on a tab root)
+  final cameFrom = <String, String>{};
+
+  /// v14 · cepat (Josh: "back from inside BCT A/B lands on Home"): back returns where the screen was opened from
+  String backTarget() {
+    if (screen == 'stats') return prevScreen;
+    final f = cameFrom[screen];
+    if (f != null && f != screen && f != 'stats') return f;
+    return 'home';
+  }
+
   void go(String s) {
     if (s == 'hskk' && bctMode) s = 'home';
     if (s == 'stats') {
@@ -989,6 +1002,14 @@ class App extends ChangeNotifier {
     if (s != 'dailytalk') dailyTalkActive = false;
     runner.reset();
     menuOpen = false;
+    // where back leads: a screen opened from another (not a tab root) returns to it
+    if (s != screen) {
+      if (_roots.contains(s)) {
+        cameFrom.clear();
+      } else {
+        cameFrom[s] = screen;
+      }
+    }
     screen = s;
     scrollTop++;
     notifyListeners();

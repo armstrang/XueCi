@@ -19,6 +19,7 @@ import 'bct_words.dart';
 import 'focus.dart';
 import 'glass.dart';
 import 'kit.dart';
+import 'motion.dart' show ZoomSwap;
 import 'home14.dart' show HomeTop14;
 import 'icons.dart';
 import 'run_view.dart' show CardFlip, CardSwipe, OptBtn, qtIcon;
@@ -547,7 +548,10 @@ class _BctStudyState extends State<BctStudyScreen> {
       });
     }
     if (mode == 'words') {
-      return BctWordsPage(app.bctBook, onBack: _back);
+      return ZoomSwap(
+        name: 'words',
+        child: BctWordsPage(app.bctBook, onBack: _back),
+      );
     }
     final bottom = MediaQuery.paddingOf(context).bottom + 98;
     Widget body = switch (mode) {
@@ -556,65 +560,55 @@ class _BctStudyState extends State<BctStudyScreen> {
       'done' => _done(th),
       _ => _home(th),
     };
-    return SingleChildScrollView(
-      controller: _scroll,
-      padding: EdgeInsets.fromLTRB(
-        16,
-        MediaQuery.paddingOf(context).top + 10,
-        16,
-        bottom,
-      ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 640),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (mode == 'home') ...[
-                const HomeTop14(short: false),
-                const SizedBox(height: 22),
-                // v14: the rank tower stands where the orb stands in the HSK world
-                const Rise(1, child: BctTowerMark()),
-                const SizedBox(height: 4),
-              ] else
-                Capsule(
-                  title: mode == 'cards'
-                      ? t.card
-                      : t.bsBook(app.bctBook.toUpperCase()),
-                  lead: [
-                    if (mode == 'quiz') _quizPicker(th),
-                    if (mode == 'cards')
-                      Glass(
-                        radius: 999,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 9,
+    return ZoomSwap(
+      name: mode == 'home' ? 'home' : 'run',
+      child: SingleChildScrollView(
+        controller: _scroll,
+        padding: EdgeInsets.fromLTRB(16, MediaQuery.paddingOf(context).top + 10, 16, bottom),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 640),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (mode == 'home') ...[
+                  const HomeTop14(short: false),
+                  const SizedBox(height: 22),
+                  // v14: the rank tower stands where the orb stands in the HSK world
+                  const Rise(1, child: BctTowerMark()),
+                  const SizedBox(height: 4),
+                ] else
+                  Capsule(
+                    title: mode == 'cards' ? t.card : t.bsBook(app.bctBook.toUpperCase()),
+                    lead: [
+                      if (mode == 'quiz') _quizPicker(th),
+                      if (mode == 'cards')
+                        Glass(
+                          radius: 999,
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                          child: Text(
+                            t.bsBook(app.bctBook.toUpperCase()),
+                            style: F.s(15, w: FontWeight.w800, c: th.acc),
+                          ),
                         ),
-                        child: Text(
-                          t.bsBook(app.bctBook.toUpperCase()),
-                          style: F.s(15, w: FontWeight.w800, c: th.acc),
-                        ),
-                      ),
-                  ],
-                  onBack: () {
-                    _listenAuto?.cancel();
-                    setState(() => mode = 'home');
-                  },
-                ),
-              const SizedBox(height: 14),
-              if (mode == 'home')
-                body
-              else
-                AnimatedSwitcher(
-                  duration: motion(context, 200),
-                  reverseDuration: Duration.zero,
-                  layoutBuilder: (cur, prev) => cur ?? const SizedBox.shrink(),
-                  child: KeyedSubtree(
-                    key: ValueKey('$mode:$i:${qs.length}:${deck.length}'),
-                    child: body,
+                    ],
+                    onBack: () {
+                      _listenAuto?.cancel();
+                      setState(() => mode = 'home');
+                    },
                   ),
-                ),
-            ],
+                const SizedBox(height: 14),
+                if (mode == 'home')
+                  body
+                else
+                  AnimatedSwitcher(
+                    duration: motion(context, 200),
+                    reverseDuration: Duration.zero,
+                    layoutBuilder: (cur, prev) => cur ?? const SizedBox.shrink(),
+                    child: KeyedSubtree(key: ValueKey('$mode:$i:${qs.length}:${deck.length}'), child: body),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

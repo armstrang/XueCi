@@ -363,7 +363,7 @@ void back(BuildContext context) {
     SystemNavigator.pop();
     return;
   }
-  app.go(app.screen == 'stats' ? app.prevScreen : 'home');
+  app.go(app.backTarget());
 }
 
 /// the tab bar (v14, prototype): a frosted pill with Study, HSKK (Bicara in the BCT world) and Tests, each a hanzi and
