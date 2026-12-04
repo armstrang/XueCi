@@ -45,9 +45,9 @@ class Spr {
   static const close = Spr(.3, 1);
 
   /// v14 · tinta: a page rising like paper (280 ms, no bounce), sinking away (200 ms), tab screens cross-fading
-  static const rise = Spr(.3, 1);
-  static const sink = Spr(.22, 1);
-  static const tab = Spr(.26, 1);
+  static const rise = Spr(.36, 1);
+  static const sink = Spr(.26, 1);
+  static const tab = Spr(.3, 1);
 
   /// a calm, critically damped move
   static const soft = Spr(.5, 1);

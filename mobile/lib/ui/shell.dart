@@ -240,11 +240,15 @@ class _ShellState extends State<Shell> {
     final s = app.screen;
     final calm = calmOf(context);
     if (s != _shown) {
-      // ink washes across as the new screen comes in (not on the first one, not between questions)
-      if (_shown != null && !_splash) qiSweep(th.p.dark ? Colors.white : const Color(0xff1b1d27));
+      // v14 · tinta: a page closing lies over the screen it returns to with its own painting, so that screen's
+      // painting is already in place under it (Josh: Home must not "catch up" after the page has gone); the ink wash
+      // is kept for tab changes only (a page brings its own motion)
+      final closing = _shown != null && rootIndex(_shown!) < 0;
+      final tabMove = _shown != null && rootIndex(_shown!) >= 0 && rootIndex(s) >= 0;
+      if (tabMove && !_splash) qiSweep(th.p.dark ? Colors.white : const Color(0xff1b1d27));
       // the painting stands tall on Home and low elsewhere
       final mode = SkyCtl.modeOf(s);
-      if (_shown == null) {
+      if (_shown == null || closing) {
         sky.m.jump(mode);
       } else if (sky.m.target != mode) {
         sky.m.to(mode, Spr.glide, calm: calm);

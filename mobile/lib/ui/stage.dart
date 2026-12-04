@@ -382,11 +382,12 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
             children: [
               if (t < .99)
                 Opacity(
-                  opacity: 1 - ss(0, .6, t),
+                  // the old one is mostly gone before the new one is strong (no double image), and the painting never shows bare
+                  opacity: 1 - ss(0, .5, t),
                   child: Transform.translate(offset: Offset(-_dir * 16 * t, 0), child: prev),
                 ),
               Opacity(
-                opacity: ss(.15, .85, t),
+                opacity: ss(.15, .75, t),
                 child: Transform.translate(offset: Offset(_dir * 16 * (1 - t), 0), child: cur),
               ),
             ],
@@ -417,8 +418,9 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
         builder: (c, child) {
           final k = _t.value.clamp(0.0, 1.0);
           final x = side ? (1 - k) * size.width : 0.0;
-          final y = side ? 0.0 : (1 - k) * (sinking ? 18 : 24);
-          final o = side ? 1.0 : (sinking ? ss(0, .55, k) : ss(0, .5, k));
+          final y = side ? 0.0 : (1 - k) * (sinking ? 20 : 32);
+          // the fade runs with the move (rising: over 70 % of it), so the page is seen rising, not just there
+          final o = side ? 1.0 : (sinking ? ss(.04, .8, k) : ss(0, .7, k));
           return Stack(
             children: [
               Transform.scale(scale: lerpD(1, .97, k), child: _page(under)),
@@ -428,9 +430,13 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
                   child: const SizedBox.expand(),
                 ),
               ),
-              Opacity(
-                opacity: o,
-                child: Transform.translate(offset: Offset(x, y), child: child),
+              // a sinking page is only a picture: touches go to the screen under it
+              IgnorePointer(
+                ignoring: sinking,
+                child: Opacity(
+                  opacity: o,
+                  child: Transform.translate(offset: Offset(x, y), child: child),
+                ),
               ),
               if (hop != null && !side) _Hop(hop: hop, k: k, top: MediaQuery.paddingOf(c).top, sinking: sinking),
             ],
@@ -486,21 +492,33 @@ class _Hop extends StatelessWidget {
   Widget build(BuildContext context) {
     // where it lands: on the page's back button (the way back), else where that button usually stands
     final b = SealHop.target ?? Rect.fromLTWH(16, top + 8, 44, 44);
-    final to = Rect.fromCenter(center: b.center, width: 34, height: 34);
+    final to = Rect.fromCenter(center: b.center, width: 30, height: 30);
     final f = Curves.easeInOutCubic.transform(k);
     final r = Rect.lerp(hop.from, to, f)!;
-    // rising: seen from the tile, gone into the title near the end; sinking: seen at once, gone as it lands
-    final o = sinking ? ss(0, .12, k) * (1 - ss(.85, 1, k)) : 1 - ss(.72, .95, k);
+    // rising: seen from the tile, soaked into the back button as it lands; sinking: lifts off the button and is gone
+    // as it settles into its tile
+    final o = sinking ? ss(0, .1, k) * (1 - ss(.9, 1, k)) : 1 - ss(.82, .98, k);
     if (o <= .01) return const SizedBox.shrink();
     // a gentle arc: up and over, never a straight slide
-    final lift = math.sin(math.pi * f) * 22;
+    final lift = math.sin(math.pi * f) * 36;
     return Positioned.fromRect(
       rect: r.shift(Offset(0, -lift)),
       child: IgnorePointer(
         child: Opacity(
           opacity: o.clamp(0.0, 1.0),
           child: Container(
-            decoration: BoxDecoration(color: hop.bg, borderRadius: BorderRadius.circular(r.width * .32)),
+            decoration: BoxDecoration(
+              color: hop.bg,
+              borderRadius: BorderRadius.circular(r.width * .32),
+              // lifted off the page while it flies
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0x33000000),
+                  blurRadius: 4 + 10 * math.sin(math.pi * f),
+                  offset: Offset(0, 2 + 6 * math.sin(math.pi * f)),
+                ),
+              ],
+            ),
             alignment: Alignment.center,
             child: FittedBox(
               child: Padding(

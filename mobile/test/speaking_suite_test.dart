@@ -201,6 +201,7 @@ void main() {
       // 5. Soul Sea contains segmented "Soul Sea" | "Statistics" tab with Advanced Analytics.
       app.go('soul');
       await t.pump(const Duration(milliseconds: 500));
+      await t.pump(const Duration(milliseconds: 500));
       expect(app.soulTab, 0);
       expect(find.text('Soul Sea'), findsWidgets);
       // v14 · 100 %: the full statistics open from the journey card under the dial
