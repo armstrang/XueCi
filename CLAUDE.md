@@ -169,6 +169,12 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
     words gain their other business ways of saying it (`widenAction`, `_sameAction` in practice.dart); the task's
     detail said firmly in other words scores 6 (`practiceDetailFirm`); refusals (不了/做不到) never pass; off the task
     the client asks the same question again (B keeps no hints). `talk_creative_test`, `nav_back_test`.
+    Round 2 (Josh's screen recording of alpha-57): the real "lag" was Home drawn as nothing while a page closed (the
+    stage's moving stacks gave pages loose constraints, Home14 shrank to 0×0): every stage page is now
+    `SizedBox.expand`; a closing page is drawn from a picture of its last look (`_takeShot`, `toImageSync`), since
+    leaving a run clears it at once; `backHook` is taken in `build` only by the open screen (`app.screen` check), so
+    a page built during a move no longer steals the back button (Bicara BCT A/B → Home). `page_motion_test`
+    (FILM=1 → `test/film/`, not committed).
 - **Glass** (Josh: Samsung Galaxy "Fluid AI" glass + Apple Liquid Glass; the earlier flat cards looked cheap):
   `paintGlass()` in `glass.dart` is the one material — milky fill (`Pal.glassA/B`, `innerA/B`), light from the top left
   (`sheen`), a white glow inside the edge (top-weighted on dark), a rim bright along the top with a glint at the

@@ -510,7 +510,9 @@ class _BctStudyState extends State<BctStudyScreen> {
   Widget build(BuildContext context) {
     final th = Th.of(context);
     final t = app.t;
-    app.backHook = _back;
+    // only while it is the open screen: a build during a page move must not take the back button from the page that
+    // is opening (Josh: back from Bicara BCT A/B landed on Home)
+    if (app.screen == 'home') app.backHook = _back;
     // 商海 asked to practise one building: cards on its words
     final topic = app.bctPendingTopic;
     if (topic != null) {

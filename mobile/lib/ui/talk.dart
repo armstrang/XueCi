@@ -432,6 +432,7 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    if (app.screen == 'talk') app.backHook = _back;
     final th = Th.of(context);
     final p = th.p;
     final t = app.t;

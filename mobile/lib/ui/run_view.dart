@@ -170,7 +170,7 @@ class _RunScreenState extends State<RunScreen> {
 
   @override
   Widget build(BuildContext context) {
-    app.backHook = _back;
+    if (app.screen == widget.mode) app.backHook = _back;
     if (widget.mode == 'quiz' && app.mockMode && app.mockPick.isNotEmpty) return const _MockPick();
     final R = app.runner;
     final r = R.ensure(widget.mode);
