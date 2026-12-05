@@ -573,3 +573,394 @@ opt: A=就/B=再/C=也/D=最/E=都/F=没
 - 你{叫|jiào}什么名字？ | Siapa namamu? | What's your name?
 - 我想{买|mǎi}一本书。 | Aku mau membeli sebuah buku. | I'd like to buy a book.
 - 他{会|huì}说汉语。 | Dia bisa bahasa Mandarin. | He can speak Chinese.
+
+# Paper D
+
+## pq d1
+say: 弟弟在房间里睡觉。
+img: A=person-in-bed B=man-running C=man-swimming
+ans: A
+tr: Adik laki-laki sedang tidur di kamar. | My younger brother is asleep in his room.
+
+## pq d2
+say: 我们坐火车去上海。
+img: A=airplane B=high-speed-train C=taxi
+ans: B
+tr: Kami naik kereta ke Shanghai. | We're taking the train to Shanghai.
+
+## pq d3
+say: 她每天早上喝一杯牛奶。
+img: A=hot-beverage B=cup-with-straw C=glass-of-milk
+ans: C
+tr: Tiap pagi dia minum segelas susu. | She drinks a glass of milk every morning.
+
+## pq d4
+say: 外面在下雨。
+img: A=umbrella-with-rain-drops B=sun C=cloud-with-snow
+ans: A
+tr: Di luar sedang hujan. | It's raining outside.
+
+## pq d5
+say: 他们在踢足球。
+img: A=basketball B=soccer-ball C=ping-pong
+ans: B
+tr: Mereka sedang main sepak bola. | They're playing football.
+
+## pic d1
+img: A=birthday-cake B=bus C=books D=hospital E=coat F=ticket
+- 女：今天是我的生日。/男：生日快乐！这是给你的。 = A | Hari ini ulang tahunku. — Selamat ulang tahun! Ini untukmu. | It's my birthday today. — Happy birthday! This is for you.
+- 男：你每天怎么去学校？/女：坐公交车，二十分钟就到了。 = B | Kamu ke sekolah naik apa? — Naik bus, dua puluh menit sampai. | How do you get to school? — By bus, twenty minutes.
+- 女：你看见我的书了吗？/男：在桌子上。 = C | Kamu lihat bukuku? — Di atas meja. | Have you seen my book? — On the table.
+- 男：你怎么了？/女：我生病了，下午要去医院。 = D | Kamu kenapa? — Aku sakit, sore mau ke rumah sakit. | What's the matter? — I'm ill; I'm going to the hospital this afternoon.
+- 女：外面很冷，你多穿件衣服。/男：好的，我穿这件。 = E | Di luar dingin, pakai baju lebih. — Baik, aku pakai ini. | It's cold outside; put something warmer on. — OK, I'll wear this.
+
+## pic d2
+img: A=cat B=red-apple C=open-book D=mobile-phone E=airplane F=bed
+- 男：你的手机是新的吗？/女：是，昨天买的。 = D | Ponselmu baru? — Iya, kemarin beli. | Is your phone new? — Yes, I bought it yesterday.
+- 女：你几点的飞机？/男：晚上八点的。 = E | Pesawatmu jam berapa? — Jam delapan malam. | What time is your flight? — Eight in the evening.
+- 男：这只小猫是你的吗？/女：不是，是我朋友的。 = A | Kucing kecil ini punyamu? — Bukan, punya temanku. | Is this kitten yours? — No, my friend's.
+- 女：这些苹果怎么卖？/男：一块钱一个。 = B | Apel ini dijual berapa? — Satu yuan sebuah. | How much are these apples? — One yuan each.
+- 男：你在看什么？/女：一本中国书。 = C | Kamu baca apa? — Buku Tiongkok. | What are you reading? — A Chinese book.
+
+## dq d1
+say: 女：你什么时候去北京？/男：下个星期一，我要去那儿工作三天。/问：男的去北京做什么？
+opt: 旅游/工作/看朋友
+ans: B
+tr: Kapan kamu ke Beijing? — Senin depan, aku kerja di sana tiga hari. Si laki-laki ke Beijing untuk apa? | When are you going to Beijing? — Next Monday; I'm working there for three days. Why is the man going to Beijing?
+
+## dq d2
+say: 男：你的汉语说得真好！/女：谢谢，我学了两年了。/问：女的学汉语多长时间了？
+opt: 一年/两年/三年
+ans: B
+tr: Bahasa Mandarinmu bagus sekali! — Terima kasih, aku sudah belajar dua tahun. Berapa lama si perempuan belajar Mandarin? | Your Chinese is really good! — Thanks, I've been learning for two years. How long has the woman been learning?
+
+## dq d3
+say: 女：这件衣服太大了，有小一点儿的吗？/男：有，您等一下。/问：女的觉得衣服怎么样？
+opt: 太大了/太小了/太贵了
+ans: A
+tr: Baju ini terlalu besar, ada yang lebih kecil? — Ada, tunggu sebentar. Menurut si perempuan bajunya bagaimana? | This is too big; is there a smaller one? — Yes, just a moment. What does the woman think of it?
+
+## dq d4
+say: 男：你妹妹今年多大了？/女：十五岁，比我小五岁。/问：女的今年多大？
+opt: 十岁/十五岁/二十岁
+ans: C
+tr: Adikmu umur berapa? — Lima belas, lima tahun lebih muda dariku. Umur si perempuan berapa? | How old is your sister? — Fifteen, five years younger than me. How old is the woman?
+
+## dq d5
+say: 女：我们晚上去看电影吧。/男：今天不能去，我要准备明天的考试。/问：男的晚上要做什么？
+opt: 看电影/准备考试/去上班
+ans: B
+tr: Malam ini nonton film yuk. — Hari ini tidak bisa, aku harus siap-siap ujian besok. Malam ini si laki-laki mau apa? | Let's see a film tonight. — Not today; I have to prepare for tomorrow's exam. What will the man do tonight?
+
+## dq d6
+say: 男：请问，火车站在哪儿？/女：往前走，十分钟就到了。/问：男的想去哪儿？
+opt: 机场/火车站/医院
+ans: B
+tr: Permisi, stasiun kereta di mana? — Jalan ke depan, sepuluh menit sampai. Si laki-laki mau ke mana? | Excuse me, where's the station? — Go straight on; it's ten minutes. Where does the man want to go?
+
+## dq d7
+say: 女：你今天怎么来得这么早？/男：路上车不多，我七点就到了。/问：男的几点到的？
+opt: 六点/七点/八点
+ans: B
+tr: Kenapa hari ini datang sepagi ini? — Jalanan sepi, jam tujuh aku sudah sampai. Jam berapa si laki-laki tiba? | Why are you so early today? — Not much traffic; I was here by seven. What time did the man arrive?
+
+## dq d8
+say: 男：你喜欢什么颜色？/女：我喜欢白色，我的衣服大部分都是白色的。/问：女的喜欢什么颜色？
+opt: 红色/白色/黑色
+ans: B
+allow: 大部分
+tr: Kamu suka warna apa? — Aku suka putih, kebanyakan bajuku putih. Si perempuan suka warna apa? | What colour do you like? — White; most of my clothes are white. What colour does the woman like?
+
+## dq d9
+say: 女：你的电脑怎么了？/男：开不了机了，我明天拿去看看。/问：男的电脑怎么了？
+opt: 很新/开不了机/送人了
+ans: B
+allow: 开机
+tr: Komputermu kenapa? — Tidak bisa menyala, besok kubawa untuk diperiksa. Komputer si laki-laki kenapa? | What's wrong with your computer? — It won't turn on; I'll take it in tomorrow. What's wrong with the man's computer?
+
+## dq d10
+say: 男：这个星期六你有时间吗？/女：上午要上课，下午有时间。/问：女的什么时候有时间？
+opt: 上午/下午/晚上
+ans: B
+tr: Sabtu ini kamu ada waktu? — Pagi ada kelas, sore ada waktu. Kapan si perempuan ada waktu? | Are you free this Saturday? — I have class in the morning, but the afternoon's free. When is the woman free?
+
+## picr d1
+img: A=birthday-cake B=person-in-bed C=man-swimming D=hot-beverage E=shopping-cart F=bus
+- 今天是妈妈的生日，我们一起吃饭。 = A | Hari ini ulang tahun ibu, kami makan bersama. | It's mum's birthday; we're eating together.
+- 他病了，在床上休息。 = B | Dia sakit, beristirahat di tempat tidur. | He's ill and resting in bed.
+- 我哥哥很喜欢游泳。 = C | Kakakku sangat suka berenang. | My brother loves swimming.
+- 天冷了，喝杯热茶吧。 = D | Udara dingin, minumlah teh panas. | It's getting cold; have a hot cup of tea.
+- 我们在等公交车。 = F | Kami sedang menunggu bus. | We're waiting for the bus.
+
+## gap d1
+opt: A=从/B=得/C=件/D=开始/E=因为/F=已经
+- 他跑（ ）很快。 = B | Dia lari cepat sekali. | He runs very fast.
+- 我（ ）吃过饭了。 = F | Aku sudah makan. | I've already eaten.
+- （ ）下雨，我们没出去玩儿。 = E | Karena hujan, kami tidak keluar bermain. | Because it rained, we didn't go out.
+- 这（ ）衣服是我妈妈买的。 = C | Baju ini dibelikan ibuku. | My mum bought this.
+- 我（ ）明天开始学开车。 = A | Mulai besok aku belajar menyetir. | I'm starting driving lessons from tomorrow.
+
+## pair d1
+opt: A=没关系。/B=我坐出租车来的。/C=他去医院了。/D=好啊，我也想去。/E=三十五块。/F=我在学校门口等你。
+- 对不起，我来晚了。 = A | Maaf, aku terlambat. | Sorry I'm late.
+- 你是怎么来的？ = B | Kamu datang naik apa? | How did you get here?
+- 王老师今天怎么没来？ = C | Kenapa hari ini Guru Wang tidak datang? | Why isn't Teacher Wang here today?
+- 下午我们出去走走吧。 = D | Sore ini kita jalan-jalan keluar yuk. | Let's go out for a walk this afternoon.
+- 这些东西多少钱？ = E | Semua barang ini berapa? | How much is all this?
+
+## pair d2
+opt: A=是我女朋友送的。/B=谢谢，我自己能拿。/C=她在那儿工作十年了。/D=不太远，走路十分钟。/E=我觉得很好看。/F=那我们明天见。
+- 你的手表真漂亮！ = A | Jam tanganmu cantik sekali! | What a lovely watch!
+- 我帮你拿吧。 = B | Biar kubantu bawakan. | Let me carry that for you.
+- 你家离这儿远吗？ = D | Rumahmu jauh dari sini? | Is your home far from here?
+- 你觉得这件衣服怎么样？ = E | Menurutmu baju ini bagaimana? | What do you think of this?
+- 今天太晚了，我要回家了。 = F | Sudah terlalu malam, aku mau pulang. | It's too late today; I'm going home.
+
+## rq d1
+text: 昨天晚上我看了一个电影，电影很长，三个小时，看完已经十二点了。
+ask: ★电影几点看完的？
+opt: 九点/十点/十二点
+ans: C
+tr: Tadi malam aku nonton film, panjang sekali, tiga jam; selesai sudah jam dua belas. | Last night I watched a three-hour film; it was midnight when it finished.
+
+## rq d2
+text: 我的房间不大，但是我很喜欢。房间里有床、桌子和椅子，还有很多书。
+ask: ★说话人的房间：
+opt: 很大/有很多书/没有桌子
+ans: B
+tr: Kamarku tidak besar, tapi aku suka. Ada tempat tidur, meja, kursi dan banyak buku. | My room isn't big, but I like it: a bed, a table, chairs and lots of books.
+
+## rq d3
+text: 小李今天没来上课，因为他生病了。老师让我们下课后给他打个电话。
+ask: ★小李为什么没来上课？
+opt: 他生病了/他去旅游了/他在睡觉
+ans: A
+tr: Xiao Li hari ini tidak masuk karena sakit. Guru menyuruh kami meneleponnya setelah pelajaran. | Xiao Li missed class today because he's ill. The teacher asked us to call him after class.
+
+## rq d4
+text: 我们家旁边有一个大学，每天早上很多人在那儿跑步、跳舞。
+ask: ★早上很多人在那儿做什么？
+opt: 看书/跑步、跳舞/唱歌
+ans: B
+tr: Di sebelah rumah kami ada universitas; tiap pagi banyak orang lari dan menari di sana. | There's a university next to our home where lots of people run and dance every morning.
+
+## rq d5
+text: 这个饭馆的菜很好吃，也不贵，所以每天中午都有很多人在这儿吃饭。
+ask: ★这个饭馆为什么人很多？
+opt: 菜好吃，也不贵/离学校近/很漂亮
+ans: A
+tr: Masakan rumah makan ini enak dan tidak mahal, jadi tiap siang banyak orang makan di sini. | This restaurant's food is tasty and cheap, so it's busy every lunchtime.
+
+## gapw d1
+opt: A=过/B=着/C=在/D=得/E=了/F=吧
+- 我去（ ）中国。 = A | Aku pernah ke Tiongkok. | I've been to China.
+- 门开（ ），请进。 = B | Pintunya terbuka, silakan masuk. | The door's open; come in.
+- 我们一起去吧，好（ ）？ = F | Kita pergi bersama, ya? | Let's go together, OK?
+- 他（ ）看电视，别叫他。 = C | Dia sedang nonton TV, jangan panggil. | He's watching TV; don't call him.
+- 我买（ ）两本书。 = E | Aku membeli dua buku. | I bought two books.
+
+## py d1
+- 我{家|jiā}有四口人。 | Keluargaku empat orang. | There are four of us.
+- 今天{天|tiān}气很好。 | Cuaca hari ini bagus. | The weather's lovely today.
+- 我{爱|ài}吃水果。 | Aku suka makan buah. | I love fruit.
+- 请{坐|zuò}。 | Silakan duduk. | Please sit down.
+- 你{去|qù}哪儿？ | Kamu mau ke mana? | Where are you going?
+
+# Paper E
+
+## pq e1
+say: 妈妈在家做饭。
+img: A=woman-cook B=woman-teacher C=woman-running
+ans: A
+tr: Ibu sedang memasak di rumah. | Mum is cooking at home.
+
+## pq e2
+say: 我想买一件新衣服。
+img: A=t-shirt B=running-shoe C=womans-hat
+ans: A
+tr: Aku mau beli baju baru. | I want to buy some new clothes.
+
+## pq e3
+say: 他每天坐公交车去上班。
+img: A=bus B=automobile C=bicycle
+ans: A
+tr: Tiap hari dia naik bus ke kantor. | He takes the bus to work every day.
+
+## pq e4
+say: 我在听歌。
+img: A=headphone B=books C=television
+ans: A
+tr: Aku sedang mendengarkan lagu. | I'm listening to songs.
+
+## pq e5
+say: 他们在打篮球。
+img: A=basketball B=ping-pong C=tennis
+ans: A
+tr: Mereka sedang main basket. | They're playing basketball.
+
+## pic e1
+img: A=dog B=luggage C=man-teacher D=cat E=mobile-phone F=hot-beverage
+- 男：你明天去哪儿旅游？/女：去上海，东西都准备好了。 = B | Besok kamu wisata ke mana? — Ke Shanghai, barang sudah siap. | Where are you travelling tomorrow? — Shanghai; I'm all packed.
+- 女：你家的狗叫什么名字？/男：叫小黑。 = A | Anjingmu namanya siapa? — Xiao Hei. | What's your dog called? — Xiao Hei.
+- 男：那个人是谁？/女：是我们的汉语老师。 = C | Orang itu siapa? — Guru Mandarin kami. | Who's that? — Our Chinese teacher.
+- 女：现在几点了？/男：我看看手机，九点了。 = E | Sekarang jam berapa? — Kulihat ponselku, sudah jam sembilan. | What time is it? — Let me check my phone: it's nine.
+- 男：你要喝点儿什么？/女：来杯热茶吧。 = F | Mau minum apa? — Teh panas saja. | What would you like to drink? — A hot tea, please.
+allow: 小黑
+
+## pic e2
+img: A=hospital B=school C=shopping-bags D=airplane E=bread F=stadium
+- 女：你在哪儿工作？/男：我在医院工作，是医生。 = A | Kamu kerja di mana? — Di rumah sakit, aku dokter. | Where do you work? — At the hospital; I'm a doctor.
+- 男：你买了这么多东西！/女：今天商店的东西很便宜。 = C | Kamu beli banyak sekali! — Hari ini barang di toko murah. | You bought so much! — The shops were cheap today.
+- 女：我们几点到北京？/男：飞机十一点到。 = D | Kita sampai Beijing jam berapa? — Pesawat tiba jam sebelas. | What time do we reach Beijing? — The plane lands at eleven.
+- 男：早饭吃什么？/女：面包和鸡蛋。 = E | Sarapan apa? — Roti dan telur. | What's for breakfast? — Bread and eggs.
+- 女：你的孩子上几年级了？/男：三年级，学校就在我家旁边。 = B | Anakmu kelas berapa? — Kelas tiga, sekolahnya di sebelah rumah. | What year is your child in? — Third year; the school's next to our home.
+allow: 年级
+
+## dq e1
+say: 男：你昨天怎么没来上班？/女：我孩子病了，我在家照顾他。/问：女的昨天为什么没来上班？
+opt: 她病了/孩子病了/她去旅游了
+ans: B
+allow: 照顾
+tr: Kenapa kemarin tidak masuk kerja? — Anakku sakit, aku merawatnya di rumah. Kenapa si perempuan tidak masuk? | Why weren't you at work yesterday? — My child was ill; I looked after him. Why did the woman miss work?
+
+## dq e2
+say: 女：这本书你看完了吗？/男：还没有，还有二十页。/问：男的书看得怎么样了？
+opt: 看完了/还没看完/还没开始看
+ans: B
+allow: 页
+tr: Buku ini sudah selesai kamu baca? — Belum, masih dua puluh halaman. Bagaimana bacaan si laki-laki? | Have you finished this book? — Not yet, twenty pages left. How far is the man with the book?
+
+## dq e3
+say: 男：你们几点下课？/女：十一点半，下课后我们去吃饭吧。/问：女的几点下课？
+opt: 十点半/十一点/十一点半
+ans: C
+tr: Kalian selesai kelas jam berapa? — Setengah dua belas, habis itu ayo makan. Jam berapa si perempuan selesai kelas? | What time does your class end? — Half past eleven; let's eat after. When does the woman's class end?
+
+## dq e4
+say: 女：你哥哥是做什么的？/男：他在医院工作，是医生。/问：男的哥哥是做什么的？
+opt: 老师/医生/学生
+ans: B
+tr: Kakakmu bekerja sebagai apa? — Dia bekerja di rumah sakit, dokter. Kakak si laki-laki bekerja sebagai apa? | What does your brother do? — He works at a hospital; he's a doctor. What does the man's brother do?
+
+## dq e5
+say: 男：这些苹果多少钱？/女：十二块，很好吃的。/问：苹果多少钱？
+opt: 十块/十二块/二十块
+ans: B
+tr: Apel-apel ini berapa? — Dua belas yuan, enak sekali. Apelnya berapa? | How much are these apples? — Twelve yuan; they're delicious. How much are the apples?
+
+## dq e6
+say: 女：你喜欢下雪吗？/男：喜欢，下雪的时候我会出去玩儿。/问：男的下雪的时候做什么？
+opt: 在家睡觉/出去玩儿/去游泳
+ans: B
+tr: Kamu suka salju? — Suka, kalau turun salju aku keluar bermain. Apa yang dilakukan si laki-laki saat turun salju? | Do you like snow? — Yes; when it snows I go out and play. What does the man do when it snows?
+
+## dq e7
+say: 男：我们坐公交车去吧。/女：公交车太慢了，坐地铁吧，二十分钟就到。/问：女的想怎么去？
+opt: 坐公交车/坐地铁/走路
+ans: B
+tr: Kita naik bus saja. — Bus terlalu lambat, naik kereta bawah tanah saja, dua puluh menit sampai. Si perempuan mau pergi naik apa? | Let's take the bus. — It's too slow; let's take the metro — twenty minutes. How does the woman want to go?
+
+## dq e8
+say: 女：你在找什么？/男：我的钥匙，早上还在桌子上。/问：男的在找什么？
+opt: 手机/钥匙/钱包
+ans: B
+allow: 钥匙/钱包
+tr: Kamu cari apa? — Kunciku, pagi tadi masih di atas meja. Si laki-laki mencari apa? | What are you looking for? — My keys; they were on the table this morning. What is the man looking for?
+
+## dq e9
+say: 男：你妈妈身体怎么样？/女：她没事了，医生说下个星期就能出院了。/问：女的妈妈怎么样了？
+opt: 没事了/还在生病/已经回家了
+ans: A
+allow: 出院
+tr: Bagaimana kesehatan ibumu? — Jauh lebih baik, kata dokter minggu depan sudah bisa pulang dari rumah sakit. Bagaimana keadaan ibu si perempuan? | How's your mother? — Much better; the doctor says she can leave hospital next week. How is the woman's mother?
+
+## dq e10
+say: 女：明天的考试你准备好了吗？/男：快好了，我昨天晚上看书看到一点。/问：男的昨天晚上几点睡的？
+opt: 十一点/一点/十二点
+ans: B
+tr: Ujian besok sudah siap? — Hampir, tadi malam aku belajar sampai jam satu. Jam berapa si laki-laki tidur tadi malam? | Are you ready for tomorrow's exam? — Nearly; I studied until one last night. When did the man go to bed?
+
+## picr e1
+img: A=sleeping-face B=coat C=man-running D=books E=airplane F=crying-face
+- 这个孩子很不高兴。 = F | Anak ini sedang tidak senang. | This child is very unhappy.
+- 我很累，想早点儿睡觉。 = A | Aku capek sekali, mau tidur lebih awal. | I'm very tired; I want an early night.
+- 天太冷了，出门要多穿衣服。 = B | Dingin sekali, keluar harus pakai baju tebal. | It's so cold you need warm clothes to go out.
+- 我们下个月坐飞机去旅游。 = E | Bulan depan kami naik pesawat untuk wisata. | Next month we're flying off on holiday.
+- 他在学校看书。 = D | Dia membaca buku di sekolah. | He's reading at school.
+
+## gap e1
+opt: A=比/B=往/C=一下/D=可以/E=要/F=所以
+- 今天（ ）昨天冷。 = A | Hari ini lebih dingin dari kemarin. | Today's colder than yesterday.
+- 你（ ）前走就到了。 = B | Jalan lurus terus sampai. | Keep going straight and you're there.
+- 你等（ ），我就来。 = C | Tunggu sebentar, aku segera datang. | Wait a moment, I'm coming.
+- 我（ ）看一下你的书吗？ = D | Boleh kulihat bukumu sebentar? | May I have a look at your book?
+- 他病了，（ ）没来上课。 = F | Dia sakit, jadi tidak masuk. | He's ill, so he missed class.
+
+## pair e1
+opt: A=我是去年来的。/B=好，我们几点走？/C=不是，我是韩老师的学生。/D=有点儿累，想休息一下。/E=在二楼。/F=我不喜欢吃鱼。
+- 你是什么时候来中国的？ = A | Kapan kamu datang ke Tiongkok? | When did you come to China?
+- 明天我们一起去看电影吧。 = B | Besok kita nonton film bersama yuk. | Let's go to the cinema tomorrow.
+- 请问洗手间在哪儿？ = E | Permisi, toilet di mana? | Excuse me, where's the toilet?
+- 你怎么了？ = D | Kamu kenapa? | What's up?
+- 你多吃点儿鱼吧。 = F | Makan ikannya lebih banyak. | Have some more fish.
+allow: 洗手间/韩
+
+## pair e2
+opt: A=八点就开门了。/B=可能明天会下雨。/C=是我爸爸买的。/D=她在楼下等你呢。/E=两个，一个男孩儿，一个女孩儿。/F=这儿不能拍照。
+- 你的新电脑真好！ = C | Komputer barumu bagus sekali! | Your new computer's great!
+- 你看见我妹妹了吗？ = D | Kamu lihat adikku? | Have you seen my sister?
+- 你有几个孩子？ = E | Kamu punya berapa anak? | How many children do you have?
+- 明天天气怎么样？ = B | Besok cuacanya bagaimana? | What's the weather tomorrow?
+- 商店几点开门？ = A | Toko buka jam berapa? | What time does the shop open?
+allow: 楼下/拍照
+
+## rq e1
+text: 我每个星期六都去游泳，游泳后，我会去旁边的饭馆吃饭。
+ask: ★说话人每个星期六做什么？
+opt: 去跑步/去游泳/去上课
+ans: B
+tr: Tiap Sabtu aku berenang, setelah itu makan di rumah makan sebelah. | Every Saturday I go swimming, then eat at the restaurant next door.
+
+## rq e2
+text: 我在这个公司工作三年了，公司里的人都对我很好，我很喜欢这里的工作。
+ask: ★说话人在公司工作多长时间了？
+opt: 一年/两年/三年
+ans: C
+tr: Aku sudah tiga tahun bekerja di perusahaan ini; rekan-rekan baik padaku, aku suka pekerjaan di sini. | I've worked at this company for three years; my colleagues are kind and I like the work.
+
+## rq e3
+text: 今天的题太多了，我做到晚上十点还没做完，明天早上再做吧。
+ask: ★说话人的题：
+opt: 已经做完了/还没做完/不太多
+ans: B
+tr: Soal hari ini terlalu banyak, kukerjakan sampai jam sepuluh malam belum selesai, besok pagi saja. | Too many exercises today; I'm still not done at ten, so I'll finish it in the morning.
+
+## rq e4
+text: 我女儿很喜欢小动物，她想要一只小猫，但是她爸爸不同意。
+ask: ★女儿想要什么？
+opt: 一只小狗/一只小猫/一条鱼
+ans: B
+allow: 动物/同意
+tr: Putriku suka binatang kecil; dia ingin seekor kucing, tapi ayahnya tidak setuju. | My daughter loves small animals and wants a kitten, but her dad won't agree.
+
+## rq e5
+text: 我家离公司很近，走路十分钟就到了，所以我每天都走路上班。
+ask: ★说话人每天怎么去上班？
+opt: 坐公交车/开车/走路
+ans: C
+tr: Rumahku dekat kantor, jalan kaki hanya sepuluh menit, jadi tiap hari aku jalan kaki ke kantor. | I live ten minutes' walk from work, so I walk every day.
+
+## gapw e1
+opt: A=很/B=太/C=真/D=非常/E=一点儿/F=有点儿
+- 这件衣服（ ）大了，我不买。 = B | Baju ini terlalu besar, aku tidak beli. | This is too big; I won't buy it.
+- 今天（ ）冷，你多穿点儿。 = F | Hari ini agak dingin, pakai baju lebih. | It's a bit cold today; wear more.
+- 你（ ）漂亮！ = C | Kamu cantik sekali! | You look lovely!
+- 请说慢（ ）。 = E | Tolong bicara lebih pelan. | Please speak a little more slowly.
+- 我（ ）喜欢这个电影，看了三次。 = D | Aku sangat suka film ini, sudah tiga kali nonton. | I love this film; I've seen it three times.
+
+## py e1
+- 我{想|xiǎng}喝水。 | Aku mau minum air. | I'd like some water.
+- 他是我的{朋|péng}友。 | Dia temanku. | He's my friend.
+- 我们{明|míng}天见。 | Sampai jumpa besok. | See you tomorrow.
+- 这个{字|zì}怎么读？ | Huruf ini dibaca bagaimana? | How do you read this character?
+- 你{吃|chī}饭了吗？ | Kamu sudah makan? | Have you eaten?

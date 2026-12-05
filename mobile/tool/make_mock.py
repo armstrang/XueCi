@@ -51,6 +51,7 @@ CHARSET = os.path.join(ROOT, 'mobile', 'assets', 'fonts', 'charset.txt')
 SPEAKERS = ('男', '女', '问')
 # names any paper may use (places and people, as on the real papers)
 NAMES = ('北京', '上海', '西安', '王丽', '张明', '李明', '大卫', '小王', '小李', '小张', '小明', '王经理', '李经理')
+SPLIT_OK = ('学会', '才能', '得了', '一道')
 GROUPS = ('pic', 'picr', 'pair', 'gap', 'gapw', 'ins', 'po')  # questions sharing pictures, replies or a list
 LETTERS = 'ABCDEF'
 
@@ -143,6 +144,10 @@ class Checker:
                 self.problems.append(f'{where}: {c} is not in the fonts')
         for w, s, l in self.reader.cut(z):
             if s is None or w in allow:
+                continue
+            # the fewest-words reading glues common phrases into rarer words (学会了 = learned, 才能 = only then
+            # can, 得了第二名, 一道题); 成 alone (变成, 成了) is fine on the HSK 5–6 papers
+            if w in SPLIT_OK or (w == '成' and self.level >= 5):
                 continue
             if l > self.level:
                 self.problems.append(f'{where}: {w} is HSK {l}')
