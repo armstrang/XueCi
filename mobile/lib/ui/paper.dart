@@ -225,7 +225,7 @@ class _PaperState extends State<PaperScreen> {
     final r = run!;
     r.ans[pg.key(pg.qi[i])] = v;
     Hx.tap();
-    if (const ['pic', 'pair', 'gap'].contains(pg.u.k)) {
+    if (paperGroups.contains(pg.u.k)) {
       for (var k = 1; k <= pg.n; k++) {
         final j = (i + k) % pg.n;
         if (r.ans[pg.key(pg.qi[j])] == null) {
@@ -631,8 +631,10 @@ class _PaperState extends State<PaperScreen> {
     final u = pg.u;
     final listen = run!.sec.k == 'listen';
     switch (u.k) {
-      case 'pic' || 'pair' || 'gap':
+      case 'pic' || 'picr' || 'pair' || 'gap' || 'gapw':
         return _group(context, pg, listen);
+      case 'pq' || 'pq2':
+        return [_qHead(context, pg, 0), _picChoices(context, pg)];
       case 'dq':
         return [_qHead(context, pg, 0), _choices(context, pg, 0, u.opt)];
       case 'mq':
@@ -648,11 +650,11 @@ class _PaperState extends State<PaperScreen> {
           Paper(
             radius: 18,
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-            child: ZhText(u.text, size: 19),
+            child: ZhText(u.text, size: 19, py: u.tp),
           ),
           const SizedBox(height: 14),
           for (var i = 0; i < pg.n; i++) ...[
-            _qHead(context, pg, i, ask: u.qs[pg.qi[i]].ask),
+            _qHead(context, pg, i, ask: u.qs[pg.qi[i]].ask, py: u.qs[pg.qi[i]].askp),
             _choices(context, pg, i, u.qs[pg.qi[i]].opt),
             const SizedBox(height: 14),
           ],
@@ -665,7 +667,7 @@ class _PaperState extends State<PaperScreen> {
     return const [];
   }
 
-  Widget _qHead(BuildContext context, PPage pg, int i, {String? ask}) {
+  Widget _qHead(BuildContext context, PPage pg, int i, {String? ask, String py = ''}) {
     final th = Th.of(context);
     final p = th.p;
     final no = pg.first + i;
@@ -681,7 +683,7 @@ class _PaperState extends State<PaperScreen> {
             child: Text('$no', style: F.s(13, w: FontWeight.w800, c: on ? Pal.on(th.acc) : p.fg, feat: F.tab)),
           ),
           const SizedBox(width: 10),
-          if (ask != null) Expanded(child: ZhText(ask, size: 17)),
+          if (ask != null) Expanded(child: ZhText(ask, size: 17, py: py)),
         ],
       ),
     );
@@ -723,6 +725,50 @@ class _PaperState extends State<PaperScreen> {
     );
   }
 
+  /// one question, three pictures side by side (HSK 1–2 listening)
+  Widget _picChoices(BuildContext context, PPage pg) {
+    final th = Th.of(context);
+    final p = th.p;
+    final r = run!;
+    final got = r.ans[pg.key(pg.qi[0])];
+    return Row(
+      children: [
+        for (final (k, o) in pg.u.img.indexed) ...[
+          if (k > 0) const SizedBox(width: 10),
+          Expanded(
+            child: Press(
+              onTap: () => _answer(pg, 0, o.a),
+              selected: got == o.a,
+              label: o.a,
+              scale: .96,
+              child: AspectRatio(
+                aspectRatio: .9,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: got == o.a ? th.acc.withValues(alpha: .14) : p.cardC,
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: got == o.a ? th.acc : p.line, width: got == o.a ? 1.8 : 1),
+                  ),
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: Padding(padding: const EdgeInsets.fromLTRB(12, 14, 12, 4), child: SceneImg(o.z, color: p.fg)),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Text(o.a, style: F.s(15, w: FontWeight.w800, c: got == o.a ? th.acc : p.soft)),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
   /// five questions sharing pictures (A–E) or a list of sentences or words: choose a number, then its answer
   List<Widget> _group(BuildContext context, PPage pg, bool listen) {
     final th = Th.of(context);
@@ -730,7 +776,8 @@ class _PaperState extends State<PaperScreen> {
     final t = app.t;
     final r = run!;
     final u = pg.u;
-    final opts = u.k == 'pic' ? u.img : u.opt;
+    final pics = u.img.isNotEmpty;
+    final opts = pics ? u.img : u.opt;
     final usedBy = <String, int>{};
     for (var i = 0; i < pg.n; i++) {
       final a = r.ans[pg.key(pg.qi[i])];
@@ -794,7 +841,7 @@ class _PaperState extends State<PaperScreen> {
     Widget opt(POpt o) {
       final no = usedBy[o.a];
       void tap() => _answer(pg, active, o.a);
-      if (u.k == 'pic') {
+      if (pics) {
         return Press(
           onTap: tap,
           label: o.a,
@@ -856,7 +903,7 @@ class _PaperState extends State<PaperScreen> {
       const SizedBox(height: 10),
       for (var i = 0; i < pg.n; i++) row(i),
       const SizedBox(height: 10),
-      if (u.k == 'pic')
+      if (pics)
         LayoutBuilder(
           builder: (c, k) {
             final cols = k.maxWidth >= 520 ? 3 : 2;
@@ -1169,7 +1216,7 @@ class _PaperResultState extends State<_PaperResult> {
     final allRight = [for (var i = 0; i < pg.n; i++) paperRight(r, pg, pg.qi[i])].every((x) => x == true);
     String optText(String a) {
       for (final o in [...u.opt, ...u.img]) {
-        if (o.a == a) return u.k == 'pic' ? a : '$a  ${o.z}';
+        if (o.a == a) return u.img.isNotEmpty ? a : '$a  ${o.z}';
       }
       if (u.k == 'mq' || u.k == 'rq') {
         for (final q in u.qs) {

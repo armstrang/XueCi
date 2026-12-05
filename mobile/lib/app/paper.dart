@@ -141,6 +141,27 @@ class PPart {
 
 /// the papers the bank covers (the others keep LM.mockExam); minutes per section come from LM.mockPaper
 const Map<int, List<PPart>> paperPlan = {
+  1: [
+    PPart('listen', 1, '听句子，选择对应的图片', 'pq', 5),
+    PPart('listen', 2, '听问题，选择正确的图片', 'pq2', 5),
+    PPart('listen', 3, '听对话，选择对应的图片', 'pic', 5),
+    PPart('listen', 4, '听一段话，选择正确答案', 'dq', 5),
+    PPart('read', 1, '选出与句子对应的图片', 'picr', 5),
+    PPart('read', 2, '选出合适的回答', 'pair', 5),
+    PPart('read', 3, '选词填空', 'gap', 5),
+    PPart('read', 4, '阅读短文，选择正确答案', 'rq', 5),
+  ],
+  2: [
+    PPart('listen', 1, '听句子，选择对应的图片', 'pq', 5),
+    PPart('listen', 2, '听对话，选择对应的图片', 'pic', 10),
+    PPart('listen', 3, '听对话，选择正确答案', 'dq', 10),
+    PPart('read', 1, '选出与句子对应的图片', 'picr', 5),
+    PPart('read', 2, '选词填空', 'gap', 5),
+    PPart('read', 3, '选出合适的句子，完成对话', 'pair', 10),
+    PPart('read', 4, '阅读短文，选择正确答案', 'rq', 5),
+    PPart('write', 1, '选词完成句子', 'gapw', 5),
+    PPart('write', 2, '根据拼音写汉字', 'py', 5),
+  ],
   3: [
     PPart('listen', 1, '听对话，选择最匹配的图片', 'pic', 10),
     PPart('listen', 2, '听对话，选择正确答案', 'dq', 10),
@@ -152,6 +173,9 @@ const Map<int, List<PPart>> paperPlan = {
     PPart('write', 2, '看图，用词造句', 'mk', 5),
   ],
 };
+
+/// the kinds of page where five questions share one list of pictures, replies or words
+const paperGroups = {'pic', 'picr', 'pair', 'gap', 'gapw'};
 
 /// a page of the paper being sat: its part, its page from the bank, the questions of it asked (a short paper may
 /// ask fewer of a page of writing) and the number of its first question
@@ -208,7 +232,7 @@ bool? paperRight(PaperRun r, PPage pg, int i) {
       // a guide, not an examiner's mark: the word is used, the sentence is long enough, it is Chinese
       final h = _hanOnly(got);
       return got.contains(u.word) && h.length >= mkMinChars(r.L);
-    case 'dq' || 'pq':
+    case 'dq' || 'pq' || 'pq2':
       return got == u.ans;
     default:
       return got == u.qs[i].ans;
@@ -218,7 +242,7 @@ bool? paperRight(PaperRun r, PPage pg, int i) {
 String paperAnswer(PPage pg, int i) => switch (pg.u.k) {
   'py' => pg.u.qs[i].hz,
   'mk' => pg.u.ex.isEmpty ? '' : pg.u.ex.first,
-  'dq' || 'pq' => pg.u.ans,
+  'dq' || 'pq' || 'pq2' => pg.u.ans,
   _ => pg.u.qs[i].ans,
 };
 
@@ -260,19 +284,19 @@ PaperRun buildPaper(MockBank bank, int L, {bool short = false, math.Random? rnd}
       full += part.n;
       final pool = bank.of(L, part.k)..shuffle(r);
       pool.sort((a, b) => (recent.contains(a.id) ? 1 : 0) - (recent.contains(b.id) ? 1 : 0));
-      // a short paper asks about a third of each part, whole pages kept together
-      final want = short ? math.max(part.k == 'mk' || part.k == 'py' ? 2 : 3, (part.n / 3).round()) : part.n;
+      // a short paper asks about a third of each part (at least two), a page cut to what is left of it
+      final want = short ? math.max(2, (part.n / 3).round()) : part.n;
       var got = 0;
       for (final u in pool) {
         if (got >= want) break;
-        if (u.k == 'py') {
+        if (u.k == 'py' || short) {
           final take = math.min(u.n, want - got);
           pages.add(PPage(part, u, [for (var i = 0; i < take; i++) i]));
           got += take;
           continue;
         }
-        // a group of five stays whole; a two-question text is kept if it still fits a full paper
-        if (!short && got + u.n > want && got > 0) continue;
+        // a group of five stays whole; a two-question text is kept if it still fits
+        if (got + u.n > want && got > 0) continue;
         pages.add(PPage(part, u, [for (var i = 0; i < u.n; i++) i]));
         got += u.n;
       }

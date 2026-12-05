@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xueci/app/app.dart';
 import 'package:xueci/app/paper.dart';
+import 'package:xueci/engine/learn.dart';
 import 'package:xueci/ui/glass.dart';
 import 'package:xueci/ui/qi.dart' show qiOn;
 import 'package:xueci/ui/shell.dart';
@@ -29,12 +30,16 @@ void main() {
       expect(b.has(l), isTrue, reason: 'HSK $l has a plan but no bank');
       for (final u in b.by[l]!) {
         switch (u.k) {
-          case 'pic' || 'pair' || 'gap':
+          case 'pic' || 'picr' || 'pair' || 'gap' || 'gapw':
             expect(u.qs.length, 5, reason: u.id);
-            final letters = (u.k == 'pic' ? u.img : u.opt).map((o) => o.a).toSet();
+            final letters = (u.img.isNotEmpty ? u.img : u.opt).map((o) => o.a).toSet();
             final ans = u.qs.map((q) => q.ans).toList();
             expect(ans.toSet().length, ans.length, reason: '${u.id}: an option answers two items');
             expect(letters.containsAll(ans), isTrue, reason: u.id);
+          case 'pq' || 'pq2':
+            expect(u.img.length, 3, reason: u.id);
+            expect(u.img.map((o) => o.a), contains(u.ans), reason: u.id);
+            expect(u.say, isNotEmpty, reason: u.id);
           case 'dq':
             expect(u.opt.map((o) => o.a), contains(u.ans), reason: u.id);
             expect(u.opt.length, l <= 3 ? 3 : 4, reason: u.id);
@@ -57,6 +62,18 @@ void main() {
         for (final o in u.img) {
           expect(File('assets/scenes/${o.z}.png').existsSync(), isTrue, reason: '${u.id}: ${o.z}');
         }
+        if (l <= 2) {
+          for (final x in u.say) {
+            expect(x.p, isNotEmpty, reason: '${u.id}: a line without pinyin');
+          }
+          for (final q in u.qs) {
+            if (q.z.isNotEmpty && u.k != 'py') expect(q.zp, isNotEmpty, reason: '${u.id}: an item without pinyin');
+            for (final o in q.opt) {
+              expect(o.p, isNotEmpty, reason: '${u.id}: an option without pinyin');
+            }
+          }
+          if (u.text.isNotEmpty) expect(u.tp, isNotEmpty, reason: u.id);
+        }
       }
     }
   });
@@ -64,39 +81,44 @@ void main() {
   testWidgets('a paper: the real parts, counts and minutes; all right = full marks', (t) async {
     await t.runAsync(() => bootApp(sample(), lang: 'id'));
     final b = bankFromDisk();
-    for (var k = 0; k < 20; k++) {
-      final r = buildPaper(b, 3);
-      expect([for (final s in r.secs) s.k], ['listen', 'read', 'write']);
-      expect([for (final s in r.secs) s.n], [30, 30, 10]);
-      expect([for (final s in r.secs) s.sec ~/ 60], [23, 30, 20]);
-      final parts = <String, int>{};
-      for (final s in r.secs) {
-        for (final p in s.pages) {
-          parts[p.part.k] = (parts[p.part.k] ?? 0) + p.n;
-        }
-      }
-      expect(parts, {'pic': 10, 'dq': 10, 'mq': 10, 'pair': 10, 'gap': 10, 'rq': 10, 'py': 5, 'mk': 5});
-      // numbering runs 1–70 without a gap
-      var no = 1;
-      for (final s in r.secs) {
-        for (final p in s.pages) {
-          expect(p.first, no);
-          no += p.n;
-        }
-      }
-      for (final s in r.secs) {
-        for (final p in s.pages) {
-          for (final i in p.qi) {
-            r.ans[p.key(i)] = p.u.k == 'mk' ? p.u.ex.first : paperAnswer(p, i);
+    for (final L in paperPlan.keys) {
+      final plan = paperPlan[L]!;
+      final secs = [for (final k in LM.mockSections) if (plan.any((p) => p.sec == k)) k];
+      final want = {for (final p in plan) p.k: p.n};
+      for (var k = 0; k < 20; k++) {
+        final r = buildPaper(b, L);
+        expect([for (final s in r.secs) s.k], secs, reason: 'HSK $L');
+        expect([for (final s in r.secs) s.n], [for (final k in secs) plan.where((p) => p.sec == k).fold(0, (a, p) => a + p.n)]);
+        expect([for (final s in r.secs) s.sec ~/ 60], [for (final k in secs) LM.mockPaper[L]!.min[LM.mockSections.indexOf(k)]]);
+        final parts = <String, int>{};
+        for (final s in r.secs) {
+          for (final p in s.pages) {
+            parts[p.part.k] = (parts[p.part.k] ?? 0) + p.n;
           }
         }
+        expect(parts, want, reason: 'HSK $L');
+        // numbering runs from 1 without a gap
+        var no = 1;
+        for (final s in r.secs) {
+          for (final p in s.pages) {
+            expect(p.first, no);
+            no += p.n;
+          }
+        }
+        for (final s in r.secs) {
+          for (final p in s.pages) {
+            for (final i in p.qi) {
+              r.ans[p.key(i)] = p.u.k == 'mk' ? p.u.ex.first : paperAnswer(p, i);
+            }
+          }
+        }
+        final sc = paperScore(r);
+        expect(sc.total, secs.length * 100, reason: 'HSK $L');
+        expect(sc.pass, isTrue);
+        final short = buildPaper(b, L, short: true);
+        expect(short.total, lessThan(r.total * 0.5), reason: 'HSK $L short');
+        expect(short.total, greaterThan(r.total * 0.25), reason: 'HSK $L short');
       }
-      final sc = paperScore(r);
-      expect(sc.total, 300);
-      expect(sc.pass, isTrue);
-      final short = buildPaper(b, 3, short: true);
-      expect(short.total, lessThan(40));
-      expect(short.total, greaterThan(20));
     }
     // a sentence without the word, or too short, is not counted
     final r = buildPaper(b, 3);
@@ -105,8 +127,8 @@ void main() {
     expect(paperRight(r, mk, 0), isFalse);
   });
 
-  for (final theme in ['light', 'dark']) {
-    testWidgets('screens $theme', (t) async {
+  for (final (L, theme) in [(3, 'light'), (3, 'dark'), (1, 'light'), (2, 'light')]) {
+    testWidgets('screens HSK $L $theme', (t) async {
       await t.runAsync(() => bootApp({...sample(), 'hsk16_theme': '"$theme"', 'xc_onb': '1'}, lang: 'id'));
       app.lm.ttsReady = () => true;
       app.note['back'] = app.lm.today();
@@ -114,7 +136,7 @@ void main() {
       t.view.physicalSize = const Size(412, 892) * 2.625;
       t.view.devicePixelRatio = 2.625;
       app.deviceCores = 8;
-      app.startPaper(3);
+      app.startPaper(L);
       await t.pumpWidget(const XueCiApp());
       for (var i = 0; i < 6; i++) {
         await t.pump(const Duration(milliseconds: 300));
@@ -125,7 +147,7 @@ void main() {
         for (var i = 0; i < 4; i++) {
           await t.pump(const Duration(milliseconds: 200));
         }
-        await expectLater(find.byType(XueCiApp), matchesGoldenFile('goldens/paper-$n-$theme.png'));
+        await expectLater(find.byType(XueCiApp), matchesGoldenFile('goldens/paper${L == 3 ? '' : L}-$n-$theme.png'));
       }
 
       Future<void> tapText(String s) async {
@@ -139,15 +161,15 @@ void main() {
       await tapText(app.t.mkStart);
       await snap('sec1');
       await tapText(app.t.mkPartGo);
-      await snap('pic');
-      // page 1–5: answer two by tapping pictures
+      await snap('first');
+      // the first page: answer by tapping pictures
       await t.tap(find.text('A').last, warnIfMissed: false);
       await t.pump(const Duration(milliseconds: 300));
       await t.tap(find.text('C').last, warnIfMissed: false);
-      await snap('pic-answered');
+      await snap('first-answered');
       final names = <String>[];
       // walk the paper: next, next … (a section's end asks once more)
-      for (var k = 0; k < 80 && app.screen == 'paper'; k++) {
+      for (var k = 0; k < 90 && app.screen == 'paper'; k++) {
         final end = find.text(app.t.ppEndAll);
         final endSec = find.text(app.t.ppEndSec);
         final next = find.text(app.t.ppNext);
@@ -158,7 +180,7 @@ void main() {
         }
         if (find.text(app.t.mkRevT).evaluate().isNotEmpty) break;
         // one shot of each kind of page
-        final kind = _kindOnScreen();
+        final kind = _kindOnScreen(L);
         if (kind != null && !names.contains(kind)) {
           names.add(kind);
           await snap(kind);
@@ -180,9 +202,9 @@ void main() {
 }
 
 /// which part is on screen, from its printed instruction
-String? _kindOnScreen() {
-  for (final e in paperPlan[3]!) {
-    if (find.text(e.zh).evaluate().isNotEmpty) return e.k;
+String? _kindOnScreen(int L) {
+  for (final e in paperPlan[L]!) {
+    if (find.text(e.zh).evaluate().isNotEmpty) return '${e.sec}${e.no}-${e.k}';
   }
   return null;
 }
