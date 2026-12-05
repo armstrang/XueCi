@@ -26,6 +26,11 @@ final blurLive = ValueNotifier<bool>(true);
 /// sheets ([sheetHold]; a sheet also has the stage drawn from pictures while it moves). [blurOn] = nothing moves:
 /// floating glass blurs, the orb turns and the mist drifts only then.
 final blurHold = ValueNotifier<int>(0);
+
+/// v14 · sutra (Josh on alpha-62: "scroll is not smooth", at 60 and 120 Hz): true while a finger or a fling scrolls
+/// a page (the shell listens to every scroll). Blur behind floating glass is drawn again every frame a page scrolls
+/// under it, so it rests then (the frosted fill stays) and comes back with a short fade when the scroll stops.
+final scrolling = ValueNotifier<bool>(false);
 final sheetHold = ValueNotifier<int>(0);
 final blurOn = _BlurOn();
 
@@ -34,8 +39,9 @@ class _BlurOn extends ValueNotifier<bool> {
     blurLive.addListener(_sync);
     blurHold.addListener(_sync);
     sheetHold.addListener(_sync);
+    scrolling.addListener(_sync);
   }
-  void _sync() => value = blurLive.value && blurHold.value <= 0 && sheetHold.value <= 0;
+  void _sync() => value = blurLive.value && blurHold.value <= 0 && sheetHold.value <= 0 && !scrolling.value;
 }
 List<BoxShadow>? sh(List<BoxShadow>? s) => noBlur ? null : s;
 MaskFilter? blur(BlurStyle st, double sigma) =>
@@ -323,20 +329,16 @@ class Glass extends StatelessWidget {
     if ((frost || k == GK.mist) && !th.low) {
       // the floating layers of a screen (tab bar, header, sheets) share one backdrop read (BackdropGroup in MaterialApp)
       final sg = k == GK.mist ? 14.0 : 16.0;
-      final f = ui.ImageFilter.blur(sigmaX: sg, sigmaY: sg, tileMode: TileMode.clamp);
       final grouped = BackdropGroup.of(context) != null;
       final inner = box;
       box = ClipRRect(
         borderRadius: br,
-        child: steady
-            ? (grouped ? BackdropFilter.grouped(filter: f, child: inner) : BackdropFilter(filter: f, child: inner))
-            : ValueListenableBuilder<bool>(
-                valueListenable: blurOn,
-                child: inner,
-                builder: (c, on, child) => grouped
-                    ? BackdropFilter.grouped(filter: f, enabled: on, child: child!)
-                    : BackdropFilter(filter: f, enabled: on, child: child!),
-              ),
+        // the shell's own bar keeps its blur through page moves, but rests it while a page scrolls under it
+        child: ValueListenableBuilder<bool>(
+          valueListenable: steady ? scrolling : blurOn,
+          child: inner,
+          builder: (c, v, child) => _Frost(on: steady ? !v : v, sigma: sg, grouped: grouped, child: child!),
+        ),
       );
     }
     final shd =
@@ -583,6 +585,55 @@ class _PressState extends State<Press> with TickerProviderStateMixin {
       child: w,
     );
   }
+}
+
+/// a backdrop blur that rests at once and comes back over 220 ms (its strength grows from nothing): a blur that just
+/// switches on reads as a blink
+class _Frost extends StatefulWidget {
+  final bool on, grouped;
+  final double sigma;
+  final Widget child;
+  const _Frost({required this.on, required this.sigma, required this.grouped, required this.child});
+  @override
+  State<_Frost> createState() => _FrostState();
+}
+
+class _FrostState extends State<_Frost> with SingleTickerProviderStateMixin {
+  late final _a = AnimationController(vsync: this, duration: const Duration(milliseconds: 220), value: widget.on ? 1 : 0);
+
+  @override
+  void didUpdateWidget(_Frost o) {
+    super.didUpdateWidget(o);
+    if (widget.on == o.on) return;
+    if (!widget.on) {
+      _a.value = 0;
+    } else if (calmOf(context)) {
+      _a.value = 1;
+    } else {
+      _a.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _a.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _a,
+    child: widget.child,
+    builder: (c, child) {
+      final v = Curves.easeOut.transform(_a.value);
+      final sg = widget.sigma * v;
+      final f = ui.ImageFilter.blur(sigmaX: sg, sigmaY: sg, tileMode: TileMode.clamp);
+      final on = v > .02;
+      return widget.grouped
+          ? BackdropFilter.grouped(filter: f, enabled: on, child: child!)
+          : BackdropFilter(filter: f, enabled: on, child: child!);
+    },
+  );
 }
 
 /// the ink ripple of a [Press]: a circle of the content's colour grows from the finger and fades (550 ms)

@@ -499,7 +499,7 @@ class TowerMorph {
     _s.jump(0);
     CityHooks.morph.value = 0;
     _entry = OverlayEntry(
-      builder: (_) => _Morph(tower: tower, p: p),
+      builder: (_) => DefaultTextStyle(style: _noLine, child: _Morph(tower: tower, p: p)),
     );
     ov.insert(_entry!);
     app.go('bctstats');
@@ -707,3 +707,6 @@ class _RankPath extends StatelessWidget {
     return '$w · ${t.jnPaper(paper.toUpperCase(), (BctRank.cut[r] * 100).round())}';
   }
 }
+
+/// an overlay's own text style (without one Flutter underlines every line in yellow)
+const _noLine = TextStyle(decoration: TextDecoration.none, color: Color(0xFFFFFFFF), fontSize: 14);

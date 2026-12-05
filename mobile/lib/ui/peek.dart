@@ -41,7 +41,11 @@ class Peek {
         full: th.full,
         fs: th.fs,
         tick: th.tick,
-        child: _PeekView(w: w, from: from, t: t, hold: hold),
+        // (an overlay has no text style of its own: without one Flutter underlines every line in yellow)
+        child: DefaultTextStyle(
+          style: _noLine,
+          child: _PeekView(w: w, from: from, t: t, hold: hold),
+        ),
       ),
     );
     ov.insert(_e!);
@@ -196,3 +200,6 @@ class _Sentence extends StatelessWidget {
     );
   }
 }
+
+/// an overlay's own text style (without one Flutter underlines every line in yellow)
+const _noLine = TextStyle(decoration: TextDecoration.none, color: Color(0xFFFFFFFF), fontSize: 14);

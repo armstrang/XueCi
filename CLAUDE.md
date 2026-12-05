@@ -227,7 +227,16 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
     - Sheets: `sheetHold` (counted in `openSheet`) pictures the stage and rests blur while a sheet moves; `blurOn`
       (glass.dart) = nothing moves (blur, the orb's turn, the mist); `blurHold` for in-place views. The shell's tab
       bar and notices keep their blur (`Glass(steady: true)`): blur switching at each move read as a blink.
-    - Frame meter: reads the display's refresh rate and counts frames late for it (`late`).
+    - Frame meter: reads the display's refresh rate and counts frames late for it (`late`: the UI or the GPU took
+      longer than one refresh).
+    - Round 4 (Josh on alpha-62: "the orb is hard to spin, a swipe scrolls", "yellow lines", "scroll not smooth at 60
+      and 120 Hz"): the orb takes touches only on the ball (`_BallHit`) and claims a drag after 4 px, before a scroll,
+      the Home pull or the tab pager; overlays (word peek, flights, the tower morph) carry their own `DefaultTextStyle`
+      (an overlay without one gets Flutter's yellow double underline; `orb_peek_test`). While a page scrolls
+      (`scrolling`, from a `NotificationListener` around the stage, rests 120 ms after the last scroll ends) blur rests
+      everywhere, the shell's steady bar included, and comes back over 220 ms (`_Frost`); the mist and the orb hold too
+      (`blurOn`). The painting is drawn from a picture wherever it is still (every screen but Home; `_SkyHost` makes it
+      anew when `sky.all` changes). `scroll_rest_test`.
     - Presses .965 with `pin` .12/1 and `pout` .34/.72. **Haptics** = one vocabulary `Hx` (`lib/app/haptics.dart`:
       tap tick snap sheet unsheet close open grab ok no streak seal win lose; never call `HapticFeedback` directly):
       `Press` runs its action through `Hx.touch`, which says "tap" only if the action said nothing by the end of the
