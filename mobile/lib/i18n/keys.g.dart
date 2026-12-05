@@ -286,9 +286,13 @@ mixin L10Keys {
   String get exBctW => s('exBctW');
   String get exBctWD => s('exBctWD');
   String exBreakLine(Object? a0) => f('exBreakLine', [a0]);
+  String get exBtGo => s('exBtGo');
+  String get exBtSee => s('exBtSee');
   String get exChart => s('exChart');
   String exDown(Object? a0) => f('exDown', [a0]);
   String get exHist => s('exHist');
+  String get exHkFirst => s('exHkFirst');
+  String exHkLast(Object? a0) => f('exHkLast', [a0]);
   String get exHsk => s('exHsk');
   String get exHskD => s('exHskD');
   String get exHskk => s('exHskk');
@@ -298,6 +302,7 @@ mixin L10Keys {
   String get exNoMockYet => s('exNoMockYet');
   String get exNone => s('exNone');
   String get exPassLine => s('exPassLine');
+  String get exPick => s('exPick');
   String get exPracticeGroup => s('exPracticeGroup');
   String exQs(Object? a0) => f('exQs', [a0]);
   String exRankBest(Object? a0) => f('exRankBest', [a0]);
@@ -313,6 +318,7 @@ mixin L10Keys {
   String get exRealm => s('exRealm');
   String get exRealmD => s('exRealmD');
   String get exRealmGroup => s('exRealmGroup');
+  String get exScoreL => s('exScoreL');
   String exSim(Object? a0) => f('exSim', [a0]);
   String get exStart => s('exStart');
   String get exStartBct => s('exStartBct');
