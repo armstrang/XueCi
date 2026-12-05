@@ -441,6 +441,7 @@ mixin L10Keys {
   String get hkChkTts => s('hkChkTts');
   String get hkDa => s('hkDa');
   String hkDone(Object? a0) => f('hkDone', [a0]);
+  String get hkDp => s('hkDp');
   String get hkDq => s('hkDq');
   String get hkDr => s('hkDr');
   String get hkDs => s('hkDs');
@@ -452,6 +453,7 @@ mixin L10Keys {
   String get hkHist => s('hkHist');
   String hkItemN(Object? a0, Object? a1) => f('hkItemN', [a0, a1]);
   String get hkKa => s('hkKa');
+  String get hkKp => s('hkKp');
   String get hkKq => s('hkKq');
   String get hkKr => s('hkKr');
   String get hkKs => s('hkKs');
@@ -479,6 +481,7 @@ mixin L10Keys {
   String hkPaperN(Object? a0) => f('hkPaperN', [a0]);
   String get hkParts => s('hkParts');
   String get hkPath => s('hkPath');
+  String get hkPhotoHow => s('hkPhotoHow');
   String get hkPinyin => s('hkPinyin');
   String get hkPlay => s('hkPlay');
   String hkPlayed(Object? a0, Object? a1) => f('hkPlayed', [a0, a1]);
@@ -493,6 +496,7 @@ mixin L10Keys {
   String hkSaid(Object? a0, Object? a1) => f('hkSaid', [a0, a1]);
   String get hkShowText => s('hkShowText');
   String get hkSlow => s('hkSlow');
+  String get hkSp => s('hkSp');
   String get hkSpeak => s('hkSpeak');
   String get hkSq => s('hkSq');
   String get hkSr => s('hkSr');
@@ -703,6 +707,25 @@ mixin L10Keys {
   String get planT => s('planT');
   String get playDone => s('playDone');
   String playN(Object? a0) => f('playN', [a0]);
+  String get ppEndAll => s('ppEndAll');
+  String get ppEndSec => s('ppEndSec');
+  String get ppGuide => s('ppGuide');
+  String get ppHeard => s('ppHeard');
+  String ppLeft(Object? a0) => f('ppLeft', [a0]);
+  String ppMkHint(Object? a0) => f('ppMkHint', [a0]);
+  String get ppMkPh => s('ppMkPh');
+  String get ppModel => s('ppModel');
+  String get ppNext => s('ppNext');
+  String get ppNoBack => s('ppNoBack');
+  String get ppNoPic => s('ppNoPic');
+  String get ppPick => s('ppPick');
+  String get ppPlay => s('ppPlay');
+  String get ppPlayed => s('ppPlayed');
+  String get ppPlaying => s('ppPlaying');
+  String ppPlays(Object? a0) => f('ppPlays', [a0]);
+  String get ppPrev => s('ppPrev');
+  String get ppText => s('ppText');
+  String get ppTimeUp => s('ppTimeUp');
   String practiced(Object? a0) => f('practiced', [a0]);
   String get prepNote => s('prepNote');
   String prepT(Object? a0, Object? a1) => f('prepT', [a0, a1]);

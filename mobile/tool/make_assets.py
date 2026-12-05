@@ -145,6 +145,14 @@ def main():
     for p in problems:
         print('speak:', p)
     write(os.path.join(OUT_DATA, 'speak.json'), pack(bank))
+    # the HSK simulation bank and its pictures: make_mock.py (a problem stops the build)
+    import make_mock
+    speak_scenes = [it['img'] for lv in bank['L'] for it in lv.get('p', [])]
+    mock, mock_problems, _ = make_mock.build([d for d in words if d['l'] <= 6], SECRET, speak_scenes, prune=True)
+    for p in mock_problems:
+        print('mock:', p)
+    assert not mock_problems, 'fix content/mock first'
+    write(os.path.join(OUT_DATA, 'mock.json'), json.dumps(mock, ensure_ascii=False, separators=(',', ':')))
     daily_src = os.path.join(ROOT, 'content', 'speak', 'daily_talk.json')
     if os.path.exists(daily_src):
         with open(daily_src, encoding='utf8') as fh:

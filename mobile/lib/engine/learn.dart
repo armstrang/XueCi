@@ -1818,6 +1818,16 @@ class LM {
     ls.set('xc_mock', mocks);
   }
 
+  /// the same history entry for a paper from the written bank (app/paper.dart)
+  void mockSaveRaw(int L, int total, int max, List<int?> parts, num used, bool short) {
+    mocks = [
+      ...mocks,
+      [now(), L, total, max, parts, jsRound(used), if (short) 1],
+    ];
+    if (mocks.length > 50) mocks = mocks.sublist(mocks.length - 50);
+    ls.set('xc_mock', mocks);
+  }
+
   // ---------------------------------------------------------------- realms and the placement test
   Json? lvInfo;
 

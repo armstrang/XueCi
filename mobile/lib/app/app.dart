@@ -914,6 +914,14 @@ class App extends ChangeNotifier {
   }
 
   SpkBank? spkBank;
+
+  /// the HSK simulation from the written bank (ui/paper.dart): the level being sat
+  int paperL = 3;
+  void startPaper(int l) {
+    paperL = l;
+    go('paper');
+    cameFrom['paper'] = 'exam';
+  }
   Future<SpkBank> loadSpk() async => spkBank ??= await SpkBank.load(bundle, vocab);
 
   /// the HSKK levels open to this learner: Dasar at HSK 1–3, then one more with each HSK level

@@ -31,6 +31,7 @@ import 'motion.dart';
 import 'shadowing.dart';
 import 'sky.dart';
 import 'splash.dart';
+import 'paper.dart';
 import 'stage.dart';
 import 'world_shift.dart';
 import 'talk.dart';
@@ -169,7 +170,7 @@ class _XueCiAppState extends State<XueCiApp> with WidgetsBindingObserver {
 bool _showTabs(BuildContext context) {
   final s = app.screen;
   final kb = MediaQuery.viewInsetsOf(context).bottom > 80;
-  return !const ['session', 'placement', 'bt', 'hkrun', 'shadowing', 'bctshadow'].contains(s) &&
+  return !const ['session', 'placement', 'bt', 'hkrun', 'shadowing', 'bctshadow', 'paper'].contains(s) &&
       !(s == 'talk' && app.talkActive) &&
       !(s == 'dailytalk' && app.dailyTalkActive) &&
       !kb &&
@@ -369,6 +370,7 @@ Widget screenFor(String s) => switch (s) {
   'hskk' => const HskkScreen(),
   'exam' => const ExamScreen(),
   'hkrun' => const HkRunScreen(),
+  'paper' => const PaperScreen(),
   'talk' => const TalkScreen(),
   'shadowing' => const ShadowingScreen(),
   'bctshadow' => const ShadowingScreen(bctOnly: true),
@@ -399,7 +401,7 @@ class TabBar2 extends StatelessWidget {
   static int tabOf(String s) => switch (s) {
     'home' || 'list' || 'card' || 'quiz' || 'grammar' || 'bct' => 0,
     'hskk' || 'talk' || 'shadowing' || 'bctshadow' || 'dailytalk' => 1,
-    'exam' => 2,
+    'exam' || 'paper' => 2,
     _ => -1,
   };
 

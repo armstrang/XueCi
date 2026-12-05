@@ -35,7 +35,8 @@ NEUTRAL = {'的': 'de', '了': 'le', '吗': 'ma', '呢': 'ne', '吧': 'ba', '着
 CONTENT_POS = ('n', 'v', 'a', 'i', 'l', 'vn', 'an', 'nz', 'ns')
 NAMES = {'小李': 'Xiǎo Lǐ', '小王': 'Xiǎo Wáng', '小张': 'Xiǎo Zhāng', '小刘': 'Xiǎo Liú', '小陈': 'Xiǎo Chén',
          '老张': 'Lǎo Zhāng', '王丽': 'Wáng Lì', '小明': 'Xiǎomíng', '山田': 'Shāntián', '王教授': 'Wáng jiàoshòu',
-         '李阿姨': 'Lǐ āyí', '王老师': 'Wáng lǎoshī'}
+         '李阿姨': 'Lǐ āyí', '王老师': 'Wáng lǎoshī', '大卫': 'Dàwèi', '张明': 'Zhāng Míng', '李明': 'Lǐ Míng',
+         '王经理': 'Wáng jīnglǐ', '李经理': 'Lǐ jīnglǐ', '西安': "Xī'ān"}
 # words of another reading that the shortest split would pick wrongly, and the same syllables split or whole (no harm)
 NOT_WORDS = {'个人'}
 EXEMPT = {'学会', '才能', '好不', '个人'}
@@ -263,12 +264,21 @@ def build(vocab):
     for li, name in enumerate(FILES, start=1):
         src = read_bank(os.path.join(SRC, name))
         lo, hi = BAND[li]
-        lv = {'r': [], 's': [], 't': [], 'q': [], 'x': [], 'a': []}
+        lv = {'r': [], 's': [], 't': [], 'q': [], 'x': [], 'a': [], 'p': []}
         for sec, items in src.items():
-            k = {'#R': 'r', '#S': 's', '#T': 't', '#Q': 'q', '#R-latihan': 'x', '#A': 'a'}[sec]
+            k = {'#R': 'r', '#S': 's', '#T': 't', '#Q': 'q', '#R-latihan': 'x', '#A': 'a', '#P': 'p'}[sec]
             for raw in items:
                 if k in 'rx' and raw in by_z:
                     lv[k].append({'w': by_z[raw]})
+                    continue
+                if k == 'p':
+                    # a sentence about a picture (HSK 3 speaking): picture | a model sentence | keywords
+                    img, zh, kw = [x.strip() for x in raw.split('|')]
+                    it = {'img': img, 'zh': zh, 'py': rd.pinyin(zh), 'kw': kw.split()}
+                    lv[k].append(it)
+                    hard = [w for w, s, l in rd.cut(zh) if s and l > TOP[li] and len(w) > 1 and w not in EXEMPT]
+                    if hard:
+                        problems.append(f'{name} p: {zh[:12]}… uses {hard}')
                     continue
                 if k in 'qa':
                     zh, _, kw = raw.partition('|')

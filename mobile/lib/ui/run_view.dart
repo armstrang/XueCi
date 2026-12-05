@@ -10,6 +10,7 @@ import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 
 import '../app/app.dart';
+import '../app/paper.dart' show paperPlan;
 import '../app/haptics.dart';
 import '../data/pinyin.dart';
 import '../app/runner.dart';
@@ -2664,7 +2665,15 @@ class _MockPick extends StatelessWidget {
       final on = l == now;
       return Expanded(
         child: Press(
-          onTap: () => pick(() => app.setLevel(l)),
+          onTap: () {
+            // levels the written bank covers sit the real paper (ui/paper.dart)
+            if (paperPlan.containsKey(l)) {
+              app.setLevel(l);
+              app.startPaper(l);
+              return;
+            }
+            pick(() => app.setLevel(l));
+          },
           label: 'HSK $l${on ? ', ${t.mkPickNow}' : ''}',
           selected: on,
           child: Tile(
