@@ -226,6 +226,10 @@ class I {
   static const list = Ic(
     stroke: ['M9 6h11M9 12h11M9 18h11', 'M4 6h1M4 12h1M4 18h1'],
   );
+  // the answer sheet of an exam (答题卡): a grid of numbered boxes
+  static const grid = Ic(
+    stroke: ['M4 4h6v6H4z', 'M14 4h6v6h-6z', 'M4 14h6v6H4z', 'M14 14h6v6h-6z'],
+  );
   static const cards = Ic(
     stroke: ['M8 3h10.5A2.5 2.5 0 0 1 21 5.5V17'],
     rects: [(3, 7, 13, 14, 2.5)],

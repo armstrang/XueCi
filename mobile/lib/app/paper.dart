@@ -265,6 +265,7 @@ class PaperRun {
   final bool short;
   final List<PSec> secs;
   final Map<String, String> ans = {};
+  final Set<String> flags = {}; // questions marked to come back to (the star), for this sitting only
   int si = 0, pi = 0;
   bool started = false, finished = false;
   int secT0 = 0; // when the open section started (ms)
