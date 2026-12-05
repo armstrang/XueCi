@@ -2,6 +2,15 @@
 
 Regular changes to main produce alpha test builds. An explicitly authorized final release publishes the signed APK to GitHub and prepares a Play-signed bundle.
 
+## v1.15
+
+- A new look: ink and paper on a painted sky that follows the time of day, with new themes (morning, dusk, night, jade).
+- Pages open out of the button you tap and close back into it, smoothly on 60 Hz and 120 Hz screens.
+- Gentler haptics with one clear feel per action; Settings › Vibration: full, soft or off.
+- HSKK mock tests follow the real paper part by part.
+- Tests page: pick HSK simulation, HSKK simulation or breakthrough from one switch.
+- Smoother scrolling, and the word orb spins easily under your finger.
+
 ## v1.14
 
 - Daily Conversation: 120 everyday scenes for HSK 1–6, spoken turn by turn with an on-device coach.
