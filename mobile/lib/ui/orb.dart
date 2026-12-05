@@ -12,7 +12,9 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/gestures.dart' show DeviceGestureSettings;
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../app/app.dart';
@@ -410,7 +412,14 @@ class WordOrbState extends State<WordOrb> with SingleTickerProviderStateMixin {
         radius = s * .42;
         _side = s;
         Offset? down;
-        return GestureDetector(
+        // v14 · sutra (Josh: "the orb is hard to spin, a swipe on it scrolls"): only the ball itself takes touches
+        // (around it the page scrolls and pulls as usual), and on the ball it takes the drag after 8 px, before a
+        // scroll or the Home pull (18 px) can
+        return _BallHit(
+          r: s * .47,
+          child: MediaQuery(
+            data: MediaQuery.of(c).copyWith(gestureSettings: const DeviceGestureSettings(touchSlop: 4)),
+            child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onPanDown: (e) {
             dragging = true;
@@ -505,9 +514,31 @@ class WordOrbState extends State<WordOrb> with SingleTickerProviderStateMixin {
               ],
             ),
           ),
+        ),
+          ),
         );
       },
     );
+  }
+}
+
+/// only the ball takes touches; around it they go to what lies under (the page's scroll, the Home pull)
+class _BallHit extends SingleChildRenderObjectWidget {
+  final double r;
+  const _BallHit({required this.r, required super.child});
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RBallHit(r);
+  @override
+  void updateRenderObject(BuildContext context, _RBallHit ro) => ro.r = r;
+}
+
+class _RBallHit extends RenderProxyBox {
+  double r;
+  _RBallHit(this.r);
+  @override
+  bool hitTest(BoxHitTestResult result, {required Offset position}) {
+    if ((position - size.center(Offset.zero)).distance > r) return false;
+    return super.hitTest(result, position: position);
   }
 }
 

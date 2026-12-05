@@ -46,7 +46,10 @@ class Flight {
     _s.jump(0);
     t.value = 0;
     _entry = OverlayEntry(
-      builder: (_) => _Shuttle(from: from, realm: realm, stage: stage, count: count),
+      builder: (_) => DefaultTextStyle(
+        style: _noLine,
+        child: _Shuttle(from: from, realm: realm, stage: stage, count: count),
+      ),
     );
     ov.insert(_entry!);
     app.go('soul');
@@ -150,7 +153,9 @@ class SealFlight {
     final to = b.localToGlobal(Offset.zero) & b.size;
     _entry?.remove();
     _entry = OverlayEntry(
-      builder: (_) => _Chips(
+      builder: (_) => DefaultTextStyle(
+        style: _noLine,
+        child: _Chips(
         from: from,
         to: to,
         hanzi: hanzi.take(5).toList(),
@@ -160,6 +165,7 @@ class SealFlight {
           _entry?.remove();
           _entry = null;
         },
+      ),
       ),
     );
     ov.insert(_entry!);
@@ -273,3 +279,6 @@ class _ChipsState extends State<_Chips> with SingleTickerProviderStateMixin {
     ),
   );
 }
+
+/// an overlay's own text style (without one Flutter underlines every line in yellow)
+const _noLine = TextStyle(decoration: TextDecoration.none, color: Color(0xFFFFFFFF), fontSize: 14);

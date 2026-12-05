@@ -299,11 +299,14 @@ class _ShellState extends State<Shell> {
               // while the gate's rite shows the sky alone
               Positioned.fill(
                 child: _Gated(
-                  child: ScreenStage(
-                    build: screenFor,
-                    keyOf: (s) => s == 'list' || focusScreens.contains(s)
-                        ? 'f:$s'
-                        : (s == 'home' && app.bctMode ? 'home:bct' : s),
+                  child: NotificationListener<ScrollNotification>(
+                    onNotification: _scrollNote,
+                    child: ScreenStage(
+                      build: screenFor,
+                      keyOf: (s) => s == 'list' || focusScreens.contains(s)
+                          ? 'f:$s'
+                          : (s == 'home' && app.bctMode ? 'home:bct' : s),
+                    ),
                   ),
                 ),
               ),
@@ -745,14 +748,65 @@ class _Gated extends StatelessWidget {
   );
 }
 
-/// the painting, built again when the screen changes (it stirs only on Home). v14 · sutra: while anything on the stage
-/// (or a sheet) moves it is drawn from a picture, so a frame of a move never paints the mountains again
-class _SkyHost extends StatelessWidget {
+/// v14 · sutra (Josh: "scroll is not smooth at 60 and 120 Hz"): any scroll on the stage (a finger or a fling) rests the
+/// blur behind floating glass, the mist and the orb's turn until it has stopped for 120 ms
+Timer? _scrollRest;
+int _scrollsActive = 0;
+bool _scrollNote(ScrollNotification n) {
+  if (n is ScrollStartNotification) {
+    _scrollsActive++;
+    _scrollRest?.cancel();
+    scrolling.value = true;
+  } else if (n is ScrollEndNotification) {
+    _scrollsActive = math.max(0, _scrollsActive - 1);
+    if (_scrollsActive == 0) {
+      _scrollRest?.cancel();
+      _scrollRest = Timer(const Duration(milliseconds: 120), () => scrolling.value = false);
+    }
+  }
+  return false;
+}
+
+/// the painting, built again when the screen changes (it stirs only on Home). v14 · sutra: wherever it is still (every
+/// screen but Home, and anything on the stage moving) it is drawn from a picture, so a scroll or a move never paints
+/// the mountains again; when the painting itself changes (its shape, the world, the theme) the picture is made anew
+class _SkyHost extends StatefulWidget {
   const _SkyHost();
+  @override
+  State<_SkyHost> createState() => _SkyHostState();
+}
+
+class _SkyHostState extends State<_SkyHost> {
+  final _snap = SnapshotController();
+
+  @override
+  void initState() {
+    super.initState();
+    stageSnap.addListener(_sync);
+    app.addListener(_sync);
+    sky.all.addListener(_changed);
+    _sync();
+  }
+
+  @override
+  void dispose() {
+    stageSnap.removeListener(_sync);
+    app.removeListener(_sync);
+    sky.all.removeListener(_changed);
+    _snap.dispose();
+    super.dispose();
+  }
+
+  void _sync() => _snap.allowSnapshotting = stageSnap.allowSnapshotting || app.screen != 'home';
+
+  void _changed() {
+    if (_snap.allowSnapshotting) _snap.clear();
+  }
+
   @override
   Widget build(BuildContext context) => RepaintBoundary(
     child: SnapshotWidget(
-      controller: stageSnap,
+      controller: _snap,
       mode: SnapshotMode.permissive,
       child: ListenableBuilder(
         listenable: app,

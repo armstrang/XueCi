@@ -6,6 +6,8 @@
 library;
 
 
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -77,7 +79,11 @@ class FrameMeter {
       if (r >= 30 && r <= 240) hz = r;
     } catch (_) {}
     final budget = 1000 / hz;
-    final late = total.where((v) => v > budget * 1.05).length;
+    // a frame is late when the UI or the GPU took longer than one refresh (the two run side by side, so the total
+    // span from vsync to the screen is longer than either without the frame being late)
+    final late = [
+      for (final f in _frames) math.max(ms(f.buildDuration), ms(f.rasterDuration)),
+    ].where((v) => v > budget * 1.05).length;
     final line =
         '$n ${hz.round()}Hz ${_frames.length}f · all ${w(total)}/${m(total)} · ui ${w(ui)}/${m(ui)} · gpu ${w(gpu)}/${m(gpu)} ms · late: $late';
     lines.value = [line, ...lines.value].take(6).toList();
