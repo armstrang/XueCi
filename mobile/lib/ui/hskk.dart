@@ -58,7 +58,7 @@ String hkKindShort(String k) => switch (k) {
 String _kindHan(String k) => const {'r': '跟', 'x': '跟', 'a': '问', 's': '复', 't': '读', 'q': '答'}[k] ?? '说';
 
 /// about how long a mock test takes, in minutes
-int hkMockMin(int lv) => const [0, 17, 21, 24][lv];
+int hkMockMin(int lv) => const [0, 15, 21, 23][lv];
 
 int hkMockN(int lv) => hkPaper(lv).fold(0, (a, p) => a + p.$2);
 

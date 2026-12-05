@@ -680,6 +680,8 @@ I18N.id = {
   pyPh: 'xue2sheng1 · xuéshēng',
   pyCheck: 'Periksa',
   pyHelp: 'Nada: angka 1–4 setelah tiap suku kata (nada netral boleh tanpa angka), atau tanda nada. ü boleh ditulis v.',
+  hzPh: 'Tulis hanzi-nya',
+  hzHelp: 'Pakai keyboard Mandarin di HP-mu. Tulis hanzi yang cocok dengan pinyin di kurung.',
   pyToneless: 'Nadanya belum ditulis. Tambahkan angka 1–4 atau tanda nada.',
   pyAlt: h => `Diterima: artinya sama dengan ${h}.`,
   tPy: 'Ketik pinyin',

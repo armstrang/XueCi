@@ -677,7 +677,8 @@ class App extends ChangeNotifier {
 
   /// Speaks Mandarin text with normalization, polyphonic disambiguation (when [pinyin] is provided),
   /// and multi-segment natural pauses for dialogues and long passages.
-  bool speakText(String text, {String? pinyin, double? rate, bool slow = false, String? id}) {
+  /// [pitch]: 1 = the voice as it is (the HSK simulation's 男 lower, 女 higher)
+  bool speakText(String text, {String? pinyin, double? rate, bool slow = false, String? id, double pitch = 1.0}) {
     final raw = text.trim();
     if (raw.isEmpty || !canSpeak()) return false;
     final segs = ttsSegments(raw, pinyin: pinyin);
@@ -686,9 +687,9 @@ class App extends ChangeNotifier {
     final key = id ?? raw;
     activeTts.value = key;
     if (segs.length > 1) {
-      Native.I.speakSegments(segs, rate: r, pauseMs: slow ? 460 : 320, id: key);
+      Native.I.speakSegments(segs, rate: r, pauseMs: slow ? 460 : 320, id: key, pitch: pitch);
     } else {
-      Native.I.speak(segs.first, rate: r, id: key);
+      Native.I.speak(segs.first, rate: r, id: key, pitch: pitch);
     }
     return true;
   }

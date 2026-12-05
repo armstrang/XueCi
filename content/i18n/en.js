@@ -677,6 +677,8 @@ I18N.en = {
   pyPh: 'xue2sheng1 · xuéshēng',
   pyCheck: 'Check',
   pyHelp: 'Tones: a number 1–4 after each syllable (the neutral tone needs none) or tone marks. ü can be typed as v.',
+  hzPh: 'Type the character',
+  hzHelp: 'Use your phone’s Chinese keyboard. Type the character for the pinyin in brackets.',
   pyToneless: 'The tones are missing. Add numbers 1–4 or tone marks.',
   pyAlt: h => `Accepted: ${h} has the same meaning.`,
   tPy: 'Type pinyin',

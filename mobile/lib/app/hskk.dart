@@ -24,11 +24,15 @@ List<String> hkKinds(int lv) => switch (lv) {
   _ => const ['s', 't', 'q', 'x'],
 };
 
-/// the mock test: how many of each part, as on the real paper
+/// the mock test: how many of each part. From 13 Dec 2026 the speaking test is part of HSK 3–6 (CLEC samples, as
+/// reported by SayMei / Mandarin Zone; not yet checked against the official paper): HSK 3 repeat 8 × 10 s · a sentence
+/// per photo 5 × 15 s · two printed questions (3 min to prepare, 1.5 min each); HSK 5 retell 2 × 1.5 min · a story from
+/// 3 photos · two questions × 2.5 min. Photo parts wait for the pictures; HSK 4 (Menengah) keeps the old paper until
+/// its retell texts exist
 List<(String, int)> hkPaper(int lv) => switch (lv) {
-  1 => const [('r', 15), ('a', 10), ('q', 2)],
+  1 => const [('r', 8), ('q', 2)],
   2 => const [('x', 10), ('t', 2), ('q', 2)],
-  _ => const [('s', 3), ('t', 1), ('q', 2)],
+  _ => const [('s', 2), ('q', 2)],
 };
 
 /// a part heard, not read: no text until it is answered
@@ -42,7 +46,8 @@ int hkOpen(int hskLevel) => hskLevel <= 3 ? 1 : (hskLevel == 4 ? 2 : 3);
 
 /// seconds to answer one item (a text read aloud: by its length, about 1.6 characters a second plus a margin)
 int hkAnswerSec(String k, int lv, {int chars = 0}) => switch (k) {
-  'r' || 'x' => 15,
+  'r' => 10,
+  'x' => 15,
   'a' => 15,
   's' => lv == 2 ? 45 : 90,
   't' => math.max(45, (chars / 1.6).round() + 20),

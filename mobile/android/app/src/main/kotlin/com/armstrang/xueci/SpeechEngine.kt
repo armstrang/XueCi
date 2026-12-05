@@ -48,6 +48,7 @@ class SpeechEngine(
     private var pendingSegments: List<String>? = null
     private var pendingRate = 0.9f
     private var pendingPauseMs = 0L
+    private var pendingPitch = 1.0f
     private var utteranceSeq = 0
     private var activeFinalId: String? = null
     private var focusRequest: AudioFocusRequest? = null
@@ -106,21 +107,23 @@ class SpeechEngine(
         return arr.toString()
     }
 
-    fun speak(text: String, rate: Float = 0.9f) {
-        speakSegments(listOf(text), rate, 0L)
+    /** [pitch] 1.0 = the voice as it is; the HSK simulation lowers it for 男 and raises it for 女 */
+    fun speak(text: String, rate: Float = 0.9f, pitch: Float = 1.0f) {
+        speakSegments(listOf(text), rate, 0L, pitch)
     }
 
     /** Speaks one or more segments sequentially with silent pauses between them. */
-    fun speakSegments(segments: List<String>, rate: Float = 0.9f, pauseMs: Long = 280L) {
+    fun speakSegments(segments: List<String>, rate: Float = 0.9f, pauseMs: Long = 280L, pitch: Float = 1.0f) {
         val clean = segments.map { it.trim() }.filter { it.isNotEmpty() }
         if (clean.isEmpty()) return
         val clampedRate = rate.coerceIn(0.45f, 1.5f)
         when (state) {
-            "ready" -> speakNow(clean, clampedRate, pauseMs)
+            "ready" -> speakNow(clean, clampedRate, pauseMs, pitch.coerceIn(0.5f, 2.0f))
             "init" -> {
                 pendingSegments = clean
                 pendingRate = clampedRate
                 pendingPauseMs = pauseMs
+                pendingPitch = pitch.coerceIn(0.5f, 2.0f)
             }
             else -> emit("error", mapOf("code" to -100, "state" to state))
         }
@@ -203,7 +206,7 @@ class SpeechEngine(
                 if (state == "ready") {
                     val segs = pendingSegments
                     pendingSegments = null
-                    if (segs != null) speakNow(segs, pendingRate, pendingPauseMs)
+                    if (segs != null) speakNow(segs, pendingRate, pendingPauseMs, pendingPitch)
                 } else {
                     pendingSegments = null
                 }
@@ -366,14 +369,14 @@ class SpeechEngine(
         }
     }
 
-    private fun speakNow(segments: List<String>, rate: Float, pauseMs: Long) {
+    private fun speakNow(segments: List<String>, rate: Float, pauseMs: Long, pitch: Float = 1.0f) {
         val t = tts ?: return
         checkMediaVolume()
         requestFocus()
         runCatching {
             t.setAudioAttributes(speechAttrs)
             t.setSpeechRate(rate)
-            t.setPitch(1.0f)
+            t.setPitch(pitch)
         }
         val seq = ++utteranceSeq
         val lastIdx = segments.lastIndex
