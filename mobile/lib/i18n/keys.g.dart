@@ -712,6 +712,9 @@ mixin L10Keys {
   String get playDone => s('playDone');
   String playN(Object? a0) => f('playN', [a0]);
   String ppAnswered(Object? a0, Object? a1) => f('ppAnswered', [a0, a1]);
+  String get ppCellDone => s('ppCellDone');
+  String get ppCellFlag => s('ppCellFlag');
+  String get ppCellHere => s('ppCellHere');
   String get ppDivider => s('ppDivider');
   String get ppEndAll => s('ppEndAll');
   String get ppEndSec => s('ppEndSec');

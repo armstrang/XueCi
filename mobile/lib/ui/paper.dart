@@ -303,43 +303,71 @@ class _PaperState extends State<PaperScreen> {
             const SizedBox(height: 14),
             Flexible(
               child: SingleChildScrollView(
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final x in cells)
-                      Press(
-                        onTap: () {
-                          Navigator.of(c).maybePop();
-                          _jump(x.pi, x.i);
-                        },
-                        label: '${x.no}${x.flag ? ' ★' : ''}',
-                        scale: .92,
-                        child: Container(
-                          width: 48,
-                          height: 48,
-                          decoration: BoxDecoration(
-                            color: x.done ? th.acc.withValues(alpha: .16) : p.cardC,
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                              color: x.pi == r.pi ? th.acc : (x.done ? th.acc.withValues(alpha: .5) : p.line),
-                              width: x.pi == r.pi ? 2 : 1,
-                            ),
-                          ),
-                          child: Stack(
-                            children: [
-                              Center(
-                                child: Text(
-                                  '${x.no}',
-                                  style: F.s(15, w: FontWeight.w800, c: x.done ? th.acc : p.fg, feat: F.tab),
+                child: LayoutBuilder(
+                  builder: (_, box) {
+                    // as many columns of at least 48 dp as fit, the cells stretched so the rows end at the edge
+                    const gap = 8.0;
+                    final cols = ((box.maxWidth + gap) / (52 + gap)).floor().clamp(5, 12);
+                    final w = (box.maxWidth - (cols - 1) * gap) / cols;
+                    return Wrap(
+                      spacing: gap,
+                      runSpacing: gap,
+                      children: [
+                        for (final x in cells)
+                          Press(
+                            onTap: () {
+                              Navigator.of(c).maybePop();
+                              _jump(x.pi, x.i);
+                            },
+                            label: [
+                              '${x.no}',
+                              if (x.done) t.ppCellDone,
+                              if (x.flag) t.ppCellFlag,
+                              if (x.pi == r.pi) t.ppCellHere,
+                            ].join(', '),
+                            selected: x.pi == r.pi,
+                            scale: .92,
+                            child: Container(
+                              width: w,
+                              height: math.min(w, 56),
+                              decoration: BoxDecoration(
+                                color: x.done ? th.acc.withValues(alpha: .16) : p.cardC,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: x.pi == r.pi ? th.acc : (x.done ? th.acc.withValues(alpha: .5) : p.line),
+                                  width: x.pi == r.pi ? 2 : 1,
                                 ),
                               ),
-                              if (x.flag) Positioned(right: 3, top: 3, child: Icon2(I.star, size: 11, color: th.acc, width: 2.4)),
-                            ],
+                              child: Stack(
+                                children: [
+                                  Center(
+                                    child: Text(
+                                      '${x.no}',
+                                      style: F.s(15, w: FontWeight.w800, c: x.done ? th.acc : p.fg, feat: F.tab),
+                                    ),
+                                  ),
+                                  if (x.flag) Positioned(right: 4, top: 4, child: Icon2(I.star, size: 11, color: th.acc, width: 2.4)),
+                                  // answered: a small bar under the number, so it is not told by colour alone
+                                  if (x.done)
+                                    Positioned(
+                                      left: 0,
+                                      right: 0,
+                                      bottom: 6,
+                                      child: Center(
+                                        child: Container(
+                                          width: 14,
+                                          height: 3,
+                                          decoration: BoxDecoration(color: th.acc, borderRadius: BorderRadius.circular(2)),
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                  ],
+                      ],
+                    );
+                  },
                 ),
               ),
             ),
@@ -444,10 +472,12 @@ class _PaperState extends State<PaperScreen> {
     final inPage = ph == _Ph.page && r != null;
     String title = t.mkIntroT(L);
     if (inPage || ph == _Ph.sec) title = L10.text(t.partN[r!.sec.k]);
+    // a wide landscape screen shows a reading page as the computer test does: the text left, the questions right
+    final sideBySide = inPage && _splitKinds.contains(r.page.u.k) && r.sec.k != 'listen' && MediaQuery.sizeOf(context).width >= 960;
     return SafeArea(
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
+          constraints: BoxConstraints(maxWidth: sideBySide ? 1180 : 720),
           child: Column(
             children: [
               Padding(
@@ -571,16 +601,22 @@ class _PaperState extends State<PaperScreen> {
                 _secZh(s.k),
                 style: F.s(18, family: F.hz, w: FontWeight.w700, c: th.acc),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 14),
               Expanded(
-                child: Text(
-                  L10.text(t.partN[s.k]),
-                  style: F.s(15.5, w: FontWeight.w700, c: p.fg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      L10.text(t.partN[s.k]),
+                      style: F.s(15.5, w: FontWeight.w700, c: p.fg),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      t.mkRows(s.n, (s.sec / 60).round()),
+                      style: F.s(13, c: p.soft, feat: F.tab),
+                    ),
+                  ],
                 ),
-              ),
-              Text(
-                t.mkRows(s.n, (s.sec / 60).round()),
-                style: F.s(13, c: p.soft, feat: F.tab),
               ),
             ],
           ),
@@ -740,7 +776,7 @@ class _PaperState extends State<PaperScreen> {
               if (r.pi > 0) ...[
                 Expanded(
                   flex: 2,
-                  child: MainBtn(t.ppPrev, onTap: () => _go(-1), wide: true, radius: 16, color: p.sunk),
+                  child: MainBtn(t.ppPrev, onTap: () => _go(-1), wide: true, radius: 16, color: p.sunk, fit: true),
                 ),
                 const SizedBox(width: 10),
               ],
@@ -751,6 +787,7 @@ class _PaperState extends State<PaperScreen> {
                   onTap: () => _go(1),
                   wide: true,
                   radius: 16,
+                  fit: true,
                 ),
               ),
             ],
@@ -775,6 +812,8 @@ class _PaperState extends State<PaperScreen> {
 
   /// a reading page as the computer test shows it: the sentences or the text above, the choices below, a handle
   /// between the two to give either more room
+  static const _splitKinds = {'pair', 'gap', 'gapw', 'ins', 'po', 'picr', 'rq', 'cz'};
+
   ({List<Widget> top, List<Widget> bottom})? _splitOf(PPage pg, bool listen) {
     if (listen) return null;
     final u = pg.u;
@@ -1698,24 +1737,31 @@ class _WaveState extends State<_Wave> with SingleTickerProviderStateMixin {
       child: ClipRect(
         child: SizedBox(
           height: 18 * widget.h,
-          child: AnimatedBuilder(
-            animation: _c,
-            builder: (_, _) => Row(
-              children: [
-                for (var i = 0; i < widget.bars; i++) ...[
-                  Container(
-                    width: 3,
-                    height:
-                        widget.h *
-                        (widget.on
-                            ? 4 + (hs[i % hs.length] - 4) * (.55 + .45 * math.sin((_c.value + i / 7) * 2 * math.pi).abs())
-                            : hs[i % hs.length] * .7),
-                    decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(2)),
-                  ),
-                  if (i < widget.bars - 1) const SizedBox(width: 3),
-                ],
-              ],
-            ),
+          // as many bars as the room holds: a narrow chip (large text, small phone) shows fewer
+          child: LayoutBuilder(
+            builder: (_, box) {
+              final n = box.maxWidth.isFinite ? math.max(3, math.min(widget.bars, ((box.maxWidth + 3) / 6).floor())) : widget.bars;
+              return AnimatedBuilder(
+                animation: _c,
+                builder: (_, _) => Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < n; i++) ...[
+                      Container(
+                        width: 3,
+                        height:
+                            widget.h *
+                            (widget.on
+                                ? 4 + (hs[i % hs.length] - 4) * (.55 + .45 * math.sin((_c.value + i / 7) * 2 * math.pi).abs())
+                                : hs[i % hs.length] * .7),
+                        decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(2)),
+                      ),
+                      if (i < n - 1) const SizedBox(width: 3),
+                    ],
+                  ],
+                ),
+              );
+            },
           ),
         ),
       ),
@@ -1760,7 +1806,17 @@ class _SplitPane extends StatefulWidget {
 }
 
 class _SplitPaneState extends State<_SplitPane> {
-  double f = .48; // the top pane's share
+  double f = .48; // the first pane's share (the text: top, or left on a wide screen)
+  static const _stops = [.3, .48, .7];
+
+  void _set(double v) => setState(() => f = v.clamp(.22, .78));
+
+  /// a tap on the handle steps through three sizes: the same as dragging, for anyone who can't drag
+  void _step() {
+    final i = _stops.indexWhere((x) => x > f + .01);
+    _set(i < 0 ? _stops.first : _stops[i]);
+  }
+
   @override
   Widget build(BuildContext context) {
     final th = Th.of(context);
@@ -1768,38 +1824,62 @@ class _SplitPaneState extends State<_SplitPane> {
     return LayoutBuilder(
       builder: (c, k) {
         const handle = 28.0;
-        final h = k.maxHeight - handle;
-        final top = (h * f).clamp(h * .22, h * .78);
+        // wide (a tablet on its side): the text on the left, the questions on the right, as on the computer test
+        final side = k.maxWidth >= 900;
+        final room = (side ? k.maxWidth : k.maxHeight) - handle;
+        final first = (room * f).clamp(room * .22, room * .78);
+        final textPane = Paper(
+          radius: 18,
+          padding: EdgeInsets.zero,
+          child: ListView(padding: const EdgeInsets.fromLTRB(14, 12, 14, 12), children: widget.top),
+        );
+        final grip = Semantics(
+          label: widget.label,
+          value: '${(f * 100).round()}%',
+          increasedValue: '${((f + .1).clamp(.22, .78) * 100).round()}%',
+          decreasedValue: '${((f - .1).clamp(.22, .78) * 100).round()}%',
+          onIncrease: () => _set(f + .1),
+          onDecrease: () => _set(f - .1),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: _step,
+            onVerticalDragUpdate: side ? null : (d) => _set((first + d.delta.dy) / room),
+            onHorizontalDragUpdate: side ? (d) => _set((first + d.delta.dx) / room) : null,
+            child: SizedBox(
+              width: side ? handle : null,
+              height: side ? null : handle,
+              child: Center(
+                child: Container(
+                  width: side ? 5 : 44,
+                  height: side ? 44 : 5,
+                  decoration: BoxDecoration(color: p.mute.withValues(alpha: .7), borderRadius: BorderRadius.circular(3)),
+                ),
+              ),
+            ),
+          ),
+        );
+        if (side) {
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(width: first - 16, child: textPane),
+                grip,
+                Expanded(
+                  child: ListView(padding: const EdgeInsets.only(bottom: 12), children: widget.bottom),
+                ),
+              ],
+            ),
+          );
+        }
         return Column(
           children: [
             SizedBox(
-              height: top,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Paper(
-                  radius: 18,
-                  padding: EdgeInsets.zero,
-                  child: ListView(padding: const EdgeInsets.fromLTRB(14, 12, 14, 12), children: widget.top),
-                ),
-              ),
+              height: first,
+              child: Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: textPane),
             ),
-            Semantics(
-              label: widget.label,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onVerticalDragUpdate: (d) => setState(() => f = ((top + d.delta.dy) / h).clamp(.22, .78)),
-                child: SizedBox(
-                  height: handle,
-                  child: Center(
-                    child: Container(
-                      width: 44,
-                      height: 5,
-                      decoration: BoxDecoration(color: p.mute.withValues(alpha: .7), borderRadius: BorderRadius.circular(3)),
-                    ),
-                  ),
-                ),
-              ),
-            ),
+            grip,
             Expanded(
               child: ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 12), children: widget.bottom),
             ),

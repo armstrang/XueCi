@@ -125,6 +125,9 @@ class MainBtn extends StatelessWidget {
 
   /// the screen's main action (Next, Start): 56 tall, larger text
   final bool big;
+
+  /// one line that shrinks to fit (a narrow button with large text) instead of breaking inside a word
+  final bool fit;
   const MainBtn(
     this.label, {
     super.key,
@@ -138,6 +141,7 @@ class MainBtn extends StatelessWidget {
     this.fontSize = 15,
     this.semantics,
     this.big = false,
+    this.fit = false,
   });
   @override
   Widget build(BuildContext context) {
@@ -173,13 +177,18 @@ class MainBtn extends StatelessWidget {
           if (icon != null) ...[Icon2(icon!, size: 15, color: fg), const SizedBox(width: 7)],
           ?lead,
           Flexible(
-            child: Text(
-              label,
-              style: F.s(fontSize, w: FontWeight.w700, c: fg),
-              overflow: TextOverflow.ellipsis,
-              maxLines: 2,
-              textAlign: TextAlign.center,
-            ),
+            child: fit
+                ? FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(label, style: F.s(fontSize, w: FontWeight.w700, c: fg), maxLines: 1),
+                  )
+                : Text(
+                    label,
+                    style: F.s(fontSize, w: FontWeight.w700, c: fg),
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 2,
+                    textAlign: TextAlign.center,
+                  ),
           ),
         ],
       ),

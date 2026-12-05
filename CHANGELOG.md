@@ -9,6 +9,7 @@ Regular changes to main produce alpha test builds. An explicitly authorized fina
 - At the end, every question is reviewed with the script and its translation.
 - The paper looks like the computer-based test: an answer sheet to jump to any question, a star to mark questions to come back to, and the passage and its questions side by side with a handle to resize them.
 - Five complete papers for every level, so a new simulation rarely repeats what you saw last time.
+- On a tablet held sideways, reading passages sit beside their questions. The answer sheet fills the screen, and large text no longer squeezes the buttons.
 - HSKK: Dasar gains the photo part, and Menengah and Lanjutan the story told from three pictures.
 
 ## v1.15
