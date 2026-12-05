@@ -1,0 +1,717 @@
+# HSK 6 simulation bank (新版HSK 六级: 听力 40 · 阅读 40 · 书写 2; about 30 / 40 / 45 minutes). Format: make_mock.py.
+# Written for XueCi (Claude, Dec 2026) after the structure of the official sample paper; not official questions.
+# dq = a dialogue and its question; mq = an interview with four questions; ml = a talk with four questions; cz = a
+# passage with five gaps, four words each; ins = a passage with five gaps and six sentences; rq = a text and four
+# questions; es = an essay with given words (150 characters); el = an essay on a topic (300 characters).
+
+# Paper A
+
+## dq a1
+say: 女：这个方案你再考虑考虑，别急着下结论。/男：我已经反复比较过了，这个方案的成本最低，风险也最小。/问：男的认为这个方案怎么样？
+opt: 成本太高/成本低、风险小/需要再考虑/风险很大
+ans: B
+tr: Pertimbangkan lagi rencana ini, jangan buru-buru menyimpulkan. — Sudah kubandingkan berulang kali, biayanya paling rendah dan risikonya paling kecil. Bagaimana rencana itu menurut si laki-laki? | Think this plan over again; don't rush to a conclusion. — I've compared it again and again; it's the cheapest and the least risky. What does the man think of the plan?
+
+## dq a2
+say: 男：你们这次调查的范围是不是太小了？/女：确实只调查了一个城市，不过下一步我们打算扩大到全省。/问：女的下一步打算做什么？
+opt: 停止调查/扩大调查范围/换一个城市/发表结果
+ans: B
+tr: Cakupan survei kalian kali ini terlalu sempit? — Memang hanya satu kota, tapi langkah berikutnya kami akan memperluas ke seluruh provinsi. Apa rencana si perempuan berikutnya? | Wasn't your survey too narrow? — It covered only one city, but next we'll extend it to the whole province. What does the woman plan to do next?
+
+## dq a3
+say: 女：老张退休以后好像比以前更忙了。/男：可不是嘛，又是学书法，又是当志愿者，每天的日程排得满满的。/问：关于老张，可以知道什么？
+opt: 身体不好/退休后很忙/还在上班/想去旅游
+ans: B
+tr: Lao Zhang setelah pensiun sepertinya lebih sibuk dari dulu. — Benar, belajar kaligrafi, jadi relawan, jadwalnya penuh tiap hari. Apa yang diketahui tentang Lao Zhang? | Old Zhang seems busier since he retired. — Too true: calligraphy classes, volunteering — his days are packed. What do we learn about Old Zhang?
+
+## dq a4
+say: 男：这篇论文的数据你核对过了吗？/女：核对了三遍，应该不会有问题，不过保险起见，你再帮我看一下吧。/问：女的请男的做什么？
+opt: 写论文/再检查一下数据/发表论文/收集数据
+ans: B
+tr: Data makalah ini sudah kamu cek? — Sudah tiga kali, mestinya tak ada masalah, tapi supaya aman tolong periksa lagi. Apa yang diminta si perempuan? | Have you checked the figures in this paper? — Three times, it should be fine, but to be safe please look again. What does the woman ask the man to do?
+
+## dq a5
+say: 女：听说你们公司要裁员？/男：只是传言而已，公司今年效益很好，还在扩大招聘呢。/问：男的是什么意思？
+opt: 公司要裁员/裁员只是传言/公司效益不好/他要离职
+ans: B
+tr: Katanya perusahaanmu mau PHK? — Itu cuma kabar angin, kinerja perusahaan tahun ini bagus, malah sedang menambah rekrutmen. Apa maksud si laki-laki? | I hear your company's cutting jobs? — Just a rumour; business is good this year and we're even hiring more. What does the man mean?
+
+## dq a6
+say: 男：你怎么想起来学古琴了？/女：我一直对传统文化感兴趣，而且弹古琴能让人静下心来，正好缓解工作压力。/问：女的为什么学古琴？
+opt: 为了找工作/对传统文化感兴趣，也能减压/朋友推荐/想参加比赛
+ans: B
+tr: Kok kepikiran belajar guqin? — Aku sejak dulu tertarik budaya tradisional, dan memainkan guqin menenangkan hati, pas untuk meredakan tekanan kerja. Kenapa si perempuan belajar guqin? | What made you take up the guqin? — I've always loved traditional culture, and playing calms me — good for work stress. Why is the woman learning the guqin?
+
+## dq a7
+say: 女：这家餐厅的服务员态度真差。/男：算了，别跟他们计较了，菜做得不错就行，下次换一家吧。/问：男的态度是什么？
+opt: 要去投诉/不想计较/很生气/要求退钱
+ans: B
+tr: Sikap pelayan restoran ini buruk sekali. — Sudahlah, jangan diributkan, yang penting masakannya enak, lain kali ganti tempat. Bagaimana sikap si laki-laki? | The staff here are so rude. — Forget it, don't make an issue of it; the food's good, we'll go elsewhere next time. What is the man's attitude?
+
+## dq a8
+say: 男：这个项目能顺利完成，多亏了你在中间协调。/女：哪里，主要还是大家配合得好，我只是做了自己该做的。/问：女的是什么意思？
+opt: 自己功劳最大/成功靠大家配合/项目没有完成/不想再协调了
+ans: B
+tr: Proyek ini selesai lancar berkat koordinasimu. — Ah, terutama karena semua bekerja sama dengan baik, aku hanya melakukan bagianku. Apa maksud si perempuan? | We finished this project smoothly thanks to your coordinating. — Not at all, it was mainly everyone working well together; I just did my part. What does the woman mean?
+
+## mq a1
+say: 女：今天我们请来的嘉宾是一位纪录片导演，陈先生。陈导，您最近拍了一部关于传统手工艺的纪录片，为什么选择这个题材？/男：这些年我走了很多地方，发现很多传统手艺正在消失。会做的老人越来越少，年轻人又不愿意学。我想用镜头把它们记录下来，至少让后人知道曾经有过这样的东西。/女：拍摄过程中最难的是什么？/男：最难的是取得老师傅的信任。很多老人一开始并不愿意被拍，我们常常要在一个村子里住上一两个月，跟他们一起生活，慢慢成为朋友。/女：片子播出以后，反响怎么样？/男：出乎意料地好。很多年轻人看完以后，专门去拜师学艺，这是我最高兴的。
+allow: 嘉宾/纪录片/导演/陈/陈导/手工艺/题材/手艺/镜头/后人/拍摄/老师傅/片子/播出/反响/出乎意料/拜师学艺
+ask: 陈先生的纪录片是关于什么的？
+opt: 城市发展/传统手工艺/年轻人的工作/农村教育
+ans: B
+ask: 陈先生为什么拍这部纪录片？
+opt: 赚钱/很多传统手艺正在消失/朋友让他拍/参加比赛
+ans: B
+ask: 拍摄过程中最难的是什么？
+opt: 没有钱/取得老师傅的信任/天气不好/找不到地方
+ans: B
+ask: 纪录片播出以后，什么让陈先生最高兴？
+opt: 得了奖/有年轻人去拜师学艺/赚了很多钱/老人们出名了
+ans: B
+tr: Wawancara dengan sutradara dokumenter Chen tentang filmnya mengenai kerajinan tradisional yang mulai hilang: tersulit mendapat kepercayaan para empu tua, kru tinggal sebulan dua bulan di desa sampai berteman. Tanggapannya di luar dugaan baik; banyak anak muda lalu berguru, itulah yang paling menggembirakannya. | An interview with documentary director Chen about his film on vanishing traditional crafts: the hardest part was winning the old masters' trust, so the crew lived in villages for a month or two until they became friends. The response surpassed expectations — many young people went to learn from masters, which pleased him most.
+
+## mq a2
+say: 男：王教授，现在很多人说“慢阅读”，您怎么理解这个概念？/女：所谓慢阅读，不是说读得越慢越好，而是强调阅读时要投入、要思考。现在的信息太多了，大家习惯了快速浏览，看完就忘，很少真正停下来想一想。/男：那您觉得应该怎么培养慢阅读的习惯？/女：首先要选好书，不必贪多。其次，可以边读边做笔记，写下自己的感受和疑问。最后，读完以后最好能和别人交流，这样理解会更深。/男：您自己每年读多少本书？/女：不多，二三十本吧。但是每一本我都会读好几遍。
+allow: 王教授/概念/浏览/不必/贪多/疑问/所谓
+ask: 王教授认为“慢阅读”强调的是什么？
+opt: 读得越慢越好/阅读时要投入和思考/每天读很长时间/只读古代的书
+ans: B
+ask: 王教授认为现在很多人阅读有什么问题？
+opt: 读得太少/习惯快速浏览，看完就忘/只看报纸/不买书
+ans: B
+ask: 下面哪一个不是王教授的建议？
+opt: 选好书/边读边做笔记/每天读十本书/和别人交流
+ans: C
+ask: 关于王教授自己，可以知道什么？
+opt: 每年读一百多本书/每本书读好几遍/不喜欢读书/只读小说
+ans: B
+tr: Profesor Wang menjelaskan “membaca lambat”: bukan makin pelan makin baik, melainkan membaca dengan sungguh-sungguh dan berpikir; kini orang terbiasa membaca sekilas dan cepat lupa. Sarannya: pilih buku yang baik dan tak usah banyak, membuat catatan, lalu berdiskusi. Ia sendiri membaca dua tiga puluh buku setahun, masing-masing beberapa kali. | Professor Wang explains “slow reading”: not slowness for its own sake but reading with full attention and thought, unlike today's skimming and forgetting. Choose good books, don't overdo it, take notes, then discuss. She reads twenty or thirty books a year, each several times.
+
+## mq a3
+say: 女：李总，您的公司是做外卖包装的，近几年环保要求越来越高，对你们有什么影响？/男：影响很大。以前我们主要生产塑料餐盒，成本低，但是对环境不好。前几年开始，我们把一半以上的生产线改成了生产可降解的纸质餐盒。/女：转型的过程顺利吗？/男：一开始很困难，纸盒的成本比塑料盒高了将近一倍，很多客户不愿意接受。后来随着政策的支持和消费者环保意识的提高，订单才慢慢多了起来。/女：您对未来有什么打算？/男：我们正在和大学合作，研发更便宜、更结实的环保材料，希望三年内把成本降到和塑料盒差不多。
+allow: 李总/外卖/包装/环保/塑料/餐盒/生产线/可降解/纸质/转型/纸盒/塑料盒/将近/政策/消费者/意识/订单/研发/结实
+ask: 李总的公司以前主要生产什么？
+opt: 纸质餐盒/塑料餐盒/电子产品/衣服
+ans: B
+ask: 转型一开始为什么很困难？
+opt: 找不到工人/纸盒成本高，客户不愿意接受/政府不支持/技术不够
+ans: B
+ask: 后来订单为什么多了起来？
+opt: 价格降低了/政策支持和消费者环保意识提高/换了老板/做了很多广告
+ans: B
+ask: 李总希望三年内实现什么目标？
+opt: 公司上市/把环保材料的成本降到和塑料盒差不多/开很多分公司/不再生产餐盒
+ans: B
+tr: Wawancara dengan Direktur Li, produsen kemasan makanan antar: karena tuntutan lingkungan, lebih dari separuh lini produksinya diubah dari kotak plastik ke kotak kertas yang dapat terurai. Awalnya sulit karena biaya hampir dua kali lipat, lalu pesanan naik berkat dukungan kebijakan dan kesadaran konsumen. Kini bekerja sama dengan universitas agar dalam tiga tahun biayanya setara plastik. | An interview with Mr Li, maker of takeaway packaging: tougher green rules led him to switch over half his lines from plastic boxes to biodegradable paper. It was hard at first — nearly double the cost — but orders grew with policy support and greener consumers. He's working with a university to bring costs down to plastic levels within three years.
+
+## mq a4
+say: 男：张医生，最近很多年轻人说自己总是很累，睡了很久还是没精神，这是怎么回事？/女：这种情况很常见，我们叫它“慢性疲劳”。原因有很多，比如长期熬夜、缺少运动、饮食不规律，还有心理压力大。/男：那应该怎么改善呢？/女：最重要的是调整作息，每天固定时间睡觉和起床，就算周末也不要睡懒觉。另外，每周至少运动三次，每次三十分钟左右。饮食上要多吃蔬菜水果，少吃油炸食品。/男：如果这些都做了还是没有好转呢？/女：那就要及时到医院检查，排除其他疾病的可能。
+allow: 张医生/慢性/疲劳/熬夜/饮食/规律/作息/固定/睡懒觉/油炸/好转/排除/疾病
+ask: 张医生说的“慢性疲劳”是什么情况？
+opt: 总是很累，睡了很久也没精神/经常生病/吃得太多/睡不着觉
+ans: A
+ask: 下面哪一个不是慢性疲劳的原因？
+opt: 长期熬夜/缺少运动/心理压力大/经常旅行
+ans: D
+ask: 张医生认为最重要的是什么？
+opt: 多吃药/调整作息/周末多睡觉/少工作
+ans: B
+ask: 如果改善以后还没有好转，应该怎么办？
+opt: 继续等待/及时到医院检查/换一份工作/多喝咖啡
+ans: B
+tr: Dokter Zhang menjelaskan “kelelahan kronis”: selalu lelah meski tidur lama; penyebabnya begadang, kurang gerak, makan tak teratur dan tekanan batin. Yang terpenting mengatur jam tidur tetap, juga di akhir pekan; olahraga minimal tiga kali seminggu, banyak sayur buah. Kalau tak membaik, segera periksa ke rumah sakit. | Dr Zhang explains “chronic fatigue”: always tired however long you sleep, from late nights, lack of exercise, irregular meals and stress. Most important is a fixed sleep schedule, even at weekends; exercise three times a week, eat more fruit and veg. If it doesn't improve, see a doctor promptly.
+
+## mq a5
+say: 女：您好，欢迎来到我们的节目。您是一位很年轻的乡村医生，为什么大学毕业后选择回到农村工作？/男：我就是在这个村子里长大的。小时候，村里人生病了要走很远的山路去县城看病，有的老人因为耽误了时间，小病拖成了大病。从那时起，我就想当一名医生，回来为乡亲们服务。/女：在农村当医生，最大的困难是什么？/男：一是设备不够，很多检查做不了；二是村里老人多，很多人对健康知识了解得少。所以我除了看病，还经常给大家讲怎么预防疾病。/女：您会一直留在这里吗？/男：会的。现在村里通了网络，我可以和城里的大医院远程会诊，条件已经比以前好多了。
+allow: 乡村/山路/县城/耽误/拖/乡亲/设备/预防/疾病/通/远程会诊
+ask: 男的为什么回农村当医生？
+opt: 城里找不到工作/想为乡亲们服务/工资高/父母让他回去
+ans: B
+ask: 男的小时候，村里人看病有什么困难？
+opt: 没有钱/要走很远的山路去县城/医生态度不好/药太贵
+ans: B
+ask: 在农村当医生，最大的困难有哪些？
+opt: 工资低和工作累/设备不够和老人缺少健康知识/交通不便和天气不好/病人太多
+ans: B
+ask: 现在村里的条件有什么变化？
+opt: 建了大医院/通了网络，可以远程会诊/来了很多医生/老人都搬走了
+ans: B
+tr: Seorang dokter desa muda kembali ke desanya karena dulu warga harus berjalan jauh lewat gunung ke kota kabupaten dan penyakit ringan jadi parah. Kesulitan terbesar: peralatan kurang dan banyak lansia kurang pengetahuan kesehatan, maka ia juga mengajar cara mencegah penyakit. Kini desa sudah terhubung internet sehingga ia bisa berkonsultasi jarak jauh dengan rumah sakit besar. | A young village doctor came home because villagers once walked mountain paths to the county town and minor illnesses became serious. His challenges: too little equipment and older villagers with little health knowledge, so he teaches prevention too. Now the village has internet and he can consult big city hospitals remotely.
+
+## ml a1
+say: 你有没有这样的经历：明明知道应该做一件事，却总是找各种理由推迟？心理学上把这种现象叫做“拖延”。很多人以为拖延是因为懒，其实并不完全是这样。研究发现，拖延常常和害怕失败有关。有些人对自己要求太高，担心做不好，干脆就不开始。还有些人觉得任务太大，不知道从哪里下手。要克服拖延，一个有效的方法是把大任务分解成很多小步骤，每完成一步就给自己一点儿奖励。另外，也可以试试“五分钟法则”：告诉自己只做五分钟，往往一开始，就能继续做下去了。
+allow: 拖延/心理学/懒/干脆/下手/克服/分解/步骤/奖励/法则
+ask: 根据这段话，拖延常常和什么有关？
+opt: 身体不好/害怕失败/时间太多/工作太简单
+ans: B
+ask: 有些人为什么不开始做事？
+opt: 担心做不好/太忙了/没有人要求/不感兴趣
+ans: A
+ask: 说话人建议怎么对待大任务？
+opt: 让别人做/分成小步骤/最后再做/一次做完
+ans: B
+ask: “五分钟法则”的意思是什么？
+opt: 每次只工作五分钟/告诉自己只做五分钟，往往就能继续下去/每五分钟休息一次/五分钟内必须完成
+ans: B
+tr: Menunda pekerjaan sering dikira karena malas, padahal kerap terkait takut gagal: ada yang menuntut diri terlalu tinggi lalu tak memulai, ada yang merasa tugasnya terlalu besar. Caranya: pecah tugas besar menjadi langkah kecil dan beri hadiah tiap langkah, atau coba “aturan lima menit”: katakan hanya lima menit, biasanya setelah mulai bisa berlanjut. | Procrastination is often blamed on laziness but is frequently fear of failure: perfectionists don't start, others feel the task is too big. Break it into small steps with small rewards, or try the “five-minute rule”: tell yourself it's just five minutes — once started, you usually keep going.
+
+## ml a2
+say: 中国人吃饭有很多讲究，其中最有意思的是座位的安排。在正式的宴会上，座位一般分主座和客座。主人通常坐在正对门口的位置，最重要的客人坐在主人的右边。上菜的时候，第一道菜要先放在主宾面前，请主宾先吃。另外，在饭桌上，晚辈要等长辈先动筷子，自己才能开始吃。敬酒的时候，晚辈的杯子要比长辈的低一些，表示尊重。虽然现在年轻人吃饭越来越随意，但是在重要的场合，这些礼节仍然很受重视。
+allow: 讲究/座位/宴会/主座/客座/主宾/晚辈/长辈/动筷子/敬酒/随意/场合/礼节
+ask: 在正式宴会上，主人一般坐在哪儿？
+opt: 门口旁边/正对门口的位置/最后面/窗户旁边
+ans: B
+ask: 最重要的客人一般坐在哪儿？
+opt: 主人的左边/主人的右边/主人的对面/门口
+ans: B
+ask: 敬酒的时候，晚辈的杯子为什么要低一些？
+opt: 喝得少/表示尊重/杯子小/习惯不好
+ans: B
+ask: 关于这些礼节，下面哪一个正确？
+opt: 已经没有人遵守了/在重要的场合仍然很受重视/只有老人知道/只在南方有
+ans: B
+tr: Tata krama makan Tiongkok: dalam jamuan resmi tuan rumah duduk menghadap pintu, tamu terpenting di kanannya; hidangan pertama diletakkan di depan tamu utama; yang muda menunggu yang tua mengangkat sumpit; saat bersulang gelas yang muda sedikit lebih rendah tanda hormat. Kini anak muda lebih santai, tapi pada acara penting aturan ini tetap dijunjung. | Chinese dining etiquette: at a formal banquet the host faces the door with the chief guest on his right; the first dish goes before the chief guest; the young wait for elders to start; when toasting, the younger person's glass is held lower out of respect. Young people are more casual now, but on important occasions these customs still matter.
+
+## ml a3
+say: 大熊猫是中国特有的动物，被称为“国宝”。野生大熊猫主要生活在中国西部四川、甘肃等地的山区。大熊猫虽然属于食肉目动物，但是它们百分之九十九的食物都是竹子。一只成年大熊猫每天要花十几个小时吃东西，吃掉十几公斤竹子。由于竹子的营养不高，大熊猫平时活动得很少，大部分时间不是在吃就是在睡。过去，由于栖息地被破坏，大熊猫的数量一度减少到一千只左右。经过几十年的保护，现在野生大熊猫已经超过一千八百只，它们的等级也从“濒危”降为“易危”。
+allow: 大熊猫/特有/国宝/野生/四川/甘肃/山区/属于/食肉目/竹子/公斤/营养/栖息地/一度/等级/濒危/易危/降为/成年
+ask: 野生大熊猫主要生活在哪儿？
+opt: 中国北方的草原/四川、甘肃等地的山区/中国南方的海边/中国所有的城市
+ans: B
+ask: 大熊猫的食物主要是什么？
+opt: 肉/竹子/水果/鱼
+ans: B
+ask: 大熊猫为什么活动得很少？
+opt: 太胖了/竹子的营养不高/天气太冷/害怕人
+ans: B
+ask: 关于大熊猫的数量，可以知道什么？
+opt: 越来越少/经过保护已经超过一千八百只/只有一千只/已经没有野生的了
+ans: B
+tr: Panda raksasa khas Tiongkok, “harta nasional”, hidup liar di pegunungan Sichuan, Shaanxi dan Gansu. Meski tergolong karnivora, 99 persen makanannya bambu; panda dewasa makan belasan jam sehari. Karena bambu kurang bergizi, panda jarang bergerak. Dulu jumlahnya sempat turun ke sekitar seribu karena habitat rusak; setelah puluhan tahun dilindungi kini lebih dari 1.800, statusnya turun dari “terancam punah” ke “rentan”. | The giant panda, China's “national treasure”, lives wild in the mountains of Sichuan, Shaanxi and Gansu. Though classed as a carnivore, 99% of its diet is bamboo; adults eat for over ten hours a day. Bamboo is low in nutrition, so pandas move little. Habitat loss once cut numbers to about a thousand; after decades of protection there are over 1,800, and the status has eased from “endangered” to “vulnerable”.
+
+## cz a1
+text: 很多人都有过这样的体会：在一个陌生的城市，即使手里拿着地图，也常常会迷路。其实，人的方向感有很大的（1）。有的人天生方向感就强，到了新地方很快就能找到路；而有的人即使在自己住了很多年的城市，也会（2）走错路。科学家研究发现，方向感的好坏和大脑中一个叫“海马体”的部分（3）。经常锻炼方向感，比如多看地图、少用导航，这个部分就会变得更加（4）。所以，方向感并不完全是天生的，通过（5）是可以提高的。
+allow: 体会/陌生/方向感/天生/海马体/导航
+ask: （1）
+opt: 差别/关系/影响/问题
+ans: A
+ask: （2）
+opt: 偶尔/经常/从来/曾经
+ans: B
+ask: （3）
+opt: 有关/无关/相同/相反
+ans: A
+ask: （4）
+opt: 发达/安静/简单/普通
+ans: A
+ask: （5）
+opt: 训练/休息/吃药/睡觉
+ans: A
+tr: Rasa arah tiap orang sangat berbeda: ada yang bawaan kuat, ada yang tersesat di kota sendiri. Ilmuwan menemukan baik buruknya terkait bagian otak bernama hipokampus; sering melatihnya, misalnya membaca peta dan jarang memakai navigasi, membuat bagian itu lebih berkembang. Jadi rasa arah tidak sepenuhnya bawaan dan bisa ditingkatkan lewat latihan. | Sense of direction varies hugely: some are born with it, others get lost in their own city. It's linked to the hippocampus, which grows stronger with practice — reading maps, using sat-nav less. So it isn't wholly innate; training improves it.
+
+## cz a2
+text: 茶馆在中国有着悠久的历史。在过去，茶馆不仅是喝茶的地方，更是人们（1）信息、交流感情的重要场所。商人在这里谈生意，文人在这里讨论诗词，普通百姓在这里听书看戏。可以说，一个小小的茶馆，就是一个社会的（2）。随着生活节奏的加快，传统茶馆一度（3）冷落。不过近几年，一些经营者对茶馆进行了创新，在保留传统特色的（4），增加了读书、音乐等活动，吸引了不少年轻人。茶馆文化正在以新的方式（5）下去。
+allow: 茶馆/悠久/场所/商人/文人/诗词/百姓/听书/看戏/节奏/一度/冷落/经营者/创新/保留
+ask: （1）
+opt: 交换/交通/交代/交易
+ans: A
+ask: （2）
+opt: 缩影/影子/影响/电影
+ans: A
+ask: （3）
+opt: 受到/得到/达到/感到
+ans: A
+ask: （4）
+opt: 同时/时候/时间/时代
+ans: A
+ask: （5）
+opt: 传承/传说/传播/传染
+ans: A
+tr: Kedai teh di Tiongkok bersejarah panjang: dulu bukan hanya tempat minum teh, tapi juga tempat bertukar informasi; pedagang berbisnis, sastrawan membahas puisi, rakyat menonton pertunjukan — cerminan masyarakat. Seiring cepatnya hidup, kedai teh sempat sepi; kini sebagian pengelola berinovasi, mempertahankan ciri tradisional sambil menambah kegiatan baca dan musik, menarik anak muda. Budaya kedai teh diwariskan dengan cara baru. | Teahouses have a long history in China — places to swap news, do business, discuss poetry and watch performances: society in miniature. Faster lives left them neglected for a time, but innovative owners now keep tradition while adding reading and music, drawing young people. Teahouse culture is being passed on in new ways.
+
+## ins a1
+text: 你可能听说过“一万小时定律”：任何人只要在某个领域练习一万个小时，就能成为专家。（1）。但是后来有研究者指出，这个说法并不准确。（2）。比如，一个人每天重复同样的动作，即使练了一万个小时，水平也不一定会提高。真正有效的是“刻意练习”，（3）。另外，练习的时候还需要及时得到反馈，（4）。所以，与其盲目地追求练习的时间，（5）。
+allow: 定律/领域/刻意/反馈/与其/盲目
+opt: A=这个说法曾经非常流行，鼓励了很多人/B=也就是说，要不断地走出舒适区，挑战自己做不到的事情/C=练习的质量比练习的时间更重要/D=知道自己哪里做得不好，才能有针对性地改进/E=不如认真想想怎样让每一次练习都更有效/F=因此，有天赋的人一定能成功
+allow: 舒适区/针对性/天赋
+- （1） = A | (1) | (1)
+- （2） = C | (2) | (2)
+- （3） = B | (3) | (3)
+- （4） = D | (4) | (4)
+- （5） = E | (5) | (5)
+tr: “Aturan 10.000 jam” pernah sangat populer, tapi peneliti menyebut kualitas latihan lebih penting daripada lamanya: yang efektif adalah latihan terarah yang terus keluar dari zona nyaman, dengan umpan balik tepat waktu agar tahu bagian yang kurang. Daripada mengejar jam latihan, pikirkan cara membuat tiap latihan lebih efektif. | The “10,000-hour rule” was once popular, but researchers say quality matters more than time: what works is deliberate practice that keeps pushing past your comfort zone, with prompt feedback so you know what to fix. Rather than chasing hours, make each session count.
+
+## ins a2
+text: 现代人越来越离不开手机。（1）。有调查显示，很多人每天看手机的次数超过一百次，即使没有消息，也会忍不住拿起来看看。（2）。比如，有的人和朋友吃饭时一直低头看手机，（3）。为了改变这种状况，一些人开始尝试“数字断舍离”：（4）。经过一段时间，他们发现自己的注意力更集中了，睡眠也变好了。（5）。
+allow: 离不开/忍不住/状况/尝试/数字/断舍离/注意力/集中/睡眠
+opt: A=它给我们的生活带来了很多方便/B=这种过度依赖也带来了不少问题/C=忽视了身边的人/D=比如每天给自己规定不看手机的时间，睡前把手机放在卧室外面/E=看来，适当地远离手机，反而能让生活更美好/F=手机的价格越来越便宜
+allow: 过度/依赖/忽视/规定/卧室/远离
+- （1） = A | (1) | (1)
+- （2） = B | (2) | (2)
+- （3） = C | (3) | (3)
+- （4） = D | (4) | (4)
+- （5） = E | (5) | (5)
+tr: Orang modern makin tak bisa lepas dari ponsel; ponsel membawa banyak kemudahan, tapi ketergantungan berlebihan juga menimbulkan masalah, misalnya mengabaikan orang di sekitar. Sebagian orang mencoba “detoks digital”: menetapkan waktu tanpa ponsel, menaruhnya di luar kamar sebelum tidur. Fokus jadi lebih baik dan tidur lebih nyenyak; menjauh secukupnya justru membuat hidup lebih indah. | We can't live without our phones; they bring convenience but over-reliance causes problems, like ignoring the people around us. Some try a “digital declutter”: phone-free hours, phones out of the bedroom at night. They concentrate better and sleep better — a little distance makes life better.
+
+## rq a1
+text: 在中国北方的一个小村庄里，有一位七十多岁的老人，几十年如一日地在村口的山坡上种树。四十年前，这里是一片荒山，一刮风就满天黄沙。老人看着心疼，就开始一个人上山种树。刚开始的时候，很多人笑他傻，认为在这么干的地方根本种不活树。可是老人没有放弃，他从山下一桶一桶地挑水上山，一棵树死了，就再种一棵。慢慢地，山坡上的树越来越多，村里的年轻人也加入了进来。如今，这片荒山已经变成了一片树林，风沙少了，空气好了，还吸引了不少游客来参观。老人说：“我这辈子没做什么大事，就是种了一些树。”
+allow: 村庄/几十年如一日/山坡/荒山/刮风/黄沙/心疼/傻/桶/挑水/如今/树林/风沙/辈子
+ask: ★四十年前，村口的山坡是什么样子？
+opt: 有很多树/是一片荒山/有很多游客/是一个公园
+ans: B
+ask: ★刚开始种树的时候，很多人觉得：
+opt: 老人很了不起/树种不活/应该帮助老人/种树很赚钱
+ans: B
+ask: ★老人是怎么给树浇水的？
+opt: 用机器抽水/从山下挑水上山/等着下雨/让年轻人送水
+ans: B
+ask: ★下面哪一个不是种树带来的变化？
+opt: 风沙少了/空气好了/吸引了游客/老人成了富人
+ans: D
+tr: Di sebuah desa di utara Tiongkok, seorang kakek tujuh puluhan selama puluhan tahun menanam pohon di bukit gundul yang dulu berdebu tiap angin bertiup. Awalnya ia ditertawakan; ia memikul air ember demi ember ke atas bukit, menanam lagi bila pohon mati. Lama-lama anak muda ikut serta; kini bukit itu menjadi hutan, angin pasir berkurang, udara membaik, dan wisatawan datang. | In a northern village an old man has planted trees on a barren slope for decades. Once every wind brought yellow sand. People laughed at first; he carried water up bucket by bucket and replanted when trees died. Young villagers joined in; today the slope is a forest, the sandstorms have eased, the air is cleaner and tourists come to visit.
+
+## rq a2
+text: 共享经济是近年来出现的一种新的经济形式。它的核心是把闲置的资源拿出来与别人分享，从而提高资源的利用效率。比如，有的人把自己暂时不住的房子短期出租给游客，有的人在上下班的路上顺便拉上同路的乘客。对使用者来说，共享经济降低了成本；对提供者来说，又能获得额外的收入。不过，共享经济在快速发展的同时，也带来了一些新问题，比如安全保障、个人信息保护以及相关法律的不完善等。因此，如何对共享经济进行有效的管理，成为政府需要思考的问题。
+allow: 共享/经济/形式/核心/闲置/资源/分享/利用/短期/出租/顺便/同路/额外/保障/以及/法律/完善/政府
+ask: ★共享经济的核心是什么？
+opt: 买更多东西/把闲置资源与别人分享/开更多公司/降低工资
+ans: B
+ask: ★根据这段话，下面哪个属于共享经济？
+opt: 在超市买菜/把暂时不住的房子租给游客/去银行存钱/在家做饭
+ans: B
+ask: ★对提供者来说，共享经济有什么好处？
+opt: 降低成本/获得额外收入/认识朋友/不用工作
+ans: B
+ask: ★共享经济带来了什么问题？
+opt: 资源浪费/安全和个人信息保护等问题/价格太高/没有人使用
+ans: B
+tr: Ekonomi berbagi adalah bentuk ekonomi baru yang intinya membagikan sumber daya menganggur agar lebih efisien: menyewakan rumah yang sementara kosong kepada wisatawan, atau memberi tumpangan searah saat pergi-pulang kerja. Pengguna hemat biaya, penyedia dapat pendapatan tambahan. Namun muncul masalah keamanan, perlindungan data pribadi, dan hukum yang belum lengkap, sehingga pemerintah perlu memikirkan pengelolaannya. | The sharing economy puts idle resources to use: letting a home you're not using to tourists, giving a lift to someone going your way. Users save money and providers earn extra. But it raises issues of safety, personal data and incomplete laws, so governments must work out how to regulate it.
+
+## rq a3
+text: 很多父母都希望孩子能“赢在起跑线上”，于是从很小就让孩子上各种兴趣班：钢琴、画画儿、英语、游泳……孩子的周末被安排得满满的。然而，教育专家指出，过早、过多的学习安排，可能会让孩子失去对学习的兴趣，甚至产生厌学情绪。他们认为，对于学龄前的孩子来说，最重要的是保护好奇心，培养良好的习惯，而不是学会多少知识。孩子在自由玩耍中获得的创造力和解决问题的能力，往往比在课堂上学到的东西更有价值。专家建议，父母应该根据孩子的兴趣来选择，而不是盲目跟风。
+allow: 赢在起跑线上/起跑线/兴趣班/然而/过早/厌学/情绪/学龄前/好奇心/良好/玩耍/创造力/课堂/价值/盲目/跟风
+ask: ★“赢在起跑线上”在这段话中指的是：
+opt: 孩子跑步很快/让孩子从很小就开始学习/让孩子多玩儿/让孩子早点儿上学
+ans: B
+ask: ★教育专家认为过早、过多的学习安排可能会：
+opt: 让孩子更聪明/让孩子失去学习兴趣/让孩子身体更好/让孩子交更多朋友
+ans: B
+ask: ★对于学龄前的孩子，专家认为最重要的是：
+opt: 学会很多知识/保护好奇心，培养好习惯/上很多兴趣班/学好英语
+ans: B
+ask: ★专家建议父母怎么选择兴趣班？
+opt: 跟别人一样/根据孩子的兴趣/选最贵的/越多越好
+ans: B
+tr: Banyak orang tua ingin anaknya “menang sejak garis start” dan mendaftarkan berbagai kursus sejak kecil, akhir pekan penuh. Ahli mengingatkan belajar terlalu dini dan banyak bisa mematikan minat bahkan membuat benci belajar. Bagi anak prasekolah yang terpenting menjaga rasa ingin tahu dan kebiasaan baik; kreativitas dari bermain bebas sering lebih berharga. Pilih sesuai minat anak, jangan ikut-ikutan. | Many parents want children to “win at the starting line” and fill weekends with classes. Experts warn that too much too early can kill interest and even breed hatred of study. For pre-schoolers curiosity and good habits matter most; creativity from free play is often worth more. Choose by the child's interests, not by following the crowd.
+
+## rq a4
+text: 中国的造纸术是古代四大发明之一。早在两千多年前的西汉时期，中国就已经出现了用麻做的纸，但是这种纸很粗糙，不适合写字。东汉时期，有人对造纸术进行了重要的改进。他们用树皮、破布、旧渔网等便宜的材料造纸，不仅降低了成本，还提高了纸的质量。从此，纸逐渐代替了竹简和丝绸，成为人们主要的书写材料。后来，造纸术又传到了朝鲜、日本、阿拉伯和欧洲，对世界文化的发展产生了深远的影响。
+allow: 造纸术/四大发明/西汉/时期/麻/粗糙/东汉/改进/树皮/破布/渔网/逐渐/竹简/丝绸/书写/朝鲜/阿拉伯/欧洲/深远
+ask: ★西汉时期的纸有什么问题？
+opt: 太贵了/很粗糙，不适合写字/太少了/颜色不好
+ans: B
+ask: ★东汉时期的人用什么材料造纸？
+opt: 竹子和丝绸/树皮、破布、旧渔网等/金子/石头
+ans: B
+ask: ★东汉时期的改进带来了什么结果？
+opt: 纸变贵了/成本降低，质量提高/纸不能写字了/没有人用纸了
+ans: B
+ask: ★这段话主要介绍的是：
+opt: 一位古人的一生/造纸术的发展/竹简的历史/丝绸之路
+ans: B
+tr: Teknik pembuatan kertas salah satu empat penemuan besar Tiongkok kuno. Pada Han Barat sudah ada kertas rami tapi kasar. Pada Han Timur kertas diperbaiki dengan kulit kayu, kain bekas dan jala tua yang murah, menurunkan biaya dan menaikkan mutu; kertas lalu menggantikan bilah bambu dan sutra, dan teknik ini menyebar ke Korea, Jepang, Arab dan Eropa. | Papermaking is one of ancient China's four great inventions. Hemp paper existed in the Western Han but was coarse. In the Eastern Han it was improved with cheap bark, rags and old fishing nets, cutting cost and raising quality; paper replaced bamboo slips and silk and spread to Korea, Japan, the Arab world and Europe.
+
+## rq a5
+text: 我们常常听到这样的说法：左撇子更聪明。这种说法到底有没有科学根据呢？研究人员对上万人进行了调查，结果发现，左撇子和右撇子的平均智力水平几乎没有差别。不过，在一些特定的领域，比如艺术、音乐和某些体育项目中，左撇子的比例确实比较高。专家解释说，这可能是因为左撇子在一个以右手为主的世界里生活，需要更多地调整和适应，从而锻炼了大脑的某些能力。另外，在乒乓球、网球等对抗性运动中，对手不习惯和左撇子比赛，这也给了左撇子一定的优势。
+allow: 左撇子/右撇子/根据/智力/特定/领域/比例/某些/对抗性/对手/乒乓球
+ask: ★研究发现，左撇子和右撇子的平均智力：
+opt: 左撇子更高/几乎没有差别/右撇子更高/差别很大
+ans: B
+ask: ★在哪些领域，左撇子的比例比较高？
+opt: 数学和物理/艺术、音乐和某些体育项目/经济和法律/医学
+ans: B
+ask: ★专家认为左撇子在某些方面有优势的原因之一是：
+opt: 他们更努力/需要更多地调整和适应/他们吃得更好/他们睡得更多
+ans: B
+ask: ★在乒乓球比赛中，左撇子为什么有优势？
+opt: 力气更大/对手不习惯和他们比赛/跑得更快/个子更高
+ans: B
+tr: Benarkah orang kidal lebih pintar? Survei puluhan ribu orang menunjukkan rata-rata kecerdasan kidal dan tangan kanan hampir sama. Namun di bidang seni, musik dan beberapa olahraga, proporsi kidal memang lebih tinggi — mungkin karena hidup di dunia berpusat tangan kanan menuntut lebih banyak penyesuaian. Dalam tenis meja dan tenis, lawan tak terbiasa menghadapi kidal sehingga mereka diuntungkan. | Are left-handers cleverer? A survey of tens of thousands found average intelligence almost identical. But left-handers are over-represented in art, music and some sports — perhaps from adapting to a right-handed world — and in table tennis or tennis opponents aren't used to them, giving them an edge.
+
+## es a1
+ask: 请用下面的词语写一篇短文。
+word: 机会/失败/经验/勇气/成长
+min: 150
+ex: 大学三年级的时候，学校举办了一次创业比赛。我觉得这是一个难得的机会，就和几个同学一起报了名。我们准备了两个多月，设计了一个帮助老人使用手机的软件。可是比赛那天，因为准备不够充分，我们在回答评委的问题时表现得很紧张，最后没能进入决赛。这次失败让我非常难过，但是也让我积累了宝贵的经验：做事情不能只靠热情，还要认真准备每一个细节。更重要的是，我明白了，面对失败需要勇气。正是这次经历，让我真正成长了起来。
+allow: 创业/难得/设计/软件/充分/评委/决赛/宝贵/细节
+tr: Tulislah karangan pendek dengan kata-kata berikut. | Write a short passage using the words below.
+
+## el a1
+ask: 有人认为，人工智能的发展会让很多人失去工作；也有人认为，它会创造更多新的工作机会。你怎么看？请写一篇文章，谈谈你的观点。
+word: 人工智能/工作/未来
+min: 300
+ex: 近年来，人工智能发展得非常快，已经进入了我们生活的各个方面。有人担心，人工智能会让很多人失去工作；也有人认为，它会带来更多新的机会。在我看来，这两种看法都有道理，关键在于我们如何面对这种变化。一方面，不可否认，一些简单、重复的工作确实会被机器代替。比如，工厂里的流水线工人、超市的收银员，这些岗位的数量可能会越来越少。如果这些人不学习新的技能，就很可能面临失业的风险。另一方面，人工智能的发展也会创造很多以前没有的工作。比如，需要有人设计、维护和管理这些智能系统，还需要有人研究人工智能带来的法律和伦理问题。此外，那些需要创造力、沟通能力和情感交流的工作，比如老师、医生、艺术家，是机器很难完全代替的。因此，我认为，面对人工智能的发展，我们不必过于担心，而应该积极地学习新知识，提高自己的能力。只有不断学习，才能在未来的社会中找到自己的位置。
+allow: 人工智能/不可否认/流水线/收银员/岗位/技能/失业/维护/系统/伦理/此外/创造力/沟通/情感/艺术家/不必/过于/否认
+tr: Ada yang menganggap perkembangan AI akan membuat banyak orang kehilangan pekerjaan; ada pula yang menganggap AI menciptakan lebih banyak lapangan kerja baru. Bagaimana pendapatmu? Tulislah esai. | Some think AI will cost many people their jobs; others think it will create new ones. What do you think? Write an essay giving your view.
+
+# Paper B
+
+## dq b1
+say: 男：这次年度总结报告，领导要求下周一交。/女：时间这么紧？我手头还有两个项目没收尾呢，恐怕得加几天班了。/问：女的是什么意思？
+opt: 报告已经写完了/可能要加班/不想写报告/项目都完成了
+ans: B
+allow: 年度/手头/收尾
+tr: Laporan tahunan harus diserahkan Senin depan. — Mepet sekali? Aku masih punya dua proyek yang belum rampung, sepertinya harus lembur beberapa hari. Apa maksud si perempuan? | The annual report is due Monday. — That soon? I've two projects still to wrap up; I'll probably have to work late for a few days. What does the woman mean?
+
+## dq b2
+say: 女：你觉得这位应聘者怎么样？/男：专业能力没得说，就是沟通方面稍微欠缺一点儿，不过可以慢慢培养。/问：男的认为应聘者哪方面不足？
+opt: 专业能力/沟通能力/工作经验/学历
+ans: B
+allow: 应聘者/没得说/欠缺/沟通/学历
+tr: Bagaimana kandidat ini menurutmu? — Kemampuan profesionalnya tak perlu diragukan, hanya komunikasinya sedikit kurang, tapi bisa dibina pelan-pelan. Apa kekurangan kandidat menurut si laki-laki? | What do you think of this candidate? — Professionally excellent, a little weak in communication, but that can be developed. Where does the man think the candidate falls short?
+
+## dq b3
+say: 男：你们小区的停车问题解决了吗？/女：物业新建了一个地下停车场，现在总算不用为找车位发愁了。/问：停车问题是怎么解决的？
+opt: 限制买车/新建了地下停车场/让大家坐地铁/搬到别的小区
+ans: B
+allow: 小区/停车/物业/停车场/总算/车位/发愁/限制
+tr: Masalah parkir di kompleksmu sudah beres? — Pengelola membangun parkir bawah tanah, akhirnya tak perlu pusing cari tempat. Bagaimana masalahnya diselesaikan? | Has your estate sorted out the parking? — Management built an underground car park; at last we needn't worry about spaces. How was the parking problem solved?
+
+## dq b4
+say: 女：这部电影的票房很高，你觉得值得一看吗？/男：特效确实不错，可是故事情节太老套了，我看到一半就猜到结局了。/问：男的对电影的评价是什么？
+opt: 特效和情节都很好/特效不错但情节老套/完全不值得看/结局很意外
+ans: B
+allow: 票房/特效/情节/老套/结局/评价
+tr: Pendapatan film ini tinggi, layak ditonton? — Efek khususnya memang bagus, tapi alurnya klise, separuh jalan aku sudah menebak akhirnya. Bagaimana penilaian si laki-laki? | This film's taking a lot at the box office — worth seeing? — The effects are good but the plot's tired; I guessed the ending halfway. What does the man think of the film?
+
+## dq b5
+say: 男：最近股市波动挺大的，你还在投资吗？/女：我早就把大部分钱转到定期存款了，收益虽然低，但是心里踏实。/问：女的现在怎么理财？
+opt: 继续炒股/把钱放在定期存款/买房子/借给朋友
+ans: B
+allow: 股市/波动/投资/定期存款/收益/踏实/理财/炒股
+tr: Belakangan pasar saham bergejolak, kamu masih berinvestasi? — Sebagian besar uangku sudah lama kupindah ke deposito, hasilnya kecil tapi hati tenang. Bagaimana si perempuan mengelola uang sekarang? | The stock market's very volatile lately — still investing? — I moved most of my money into fixed deposits long ago; lower returns, but peace of mind. How does the woman manage her money now?
+
+## dq b6
+say: 女：你这次去外地考察，收获大吗？/男：挺大的，那边的管理模式很值得借鉴，我回来整理一份材料给大家参考。/问：男的打算做什么？
+opt: 再去外地/整理材料给大家参考/换一种管理方式/写一份总结交给领导
+ans: B
+allow: 外地/考察/收获/模式/借鉴/参考
+tr: Kunjungan studimu ke luar daerah kali ini banyak hasilnya? — Lumayan, model manajemen di sana layak dicontoh, aku akan menyusun bahan untuk referensi semua. Apa rencana si laki-laki? | Did you learn much on your study trip? — A lot; their management model is worth borrowing. I'll put together some material for everyone. What will the man do?
+
+## dq b7
+say: 男：你怎么把头发剪短了？/女：天气太热了，长头发每天打理太麻烦，干脆剪短了，凉快又省事。/问：女的为什么剪短头发？
+opt: 想换个风格/天气热，打理麻烦/男朋友喜欢/工作要求
+ans: B
+allow: 剪/打理/干脆/凉快/省事/风格
+tr: Kok rambutmu dipotong pendek? — Cuaca terlalu panas, rambut panjang repot dirawat tiap hari, sekalian saja dipotong, sejuk dan praktis. Kenapa si perempuan memotong rambut? | Why did you cut your hair short? — It's so hot and long hair's a chore every day, so I just cut it — cooler and less hassle. Why did the woman cut her hair?
+
+## dq b8
+say: 女：听说你辞职去读研究生了？/男：是啊，工作几年后发现自己的知识不够用了，想系统地学习一下，为以后的发展打好基础。/问：男的为什么去读研究生？
+opt: 找不到工作/想系统地学习，为以后打基础/父母要求/想当老师
+ans: B
+allow: 辞职/研究生/系统
+tr: Katanya kamu berhenti kerja untuk kuliah S2? — Iya, setelah beberapa tahun kerja aku merasa ilmuku kurang, ingin belajar secara sistematis untuk fondasi ke depan. Kenapa si laki-laki kuliah S2? | I hear you quit to do a master's? — Yes; after a few years' work I felt my knowledge wasn't enough, so I want to study systematically and lay a foundation. Why is the man doing a master's?
+
+## mq b1
+say: 女：今天我们请到了著名的建筑设计师林先生。林先生，您设计的这座图书馆获得了国际大奖，能谈谈您的设计理念吗？/男：我一直认为，建筑应该和周围的环境融为一体。这座图书馆建在山脚下，所以我们没有把它设计得很高，而是让它顺着山势延伸，屋顶上还种满了植物，远远看去就像山的一部分。/女：图书馆里面有什么特别的地方吗？/男：我们特别重视自然光。整个建筑有很多大窗户，白天基本不需要开灯。读者坐在窗边看书，抬头就能看到外面的山和树。/女：您觉得未来的建筑会是什么样子？/男：我希望未来的建筑能更节能、更环保，同时也更有人情味，让人在里面感到舒服和自在。
+allow: 建筑/设计师/林/林先生/理念/融为一体/山脚/山势/延伸/屋顶/植物/自然光/节能/环保/人情味/自在/抬头
+ask: 林先生的设计理念是什么？
+opt: 建筑要越高越好/建筑应该和周围环境融为一体/建筑要用最贵的材料/建筑要有很多颜色
+ans: B
+ask: 为什么图书馆没有设计得很高？
+opt: 钱不够/建在山脚下，要顺着山势/政府不允许/读者不喜欢高楼
+ans: B
+ask: 图书馆里面有什么特别的地方？
+opt: 有很多电脑/重视自然光，有很多大窗户/有一个咖啡馆/书特别多
+ans: B
+ask: 林先生希望未来的建筑怎么样？
+opt: 更高更大/更节能环保，更有人情味/更便宜/更有名
+ans: B
+tr: Wawancara dengan arsitek Lin yang perpustakaannya meraih penghargaan internasional: bangunan harus menyatu dengan lingkungan, jadi perpustakaan di kaki gunung dibuat memanjang mengikuti lereng dengan atap penuh tanaman; banyak jendela besar untuk cahaya alami. Ia berharap bangunan masa depan lebih hemat energi, ramah lingkungan dan manusiawi. | An interview with architect Lin, whose library won an international prize: buildings should blend with their setting, so the library at the foot of a hill stretches along the slope with a planted roof; big windows let in natural light. He hopes future buildings will be greener, more efficient and more humane.
+
+## mq b2
+say: 男：张老师，您从事特殊教育已经二十年了，当初为什么选择这个职业？/女：大学毕业那年，我去一所特殊学校做志愿者，看到那些听不见或看不见的孩子那么努力地学习，我被深深地打动了，就决定留下来。/男：这份工作最大的挑战是什么？/女：是耐心。比如教一个听障孩子说一个简单的词，可能要重复几百遍。但是当他第一次清楚地叫出“妈妈”的时候，那种喜悦是无法形容的。/男：您对社会有什么希望？/女：我希望大家能用平等的眼光看待这些孩子。他们需要的不是同情，而是机会。
+allow: 张老师/从事/特殊/职业/当初/打动/挑战/听障/喜悦/无法/形容/平等/眼光/看待/同情
+ask: 张老师为什么选择特殊教育？
+opt: 工资高/被孩子们的努力打动/父母是老师/找不到别的工作
+ans: B
+ask: 张老师认为这份工作最大的挑战是什么？
+opt: 工资低/耐心/身体累/家长不理解
+ans: B
+ask: 什么时候张老师感到特别喜悦？
+opt: 拿到工资/孩子第一次清楚地叫出“妈妈”/放假/学校表扬她
+ans: B
+ask: 张老师希望社会怎样对待这些孩子？
+opt: 多给他们钱/用平等的眼光，给他们机会/同情他们/让他们待在家里
+ans: B
+tr: Guru Zhang dua puluh tahun di pendidikan luar biasa: setelah lulus ia menjadi relawan dan tersentuh melihat anak-anak tunarungu dan tunanetra belajar keras. Tantangan terbesar kesabaran — satu kata bisa diulang ratusan kali — tapi saat anak pertama kali jelas memanggil “Mama”, gembiranya tak terlukiskan. Ia berharap masyarakat memandang mereka setara: yang dibutuhkan kesempatan, bukan belas kasihan. | Teacher Zhang has taught children with disabilities for twenty years, moved by their effort when she volunteered after university. The biggest challenge is patience — a word may need hundreds of repetitions — but when a child first says “Mama” clearly, the joy is indescribable. She wants society to see them as equals: they need opportunities, not pity.
+
+## mq b3
+say: 女：王经理，听说您的公司最近推出了“四天工作制”，员工每周只上四天班。这样做不会影响效率吗？/男：一开始我们也有这样的担心，所以先在一个部门试了半年。结果发现，员工的工作效率不但没有下降，反而提高了百分之十左右。/女：为什么会这样？/男：因为员工知道只有四天时间，所以会更专注，开会也更简短，减少了很多不必要的浪费。而且多了一天休息，大家的精神状态更好，请病假的人也少了。/女：您打算在整个公司推广吗？/男：是的，下个月开始全面实行。不过对于一些需要每天有人值班的岗位，我们会安排轮流休息。
+allow: 王经理/工作制/部门/专注/简短/不必要/状态/病假/推广/全面/实行/值班/岗位/轮流
+ask: 公司是怎么开始实行“四天工作制”的？
+opt: 全公司马上实行/先在一个部门试了半年/员工投票决定/政府要求
+ans: B
+ask: 实行以后，员工的工作效率怎么样？
+opt: 下降了/提高了百分之十左右/没有变化/提高了一倍
+ans: B
+ask: 效率提高的原因之一是什么？
+opt: 工资提高了/员工更专注，会议更简短/招了更多人/换了新电脑
+ans: B
+ask: 对于需要每天有人值班的岗位，公司怎么安排？
+opt: 不实行/轮流休息/多发工资/取消这些岗位
+ans: B
+tr: Manajer Wang menerapkan empat hari kerja seminggu, diuji dulu enam bulan di satu departemen: efisiensi justru naik sekitar sepuluh persen karena karyawan lebih fokus, rapat lebih singkat, semangat lebih baik dan izin sakit berkurang. Bulan depan diterapkan menyeluruh; posisi yang harus dijaga tiap hari diatur bergiliran. | Manager Wang's company tried a four-day week in one department for six months: productivity rose about 10% — staff focus more, meetings are shorter, morale is better and sick days fewer. It goes company-wide next month, with rotas for jobs that need cover every day.
+
+## mq b4
+say: 男：李博士，您长期研究城市的绿化问题。现在很多城市都在建“口袋公园”，这是什么样的公园？/女：口袋公园就是在城市里利用一些很小的空地建起来的小型公园，面积可能只有几百平方米。它的特点是小、近、方便，居民走几分钟就能到。/男：口袋公园有什么作用？/女：作用很多。首先，它给居民提供了一个休息和活动的地方，特别是老人和孩子。其次，它能改善城市的环境，比如降低温度、减少噪音。另外，它还能增加邻居之间交流的机会。/男：建口袋公园有什么困难吗？/女：最大的困难是找地。城市里的土地很紧张，需要政府和社区一起想办法，把一些闲置的角落利用起来。
+allow: 李博士/绿化/口袋公园/空地/小型/面积/平方米/居民/噪音/土地/社区/闲置/角落
+ask: 什么是口袋公园？
+opt: 很大的城市公园/利用小空地建的小型公园/私人的花园/游乐场
+ans: B
+ask: 口袋公园的特点是什么？
+opt: 大而远/小、近、方便/需要买票/只有晚上开放
+ans: B
+ask: 下面哪一个不是口袋公园的作用？
+opt: 给居民提供活动的地方/降低温度、减少噪音/增加邻居交流的机会/提高房价
+ans: D
+ask: 建口袋公园最大的困难是什么？
+opt: 没有人去/找地/没有钱/设计太难
+ans: B
+tr: Doktor Li menjelaskan “taman saku”: taman kecil di lahan kosong sempit, beberapa ratus meter persegi, dekat dan praktis bagi warga. Fungsinya tempat istirahat dan beraktivitas terutama bagi lansia dan anak, menurunkan suhu dan kebisingan, serta menambah interaksi tetangga. Kesulitan terbesar mencari lahan; pemerintah dan komunitas perlu memanfaatkan sudut-sudut yang menganggur. | Dr Li explains “pocket parks”: small parks on spare plots of a few hundred square metres, a few minutes' walk from home. They give elderly people and children a place to rest and play, cool the city, cut noise and bring neighbours together. The hardest part is finding land; government and communities must reuse idle corners.
+
+## mq b5
+say: 女：王先生，您是一位专门修复古书的师傅，这个工作具体要做些什么？/男：很多古书经过几百年，纸张已经发黄、变脆，有的被虫子咬了，有的被水泡过。我的工作就是把这些破损的书一页一页地修好，尽量恢复它们原来的样子。/女：修一本书需要多长时间？/男：要看破损的程度。简单的几天就能完成，复杂的可能要一年甚至更长。最重要的是不能着急，一着急就容易出错，而古书一旦损坏，就再也无法挽回了。/女：现在愿意学这门手艺的年轻人多吗？/男：比以前多了。前几年有一部关于文物修复的纪录片很火，很多年轻人看了以后对这个行业产生了兴趣，来报名的人越来越多。
+allow: 王先生/修复/古书/师傅/纸张/发黄/变脆/虫子/咬/泡/破损/尽量/恢复/程度/损坏/无法/挽回/手艺/文物/纪录片/行业/火
+ask: 王先生的工作是什么？
+opt: 写古书/修复古书/卖古书/翻译古书
+ans: B
+ask: 修一本书需要多长时间？
+opt: 都是一天/要看破损的程度/至少十年/一个小时
+ans: B
+ask: 王先生认为修书最重要的是什么？
+opt: 速度快/不能着急/用最好的材料/多找人帮忙
+ans: B
+ask: 为什么现在愿意学这门手艺的年轻人多了？
+opt: 工资提高了/一部纪录片引起了他们的兴趣/学校要求/父母要求
+ans: B
+tr: Tuan Wang memperbaiki buku kuno: kertas yang menguning, rapuh, digerogoti serangga atau terendam air dipulihkan halaman demi halaman. Lamanya tergantung tingkat kerusakan, beberapa hari hingga setahun lebih; yang terpenting tidak tergesa-gesa, karena buku kuno yang rusak tak bisa dikembalikan. Kini lebih banyak anak muda belajar setelah sebuah film dokumenter tentang restorasi benda budaya populer. | Mr Wang restores old books — yellowed, brittle, insect-eaten or water-damaged — page by page. It takes days to over a year depending on the damage; the key is never to rush, since a ruined old book can't be saved. More young people apply now after a popular documentary on restoring cultural relics.
+
+## ml b1
+say: 你可能注意到，很多商品的价格都不是整数，而是以“九”结尾，比如九块九、九十九块。这种定价方法在心理学上叫做“尾数定价”。为什么商家喜欢这样做呢？首先，消费者看价格的时候，往往更注意前面的数字。九十九块虽然只比一百块便宜一块钱，但是给人的感觉是“还不到一百”，便宜了很多。其次，这样的价格会让人觉得商家是经过精确计算的，价格比较合理。不过，研究也发现，对于高档商品，商家反而喜欢用整数定价，因为整数给人一种高品质、有档次的感觉。
+allow: 整数/结尾/定价/心理学/尾数/商家/消费者/精确/计算/合理/高档/品质/档次
+ask: 什么是“尾数定价”？
+opt: 价格都是整数/价格以“九”结尾/价格越来越低/价格写在最后
+ans: B
+ask: 为什么九十九块让人觉得便宜很多？
+opt: 真的便宜很多/消费者更注意前面的数字/有很多优惠/质量不好
+ans: B
+ask: 尾数定价还会让消费者觉得什么？
+opt: 商品质量很高/价格经过精确计算，比较合理/商家很有钱/商品很少
+ans: B
+ask: 对于高档商品，商家喜欢怎样定价？
+opt: 以九结尾/用整数/越便宜越好/不写价格
+ans: B
+tr: Banyak harga berakhiran sembilan — “harga ekor”. Pembeli lebih memperhatikan angka depan, jadi 99 terasa “belum seratus”; harga seperti itu juga terkesan dihitung cermat dan wajar. Namun untuk barang mewah pedagang justru memakai angka bulat yang memberi kesan berkelas. | Many prices end in 9 — “charm pricing”. Shoppers notice the first digits, so 99 feels “under 100”, and such prices seem carefully calculated and fair. For luxury goods, though, sellers prefer round numbers, which signal quality and class.
+
+## ml b2
+say: 二十四节气是中国古代人民根据太阳在一年中的位置变化总结出来的，用来指导农业生产。它把一年分成二十四个时间段，每个时间段大约十五天，比如立春、清明、夏至、冬至等。每个节气都有它的含义：立春表示春天开始了，农民要准备播种；夏至是一年中白天最长的一天；冬至则是白天最短的一天，北方人在这一天有吃饺子的习惯。二零一六年，二十四节气被列入联合国教科文组织人类非物质文化遗产代表作名录。虽然现在大多数人已经不种地了，但是很多人仍然会根据节气来安排饮食和生活。
+allow: 节气/指导/农业/时间段/立春/清明/夏至/冬至/含义/播种/则/列入/联合国教科文组织/人类/非物质文化遗产/代表作/名录/种地/饮食/二十四
+ask: 二十四节气是根据什么总结出来的？
+opt: 月亮的变化/太阳在一年中的位置变化/天气的变化/动物的生活习惯
+ans: B
+ask: 每个节气大约有多少天？
+opt: 七天/十天/十五天/三十天
+ans: C
+ask: 关于冬至，可以知道什么？
+opt: 白天最长/白天最短，北方人有吃饺子的习惯/春天开始了/要准备播种
+ans: B
+ask: 现在很多人怎样看待节气？
+opt: 已经完全忘记了/仍然根据节气安排饮食和生活/只有农民知道/认为没有意义
+ans: B
+tr: Dua puluh empat musim surya (jieqi) disusun orang Tiongkok kuno dari posisi matahari untuk membimbing pertanian; setahun dibagi 24 periode sekitar lima belas hari, misalnya Lichun (awal musim semi), Xiazhi (siang terpanjang), Dongzhi (siang terpendek, orang utara makan pangsit). Pada 2016 jieqi masuk daftar Warisan Budaya Takbenda UNESCO; banyak orang masih mengatur makan dan hidup menurutnya. | The 24 solar terms were worked out from the sun's position to guide farming: each lasts about fifteen days, from the Start of Spring to the Summer Solstice (longest day) and Winter Solstice (shortest; northerners eat dumplings). Listed by UNESCO as intangible heritage in 2016, they still shape many people's diet and routines.
+
+## ml b3
+say: 有人说，现代人的注意力越来越差，连一部两个小时的电影都很难坐着看完。这种说法有没有道理呢？研究人员发现，人们在电脑上做一件事情的平均时间，十几年前大约是两分半钟，而现在只有四十多秒。频繁地在不同的任务之间切换，不但会降低效率，还会让人感到疲劳。专家认为，注意力就像肌肉一样，是可以通过训练变强的。比如，每天安排一段不被打扰的时间，关掉手机的通知，专心做一件事情。开始的时候可以只坚持二十分钟，以后再慢慢延长。坚持一段时间以后，你会发现自己的专注力明显提高了。
+allow: 注意力/平均/频繁/任务/切换/疲劳/肌肉/通知/专心/延长/专注力/打扰
+ask: 研究发现，现在人们在电脑上做一件事的平均时间是多少？
+opt: 两分半钟/四十多秒/十几分钟/两个小时
+ans: B
+ask: 频繁切换任务会带来什么问题？
+opt: 提高效率/降低效率，让人疲劳/让人更快乐/节约时间
+ans: B
+ask: 专家把注意力比作什么？
+opt: 电脑/肌肉/手机/电影
+ans: B
+ask: 说话人建议怎样训练注意力？
+opt: 多看电影/安排不被打扰的时间专心做一件事/多玩儿手机/一次做很多事
+ans: B
+tr: Rata-rata waktu orang mengerjakan satu hal di komputer turun dari dua setengah menit lebih dari sepuluh tahun lalu menjadi empat puluhan detik; berpindah-pindah tugas menurunkan efisiensi dan melelahkan. Ahli menyamakan perhatian dengan otot yang bisa dilatih: sediakan waktu bebas gangguan, matikan notifikasi, mulai dua puluh menit lalu perpanjang perlahan. | The average time spent on one task at a computer has fallen from about two and a half minutes to just over forty seconds; constant switching lowers efficiency and tires you. Experts say attention is like a muscle: set aside undisturbed time, switch off notifications, start with twenty minutes and build up.
+
+## cz b1
+text: 在中国，“面子”是一个非常重要的概念。所谓“给面子”，就是在别人面前（1）对方的尊严和形象。比如，在公共场合，即使对方做错了事，人们一般也不会当面批评，而是私下里（2）地提出来。如果当着很多人的面让别人难堪，就会被认为是“不给面子”，（3）双方的关系。了解“面子”文化，对于在中国生活和工作的外国人来说非常（4）。它能帮助你更好地理解中国人的行为方式，避免不必要的（5）。
+allow: 面子/概念/所谓/尊严/形象/公共场合/当面/私下/难堪/双方/避免/不必要
+ask: （1）
+opt: 维护/保持/保存/保留
+ans: A
+ask: （2）
+opt: 温和/激烈/直接/粗暴
+ans: A
+ask: （3）
+opt: 影响/影子/印象/引起
+ans: A
+ask: （4）
+opt: 必要/必然/必须/必定
+ans: A
+ask: （5）
+opt: 误会/机会/约会/聚会
+ans: A
+tr: “Muka” (gengsi) adalah konsep penting di Tiongkok: “memberi muka” berarti menjaga martabat dan citra orang lain di depan umum. Kesalahan biasanya tidak dikritik langsung di depan orang, melainkan disampaikan halus secara pribadi; mempermalukan orang di depan banyak orang dianggap “tidak memberi muka” dan merusak hubungan. Memahaminya penting bagi orang asing agar terhindar dari salah paham. | “Face” is a key idea in China: “giving face” means protecting someone's dignity in front of others. Mistakes are raised tactfully in private, not criticised publicly; embarrassing someone in front of others damages the relationship. Foreigners who understand it avoid needless misunderstandings.
+
+## cz b2
+text: 你有没有过这样的经历：明明昨天才学过的单词，今天就想不起来了？一位德国心理学家的研究发现，人的遗忘是有（1）的。学习之后，遗忘马上就开始了，而且最初的速度很快，以后逐渐（2）。比如，学完二十分钟后，人们大约会忘记百分之四十；一天以后，会忘记百分之六十以上。根据这个规律，复习的时间安排非常（3）。最好在学习后的几个小时内复习一次，然后在第二天、第四天、第七天再（4）复习。这样，知识就能更（5）地保存在大脑中。
+allow: 德国/心理学家/遗忘/最初/逐渐/规律
+ask: （1）
+opt: 规律/规定/规则/规模
+ans: A
+ask: （2）
+opt: 减慢/加快/停止/开始
+ans: A
+ask: （3）
+opt: 关键/关心/关于/关闭
+ans: A
+ask: （4）
+opt: 分别/分开/分配/分析
+ans: A
+ask: （5）
+opt: 牢固/坚强/结实/稳定
+ans: A
+tr: Kata yang baru dipelajari kemarin hari ini sudah lupa? Seorang psikolog Jerman menemukan lupa punya pola: dimulai segera dan awalnya cepat lalu melambat — dua puluh menit kemudian sekitar 40 persen terlupa, sehari kemudian lebih dari 60 persen. Maka jadwal mengulang sangat penting: ulangi beberapa jam setelah belajar, lalu hari kedua, keempat dan ketujuh, agar pengetahuan tersimpan kuat. | Forgot a word you learned yesterday? A German psychologist found forgetting follows a pattern: fast at first, then slower — about 40% gone after twenty minutes, over 60% after a day. So timing reviews matters: review within a few hours, then on days two, four and seven, and it sticks.
+
+## ins b1
+text: 很多人都梦想过一个人去旅行。（1）。在路上，你需要自己查路线、订酒店、处理各种突发情况，这会让你变得更加独立。（2）。比如在青年旅馆里，你可能会和来自世界各地的旅行者聊上一整晚。不过，一个人旅行也有它的难处。（3），遇到危险的时候也没有人可以商量。所以，出发之前一定要做好准备，（4）。另外，要随时和家人保持联系，让他们知道你在哪里。（5）。
+allow: 梦想/路线/突发/独立/青年旅馆/旅行者/难处/商量/随时
+opt: A=一个人旅行最大的好处是能锻炼自己的能力/B=而且一个人的时候，反而更容易认识新朋友/C=比如吃饭的时候没有人分享，拍照的时候没有人帮忙/D=比如提前了解目的地的天气和风俗，买好保险/E=只要准备充分，一个人的旅行一定会成为一段难忘的经历/F=所以最好不要一个人出门
+allow: 分享/目的地/风俗/保险/充分
+- （1） = A | (1) | (1)
+- （2） = B | (2) | (2)
+- （3） = C | (3) | (3)
+- （4） = D | (4) | (4)
+- （5） = E | (5) | (5)
+tr: Bepergian sendirian melatih kemampuan dan kemandirian; sendirian justru lebih mudah berteman baru, misalnya mengobrol semalaman di hostel. Tapi ada sulitnya: tak ada teman makan atau yang memotret, dan saat bahaya tak ada yang diajak berunding. Maka siapkan diri — cuaca, adat, asuransi — dan selalu kabari keluarga; dengan persiapan cukup, perjalanan sendiri akan tak terlupakan. | Travelling alone builds your abilities and independence, and you meet new people more easily — a whole night chatting in a hostel. But it's harder too: no one to share meals or take photos, no one to consult in danger. Prepare — weather, customs, insurance — keep in touch with family, and it'll be unforgettable.
+
+## ins b2
+text: 在很多人的印象中，失眠是老年人才有的问题。（1）。调查显示，二十到三十五岁的人群中，有将近一半的人有不同程度的睡眠问题。（2）。很多人白天工作压力大，晚上又习惯躺在床上玩儿手机，（3）。长期睡眠不足，不仅会让人白天没有精神，（4）。专家建议，要想睡个好觉，首先要养成规律的作息，其次睡前一小时尽量不要使用电子产品。（5）。
+allow: 印象/失眠/人群/将近/程度/睡眠/躺/作息/电子产品/规律/尽量
+opt: A=然而，现在越来越多的年轻人也被失眠困扰/B=造成这种情况的原因有很多/C=结果越玩儿越兴奋，到了半夜还睡不着/D=还会影响记忆力，甚至增加患病的风险/E=如果实在睡不着，可以起来看看书，等有了睡意再上床/F=因此，年轻人不需要担心睡眠问题
+allow: 困扰/半夜/记忆力/患病/睡意/然而
+- （1） = A | (1) | (1)
+- （2） = B | (2) | (2)
+- （3） = C | (3) | (3)
+- （4） = D | (4) | (4)
+- （5） = E | (5) | (5)
+tr: Insomnia dikira masalah lansia, tapi kini makin banyak anak muda terganggu: hampir separuh usia 20–35 punya masalah tidur. Penyebabnya banyak — tekanan kerja, main ponsel di ranjang hingga makin terjaga. Kurang tidur membuat lesu, mengganggu ingatan, bahkan menaikkan risiko sakit. Ahli menyarankan jam tidur teratur, tanpa gawai sejam sebelum tidur, dan bila tak bisa tidur, bangun membaca sampai mengantuk. | Insomnia isn't just for the old: nearly half of 20- to 35-year-olds have sleep problems — work stress, phones in bed that keep them wired. Lack of sleep saps energy, harms memory and raises health risks. Keep regular hours, no screens an hour before bed, and if you can't sleep, get up and read until drowsy.
+
+## rq b1
+text: 在杭州有一家特别的面馆，老板是一位聋哑人。面馆不大，只有六张桌子，墙上贴满了写着菜名的卡片，客人只要指一指卡片，老板就知道你要吃什么。开店之初，很多人担心沟通会有问题，生意不会好。没想到，面馆的面做得非常地道，价格又公道，很快就有了一批老顾客。后来，有人把面馆的故事发到了网上，越来越多的人专门从外地赶来。有些客人还主动学了几个简单的手语，用来跟老板打招呼。老板说：“我听不见，但是我能感受到大家的善意。”
+allow: 杭州/面馆/聋哑人/卡片/指/之初/沟通/地道/公道/一批/外地/赶来/手语/打招呼/善意
+ask: ★客人在面馆怎么点菜？
+opt: 用手机点/指一指墙上的卡片/告诉服务员/写在纸上
+ans: B
+ask: ★开店之初，很多人担心什么？
+opt: 面不好吃/沟通会有问题/价格太贵/地方太远
+ans: B
+ask: ★面馆为什么很快有了老顾客？
+opt: 面做得地道，价格公道/老板很有名/在网上做了广告/面馆很大
+ans: A
+ask: ★有些客人为了和老板打招呼做了什么？
+opt: 写信/学了几个简单的手语/送礼物/大声说话
+ans: B
+tr: Di Hangzhou ada kedai mi milik pemilik tunarungu-wicara; pelanggan cukup menunjuk kartu menu di dinding. Awalnya orang khawatir soal komunikasi, tapi mi-nya autentik dan harganya pantas sehingga cepat punya pelanggan tetap. Setelah kisahnya tersebar di internet, orang datang dari jauh, sebagian belajar bahasa isyarat untuk menyapanya. “Aku tak bisa mendengar, tapi bisa merasakan kebaikan orang,” katanya. | In Hangzhou a deaf owner runs a noodle shop where customers point at menu cards on the wall. People feared communication would hurt business, but the noodles are authentic and fairly priced, and regulars came quickly. After the story spread online people travelled to visit, some learning a little sign language to greet him. “I can't hear,” he says, “but I can feel people's kindness.”
+
+## rq b2
+text: “断舍离”是近几年流行起来的一种生活理念，最早来自日本。它的意思是：断绝不需要的东西，舍弃多余的废物，脱离对物品的执念。很多人家里堆满了平时用不到的东西，舍不得扔，结果房间越来越乱，生活也越来越累。实践“断舍离”的人认为，当家里的东西变少以后，不但空间变大了，人的心情也会变得轻松。不过，也有人提出不同的看法。他们认为，“断舍离”并不是简单地扔东西，而是要学会理性消费，从一开始就不买不需要的东西。否则，扔了再买，买了再扔，反而是一种新的浪费。
+allow: 断舍离/理念/断绝/舍弃/多余/废物/脱离/物品/执念/堆满/舍不得/实践/空间/理性/消费/否则
+ask: ★“断舍离”最早来自哪里？
+opt: 中国/日本/美国/法国
+ans: B
+ask: ★实践“断舍离”的人认为东西变少以后会怎么样？
+opt: 生活更累/空间变大，心情变轻松/需要买更多东西/房间更乱
+ans: B
+ask: ★持不同看法的人认为“断舍离”的关键是什么？
+opt: 多扔东西/理性消费，不买不需要的东西/买最贵的东西/把东西送给别人
+ans: B
+ask: ★根据这段话，“扔了再买，买了再扔”是：
+opt: 一种好习惯/一种新的浪费/断舍离的目的/理性消费
+ans: B
+tr: “Danshari” konsep hidup dari Jepang: memutus yang tak perlu, membuang yang berlebih, melepas keterikatan pada barang. Rumah penuh barang yang tak terpakai membuat ruang berantakan dan hidup melelahkan; dengan barang lebih sedikit ruang lega dan hati ringan. Pihak lain menekankan kuncinya konsumsi rasional: tak membeli yang tak perlu, sebab buang-beli-buang justru pemborosan baru. | “Danshari”, from Japan, means refusing what you don't need, discarding excess and letting go of attachment to things. Fewer possessions give more space and a lighter mood. Critics say the point is rational consumption — not buying what you don't need — since buying and throwing away in turn is just new waste.
+
+## rq b3
+text: 长城是世界上最长的军事防御工程，也是中华民族的象征之一。很多人以为长城是一次修建完成的，其实并非如此。早在春秋战国时期，各个国家为了防御，就开始在边境修建城墙。秦始皇统一中国以后，把这些城墙连接起来，形成了“万里长城”。此后，历代王朝又不断地对长城进行修建和加固，其中规模最大的是明朝。我们今天看到的长城，大部分是明朝修建的。长城不仅是一项伟大的工程，也凝聚了无数劳动人民的智慧和汗水。
+allow: 军事/防御/工程/中华民族/象征/修建/并非如此/并非/如此/春秋战国/时期/边境/城墙/秦始皇/统一/连接/万里长城/此后/历代/王朝/加固/规模/明朝/伟大/凝聚/无数/劳动/智慧/汗水
+ask: ★根据这段话，长城是：
+opt: 一次修建完成的/经过很多朝代修建的/秦始皇一个人修的/只在明朝修建的
+ans: B
+ask: ★秦始皇对长城做了什么？
+opt: 把各国的城墙连接起来/拆掉了城墙/只修了一小段/没有修长城
+ans: A
+ask: ★我们今天看到的长城大部分是哪个朝代修建的？
+opt: 秦朝/明朝/春秋战国/汉朝
+ans: B
+allow: 秦朝/汉朝/朝代
+ask: ★这段话最后一句主要想说明：
+opt: 长城很长/长城凝聚了劳动人民的智慧和汗水/长城很难修/长城已经没用了
+ans: B
+tr: Tembok Besar adalah bangunan pertahanan terpanjang di dunia dan lambang bangsa Tiongkok, tapi tidak dibangun sekaligus: sejak Musim Semi-Gugur dan Negara Berperang tiap negeri membangun tembok perbatasan; Qin Shi Huang menyambungkannya; dinasti-dinasti berikutnya terus membangun dan memperkuatnya, terbesar pada Dinasti Ming — sebagian besar yang kita lihat kini dari masa Ming. Ia mengandung kebijaksanaan dan keringat rakyat pekerja yang tak terhitung. | The Great Wall, the world's longest defensive work and a symbol of the Chinese nation, wasn't built at once: states built border walls from the Spring and Autumn period; Qin Shi Huang joined them; later dynasties rebuilt and strengthened them, above all the Ming, who built most of what we see. It embodies the wisdom and sweat of countless working people.
+
+## rq b4
+text: 你是否注意过，为什么一些餐厅喜欢播放节奏很快的音乐？研究人员做过一个实验：在同一家餐厅，分别播放节奏快和节奏慢的音乐，然后观察顾客的行为。结果发现，播放快节奏音乐时，顾客吃饭的速度明显加快，在餐厅停留的时间平均缩短了十几分钟；而播放慢节奏音乐时，顾客会待得更久，点的饮料也更多。因此，在客人多、需要快速翻台的时候，餐厅往往会选择快节奏的音乐；而在客人少的时候，则会播放舒缓的音乐，让顾客多消费一些。
+allow: 播放/节奏/实验/分别/观察/行为/停留/平均/缩短/待/翻台/则/舒缓/消费
+ask: ★播放快节奏音乐时，顾客会怎么样？
+opt: 吃得更慢/吃得更快，停留时间缩短/点更多饮料/不想吃饭
+ans: B
+ask: ★播放慢节奏音乐时，顾客会怎么样？
+opt: 很快离开/待得更久，点的饮料更多/吃得更少/觉得很吵
+ans: B
+ask: ★什么时候餐厅会选择快节奏的音乐？
+opt: 客人少的时候/客人多、需要快速翻台的时候/早上/过节的时候
+ans: B
+ask: ★这段话主要谈的是：
+opt: 音乐的历史/音乐对顾客行为的影响/怎样开餐厅/顾客喜欢什么音乐
+ans: B
+tr: Eksperimen di sebuah restoran: dengan musik cepat, tamu makan lebih cepat dan tinggal belasan menit lebih singkat; dengan musik lambat mereka tinggal lebih lama dan memesan lebih banyak minuman. Maka saat ramai dan perlu cepat berganti meja restoran memutar musik cepat, saat sepi musik lembut agar tamu belanja lebih banyak. | In a restaurant experiment, fast music made diners eat faster and leave over ten minutes sooner; slow music kept them longer and they ordered more drinks. So busy restaurants that need to turn tables play fast music, and quiet ones play soft music to boost spending.
+
+## rq b5
+text: 现代社会，越来越多的人选择在城市里养蜜蜂。他们把蜂箱放在楼顶或者阳台上，周围公园和街道上的花就是蜜蜂的食物来源。很多人担心，城市里污染严重，蜜蜂能不能活下来，采的蜜安不安全？研究表明，城市里的植物种类往往比农村更丰富，而且很少使用农药，所以城市蜜蜂反而生活得更好。经过检测，城市蜂蜜的质量也完全符合标准。不过，专家也提醒，在城市里养蜜蜂要注意邻居的感受，有些人对蜜蜂过敏，所以最好事先和周围的人沟通好。
+allow: 蜜蜂/蜂箱/楼顶/阳台/来源/采/蜜/表明/植物/种类/丰富/农药/检测/蜂蜜/符合/标准/过敏/事先/沟通
+ask: ★城市里的人把蜂箱放在哪儿？
+opt: 地下室/楼顶或者阳台上/公园里/汽车里
+ans: B
+ask: ★为什么城市蜜蜂反而生活得更好？
+opt: 城市更暖和/植物种类丰富，农药少/有人喂它们/没有天敌
+ans: B
+allow: 天敌
+ask: ★关于城市蜂蜜，可以知道什么？
+opt: 不安全/质量符合标准/比农村的贵/很少
+ans: B
+ask: ★专家提醒在城市养蜜蜂要注意什么？
+opt: 每天打扫/邻居的感受/多买蜂箱/不要卖蜂蜜
+ans: B
+tr: Makin banyak orang beternak lebah di kota, menaruh kotak lebah di atap atau balkon. Ternyata tanaman kota lebih beragam dan jarang disemprot pestisida, jadi lebah kota hidup lebih baik dan madunya memenuhi standar. Ahli mengingatkan perhatikan tetangga, karena ada yang alergi lebah; sebaiknya bicarakan dulu. | More people keep bees in cities, on rooftops or balconies. City plants are more varied and pesticide use is low, so urban bees thrive and their honey meets standards. Experts advise considering neighbours — some are allergic — and talking to them first.
+
+## es b1
+ask: 请用下面的词语写一篇短文。
+word: 传统/保护/年轻人/影响/责任
+min: 150
+ex: 我的家乡有一种传统手艺叫剪纸，已经有几百年的历史了。小时候，每到春节，奶奶都会剪很多漂亮的窗花贴在窗户上。可是近些年，会剪纸的人越来越少，很多年轻人觉得这门手艺太老了，不愿意学。去年，我们县里开设了免费的剪纸课，还在网上发布了很多有趣的剪纸视频，吸引了不少年轻人参加。我觉得，保护传统文化不只是政府的责任，也是我们每个人的责任。只有更多的年轻人愿意了解和学习，传统文化才能一代一代传下去，对我们的生活产生积极的影响。
+allow: 手艺/剪纸/窗花/县/开设/发布/视频/一代一代
+tr: Tulislah karangan pendek dengan kata-kata berikut. | Write a short passage using the words below.
+
+## el b1
+ask: 有人认为，在大城市生活机会更多；也有人认为，在小城市生活压力更小、更幸福。如果让你选择，你愿意在大城市还是小城市生活？请写一篇文章，谈谈你的看法和理由。
+word: 机会/压力/幸福
+min: 300
+ex: 大学毕业以后，很多年轻人都会面临一个选择：留在大城市，还是回到小城市？在我看来，这个问题没有标准答案，但是如果让我选择，我更愿意在小城市生活。首先，大城市虽然机会多，但是竞争也非常激烈。为了一份好工作，很多人每天加班到深夜，周末也不能好好儿休息。再加上大城市的房价高、交通拥挤，上下班路上就要花两三个小时，生活压力可想而知。而在小城市，生活节奏比较慢，房价也相对便宜，下班以后还有时间陪伴家人、发展自己的爱好。其次，现在网络这么发达，在小城市同样可以找到很多发展的机会。很多人在小城市开网店、做自媒体，收入一点儿也不比大城市差。另外，近几年小城市的教育、医疗等条件也有了很大的提高。当然，我并不否认大城市的优势。对于刚毕业、想要锻炼自己的年轻人来说，去大城市闯一闯也是很好的经历。但是从长远来看，我认为幸福不只取决于收入的多少，更取决于生活的质量。所以，我更愿意选择一个压力小、能好好儿享受生活的小城市。
+allow: 竞争/激烈/深夜/房价/拥挤/可想而知/节奏/相对/陪伴/发达/网店/自媒体/医疗/否认/优势/闯/长远/取决于/享受
+tr: Ada yang menganggap kota besar menawarkan lebih banyak peluang; ada pula yang menganggap kota kecil lebih rendah tekanan dan lebih bahagia. Kalau memilih, kamu mau tinggal di kota besar atau kecil? Tulislah pendapat dan alasanmu. | Some say big cities offer more opportunities; others that small cities mean less pressure and more happiness. Which would you choose, and why? Write an essay giving your view and reasons.

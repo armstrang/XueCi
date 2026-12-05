@@ -2,6 +2,13 @@
 
 Regular changes to main produce alpha test builds. An explicitly authorized final release publishes the signed APK to GitHub and prepares a Play-signed bundle.
 
+## v1.16
+
+- HSK simulations now follow the new HSK 3.0 paper at every level, from a written question bank: the real parts, counts and minutes per section, questions grouped by page as printed, two voices in the dialogues, pictures drawn in the app's ink style, and pinyin over the Chinese at HSK 1–2.
+- New question types: hear a sentence and pick its picture, match dialogues and sentences to pictures, word banks, complete a passage with sentences, put sentences in order, build a sentence from pieces, and essays with words to use and a model to compare.
+- At the end, every question is reviewed with the script and its translation.
+- HSKK: Dasar gains the photo part, and Menengah and Lanjutan the story told from three pictures.
+
 ## v1.15
 
 - A new look: ink and paper on a painted sky that follows the time of day, with new themes (morning, dusk, night, jade).

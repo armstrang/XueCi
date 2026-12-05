@@ -48,10 +48,11 @@ class PQ {
 
 /// one page of the paper: a group of questions sharing what is heard or read
 class PUnit {
-  final String k, id, text, tp, ans, word;
+  final String k, id, text, tp, ans, word, ask;
+  final int min; // an essay: the least characters
   final List<POpt> img, opt;
   final List<PLine> say;
-  final List<String> ex;
+  final List<String> ex, words;
   final List<PQ> qs;
   final Map<String, String> tr;
   const PUnit({
@@ -61,6 +62,9 @@ class PUnit {
     this.tp = '',
     this.ans = '',
     this.word = '',
+    this.ask = '',
+    this.min = 0,
+    this.words = const [],
     this.img = const [],
     this.opt = const [],
     this.say = const [],
@@ -81,6 +85,9 @@ class PUnit {
     tp: '${j['tp'] ?? ''}',
     ans: '${j['ans'] ?? ''}',
     word: '${j['word'] ?? ''}',
+    ask: '${j['ask'] ?? ''}',
+    min: (j['min'] as num?)?.toInt() ?? 0,
+    words: [for (final x in (j['words'] as List? ?? const [])) '$x'],
     img: POpt.list(j['img']),
     opt: POpt.list(j['opt']),
     say: [for (final l in (j['say'] as List? ?? const [])) PLine('${l['w']}', '${l['z']}', '${l['p'] ?? ''}')],
@@ -139,7 +146,25 @@ class PPart {
   const PPart(this.sec, this.no, this.zh, this.k, this.n);
 }
 
-/// the papers the bank covers (the others keep LM.mockExam); minutes per section come from LM.mockPaper
+/// minutes per section (listen, read, write): LM.mockPaper's, except the HSK 5–6 writing, which is two essays on the
+/// new paper (40 and 45 minutes; the engine's own mock keeps its six sentences in 30)
+List<int> paperMinutes(int L) => switch (L) {
+  5 => const [25, 35, 40],
+  6 => const [30, 40, 45],
+  _ => LM.mockPaper[L]!.min,
+};
+
+/// questions and minutes per section as the Tests screen shows them: the written paper's where there is one
+({List<int> n, List<int> min}) paperShape(int L) {
+  final plan = paperPlan[L];
+  if (plan == null) return LM.mockPaper[L]!;
+  return (
+    n: [for (final k in LM.mockSections) plan.where((p) => p.sec == k).fold(0, (a, p) => a + p.n)],
+    min: [for (final (i, k) in LM.mockSections.indexed) plan.any((p) => p.sec == k) ? paperMinutes(L)[i] : 0],
+  );
+}
+
+/// the papers the bank covers (the others keep LM.mockExam); minutes per section from paperMinutes
 const Map<int, List<PPart>> paperPlan = {
   1: [
     PPart('listen', 1, '听句子，选择对应的图片', 'pq', 5),
@@ -162,6 +187,34 @@ const Map<int, List<PPart>> paperPlan = {
     PPart('write', 1, '选词完成句子', 'gapw', 5),
     PPart('write', 2, '根据拼音写汉字', 'py', 5),
   ],
+  4: [
+    PPart('listen', 1, '听对话，选择正确答案', 'dq', 14),
+    PPart('listen', 2, '听对话或讲话，选择正确答案', 'mq', 18),
+    PPart('read', 1, '选词填空', 'gap', 10),
+    PPart('read', 2, '阅读理解', 'rq', 15),
+    PPart('read', 3, '选句填空', 'cz', 7),
+    PPart('write', 1, '连词成句', 'ord', 5),
+    PPart('write', 2, '根据题目写短文', 'es', 1),
+  ],
+  5: [
+    PPart('listen', 1, '听对话，选择正确答案', 'dq', 19),
+    PPart('listen', 2, '听对话或讲话，选择正确答案', 'mq', 16),
+    PPart('read', 1, '选择正确答案填空', 'cz', 10),
+    PPart('read', 2, '排列顺序', 'po', 10),
+    PPart('read', 3, '阅读理解', 'rq', 15),
+    PPart('write', 1, '用所给词语写短文', 'es', 1),
+    PPart('write', 2, '根据题目写文章', 'el', 1),
+  ],
+  6: [
+    PPart('listen', 1, '听对话，选择正确答案', 'dq', 8),
+    PPart('listen', 2, '听访谈，选择正确答案', 'mq', 20),
+    PPart('listen', 3, '听讲话，选择正确答案', 'ml', 12),
+    PPart('read', 1, '选择正确答案填空', 'cz', 10),
+    PPart('read', 2, '选句填空', 'ins', 10),
+    PPart('read', 3, '阅读理解', 'rq', 20),
+    PPart('write', 1, '用所给词语写短文', 'es', 1),
+    PPart('write', 2, '根据题目写文章', 'el', 1),
+  ],
   3: [
     PPart('listen', 1, '听对话，选择最匹配的图片', 'pic', 10),
     PPart('listen', 2, '听对话，选择正确答案', 'dq', 10),
@@ -175,7 +228,16 @@ const Map<int, List<PPart>> paperPlan = {
 };
 
 /// the kinds of page where five questions share one list of pictures, replies or words
-const paperGroups = {'pic', 'picr', 'pair', 'gap', 'gapw'};
+const paperGroups = {'pic', 'picr', 'pair', 'gap', 'gapw', 'ins', 'po'};
+
+/// pages with a recording and several questions (a dialogue or a talk)
+const paperTalks = {'mq', 'ml'};
+
+/// pages with a text and its questions, each with its own options
+const paperTexts = {'rq', 'cz'};
+
+/// an essay page (short or long)
+bool paperEssay(String k) => k == 'es' || k == 'el';
 
 /// a page of the paper being sat: its part, its page from the bank, the questions of it asked (a short paper may
 /// ask fewer of a page of writing) and the number of its first question
@@ -232,6 +294,12 @@ bool? paperRight(PaperRun r, PPage pg, int i) {
       // a guide, not an examiner's mark: the word is used, the sentence is long enough, it is Chinese
       final h = _hanOnly(got);
       return got.contains(u.word) && h.length >= mkMinChars(r.L);
+    case 'es' || 'el':
+      // a guide too: every given word is used and it is long enough
+      return u.words.every(got.contains) && _hanOnly(got).length >= u.min;
+    case 'ord':
+      final h = _hanOnly(got);
+      return u.qs[i].ans.split('；').any((a) => _hanOnly(a) == h);
     case 'dq' || 'pq' || 'pq2':
       return got == u.ans;
     default:
@@ -241,7 +309,8 @@ bool? paperRight(PaperRun r, PPage pg, int i) {
 
 String paperAnswer(PPage pg, int i) => switch (pg.u.k) {
   'py' => pg.u.qs[i].hz,
-  'mk' => pg.u.ex.isEmpty ? '' : pg.u.ex.first,
+  'mk' || 'es' || 'el' => pg.u.ex.isEmpty ? '' : pg.u.ex.first,
+  'ord' => pg.u.qs[i].ans.split('；').first,
   'dq' || 'pq' || 'pq2' => pg.u.ans,
   _ => pg.u.qs[i].ans,
 };
@@ -286,23 +355,39 @@ PaperRun buildPaper(MockBank bank, int L, {bool short = false, math.Random? rnd}
       pool.sort((a, b) => (recent.contains(a.id) ? 1 : 0) - (recent.contains(b.id) ? 1 : 0));
       // a short paper asks about a third of each part (at least two), a page cut to what is left of it
       final want = short ? math.max(2, (part.n / 3).round()) : part.n;
-      var got = 0;
-      for (final u in pool) {
-        if (got >= want) break;
-        if (u.k == 'py' || short) {
-          final take = math.min(u.n, want - got);
-          pages.add(PPage(part, u, [for (var i = 0; i < take; i++) i]));
-          got += take;
-          continue;
+      ({List<PPage> pages, int got}) fill(List<PUnit> order) {
+        final out = <PPage>[];
+        var got = 0;
+        for (final u in order) {
+          if (got >= want) break;
+          if (u.k == 'py' || short) {
+            final take = math.min(u.n, want - got);
+            out.add(PPage(part, u, [for (var i = 0; i < take; i++) i]));
+            got += take;
+            continue;
+          }
+          // a page stays whole; one that would overrun the part is left for another paper
+          if (got + u.n > want && got > 0) continue;
+          out.add(PPage(part, u, [for (var i = 0; i < u.n; i++) i]));
+          got += u.n;
         }
-        // a group of five stays whole; a two-question text is kept if it still fits
-        if (got + u.n > want && got > 0) continue;
-        pages.add(PPage(part, u, [for (var i = 0; i < u.n; i++) i]));
-        got += u.n;
+        return (pages: out, got: got);
       }
-      asked += got;
+
+      var best = fill(pool);
+      // pages of different lengths (a text of three questions, one of four): other orders until they add up
+      for (var k = 0; k < 40 && best.got != want; k++) {
+        final o = [...pool];
+        final cut = o.where((u) => !recent.contains(u.id)).length;
+        final head = o.sublist(0, cut)..shuffle(r);
+        final tail = o.sublist(cut)..shuffle(r);
+        final f = fill([...head, ...tail]);
+        if ((f.got - want).abs() < (best.got - want).abs()) best = f;
+      }
+      pages.addAll(best.pages);
+      asked += best.got;
     }
-    final minutes = LM.mockPaper[L]!.min[LM.mockSections.indexOf(sk)];
+    final minutes = paperMinutes(L)[LM.mockSections.indexOf(sk)];
     final sec = short ? math.max(180, (minutes * 60 * asked / math.max(1, full) / 60).round() * 60) : minutes * 60;
     secs.add(PSec(sk, pages, sec));
   }

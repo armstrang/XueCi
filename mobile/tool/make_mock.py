@@ -19,6 +19,12 @@ kinds and their keys:
     pair  opt: A=…/B=…/… (replies); items = sentences, answer = the reply that goes with it
     gap   opt: A=…/…/F=… (a word bank); items = sentences with （ ）, answer = the word
     rq    text: a short text; then ask: (★ …)/opt:/ans: per question
+    cz    text: a passage with numbered gaps （1）（2）…; then ask: （1）/opt:/ans: per gap (words or sentences)
+    ins   text: a passage with numbered gaps; opt: A=…/…/F=… sentences (one spare); items = - （1） = C
+    po    opt: A=…/…/E=… sentences out of order; items = - 第一句 = C … (each sentence once)
+    ord   items = - piece · piece · piece = the sentence(；another order that is also right)
+    es/el ask: the task; word: words to use (/); min: least characters; ex: a model essay (el = the long one)
+    ml    as mq: a longer talk (HSK 6 part 3)
     py    items = sentences with {字|pīnyīn}: write the character for the pinyin
     mk    img: <scene>; word: <word>; ex: model sentences (/); write a sentence with the word
     tr:   (any kind) the translation of the whole block: <id> | <en>
@@ -32,6 +38,7 @@ kept in content/mock/scenes.json, drawn white on transparent so the app tints th
 """
 import json
 import os
+import random
 import re
 import sys
 
@@ -44,7 +51,7 @@ CHARSET = os.path.join(ROOT, 'mobile', 'assets', 'fonts', 'charset.txt')
 SPEAKERS = ('男', '女', '问')
 # names any paper may use (places and people, as on the real papers)
 NAMES = ('北京', '上海', '西安', '王丽', '张明', '李明', '大卫', '小王', '小李', '小张', '小明', '王经理', '李经理')
-GROUPS = ('pic', 'picr', 'pair', 'gap', 'gapw')  # five questions sharing pictures, replies or a word bank
+GROUPS = ('pic', 'picr', 'pair', 'gap', 'gapw', 'ins', 'po')  # questions sharing pictures, replies or a list
 LETTERS = 'ABCDEF'
 
 
@@ -100,13 +107,15 @@ def parse(path, level):
         m = re.match(r'^(\w+):\s*(.*)$', s)
         assert m, f'{path}:{n}: cannot read "{s}"'
         key, val = m.group(1), m.group(2).strip()
-        if key in ('ask', 'opt', 'ans') and cur['k'] in ('mq', 'rq'):
+        if key in ('ask', 'opt', 'ans') and cur['k'] in ('mq', 'ml', 'rq', 'cz'):
             if key == 'ask':
                 cur['qs'].append({'ask': val, 'line': n})
             else:
                 assert cur['qs'], f'{path}:{n}: {key} before ask'
                 cur['qs'][-1][key] = val
             continue
+        if key == 'allow' and cur['raw'].get('allow'):
+            val = cur['raw']['allow'] + '/' + val  # several allow: lines add up
         cur['raw'][key] = val
     ids = [b['id'] for b in blocks]
     dup = {x for x in ids if ids.count(x) > 1}
@@ -175,7 +184,22 @@ def build_level(level, vocab, scenes, secret):
             u['opt'] = [[a, z] for a, z in split_opts(raw['opt'])]
             for _, z in u['opt']:
                 ck.text(where, z, allow)
-        if 'word' in raw:
+        if k in ('es', 'el'):
+            u['ask'] = raw.get('ask', '')
+            u['words'] = [x.strip() for x in raw.get('word', '').split('/') if x.strip()]
+            u['min'] = int(raw.get('min', '0'))
+            u['ex'] = [raw.get('ex', '').strip()]
+            ck.text(where, u['ask'], allow)
+            ck.text(where, u['ex'][0], allow)
+            han = len([c for c in u['ex'][0] if is_han(c)])
+            if han < u['min']:
+                ck.problems.append(f'{where}: the model essay has {han} characters, under {u["min"]}')
+            for w in u['words']:
+                if w not in u['ex'][0]:
+                    ck.problems.append(f'{where}: the model essay does not use {w}')
+            if not u['words'] or not u['min']:
+                ck.problems.append(f'{where}: es needs word: and min:')
+        elif 'word' in raw:
             u['word'] = raw['word']
             u['ex'] = [x.strip() for x in raw.get('ex', '').split('/') if x.strip()]
             for z in u['ex']:
@@ -202,6 +226,17 @@ def build_level(level, vocab, scenes, secret):
                     ck.text(where, z, allow)
                 if qq['ans'] not in [a for a, _ in qq['opt']]:
                     ck.problems.append(f'{where}: answer {qq["ans"]} is not an option')
+            elif k == 'ord':
+                qq['z'] = q['z']
+                qq['ans'] = q['ans']
+                pieces = [x.strip() for x in q['z'].split('·') if x.strip()]
+                if len(pieces) < 3:
+                    ck.problems.append(f'{where}: an ord item needs three pieces or more')
+                han = sorted(c for c in ''.join(pieces) if is_han(c))
+                for a in q['ans'].split('；'):
+                    ck.text(where, a, allow)
+                    if sorted(c for c in a if is_han(c)) != han:
+                        ck.problems.append(f'{where}: "{a}" is not made of the pieces')
             else:
                 qq['z'] = q['z']
                 qq['ans'] = q['ans']
@@ -245,8 +280,42 @@ def build_level(level, vocab, scenes, secret):
                     o.append(ck.pinyin(o[1]))
             for o in u.get('opt', []):
                 o.append(ck.pinyin(o[1]))
+        shuffle_letters(u)
         out.append(u)
     return out, ck.problems
+
+
+def shuffle_letters(u):
+    """the bank is written with the right answer wherever it fell (often B); like a real paper, the options are put
+    in an order of their own, the same on every build (seeded by the page's id), and the letters follow them"""
+    if u['k'] in ('py', 'mk', 'ord', 'es', 'el'):
+        return
+    rnd = random.Random(u['id'])
+
+    def remap(opts):
+        order = list(range(len(opts)))
+        rnd.shuffle(order)
+        old = [o[0] for o in opts]
+        new = [list(opts[i]) for i in order]
+        to = {}
+        for j, o in enumerate(new):
+            to[o[0]] = LETTERS[j]
+            o[0] = LETTERS[j]
+        opts[:] = new
+        return to
+
+    shared = u.get('img') or u.get('opt')
+    if shared:
+        to = remap(shared)
+        if u.get('ans'):
+            u['ans'] = to[u['ans']]
+        for q in u.get('qs', []):
+            if not q.get('opt') and q.get('ans') in to:
+                q['ans'] = to[q['ans']]
+    for q in u.get('qs', []):
+        if q.get('opt'):
+            to = remap(q['opt'])
+            q['ans'] = to[q['ans']]
 
 
 def render_scenes(names, scenes, prune=False):

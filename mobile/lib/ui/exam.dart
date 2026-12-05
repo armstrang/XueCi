@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import '../app/app.dart';
 import '../app/bct_rank.dart';
 import '../app/hskk.dart' show hkPaper;
+import '../app/paper.dart' show paperShape;
 import 'hskk.dart' show hkMockMin, hkKindShort;
 import '../engine/learn.dart';
 import '../i18n/l10.dart';
@@ -812,7 +813,7 @@ class _MockHero extends StatelessWidget {
     final p = th.p;
     final t = app.t;
     final L = app.level.clamp(1, 6);
-    final paper = LM.mockPaper[L]!;
+    final paper = paperShape(L);
     final mocks = [
       for (final m in app.lm.mocks)
         if (m.length > 3 && m[1] == L) m,

@@ -265,17 +265,20 @@ def build(vocab):
     for li, name in enumerate(FILES, start=1):
         src = read_bank(os.path.join(SRC, name))
         lo, hi = BAND[li]
-        lv = {'r': [], 's': [], 't': [], 'q': [], 'x': [], 'a': [], 'p': []}
+        lv = {'r': [], 's': [], 't': [], 'q': [], 'x': [], 'a': [], 'p': [], 'g': []}
         for sec, items in src.items():
-            k = {'#R': 'r', '#S': 's', '#T': 't', '#Q': 'q', '#R-latihan': 'x', '#A': 'a', '#P': 'p'}[sec]
+            k = {'#R': 'r', '#S': 's', '#T': 't', '#Q': 'q', '#R-latihan': 'x', '#A': 'a', '#P': 'p', '#G': 'g'}[sec]
             for raw in items:
                 if k in 'rx' and raw in by_z:
                     lv[k].append({'w': by_z[raw]})
                     continue
-                if k == 'p':
-                    # a sentence about a picture (HSK 3 speaking): picture | a model sentence | keywords
+                if k in 'pg':
+                    # a sentence about a picture (HSK 3 speaking), or a story told from three or four pictures
+                    # (HSK 4–6, 看图说话): picture(s) | a model | keywords
                     img, zh, kw = [x.strip() for x in raw.split('|')]
                     it = {'img': img, 'zh': zh, 'py': rd.pinyin(zh), 'kw': kw.split()}
+                    if k == 'g' and len(img.split()) not in (3, 4):
+                        problems.append(f'{name} g: {zh[:12]}… needs three or four pictures')
                     lv[k].append(it)
                     hard = [w for w, s, l in rd.cut(zh) if s and l > TOP[li] and len(w) > 1 and w not in EXEMPT]
                     if hard:
