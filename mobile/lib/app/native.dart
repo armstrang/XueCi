@@ -152,10 +152,16 @@ class Native {
   }
 
   Future<void> ttsSetVoice(String? name) => _call('ttsSetVoice', name);
-  Future<void> speak(String text, {double rate = 0.9, String? id}) =>
-      _call('speak', {'text': text, 'rate': rate, if (id != null && id.isNotEmpty) 'id': id});
-  Future<void> speakSegments(List<String> segments, {double rate = 0.9, int pauseMs = 280, String? id}) =>
-      _call('speakSegments', {'segments': segments, 'rate': rate, 'pauseMs': pauseMs, if (id != null && id.isNotEmpty) 'id': id});
+  Future<void> speak(String text, {double rate = 0.9, String? id, double pitch = 1.0}) =>
+      _call('speak', {'text': text, 'rate': rate, if (pitch != 1.0) 'pitch': pitch, if (id != null && id.isNotEmpty) 'id': id});
+  Future<void> speakSegments(List<String> segments, {double rate = 0.9, int pauseMs = 280, String? id, double pitch = 1.0}) =>
+      _call('speakSegments', {
+        'segments': segments,
+        'rate': rate,
+        'pauseMs': pauseMs,
+        if (pitch != 1.0) 'pitch': pitch,
+        if (id != null && id.isNotEmpty) 'id': id,
+      });
   Future<void> ttsPrefetch(List<String> texts, {double rate = 0.9}) =>
       _call('ttsPrefetch', {'texts': texts, 'rate': rate});
   Future<void> playSfx(String kind) => _call('playSfx', kind);

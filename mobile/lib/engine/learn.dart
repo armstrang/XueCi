@@ -784,11 +784,15 @@ class LM {
 
   /// Four (or [nOpts]) options: the word plus distractors that never share any meaning sense, never share exact
   /// pronunciation in listening (`type == 'l'` or [noHomophone]), and never collide with user-marked ambiguous pairs.
-  List<Word> wordOpts(Word d, String type, double? hard, [int nOpts = 4, bool noHomophone = false]) {
+  List<Word> wordOpts(Word d, String type, double? hard, [int nOpts = 4, bool noHomophone = false, bool exam = false]) {
     final used = <String>{type == 'm' ? m1(d).toLowerCase() : d.h};
     final usedSenses = <String>{...V.senses(d)};
     final fp = fullPy(d);
     final picks = <Word>[];
+    // no two options that sound the same (划/滑 huá); in an exam none even without the tones (画/花/划 hua)
+    final sounds = <String>{fp};
+    final bare = <String>{d.pk};
+    var strict = true;
     final dm = m1(d).toLowerCase();
     final checkSound = type == 'l' || noHomophone;
 
@@ -806,7 +810,9 @@ class LM {
     bool okX(Word x) {
       if (x.id == d.id) return false;
       if (amb.contains(pairKey(d.id, x.id))) return false;
-      if (checkSound && fullPy(x) == fp) return false;
+      if (checkSound && sounds.contains(fullPy(x))) return false;
+      if (checkSound && exam && bare.contains(x.pk)) return false;
+      if (type == 'c' && clozeFits(d, x, strict: strict)) return false;
       if (type == 'm') {
         final m = m1(x).toLowerCase();
         return m.isNotEmpty && !used.contains(m) && !sharesSense(x);
@@ -819,6 +825,8 @@ class LM {
       picks.add(x);
       used.add(type == 'm' ? m1(x).toLowerCase() : x.h);
       usedSenses.addAll(V.senses(x));
+      sounds.add(fullPy(x));
+      bare.add(x.pk);
     }
 
     final h = type == 'c' ? 0.0 : (hard ?? hardness(d));
@@ -837,30 +845,76 @@ class LM {
     }
     jsSort(sc, (a, b) => a.$1 - b.$1);
     final rndL = sc.map((p) => p.$2).toList();
-    var si = 0, ri = 0;
-    while (picks.length < nOpts - 1 && (si < sim.length || ri < rndL.length)) {
-      Word? x;
-      if (R() < h) {
-        while (si < sim.length && x == null) {
+    // a cloze first looks for options that cannot fit the gap; if too few, a second pass only refuses the same
+    // open slot
+    for (var pass = 0; pass < (type == 'c' ? 2 : 1); pass++) {
+      strict = pass == 0;
+      var si = 0, ri = 0;
+      while (picks.length < nOpts - 1 && (si < sim.length || ri < rndL.length)) {
+        Word? x;
+        if (R() < h) {
+          while (si < sim.length && x == null) {
+            final c = sim[si++];
+            if (okX(c)) x = c;
+          }
+        }
+        while (x == null && ri < rndL.length) {
+          final c = rndL[ri++];
+          if (okX(c)) x = c;
+        }
+        while (x == null && si < sim.length) {
           final c = sim[si++];
           if (okX(c)) x = c;
         }
-      }
-      while (x == null && ri < rndL.length) {
-        final c = rndL[ri++];
-        if (okX(c)) x = c;
-      }
-      while (x == null && si < sim.length) {
-        final c = sim[si++];
-        if (okX(c)) x = c;
-      }
-      if (x != null) {
-        take(x);
-      } else {
-        break;
+        if (x != null) {
+          take(x);
+        } else {
+          break;
+        }
       }
     }
     return shuf([d, ...picks]);
+  }
+
+  /// word classes that name a slot any word of the class fills (你__在哪儿: 现在/明天/晚上; __好吗: 你/他/它)
+  static const _openSlots = {'r', 't', 'm', 'q', 'f', 's', 'nr', 'ns', 'nz', 'nt'};
+  static String _cls(Word w) {
+    final g = w.g ?? '';
+    if (g.isEmpty) return '';
+    if (_openSlots.contains(g)) return g;
+    if (g.length > 1 && _openSlots.contains(g.substring(0, 2))) return g.substring(0, 2);
+    return g[0];
+  }
+
+  String? _corpus;
+  int _corpusN = -1;
+
+  /// every example sentence, joined: which neighbours a word is known to take
+  String get corpus {
+    if (_corpus == null || _corpusN != data.length) {
+      _corpus = data.map((w) => w.z).join('|');
+      _corpusN = data.length;
+    }
+    return _corpus!;
+  }
+
+  static final _punct = RegExp(r'[，。？！、；：“”‘’（）…—\s,.?!;:()"]');
+
+  /// could [x] also fill [d]'s gap in its sentence? A word of the same open-slot class always could; [strict] also
+  /// refuses a word the sentences show beside the gap's neighbour (你 + 明天, 他 + 好)
+  bool clozeFits(Word d, Word x, {bool strict = true}) {
+    final cd = _cls(d), cx = _cls(x);
+    if (cd.isNotEmpty && cd == cx && _openSlots.contains(cd)) return true;
+    if (!strict) return false;
+    final z = d.z, i = z.indexOf(d.h);
+    if (i < 0) return false;
+    final left = i > 0 ? z.substring(i - 1, i) : '';
+    final j = i + d.h.length;
+    final right = j < z.length ? z.substring(j, j + 1) : '';
+    final c = corpus;
+    if (left.isNotEmpty && !_punct.hasMatch(left) && c.contains(left + x.h)) return true;
+    if (right.isNotEmpty && !_punct.hasMatch(right) && c.contains(x.h + right)) return true;
+    return false;
   }
 
   static const _near = {
@@ -925,7 +979,7 @@ class LM {
 
   /// the translation of an example sentence: the right one and three of other words' sentences, preferring look-
   /// or sound-alikes, then sentences of about the same length
-  QMat transOpts(Word d, double? hard) {
+  QMat transOpts(Word d, double? hard, [int n = 4]) {
     String trx(Word x) => tr(x).trim();
     final own = trx(d);
     final used = <String>{own};
@@ -940,7 +994,7 @@ class LM {
     final near = nearS.map((p) => p.$2).toList();
     final all = [...sim, ...near, ...shuf(by(d.l))];
     for (final x in all) {
-      if (picks.length == 3) break;
+      if (picks.length == n - 1) break;
       final t = trx(x);
       if (x.id == d.id || t.isEmpty || used.contains(t) || !clozeOK(x)) continue;
       used.add(t);
@@ -1273,29 +1327,29 @@ class LM {
   }
 
   // ---------------------------------------------------------------- HSK simulation (the HSK 3.0 paper)
-  /// the real paper per level: questions in listening, reading, writing and the minutes for each. HSK 5–6 write
-  /// two short essays; here that section builds sentences instead
+  /// the real paper per level (汉考国际, 新版HSK 1–6 考试结构, 2025-12): questions in listening, reading, writing and
+  /// the minutes for each. HSK 5–6 write two essays (40 / 45 min); until those come, that section builds sentences
   static const mockPaper = {
-    1: (n: [20, 20, 0], min: [15, 17, 0]),
+    1: (n: [20, 20, 0], min: [12, 20, 0]),
     2: (n: [25, 25, 10], min: [17, 25, 10]),
-    3: (n: [30, 30, 10], min: [25, 33, 20]),
-    4: (n: [32, 32, 6], min: [25, 35, 20]),
-    5: (n: [35, 35, 6], min: [30, 45, 25]),
-    6: (n: [40, 40, 6], min: [35, 50, 30]),
+    3: (n: [30, 30, 10], min: [23, 30, 20]),
+    4: (n: [32, 32, 6], min: [20, 30, 25]),
+    5: (n: [35, 35, 6], min: [25, 35, 30]),
+    6: (n: [40, 40, 6], min: [30, 40, 30]),
   };
   static const mockSections = ['listen', 'read', 'write'];
 
-  /// the kinds of question in a section, with weights: l a word heard, ls which word was in the sentence heard,
-  /// lj is this what you heard (true/false), lt what the sentence heard means; m c t reading; wo sentence
-  /// building, wh the character for the pinyin in a sentence
+  /// the kinds of question in a section, with weights: l a word heard, lj is this what you heard (true/false), lt
+  /// what the sentence heard means; m c t reading; wo sentence building, wh the character for the pinyin in a
+  /// sentence. No "which word was in the sentence" (a tone drill, not an HSK question; Josh, Dec 2026)
   static Map<String, int> mockMix(String part, int l) => switch (part) {
     'listen' => l == 1
-        ? const {'l': 8, 'lj': 6, 'ls': 6}
+        ? const {'l': 6, 'lj': 7, 'lt': 7}
         : l == 2
-        ? const {'l': 5, 'lj': 10, 'ls': 10}
+        ? const {'l': 4, 'lj': 10, 'lt': 11}
         : l <= 4
-        ? const {'lj': 3, 'ls': 3, 'lt': 4}
-        : const {'lj': 1, 'ls': 1, 'lt': 2},
+        ? const {'lj': 3, 'lt': 7}
+        : const {'lj': 1, 'lt': 3},
     'read' => l == 1
         ? const {'m': 1, 'c': 1}
         : l == 2
@@ -1314,7 +1368,7 @@ class LM {
   };
 
   static Map<String, int> bctMix(String part, int l) => switch (part) {
-    'listen' => l == 101 ? const {'lt': 4, 'lj': 3, 'ls': 3} : const {'lt': 5, 'ls': 3, 'lj': 2},
+    'listen' => l == 101 ? const {'lt': 7, 'lj': 3} : const {'lt': 8, 'lj': 2},
     'read' => l == 101 ? const {'c': 1, 't': 1} : const {'c': 1, 't': 2},
     _ => const {'wo': 1},
   };
@@ -1322,6 +1376,7 @@ class LM {
   /// the paper of a BCT-style practice: [only] keeps one section ('listen' / 'read' / 'write'); [short] is a third
   Mock bctExam(String book, {bool short = false, String? only}) {
     final L = bctLevel(book);
+    mockL = L;
     final paper = bctPaper[L]!;
     final bank = bct?.of(book) ?? const <BctS>[];
     final pool = shuf(bank.toList());
@@ -1626,21 +1681,31 @@ class LM {
         .toList();
   }
 
+  /// the paper being sat: HSK 1–3 papers give three options, 4–6 four (the BCT-style papers four)
+  int mockL = 6;
+  int get mockN => mockL <= 3 ? 3 : 4;
+
   QMat mockQ(Word d, String q) {
+    final n = mockN;
     switch (q) {
-      case 'ls':
-        final o = wordOpts(d, 'l', 0.8);
+      case 'l' || 'ls':
+        final o = wordOpts(d, 'l', 0.3, n, false, true);
         return QMat(words: o, ans: o.indexOf(d));
-      case 'lt':
-        return transOpts(d, 0.8);
+      case 'm' || 'c':
+        final o = wordOpts(d, q, 0.8, n, false, true);
+        return QMat(words: o, ans: o.indexOf(d));
+      case 't' || 'lt':
+        return transOpts(d, 0.8, n);
       case 'lj':
         final x = R() < 0.5 ? swapFor(d) : null;
         return QMat(words: [x ?? d], ans: x == null ? 0 : 1);
       case 'wh':
+        // the real paper has it written; typed with the phone's Chinese keyboard (the options stay for practice)
+        if (mockL <= 6) return const QMat(typed: true);
         final seen = <String>{d.h};
         final o = <Word>[d];
         for (final x in [...shuf(soundAlikes(d)), ...wordOpts(d, 'f', 1)]) {
-          if (o.length == 4) break;
+          if (o.length == n) break;
           if (seen.add(x.h)) o.add(x);
         }
         final s = shuf(o);
@@ -1658,6 +1723,7 @@ class LM {
 
   Mock mockExam(int l, {bool short = false}) {
     final L = math.min(l, 6);
+    mockL = L;
     final paper = mockPaper[L]!;
     final own = shuf(data.where((d) => d.l == l).toList());
     final low = shuf(data.where((d) => d.l < l).toList());

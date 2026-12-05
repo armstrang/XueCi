@@ -517,6 +517,8 @@ mixin L10Keys {
   Map<String, dynamic> get hxM => (v('hxM') as Map?)?.cast<String, dynamic>() ?? const {};
   String hxNote(Object? a0) => f('hxNote', [a0]);
   String get hxT => s('hxT');
+  String get hzHelp => s('hzHelp');
+  String get hzPh => s('hzPh');
   String get idk => s('idk');
   String get infoBtn => s('infoBtn');
   String get infoLead => s('infoLead');

@@ -665,6 +665,8 @@ I18N.vi = {
   pyPh: 'xue2sheng1 · xuéshēng',
   pyCheck: 'Kiểm tra',
   pyHelp: 'Thanh điệu: gõ số 1–4 sau mỗi âm tiết (thanh nhẹ không cần) hoặc dấu thanh. Có thể gõ ü thành v.',
+  hzPh: 'Gõ chữ Hán',
+  hzHelp: 'Dùng bàn phím tiếng Trung trên điện thoại. Gõ chữ Hán khớp với pinyin trong ngoặc.',
   pyToneless: 'Chưa có thanh điệu. Hãy thêm số 1–4 hoặc dấu thanh.',
   pyAlt: h => `Được chấp nhận: ${h} có cùng nghĩa.`,
   tPy: 'Gõ pinyin',

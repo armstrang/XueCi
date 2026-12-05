@@ -450,6 +450,13 @@ class Runner {
 
   void qTyped(Item it, String? text) {
     if (it.done) return;
+    // 根据拼音写汉字 (HSK simulation): the characters themselves, spaces and punctuation aside
+    if (it.q == 'wh') {
+      final got = (text ?? '').replaceAll(RegExp(r'[\s，。？！、,.?!]'), '');
+      it.typedText = text ?? '';
+      qAnswer(it, got.isNotEmpty && got == it.d.h ? -2 : -3);
+      return;
+    }
     final r = text == null ? const PyRes(false) : lm.pyCheck(it.d, text);
     it.typedText = text ?? '';
     it.timedOut = r.toneless == true;

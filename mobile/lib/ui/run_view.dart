@@ -94,9 +94,10 @@ String tName(String q) => switch (q) {
 
 /// how much help a sentence gap gets. The word's HSK level sets it: 1–2 the meaning and pinyin, 3–4 the meaning,
 /// 5 up the sentence alone. In practice a word getting strong lets it go (pinyin from level 7, the meaning from 14).
-/// Tests keep the level's help; the HSK simulation prints pinyin up to HSK 2, like the real paper.
+/// Tests keep the level's help; the HSK simulation prints pinyin on HSK 1–2 papers only (the paper's level, not the
+/// word's).
 ({bool py, bool tr}) clozeAid(Word d, String aid) {
-  if (aid == 'mock') return (py: d.l <= 2, tr: false);
+  if (aid == 'mock') return (py: app.lm.mockL <= 2, tr: false);
   var py = d.l <= 2, tr = d.l <= 4;
   if (aid == 'practice') {
     final v = app.lvl(d);
@@ -1356,7 +1357,10 @@ class _QViewState extends State<_QView> {
     if (q == 'wo') {
       card.add(const SizedBox(height: 14));
       card.add(OrderPad(it));
-    } else if (q == 'p') {
+    } else if (q == 'p' || (q == 'wh' && it.typed)) {
+      // typed pinyin; on the HSK simulation also the character for the pinyin (书写 根据拼音写汉字), typed with the
+      // phone's own Chinese keyboard
+      final hz = q == 'wh';
       card.add(const SizedBox(height: 14));
       if (it.done) {
         card.add(
@@ -1392,12 +1396,12 @@ class _QViewState extends State<_QView> {
                     autocorrect: false,
                     enableSuggestions: false,
                     textInputAction: TextInputAction.done,
-                    keyboardType: TextInputType.visiblePassword,
+                    keyboardType: hz ? TextInputType.text : TextInputType.visiblePassword,
                     onSubmitted: (_) => _submit(),
                     style: F.s(18, w: FontWeight.w700, c: p.fg),
                     decoration: InputDecoration(
                       border: InputBorder.none,
-                      hintText: t.pyPh,
+                      hintText: hz ? t.hzPh : t.pyPh,
                       hintStyle: F.s(16, c: p.mute),
                       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
                     ),
@@ -1417,7 +1421,7 @@ class _QViewState extends State<_QView> {
         card.add(
           Padding(
             padding: const EdgeInsets.fromLTRB(2, 8, 2, 0),
-            child: Rich(t.pyHelp, style: F.s(13.5, c: p.soft, h: 1.4)),
+            child: Rich(hz ? t.hzHelp : t.pyHelp, style: F.s(13.5, c: p.soft, h: 1.4)),
           ),
         );
         below.add(
@@ -1446,8 +1450,8 @@ class _QViewState extends State<_QView> {
         n: i + 1,
         tile: tile,
         label: tile
-            ? qTileLabel(context, it, i, py: aid == 'mock' && it.d.l <= 2)
-            : qOptLabel(context, it, i, py: aid == 'mock' && it.d.l <= 2),
+            ? qTileLabel(context, it, i, py: aid == 'mock' && app.lm.mockL <= 2)
+            : qOptLabel(context, it, i, py: aid == 'mock' && app.lm.mockL <= 2),
         state: !ans ? null : (i == it.ans ? true : (i == it.pick ? false : null)),
         selected: r.exam && it.done && i == it.pick,
         picked: ans && i == it.pick,
@@ -1899,7 +1903,7 @@ Widget qPrompt(BuildContext context, Item it, {String aid = 'practice'}) {
       c.addAll([
         lead(t.qTrans),
         Center(child: ExampleText(d, size: 24)),
-        if (d.l <= (aid == 'mock' ? 2 : 3)) Center(child: ZpText(d, plainWord: true)),
+        if (aid == 'mock' ? app.lm.mockL <= 2 : d.l <= 3) Center(child: ZpText(d, plainWord: true)),
       ]);
     case 'ls' || 'lt':
       c.addAll([lead(q == 'ls' ? t.qHeard : t.qHeardT), Center(child: _Play(it, d.z))]);

@@ -206,9 +206,10 @@ class MainActivity : FlutterActivity() {
                 "speak" -> {
                     val text = call.argument<String>("text") ?: ""
                     val rate = (call.argument<Double>("rate") ?: 0.9).toFloat()
+                    val pitch = (call.argument<Number>("pitch")?.toFloat() ?: 1.0f)
                     listener.unmuteNow()
                     talkRecording.pause()
-                    speech.speak(text, rate)
+                    speech.speak(text, rate, pitch)
                     result.success(null)
                 }
                 "speakSegments" -> {
@@ -216,9 +217,10 @@ class MainActivity : FlutterActivity() {
                     val segments = raw.mapNotNull { it as? String }
                     val rate = (call.argument<Double>("rate") ?: 0.9).toFloat()
                     val pauseMs = (call.argument<Number>("pauseMs")?.toLong() ?: 280L).coerceIn(0L, 1200L)
+                    val pitch = (call.argument<Number>("pitch")?.toFloat() ?: 1.0f)
                     listener.unmuteNow()
                     talkRecording.pause()
-                    speech.speakSegments(segments, rate, pauseMs)
+                    speech.speakSegments(segments, rate, pauseMs, pitch)
                     result.success(null)
                 }
                 "ttsPrefetch" -> result.success(null)
