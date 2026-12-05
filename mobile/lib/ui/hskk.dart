@@ -24,6 +24,7 @@ import '../i18n/l10.dart';
 import 'glass.dart';
 import 'icons.dart';
 import 'kit.dart';
+import 'paper.dart' show SceneImg;
 import 'sheet.dart';
 import 'splash.dart';
 import 'stage.dart' show NoPager;
@@ -42,6 +43,7 @@ String hkName(int lv) => switch (lv) {
 String hkKindName(String k) => switch (k) {
   'r' || 'x' => app.t.hkKr,
   'a' => app.t.hkKa,
+  'p' => app.t.hkKp,
   's' => app.t.hkKs,
   't' => app.t.hkKt,
   _ => app.t.hkKq,
@@ -50,12 +52,13 @@ String hkKindName(String k) => switch (k) {
 String hkKindShort(String k) => switch (k) {
   'r' || 'x' => app.t.hkSr,
   'a' => app.t.hkSa,
+  'p' => app.t.hkSp,
   's' => app.t.hkSs,
   't' => app.t.hkSt,
   _ => app.t.hkSq,
 };
 
-String _kindHan(String k) => const {'r': '跟', 'x': '跟', 'a': '问', 's': '复', 't': '读', 'q': '答'}[k] ?? '说';
+String _kindHan(String k) => const {'r': '跟', 'x': '跟', 'a': '问', 'p': '看', 's': '复', 't': '读', 'q': '答'}[k] ?? '说';
 
 /// about how long a mock test takes, in minutes
 int hkMockMin(int lv) => const [0, 15, 21, 23][lv];
@@ -664,6 +667,7 @@ class _HskkScreenState extends State<HskkScreen> {
   Object _kindDesc(String k) => switch (k) {
     'r' || 'x' => app.t.hkDr,
     'a' => app.t.hkDa,
+    'p' => app.t.hkDp,
     's' => app.t.hkDs,
     't' => app.t.hkDt,
     _ => app.t.hkDq,
@@ -812,7 +816,7 @@ class _HkRunState extends State<HkRunScreen> {
 
   void _practiceRound(SpkBank bank) {
     final n = switch (run.k) {
-      'r' || 'x' || 'a' => 5,
+      'r' || 'x' || 'a' || 'p' => 5,
       's' || 'q' => 2,
       _ => 1,
     };
@@ -993,7 +997,7 @@ class _HkRunState extends State<HkRunScreen> {
     final t = task;
     t.secs = secs;
     t.heard = heard.isEmpty ? '' : hanDigits(heard.first);
-    if (it.k == 's' || it.k == 'q' || it.k == 'a') {
+    if (it.k == 's' || it.k == 'q' || it.k == 'a' || it.k == 'p') {
       final ts = scoreTalkBest(heard, it, secs, app.sounds, app.vocab);
       t.talk = ts;
       t.score = ts.score;
@@ -1255,6 +1259,7 @@ class _HkRunState extends State<HkRunScreen> {
     final how = switch (k) {
       'r' || 'x' => t.hkRepeatHow,
       'a' => t.hkHeardHow,
+      'p' => t.hkPhotoHow,
       's' => t.hkRetellHow,
       't' => t.hkReadHow,
       _ => t.hkAnswerHow,
@@ -1285,6 +1290,7 @@ class _HkRunState extends State<HkRunScreen> {
     final how = switch (k) {
       'r' || 'x' => t.hkRepeatHow,
       'a' => t.hkHeardHow,
+      'p' => t.hkPhotoHow,
       's' => t.hkRetellHow,
       't' => t.hkReadHow,
       _ => t.hkAnswerHow,
@@ -1342,6 +1348,24 @@ class _HkRunState extends State<HkRunScreen> {
                 alignment: Alignment.centerLeft,
                 child: TextButton(onPressed: () => setState(() => showText = true), child: Text(t.hkShowText, style: F.s(14, w: FontWeight.w700, c: th.acc))),
               ),
+            ],
+          ],
+        ),
+      ));
+    } else if (k == 'p') {
+      // a picture: one sentence about it (the model sentence once marked)
+      kids.add(Glass(
+        radius: 24,
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(height: 180, child: SceneImg(it.img, color: p.fg)),
+            if (result) ...[
+              const SizedBox(height: 12),
+              Text(it.zh, locale: const Locale('zh', 'CN'), style: F.s(20, family: F.zh, w: FontWeight.w600, c: p.fg, h: 1.5)),
+              const SizedBox(height: 4),
+              Text(it.py, style: F.s(13.5, c: p.soft, h: 1.4)),
             ],
           ],
         ),

@@ -449,3 +449,59 @@
 你喜欢在图书馆学习吗？ | 图书馆 学习
 你觉得你的汉语进步了吗？ | 汉语 进步
 你明天要做什么？ | 明天 做
+
+#P
+badminton | 他们在打羽毛球。 | 打 羽毛球
+person-in-bed | 他生病了，在床上休息。 | 生病 休息
+cook | 她在厨房做饭。 | 做饭 厨房
+man-swimming | 他在游泳。 | 游泳
+teacher | 老师在给学生上课。 | 老师 上课
+shopping-cart | 我们去超市买东西。 | 超市 买
+taxi | 他在路边等出租车。 | 出租车 等
+birthday-cake | 今天是她的生日，大家一起吃蛋糕。 | 生日 蛋糕
+books | 桌子上有很多书。 | 书 桌子
+umbrella-with-rain-drops | 外面下雨了，要带雨伞。 | 下雨 雨伞
+dog | 这只小狗很可爱。 | 小狗 可爱
+high-speed-train | 他们坐火车去旅游。 | 火车 旅游
+red-apple | 这些苹果很新鲜，也很便宜。 | 苹果 新鲜
+man-running | 他每天早上去跑步。 | 跑步 早上
+desktop-computer | 他在用电脑工作。 | 电脑 工作
+hospital | 他去医院看病。 | 医院 看病
+telephone-receiver | 她在给朋友打电话。 | 打电话 朋友
+teacup-without-handle | 爷爷喜欢喝茶。 | 喝 茶
+bicycle | 他骑自行车去上班。 | 骑 自行车
+airplane | 飞机马上就要起飞了。 | 飞机 起飞
+cat | 小猫在椅子上睡觉。 | 小猫 睡觉
+microphone | 她在唱歌，唱得很好听。 | 唱歌 好听
+hotel | 我们住在一个很大的宾馆。 | 住 宾馆
+sun | 今天天气很好，太阳很大。 | 天气 太阳
+coat | 天冷了，要多穿衣服。 | 冷 衣服
+alarm-clock | 我每天早上七点起床。 | 起床 七点
+mobile-phone | 他在用手机看新闻。 | 手机 新闻
+watch | 这块手表是我的生日礼物。 | 手表 礼物
+grapes | 这些葡萄又大又甜。 | 葡萄 甜
+basketball | 他们在学校打篮球。 | 打 篮球
+soccer-ball | 孩子们在公园里踢足球。 | 踢 足球
+camera | 我用照相机照了很多照片。 | 照片 照
+television | 爸爸在客厅看电视。 | 看 电视
+newspaper | 爷爷每天早上看报纸。 | 看 报纸
+notebook | 学生们在本子上写字。 | 本子 写
+calendar | 下个星期一是我的生日。 | 星期一 生日
+pill | 他感冒了，要吃药。 | 感冒 吃药
+waving-hand | 他在跟朋友说再见。 | 朋友 再见
+envelope | 我给朋友写了一封信。 | 写 信
+fork-and-knife | 我们在饭馆吃晚饭。 | 饭馆 晚饭
+watermelon | 天气很热，我们吃西瓜吧。 | 热 西瓜
+bread | 早饭我吃了面包，喝了牛奶。 | 面包 牛奶
+fish | 妈妈做的鱼很好吃。 | 鱼 好吃
+t-shirt | 这件衣服有点儿小。 | 衣服 小
+running-shoe | 我想买一双新鞋。 | 买 鞋
+bus | 我们坐公共汽车去公园。 | 公共汽车 公园
+ship | 他们坐船去旅游。 | 船 旅游
+mountain | 周末我们去爬山。 | 爬山 周末
+snowman | 下雪了，孩子们在外面玩儿。 | 下雪 孩子
+baby | 这个孩子笑得很高兴。 | 孩子 高兴
+school | 这是我们的学校，很漂亮。 | 学校 漂亮
+backpack | 他背着书包去上学。 | 书包 上学
+glasses | 他戴着眼镜看书。 | 眼镜 看书
+headphone | 她在听音乐。 | 听 音乐

@@ -19,7 +19,7 @@ const hkLevels = [1, 2, 3];
 /// 回答问题; 中级 听后重复 · 看图说话 (read aloud here: the app has no pictures, and says so) · 回答问题; 高级 听后复述 ·
 /// 朗读 · 回答问题. Listening parts show no text until answered; read-aloud Dasar texts stay as free practice
 List<String> hkKinds(int lv) => switch (lv) {
-  1 => const ['r', 'a', 'q', 't'],
+  1 => const ['r', 'p', 'a', 'q', 't'],
   2 => const ['x', 't', 'q'],
   _ => const ['s', 't', 'q', 'x'],
 };
@@ -30,7 +30,7 @@ List<String> hkKinds(int lv) => switch (lv) {
 /// 3 photos · two questions × 2.5 min. Photo parts wait for the pictures; HSK 4 (Menengah) keeps the old paper until
 /// its retell texts exist
 List<(String, int)> hkPaper(int lv) => switch (lv) {
-  1 => const [('r', 8), ('q', 2)],
+  1 => const [('r', 8), ('p', 5), ('q', 2)],
   2 => const [('x', 10), ('t', 2), ('q', 2)],
   _ => const [('s', 2), ('q', 2)],
 };
@@ -47,6 +47,7 @@ int hkOpen(int hskLevel) => hskLevel <= 3 ? 1 : (hskLevel == 4 ? 2 : 3);
 /// seconds to answer one item (a text read aloud: by its length, about 1.6 characters a second plus a margin)
 int hkAnswerSec(String k, int lv, {int chars = 0}) => switch (k) {
   'r' => 10,
+  'p' => 15,
   'x' => 15,
   'a' => 15,
   's' => lv == 2 ? 45 : 90,
@@ -60,14 +61,15 @@ int hkPrepSec(String k, int lv) => k == 'q' ? (lv == 1 ? 180 : 210) : (k == 't' 
 /// one item of the bank
 class SpkItem {
   final int lv;
-  final String k; // r repeat, s retell, t read aloud, q question, x extra repeat practice
+  final String k; // r repeat, s retell, t read aloud, q question, x extra repeat practice, p a sentence about a picture
   final int i;
   final String zh;
   final String py;
   final List<String> kw;
   final Map<String, String> tr;
   final Word? w;
-  const SpkItem(this.lv, this.k, this.i, this.zh, this.py, this.kw, this.tr, this.w);
+  final String img; // the picture of a 'p' item (assets/scenes)
+  const SpkItem(this.lv, this.k, this.i, this.zh, this.py, this.kw, this.tr, this.w, [this.img = '']);
   String get id => '$lv$k$i';
   int get chars => zh.runes.map(String.fromCharCode).where(isHan).length;
   String trIn(String lang) => w != null ? (w!.t[lang] ?? w!.t['id'] ?? '') : (tr[lang] ?? tr['en'] ?? '');
@@ -108,6 +110,7 @@ class SpkBank {
               [for (final x in (o['kw'] as List?) ?? const []) '$x'],
               {for (final e in ((o['tr'] as Map?) ?? const {}).entries) '${e.key}': '${e.value}'},
               null,
+              '${o['img'] ?? ''}',
             ));
           }
         }
@@ -269,7 +272,7 @@ TalkScore scoreTalk(String heard0, SpkItem it, int secs, CharSounds cs, Vocab v)
   final miss = [for (final k in it.kw) if (!hit.contains(k)) k];
   final band = bandWords(heard, it.lv, v);
   // For retells (#S), scale want to the actual source text length (Lanjutan #S texts are 87-113 hanzi, not 120+).
-  final baseWant = it.k == 'a' ? 8 : (it.k == 's' ? (it.lv == 2 ? 60 : 120) : const [0, 50, 100, 160][it.lv]);
+  final baseWant = it.k == 'a' || it.k == 'p' ? 8 : (it.k == 's' ? (it.lv == 2 ? 60 : 120) : const [0, 50, 100, 160][it.lv]);
   final want = it.k == 's' && it.chars > 0 ? math.min(baseWant, math.max(15, (it.chars * 0.85).round())) : baseWant;
   final effChars = _effectiveChars(han);
   final len = math.min(1.0, effChars / want);
@@ -278,11 +281,11 @@ TalkScore scoreTalk(String heard0, SpkItem it, int secs, CharSounds cs, Vocab v)
       ? len
       : it.k == 'q'
       ? math.min(1.0, hit.length / math.min(it.kw.length, 3).clamp(1, 3))
-      : it.k == 'a'
+      : it.k == 'a' || it.k == 'p'
       ? math.min(1.0, hit.length / math.min(it.kw.length, 2).clamp(1, 2))
       : hit.length / it.kw.length;
   // a short answer to a heard question: answering it (its words) counts most, a whole short sentence next
-  final s = it.k == 'a'
+  final s = it.k == 'a' || it.k == 'p'
       ? .6 * kw + .3 * len + .1 * rich
       : it.k == 's'
       ? .5 * kw + .35 * len + .15 * rich
@@ -348,7 +351,7 @@ class SpkLog {
   Map<String, dynamic> get _c => j['c'] is Map ? Map<String, dynamic>.from(j['c'] as Map) : <String, dynamic>{};
 
   int count(int lv, String k) => ((_c['$lv$k'] as num?) ?? 0).toInt();
-  int countLevel(int lv) => [for (final k in const ['r', 's', 't', 'q', 'x', 'a']) count(lv, k)].fold(0, (a, b) => a + b);
+  int countLevel(int lv) => [for (final k in const ['r', 's', 't', 'q', 'x', 'a', 'p']) count(lv, k)].fold(0, (a, b) => a + b);
 
   void counted(int lv, String k) {
     final c = _c;

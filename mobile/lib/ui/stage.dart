@@ -547,7 +547,7 @@ class _StageState extends State<ScreenStage> with TickerProviderStateMixin {
         rootIndex(_cur) < 0 &&
         d.globalPosition.dx <= 30 &&
         _kind == _Kind.none &&
-        !const ['session', 'placement', 'bt', 'hkrun'].contains(_cur);
+        !const ['session', 'placement', 'bt', 'hkrun', 'paper'].contains(_cur);
     if (!_edgeOk) return;
     _edging = true;
     _vt.reset();

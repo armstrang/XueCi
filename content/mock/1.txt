@@ -1,0 +1,485 @@
+# HSK 1 simulation bank (新版HSK 一级: 听力 20 · 阅读 20; about 12 / 20 minutes). Format: make_mock.py.
+# Written for XueCi (Claude, Dec 2026) after the structure of the official sample paper; not official questions.
+# pq = hear a sentence, pick its picture; pq2 = hear a question, pick the picture that answers it; pic = dialogues
+# matched to pictures A–F; dq = a short text and its question; picr = sentences matched to pictures A–F; pair =
+# questions and their answers A–F; gap = a word bank; rq = a short note: what does the speaker want to know?
+
+# Paper A
+
+## pq a1
+say: 我有三个苹果。
+img: A=banana B=red-apple C=watermelon
+ans: B
+tr: Aku punya tiga apel. | I have three apples.
+
+## pq a2
+say: 她在喝茶。
+img: A=teacup-without-handle B=glass-of-milk C=cooked-rice
+ans: A
+tr: Dia sedang minum teh. | She's drinking tea.
+
+## pq a3
+say: 我坐飞机去北京。
+img: A=taxi B=high-speed-train C=airplane
+ans: C
+tr: Aku naik pesawat ke Beijing. | I'm flying to Beijing.
+
+## pq a4
+say: 今天下雨了。
+img: A=sun B=cloud-with-rain C=cloud-with-snow
+ans: B
+tr: Hari ini hujan. | It's raining today.
+
+## pq a5
+say: 这是我的猫。
+img: A=dog B=fish C=cat
+ans: C
+tr: Ini kucingku. | This is my cat.
+
+## pq2 a1
+say: 你在哪儿工作？
+img: A=hospital B=red-apple C=dog
+ans: A
+tr: Kamu bekerja di mana? | Where do you work?
+
+## pq2 a2
+say: 你想吃什么？
+img: A=airplane B=cooked-rice C=books
+ans: B
+tr: Kamu mau makan apa? | What would you like to eat?
+
+## pq2 a3
+say: 明天天气怎么样？
+img: A=sun B=chair C=taxi
+ans: A
+tr: Besok cuacanya bagaimana? | What will the weather be like tomorrow?
+
+## pq2 a4
+say: 你怎么去学校？
+img: A=teacup-without-handle B=cat C=bus
+ans: C
+tr: Kamu ke sekolah naik apa? | How do you get to school?
+
+## pq2 a5
+say: 桌子上有什么？
+img: A=books B=man-running C=cloud-with-rain
+ans: A
+tr: Di atas meja ada apa? | What's on the table?
+
+## pic a1
+img: A=desktop-computer B=person-in-bed C=shopping-bags D=telephone-receiver E=teacher F=man-running
+- 女：你在做什么？/男：我在看电脑。 = A | Kamu sedang apa? — Aku sedang lihat komputer. | What are you doing? — I'm on the computer.
+- 男：你还在睡觉吗？/女：是，我想再睡一会儿。 = B | Kamu masih tidur? — Iya, aku mau tidur sebentar lagi. | Are you still asleep? — Yes, I want to sleep a bit longer.
+- 女：喂，你是谁？/男：我是李明。 = D | Halo, siapa ini? — Saya Li Ming. | Hello, who's this? — It's Li Ming.
+- 男：这是你们的老师吗？/女：是，她是我们的汉语老师。 = E | Ini guru kalian? — Ya, dia guru Mandarin kami. | Is this your teacher? — Yes, she's our Chinese teacher.
+- 女：你买了什么？/男：我买了很多东西。 = C | Kamu beli apa? — Aku beli banyak barang. | What did you buy? — I bought lots of things.
+
+## dq a1
+say: 我女儿今年六岁，她在学校学习，很喜欢她的老师。/问：女儿在哪儿学习？
+opt: 超市/医院/学校
+ans: C
+tr: Putriku tahun ini enam tahun, dia belajar di sekolah dan sangat suka gurunya. Di mana putrinya belajar? | My daughter is six; she studies at school and loves her teacher. Where does the daughter study?
+
+## dq a2
+say: 我今天不去饭店吃饭，我想在家做饭。/问：他今天在哪儿吃饭？
+opt: 饭店/家里/朋友家
+ans: B
+tr: Hari ini aku tidak makan di restoran, aku mau masak di rumah. Hari ini dia makan di mana? | I'm not eating at a restaurant today; I want to cook at home. Where is he eating today?
+
+## dq a3
+say: 现在下午三点，我五点去看电影。/问：他几点去看电影？
+opt: 三点/五点/八点
+ans: B
+tr: Sekarang jam tiga sore, aku nonton film jam lima. Jam berapa dia nonton film? | It's 3 pm now; I'm going to the cinema at five. What time is he going to the cinema?
+
+## dq a4
+say: 这是我的朋友，她叫王丽，是医生。/问：王丽是做什么的？
+allow: 王丽
+opt: 老师/学生/医生
+ans: C
+tr: Ini temanku, namanya Wang Li, dia dokter. Wang Li bekerja sebagai apa? | This is my friend Wang Li; she's a doctor. What does Wang Li do?
+
+## dq a5
+say: 我家有四个人：爸爸、妈妈、哥哥和我。/问：他家有几个人？
+opt: 三个/四个/五个
+ans: B
+tr: Keluargaku ada empat orang: Ayah, Ibu, kakak laki-laki, dan aku. Ada berapa orang di keluarganya? | There are four of us: Dad, Mum, my brother and me. How many people are in his family?
+
+## picr a1
+img: A=cat B=airplane C=books D=cooked-rice E=hospital F=sun
+- 我们中午吃米饭。 = D | Siang ini kita makan nasi. | We're having rice for lunch.
+- 那个小猫很漂亮。 = A | Kucing kecil itu cantik sekali. | That kitten is very pretty.
+- 他是医生，在这儿工作。 = E | Dia dokter, bekerja di sini. | He's a doctor and works here.
+- 今天天气很好。 = F | Cuaca hari ini bagus. | The weather is nice today.
+- 我有很多书。 = C | Aku punya banyak buku. | I have a lot of books.
+
+## pair a1
+opt: A=三点。/B=好的，谢谢。/C=在桌子上。/D=很好。/E=五十块。/F=我叫大卫。
+allow: 大卫
+- 你叫什么名字？ = F | Siapa namamu? | What's your name?
+- 我的杯子在哪儿？ = C | Gelasku di mana? | Where's my cup?
+- 这个多少钱？ = E | Ini berapa? | How much is this?
+- 现在几点？ = A | Sekarang jam berapa? | What time is it?
+- 你妈妈好吗？ = D | Ibumu baik-baik saja? | How is your mum?
+
+## gap a1
+opt: A=叫/B=吃/C=会/D=在/E=是/F=开
+- 你（ ）什么名字？ = A | Siapa namamu? | What's your name?
+- 我（ ）说一点儿汉语。 = C | Aku bisa sedikit bahasa Mandarin. | I can speak a little Chinese.
+- 他（ ）医院工作。 = D | Dia bekerja di rumah sakit. | He works at a hospital.
+- 我爸爸（ ）车去工作。 = F | Ayahku menyetir ke tempat kerja. | My dad drives to work.
+- 中午你想（ ）什么？ = B | Siang ini mau makan apa? | What do you want for lunch?
+
+## rq a1
+text: 你好！明天几点去看电影？请给我打电话。
+ask: 说话人想知道什么？
+opt: 时间/名字/电话
+ans: A
+tr: Halo! Besok jam berapa nonton filmnya? Tolong telepon aku. | Hi! What time are we seeing the film tomorrow? Please call me.
+
+## rq a2
+text: 我想买这个杯子，多少钱？
+ask: 说话人想知道什么？
+opt: 名字/钱/时间
+ans: B
+tr: Aku mau beli gelas ini, harganya berapa? | I'd like to buy this cup. How much is it?
+
+## rq a3
+text: 你好，我是新来的学生，请问我的老师叫什么名字？
+ask: 说话人想知道什么？
+opt: 学校/时间/名字
+ans: C
+tr: Halo, saya murid baru. Boleh tahu nama guru saya? | Hello, I'm a new student. Could you tell me my teacher's name?
+
+## rq a4
+text: 我想去医院，坐哪个车？
+ask: 说话人想知道什么？
+opt: 坐什么车/吃什么/几点
+ans: A
+tr: Aku mau ke rumah sakit, naik kendaraan yang mana? | I want to go to the hospital. Which bus should I take?
+
+## rq a5
+text: 明天是星期几？我想和你去商店。
+ask: 说话人想知道什么？
+opt: 星期几/几点/多少钱
+ans: A
+tr: Besok hari apa? Aku mau ke toko bersamamu. | What day is it tomorrow? I want to go to the shop with you.
+
+# Paper B
+
+## pq b1
+say: 他在看书。
+img: A=books B=television C=dog
+ans: A
+tr: Dia sedang membaca buku. | He's reading a book.
+
+## pq b2
+say: 我的狗很小。
+img: A=cat B=dog C=fish
+ans: B
+tr: Anjingku kecil. | My dog is small.
+
+## pq b3
+say: 我们坐出租车去吧。
+img: A=bus B=airplane C=taxi
+ans: C
+tr: Kita naik taksi saja. | Let's take a taxi.
+
+## pq b4
+say: 他喜欢吃米饭。
+img: A=cooked-rice B=bread C=red-apple
+ans: A
+tr: Dia suka makan nasi. | He likes eating rice.
+
+## pq b5
+say: 这个椅子很漂亮。
+img: A=books B=chair C=desktop-computer
+ans: B
+tr: Kursi ini cantik. | This chair is pretty.
+
+## pq2 b1
+say: 你喜欢喝什么？
+img: A=teacup-without-handle B=chair C=airplane
+ans: A
+tr: Kamu suka minum apa? | What do you like to drink?
+
+## pq2 b2
+say: 你家有小狗吗？
+img: A=sun B=dog C=hospital
+ans: B
+tr: Di rumahmu ada anjing kecil? | Do you have a puppy at home?
+
+## pq2 b3
+say: 你明天去哪儿？
+img: A=cooked-rice B=cat C=school
+ans: C
+tr: Besok kamu ke mana? | Where are you going tomorrow?
+
+## pq2 b4
+say: 今天天气怎么样？
+img: A=cloud-with-rain B=books C=teacup-without-handle
+ans: A
+tr: Cuaca hari ini bagaimana? | What's the weather like today?
+
+## pq2 b5
+say: 你想买什么？
+img: A=hospital B=red-apple C=sun
+ans: B
+tr: Kamu mau beli apa? | What do you want to buy?
+
+## pic b1
+img: A=taxi B=teacup-without-handle C=dog D=books E=hospital F=airplane
+- 男：你怎么去学校？/女：我坐出租车去。 = A | Ke sekolah naik apa? — Aku naik taksi. | How are you getting to school? — By taxi.
+- 女：请喝茶。/男：谢谢！ = B | Silakan minum teh. — Terima kasih! | Have some tea. — Thank you!
+- 男：这是你的狗吗？/女：是，它很小。 = C | Ini anjingmu? — Ya, dia kecil. | Is this your dog? — Yes, it's very small.
+- 女：你看什么书呢？/男：我看汉语书。 = D | Kamu baca buku apa? — Aku baca buku bahasa Mandarin. | What are you reading? — A Chinese book.
+- 男：你妈妈在哪儿工作？/女：她在医院工作。 = E | Ibumu bekerja di mana? — Dia bekerja di rumah sakit. | Where does your mum work? — At a hospital.
+
+## dq b1
+say: 我在商店买了一个杯子，八块钱。/问：杯子多少钱？
+opt: 八块/十块/十八块
+ans: A
+tr: Aku beli gelas di toko, delapan yuan. Gelas itu berapa harganya? | I bought a cup at the shop for eight yuan. How much was the cup?
+
+## dq b2
+say: 明天是星期六，我和朋友去看电影。/问：明天星期几？
+opt: 星期五/星期六/星期天
+ans: B
+tr: Besok hari Sabtu, aku nonton film dengan teman. Besok hari apa? | Tomorrow is Saturday; I'm going to the cinema with a friend. What day is it tomorrow?
+
+## dq b3
+say: 我爸爸是老师，他在大学工作。/问：爸爸在哪儿工作？
+opt: 医院/大学/饭店
+ans: B
+tr: Ayahku guru, dia bekerja di universitas. Ayah bekerja di mana? | My dad is a teacher at a university. Where does Dad work?
+
+## dq b4
+say: 今天很冷，下雪了，我在家看书。/问：今天天气怎么样？
+opt: 很热/下雪了/下雨了
+ans: B
+tr: Hari ini dingin sekali, turun salju, aku membaca buku di rumah. Cuaca hari ini bagaimana? | It's cold today and snowing; I'm reading at home. What's the weather like today?
+
+## dq b5
+say: 我的同学是中国人，她很喜欢看书。/问：同学喜欢做什么？
+opt: 看书/看电影/喝茶
+ans: A
+tr: Teman sekelasku orang Tiongkok, dia suka sekali membaca buku. Teman sekelas itu suka melakukan apa? | My classmate is Chinese and loves reading. What does the classmate like doing?
+
+## picr b1
+img: A=dog B=cloud-with-rain C=taxi D=teacup-without-handle E=school F=desktop-computer
+- 下雨了，我们不去了。 = B | Hujan, kita tidak jadi pergi. | It's raining, we won't go.
+- 我儿子在学校学习。 = E | Anakku belajar di sekolah. | My son studies at school.
+- 这个电脑是新的。 = F | Komputer ini baru. | This computer is new.
+- 她喜欢喝茶。 = D | Dia suka minum teh. | She likes drinking tea.
+- 我们坐出租车回家。 = C | Kita pulang naik taksi. | We're taking a taxi home.
+
+## pair b1
+opt: A=我是学生。/B=不客气。/C=明天。/D=我想喝水。/E=四个。/F=没关系。
+- 谢谢你！ = B | Terima kasih! | Thank you!
+- 对不起。 = F | Maaf. | Sorry.
+- 你是做什么的？ = A | Kamu bekerja sebagai apa? | What do you do?
+- 你想喝什么？ = D | Kamu mau minum apa? | What would you like to drink?
+- 你什么时候去北京？ = C | Kapan kamu ke Beijing? | When are you going to Beijing?
+
+## gap b1
+opt: A=几/B=去/C=很/D=没有/E=和/F=看
+- 我明天（ ）北京。 = B | Besok aku ke Beijing. | I'm going to Beijing tomorrow.
+- 今天天气（ ）好。 = C | Cuaca hari ini bagus sekali. | The weather is very nice today.
+- 你家有（ ）口人？ = A | Keluargamu ada berapa orang? | How many people are in your family?
+- 我和妈妈在家（ ）电视。 = F | Aku menonton TV bersama Ibu. | I watch TV with my mum.
+- 我（ ）钱了。 = D | Aku tidak punya uang lagi. | I've run out of money.
+
+## rq b1
+text: 我想吃中国菜，这儿哪个饭店好？
+ask: 说话人想知道什么？
+opt: 饭店/学校/医院
+ans: A
+tr: Aku mau makan masakan Tiongkok, restoran mana yang bagus di sini? | I'd like Chinese food. Which restaurant here is good?
+
+## rq b2
+text: 你的电话是多少？我明天给你打电话。
+ask: 说话人想知道什么？
+opt: 名字/电话/时间
+ans: B
+tr: Nomor teleponmu berapa? Besok aku telepon. | What's your number? I'll call you tomorrow.
+
+## rq b3
+text: 我们几点去吃饭？我想吃米饭。
+ask: 说话人想知道什么？
+opt: 吃什么/几点/在哪儿
+ans: B
+tr: Kita makan jam berapa? Aku mau makan nasi. | What time are we eating? I'd like some rice.
+
+## rq b4
+text: 你好，请问，这儿有没有大一点儿的衣服？
+ask: 说话人想知道什么？
+opt: 有没有大衣服/衣服多少钱/衣服是谁的
+ans: A
+tr: Halo, permisi, di sini ada baju yang lebih besar? | Hello, excuse me, do you have bigger clothes?
+
+## rq b5
+text: 你女儿几岁了？她上学了吗？
+ask: 说话人想知道什么？
+opt: 女儿的名字/女儿几岁/女儿在哪儿
+ans: B
+tr: Putrimu umur berapa? Sudah sekolah? | How old is your daughter? Does she go to school yet?
+
+# Paper C
+
+## pq c1
+say: 我们去医院吧。
+img: A=hospital B=school C=shopping-cart
+ans: A
+tr: Ayo ke rumah sakit. | Let's go to the hospital.
+
+## pq c2
+say: 他在开车。
+img: A=bicycle B=automobile C=airplane
+ans: B
+tr: Dia sedang menyetir. | He's driving.
+
+## pq c3
+say: 天气很热。
+img: A=cloud-with-snow B=cloud-with-rain C=sun
+ans: C
+tr: Cuacanya panas sekali. | It's very hot.
+
+## pq c4
+say: 我想喝一杯水。
+img: A=cup-with-straw B=cooked-rice C=bread
+ans: A
+tr: Aku mau minum segelas air. | I'd like a glass of water.
+
+## pq c5
+say: 她在打电话。
+img: A=books B=telephone-receiver C=television
+ans: B
+tr: Dia sedang menelepon. | She's on the phone.
+
+## pq2 c1
+say: 你的儿子在做什么？
+img: A=man-swimming B=red-apple C=chair
+ans: A
+tr: Putramu sedang apa? | What's your son doing?
+
+## pq2 c2
+say: 你几点起床？
+img: A=dog B=alarm-clock C=bus
+ans: B
+tr: Kamu bangun jam berapa? | What time do you get up?
+
+## pq2 c3
+say: 你在哪儿买的东西？
+img: A=cloud-with-rain B=shopping-cart C=teacup-without-handle
+ans: B
+tr: Kamu belanja di mana? | Where did you buy these things?
+
+## pq2 c4
+say: 他是做什么的？
+img: A=sun B=cooked-rice C=teacher
+ans: C
+tr: Dia bekerja sebagai apa? | What does he do?
+
+## pq2 c5
+say: 你喜欢什么水果？
+img: A=banana B=books C=taxi
+ans: A
+tr: Kamu suka buah apa? | What fruit do you like?
+
+## pic c1
+img: A=red-apple B=school C=automobile D=television E=cooked-rice F=cat
+- 女：这些苹果多少钱？/男：十块。 = A | Apel-apel ini berapa? — Sepuluh yuan. | How much are these apples? — Ten yuan.
+- 男：你在哪个学校学习？/女：北京大学。 = B | Kamu sekolah di mana? — Universitas Peking. | Which school do you study at? — Peking University.
+- 女：我们怎么去？/男：我开车去。 = C | Kita naik apa? — Aku yang menyetir. | How are we getting there? — I'll drive.
+- 男：你在做什么？/女：我在看电视。 = D | Kamu sedang apa? — Aku sedang nonton TV. | What are you doing? — Watching TV.
+- 女：你想吃米饭吗？/男：好，我想吃一点儿。 = E | Kamu mau makan nasi? — Mau, sedikit saja. | Do you want some rice? — Yes, a little.
+
+## dq c1
+say: 我九月去中国学习汉语，我的朋友也去。/问：他几月去中国？
+opt: 八月/九月/十月
+ans: B
+tr: Bulan September aku ke Tiongkok belajar bahasa Mandarin, temanku juga ikut. Bulan apa dia ke Tiongkok? | In September I'm going to China to study Chinese, and my friend is going too. Which month is he going to China?
+
+## dq c2
+say: 我不喜欢喝茶，我喜欢喝水。/问：他喜欢喝什么？
+opt: 茶/水/牛奶
+ans: B
+tr: Aku tidak suka minum teh, aku suka minum air putih. Dia suka minum apa? | I don't like tea; I like water. What does he like to drink?
+
+## dq c3
+say: 我的书在桌子上，我的电脑在椅子上。/问：书在哪儿？
+opt: 桌子上/椅子上/电脑上
+ans: A
+tr: Bukuku di atas meja, komputerku di atas kursi. Bukunya di mana? | My book is on the table and my computer is on the chair. Where is the book?
+
+## dq c4
+say: 今天是三月十号，星期一。我星期三去北京。/问：他几号去北京？
+opt: 十号/十一号/十二号
+ans: C
+tr: Hari ini tanggal 10 Maret, hari Senin. Aku ke Beijing hari Rabu. Tanggal berapa dia ke Beijing? | Today is Monday 10 March. I'm going to Beijing on Wednesday. On what date is he going to Beijing?
+
+## dq c5
+say: 我叫张明，在这个饭店工作。/问：张明在哪儿工作？
+allow: 张明
+opt: 学校/医院/饭店
+ans: C
+tr: Nama saya Zhang Ming, saya bekerja di restoran ini. Zhang Ming bekerja di mana? | I'm Zhang Ming and I work at this restaurant. Where does Zhang Ming work?
+
+## picr c1
+img: A=bus B=telephone-receiver C=alarm-clock D=shopping-cart E=red-apple F=teacher
+- 现在七点了，起床吧。 = C | Sudah jam tujuh, bangun. | It's seven o'clock, time to get up.
+- 她是我们的老师。 = F | Dia guru kami. | She's our teacher.
+- 我喜欢吃苹果。 = E | Aku suka makan apel. | I like apples.
+- 我们去商店买东西吧。 = D | Ayo ke toko belanja. | Let's go shopping.
+- 他在打电话。 = B | Dia sedang menelepon. | He's on the phone.
+
+## pair c1
+opt: A=在家里。/B=他是我哥哥。/C=是，我是中国人。/D=星期一。/E=我想去。/F=六点。
+- 你是中国人吗？ = C | Kamu orang Tiongkok? | Are you Chinese?
+- 他是谁？ = B | Dia siapa? | Who is he?
+- 你妈妈在哪儿？ = A | Ibumu di mana? | Where's your mum?
+- 我们去看电影，好吗？ = E | Kita nonton film, mau? | Shall we go to the cinema?
+- 你们几点吃晚饭？ = F | Kalian makan malam jam berapa? | What time do you have dinner?
+
+## gap c1
+opt: A=怎么/B=喜欢/C=住/D=都/E=了/F=个
+- 我很（ ）我的学校。 = B | Aku sangat suka sekolahku. | I really like my school.
+- 他们（ ）是我的朋友。 = D | Mereka semua temanku. | They're all my friends.
+- 你（ ）在哪儿？ = C | Kamu tinggal di mana? | Where do you live?
+- 这个字（ ）读？ = A | Huruf ini dibaca bagaimana? | How do you read this character?
+- 我买（ ）三本书。 = E | Aku sudah beli tiga buku. | I bought three books.
+
+## rq c1
+text: 你好，请问医院在哪儿？我想去看医生。
+ask: 说话人想知道什么？
+opt: 在哪儿/几点/多少钱
+ans: A
+tr: Halo, permisi, rumah sakit di mana? Aku mau ke dokter. | Hello, excuse me, where is the hospital? I want to see a doctor.
+
+## rq c2
+text: 你会做中国菜吗？我想和你学。
+ask: 说话人想知道什么？
+opt: 会不会做中国菜/喜不喜欢中国菜/在哪儿吃饭
+ans: A
+tr: Kamu bisa masak masakan Tiongkok? Aku mau belajar darimu. | Can you cook Chinese food? I'd like to learn from you.
+
+## rq c3
+text: 那个人是谁？他是不是你们的老师？
+ask: 说话人想知道什么？
+opt: 时间/那个人是谁/学校在哪儿
+ans: B
+tr: Orang itu siapa? Apakah dia guru kalian? | Who's that? Is he your teacher?
+
+## rq c4
+text: 明天天气怎么样？会不会下雨？
+ask: 说话人想知道什么？
+opt: 天气/时间/名字
+ans: A
+tr: Besok cuacanya bagaimana? Akan hujan tidak? | What will the weather be like tomorrow? Will it rain?
+
+## rq c5
+text: 这本书很好，你在哪儿买的？
+ask: 说话人想知道什么？
+opt: 书多少钱/在哪儿买的书/书是谁的
+ans: B
+tr: Buku ini bagus, kamu beli di mana? | This book is good. Where did you buy it?
