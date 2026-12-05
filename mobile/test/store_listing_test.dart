@@ -12,6 +12,7 @@ import 'package:xueci/app/talk/dialog.dart' show lateDelivery;
 import 'package:xueci/ui/bct_study.dart' show bctStudySeed;
 import 'package:xueci/ui/glass.dart';
 import 'package:xueci/ui/shell.dart';
+import 'package:xueci/ui/word_ui.dart' show BigMic;
 import 'package:xueci/ui/talk.dart'
     show talkListen, talkScenarioOverride, talkSeed;
 
@@ -132,7 +133,10 @@ void main() {
     });
     testWidgets('$dir hskk', skip: !on, (t) async {
       await t.runAsync(() => _boot(s(), lang: lang));
-      await _shot(t, d, '$dir/7-hskk', before: () => app.go('hskk'));
+      await _shot(t, d, '$dir/7-hskk', before: () {
+        app.canListen = true;
+        app.go('hskk');
+      });
     });
     testWidgets('$dir talk', skip: !on, (t) async {
       freezeBctBackground();
@@ -152,7 +156,7 @@ void main() {
           });
           return [text];
         };
-        await t.tap(find.text(app.t.talkSpeak));
+        await t.tap(find.byType(BigMic));
         await t.pump(const Duration(milliseconds: 400));
         await t.tap(find.text(app.t.talkSend));
         await t.pump(const Duration(milliseconds: 400));
