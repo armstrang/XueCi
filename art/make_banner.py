@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Play Store feature graphic (1024 × 500), Indonesian, English, Thai and Vietnamese.
 
-Uses the phone screenshots in store/device/s26-<lang>/ (STORE=1 flutter test --no-pub --update-goldens
+Uses the app's painted sky (art/banner-sky.png), the phone screenshots in store/device/s26-<lang>/ (STORE=1 flutter test --no-pub --update-goldens
 test/store_listing_test.dart, then art/make_device_bars.py), the Play icon and the app's own fonts; renders with Playwright's Chromium.
 Writes store/feature-<lang>.png (24-bit, no alpha, as Play wants).
 
@@ -17,29 +17,32 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = ROOT / 'mobile/assets/fonts'
 W, H = 1024, 500
+SKY = ROOT / 'art/banner-sky.png'  # the app's dusk sky, painted by mobile/test/banner_sky_test.dart (BANNER=1)
 
 TEXT = {
     'id': dict(
         tag='Kuasai 5.334 kata HSK 1–6,<br>sedikit demi sedikit setiap hari.',
-        chips=['Kartu', 'Kuis', 'Bicara BCT', 'Simulasi HSK'],
+        chips=['Kartu', 'Kuis', 'HSKK', 'Simulasi HSK', 'Bicara BCT'],
     ),
     'en': dict(
         tag='Master all 5,334 HSK 1–6 words,<br>a little every day.',
-        chips=['Cards', 'Quiz', 'Speak BCT', 'HSK mock exam'],
+        chips=['Cards', 'Quiz', 'HSKK', 'HSK mock exam', 'Speak BCT'],
     ),
     'th': dict(
         tag='ท่องศัพท์ HSK 1–6 ครบ 5,334 คำ<br>ทีละนิดทุกวัน',
-        chips=['การ์ด', 'แบบทดสอบ', 'พูด BCT', 'สอบจำลอง HSK'],
+        chips=['การ์ด', 'แบบทดสอบ', 'HSKK', 'สอบจำลอง HSK', 'พูด BCT'],
     ),
     'vi': dict(
         tag='Nắm vững 5.334 từ HSK 1–6,<br>mỗi ngày một chút.',
-        chips=['Thẻ', 'Trắc nghiệm', 'Nói BCT', 'Thi thử HSK'],
+        chips=['Thẻ', 'Trắc nghiệm', 'HSKK', 'Thi thử HSK', 'Nói BCT'],
     ),
 }
 
 
-def data_url(path, size=None, fmt='PNG'):
+def data_url(path, size=None, fmt='PNG', crop=None):
     im = Image.open(path).convert('RGB')
+    if crop:
+        im = im.crop(crop)
     if size:
         im = im.resize(size, Image.LANCZOS)
     b = io.BytesIO()
@@ -54,60 +57,50 @@ def font(name, file, weight):
 def page(lang):
     t = TEXT[lang]
     shots = ROOT / 'store/device' / f's26-{lang}'  # made by test/store_listing_test.dart + make_device_bars.py
-    home = data_url(shots / '1-home.png', (540, 1080), 'JPEG')
-    soul = data_url(shots / '8-talk.png', (540, 1080), 'JPEG')
+    app = (0, 90, 1080, 2160 - 48)  # the app alone: no status bar, no gesture bar (s26: 36 and 19 dp at 2.5)
+    home = data_url(shots / '1-home.png', (540, 1011), 'JPEG', app)
+    soul = data_url(shots / '2-soul.png', (540, 1011), 'JPEG', app)
     icon = data_url(ROOT / 'art/play-icon-512.png', (192, 192))
+    sky = data_url(SKY, None, 'JPEG')  # the app's own painted sky (dusk), see sky_band() below
     faces = ''.join([
-        font('J', 'hg-500.ttf', 500), font('J', 'hg-700.ttf', 700), font('J', 'hg-800.ttf', 800),
+        font('J', 'hg-500.ttf', 500), font('J', 'hg-600.ttf', 600), font('J', 'hg-700.ttf', 700),
+        font('N', 'news-500.ttf', 500),
         font('S', 'serif-sc-900.ttf', 900),
-        font('T', 'thai-600.ttf', 500), font('T', 'thai-700.ttf', 700), font('T', 'thai-700.ttf', 800),
+        font('T', 'thai-600.ttf', 500), font('T', 'thai-600.ttf', 600), font('T', 'thai-700.ttf', 700),
     ])
     chips = ''.join(f'<span>{c}</span>' for c in t['chips'])
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>
 {faces}
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:{W}px;height:{H}px;overflow:hidden}}
-body{{position:relative;font-family:J,T,S,sans-serif;color:#fff;
-  background:
-    radial-gradient(560px 420px at 8% 0%, rgba(255,92,58,.85), transparent 70%),
-    radial-gradient(520px 460px at 100% 100%, rgba(40,96,255,.75), transparent 70%),
-    radial-gradient(420px 320px at 62% 40%, rgba(255,196,92,.22), transparent 70%),
-    linear-gradient(135deg,#5a1a5e 0%,#2a1666 45%,#14237a 100%)}}
-.grain{{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}}
-.ring{{position:absolute;border-radius:50%;border:1.5px solid rgba(255,214,120,.28)}}
-.left{{position:absolute;left:64px;top:0;bottom:0;width:470px;display:flex;flex-direction:column;justify-content:center}}
+body{{position:relative;font-family:J,T,S,sans-serif;color:#2b2130;
+  background:url({sky}) center/cover no-repeat}}
+.veil{{position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,240,236,.62) 0%,rgba(250,240,236,.30) 46%,rgba(250,240,236,0) 62%)}}
+.left{{position:absolute;left:60px;top:0;bottom:0;width:500px;display:flex;flex-direction:column;justify-content:center}}
 .brand{{display:flex;align-items:center;gap:18px}}
 .brand img{{width:84px;height:84px;border-radius:22px;
-  box-shadow:0 14px 30px -10px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.25)}}
-.cn{{font-family:S;font-weight:900;font-size:19px;letter-spacing:6px;color:#ffd27a}}
-h1{{font-weight:800;font-size:46px;letter-spacing:-1px;line-height:1.02}}
-h1 b{{font-weight:800;color:#ffd27a}}
-.tag{{margin-top:26px;font-weight:700;font-size:25px;line-height:1.32;color:#fff}}
-.chips{{margin-top:22px;display:flex;gap:9px;flex-wrap:wrap}}
-.chips span{{font-weight:700;font-size:15px;padding:8px 15px;border-radius:999px;
-  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.09));
-  border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}}
-.phone{{position:absolute;width:236px;height:420px;border-radius:38px;padding:7px;
-  background:linear-gradient(160deg,#3b3f52,#16171f 60%,#2b2d3a);
-  box-shadow:0 30px 60px -18px rgba(5,5,30,.75),inset 0 0 0 1.5px rgba(255,255,255,.18)}}
-.phone img{{width:100%;height:100%;border-radius:31px;display:block;object-fit:cover;object-position:top}}
-.p1{{left:742px;top:60px;transform:rotate(5deg)}}
-.p2{{left:562px;top:98px;transform:rotate(-4deg);z-index:2}}
-.glow{{position:absolute;left:640px;top:200px;width:360px;height:360px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,200,110,.35),transparent 65%)}}
+  box-shadow:0 14px 28px -12px rgba(60,30,50,.45),0 0 0 1px rgba(255,255,255,.6)}}
+.cn{{font-family:S;font-weight:900;font-size:17px;letter-spacing:6px;color:#a83a2a}}
+h1{{font-family:N;font-weight:500;font-size:50px;letter-spacing:-.5px;line-height:1.02;color:#2b2130}}
+.tag{{margin-top:24px;font-weight:600;font-size:24px;line-height:1.34;color:#2b2130}}
+.chips{{margin-top:20px;display:flex;gap:7px;flex-wrap:wrap;max-width:520px}}
+.chips span{{font-weight:600;font-size:14px;padding:7px 12px;border-radius:999px;color:#3a2c36;
+  background:rgba(255,250,246,.78);border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 6px 14px -10px rgba(60,30,50,.5)}}
+.phone{{position:absolute;width:224px;border-radius:26px;overflow:hidden;
+  box-shadow:0 26px 48px -22px rgba(60,25,50,.55),0 0 0 1.5px rgba(255,255,255,.8)}}
+.phone img{{width:100%;display:block}}
+.p1{{left:796px;top:44px}}
+.p2{{left:592px;top:88px;z-index:2}}
 </style></head><body>
-<div class="ring" style="left:600px;top:-120px;width:560px;height:560px"></div>
-<div class="ring" style="left:660px;top:-60px;width:440px;height:440px;border-color:rgba(255,255,255,.10)"></div>
-<div class="glow"></div>
+<div class="veil"></div>
 <div class="phone p1"><img src="{soul}"></div>
 <div class="phone p2"><img src="{home}"></div>
 <div class="left">
-  <div class="brand"><img src="{icon}"><div><div class="cn">学词 · XUÉCÍ</div><h1>XueCi <b>Mandarin</b></h1></div></div>
+  <div class="brand"><img src="{icon}"><div><div class="cn">学词 · XUÉCÍ</div><h1>XueCi Mandarin</h1></div></div>
   <div class="tag">{t['tag']}</div>
   <div class="chips">{chips}</div>
 </div>
-<div class="grain"></div>
 </body></html>'''
 
 
