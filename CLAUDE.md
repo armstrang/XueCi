@@ -350,7 +350,7 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   log keeps them as `l`/`f`/`c` (`LM.logQ`). No feedback until the end; each section /100, pass 60 % (HSK 3.0 marks
   unpublished), every question reviewed, advice with practice buttons; history in `xc_mock` (+1 = short).
 - **The written paper (Dec 2026, Josh: "like the real exam", his recording of an HSK 3.0 mock)**: HSK 1–6 no longer
-  use `LM.mockExam` but a written bank: `content/mock/<L>.txt` (by hand; two or three papers per level, "written for
+  use `LM.mockExam` but a written bank: `content/mock/<L>.txt` (by hand; five papers A–E per level, "written for
   XueCi, not official questions") → `mobile/tool/make_mock.py` (run by make_assets) → `assets/data/mock.json` +
   `assets/scenes/*.png` (pictures: Fluent Emoji High Contrast bodies in `content/mock/scenes.json`, MIT, drawn once by
   Playwright and committed, tinted with the theme's ink by `SceneImg`; unused ones are pruned). Format: `## kind id`
@@ -370,8 +370,16 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   other orders tried until a part adds up; short = a third of each part, a page cut to what is left), `paperRight`
   (essays and sentences: a guide — words used and long enough), `paperScore` → `mockSaveRaw`. `ui/paper.dart`
   `PaperScreen` (intro → section intro → pages → result with every question, script and translation; two voices
-  by pitch, recordings twice at HSK 1–2, once from HSK 3). `paper_test` checks the bank, every level's structure
-  and full marks, and films each kind of page into `test/goldens/paper*-…` (look at them).
+  by pitch, recordings twice at HSK 1–2, once from HSK 3). **Computer-test layout** (Dec 2026, Josh's video of an HSK
+  CBT mock, in XueCi style): a top bar with the answer sheet (`_TopBtn(I.grid)` → `_openSheet`: 48 dp number cells,
+  answered / ★ flagged / current page, tap jumps via `_jump`), a ★ flag for the active question (`PaperRun.flags`,
+  `_activeKey`) and the clock; each page heads with 第N部分 + the instruction + the question range; listening shows
+  `_player` (audio bar) and, for groups, a two-column chip grid (number, star, speaker, moving `_Wave` (still with
+  remove animations), answer slot); reading groups (`pair/gap/gapw/ins/po/picr`) and texts (`rq/cz`) use
+  `_SplitPane` (`_splitOf`: the text or bank on top, questions below, a drag handle, top share .22–.78); Prev/Next at
+  the bottom. `make_mock.py` `SPLIT_OK` (学会 才能 得了 一道; 成 from HSK 5) lists word splits that are not
+  above-level words. `paper_test` checks the bank, every level's structure and full marks, and films each kind of
+  page into `test/goldens/paper*-…` (look at them).
 - **Backup**: one line `XUECI1:` + base64url(deflate-raw(JSON)) (`XUECI0:` uncompressed) with progress, memory states,
   goal, fitted parameters, realm, rest days, tests, mock history and study days (not the answer log). Restore finds the
   code in any pasted text, checks every entry, shows a summary, applies in place. A quiet dot on Settings when ≥30 words

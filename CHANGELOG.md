@@ -7,6 +7,8 @@ Regular changes to main produce alpha test builds. An explicitly authorized fina
 - HSK simulations now follow the new HSK 3.0 paper at every level, from a written question bank: the real parts, counts and minutes per section, questions grouped by page as printed, two voices in the dialogues, pictures drawn in the app's ink style, and pinyin over the Chinese at HSK 1–2.
 - New question types: hear a sentence and pick its picture, match dialogues and sentences to pictures, word banks, complete a passage with sentences, put sentences in order, build a sentence from pieces, and essays with words to use and a model to compare.
 - At the end, every question is reviewed with the script and its translation.
+- The paper looks like the computer-based test: an answer sheet to jump to any question, a star to mark questions to come back to, and the passage and its questions side by side with a handle to resize them.
+- Five complete papers for every level, so a new simulation rarely repeats what you saw last time.
 - HSKK: Dasar gains the photo part, and Menengah and Lanjutan the story told from three pictures.
 
 ## v1.15

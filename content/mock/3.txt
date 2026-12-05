@@ -795,3 +795,578 @@ img: banana
 word: 香蕉
 ex: 我早上吃了一个香蕉。/这些香蕉很便宜，我们买一些吧。
 tr: Pagi tadi aku makan sebuah pisang. / Pisang ini murah, ayo beli beberapa. | I had a banana this morning. / These bananas are cheap, let's buy some.
+
+# Paper D
+
+## pic d1
+img: A=high-speed-train B=guitar C=hospital D=shopping-bags E=dog
+- 女：你怎么去上海？/男：坐高铁，四个多小时就到了。 = A | Kamu ke Shanghai naik apa? — Kereta cepat, empat jam lebih sampai. | How are you getting to Shanghai? — High-speed train, just over four hours.
+- 男：你会弹吉他吗？/女：会一点儿，是去年开始学的。 = B | Kamu bisa main gitar? — Sedikit, mulai belajar tahun lalu. | Can you play the guitar? — A little; I started last year.
+- 女：你哥哥的病好了吗？/男：好多了，医生说下个星期就能出院。 = C | Kakakmu sudah sembuh? — Jauh lebih baik, kata dokter minggu depan bisa pulang. | Is your brother better? — Much better; the doctor says he can leave hospital next week.
+- 男：你买了这么多东西！/女：今天商店的东西都打折，太便宜了。 = D | Kamu beli banyak sekali! — Hari ini semua barang diskon, murah sekali. | You've bought so much! — Everything was on sale today; so cheap.
+- 女：这只小狗真可爱，是你的吗？/男：不是，是我邻居的。 = E | Anjing kecil ini lucu sekali, punyamu? — Bukan, punya tetanggaku. | What a cute puppy, is it yours? — No, my neighbour's.
+allow: 高铁/弹/吉他/出院/打折/邻居
+
+## pic d2
+img: A=laptop B=cloud-with-snow C=ticket D=man-cook E=sleeping-face
+- 男：你的电脑怎么了？/女：不知道，突然就打不开了。 = A | Komputermu kenapa? — Tidak tahu, tiba-tiba tidak bisa dibuka. | What's wrong with your computer? — No idea; it suddenly won't open.
+- 女：外面下雪了，真漂亮！/男：是啊，今年第一次下雪。 = B | Di luar turun salju, indah sekali! — Iya, salju pertama tahun ini. | It's snowing — beautiful! — Yes, the first snow this year.
+- 男：电影票买好了吗？/女：买好了，晚上七点半的。 = C | Tiket film sudah dibeli? — Sudah, yang jam setengah delapan malam. | Have you got the cinema tickets? — Yes, for half seven tonight.
+- 女：今天的菜是你做的吗？/男：是啊，我最近在学做饭。 = D | Masakan hari ini kamu yang buat? — Iya, akhir-akhir ini aku belajar memasak. | Did you cook today? — Yes, I've been learning to cook lately.
+- 男：你怎么这么累？/女：昨天晚上只睡了四个小时。 = E | Kenapa kamu capek sekali? — Semalam cuma tidur empat jam. | Why are you so tired? — I only slept four hours last night.
+
+## dq d1
+say: 女：你的新家离公司远吗？/男：不远，骑自行车十五分钟就到了。/问：男的怎么去公司？
+opt: 坐地铁/骑自行车/开车
+ans: B
+tr: Rumah barumu jauh dari kantor? — Tidak, naik sepeda lima belas menit. Si laki-laki ke kantor naik apa? | Is your new place far from work? — No, fifteen minutes by bike. How does the man get to work?
+
+## dq d2
+say: 男：明天的会几点开始？/女：本来是九点，现在改到十点了。/问：明天的会几点开始？
+opt: 八点/九点/十点
+ans: C
+allow: 本来/改
+tr: Rapat besok mulai jam berapa? — Awalnya jam sembilan, sekarang diubah jadi jam sepuluh. Rapat besok mulai jam berapa? | What time does tomorrow's meeting start? — It was nine, but it's moved to ten. When does it start?
+
+## dq d3
+say: 女：你周末一般做什么？/男：在家看看书，有时候也和朋友去爬山。/问：男的周末有时候做什么？
+opt: 去上班/去爬山/去游泳
+ans: B
+tr: Akhir pekan biasanya kamu ngapain? — Baca buku di rumah, kadang naik gunung dengan teman. Apa yang kadang dilakukan si laki-laki akhir pekan? | What do you usually do at weekends? — Read at home, and sometimes go hiking with friends. What does the man sometimes do?
+
+## dq d4
+say: 男：这个题你会做吗？/女：我也不太清楚，我们去问问老师吧。/问：女的是什么意思？
+opt: 她会做/去问老师/不想做
+ans: B
+tr: Soal ini kamu bisa? — Aku juga kurang paham, ayo tanya guru. Apa maksud si perempuan? | Can you do this question? — I'm not sure either; let's ask the teacher. What does the woman mean?
+
+## dq d5
+say: 女：你的汉语水平提高得真快！/男：谢谢，我每天都和中国朋友聊天儿。/问：男的汉语为什么提高得快？
+opt: 每天和中国朋友聊天儿/每天看电视/每天上课
+ans: A
+tr: Mandarinmu cepat sekali meningkat! — Terima kasih, tiap hari aku mengobrol dengan teman Tiongkok. Kenapa Mandarin si laki-laki cepat meningkat? | Your Chinese has improved so fast! — Thanks, I chat with Chinese friends every day. Why has his Chinese improved quickly?
+
+## dq d6
+say: 男：你看起来不太高兴，怎么了？/女：我的钱包丢了，里面有三百块钱。/问：女的为什么不高兴？
+opt: 考试没考好/钱包丢了/生病了
+ans: B
+allow: 钱包
+tr: Kamu kelihatan kurang senang, kenapa? — Dompetku hilang, isinya tiga ratus yuan. Kenapa si perempuan tidak senang? | You look unhappy — what's wrong? — I've lost my wallet; it had 300 yuan in it. Why is the woman unhappy?
+
+## dq d7
+say: 女：服务员，这个菜太咸了。/男：对不起，我马上给您换一个。/问：女的觉得菜怎么样？
+opt: 太辣了/太咸了/太甜了
+ans: B
+allow: 服务员/咸/辣
+tr: Pelayan, masakan ini terlalu asin. — Maaf, segera saya ganti. Menurut si perempuan masakannya bagaimana? | Waiter, this dish is too salty. — Sorry, I'll change it right away. What does the woman think of the dish?
+
+## dq d8
+say: 男：你妹妹是做什么工作的？/女：她在银行工作，已经五年了。/问：女的妹妹在哪儿工作？
+opt: 医院/学校/银行
+ans: C
+tr: Adikmu kerja apa? — Dia bekerja di bank, sudah lima tahun. Adik si perempuan bekerja di mana? | What does your sister do? — She's worked at a bank for five years. Where does the woman's sister work?
+
+## dq d9
+say: 女：我们下个月去北京旅游，你去吗？/男：我很想去，但是下个月我要搬家。/问：男的为什么不能去旅游？
+opt: 要上班/要搬家/没有钱
+ans: B
+tr: Bulan depan kami wisata ke Beijing, kamu ikut? — Aku ingin sekali, tapi bulan depan aku pindah rumah. Kenapa si laki-laki tidak bisa ikut? | We're going to Beijing next month — coming? — I'd love to, but I'm moving house next month. Why can't the man go?
+
+## dq d10
+say: 男：这条裤子有点儿长。/女：没关系，我们可以帮您改短一点儿。/问：男的觉得裤子怎么样？
+opt: 有点儿短/有点儿长/有点儿贵
+ans: B
+allow: 改
+tr: Celana ini agak panjang. — Tidak apa-apa, bisa kami pendekkan. Menurut si laki-laki celananya bagaimana? | These trousers are a bit long. — No problem, we can shorten them. What does the man think of the trousers?
+
+## mq d1
+say: 我叫王丽，是一名大学生。我的爱好是画画儿，每个周末我都去公园画画儿。我觉得公园里的花、树和人都很漂亮。我想以后做一名画家。
+allow: 王丽/画画儿/画家
+ask: 王丽的爱好是什么？
+opt: 唱歌/画画儿/跳舞
+ans: B
+ask: 王丽以后想做什么？
+opt: 老师/画家/医生
+ans: B
+tr: Namaku Wang Li, mahasiswi. Hobiku menggambar; tiap akhir pekan aku menggambar di taman. Menurutku bunga, pohon dan orang di taman semuanya indah. Nanti aku ingin jadi pelukis. | I'm Wang Li, a university student. My hobby is drawing; every weekend I draw in the park. I find the flowers, trees and people there beautiful. I'd like to be a painter one day.
+
+## mq d2
+say: 各位乘客，欢迎乘坐本次列车。本次列车从北京开往上海，下一站是天津，大约二十分钟以后到达。请在天津下车的乘客提前准备好您的行李。
+allow: 各位/乘客/乘坐/列车/开往/天津/大约/到达/提前/行李
+ask: 这次列车开往哪儿？
+opt: 北京/天津/上海
+ans: C
+ask: 大约多长时间以后到天津？
+opt: 十分钟/二十分钟/半个小时
+ans: B
+tr: Para penumpang, selamat datang di kereta ini. Kereta dari Beijing menuju Shanghai, stasiun berikutnya Tianjin, sekitar dua puluh menit lagi. Penumpang yang turun di Tianjin mohon siapkan barang bawaan. | Passengers, welcome aboard. This train runs from Beijing to Shanghai; the next stop is Tianjin, in about twenty minutes. Passengers for Tianjin, please get your luggage ready.
+
+## mq d3
+say: 我家楼下新开了一家超市，东西很多，也很便宜。超市每天早上七点开门，晚上十一点关门。我下班以后常常去那儿买菜，非常方便。
+allow: 楼下/关门/下班
+ask: 超市几点关门？
+opt: 七点/十点/十一点
+ans: C
+ask: 说话人觉得这家超市怎么样？
+opt: 很贵/很方便/很远
+ans: B
+tr: Di bawah gedung rumahku baru buka supermarket, barangnya banyak dan murah. Buka jam tujuh pagi, tutup jam sebelas malam. Sepulang kerja aku sering belanja sayur di sana, sangat praktis. | A new supermarket has opened downstairs: lots of goods, cheap. It opens at seven and closes at eleven. I often buy food there after work — very handy.
+
+## mq d4
+say: 同学们，明天我们去参观博物馆。早上八点在学校门口坐车，九点到博物馆。请大家带上自己的午饭和水，别忘了穿运动鞋，因为要走很多路。
+allow: 参观/博物馆/午饭/运动鞋
+ask: 明天他们去哪儿？
+opt: 公园/博物馆/图书馆
+ans: B
+ask: 老师让大家带什么？
+opt: 午饭和水/书和笔/照相机
+ans: A
+allow: 照相机
+tr: Anak-anak, besok kita mengunjungi museum. Jam delapan pagi naik bus di gerbang sekolah, jam sembilan tiba. Bawa makan siang dan air sendiri, jangan lupa pakai sepatu olahraga karena banyak berjalan. | Class, tomorrow we're visiting the museum. We'll board the coach at the school gate at eight and arrive at nine. Bring your own lunch and water, and wear trainers — there's a lot of walking.
+
+## mq d5
+say: 我的手机用了四年了，最近经常有问题，所以我想买一个新的。我对手机的要求不高，只要能打电话、拍照片就可以了，所以不想买太贵的。
+allow: 拍
+ask: 说话人为什么想买新手机？
+opt: 旧手机丢了/旧手机经常有问题/想要好看的
+ans: B
+ask: 说话人想买什么手机？
+opt: 最新的/不太贵的/很大的
+ans: B
+tr: Ponselku sudah dipakai empat tahun, akhir-akhir ini sering bermasalah, jadi aku ingin beli yang baru. Aku tidak menuntut banyak, asal bisa menelepon dan memotret sudah cukup, jadi tak mau yang terlalu mahal. | My phone's four years old and keeps going wrong, so I want a new one. I don't need much — calls and photos — so I don't want an expensive one.
+
+## pair d1
+opt: A=对不起，我走错了。/B=没关系，下次注意。/C=我已经吃过了，你们吃吧。/D=好的，我一会儿就去。/E=当然可以，你用吧。
+- 你怎么来晚了？路上车太多了吧？ = B | Kenapa datang terlambat? Jalanan macet ya? | Why are you late? Too much traffic? 
+- 这是女生的房间，你怎么进来了？ = A | Ini kamar perempuan, kenapa kamu masuk? | This is the girls' room — why have you come in?
+- 快来一起吃饭吧！ = C | Ayo makan bersama! | Come and eat with us!
+- 我能用一下你的笔吗？ = E | Boleh kupinjam pulpenmu sebentar? | Could I borrow your pen?
+- 经理让你去他的办公室。 = D | Manajer memintamu ke ruangannya. | The manager wants you in his office.
+allow: 女生/经理/办公室
+
+## pair d2
+opt: A=我觉得红色的更好看。/B=不用了，谢谢，我自己能做。/C=从这儿往前走，第二个路口往左。/D=我也是第一次来。/E=太好了，祝贺你！
+- 请问，去银行怎么走？ = C | Permisi, ke bank lewat mana? | Excuse me, how do I get to the bank?
+- 你觉得哪件衣服更好看？ = A | Menurutmu baju mana yang lebih bagus? | Which one do you think looks better?
+- 你常来这个地方吗？ = D | Kamu sering ke tempat ini? | Do you come here often?
+- 我通过考试了！ = E | Aku lulus ujian! | I passed the exam!
+- 要不要我帮你？ = B | Perlu kubantu? | Do you want a hand?
+allow: 祝贺/路口/通过
+
+## gap d1
+opt: A=习惯/B=检查/C=简单/D=发现/E=应该/F=照顾
+- 这个题很（ ），大家都会做。 = C | Soal ini mudah, semua bisa. | This question is easy; everyone can do it.
+- 我刚来中国的时候，不太（ ）这里的天气。 = A | Waktu baru datang ke Tiongkok, aku kurang terbiasa dengan cuacanya. | When I first came to China I wasn't used to the weather.
+- 你身体不舒服，（ ）去医院看看。 = E | Kamu tidak enak badan, sebaiknya ke rumah sakit. | You're not well; you should see a doctor.
+- 写完以后，再（ ）一下有没有错字。 = B | Setelah selesai, periksa lagi ada salah tulis tidak. | When you've finished, check for wrong characters.
+- 我妈妈病了，我要回家（ ）她。 = F | Ibuku sakit, aku harus pulang merawatnya. | My mum's ill; I have to go home and look after her.
+allow: 错字
+
+## gap d2
+opt: A=其实/B=终于/C=一边/D=如果/E=只有/F=刚才
+- 我等了一个小时，他（ ）来了。 = B | Aku menunggu sejam, akhirnya dia datang. | I waited an hour and he finally came.
+- （ ）明天不下雨，我们就去公园。 = D | Kalau besok tidak hujan, kita ke taman. | If it doesn't rain tomorrow, we'll go to the park.
+- 他（ ）吃饭，一边看电视。 = C | Dia makan sambil nonton TV. | He eats while watching TV.
+- 大家都以为他是老师，（ ）他是学生。 = A | Semua mengira dia guru, padahal dia murid. | Everyone thought he was a teacher, but actually he's a student.
+- 你（ ）去哪儿了？我找了你半天。 = F | Tadi kamu ke mana? Aku mencarimu lama sekali. | Where were you just now? I've been looking for you for ages.
+allow: 半天
+
+## rq d1
+text: 我每天晚上睡觉前都会看半个小时的书。这个习惯让我学到了很多东西，也让我睡得更好。
+ask: ★说话人睡觉前做什么？
+opt: 看电视/看书/玩儿手机
+ans: B
+tr: Tiap malam sebelum tidur aku membaca setengah jam. Kebiasaan ini membuatku belajar banyak dan tidur lebih nyenyak. | Every night I read for half an hour before bed. The habit has taught me a lot and helps me sleep better.
+
+## rq d2
+text: 我的家乡在南方，冬天不太冷，很少下雪。所以第一次在北京看到雪的时候，我特别高兴，在外面玩儿了一个下午。
+allow: 家乡/南方
+ask: ★说话人的家乡：
+opt: 冬天很冷/很少下雪/在北京
+ans: B
+tr: Kampung halamanku di selatan, musim dinginnya tidak terlalu dingin, jarang turun salju. Jadi saat pertama kali melihat salju di Beijing aku senang sekali, bermain di luar sepanjang sore. | My hometown is in the south, where winters are mild and it rarely snows, so when I first saw snow in Beijing I was thrilled and played outside all afternoon.
+
+## rq d3
+text: 小张上个月换了工作。新公司离家比较远，每天要坐一个多小时的地铁，但是他很喜欢新工作，因为同事们都很热情。
+ask: ★小张为什么喜欢新工作？
+opt: 离家近/同事热情/工资高
+ans: B
+allow: 工资
+tr: Bulan lalu Xiao Zhang ganti kerja. Kantor baru agak jauh dari rumah, tiap hari naik kereta bawah tanah lebih dari sejam, tapi dia suka pekerjaan barunya karena rekan-rekannya ramah. | Xiao Zhang changed jobs last month. The new office is farther — over an hour on the metro — but he likes it because his colleagues are friendly.
+
+## rq d4
+text: 很多人觉得早饭不重要，常常不吃早饭就去上班或者上学。其实，早饭是一天中最重要的一顿饭。不吃早饭，上午就没有力气，也不容易认真工作和学习。
+allow: 顿/力气
+ask: ★根据这段话，早饭：
+opt: 不重要/最重要/可以不吃
+ans: B
+ask: ★不吃早饭，上午会：
+opt: 没有力气/很高兴/不想睡觉
+ans: A
+tr: Banyak orang menganggap sarapan tidak penting dan sering berangkat kerja atau sekolah tanpa sarapan. Padahal sarapan makan terpenting dalam sehari; tanpa itu pagi hari tak bertenaga dan sulit fokus. | Many people think breakfast doesn't matter and skip it, but it's the most important meal: without it you've no energy in the morning and can't concentrate.
+
+## rq d5
+text: 我奶奶今年八十岁了，身体还很好。她每天早上六点起床，去公园走一个小时，回来以后自己做早饭。
+ask: ★奶奶每天早上做什么？
+opt: 去公园走路/在家睡觉/去超市买菜
+ans: A
+tr: Nenekku tahun ini delapan puluh tahun, masih sehat. Tiap pagi bangun jam enam, berjalan sejam di taman, lalu membuat sarapan sendiri. | My grandma is eighty and still in good health. She gets up at six, walks in the park for an hour and makes her own breakfast.
+
+## rq d6
+text: 这家商店的东西虽然有点儿贵，但是质量很好。我的这双鞋是三年前在这儿买的，到现在还像新的一样。
+allow: 质量
+ask: ★说话人觉得这家商店的东西怎么样？
+opt: 便宜/质量好/不好看
+ans: B
+tr: Barang di toko ini agak mahal, tapi kualitasnya bagus. Sepatuku ini dibeli di sini tiga tahun lalu, sampai sekarang masih seperti baru. | This shop is a bit pricey, but the quality is good: I bought these shoes here three years ago and they still look new.
+
+## rq d7
+text: 以前我不喜欢运动，身体也不太好，经常感冒。去年我开始每天跑步，现在很少生病了，人也比以前高兴多了。
+ask: ★说话人去年开始做什么？
+opt: 每天跑步/每天游泳/每天爬山
+ans: A
+ask: ★说话人现在：
+opt: 经常感冒/很少生病/不喜欢运动
+ans: B
+tr: Dulu aku tidak suka olahraga, badanku kurang sehat, sering pilek. Tahun lalu aku mulai lari tiap hari; sekarang jarang sakit dan suasana hatiku jauh lebih baik. | I used to dislike exercise and often caught colds. Last year I started running every day; now I'm rarely ill and much happier.
+
+## rq d8
+text: 明天是妈妈的生日，我和爸爸打算给她一个惊喜。爸爸会做一桌好吃的菜，我准备了一束花和一张卡片。
+allow: 惊喜/束/卡片
+ask: ★说话人给妈妈准备了什么？
+opt: 一个蛋糕/花和卡片/一件衣服
+ans: B
+tr: Besok ulang tahun ibu, aku dan ayah berencana memberinya kejutan. Ayah akan memasak hidangan lezat, aku menyiapkan seikat bunga dan kartu. | It's mum's birthday tomorrow and dad and I are planning a surprise: dad will cook a feast and I've got flowers and a card.
+
+## py d1
+- 我{很|hěn}喜欢这本书。 | Aku sangat suka buku ini. | I really like this book.
+- 你{会|huì}说汉语吗？ | Kamu bisa bahasa Mandarin? | Can you speak Chinese?
+- 今天{是|shì}星期五。 | Hari ini hari Jumat. | Today is Friday.
+- 我{的|de}朋友在北京。 | Temanku di Beijing. | My friend is in Beijing.
+- 他{去|qù}商店买东西了。 | Dia pergi belanja ke toko. | He's gone to the shop.
+
+## mk d1
+img: umbrella-with-rain-drops
+word: 雨伞
+ex: 外面下雨了，别忘了带雨伞。/这把雨伞是我昨天买的。
+allow: 雨伞
+tr: Di luar hujan, jangan lupa bawa payung. / Payung ini kubeli kemarin. | It's raining; don't forget your umbrella. / I bought this umbrella yesterday.
+
+## mk d2
+img: birthday-cake
+word: 蛋糕
+ex: 妈妈给我做了一个生日蛋糕。/这个蛋糕很好吃。
+tr: Ibu membuatkanku kue ulang tahun. / Kue ini enak sekali. | Mum made me a birthday cake. / This cake is delicious.
+
+## mk d3
+img: bicycle
+word: 自行车
+ex: 我每天骑自行车上班。/他的自行车是新的。
+tr: Tiap hari aku naik sepeda ke kantor. / Sepedanya baru. | I cycle to work every day. / His bike is new.
+
+## mk d4
+img: open-book
+word: 图书馆
+ex: 我常常去图书馆看书。/学校的图书馆很大。
+tr: Aku sering membaca di perpustakaan. / Perpustakaan sekolah besar sekali. | I often read at the library. / The school library is big.
+
+## mk d5
+img: hot-beverage
+word: 咖啡
+ex: 我每天早上喝一杯咖啡。/这家店的咖啡很好喝。
+tr: Tiap pagi aku minum secangkir kopi. / Kopi di toko ini enak. | I have a cup of coffee every morning. / The coffee here is good.
+
+# Paper E
+
+## pic e1
+img: A=person-getting-haircut B=post-office C=soccer-ball D=camera E=baby
+- 男：你今天看起来不一样了！/女：是啊，我刚去理发了。 = A | Kamu kelihatan beda hari ini! — Iya, aku baru potong rambut. | You look different today! — Yes, I've just had my hair cut.
+- 女：你要去哪儿？/男：去邮局给我妈妈寄东西。 = B | Kamu mau ke mana? — Ke kantor pos mengirim barang untuk ibuku. | Where are you off to? — The post office to send something to my mum.
+- 男：昨天的比赛谁赢了？/女：我们学校，二比一。 = C | Pertandingan kemarin siapa yang menang? — Sekolah kami, dua lawan satu. | Who won yesterday's match? — Our school, two-one.
+- 女：这些照片都是你拍的吗？/男：对，是我去年旅游的时候拍的。 = D | Foto-foto ini semua kamu yang ambil? — Ya, waktu wisata tahun lalu. | Did you take all these photos? — Yes, on holiday last year.
+- 男：你姐姐的孩子多大了？/女：刚六个月，特别可爱。 = E | Anak kakakmu umur berapa? — Baru enam bulan, lucu sekali. | How old is your sister's baby? — Just six months; really cute.
+allow: 理发/邮局/寄/赢/比/拍
+
+## pic e2
+img: A=elevator B=hotel C=teacup-without-handle D=person-lifting-weights E=calendar
+- 女：我们坐电梯上去吧。/男：好，办公室在十二层呢。 = A | Kita naik lift saja. — Oke, kantornya di lantai dua belas. | Let's take the lift. — OK, the office is on the twelfth floor.
+- 男：你订好宾馆了吗？/女：订好了，就在火车站旁边。 = B | Hotelnya sudah dipesan? — Sudah, di sebelah stasiun kereta. | Have you booked the hotel? — Yes, right by the station.
+- 女：请喝茶。/男：谢谢，这是什么茶？真香。 = C | Silakan minum teh. — Terima kasih, teh apa ini? Harum sekali. | Have some tea. — Thanks — what tea is this? It smells lovely.
+- 男：你最近经常去健身房吗？/女：对，一个星期去三次。 = D | Akhir-akhir ini kamu sering ke tempat kebugaran? — Ya, tiga kali seminggu. | Have you been going to the gym a lot? — Yes, three times a week.
+- 女：我们的考试是几号？/男：我看看，十二月二十号。 = E | Ujian kita tanggal berapa? — Kulihat, 20 Desember. | What's the date of our exam? — Let me check: 20 December.
+allow: 电梯/办公室/层/订/宾馆/香/健身房
+
+## dq e1
+say: 男：你明天几点的飞机？/女：下午两点的，我十二点就要出发去机场。/问：女的几点出发去机场？
+opt: 十点/十二点/两点
+ans: B
+tr: Pesawatmu besok jam berapa? — Jam dua siang, jam dua belas aku sudah harus berangkat ke bandara. Jam berapa si perempuan berangkat? | What time is your flight tomorrow? — Two o'clock; I'll leave for the airport at twelve. When does the woman leave?
+
+## dq e2
+say: 女：这个周末你打算做什么？/男：我要去看一个老朋友，我们已经三年没见面了。/问：男的周末要做什么？
+opt: 去旅游/看老朋友/在家休息
+ans: B
+tr: Akhir pekan ini ada rencana apa? — Aku mau menemui teman lama, sudah tiga tahun tidak bertemu. Apa yang akan dilakukan si laki-laki? | Any plans this weekend? — I'm seeing an old friend; we haven't met for three years. What will the man do?
+
+## dq e3
+say: 男：你的手怎么了？/女：做饭的时候不小心被刀切了一下，没什么问题。/问：女的手怎么了？
+opt: 被刀切了/被狗咬了/被门夹了
+ans: A
+allow: 刀/切/咬/夹
+tr: Tanganmu kenapa? — Waktu memasak tak sengaja teriris pisau, tidak apa-apa. Tangan si perempuan kenapa? | What happened to your hand? — I cut it with a knife while cooking; it's nothing. What happened to the woman's hand?
+
+## dq e4
+say: 女：你觉得这个电影怎么样？/男：故事很一般，但是音乐特别好听。/问：男的觉得电影什么好？
+opt: 故事/音乐/演员
+ans: B
+allow: 一般/演员
+tr: Menurutmu film ini bagaimana? — Ceritanya biasa, tapi musiknya bagus sekali. Menurut si laki-laki bagian mana yang bagus? | What did you think of the film? — The story was so-so, but the music was great. What does the man like about it?
+
+## dq e5
+say: 男：请问，这儿可以用信用卡吗？/女：对不起，我们只能用现金或者手机付钱。/问：这儿不能用什么付钱？
+opt: 现金/手机/信用卡
+ans: C
+allow: 信用卡/现金/付钱
+tr: Permisi, di sini bisa pakai kartu kredit? — Maaf, kami hanya terima tunai atau bayar lewat ponsel. Di sini tidak bisa bayar pakai apa? | Can I pay by credit card here? — Sorry, only cash or phone payment. What can't you pay with here?
+
+## dq e6
+say: 女：你住的地方安静吗？/男：白天还可以，晚上旁边的饭馆特别吵。/问：男的住的地方晚上怎么样？
+opt: 很安静/很吵/很冷
+ans: B
+allow: 吵
+tr: Tempat tinggalmu tenang? — Siang lumayan, malam rumah makan di sebelah ribut sekali. Bagaimana tempat tinggal si laki-laki di malam hari? | Is where you live quiet? — Fine in the day, but the restaurant next door is very noisy at night. What's it like at night?
+
+## dq e7
+say: 男：你们班有多少学生？/女：三十个，男生比女生多四个。/问：这个班有多少个男生？
+opt: 十三个/十七个/二十个
+ans: B
+allow: 男生/女生
+tr: Kelasmu ada berapa murid? — Tiga puluh, laki-laki empat lebih banyak dari perempuan. Ada berapa murid laki-laki? | How many students are in your class? — Thirty, with four more boys than girls. How many boys are there?
+
+## dq e8
+say: 女：你的行李箱真重啊！/男：里面都是书，我妈妈让我带给我哥哥的。/问：行李箱里有什么？
+opt: 衣服/书/水果
+ans: B
+allow: 行李箱/重
+tr: Kopermu berat sekali! — Isinya buku semua, ibuku menyuruhku membawakannya untuk kakakku. Isi kopernya apa? | Your suitcase is so heavy! — It's all books mum asked me to bring my brother. What's in the suitcase?
+
+## dq e9
+say: 男：你怎么还没睡？都十二点了。/女：明天要考试，我再复习一会儿。/问：女的为什么还没睡？
+opt: 在看电影/在复习/在打电话
+ans: B
+allow: 复习
+tr: Kenapa belum tidur? Sudah jam dua belas. — Besok ujian, aku mau mengulang pelajaran sebentar lagi. Kenapa si perempuan belum tidur? | Why aren't you asleep? It's midnight. — I've got an exam tomorrow; I'll revise a bit more. Why is the woman still up?
+
+## dq e10
+say: 女：这个房子怎么样？/男：房间很大，也很干净，但是离地铁站太远了。/问：男的觉得房子有什么问题？
+opt: 太小了/不干净/离地铁站远
+ans: C
+allow: 地铁站
+tr: Rumah ini bagaimana? — Kamarnya besar dan bersih, hanya saja terlalu jauh dari stasiun kereta bawah tanah. Menurut si laki-laki apa masalah rumah ini? | What do you think of this flat? — The rooms are big and clean, but it's too far from the metro. What's the problem with it?
+
+## mq e1
+say: 我是去年九月来中国学习汉语的。刚来的时候，我只会说"你好"和"谢谢"。现在我已经能和中国人聊天儿了，还交了很多中国朋友。明年我打算去上海找工作。
+allow: 交
+ask: 说话人是什么时候来中国的？
+opt: 去年九月/今年九月/去年十月
+ans: A
+ask: 说话人明年打算做什么？
+opt: 回国/去上海找工作/继续学汉语
+ans: B
+allow: 回国/继续
+tr: Aku datang ke Tiongkok belajar Mandarin September tahun lalu. Saat baru datang aku hanya bisa bilang “halo” dan “terima kasih”. Sekarang sudah bisa mengobrol dengan orang Tiongkok dan punya banyak teman. Tahun depan aku berencana mencari kerja di Shanghai. | I came to China to study Chinese last September knowing only “hello” and “thank you”. Now I can chat with Chinese people and have many friends. Next year I plan to look for work in Shanghai.
+
+## mq e2
+say: 喂，李老师，您好！我是王小明的妈妈。小明今天早上发烧了，三十八度，我想带他去医院看看，所以今天不能去上课了。真不好意思，麻烦您了。
+allow: 王小明/发烧/度/麻烦
+ask: 王小明今天怎么了？
+opt: 发烧了/头疼/肚子疼
+ans: A
+allow: 肚子
+ask: 王小明的妈妈给谁打电话？
+opt: 医生/老师/小明的爸爸
+ans: B
+tr: Halo, Bu Guru Li! Saya ibunya Wang Xiaoming. Pagi ini Xiaoming demam 38 derajat, saya ingin membawanya ke rumah sakit, jadi hari ini dia tidak bisa masuk sekolah. Mohon maaf merepotkan. | Hello, Teacher Li, this is Wang Xiaoming's mother. Xiaoming has a fever of 38 this morning and I'm taking him to the hospital, so he won't be in class today. Sorry for the trouble.
+
+## mq e3
+say: 现在很多年轻人喜欢在网上买东西。在网上买东西不用出门，而且选择多，价格也比较便宜。但是有时候买到的东西和照片上的不一样，所以买的时候要多看看别人的评价。
+allow: 年轻人/网上/选择/价格/评价
+ask: 很多年轻人为什么喜欢在网上买东西？
+opt: 东西质量好/不用出门，选择多/很快就能拿到
+ans: B
+allow: 质量
+ask: 在网上买东西的时候应该注意什么？
+opt: 多看别人的评价/只买便宜的/不买衣服
+ans: A
+tr: Kini banyak anak muda suka belanja daring: tak perlu keluar, pilihan banyak, harga relatif murah. Tapi kadang barang yang diterima berbeda dari fotonya, jadi saat membeli lihat ulasan orang lain. | Many young people shop online: no need to go out, plenty of choice, lower prices. But what arrives sometimes differs from the photo, so read others' reviews.
+
+## mq e4
+say: 我家附近有一个很大的公园，公园里有一个湖。夏天的晚上，很多人在湖边散步、聊天儿。冬天的时候，湖上的水会变成冰，孩子们就在上面玩儿。
+allow: 湖/散步/冰
+ask: 公园里有什么？
+opt: 一座山/一个湖/一条河
+ans: B
+allow: 座
+ask: 冬天孩子们在湖上做什么？
+opt: 游泳/在冰上玩儿/钓鱼
+ans: B
+allow: 钓鱼
+tr: Di dekat rumahku ada taman besar dengan danau. Malam musim panas banyak orang berjalan-jalan dan mengobrol di tepi danau. Musim dingin air danau membeku, anak-anak bermain seluncur es di atasnya. | Near my home there's a big park with a lake. On summer evenings people stroll and chat by it; in winter it freezes and children skate on it.
+
+## mq e5
+say: 欢迎大家来我们饭馆！今天是我们开业十周年，所有的菜都更便宜。还有，每桌客人还可以免费得到一个水果拼盘。祝大家吃得开心！
+allow: 开业/周年/所有/客人/免费/拼盘/祝
+ask: 今天菜为什么更便宜？
+opt: 是周末/饭馆开业十周年/客人很多
+ans: B
+ask: 每桌客人可以免费得到什么？
+opt: 一瓶饮料/一个水果拼盘/一个蛋糕
+ans: B
+allow: 饮料
+tr: Selamat datang di rumah makan kami! Hari ini ulang tahun ke-10, semua menu lebih murah. Selain itu, tiap meja mendapat sepiring buah gratis. Selamat menikmati! | Welcome! It's our tenth anniversary, so everything is cheaper, and every table gets a free fruit platter. Enjoy your meal!
+
+## pair e1
+opt: A=不好意思，我没听清楚，你能慢一点儿说吗？/B=我比你大两岁。/C=我上午有课，下午可以。/D=还可以，但是有点儿咸。/E=快到了，再等我五分钟。
+- 你今天什么时候有空？ = C | Hari ini kamu kosong kapan? | When are you free today?
+- 你到哪儿了？大家都在等你。 = E | Kamu sudah sampai mana? Semua menunggumu. | Where are you? Everyone's waiting.
+- 你今年多大？ = B | Tahun ini umurmu berapa? | How old are you?
+- 这个菜味道怎么样？ = D | Bagaimana rasa masakan ini? | How does this taste?
+- 我的电话是一三九八七六五四三二一。 = A | Nomor teleponku 13987654321. | My number is 13987654321.
+allow: 有空/咸/味道
+
+## pair e2
+opt: A=是吗？那我们换一家吧。/B=别担心，你一定能考好。/C=我也想去，可是我没有时间。/D=我刚到，你等了很长时间吗？/E=没问题，我马上发给你。
+- 我好紧张，明天就要考试了。 = B | Aku tegang sekali, besok ujian. | I'm so nervous; the exam's tomorrow.
+- 我在门口等你半天了。 = D | Aku sudah lama menunggumu di depan. | I've been waiting at the door for ages.
+- 这家饭馆的菜不太好吃。 = A | Masakan rumah makan ini kurang enak. | The food here isn't very good.
+- 你能把照片发给我吗？ = E | Bisa kirimkan fotonya padaku? | Can you send me the photos?
+- 下个月我们去云南旅游，你也去吧！ = C | Bulan depan kami wisata ke Yunnan, ikut ya! | We're going to Yunnan next month — come too!
+allow: 紧张/半天/发/云南
+
+## gap e1
+opt: A=注意/B=相信/C=影响/D=选择/E=满意/F=需要
+- 我（ ）你，你一定能做好。 = B | Aku percaya padamu, kamu pasti bisa. | I believe in you; you'll do it well.
+- 晚上玩儿手机会（ ）睡觉。 = C | Main ponsel malam hari mengganggu tidur. | Using your phone at night affects your sleep.
+- 你（ ）什么，就告诉我。 = F | Kalau butuh apa-apa, beri tahu aku. | Tell me if you need anything.
+- 他对这次考试的成绩很（ ）。 = E | Dia sangat puas dengan nilai ujian kali ini. | He's very pleased with his exam result.
+- 天冷了，要（ ）身体。 = A | Udara dingin, jagalah kesehatan. | It's getting cold; take care of yourself.
+allow: 成绩
+
+## gap e2
+opt: A=除了/B=还是/C=一定/D=突然/E=越来越/F=然后
+- 我们先吃饭，（ ）去看电影。 = F | Kita makan dulu, lalu nonton film. | Let's eat first and then see a film.
+- 你喝茶（ ）喝咖啡？ = B | Kamu minum teh atau kopi? | Would you like tea or coffee?
+- 天气（ ）热了。 = E | Cuaca makin panas. | It's getting hotter and hotter.
+- 我正在走路，（ ）下起了大雨。 = D | Aku sedang berjalan, tiba-tiba hujan deras. | I was walking when it suddenly started pouring.
+- （ ）中文，他还会说日语。 = A | Selain bahasa Mandarin, dia juga bisa bahasa Jepang. | Besides Chinese, he speaks Japanese too.
+allow: 日语
+
+## rq e1
+text: 我是一名护士，在医院工作已经十年了。我的工作虽然很累，但是每次看到病人好起来，我都觉得非常高兴。
+allow: 护士/病人
+ask: ★说话人在哪儿工作？
+opt: 学校/医院/银行
+ans: B
+tr: Aku perawat, sudah sepuluh tahun bekerja di rumah sakit. Pekerjaanku melelahkan, tapi tiap melihat pasien sembuh aku senang sekali. | I'm a nurse and have worked at the hospital for ten years. It's tiring, but every time a patient gets better I'm really happy.
+
+## rq e2
+text: 我的房间在三楼，窗户外面有一棵很大的树。春天的时候，树上开满了白色的花，非常漂亮。
+allow: 窗户/棵/开满
+ask: ★春天的时候，树上开满了什么颜色的花？
+opt: 红色/白色/黄色
+ans: B
+tr: Kamarku di lantai tiga, di luar jendelanya ada pohon besar. Musim semi pohon itu penuh bunga putih, indah sekali. | My room is on the third floor, with a big tree outside the window. In spring it's covered in white flowers — beautiful.
+
+## rq e3
+text: 我和丈夫都很喜欢旅游。我们每年都会去一个新的地方。今年我们去了西安，那里的历史文化让我们印象很深。
+allow: 丈夫/西安/历史/文化/印象/深
+ask: ★他们今年去了哪儿？
+opt: 北京/上海/西安
+ans: C
+tr: Aku dan suamiku suka berwisata; tiap tahun ke tempat baru. Tahun ini kami ke Xi'an, sejarah dan budayanya sangat berkesan. | My husband and I love travelling and go somewhere new every year. This year it was Xi'an, whose history and culture really impressed us.
+
+## rq e4
+text: 很多人学汉语的时候，觉得汉字最难。其实，汉字有自己的规律。比如"妈""姐""妹"这几个字都有"女"字旁，都和女人有关系。了解了这些规律，记汉字就容易多了。
+allow: 汉字/规律/字旁/女人/有关系/记
+ask: ★根据这段话，"妈""姐""妹"都有什么？
+opt: "女"字旁/"口"字旁/"人"字旁
+ans: A
+ask: ★了解汉字的规律以后：
+opt: 汉字更难了/记汉字更容易/不用学汉字
+ans: B
+tr: Banyak pelajar Mandarin merasa hanzi paling sulit. Padahal hanzi punya polanya: 妈, 姐, 妹 semuanya berkomponen 女 dan berhubungan dengan perempuan. Memahami pola ini membuat hanzi jauh lebih mudah diingat. | Many learners find characters hardest, but they follow patterns: 妈, 姐 and 妹 all have the 女 radical and relate to women. Knowing such patterns makes characters much easier to remember.
+
+## rq e5
+text: 小刚的爸爸是一名司机，每天开车送很多人去不同的地方。小刚说，以后他也想当司机，因为可以去很多地方，认识很多人。
+allow: 小刚/司机/当/不同
+ask: ★小刚以后想做什么？
+opt: 医生/老师/司机
+ans: C
+tr: Ayah Xiao Gang seorang sopir yang tiap hari mengantar banyak orang ke berbagai tempat. Xiao Gang bilang nanti ia juga mau jadi sopir karena bisa ke banyak tempat dan kenal banyak orang. | Xiao Gang's dad is a driver who takes people all over every day. Xiao Gang wants to be a driver too, to go places and meet people.
+
+## rq e6
+text: 昨天下了一天的大雨，我本来打算去爬山，只好在家看电视。今天天晴了，我和朋友终于去了。
+allow: 本来/只好/晴/终于
+ask: ★昨天说话人做什么了？
+opt: 去爬山/在家看电视/去看朋友
+ans: B
+tr: Kemarin hujan deras seharian; aku tadinya mau naik gunung, terpaksa nonton TV di rumah. Hari ini cerah, akhirnya aku dan teman pergi. | It poured all day yesterday, so instead of hiking I had to stay in and watch TV. Today it's sunny and my friend and I finally went.
+
+## rq e7
+text: 我们公司下个月要招两个新员工，要求会说英语和汉语，有两年以上的工作经验。有兴趣的人可以把简历发到公司的邮箱。
+allow: 招/员工/英语/以上/经验/兴趣/简历/邮箱/发
+ask: ★公司要招几个新员工？
+opt: 一个/两个/三个
+ans: B
+ask: ★新员工需要：
+opt: 会说英语和汉语/会开车/刚毕业
+ans: A
+allow: 毕业
+tr: Perusahaan kami bulan depan merekrut dua karyawan baru: bisa bahasa Inggris dan Mandarin, pengalaman kerja minimal dua tahun. Yang berminat kirim CV ke email perusahaan. | Next month our company is hiring two people who speak English and Chinese and have at least two years' experience. Send your CV to the company email.
+
+## rq e8
+text: 这个周末是中秋节，我们一家人要在一起吃饭、吃月饼、看月亮。虽然我哥哥在国外工作不能回来，但是我们会和他视频聊天儿。
+allow: 中秋节/一家人/月饼/月亮/国外/视频
+ask: ★哥哥为什么不能回来？
+opt: 生病了/在国外工作/工作太忙
+ans: B
+tr: Akhir pekan ini Festival Pertengahan Musim Gugur; sekeluarga makan bersama, makan kue bulan dan melihat bulan. Kakakku bekerja di luar negeri tak bisa pulang, tapi kami akan video call dengannya. | This weekend is the Mid-Autumn Festival: the family will eat together, have mooncakes and look at the moon. My brother works abroad and can't come home, but we'll video-chat with him.
+
+## py e1
+- 我{买|mǎi}了一本书。 | Aku membeli sebuah buku. | I bought a book.
+- 你{叫|jiào}什么名字？ | Siapa namamu? | What's your name?
+- 他{在|zài}学校工作。 | Dia bekerja di sekolah. | He works at a school.
+- 我们{坐|zuò}火车去吧。 | Kita naik kereta saja. | Let's take the train.
+- 今天{很|hěn}热。 | Hari ini panas sekali. | It's very hot today.
+
+## mk e1
+img: soccer-ball
+word: 足球
+ex: 我弟弟很喜欢踢足球。/周末我们一起看足球比赛吧。
+allow: 踢
+tr: Adikku suka sekali main sepak bola. / Akhir pekan kita nonton pertandingan sepak bola yuk. | My brother loves playing football. / Let's watch a football match this weekend.
+
+## mk e2
+img: elevator
+word: 电梯
+ex: 我们坐电梯上楼吧。/这个电梯坏了。
+tr: Kita naik lift saja ke atas. / Lift ini rusak. | Let's take the lift up. / This lift is broken.
+
+## mk e3
+img: luggage
+word: 行李箱
+ex: 我的行李箱是新买的。/他的行李箱是黑色的。
+tr: Koperku baru dibeli. / Kopernya berwarna hitam. | My suitcase is new. / His suitcase is black.
+
+## mk e4
+img: taxi
+word: 出租车
+ex: 我们坐出租车去机场吧。/出租车来了，快上车。
+tr: Kita naik taksi ke bandara saja. / Taksinya datang, cepat naik. | Let's take a taxi to the airport. / The taxi's here, get in.
+
+## mk e5
+img: calendar
+word: 日历
+ex: 我在日历上写了考试的日子。/这本日历是朋友送的。
+allow: 日历/日子
+tr: Aku menulis tanggal ujian di kalender. / Kalender ini pemberian teman. | I wrote the exam date on the calendar. / A friend gave me this calendar.
