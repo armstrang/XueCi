@@ -147,7 +147,7 @@ def main():
     write(os.path.join(OUT_DATA, 'speak.json'), pack(bank))
     # the HSK simulation bank and its pictures: make_mock.py (a problem stops the build)
     import make_mock
-    speak_scenes = [it['img'] for lv in bank['L'] for it in lv.get('p', [])]
+    speak_scenes = [x for lv in bank['L'] for k in ('p', 'g') for it in lv.get(k, []) for x in it['img'].split()]
     mock, mock_problems, _ = make_mock.build([d for d in words if d['l'] <= 6], SECRET, speak_scenes, prune=True)
     for p in mock_problems:
         print('mock:', p)

@@ -44,6 +44,7 @@ String hkKindName(String k) => switch (k) {
   'r' || 'x' => app.t.hkKr,
   'a' => app.t.hkKa,
   'p' => app.t.hkKp,
+  'g' => app.t.hkKg,
   's' => app.t.hkKs,
   't' => app.t.hkKt,
   _ => app.t.hkKq,
@@ -53,15 +54,16 @@ String hkKindShort(String k) => switch (k) {
   'r' || 'x' => app.t.hkSr,
   'a' => app.t.hkSa,
   'p' => app.t.hkSp,
+  'g' => app.t.hkSg,
   's' => app.t.hkSs,
   't' => app.t.hkSt,
   _ => app.t.hkSq,
 };
 
-String _kindHan(String k) => const {'r': '跟', 'x': '跟', 'a': '问', 'p': '看', 's': '复', 't': '读', 'q': '答'}[k] ?? '说';
+String _kindHan(String k) => const {'r': '跟', 'x': '跟', 'a': '问', 'p': '看', 'g': '图', 's': '复', 't': '读', 'q': '答'}[k] ?? '说';
 
 /// about how long a mock test takes, in minutes
-int hkMockMin(int lv) => const [0, 15, 21, 23][lv];
+int hkMockMin(int lv) => const [0, 15, 17, 21][lv];
 
 int hkMockN(int lv) => hkPaper(lv).fold(0, (a, p) => a + p.$2);
 
@@ -668,6 +670,7 @@ class _HskkScreenState extends State<HskkScreen> {
     'r' || 'x' => app.t.hkDr,
     'a' => app.t.hkDa,
     'p' => app.t.hkDp,
+    'g' => app.t.hkDg,
     's' => app.t.hkDs,
     't' => app.t.hkDt,
     _ => app.t.hkDq,
@@ -997,7 +1000,7 @@ class _HkRunState extends State<HkRunScreen> {
     final t = task;
     t.secs = secs;
     t.heard = heard.isEmpty ? '' : hanDigits(heard.first);
-    if (it.k == 's' || it.k == 'q' || it.k == 'a' || it.k == 'p') {
+    if (it.k == 's' || it.k == 'q' || it.k == 'a' || it.k == 'p' || it.k == 'g') {
       final ts = scoreTalkBest(heard, it, secs, app.sounds, app.vocab);
       t.talk = ts;
       t.score = ts.score;
@@ -1260,6 +1263,7 @@ class _HkRunState extends State<HkRunScreen> {
       'r' || 'x' => t.hkRepeatHow,
       'a' => t.hkHeardHow,
       'p' => t.hkPhotoHow,
+      'g' => t.hkStoryHow,
       's' => t.hkRetellHow,
       't' => t.hkReadHow,
       _ => t.hkAnswerHow,
@@ -1291,6 +1295,7 @@ class _HkRunState extends State<HkRunScreen> {
       'r' || 'x' => t.hkRepeatHow,
       'a' => t.hkHeardHow,
       'p' => t.hkPhotoHow,
+      'g' => t.hkStoryHow,
       's' => t.hkRetellHow,
       't' => t.hkReadHow,
       _ => t.hkAnswerHow,
@@ -1352,15 +1357,41 @@ class _HkRunState extends State<HkRunScreen> {
           ],
         ),
       ));
-    } else if (k == 'p') {
-      // a picture: one sentence about it (the model sentence once marked)
+    } else if (k == 'p' || k == 'g') {
+      // a picture: one sentence about it; a story: three or four pictures left to right (the model once marked)
+      final pics = it.img.split(' ').where((x) => x.isNotEmpty).toList();
       kids.add(Glass(
         radius: 24,
         padding: const EdgeInsets.all(18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(height: 180, child: SceneImg(it.img, color: p.fg)),
+            if (pics.length == 1)
+              SizedBox(height: 180, child: SceneImg(it.img, color: p.fg))
+            else
+              Row(
+                children: [
+                  for (final (n, x) in pics.indexed) ...[
+                    if (n > 0) const SizedBox(width: 8),
+                    Expanded(
+                      child: Column(
+                        children: [
+                          AspectRatio(
+                            aspectRatio: 1,
+                            child: Container(
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), border: Border.all(color: p.line)),
+                              child: SceneImg(x, color: p.fg),
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text('${n + 1}', style: F.s(12, w: FontWeight.w800, c: p.soft)),
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
+              ),
             if (result) ...[
               const SizedBox(height: 12),
               Text(it.zh, locale: const Locale('zh', 'CN'), style: F.s(20, family: F.zh, w: FontWeight.w600, c: p.fg, h: 1.5)),

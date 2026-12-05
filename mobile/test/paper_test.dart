@@ -30,7 +30,7 @@ void main() {
       expect(b.has(l), isTrue, reason: 'HSK $l has a plan but no bank');
       for (final u in b.by[l]!) {
         switch (u.k) {
-          case 'pic' || 'picr' || 'pair' || 'gap' || 'gapw':
+          case 'pic' || 'picr' || 'pair' || 'gap' || 'gapw' || 'ins' || 'po':
             expect(u.qs.length, 5, reason: u.id);
             final letters = (u.img.isNotEmpty ? u.img : u.opt).map((o) => o.a).toSet();
             final ans = u.qs.map((q) => q.ans).toList();
@@ -43,10 +43,27 @@ void main() {
           case 'dq':
             expect(u.opt.map((o) => o.a), contains(u.ans), reason: u.id);
             expect(u.opt.length, l <= 3 ? 3 : 4, reason: u.id);
-          case 'mq' || 'rq':
+          case 'mq' || 'ml' || 'rq':
             for (final q in u.qs) {
               expect(q.opt.map((o) => o.a), contains(q.ans), reason: u.id);
               expect(q.opt.length, l <= 3 ? 3 : 4, reason: u.id);
+            }
+          case 'cz':
+            for (final q in u.qs) {
+              expect(q.opt.map((o) => o.a), contains(q.ans), reason: u.id);
+              expect(q.opt.length, greaterThanOrEqualTo(3), reason: u.id);
+              expect(u.text, contains(q.ask), reason: '${u.id}: a gap not in the text');
+            }
+          case 'ord':
+            for (final q in u.qs) {
+              expect(q.z.split('·').length, greaterThanOrEqualTo(3), reason: u.id);
+              expect(q.ans, isNotEmpty, reason: u.id);
+            }
+          case 'es' || 'el':
+            expect(u.words, isNotEmpty, reason: u.id);
+            expect(u.min, greaterThan(0), reason: u.id);
+            for (final w in u.words) {
+              expect(u.ex.first, contains(w), reason: '${u.id}: the model essay does not use $w');
             }
           case 'py':
             for (final q in u.qs) {
@@ -89,7 +106,7 @@ void main() {
         final r = buildPaper(b, L);
         expect([for (final s in r.secs) s.k], secs, reason: 'HSK $L');
         expect([for (final s in r.secs) s.n], [for (final k in secs) plan.where((p) => p.sec == k).fold(0, (a, p) => a + p.n)]);
-        expect([for (final s in r.secs) s.sec ~/ 60], [for (final k in secs) LM.mockPaper[L]!.min[LM.mockSections.indexOf(k)]]);
+        expect([for (final s in r.secs) s.sec ~/ 60], [for (final k in secs) paperMinutes(L)[LM.mockSections.indexOf(k)]]);
         final parts = <String, int>{};
         for (final s in r.secs) {
           for (final p in s.pages) {
@@ -108,7 +125,7 @@ void main() {
         for (final s in r.secs) {
           for (final p in s.pages) {
             for (final i in p.qi) {
-              r.ans[p.key(i)] = p.u.k == 'mk' ? p.u.ex.first : paperAnswer(p, i);
+              r.ans[p.key(i)] = paperAnswer(p, i);
             }
           }
         }
@@ -127,7 +144,7 @@ void main() {
     expect(paperRight(r, mk, 0), isFalse);
   });
 
-  for (final (L, theme) in [(3, 'light'), (3, 'dark'), (1, 'light'), (2, 'light')]) {
+  for (final (L, theme) in [(3, 'light'), (3, 'dark'), (1, 'light'), (2, 'light'), (4, 'light'), (5, 'light'), (6, 'light')]) {
     testWidgets('screens HSK $L $theme', (t) async {
       await t.runAsync(() => bootApp({...sample(), 'hsk16_theme': '"$theme"', 'xc_onb': '1'}, lang: 'id'));
       app.lm.ttsReady = () => true;

@@ -349,6 +349,29 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   (hanzi for the pinyin in brackets, sound-alike options). Sentences play twice at most; HSK 1–2 print pinyin. The
   log keeps them as `l`/`f`/`c` (`LM.logQ`). No feedback until the end; each section /100, pass 60 % (HSK 3.0 marks
   unpublished), every question reviewed, advice with practice buttons; history in `xc_mock` (+1 = short).
+- **The written paper (Dec 2026, Josh: "like the real exam", his recording of an HSK 3.0 mock)**: HSK 1–6 no longer
+  use `LM.mockExam` but a written bank: `content/mock/<L>.txt` (by hand; two or three papers per level, "written for
+  XueCi, not official questions") → `mobile/tool/make_mock.py` (run by make_assets) → `assets/data/mock.json` +
+  `assets/scenes/*.png` (pictures: Fluent Emoji High Contrast bodies in `content/mock/scenes.json`, MIT, drawn once by
+  Playwright and committed, tinted with the theme's ink by `SceneImg`; unused ones are pruned). Format: `## kind id`
+  blocks, `key: value` lines, items `- text = ANS | id | en` (separator " | " with spaces), options `A=…/B=…`,
+  dialogue lines `男：…/女：…/问：…`, `allow:` words above the level (several lines add up; global `NAMES`), py
+  items `{字|pīnyīn}`. Kinds: `pq`/`pq2` (hear, pick one of three pictures), `pic` (dialogues → pictures A–F),
+  `picr` (sentences → pictures), `dq` (a dialogue + its question), `mq`/`ml` (a dialogue or talk, several
+  questions), `pair`, `gap`, `gapw` (word banks), `rq` (a text + ★ questions), `cz` (a passage with gaps, options
+  per gap), `ins` (a passage, five gaps, six sentences), `po` (five sentences in order), `py` (pinyin → hanzi), `mk`
+  (a sentence with a word), `ord` (pieces · in · order; `；` between right orders), `es`/`el` (an essay: `word:`
+  all to use, `min:` characters, `ex:` a model). The tool **refuses** words above the paper's level, hanzi outside
+  the font subset, secret words, a missing picture, an answer not among the options, two items with one answer in a
+  group; HSK 1–2 get pinyin on every line and option. Options are written with the answer wherever it fell and the
+  tool puts them in an order of their own per page (`shuffle_letters`, seeded by the page id), so the letters spread. `app/paper.dart`: `paperPlan[L]` (the official parts, counts,
+  instructions), `paperMinutes` (HSK 5–6 writing 40/45 min; the engine's own `mockPaper` stays for the fixtures),
+  `paperShape` (what the Tests screen shows), `buildPaper` (recently used pages last, `note['mku']`; pages kept whole,
+  other orders tried until a part adds up; short = a third of each part, a page cut to what is left), `paperRight`
+  (essays and sentences: a guide — words used and long enough), `paperScore` → `mockSaveRaw`. `ui/paper.dart`
+  `PaperScreen` (intro → section intro → pages → result with every question, script and translation; two voices
+  by pitch, recordings twice at HSK 1–2, once from HSK 3). `paper_test` checks the bank, every level's structure
+  and full marks, and films each kind of page into `test/goldens/paper*-…` (look at them).
 - **Backup**: one line `XUECI1:` + base64url(deflate-raw(JSON)) (`XUECI0:` uncompressed) with progress, memory states,
   goal, fitted parameters, realm, rest days, tests, mock history and study days (not the answer log). Restore finds the
   code in any pasted text, checks every entry, shows a summary, applies in place. A quiet dot on Settings when ≥30 words
@@ -399,8 +422,10 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   perfect), "you said", tap a hanzi to hear it. Quiz types show as line icons (`qtIcon`). v1.4: quiz type `u` is gone
   (HSKK replaces it); `listenIn(limitMs)` sets the limit per question (3 s–5 min) and tries `EXTRA_PREFER_OFFLINE`
   first, online again on an offline error before anything was heard.
-- **HSKK (v1.4)**: `app/hskk.dart` (paper per level `hkPaper`: Dasar 8 repeat + 1 read + 2 questions, Menengah/
-  Lanjutan 2 retell + 1 read + 2 questions; the picture part of HSKK 3.0 is replaced by reading aloud, said honestly;
+- **HSKK (v1.4)**: `app/hskk.dart` (paper per level `hkPaper`, Dec 2026 after the new HSK speaking part: Dasar 8
+  repeat × 10 s + 5 photos (`p`, one sentence each, 15 s; `#P` in 1-dasar.txt: `picture | model | keywords`) + 2
+  questions; Menengah 2 retell + a story from three pictures (`g`, 2 min after 1 min to prepare; `#G`: `pic pic pic |
+  model story | keywords`) + 2 questions; Lanjutan the same with 2.5 min stories; pictures = the paper's ink scenes;
   `hkOpen`: Dasar from HSK 1, Menengah HSK 4, Lanjutan HSK 5; `SpkBank`, `scoreTalk` = keywords (homophones count),
   length, characters per minute, band words; `SpkLog` walks every list in a fixed shuffle, practice from the start,
   mocks from the end), `ui/hskk.dart` (`HskkScreen`: level lens, practice path; `HkRunScreen`: intro → listen → prep →

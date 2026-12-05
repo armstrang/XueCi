@@ -10,7 +10,7 @@ import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 
 import '../app/app.dart';
-import '../app/paper.dart' show paperPlan;
+import '../app/paper.dart' show paperPlan, paperShape;
 import '../app/haptics.dart';
 import '../data/pinyin.dart';
 import '../app/runner.dart';
@@ -2814,7 +2814,7 @@ class _MockIntro extends StatelessWidget {
     }
 
     ({int n, int min}) size(bool short) {
-      final pp = bct ? LM.bctPaper[m.L]! : LM.mockPaper[math.min(m.L, 6)]!;
+      final pp = bct ? LM.bctPaper[m.L]! : paperShape(math.min(m.L, 6));
       var n = 0, sec = 0;
       for (var i = 0; i < 3; i++) {
         var k = pp.n[i], s = pp.min[i] * 60;
