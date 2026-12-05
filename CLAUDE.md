@@ -405,7 +405,7 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   length, characters per minute, band words; `SpkLog` walks every list in a fixed shuffle, practice from the start,
   mocks from the end), `ui/hskk.dart` (`HskkScreen`: level lens, practice path; `HkRunScreen`: intro → listen → prep →
   speak → result, live highlight while reading aloud), `ui/exam.dart` (Tests tab: **the only place for mock exams**: HSK
-  simulation, HSKK simulation, realm tests, last results). Scores are a guide, not an examiner's mark, and the screens
+  simulation, HSKK simulation, realm tests, last results; alpha-64, Josh: under the title one `SegPill` Simulasi HSK · Simulasi HSKK · Terobosan (`_exTab`, kept while the app runs, not stored) switches one hero built on `_HeroFrame` (ring, paper parts as pastel tiles, minutes, one wide button): `_MockHero`, `_HskkHero` (last HSKK mock score, `hkPaper` parts), `_BreakHero` (way to 圆满, the strikes, `_StagePath`; Start when open, else "see what it needs" → realm sheet); then Kemajuanmu and the history. Ujian BCT: `_BctHero`, its progress and the rank card only; no Speak BCT or HSK simulation card there, no BCT practice card on the HSK side. `ujian_pill_test`). Scores are a guide, not an examiner's mark, and the screens
   say so. The tone check (pitch analysis of a repeat, `tone.dart` + `Rec.kt`) was removed in v1.5 (Josh: not useful, did
   not work on his phone); don't bring it back. `speech.dart` `hanDigits` turns digits the recognizer writes ("10") into
   hanzi (十) before marking. The HSK simulation is not a Quiz type: the Tests tab sets `app.mockMode` (not saved, off
