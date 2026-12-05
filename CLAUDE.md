@@ -198,8 +198,8 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
     into a video with ffmpeg) films it for Josh before a build. Polish (8/10 → 10): rise 32 dp with the fade along
     70 % of the move (`Spr.rise` .36/1, `sink` .26/1, `tab` .3/1), the seal 34→30 dp with a lifting shadow on a 36 dp
     arc, tabs fade old-first (no double image, no bare painting), a closing page's screen has its painting in place
-    at once (`sky.m.jump` when leaving a page; the ink wash only between tabs). The frame meter is on by default in
-    release builds (`FrameMeter.defaultOn` = `kReleaseMode`; 5 taps turn it off): turn that off before Play.
+    at once (`sky.m.jump` when leaving a page; the ink wash only between tabs). The frame meter is off by default
+    (v1.15, Josh: off for Play; `FrameMeter.defaultOn` = false; 5 taps on About's heading turn it on).
   - **v14 · sutra** (Dec 2026, Josh on alpha-60/61: "too fast, a placebo; smooth like an Apple device", "blinking",
     "appear where the button is, out of it and back into it, extraordinarily smooth, at 60 Hz too"):
     - **Pages grow out of the button** (`stage.dart`, a container transform): the press's rect (`TapOrigin`, noted at
