@@ -36,7 +36,8 @@ CONTENT_POS = ('n', 'v', 'a', 'i', 'l', 'vn', 'an', 'nz', 'ns')
 NAMES = {'小李': 'Xiǎo Lǐ', '小王': 'Xiǎo Wáng', '小张': 'Xiǎo Zhāng', '小刘': 'Xiǎo Liú', '小陈': 'Xiǎo Chén',
          '老张': 'Lǎo Zhāng', '王丽': 'Wáng Lì', '小明': 'Xiǎomíng', '山田': 'Shāntián', '王教授': 'Wáng jiàoshòu',
          '李阿姨': 'Lǐ āyí', '王老师': 'Wáng lǎoshī', '大卫': 'Dàwèi', '张明': 'Zhāng Míng', '李明': 'Lǐ Míng',
-         '王经理': 'Wáng jīnglǐ', '李经理': 'Lǐ jīnglǐ', '西安': "Xī'ān"}
+         '王经理': 'Wáng jīnglǐ', '李经理': 'Lǐ jīnglǐ', '西安': "Xī'ān", '北京': 'Běijīng',
+         '上海': 'Shànghǎi'}
 # words of another reading that the shortest split would pick wrongly, and the same syllables split or whole (no harm)
 NOT_WORDS = {'个人'}
 EXEMPT = {'学会', '才能', '好不', '个人'}

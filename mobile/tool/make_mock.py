@@ -239,7 +239,8 @@ def build_level(level, vocab, scenes, secret):
             for q in qs:
                 for key in ('z', 'ask'):
                     if key in q and '{}' not in q[key]:
-                        q[key + 'p'] = ck.pinyin(re.sub(r'(^|/)(男|女)[：:]', r'\1', q[key]).replace('/', ' '))
+                        py = ck.pinyin(re.sub(r'(^|/)(男|女)[：:]', r'\1', q[key]).replace('/', ' '))
+                        q[key + 'p'] = re.sub(r'\(\s*\)', '____', py)
                 for o in q.get('opt', []):
                     o.append(ck.pinyin(o[1]))
             for o in u.get('opt', []):
