@@ -371,13 +371,16 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   (essays and sentences: a guide — words used and long enough), `paperScore` → `mockSaveRaw`. `ui/paper.dart`
   `PaperScreen` (intro → section intro → pages → result with every question, script and translation; two voices
   by pitch, recordings twice at HSK 1–2, once from HSK 3). **Computer-test layout** (Dec 2026, Josh's video of an HSK
-  CBT mock, in XueCi style): a top bar with the answer sheet (`_TopBtn(I.grid)` → `_openSheet`: 48 dp number cells,
-  answered / ★ flagged / current page, tap jumps via `_jump`), a ★ flag for the active question (`PaperRun.flags`,
+  CBT mock, in XueCi style): a top bar with the answer sheet (`_TopBtn(I.grid)` → `_openSheet`: number cells ≥52 dp
+  stretched to fill the row (5–12 columns), answered = tint + a small bar (not colour alone) / ★ flagged / current page,
+  each read to TalkBack with its state (`ppCellDone/Flag/Here`), tap jumps via `_jump`), a ★ flag for the active question (`PaperRun.flags`,
   `_activeKey`) and the clock; each page heads with 第N部分 + the instruction + the question range; listening shows
   `_player` (audio bar) and, for groups, a two-column chip grid (number, star, speaker, moving `_Wave` (still with
   remove animations), answer slot); reading groups (`pair/gap/gapw/ins/po/picr`) and texts (`rq/cz`) use
-  `_SplitPane` (`_splitOf`: the text or bank on top, questions below, a drag handle, top share .22–.78); Prev/Next at
-  the bottom. `make_mock.py` `SPLIT_OK` (学会 才能 得了 一道; 成 from HSK 5) lists word splits that are not
+  `_SplitPane` (`_splitOf`: the text or bank on top, questions below, a drag handle, top share .22–.78; a tap on the
+  handle steps .3/.48/.7 and TalkBack can raise/lower it; ≥900 dp wide the panes sit side by side, text left, and the
+  page column widens from 720 to 1180 dp for those pages); Prev/Next at the bottom (`MainBtn(fit: true)`: one line that
+  shrinks, never broken inside a word). The intro lists each section's name over its counts (no squeeze at 160 % text). `make_mock.py` `SPLIT_OK` (学会 才能 得了 一道; 成 from HSK 5) lists word splits that are not
   above-level words. `paper_test` checks the bank, every level's structure and full marks, and films each kind of
   page into `test/goldens/paper*-…` (look at them).
 - **Backup**: one line `XUECI1:` + base64url(deflate-raw(JSON)) (`XUECI0:` uncompressed) with progress, memory states,
