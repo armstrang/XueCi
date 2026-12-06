@@ -8,183 +8,183 @@
 
 ## dq a1
 say: 女：这次出差你怎么没带电脑？/男：公司给我们准备了，到了那儿直接用就行。/问：男的为什么没带电脑？
-opt: 电脑坏了/公司已经准备了/忘记带了/不需要工作
-ans: B
+opt: 公司会提供/电脑坏掉了/出门忘记带/出差不用工作
+ans: A
 tr: Kenapa dinas kali ini kamu tidak bawa komputer? — Perusahaan sudah menyiapkan, sampai sana langsung pakai. Kenapa si laki-laki tidak membawa komputer? | Why didn't you bring your laptop on this trip? — The company has one ready for us there. Why didn't the man bring a computer?
 
 ## dq a2
 say: 男：听说你搬到郊区去了，上班不麻烦吗？/女：坐地铁四十分钟，还好。关键是那儿空气好，房租也便宜。/问：女的为什么搬到郊区？
-opt: 离公司近/空气好，房租便宜/朋友住在那儿/交通方便
-ans: B
+opt: 环境好，房租低/离公司比较近/有朋友住那儿/坐地铁很方便
+ans: A
 tr: Katanya kamu pindah ke pinggir kota, tidak repot ke kantor? — Naik kereta empat puluh menit, lumayan. Yang penting udaranya bagus dan sewanya murah. Kenapa si perempuan pindah? | I hear you've moved to the suburbs — isn't commuting a pain? — Forty minutes by metro, fine. The air's good and the rent's cheap. Why did the woman move?
 
 ## dq a3
 say: 女：这篇文章你写得不错，就是有几个地方得再改改。/男：好的，您标出来的地方我今天就改。/问：他们最可能是什么关系？
-opt: 夫妻/老师和学生/医生和病人/司机和乘客
+opt: 丈夫和妻子/老师和学生/医生和病人/司机和乘客
 ans: B
 tr: Tulisanmu bagus, hanya beberapa bagian perlu diperbaiki lagi. — Baik, bagian yang Anda tandai akan saya perbaiki hari ini. Apa hubungan mereka kemungkinan besar? | Your essay is good; a few places need another edit. — Fine, I'll fix the places you marked today. How are they most likely related?
 
 ## dq a4
 say: 男：你怎么不吃了？不合口味吗？/女：不是，味道挺好的，只是我中午吃得太多了。/问：女的为什么不吃了？
-opt: 不好吃/中午吃多了/太辣了/在减肥
-ans: B
+opt: 现在不太饿/菜不合口味/菜做得太辣/她正在减肥
+ans: A
 tr: Kok berhenti makan? Tidak cocok seleramu? — Bukan, rasanya enak, hanya siang tadi aku makan terlalu banyak. Kenapa si perempuan berhenti makan? | Why have you stopped eating? Not to your taste? — No, it's tasty, I just ate too much at lunch. Why did the woman stop eating?
 
 ## dq a5
 say: 女：你的手机怎么老是没人接？/男：抱歉，开会的时候我把声音关了，后来忘了打开。/问：男的为什么没接电话？
-opt: 手机丢了/手机是静音/没电了/不想接
-ans: B
+opt: 声音关掉了/手机弄丢了/手机没电了/不想接电话
+ans: A
 tr: Kenapa ponselmu selalu tidak diangkat? — Maaf, saat rapat kusetel senyap, lalu lupa mengembalikannya. Kenapa si laki-laki tidak mengangkat telepon? | Why does nobody ever answer your phone? — Sorry, I put it on silent in the meeting and forgot to switch it back. Why didn't the man answer?
 
 ## dq a6
 say: 男：这个项目下周就要交了，你那部分完成得怎么样了？/女：基本完成了，还差一些数据需要核对。/问：女的那部分工作怎么样了？
-opt: 还没开始/基本完成了/全部完成了/需要别人帮忙
-ans: B
+opt: 差不多做完了/还没有开始做/已经全部完成/需要别人帮忙
+ans: A
 tr: Proyek ini harus diserahkan minggu depan, bagianmu bagaimana? — Hampir selesai, tinggal beberapa data yang perlu dicek. Bagaimana bagian si perempuan? | This project is due next week — how's your part going? — Basically done; some figures still need checking. How is the woman's part going?
 
 ## dq a7
 say: 女：我想报名参加这个周末的志愿者活动。/男：太好了，我们正缺人呢。你周六上午九点到图书馆门口集合就行。/问：女的应该几点到？
-opt: 周六上午九点/周日上午九点/周六下午/周五晚上
+opt: 周六上午九点/周日上午九点/周六下午三点/周五晚上九点
 ans: A
 tr: Aku mau mendaftar kegiatan relawan akhir pekan ini. — Bagus, kami memang kurang orang. Kumpul di depan perpustakaan Sabtu jam sembilan pagi. Kapan si perempuan harus datang? | I'd like to sign up for this weekend's volunteering. — Great, we're short of people. Meet at the library entrance at 9 on Saturday morning. When should the woman arrive?
 
 ## dq a8
 say: 男：最近怎么不见你去健身房了？/女：别提了，上个月脚受伤了，医生让我休息一段时间。/问：女的为什么不去健身房？
-opt: 工作太忙/脚受伤了/健身房关门了/不喜欢运动
-ans: B
+opt: 脚伤还没好/工作特别忙/健身房关了/不爱运动了
+ans: A
 tr: Belakangan kok tak pernah ke pusat kebugaran? — Jangan tanya, bulan lalu kakiku terkilir, dokter menyuruhku istirahat. Kenapa si perempuan tidak ke pusat kebugaran? | Why haven't I seen you at the gym lately? — Don't ask — I sprained my ankle last month and the doctor told me to rest. Why isn't the woman going to the gym?
 
 ## dq a9
 say: 女：这家店的衣服质量不错，就是样子有点儿旧。/男：年轻人可能不喜欢，但我妈一定会喜欢。/问：男的是什么意思？
-opt: 衣服质量不好/适合他妈妈/年轻人都喜欢/价格太贵
-ans: B
+opt: 他妈妈会喜欢/质量不太好/年轻人都爱买/价格比较贵
+ans: A
 tr: Kualitas baju toko ini bagus, hanya modelnya agak kuno. — Anak muda mungkin tidak suka, tapi ibuku pasti suka. Apa maksud si laki-laki? | The clothes here are good quality, just a bit old-fashioned. — Young people may not like them, but my mum certainly will. What does the man mean?
 
 ## dq a10
 say: 男：你觉得这次面试的结果怎么样？/女：说不好，有几个问题我回答得不太理想，只能等通知了。/问：女的对面试结果怎么看？
-opt: 一定能通过/不太确定/肯定失败了/不关心
-ans: B
+opt: 现在说不好/一定能通过/肯定没通过/根本不关心
+ans: A
 tr: Menurutmu hasil wawancara kali ini bagaimana? — Sulit dikatakan, beberapa pertanyaan kujawab kurang baik, tinggal menunggu kabar. Bagaimana pandangan si perempuan? | How do you think the interview went? — Hard to say; I didn't answer some questions well, so I'll just wait to hear. How does the woman see the result?
 
 ## dq a11
 say: 女：你们公司的年会定在哪天了？/男：原来说是二十号，后来因为老板出差，推迟到二十五号了。/问：年会为什么推迟了？
-opt: 下大雪/老板出差/地方不够/员工太忙
-ans: B
+opt: 老板去外地了/那时下大雪/地方不够大/员工都太忙
+ans: A
 tr: Acara tahunan kantormu jadi tanggal berapa? — Awalnya tanggal 20, lalu karena bos dinas ditunda ke tanggal 25. Kenapa acaranya ditunda? | When is your company's annual party? — It was the 20th, but the boss is away so it's moved to the 25th. Why was it postponed?
 
 ## dq a12
 say: 男：明天的航班取消了，咱们怎么办？/女：要不改坐高铁吧，虽然时间长一点儿，但是比较可靠。/问：女的建议怎么去？
-opt: 坐飞机/坐高铁/开车/坐长途汽车
+opt: 坐飞机/坐高铁/自己开车/坐长途汽车
 ans: B
 tr: Penerbangan besok dibatalkan, bagaimana? — Bagaimana kalau ganti kereta cepat, lebih lama sedikit tapi lebih bisa diandalkan. Apa saran si perempuan? | Tomorrow's flight is cancelled — what now? — Let's take the high-speed train; it's a bit longer but more reliable. How does the woman suggest they go?
 
 ## dq a13
 say: 女：你这么喜欢摄影，怎么不去参加比赛？/男：我拍照只是为了记录生活，没想过要得奖。/问：男的为什么不参加比赛？
-opt: 拍得不好/只是为了记录生活/没有时间/比赛太难
-ans: B
+opt: 不在乎得奖/拍得不够好/没有时间去/比赛太难了
+ans: A
 tr: Kamu suka sekali fotografi, kenapa tidak ikut lomba? — Aku memotret hanya untuk merekam kehidupan, tak terpikir untuk menang. Kenapa si laki-laki tidak ikut lomba? | You love photography — why not enter a competition? — I take photos to record my life, not to win prizes. Why doesn't the man enter?
 
 ## dq a14
 say: 男：这台冰箱的价格比网上贵了两百块。/女：可是我们店里送货上门，还负责安装，网上可没有这个服务。/问：女的是什么意思？
-opt: 网上更便宜/店里的服务更好/冰箱质量不好/不能送货
-ans: B
+opt: 店里多了服务/网上更便宜/冰箱质量差/店里不能送货
+ans: A
 tr: Harga kulkas ini dua ratus yuan lebih mahal daripada di internet. — Tapi toko kami mengantar ke rumah dan memasangnya, di internet tidak ada layanan ini. Apa maksud si perempuan? | This fridge is 200 yuan dearer than online. — But we deliver to your door and install it; online you don't get that. What does the woman mean?
 
 ## dq a15
 say: 女：我们去看那个新上映的电影吧，评价特别高。/男：我已经看过了，确实值得一看，你自己去吧。/问：男的为什么不去？
-opt: 不喜欢看电影/已经看过了/没有时间/评价不好
-ans: B
+opt: 他已经看过/不爱看电影/没有时间去/评价不太好
+ans: A
 tr: Ayo nonton film yang baru tayang itu, ulasannya bagus sekali. — Aku sudah nonton, memang layak ditonton, kamu pergi sendiri saja. Kenapa si laki-laki tidak ikut? | Let's see that new film — the reviews are great. — I've already seen it; it's worth it, go yourself. Why isn't the man going?
 
 ## dq a16
 say: 男：小李最近好像有心事，上班的时候总是在想别的事情。/女：听说他母亲住院了，他每天下班都要去医院照顾。/问：小李最近怎么了？
-opt: 工作太累/母亲住院了/想换工作/身体不舒服
-ans: B
+opt: 家里有人病了/工作太累了/想换一份工作/自己生病了
+ans: A
 tr: Xiao Li belakangan seperti banyak pikiran, sering melamun di kantor. — Katanya ibunya dirawat di rumah sakit, tiap pulang kerja ia ke rumah sakit merawatnya. Ada apa dengan Xiao Li? | Xiao Li seems preoccupied lately, always distracted at work. — I hear his mother's in hospital; he goes to look after her every evening. What's happened to Xiao Li?
 
 ## dq a17
 say: 女：这些旧书你打算怎么处理？/男：扔了太可惜，我想捐给附近的小学。/问：男的打算怎么处理旧书？
-opt: 扔掉/卖掉/捐给小学/送给朋友
+opt: 直接扔掉/拿去卖掉/送给小学/送给朋友
 ans: C
 tr: Buku-buku lama ini mau kamu apakan? — Sayang kalau dibuang, aku mau menyumbangkannya ke SD dekat sini. Apa rencana si laki-laki? | What will you do with these old books? — It'd be a shame to throw them out; I'll give them to the primary school nearby. What will the man do with the books?
 
 ## dq a18
 say: 男：你的汉语口语提高得真快，有什么好办法吗？/女：也没什么，就是每天坚持跟中国朋友聊半个小时。/问：女的口语为什么提高得快？
-opt: 上了很多课/每天跟中国朋友聊天/看了很多电影/在中国工作
-ans: B
+opt: 常跟中国人聊天/上了很多口语课/看了很多电影/在中国工作过
+ans: A
 tr: Bahasa Mandarin lisanmu cepat sekali maju, ada rahasianya? — Tidak juga, cuma tiap hari tekun mengobrol setengah jam dengan teman Tiongkok. Kenapa lisannya cepat maju? | Your spoken Chinese has improved so fast — what's the secret? — Nothing much: I chat with Chinese friends for half an hour every day. Why did her speaking improve so fast?
 
 ## dq a19
 say: 女：今天的会议记录整理好了吗？/男：已经发到大家邮箱里了，您看看有没有需要补充的。/问：会议记录现在怎么样了？
-opt: 还没整理/已经发给大家了/丢了/需要重新写
-ans: B
+opt: 已经发出去了/还没开始整理/记录弄丢了/需要重新写
+ans: A
 tr: Notulen rapat hari ini sudah dirapikan? — Sudah kukirim ke email semua, silakan lihat apakah ada yang perlu ditambah. Bagaimana notulennya sekarang? | Are today's minutes written up? — They're in everyone's inbox; see if anything needs adding. What's the state of the minutes?
 
 ## mq a1
 say: 女：张教授，您好！听说您最近出了一本新书，是关于什么的？/男：是关于城市里的老年人如何安排退休生活的。/女：您为什么对这个话题感兴趣？/男：现在老年人越来越多，可是社会对他们的精神需求关注得还不够。很多老人退休后觉得生活没有意思，其实他们完全可以学习新东西，参加社区活动，甚至继续工作。/女：您对年轻人有什么建议？/男：多花点儿时间陪陪父母，听他们说说话，这比买什么礼物都重要。
 allow: 张教授
 ask: 张教授的新书是关于什么的？
-opt: 年轻人找工作/老年人的退休生活/城市交通/社区管理
-ans: B
+opt: 老人退休以后/年轻人找工作/城市交通问题/社区管理工作
+ans: A
 ask: 张教授认为社会对老年人的什么关注不够？
-opt: 身体健康/精神需求/经济收入/住房条件
-ans: B
+opt: 心里的需要/身体的健康/经济的收入/住房的条件
+ans: A
 ask: 张教授认为退休的老人可以做什么？
-opt: 只在家休息/学习新东西/搬到农村/每天看电视
-ans: B
+opt: 学一些新东西/只在家里休息/搬到农村去住/每天看看电视
+ans: A
 ask: 张教授给年轻人的建议是什么？
-opt: 多给父母买礼物/多陪陪父母/早点儿结婚/努力工作
-ans: B
+opt: 多跟父母聊天/多给父母买礼物/早一点儿结婚/更加努力工作
+ans: A
 tr: Wawancara dengan Profesor Zhang tentang bukunya mengenai kehidupan pensiun lansia di kota: masyarakat kurang memperhatikan kebutuhan batin lansia; mereka bisa belajar hal baru, ikut kegiatan komunitas, bahkan tetap bekerja; ia menyarankan anak muda lebih banyak menemani orang tua. | An interview with Professor Zhang about his book on how older city dwellers spend retirement: society neglects their emotional needs; they can learn new things, join community activities or keep working; he urges young people to spend more time with their parents.
 
 ## mq a2
 say: 有一个年轻人去见一位有名的画家，问他：“为什么我画一幅画只要一天，可是卖出去要等一年？”画家笑着说：“你试试反过来，用一年的时间去画一幅画，那么也许一天就能卖出去。”年轻人听了，觉得很有道理。回去以后，他不再追求速度，而是认真观察生活，仔细修改每一幅作品。几年以后，他也成为了一位受欢迎的画家。
 ask: 年轻人遇到了什么问题？
-opt: 画画儿太慢/画卖得很慢/没有老师/没有钱买纸
-ans: B
+opt: 画很难卖出去/画画速度太慢/没有人教他/没有钱买纸
+ans: A
 ask: 画家的建议是什么？
-opt: 多画几幅/花更多时间画好一幅画/降低价格/换一个城市
-ans: B
+opt: 慢慢画好一幅/一次多画几幅/把价格降低些/去别的城市卖
+ans: A
 ask: 年轻人后来是怎么做的？
-opt: 不再画画儿了/认真观察，仔细修改/画得更快了/开了一家店
-ans: B
+opt: 认真修改作品/不再画画儿了/画得比以前快/开了一家画店
+ans: A
 ask: 这个故事主要想说明什么？
-opt: 速度最重要/认真做才会有好作品/画家都很有钱/年轻人不应该画画儿
-ans: B
+opt: 认真才能做好/做事速度最重要/画家都很有钱/年轻人别画画
+ans: A
 tr: Seorang pemuda bertanya kepada pelukis terkenal kenapa lukisan yang ia buat sehari baru laku setahun. Pelukis menyarankan sebaliknya: lukis setahun, mungkin laku sehari. Pemuda itu lalu berhenti mengejar kecepatan, mengamati hidup dengan saksama dan memperbaiki tiap karya; beberapa tahun kemudian ia menjadi pelukis yang disukai. | A young man asked a famous painter why a picture he painted in a day took a year to sell. Try the reverse, said the painter: spend a year on one and it may sell in a day. The young man stopped chasing speed, observed closely and revised every work; years later he too was a popular painter.
 
 ## mq a3
 say: 男：您好，我上周在你们网站上买的洗衣机，今天送到了，可是打开以后发现外面有一块明显的划痕。/女：非常抱歉给您带来不便。请问您能拍几张照片发给我们吗？/男：可以。那你们能给我换一台新的吗？/女：当然可以。我们确认以后，明天就安排师傅上门换货，旧的直接带走，不用您另外付费。
 allow: 划痕
 ask: 男的为什么打电话？
-opt: 洗衣机没送到/洗衣机外面有划痕/洗衣机不能用/想退钱
-ans: B
+opt: 洗衣机被划了/洗衣机没送到/洗衣机不能用/想把钱要回来
+ans: A
 ask: 女的让男的先做什么？
-opt: 去商店/拍照片发给他们/写一封信/等一个月
-ans: B
+opt: 先拍几张照片/先去商店看看/写封信给他们/等一个月再说
+ans: A
 ask: 男的希望怎么解决？
-opt: 退钱/换一台新的/打折/自己修
-ans: B
+opt: 换一台新的/把钱退回来/便宜一点儿/自己修好它
+ans: A
 ask: 关于换货，可以知道什么？
-opt: 要另外付费/明天师傅上门换/要男的自己送回去/要等一个星期
-ans: B
+opt: 明天有人来换/需要另外付钱/他自己送回去/要等一个星期
+ans: A
 tr: Seorang pembeli menelepon: mesin cuci yang dibelinya daring datang dengan goresan jelas. Petugas meminta foto, lalu setelah dikonfirmasi besok teknisi datang menukar dengan yang baru dan membawa yang lama, tanpa biaya tambahan. | A customer rings: the washing machine he bought online arrived with an obvious scratch. The agent asks for photos; once confirmed, a technician will come tomorrow, swap it for a new one and take the old one away, at no extra cost.
 
 ## mq a4
 say: 现在很多人喜欢在睡觉以前看手机，觉得这样可以放松。但是研究发现，手机屏幕发出的光会让大脑以为还是白天，从而影响睡眠质量。专家建议，睡前一个小时最好放下手机，可以看看纸质书、听听轻音乐或者泡个热水澡。如果实在需要用手机，也应该把屏幕调暗一些。另外，卧室里最好不要放电视和电脑，让卧室只用来休息。
 allow: 屏幕/纸质/泡/卧室
 ask: 根据研究，睡前看手机会怎么样？
-opt: 让人更放松/影响睡眠质量/保护眼睛/让人更快睡着
-ans: B
+opt: 睡得没那么好/让人更加放松/可以保护眼睛/让人更快睡着
+ans: A
 ask: 专家建议睡前多长时间放下手机？
 opt: 十分钟/半个小时/一个小时/两个小时
 ans: C
 ask: 下面哪一个不是专家建议的？
-opt: 看纸质书/听轻音乐/玩儿电脑游戏/泡热水澡
+opt: 看看纸质书/听听轻音乐/玩会儿游戏/泡个热水澡
 ans: C
 ask: 关于卧室，说话人的看法是什么？
-opt: 应该放一台电视/只用来休息/要装很亮的灯/可以在里面工作
-ans: B
+opt: 只在里面休息/应该放台电视/要装很亮的灯/可以在里面工作
+ans: A
 tr: Banyak orang suka melihat ponsel sebelum tidur. Riset menemukan cahaya layar membuat otak mengira masih siang sehingga kualitas tidur turun. Ahli menyarankan meletakkan ponsel sejam sebelum tidur, menggantinya dengan buku kertas, musik lembut atau mandi air hangat; kalau terpaksa, redupkan layar. Kamar tidur sebaiknya tanpa TV dan komputer, hanya untuk istirahat. | Many people look at their phones before bed. Research shows screen light makes the brain think it's still day, harming sleep. Experts advise putting the phone down an hour before bed in favour of a paper book, soft music or a hot bath; dim the screen if you must use it. Keep TVs and computers out of the bedroom.
 
 ## cz a1
@@ -247,74 +247,74 @@ opt: A=比如，同样一杯咖啡，在不同的环境里喝，感觉也会不�
 tr: Orang bilang saat hati senang, apa pun terasa enak. Peneliti menemukan ada benarnya. Misalnya secangkir kopi yang sama terasa berbeda di tempat berbeda. Ini menunjukkan rasa tidak hanya soal makanannya, tapi juga suasana hati dan lingkungan. | People say everything tastes good when you're happy. Researchers find there's truth in it: the same coffee tastes different in different places. So taste depends not only on the food but on mood and surroundings.
 
 ## rq a1
-text: 王先生开了一家小书店，开业的头两年，生意一直不好。后来他发现，来书店的大多是附近的学生和上班族，他们没有太多时间挑书。于是，王先生每周根据不同的主题，选出十本好书放在门口，还亲手写下推荐理由。没想到，这个小小的改变吸引了很多顾客，书店的销量一下子翻了一倍。现在，王先生的“每周十本书”已经成为附近有名的活动。
-allow: 上班族/销量/翻
+text: 王先生开了一家小书店，开业的头两年，生意一直不好。后来他发现，来书店的大多是附近的学生和上班族，他们没有太多时间挑书。于是，王先生每周根据不同的主题，选出十本好书放在门口，还亲手写下推荐理由。没想到，这个小小的改变吸引了很多顾客，书店的销量一下子翻了一倍。为了让推荐更受欢迎，王先生还在店里放了一个小本子，请读者写下读后感，每个月选出写得最好的三篇，送作者一本新书。有一位退休的老师几乎每周都来，她说：“以前我总是在网上买书，现在更喜欢来这儿，因为在这儿能遇到喜欢读书的人。”现在，王先生的“每周十本书”已经成为附近有名的活动。
+allow: 上班族/销量/翻/读后感/退休
 ask: ★开业头两年，书店的生意怎么样？
-opt: 很好/一直不好/越来越好/还可以
-ans: B
+opt: 生意比较差/生意非常好/一年比一年好/还算过得去
+ans: A
 ask: ★王先生做了什么改变？
-opt: 降低书的价格/每周推荐十本书/延长营业时间/搬到新的地方
-ans: B
-ask: ★根据这段话，可以知道：
-opt: 书店的顾客主要是老人/这个改变很成功/王先生不喜欢看书/书店已经关门了
-ans: B
-tr: Pak Wang membuka toko buku kecil yang dua tahun pertama sepi. Pelanggannya kebanyakan pelajar dan pekerja yang tak punya banyak waktu memilih buku. Ia lalu tiap minggu memilih sepuluh buku bagus sesuai tema, menaruhnya di depan pintu dengan alasan rekomendasi tulisan tangan. Penjualan langsung naik dua kali lipat; kini “Sepuluh buku tiap minggu” terkenal di sekitar situ. | Mr Wang's small bookshop did badly for two years. His customers were mostly students and office workers with little time to choose. So each week he picked ten good books on a theme, set them by the door with handwritten reasons. Sales doubled, and his “Ten books a week” is now well known locally.
+opt: 每周推荐好书/降低书的价格/晚上开得更晚/搬到新地方去
+ans: A
+ask: ★那位退休老师现在为什么喜欢来书店？
+opt: 能认识爱看书的人/书比网上的便宜/每次都能拿到新书/书店离她家很近
+ans: A
+tr: Pak Wang membuka toko buku kecil yang dua tahun pertama sepi. Pelanggannya kebanyakan pelajar dan pekerja yang tak punya banyak waktu memilih buku. Ia lalu tiap minggu memilih sepuluh buku bagus sesuai tema, menaruhnya di depan pintu dengan alasan rekomendasi tulisan tangan. Penjualan langsung naik dua kali lipat; kini “Sepuluh buku tiap minggu” terkenal di sekitar situ. Ia juga menaruh buku catatan untuk ulasan pembaca dan menghadiahkan buku baru untuk tiga ulasan terbaik tiap bulan; seorang pensiunan guru kini lebih suka datang karena bisa bertemu sesama pencinta buku. | Mr Wang's small bookshop did badly for two years. His customers were mostly students and office workers with little time to choose. So each week he picked ten good books on a theme, set them by the door with handwritten reasons. Sales doubled, and his “Ten books a week” is now well known locally. He also keeps a notebook for readers' reviews, giving a new book for the best three each month; a retired teacher now prefers the shop because she meets fellow readers there.
 
 ## rq a2
-text: 在中国，喝茶已经有几千年的历史了。不同地方的人喜欢喝不同的茶：南方人爱喝绿茶，北方人更喜欢花茶。喝茶不仅是一种生活习惯，也是一种待客的礼节。客人来了，主人一般会先泡一杯茶。如果客人的茶杯空了，主人会马上加满，表示欢迎。不过，加茶的时候一般只加七分满，人们认为“茶满欺客”，倒得太满反而不礼貌。
-allow: 待客/礼节/泡/欺
+text: 在中国，喝茶已经有几千年的历史了。不同地方的人喜欢喝不同的茶：南方人爱喝绿茶，北方人更喜欢花茶。喝茶不仅是一种生活习惯，也是一种待客的礼节。客人来了，主人一般会先泡一杯茶。如果客人的茶杯空了，主人会马上加满，表示欢迎。不过，加茶的时候一般只加七分满，人们认为“茶满欺客”，倒得太满反而不礼貌。茶馆是中国人喝茶、聊天的重要地方。过去，很多人一大早就去茶馆，点一壶茶，和朋友聊聊天、听听新闻，一坐就是半天。现在，年轻人去茶馆的少了，可是不少茶馆也开始变化，有的推出了新式奶茶，有的晚上还有音乐表演，又吸引了很多年轻顾客。
+allow: 待客/礼节/泡/欺/茶馆/壶/新式/奶茶/一坐
 ask: ★根据这段话，北方人更喜欢喝什么茶？
 opt: 绿茶/花茶/红茶/奶茶
 ans: B
 ask: ★客人来了，主人一般会怎么做？
-opt: 先请客人吃饭/先泡一杯茶/先介绍家人/先看电视
-ans: B
-ask: ★为什么加茶时一般只加七分满？
-opt: 为了节约茶叶/倒得太满不礼貌/茶太热了/客人不喜欢喝茶
-ans: B
-tr: Di Tiongkok minum teh sudah ribuan tahun. Orang selatan suka teh hijau, orang utara teh bunga. Minum teh juga tata krama menjamu tamu: tuan rumah menyeduh teh dan segera mengisi cangkir yang kosong, tapi hanya tujuh persepuluh penuh, karena terlalu penuh dianggap tidak sopan. | Tea-drinking in China goes back thousands of years: the south prefers green tea, the north flower tea. It's also hospitality: the host makes tea and tops up empty cups — but only to seventy per cent, since a full cup is thought impolite.
+opt: 先倒一杯茶/先请客人吃饭/先介绍家人/先打开电视
+ans: A
+ask: ★现在一些茶馆为了吸引年轻人做了什么？
+opt: 推出新式饮料/价格降了很多/早上开门更早/只卖传统的茶
+ans: A
+tr: Di Tiongkok minum teh sudah ribuan tahun. Orang selatan suka teh hijau, orang utara teh bunga. Minum teh juga tata krama menjamu tamu: tuan rumah menyeduh teh dan segera mengisi cangkir yang kosong, tapi hanya tujuh persepuluh penuh, karena terlalu penuh dianggap tidak sopan. Kedai teh dulu tempat orang mengobrol berjam-jam; kini anak muda jarang datang, maka sebagian kedai menjual teh susu gaya baru dan mengadakan musik malam hari. | Tea-drinking in China goes back thousands of years: the south prefers green tea, the north flower tea. It's also hospitality: the host makes tea and tops up empty cups — but only to seventy per cent, since a full cup is thought impolite. Teahouses were once where people chatted for hours; fewer young people go now, so some sell new-style milk tea and host music at night.
 
 ## rq a3
-text: 很多父母担心孩子玩儿电子游戏会影响学习。但是一项调查显示，适当玩儿游戏对孩子并没有坏处。一些游戏能锻炼孩子的反应能力和解决问题的能力，还有一些需要和别人合作完成，可以培养孩子的团队精神。关键在于“适当”二字。专家建议，小学生每天玩儿游戏最好不要超过半个小时，而且父母要帮孩子选择适合他们年龄的游戏。
-allow: 调查/培养/团队
+text: 很多父母担心孩子玩儿电子游戏会影响学习。但是一项调查显示，适当玩儿游戏对孩子并没有坏处。一些游戏能锻炼孩子的反应能力和解决问题的能力，还有一些需要和别人合作完成，可以培养孩子的团队精神。关键在于“适当”二字。专家建议，小学生每天玩儿游戏最好不要超过半个小时，而且父母要帮孩子选择适合他们年龄的游戏。一位妈妈分享了她的经验：她和儿子约定，周一到周五每天写完作业可以玩儿二十分钟，周末可以玩儿一个小时，如果超时，第二天就不能玩儿了。一开始儿子常常讨价还价，但是坚持了一个月以后，他已经能自己看着时间停下来了。这位妈妈说，比起完全禁止，定好规则更有效。
+allow: 调查/培养/团队/约定/超时/讨价还价/禁止/规则
 ask: ★调查显示，适当玩儿游戏：
-opt: 对孩子没有坏处/会影响学习/对眼睛不好/浪费时间
+opt: 不一定是坏事/一定影响学习/对眼睛伤害大/完全浪费时间
 ans: A
 ask: ★下面哪一个不是游戏的好处？
-opt: 锻炼反应能力/培养团队精神/提高考试成绩/锻炼解决问题的能力
+opt: 锻炼反应能力/培养团队精神/提高考试成绩/学会解决问题
 ans: C
-ask: ★专家建议小学生每天玩儿游戏：
-opt: 不超过半个小时/不超过两个小时/完全不玩儿/想玩儿多久就玩儿多久
+ask: ★那位妈妈认为什么方法更有效？
+opt: 和孩子定好规则/完全不让孩子玩/让孩子随便玩/每天陪孩子玩
 ans: A
-tr: Banyak orang tua khawatir gim mengganggu belajar, tapi survei menunjukkan bermain secukupnya tidak merugikan: sebagian gim melatih refleks dan kemampuan memecahkan masalah, sebagian melatih kerja sama. Kuncinya “secukupnya”: ahli menyarankan murid SD tidak lebih dari setengah jam sehari, dengan gim yang sesuai usia. | Many parents fear games hurt schoolwork, but a survey shows moderate play does no harm: some games train reactions and problem-solving, others teamwork. The key is moderation: no more than half an hour a day for primary pupils, with age-appropriate games.
+tr: Banyak orang tua khawatir gim mengganggu belajar, tapi survei menunjukkan bermain secukupnya tidak merugikan: sebagian gim melatih refleks dan kemampuan memecahkan masalah, sebagian melatih kerja sama. Kuncinya “secukupnya”: ahli menyarankan murid SD tidak lebih dari setengah jam sehari, dengan gim yang sesuai usia. Seorang ibu menyepakati 20 menit tiap hari kerja dan satu jam di akhir pekan; setelah sebulan anaknya berhenti sendiri tepat waktu — aturan lebih efektif daripada larangan total. | Many parents fear games hurt schoolwork, but a survey shows moderate play does no harm: some games train reactions and problem-solving, others teamwork. The key is moderation: no more than half an hour a day for primary pupils, with age-appropriate games. One mother agreed 20 minutes on weekdays and an hour at weekends; after a month her son stopped on time by himself — rules work better than a ban.
 
 ## rq a4
-text: 去年，我参加了一个去西部农村支教的项目，在一所小学教了半年英语。那里条件很艰苦，教室里只有几张旧桌子，冬天也没有暖气。但是孩子们学习特别认真，每天早上天还没亮，就有学生在教室里读书了。临走的时候，孩子们送给我一张他们自己画的画儿，上面写着：“老师，我们会想您的。”那一刻，我觉得自己的付出都是值得的。
-allow: 支教/艰苦/暖气
+text: 去年，我参加了一个去西部农村支教的项目，在一所小学教了半年英语。那里条件很艰苦，教室里只有几张旧桌子，冬天也没有暖气。但是孩子们学习特别认真，每天早上天还没亮，就有学生在教室里读书了。那里的孩子大多是留守儿童，父母在城里打工，一年只回来一次。有一个叫小花的女孩，每次上课都坐在第一排，下课后还常常问我城里是什么样子。她说，她最大的愿望是考上大学，以后当一名老师，回到村里教书。临走的时候，孩子们送给我一张他们自己画的画儿，上面写着：“老师，我们会想您的。”那一刻，我觉得自己的付出都是值得的。
+allow: 支教/艰苦/暖气/留守儿童/打工/愿望/小花/一排
 ask: ★说话人去年在农村做什么？
-opt: 旅游/教英语/当医生/做调查
-ans: B
+opt: 在小学上课/去那里旅游/给人看病/做社会调查
+ans: A
 ask: ★关于那里的学生，可以知道：
-opt: 不爱学习/学习很认真/家里很有钱/英语很好
-ans: B
-ask: ★离开的时候，孩子们送给说话人什么？
-opt: 一本书/一张画儿/一封信/一件衣服
-ans: B
-tr: Tahun lalu aku ikut program mengajar di desa wilayah barat, setengah tahun mengajar bahasa Inggris di SD. Kondisinya berat: meja tua, tanpa pemanas di musim dingin. Tapi anak-anak sangat tekun, sebelum terang sudah membaca di kelas. Saat berpisah mereka memberiku lukisan buatan sendiri bertuliskan “Guru, kami akan merindukan Anda.” Saat itu aku merasa semua pengorbanan sepadan. | Last year I taught English for six months at a village primary school in the west. Conditions were hard — old desks, no heating — but the children worked hard, reading in class before dawn. When I left they gave me a picture they'd drawn: “Teacher, we'll miss you.” It made it all worthwhile.
+opt: 学习很努力/不太爱学习/家里很有钱/英语水平高
+ans: A
+ask: ★小花最大的愿望是什么？
+opt: 将来回村当老师/去城里找父母/坐在教室第一排/到城里打工赚钱
+ans: A
+tr: Tahun lalu aku ikut program mengajar di desa wilayah barat, setengah tahun mengajar bahasa Inggris di SD. Kondisinya berat: meja tua, tanpa pemanas di musim dingin. Tapi anak-anak sangat tekun, sebelum terang sudah membaca di kelas. Saat berpisah mereka memberiku lukisan buatan sendiri bertuliskan “Guru, kami akan merindukan Anda.” Saat itu aku merasa semua pengorbanan sepadan. Banyak murid ditinggal orang tua yang bekerja di kota; gadis bernama Xiaohua selalu duduk di depan dan bercita-cita kuliah lalu kembali mengajar di desa. | Last year I taught English for six months at a village primary school in the west. Conditions were hard — old desks, no heating — but the children worked hard, reading in class before dawn. When I left they gave me a picture they'd drawn: “Teacher, we'll miss you.” It made it all worthwhile. Many pupils' parents work in the city; a girl called Xiaohua always sat in front and dreams of university and of coming back to teach in the village.
 
 ## rq a5
-text: 有人做过一个实验：让两组人分别完成同一项任务，第一组被告诉“这个任务很简单”，第二组被告诉“这个任务很难，大部分人都完成不了”。结果，第一组的成绩明显比第二组好。研究人员认为，人们对任务难度的看法会影响他们的表现。如果一开始就觉得事情很难，人就容易紧张，也更容易放弃。
-allow: 实验/任务/难度
+text: 有人做过一个实验：让两组人分别完成同一项任务，第一组被告诉“这个任务很简单”，第二组被告诉“这个任务很难，大部分人都完成不了”。结果，第一组的成绩明显比第二组好。研究人员认为，人们对任务难度的看法会影响他们的表现。如果一开始就觉得事情很难，人就容易紧张，也更容易放弃。研究人员又做了第二个实验：先让第二组的人完成几个很容易的小任务，让他们体会到成功的感觉，然后再做那个“很难”的任务。这一次，他们的成绩明显提高了，和第一组差不多。研究人员说，小的成功能增加人的信心，所以遇到大问题时，不妨先从容易的部分做起。
+allow: 实验/任务/难度/体会/信心/不妨
 ask: ★两组人完成的任务：
-opt: 是一样的/完全不同/第一组的更难/第二组的更简单
+opt: 同一个任务/完全不同的/第一组更难/第二组更简单
 ans: A
 ask: ★实验的结果是：
-opt: 两组成绩一样/第一组成绩更好/第二组成绩更好/两组都没完成
-ans: B
-ask: ★这段话主要说明：
-opt: 任务越难越好/人的看法会影响表现/人都喜欢简单的事/研究人员很认真
-ans: B
-tr: Sebuah eksperimen: dua kelompok mengerjakan tugas yang sama; kelompok pertama diberi tahu tugasnya mudah, kelompok kedua bahwa tugasnya sulit dan kebanyakan orang gagal. Hasil kelompok pertama jauh lebih baik. Peneliti menyimpulkan pandangan tentang tingkat kesulitan memengaruhi kinerja: kalau sejak awal merasa sulit, orang mudah tegang dan menyerah. | In an experiment two groups did the same task; one was told it was easy, the other that it was hard and most people fail. The first group did clearly better. How hard we think a task is affects how we perform: believe it's hard and you tense up and give up more easily.
+opt: 第一组做得好/两组差不多/第二组做得好/都没有完成
+ans: A
+ask: ★研究人员建议遇到大问题时怎么做？
+opt: 先做容易的部分/先告诉自己很难/直接放弃不做/让别人来完成
+ans: A
+tr: Sebuah eksperimen: dua kelompok mengerjakan tugas yang sama; kelompok pertama diberi tahu tugasnya mudah, kelompok kedua bahwa tugasnya sulit dan kebanyakan orang gagal. Hasil kelompok pertama jauh lebih baik. Peneliti menyimpulkan pandangan tentang tingkat kesulitan memengaruhi kinerja: kalau sejak awal merasa sulit, orang mudah tegang dan menyerah. Eksperimen kedua: setelah kelompok kedua merasakan beberapa keberhasilan kecil, nilainya naik setara kelompok pertama — jadi mulailah dari bagian yang mudah. | In an experiment two groups did the same task; one was told it was easy, the other that it was hard and most people fail. The first group did clearly better. How hard we think a task is affects how we perform: believe it's hard and you tense up and give up more easily. In a second test, after a few easy successes the second group scored as well as the first — so start big problems with the easy part.
 
 ## es a1
 ask: 请用下面的词语写一篇短文。
@@ -335,166 +335,166 @@ tr: Ada yang berkata, “Membaca sepuluh ribu buku tak sebanding dengan menempuh
 
 ## dq b1
 say: 男：你怎么买了这么多菜？家里要来客人吗？/女：我爸妈周末从老家过来，我想给他们做一顿好吃的。/问：女的为什么买了很多菜？
-opt: 要开饭馆/父母要来/家里没菜了/朋友过生日
-ans: B
+opt: 父母周末来/准备开饭馆/家里没菜了/朋友过生日
+ans: A
 tr: Kenapa beli sayur sebanyak ini? Mau ada tamu? — Orang tuaku datang dari kampung akhir pekan, aku mau memasak yang enak untuk mereka. Kenapa si perempuan belanja banyak? | Why so much food — are guests coming? — My parents are visiting from my hometown this weekend; I want to cook them something nice. Why did the woman buy so much?
 
 ## dq b2
 say: 女：这份工作的工资比你现在的高不少，你怎么不考虑一下？/男：工资是高，可是要经常加班，我想多陪陪孩子。/问：男的为什么不想换工作？
-opt: 工资太低/要经常加班/离家太远/不喜欢老板
-ans: B
+opt: 想多陪孩子/新工资太低/新公司太远/不喜欢老板
+ans: A
 tr: Gaji pekerjaan ini jauh lebih tinggi, kenapa tidak dipertimbangkan? — Gajinya memang tinggi, tapi sering lembur, aku ingin lebih banyak menemani anak. Kenapa si laki-laki tak mau ganti kerja? | This job pays a lot more — why not consider it? — The pay's higher, but there's lots of overtime and I want more time with my child. Why doesn't the man want to change jobs?
 
 ## dq b3
 say: 男：你的车怎么了？/女：今天早上开不了了，我只好打车来上班。下班以后得送去修一修。/问：女的今天怎么来上班的？
-opt: 开车/打车/坐地铁/骑自行车
+opt: 自己开车/打车来的/坐地铁来/骑自行车
 ans: B
 tr: Mobilmu kenapa? — Pagi ini tidak mau hidup, terpaksa naik taksi ke kantor. Pulang kerja harus dibawa ke bengkel. Hari ini si perempuan ke kantor naik apa? | What's up with your car? — It wouldn't start this morning, so I took a taxi. I'll take it for repair after work. How did the woman get to work today?
 
 ## dq b4
 say: 女：你看了昨天的足球比赛吗？/男：看了，太遗憾了，最后一分钟被对方进了一个球。/问：男的觉得比赛怎么样？
-opt: 很精彩/很遗憾/很无聊/很轻松
-ans: B
+opt: 很可惜/很精彩/很无聊/很轻松
+ans: A
 tr: Kamu nonton pertandingan sepak bola kemarin? — Nonton, sayang sekali, di menit terakhir kebobolan satu gol. Bagaimana pertandingan itu menurut si laki-laki? | Did you watch yesterday's match? — Yes, what a pity — they conceded a goal in the last minute. How does the man feel about the match?
 
 ## dq b5
 say: 男：我们的计划书什么时候交给经理？/女：别急，我们再仔细检查一遍，确定没有问题再交。/问：女的是什么意思？
-opt: 马上交/检查以后再交/不用交了/让男的交
-ans: B
+opt: 先检查再交/现在马上交/不需要交了/让男的去交
+ans: A
 tr: Kapan rencana kita diserahkan ke manajer? — Sabar, kita periksa sekali lagi dengan teliti, pastikan tak ada masalah baru diserahkan. Apa maksud si perempuan? | When do we hand the plan to the manager? — No rush; let's check it carefully once more and hand it in when we're sure. What does the woman mean?
 
 ## dq b6
 say: 女：你是怎么找到这么便宜的房子的？/男：是一个朋友介绍的，房东要出国两年，所以租金不高。/问：房子为什么便宜？
-opt: 房子很旧/房东要出国/离市中心远/房子很小
-ans: B
+opt: 房东不在国内/房子太旧了/离市中心远/房子太小了
+ans: A
 tr: Bagaimana kamu dapat rumah semurah ini? — Dikenalkan teman, pemiliknya ke luar negeri dua tahun, jadi sewanya tidak tinggi. Kenapa rumahnya murah? | How did you find such a cheap flat? — A friend introduced me; the landlord is going abroad for two years, so the rent's low. Why is the flat cheap?
 
 ## dq b7
 say: 男：明天的考试你紧张吗？/女：有一点儿，不过该复习的都复习了，尽力就好。/问：女的现在是什么态度？
-opt: 非常紧张/尽力就好/想放弃/很有把握
-ans: B
+opt: 心态比较平和/非常非常紧张/打算放弃考试/一定能考好
+ans: A
 tr: Besok ujian, kamu tegang? — Sedikit, tapi yang perlu diulang sudah kuulang, yang penting berusaha sebaik mungkin. Bagaimana sikap si perempuan? | Nervous about tomorrow's exam? — A little, but I've revised everything; I'll just do my best. What is the woman's attitude?
 
 ## dq b8
 say: 女：这个周末我们去动物园怎么样？孩子一直想去看熊猫。/男：好啊，不过听说周末人特别多，我们早点儿出发吧。/问：男的建议怎么做？
-opt: 不去动物园/早点儿出发/下周再去/坐出租车
-ans: B
+opt: 早一点儿走/不去动物园/等下周再去/坐出租车去
+ans: A
 tr: Akhir pekan ini ke kebun binatang, bagaimana? Anak sudah lama ingin lihat panda. — Boleh, tapi katanya akhir pekan ramai sekali, kita berangkat lebih pagi. Apa saran si laki-laki? | How about the zoo this weekend? Our child's been longing to see the pandas. — Sure, but it's crowded at weekends; let's leave early. What does the man suggest?
 
 ## dq b9
 say: 男：你怎么又在吃饼干？不是说要减肥吗？/女：我中午没吃饭，实在太饿了，就吃两块。/问：女的为什么吃饼干？
-opt: 很好吃/中午没吃饭/在减肥/别人送的
-ans: B
+opt: 实在太饿了/饼干很好吃/正在减肥中/是别人送的
+ans: A
 tr: Kok makan biskuit lagi? Katanya mau diet? — Siang tadi aku tidak makan, lapar sekali, dua keping saja. Kenapa si perempuan makan biskuit? | Eating biscuits again? Weren't you on a diet? — I skipped lunch and I'm starving — just two. Why is the woman eating biscuits?
 
 ## dq b10
 say: 女：这次的产品介绍会准备得怎么样了？/男：材料都准备好了，就是还没找到合适的主持人。/问：介绍会还缺什么？
-opt: 材料/主持人/地方/客人
+opt: 介绍材料/主持人/开会地方/来的客人
 ans: B
 tr: Persiapan presentasi produk kali ini bagaimana? — Bahan sudah siap, hanya belum dapat pembawa acara yang cocok. Apa yang masih kurang? | How are preparations for the product launch? — The materials are ready; we just haven't found a suitable host. What's still missing?
 
 ## dq b11
 say: 男：您好，我想咨询一下，你们这儿的游泳课怎么收费？/女：一期十次课，八百块，周末班和晚上班都有。/问：男的在问什么？
-opt: 上课时间/游泳课的价格/老师是谁/在哪儿上课
-ans: B
+opt: 上课的费用/上课的时间/谁来教课/在哪儿上课
+ans: A
 tr: Halo, saya mau bertanya, kursus renang di sini biayanya bagaimana? — Satu periode sepuluh kali pertemuan, delapan ratus yuan, ada kelas akhir pekan dan malam. Apa yang ditanyakan si laki-laki? | Hello, how much are your swimming classes? — 800 yuan for a course of ten, with weekend and evening classes. What is the man asking about?
 
 ## dq b12
 say: 女：你在这家公司工作多久了？/男：快十年了，从普通员工做到了部门经理。/问：关于男的，可以知道什么？
-opt: 刚来公司/现在是部门经理/想离开公司/是公司老板
-ans: B
+opt: 当上了经理/还是普通员工/刚来这家公司/是公司老板
+ans: A
 tr: Sudah berapa lama kamu kerja di perusahaan ini? — Hampir sepuluh tahun, dari karyawan biasa sampai manajer departemen. Apa yang diketahui tentang si laki-laki? | How long have you worked here? — Nearly ten years, from ordinary clerk to department manager. What do we learn about the man?
 
 ## dq b13
 say: 男：这条路怎么这么堵？/女：前面在修地铁，估计要修好几个月呢。/问：路为什么堵？
-opt: 有交通事故/前面在修地铁/下班时间/下大雨
-ans: B
+opt: 在修地铁/发生了事故/下班的时间/下大雨了
+ans: A
 tr: Kenapa jalan ini macet sekali? — Di depan sedang dibangun jalur kereta bawah tanah, perkiraan berbulan-bulan. Kenapa jalannya macet? | Why is this road so jammed? — They're building the metro ahead — it'll take months. Why is the road jammed?
 
 ## dq b14
 say: 女：你最近气色不错啊！/男：是吗？我最近每天晚上都去公园散步，睡得也比以前好多了。/问：男的最近怎么样？
-opt: 工作很忙/睡得更好了/生病了/很少运动
-ans: B
+opt: 睡眠比以前好/工作特别忙/最近生病了/很少去运动
+ans: A
 tr: Belakangan wajahmu segar sekali! — Benarkah? Tiap malam aku jalan-jalan di taman, tidurku jauh lebih nyenyak dari dulu. Bagaimana keadaan si laki-laki? | You're looking well! — Am I? I walk in the park every evening and sleep much better than before. How has the man been lately?
 
 ## dq b15
 say: 男：这本小说你推荐吗？/女：故事很精彩，就是太长了，我看了一个月才看完。/问：女的觉得小说怎么样？
-opt: 不好看/精彩但是太长/很短/很无聊
-ans: B
+opt: 好看但是很长/故事不好看/一会儿就看完/内容很无聊
+ans: A
 tr: Novel ini kamu rekomendasikan? — Ceritanya seru, hanya terlalu panjang, aku butuh sebulan untuk selesai. Bagaimana novel itu menurut si perempuan? | Would you recommend this novel? — The story's great but it's too long; it took me a month. What does the woman think of it?
 
 ## dq b16
 say: 女：你们公司离这儿远吗？/男：不远，走路十分钟。不过今天下雨，我们还是打车吧。/问：男的建议怎么去？
-opt: 走路/打车/坐地铁/骑车
+opt: 走路去/打车去/坐地铁/骑车去
 ans: B
 tr: Kantormu jauh dari sini? — Tidak, jalan kaki sepuluh menit. Tapi hari ini hujan, kita naik taksi saja. Apa saran si laki-laki? | Is your office far? — No, ten minutes' walk, but it's raining — let's take a taxi. How does the man suggest they go?
 
 ## dq b17
 say: 男：你今天怎么这么高兴？/女：我申请的奖学金批下来了，下学期的学费不用担心了。/问：女的为什么高兴？
-opt: 找到了工作/得到了奖学金/考试考得好/要去旅游
-ans: B
+opt: 奖学金批了/找到了工作/考试考得好/要出去旅游
+ans: A
 tr: Kenapa hari ini senang sekali? — Beasiswa yang kuajukan disetujui, biaya kuliah semester depan tak perlu dipusingkan. Kenapa si perempuan senang? | Why so happy today? — My scholarship's been approved, so next term's fees are sorted. Why is the woman happy?
 
 ## dq b18
 say: 女：这台电脑才买了一年，怎么就坏了？/男：可能是你经常不关机，电脑一直在工作，对电脑不太好。/问：男的认为电脑为什么坏了？
-opt: 质量不好/经常不关机/掉在地上/用得太少
-ans: B
+opt: 总是不关机/质量有问题/摔到地上了/用得太少了
+ans: A
 tr: Komputer ini baru dibeli setahun, kok sudah rusak? — Mungkin karena kamu sering tidak mematikannya, mesinnya terus berjalan, kurang baik. Menurut si laki-laki kenapa rusak? | This computer's only a year old — why's it broken? — Maybe because you never switch it off; running non-stop isn't good for it. Why does the man think it broke?
 
 ## dq b19
 say: 男：你们的婚礼准备在哪儿办？/女：我们不打算办婚礼了，想用这笔钱去国外旅行。/问：女的打算怎么做？
-opt: 在饭店办婚礼/去国外旅行/在家里办/推迟结婚
-ans: B
+opt: 出国去旅游/在饭店办婚礼/在家里办婚礼/晚点儿结婚
+ans: A
 tr: Pernikahan kalian rencananya di mana? — Kami tidak berencana menggelar pesta, uangnya mau dipakai jalan-jalan ke luar negeri. Apa rencana si perempuan? | Where are you holding the wedding? — We're not having one; we'll use the money to travel abroad. What does the woman plan to do?
 
 ## mq b1
 say: 男：欢迎收听本期节目。今天我们请来了一位年轻的创业者，李女士。李女士，您是怎么想到开一家宠物咖啡馆的？/女：我从小就喜欢小动物，大学毕业以后发现，很多年轻人想养宠物，但是没有条件。所以我想，可以开一家店，让大家一边喝咖啡，一边和猫狗一起玩儿。/男：刚开始的时候遇到过什么困难吗？/女：最大的困难是卫生问题。为了保证干净，我们每天打扫三次，所有的动物都定期检查身体。/男：现在生意怎么样？/女：还不错，周末经常要排队。我们还打算明年再开一家分店。
 allow: 创业/宠物/卫生/定期/分店
 ask: 李女士为什么开宠物咖啡馆？
-opt: 想赚很多钱/很多年轻人想养宠物但没有条件/父母让她开/学的是这个专业
-ans: B
+opt: 帮想养宠物的人/想多赚一些钱/父母要她开店/学的这个专业
+ans: A
 ask: 刚开始的时候，最大的困难是什么？
-opt: 没有顾客/卫生问题/没有钱/找不到动物
-ans: B
+opt: 保持干净/没有顾客/没有资金/找不到动物
+ans: A
 ask: 为了保证干净，咖啡馆每天打扫几次？
 opt: 一次/两次/三次/四次
 ans: C
 ask: 李女士明年打算做什么？
-opt: 关店/再开一家分店/去国外/换工作
-ans: B
+opt: 再开一家店/把这家店关了/去国外学习/换一份工作
+ans: A
 tr: Wawancara radio dengan Bu Li, pengusaha muda yang membuka kafe hewan karena banyak anak muda ingin memelihara hewan tapi tak bisa. Tantangan terbesar kebersihan: dibersihkan tiga kali sehari, hewan diperiksa rutin. Kini ramai dan tahun depan ia berencana membuka cabang. | A radio interview with Ms Li, a young entrepreneur who opened a pet café because many young people want pets but can't keep them. The biggest challenge was hygiene: cleaning three times a day and regular check-ups for the animals. Business is good and she plans a second branch next year.
 
 ## mq b2
 say: 很多人喜欢在旅行的时候买纪念品，但是买回来以后，这些东西常常被放在角落里，再也不会拿出来看。其实，最好的纪念品不一定要花钱买。有人喜欢在每个地方寄一张明信片给自己，回家以后就能收到一份来自很远的地方的问候；有人喜欢收集当地的车票和门票，把它们贴在本子上；还有人喜欢在旅行中写日记，记下每天的所见所闻。这些看起来很普通的东西，多年以后再看，往往比昂贵的礼物更有意义。
 allow: 纪念品/角落/明信片/收集/日记/所见所闻/昂贵
 ask: 说话人认为旅行时买的纪念品常常会怎么样？
-opt: 很快就坏了/被放在角落里/送给朋友/越来越贵
-ans: B
+opt: 放着没人看/很快就坏了/送给了朋友/越来越值钱
+ans: A
 ask: 根据这段话，有人在每个地方会做什么？
-opt: 买很多东西/寄一张明信片给自己/拍很多照片/交新朋友
-ans: B
+opt: 给自己寄明信片/买很多纪念品/拍很多张风景照/交很多新朋友
+ans: A
 ask: 下面哪一个没有提到？
-opt: 收集车票/写日记/寄明信片/买当地的衣服
+opt: 收集车票/写写日记/寄明信片/买件衣服
 ans: D
 ask: 说话人的观点是什么？
-opt: 纪念品越贵越好/最好的纪念品不一定要花钱买/旅行不应该买东西/日记没有意义
-ans: B
+opt: 可以不花钱/纪念品越贵越好/旅行别买东西/日记没意义
+ans: A
 tr: Oleh-oleh perjalanan sering berakhir di pojok tanpa pernah dilihat lagi. Kenang-kenangan terbaik tak harus dibeli: ada yang mengirim kartu pos ke diri sendiri dari tiap tempat, mengumpulkan tiket dan menempelnya di buku, atau menulis buku harian perjalanan. Hal sederhana ini bertahun-tahun kemudian sering lebih bermakna daripada hadiah mahal. | Souvenirs often end up in a corner, never looked at again. The best keepsakes needn't be bought: send yourself a postcard from each place, collect tickets in a notebook, or keep a travel diary. Years later such ordinary things often mean more than expensive gifts.
 
 ## mq b3
 say: 女：你好，我是新来的实习生小陈，经理让我来找您。/男：你好，欢迎欢迎！我是你的指导老师，以后工作上有什么问题都可以问我。/女：谢谢！请问我这个星期主要做什么？/男：这个星期你先熟悉一下公司的情况，看看我们以前的项目资料。下个星期开始，你就跟着我们一起去见客户。/女：好的。我们每天几点上班？/男：上午九点到下午六点，中午休息一个小时。对了，每周一早上有例会，别迟到。
 allow: 实习生/小陈/指导/例会
 ask: 女的是谁？
-opt: 公司经理/新来的实习生/男的的客户/男的的老师
-ans: B
+opt: 新的实习生/公司的经理/男的的客户/男的的老师
+ans: A
 ask: 女的这个星期主要做什么？
-opt: 去见客户/熟悉公司情况/写报告/参加培训
-ans: B
+opt: 了解公司情况/跟着去见客户/写一份报告/参加培训课
+ans: A
 ask: 公司中午休息多长时间？
 opt: 半个小时/一个小时/一个半小时/两个小时
 ans: B
 ask: 男的提醒女的什么？
-opt: 每周一有例会别迟到/不要加班/多问问题/穿正式的衣服
+opt: 周一开会别迟到/不要经常加班/有问题多问问/穿正式的衣服
 ans: A
 tr: Xiao Chen, pegawai magang baru, menemui pembimbingnya. Minggu ini ia mengenal perusahaan dan membaca dokumen proyek; minggu depan ikut menemui klien. Jam kerja sembilan sampai enam, istirahat siang sejam; tiap Senin pagi ada rapat rutin, jangan telat. | Xiao Chen, a new intern, meets her mentor. This week she'll get to know the company and read past project files; from next week she'll visit clients with the team. Hours are 9 to 6 with an hour for lunch, and there's a meeting every Monday morning — don't be late.
 
@@ -502,17 +502,17 @@ tr: Xiao Chen, pegawai magang baru, menemui pembimbingnya. Minggu ini ia mengena
 say: 研究发现，一个人每天说话的数量和他的心情有很大关系。心情好的时候，人们愿意和别人交流，说的话自然就多；心情不好的时候，人们更喜欢一个人待着，说的话就少。有意思的是，这种关系反过来也成立：如果一个人主动和别人多聊天儿，他的心情也会慢慢变好。所以，当你感到不开心的时候，不妨给朋友打个电话，或者和家人聊聊天儿。
 allow: 待着/不妨/成立
 ask: 心情好的时候，人们会怎么样？
-opt: 说话更多/说话更少/喜欢一个人待着/不想见人
+opt: 话会变多/话会变少/喜欢一个人/不想见到人
 ans: A
 ask: 根据这段话，多和别人聊天儿会怎么样？
-opt: 浪费时间/心情会变好/让别人不高兴/更容易累
-ans: B
+opt: 心情慢慢变好/浪费很多时间/让别人不高兴/更容易感到累
+ans: A
 ask: 不开心的时候，说话人建议做什么？
-opt: 一个人待着/给朋友打电话/早点儿睡觉/多吃东西
-ans: B
+opt: 找朋友聊聊天/一个人待着/早点儿睡觉/多吃点东西
+ans: A
 ask: 这段话主要谈的是什么？
-opt: 怎么交朋友/说话和心情的关系/怎么打电话/家人的重要性
-ans: B
+opt: 话和心情的关系/怎样交到朋友/怎样打好电话/家人有多么重要
+ans: A
 tr: Riset menunjukkan banyaknya bicara seseorang tiap hari berkaitan dengan suasana hatinya: saat senang orang lebih banyak bicara, saat sedih lebih suka menyendiri. Menariknya, berlaku sebaliknya juga: kalau aktif mengobrol, suasana hati pelan-pelan membaik. Jadi saat tak bahagia, cobalah menelepon teman atau mengobrol dengan keluarga. | Research finds how much we talk each day relates to mood: happy people talk more, unhappy people withdraw. And it works the other way too: chatting more lifts your mood. So when you're down, call a friend or talk with your family.
 
 ## cz b1
@@ -574,74 +574,74 @@ opt: A=因此，很多人选择在下班以后去健身房。/B=但是专家提�
 tr: Orang modern sibuk dan sulit mencari waktu berolahraga di siang hari, maka banyak yang ke pusat kebugaran sepulang kerja. Tapi ahli mengingatkan jangan terlalu malam: sebaiknya selesai dua sampai tiga jam sebelum tidur, kalau tidak tubuh terlalu bersemangat dan justru mengganggu tidur. | Busy modern people struggle to exercise in the day, so many go to the gym after work. But experts warn not to leave it too late: finish two or three hours before bed, or the body is too stimulated and sleep suffers.
 
 ## rq b1
-text: 小孩子为什么总喜欢问“为什么”？心理学家认为，这是孩子认识世界的重要方式。三到六岁的孩子对周围的一切都充满了好奇，他们通过不断提问来了解事物之间的关系。如果父母总是没有耐心，或者随便回答，孩子就会慢慢失去提问的兴趣。所以，父母应该认真对待孩子的问题，遇到自己也不知道的，可以和孩子一起查资料，寻找答案。
-allow: 心理学家/提问/寻找
+text: 小孩子为什么总喜欢问“为什么”？心理学家认为，这是孩子认识世界的重要方式。三到六岁的孩子对周围的一切都充满了好奇，他们通过不断提问来了解事物之间的关系。如果父母总是没有耐心，或者随便回答，孩子就会慢慢失去提问的兴趣。有研究人员记录过一个四岁孩子一天的提问，发现他一天问了三百多个问题，最多的是“为什么”和“怎么样”。专家说，孩子提问不一定是想得到准确的答案，有时候只是想和父母说说话。所以，父母不必担心自己回答不好，重要的是让孩子感到他的问题被重视。所以，父母应该认真对待孩子的问题，遇到自己也不知道的，可以和孩子一起查资料，寻找答案。
+allow: 心理学家/提问/寻找/记录/准确/重视/不必
 ask: ★心理学家认为，孩子总问“为什么”是因为：
-opt: 想引起注意/这是认识世界的方式/父母不陪他们/不喜欢上学
-ans: B
+opt: 他们在了解世界/想让大人注意/父母不陪他们/不喜欢去上学
+ans: A
 ask: ★如果父母总是没有耐心，孩子会：
-opt: 问得更多/失去提问的兴趣/学习更好/更愿意学习
-ans: B
-ask: ★遇到自己也不知道的问题，父母应该：
-opt: 随便回答/让孩子别问了/和孩子一起查资料/让老师回答
-ans: C
-tr: Mengapa anak kecil selalu bertanya “mengapa”? Menurut psikolog, itu cara penting anak mengenal dunia: anak tiga sampai enam tahun sangat ingin tahu dan memahami hubungan antar hal lewat pertanyaan. Kalau orang tua tak sabar atau asal jawab, minat bertanya hilang. Orang tua sebaiknya serius menanggapi, dan bila tak tahu, mencari jawaban bersama anak. | Why do small children keep asking “why”? Psychologists say it's how they learn about the world: three- to six-year-olds are curious about everything and learn how things connect by asking. Impatient or careless answers kill the urge to ask. Take their questions seriously, and look answers up together when you don't know.
+opt: 不再爱问了/问得越来越多/学得更好了/更爱学习了
+ans: A
+ask: ★专家认为父母回答孩子的问题时，最重要的是什么？
+opt: 重视孩子的问题/答案一定要准确/回答越快越好/不要回答太多
+ans: A
+tr: Mengapa anak kecil selalu bertanya “mengapa”? Menurut psikolog, itu cara penting anak mengenal dunia: anak tiga sampai enam tahun sangat ingin tahu dan memahami hubungan antar hal lewat pertanyaan. Kalau orang tua tak sabar atau asal jawab, minat bertanya hilang. Orang tua sebaiknya serius menanggapi, dan bila tak tahu, mencari jawaban bersama anak. Seorang anak empat tahun tercatat bertanya lebih dari 300 kali sehari; anak tak selalu butuh jawaban tepat, yang penting ia merasa pertanyaannya dihargai. | Why do small children keep asking “why”? Psychologists say it's how they learn about the world: three- to six-year-olds are curious about everything and learn how things connect by asking. Impatient or careless answers kill the urge to ask. Take their questions seriously, and look answers up together when you don't know. One four-year-old asked over 300 questions in a day; children don't always need exact answers — what matters is feeling their questions are taken seriously.
 
 ## rq b2
-text: 我们公司今年开始实行“弹性工作时间”。员工每天只要工作满八个小时，可以自己决定几点上班、几点下班，但是上午十点到下午四点必须在公司。实行三个月以来，大家的反应都不错：有孩子的员工可以早点儿下班接孩子，住得远的员工可以不在上下班高峰的时候出门。公司发现，员工的工作效率不但没有降低，反而提高了。
-allow: 弹性/实行/高峰
+text: 我们公司今年开始实行“弹性工作时间”。员工每天只要工作满八个小时，可以自己决定几点上班、几点下班，但是上午十点到下午四点必须在公司。实行三个月以来，大家的反应都不错：有孩子的员工可以早点儿下班接孩子，住得远的员工可以不在上下班高峰的时候出门。当然，也有员工提出了问题。有人说，同事们上下班的时间不一样，有时候想找人商量事情，人却已经下班了。为了解决这个问题，公司规定每周一上午开一次全体会议，平时重要的事情用电子邮件通知，这样大家的沟通也顺利了很多。公司发现，员工的工作效率不但没有降低，反而提高了。
+allow: 弹性/实行/高峰/全体/规定/通知/沟通/顺利
 ask: ★根据弹性工作时间，员工：
-opt: 每天工作六个小时/可以自己决定上下班时间/不用来公司/周末必须上班
-ans: B
+opt: 自己安排上班时间/每天只工作六小时/可以不用来公司/周末也必须上班
+ans: A
 ask: ★员工必须在公司的时间是：
-opt: 上午九点到下午五点/上午十点到下午四点/上午八点到中午/全天
+opt: 上午九点到下午五点/上午十点到下午四点/上午八点到中午/从早到晚都要在
 ans: B
-ask: ★实行弹性工作时间以后，员工的工作效率：
-opt: 降低了/提高了/没有变化/不清楚
-ans: B
-tr: Perusahaan kami tahun ini menerapkan jam kerja fleksibel: asal genap delapan jam, karyawan menentukan sendiri jam masuk dan pulang, tapi jam sepuluh sampai empat wajib di kantor. Tiga bulan berjalan, tanggapan baik: yang punya anak bisa pulang lebih awal menjemput, yang rumahnya jauh bisa menghindari jam sibuk. Efisiensi kerja justru naik. | Our company introduced flexitime this year: work eight hours and choose when to start and finish, but be in from 10 to 4. Three months on, people like it — parents can leave early for school pick-up, long-distance commuters avoid the rush — and productivity has actually risen.
+ask: ★为了解决沟通的问题，公司是怎么做的？
+opt: 每周一开全体会/取消弹性时间/要求全天在公司/多请一些员工
+ans: A
+tr: Perusahaan kami tahun ini menerapkan jam kerja fleksibel: asal genap delapan jam, karyawan menentukan sendiri jam masuk dan pulang, tapi jam sepuluh sampai empat wajib di kantor. Tiga bulan berjalan, tanggapan baik: yang punya anak bisa pulang lebih awal menjemput, yang rumahnya jauh bisa menghindari jam sibuk. Efisiensi kerja justru naik. Ada keluhan sulit berdiskusi karena jam berbeda, maka perusahaan mengadakan rapat umum tiap Senin pagi dan memberitahukan hal penting lewat email. | Our company introduced flexitime this year: work eight hours and choose when to start and finish, but be in from 10 to 4. Three months on, people like it — parents can leave early for school pick-up, long-distance commuters avoid the rush — and productivity has actually risen. Some found it hard to meet colleagues on different hours, so the company holds an all-staff meeting every Monday morning and sends key news by email.
 
 ## rq b3
-text: 中国有句老话：“一年之计在于春。”意思是说，一年的计划要在春天做好。春天是万物生长的季节，农民要在这个时候播种，秋天才会有好的收成。后来，人们用这句话说明，做任何事情都要抓住开始的时机，提前计划。比如学生在学期开始就制定学习计划，到期末就不会手忙脚乱。
-allow: 之/计/万物/播种/收成/时机/手忙脚乱
+text: 中国有句老话：“一年之计在于春。”意思是说，一年的计划要在春天做好。春天是万物生长的季节，农民要在这个时候播种，秋天才会有好的收成。后来，人们用这句话说明，做任何事情都要抓住开始的时机，提前计划。比如学生在学期开始就制定学习计划，到期末就不会手忙脚乱。现在，很多人在新年开始的时候也会写下新一年的计划，比如学一门外语、每周运动三次、读二十本书等。可是调查发现，能坚持到年底的人不到一成。专家建议，计划不要定得太多太大，最好把一个大目标分成几个小目标，每完成一个就给自己一点儿奖励，这样更容易坚持下去。
+allow: 之/计/万物/播种/收成/时机/手忙脚乱/外语/一成/目标/奖励
 ask: ★“一年之计在于春”的意思是：
-opt: 春天最美/一年的计划要在春天做好/春天要多休息/一年只有春天重要
-ans: B
-ask: ★农民为什么要在春天播种？
-opt: 春天天气冷/秋天才会有好收成/春天没事做/政府要求
-ans: B
-ask: ★根据这段话，学生应该什么时候制定学习计划？
-opt: 学期开始的时候/期末的时候/考试以前/放假的时候
+opt: 一开始就要计划/春天风景最美/春天要多休息/只有春天重要
 ans: A
-tr: Pepatah lama: “Rencana setahun ditentukan di musim semi.” Musim semi musim tumbuh, petani menabur benih agar panen baik di musim gugur. Kemudian pepatah ini dipakai untuk mengatakan bahwa apa pun harus memanfaatkan awal dan direncanakan lebih dulu, misalnya murid menyusun rencana belajar di awal semester agar tidak kelabakan di akhir. | An old saying: “The year's plan is made in spring.” Spring is when farmers sow for a good autumn harvest. Now it means seize the start and plan ahead — students who plan at the start of term won't be in a panic at the end.
+ask: ★农民为什么要在春天播种？
+opt: 秋天能收得多/春天天气太冷/春天没什么事/政府这样要求
+ans: A
+ask: ★专家建议怎样才更容易坚持计划？
+opt: 分成几个小目标/计划定得越多越好/年底再定计划/每周运动三次
+ans: A
+tr: Pepatah lama: “Rencana setahun ditentukan di musim semi.” Musim semi musim tumbuh, petani menabur benih agar panen baik di musim gugur. Kemudian pepatah ini dipakai untuk mengatakan bahwa apa pun harus memanfaatkan awal dan direncanakan lebih dulu, misalnya murid menyusun rencana belajar di awal semester agar tidak kelabakan di akhir. Banyak orang menulis rencana tahun baru, tapi kurang dari 10 % bertahan sampai akhir tahun; ahli menyarankan memecah target besar menjadi target kecil dan memberi hadiah tiap kali tercapai. | An old saying: “The year's plan is made in spring.” Spring is when farmers sow for a good autumn harvest. Now it means seize the start and plan ahead — students who plan at the start of term won't be in a panic at the end. Many write New Year plans, but under 10 % keep them to December; experts suggest splitting big goals into small ones with a reward for each.
 
 ## rq b4
-text: 王阿姨今年六十岁，上个月刚学着用手机付钱。以前，她总觉得这些新东西太复杂，出门一定要带现金。后来，孙子耐心地教了她好几遍，她才慢慢会用了。现在，她买菜、坐车都用手机，还经常给老朋友们当“老师”。她说：“年纪大了，也要跟上时代，不然就落后了。”
-allow: 王阿姨/现金/孙子/落后
+text: 王阿姨今年六十岁，上个月刚学着用手机付钱。以前，她总觉得这些新东西太复杂，出门一定要带现金。后来，孙子耐心地教了她好几遍，她才慢慢会用了。学会以后，王阿姨发现手机能做的事可多了。她在网上挂号看病，不用一大早去医院排队；还在手机上和外地的女儿视频聊天，每天都能看到外孙。不过，她也遇到过麻烦：有一次，她接到一个陌生电话，说她中了大奖，要她先交手续费。幸好孙子提醒过她，她马上挂了电话。现在，她买菜、坐车都用手机，还经常给老朋友们当“老师”。她说：“年纪大了，也要跟上时代，不然就落后了。”
+allow: 王阿姨/现金/孙子/落后/挂号/视频/外孙/陌生/手续费/幸好/中了
 ask: ★王阿姨以前出门一定要带什么？
 opt: 手机/现金/银行卡/身份证
 ans: B
 ask: ★是谁教王阿姨用手机付钱的？
 opt: 她女儿/她孙子/她的朋友/商店的服务员
 ans: B
-ask: ★王阿姨的看法是：
-opt: 新东西太复杂/年纪大了也要跟上时代/手机付钱不安全/老人不用学新东西
-ans: B
-tr: Bibi Wang berumur enam puluh, bulan lalu baru bisa membayar dengan ponsel. Dulu ia merasa hal baru terlalu rumit dan selalu membawa uang tunai. Cucunya dengan sabar mengajarinya berkali-kali sampai bisa. Kini ia membayar belanja dan ongkos naik kendaraan dengan ponsel, bahkan sering jadi “guru” bagi teman-temannya. Katanya, “Sudah tua pun harus mengikuti zaman, kalau tidak tertinggal.” | Auntie Wang, sixty, learned last month to pay by phone. She used to think such things too complicated and always carried cash, but her grandson patiently taught her again and again. Now she pays for food and fares by phone and teaches her friends. “Even old people must keep up with the times,” she says, “or be left behind.”
+ask: ★接到说她中了大奖的电话以后，王阿姨是怎么做的？
+opt: 立刻挂断了/交了手续费/去银行取钱/问了她女儿
+ans: A
+tr: Bibi Wang berumur enam puluh, bulan lalu baru bisa membayar dengan ponsel. Dulu ia merasa hal baru terlalu rumit dan selalu membawa uang tunai. Cucunya dengan sabar mengajarinya berkali-kali sampai bisa. Kini ia membayar belanja dan ongkos naik kendaraan dengan ponsel, bahkan sering jadi “guru” bagi teman-temannya. Katanya, “Sudah tua pun harus mengikuti zaman, kalau tidak tertinggal.” Kini ia mendaftar dokter daring dan video call dengan putrinya; saat ada telepon asing mengaku ia menang hadiah dan meminta biaya, ia langsung menutupnya karena sudah diingatkan cucunya. | Auntie Wang, sixty, learned last month to pay by phone. She used to think such things too complicated and always carried cash, but her grandson patiently taught her again and again. Now she pays for food and fares by phone and teaches her friends. “Even old people must keep up with the times,” she says, “or be left behind.” She now books doctors online and video-calls her daughter; when a stranger said she'd won a prize and must pay a fee first, she hung up — her grandson had warned her.
 
 ## rq b5
-text: 你有没有发现，同样的东西，在超市里放在不同的位置，卖得也不一样？商家早就发现，放在和顾客眼睛一样高的货架上的商品，最容易被看到，也卖得最好。所以，那些价格高、利润大的商品，常常被放在这个位置。而一些便宜的商品，常常被放在最上面或最下面。下次去超市的时候，你不妨抬头或者低头看看，也许能找到更便宜的东西。
-allow: 商家/货架/利润/不妨/抬头/低头
+text: 你有没有发现，同样的东西，在超市里放在不同的位置，卖得也不一样？商家早就发现，放在和顾客眼睛一样高的货架上的商品，最容易被看到，也卖得最好。所以，那些价格高、利润大的商品，常常被放在这个位置。而一些便宜的商品，常常被放在最上面或最下面。除了位置，超市的音乐、灯光甚至气味都是经过设计的。比如面包区常常飘着刚烤好的面包香味，让人忍不住想买；水果区用的是黄色的灯，让水果看起来更新鲜。有人统计过，大约有一半的顾客会买原来没打算买的东西。下次去超市的时候，你不妨抬头或者低头看看，也许能找到更便宜的东西。
+allow: 商家/货架/利润/不妨/抬头/低头/灯光/气味/飘/烤/忍不住/统计/香味
 ask: ★根据这段话，放在哪儿的商品卖得最好？
-opt: 最上面/和眼睛一样高的地方/最下面/门口
-ans: B
-ask: ★便宜的商品常常放在哪儿？
-opt: 最上面或最下面/和眼睛一样高的地方/付钱的地方/门口
+opt: 眼睛高度的地方/货架的最上面/货架的最下面/超市的门口处
 ans: A
-ask: ★说话人建议去超市的时候：
-opt: 只买贵的东西/抬头或低头看看/多问服务员/早点儿去
-ans: B
-tr: Barang yang sama laku berbeda tergantung letaknya di supermarket. Pedagang tahu rak setinggi mata pembeli paling mudah dilihat dan paling laku, jadi barang mahal berlaba besar ditaruh di sana, sedangkan yang murah di rak paling atas atau bawah. Lain kali coba lihat ke atas atau ke bawah, mungkin ketemu yang lebih murah. | The same product sells differently depending on where it sits. Shelves at eye level are seen most and sell best, so pricey, high-margin goods go there and cheap ones at the top or bottom. Next time, look up or down — you may find something cheaper.
+ask: ★便宜的商品常常放在哪儿？
+opt: 很高或很低处/跟眼睛一样高/付钱的地方/进门的地方
+ans: A
+ask: ★水果区为什么用黄色的灯？
+opt: 让水果显得新鲜/为了节约用电/让顾客更舒服/方便工作人员
+ans: A
+tr: Barang yang sama laku berbeda tergantung letaknya di supermarket. Pedagang tahu rak setinggi mata pembeli paling mudah dilihat dan paling laku, jadi barang mahal berlaba besar ditaruh di sana, sedangkan yang murah di rak paling atas atau bawah. Lain kali coba lihat ke atas atau ke bawah, mungkin ketemu yang lebih murah. Musik, cahaya, dan aroma supermarket juga dirancang: aroma roti segar membuat orang ingin membeli, cahaya hangat membuat buah tampak segar; sekitar separuh pembeli membeli barang yang tak direncanakan. | The same product sells differently depending on where it sits. Shelves at eye level are seen most and sell best, so pricey, high-margin goods go there and cheap ones at the top or bottom. Next time, look up or down — you may find something cheaper. Music, lighting and smells are designed too: fresh-bread smells tempt buyers and warm light makes fruit look fresh; about half of shoppers buy things they hadn't planned to.
 
 ## es b1
 ask: 请用下面的词语写一篇短文。
@@ -663,126 +663,126 @@ tr: Kini banyak orang terbiasa belanja daring, ada juga yang lebih suka ke toko.
 
 ## dq c1
 say: 女：你这次出差怎么提前回来了？/男：客户那边临时取消了会议，我留在那儿也没事做。/问：男的为什么提前回来？
-opt: 生病了/会议取消了/家里有事/工作做完了
-ans: B
+opt: 会不用开了/自己生病了/家里有急事/想早点休息
+ans: A
 tr: Kenapa pulang lebih awal dari dinas? — Klien membatalkan rapat mendadak, tak ada yang bisa kukerjakan di sana. | Why are you back early from your trip? — The client cancelled the meeting at short notice, so there was nothing to do.
 
 ## dq c2
 say: 男：你们家孩子学钢琴多久了？/女：三年了，刚开始是我逼着她学，现在她自己越来越喜欢了。/问：关于孩子，可以知道什么？
-opt: 不喜欢钢琴/现在越来越喜欢钢琴/刚开始学/学了十年
-ans: B
+opt: 现在喜欢钢琴了/一直不喜欢钢琴/刚开始学钢琴/学了十年钢琴
+ans: A
 allow: 逼
 tr: Sudah berapa lama anakmu belajar piano? — Tiga tahun; awalnya kupaksa, sekarang ia makin suka sendiri. | How long has your child played the piano? — Three years; I made her at first, but now she loves it more and more.
 
 ## dq c3
 say: 女：这个周末的音乐会你去吗？/男：票早就卖光了，我没买到。/问：男的为什么不去音乐会？
-opt: 没时间/没买到票/不喜欢音乐/要加班
-ans: B
+opt: 票已经卖完/没有时间去/不爱听音乐/要加班工作
+ans: A
 tr: Kamu ke konser akhir pekan ini? — Tiketnya sudah lama habis, aku tak dapat. | Are you going to the concert this weekend? — It sold out long ago; I couldn't get a ticket.
 
 ## dq c4
 say: 男：你的论文写得怎么样了？/女：差不多完成了，就剩最后一部分的结论还要再改改。/问：女的论文还差什么？
-opt: 第一部分/结论/数据/题目
-ans: B
+opt: 最后的结论/前面的部分/实验的数据/论文题目
+ans: A
 allow: 论文/结论
 tr: Bagaimana skripsimu? — Hampir selesai, tinggal kesimpulan di bagian akhir yang perlu direvisi. | How's your thesis? — Nearly done; just the conclusion still needs revising.
 
 ## dq c5
 say: 女：这家餐厅的服务真不错，菜也上得快。/男：是啊，难怪每天都要排队。/问：他们觉得这家餐厅怎么样？
-opt: 服务不好/服务好，上菜快/太贵了/人很少
-ans: B
+opt: 服务好也快/服务不太好/价格太贵了/去的人很少
+ans: A
 tr: Layanan restoran ini bagus, makanannya cepat datang. — Iya, pantas tiap hari antre. | Great service here, and the food comes fast. — No wonder there's a queue every day.
 
 ## dq c6
 say: 男：你脸色不太好，是不是哪儿不舒服？/女：最近工作压力大，晚上总是失眠。/问：女的怎么了？
-opt: 感冒了/晚上总是失眠/胃疼/太累了想辞职
-ans: B
+opt: 晚上睡不好/感冒发烧了/胃有点儿疼/想要辞职了
+ans: A
 allow: 失眠
 tr: Wajahmu pucat, ada yang tidak enak? — Belakangan tekanan kerja besar, malam selalu susah tidur. | You look pale — are you unwell? — Work's stressful lately and I can't sleep at night.
 
 ## dq c7
 say: 女：明天去爬山，你准备好了吗？/男：都准备好了，水、面包、雨衣都装在包里了。/问：男的为什么带雨衣？
-opt: 天气冷/可能下雨/山上风大/朋友要用
-ans: B
+opt: 担心会下雨/山上比较冷/山上风很大/帮朋友带的
+ans: A
 tr: Besok mendaki, kamu sudah siap? — Sudah, air, roti, jas hujan semua di tas. Kenapa ia bawa jas hujan? | All ready for tomorrow's hike? — Yes, water, bread and a raincoat are in my bag. Why does the man take a raincoat?
 
 ## dq c8
 say: 男：这次比赛你得了第几名？/女：第二名，只比第一名少了零点五分，有点儿可惜。/问：女的心情怎么样？
-opt: 非常高兴/觉得有点儿可惜/很生气/无所谓
-ans: B
+opt: 觉得挺遗憾/非常地高兴/有点儿生气/觉得无所谓
+ans: A
 allow: 无所谓
 tr: Lomba ini kamu juara berapa? — Kedua, hanya selisih 0,5 poin dari juara satu, agak sayang. | Where did you come in the competition? — Second, just half a point behind the winner — a bit of a pity. How does the woman feel?
 
 ## dq c9
 say: 女：你怎么突然想学做饭了？/男：一直在外面吃，既不健康又浪费钱，还不如自己做。/问：男的为什么学做饭？
-opt: 想开饭馆/外面吃不健康又浪费钱/女朋友要求/工作需要
-ans: B
+opt: 自己做更健康/想开一家饭馆/女朋友要求的/工作上的需要
+ans: A
 tr: Kok tiba-tiba ingin belajar masak? — Terus makan di luar tidak sehat dan boros, lebih baik masak sendiri. | Why the sudden interest in cooking? — Eating out all the time is unhealthy and wasteful; better to cook myself.
 
 ## dq c10
 say: 男：这个月的工资怎么少了这么多？/女：你上个月请了三天假，所以扣了一部分。/问：工资为什么少了？
-opt: 公司效益不好/请了三天假/迟到太多/税多了
-ans: B
+opt: 上个月请过假/公司效益不好/经常上班迟到/要交的税多了
+ans: A
 allow: 扣/税
 tr: Gaji bulan ini kok berkurang banyak? — Bulan lalu kamu izin tiga hari, jadi dipotong sebagian. | Why is this month's pay so low? — You took three days off last month, so some was deducted.
 
 ## dq c11
 say: 女：你们的新产品什么时候上市？/男：原来计划是下个月，可是还有几个问题没解决，可能要推迟到年底。/问：新产品可能什么时候上市？
-opt: 下个月/年底/明年/已经上市了
-ans: B
+opt: 今年年底/下个月初/明年年初/已经上市
+ans: A
 allow: 上市
 tr: Kapan produk baru kalian dirilis? — Rencananya bulan depan, tapi beberapa masalah belum beres, mungkin mundur ke akhir tahun. | When does your new product launch? — It was planned for next month, but some problems remain, so maybe the end of the year.
 
 ## dq c12
 say: 男：你觉得这次的面试官怎么样？/女：挺友好的，问的问题也不难，就是时间有点儿短。/问：女的觉得面试怎么样？
-opt: 问题很难/面试官很友好/时间很长/很紧张
-ans: B
+opt: 面试官很亲切/问题特别难答/时间安排很长/她表现很紧张
+ans: A
 allow: 面试官
 tr: Bagaimana pewawancaramu? — Cukup ramah, pertanyaannya tidak sulit, hanya waktunya agak singkat. | How were the interviewers? — Friendly, and the questions weren't hard; it was just a bit short. What did the woman think?
 
 ## dq c13
 say: 女：听说你开始学开车了？/男：对，已经练了一个月了，下周考试，心里有点儿没底。/问：男的现在心情怎么样？
-opt: 很有信心/有点儿担心/很轻松/很生气
-ans: B
+opt: 不太有把握/非常有信心/感觉很轻松/有点儿生气
+ans: A
 allow: 没底
 tr: Katanya kamu mulai belajar menyetir? — Iya, sudah sebulan latihan, minggu depan ujian, agak tidak yakin. | I hear you're learning to drive? — A month of practice so far; the test is next week and I'm not confident. How does the man feel?
 
 ## dq c14
 say: 男：你家附近交通方便吗？/女：很方便，楼下就是地铁站，坐两站就到市中心。/问：女的家附近怎么样？
-opt: 交通不方便/楼下就是地铁站/离市中心很远/没有公交车
-ans: B
+opt: 坐地铁很方便/交通不太方便/离市中心很远/附近没有车站
+ans: A
 tr: Transportasi di dekat rumahmu praktis? — Sangat, di bawah ada stasiun kereta bawah tanah, dua stasiun sampai pusat kota. | Is transport handy near you? — Very; the metro station is right downstairs and it's two stops to the centre.
 
 ## dq c15
 say: 女：这本小说改编的电影你看了吗？/男：看了，不过我觉得没有小说精彩，很多细节都删了。/问：男的觉得电影怎么样？
-opt: 比小说精彩/没有小说精彩/和小说一样/没看过
-ans: B
+opt: 不如小说好看/比小说更精彩/跟小说一样好/他还没看过
+ans: A
 allow: 改编/细节/删
 tr: Sudah nonton film adaptasi novel ini? — Sudah, tapi menurutku tidak seseru novelnya, banyak detail dibuang. | Have you seen the film of this novel? — Yes, but it's not as good as the book; lots of detail was cut.
 
 ## dq c16
 say: 男：我们公司下个月要搬到新办公楼了。/女：新办公楼在哪儿？比现在的远吗？/男：在开发区，离我家倒是更近了。/问：关于新办公楼，可以知道什么？
-opt: 离男的家更近/离男的家更远/在市中心/还没建好
+opt: 男的上班更近了/离男的家更远了/在城市的中心/楼还没有建好
 ans: A
 allow: 开发区/倒是
 tr: Bulan depan kantor kami pindah ke gedung baru. — Di mana? Lebih jauh? — Di kawasan industri, malah lebih dekat ke rumahku. | Our company moves to a new building next month. — Where? Further? — In the development zone; actually closer to my home.
 
 ## dq c17
 say: 女：你每天都带饭吗？/男：是啊，自己做的干净，也省钱，一个月能省下不少。/问：男的为什么带饭？
-opt: 公司没有食堂/干净又省钱/喜欢做饭/医生要求
-ans: B
+opt: 卫生又能省钱/公司没有食堂/特别喜欢做饭/是医生要求的
+ans: A
 allow: 食堂
 tr: Tiap hari bawa bekal? — Iya, masak sendiri lebih bersih dan hemat, sebulan lumayan banyak. | Do you bring lunch every day? — Yes; it's cleaner and saves a fair bit each month.
 
 ## dq c18
 say: 男：你还在为昨天的事生气吗？/女：早就不生气了，我也有不对的地方。/问：女的是什么意思？
-opt: 还很生气/已经不生气了/不想说话/要男的道歉
-ans: B
+opt: 已经原谅他了/还在生他的气/不想跟他说话/要他先道歉
+ans: A
 tr: Masih marah soal kemarin? — Sudah lama tidak, aku juga ada salahnya. | Are you still angry about yesterday? — Not at all; I was partly to blame too.
 
 ## dq c19
 say: 女：这个周末去郊区玩儿吧，听说那儿的桃花开了。/男：好主意，我们早点儿出发，避开堵车。/问：他们打算去郊区做什么？
-opt: 看桃花/摘水果/游泳/爬山
+opt: 看桃花/摘水果/去游泳/去爬山
 ans: A
 allow: 郊区/桃花/避开
 tr: Akhir pekan ke pinggir kota, katanya bunga persik mekar. — Ide bagus, berangkat pagi untuk menghindari macet. | Let's go out of town this weekend; the peach blossom's out. — Good idea; let's leave early to beat the traffic.
@@ -791,44 +791,44 @@ tr: Akhir pekan ke pinggir kota, katanya bunga persik mekar. — Ide bagus, bera
 say: 女：今天我们请来了一位年轻的面包师傅，小王。小王，你为什么选择做面包？/男：我小时候家里开了一家小面包店，我每天放学都在店里帮忙，慢慢就爱上了这个工作。/女：做面包最难的是什么？/男：是坚持。每天凌晨四点就要起床，一年到头几乎没有休息的时候。/女：你有什么梦想吗？/男：我希望以后能开一家自己的店，让更多人吃到健康、好吃的面包。
 allow: 面包师傅/凌晨/一年到头/小王
 ask: 小王为什么选择做面包？
-opt: 工资高/小时候在家里的面包店帮忙，爱上了/父母要求/找不到别的工作
-ans: B
+opt: 从小就爱上了/这一行工资高/父母要他做的/找不到别的工作
+ans: A
 ask: 小王认为做面包最难的是什么？
-opt: 学技术/坚持/找顾客/买材料
-ans: B
+opt: 一直做下去/学会做面包/找到老顾客/买好的材料
+ans: A
 ask: 小王每天几点起床？
 opt: 凌晨两点/凌晨四点/早上六点/早上八点
 ans: B
 ask: 小王的梦想是什么？
-opt: 去国外学习/开一家自己的店/当老师/换工作
-ans: B
+opt: 有自己的店/去国外学习/当面包老师/换一份工作
+ans: A
 tr: Wawancara dengan tukang roti muda Xiao Wang: ia jatuh cinta pada pekerjaan ini karena sejak kecil membantu di toko roti keluarga; tersulit adalah bertahan, bangun jam empat pagi hampir tanpa libur; mimpinya membuka toko sendiri. | An interview with young baker Xiao Wang: he grew to love the work helping in his family's bakery as a child; the hardest part is perseverance — up at 4 a.m., barely a day off; his dream is his own shop.
 
 ## mq c2
 say: 有一位老师给学生们出了一道题：用最少的钱，把一个空房间装满。有的学生买了很多纸箱，有的学生买了气球，但都没有装满。最后，一个学生只花了一块钱买了一支蜡烛，点燃以后，光照满了整个房间。老师非常满意。这个故事告诉我们，解决问题的时候，换一个角度想，也许会有意想不到的结果。
 allow: 纸箱/气球/蜡烛/点燃/意想不到
 ask: 老师给学生出了一道什么题？
-opt: 用最少的钱把房间装满/打扫房间/画一个房间/找一个空房间
+opt: 少花钱装满房间/把房间打扫干净/用纸箱装满房间/找一间空房间
 ans: A
 ask: 那个学生买了什么？
-opt: 纸箱/气球/一支蜡烛/很多书
+opt: 很多纸箱/一些气球/一支蜡烛/很多本书
 ans: C
 ask: 那个学生为什么成功了？
-opt: 花的钱最多/换了一个角度想问题/老师帮了他/房间很小
-ans: B
+opt: 想法跟别人不同/花的钱比别人多/是老师帮了他/那个房间很小
+ans: A
 ask: 这个故事主要想告诉我们什么？
-opt: 要节约钱/换个角度想问题/要听老师的话/蜡烛很有用
-ans: B
+opt: 换个方法想想/要节约用钱/要听老师的话/蜡烛很有用
+ans: A
 tr: Seorang guru memberi soal: penuhi ruangan kosong dengan uang sesedikit mungkin. Ada yang membeli kardus, ada balon, tak ada yang penuh. Seorang murid membeli lilin seharga satu yuan; nyalanya menerangi seluruh ruangan. Pelajarannya: lihat masalah dari sudut lain. | A teacher asked students to fill an empty room as cheaply as possible. Boxes and balloons failed; one student bought a one-yuan candle whose light filled the room. Look at problems from another angle.
 
 ## mq c3
 say: 男：您好，我想咨询一下租房的事。我想租一套两室一厅的房子，离地铁近一点儿的。/女：好的，您的预算是多少？/男：每个月四千左右。/女：我们这儿正好有一套，离地铁站走路五分钟，月租四千二，家具家电都有。/男：听起来不错，今天下午能去看看吗？/女：可以，三点我在小区门口等您。
 allow: 咨询/租房/两室一厅/预算/月租/家具/家电/小区
 ask: 男的想租哪种房子？
-opt: 一室一厅/两室一厅，离地铁近/三室一厅/离公司近
-ans: B
+opt: 两室一厅，近地铁/一室一厅的房子/三室一厅的房子/离公司近的房子
+ans: A
 ask: 男的的预算是多少？
-opt: 三千/四千左右/五千/六千
+opt: 三千左右/四千左右/五千左右/六千左右
 ans: B
 ask: 女的介绍的房子月租多少？
 opt: 四千/四千二/四千五/三千八
@@ -842,10 +842,10 @@ tr: Seorang pria mencari apartemen dua kamar dekat stasiun, anggaran sekitar 4.0
 say: 你知道吗？笑不仅能让人心情变好，对身体也有很多好处。研究发现，笑的时候，人的心跳会加快，血液循环也会变好，这就像做了一次小小的运动。另外，笑还能减轻压力，帮助人更好地入睡。所以，专家建议大家每天至少笑十五分钟。可以看看喜剧，或者和朋友聊聊开心的事情。
 allow: 心跳/血液/循环/减轻/入睡/喜剧
 ask: 根据这段话，笑的时候人的身体会有什么变化？
-opt: 心跳变慢/心跳加快，血液循环变好/体温降低/想睡觉
-ans: B
+opt: 心跳得更快/心跳变得慢/体温会降低/让人想睡觉
+ans: A
 ask: 说话人把笑比作什么？
-opt: 一次小小的运动/一顿饭/一次旅行/一杯咖啡
+opt: 一次运动/吃一顿饭/一次旅行/一杯咖啡
 ans: A
 ask: 专家建议每天至少笑多长时间？
 opt: 五分钟/十分钟/十五分钟/三十分钟
@@ -921,81 +921,81 @@ allow: 让座/迷路/指路/随时
 tr: Banyak orang mengira menolong butuh banyak uang atau waktu. Sebenarnya tidak: banyak kesempatan menolong kapan saja, misalnya memberi kursi di bus kepada lansia atau menunjukkan jalan. Hal kecil ini tidak sulit tapi menghangatkan orang lain. | Many think helping others costs money or time. It doesn't: chances are everywhere — giving up your bus seat to an elderly person, showing someone the way. Small things, yet they bring warmth.
 
 ## rq c1
-text: 很多人都知道“坚持”的重要性，但是真正做到的人并不多。心理学家发现，人们之所以难以坚持，往往是因为目标定得太大。比如，有人决定每天跑十公里，结果第一天就累得不想动了。专家建议，可以先从一个很小的目标开始，比如每天跑五分钟。当这个小目标变成习惯以后，再慢慢增加。这样，坚持就容易多了。
-allow: 心理学家/之所以/难以/公里
+text: 很多人都知道“坚持”的重要性，但是真正做到的人并不多。心理学家发现，人们之所以难以坚持，往往是因为目标定得太大。比如，有人决定每天跑十公里，结果第一天就累得不想动了。专家建议，可以先从一个很小的目标开始，比如每天跑五分钟。当这个小目标变成习惯以后，再慢慢增加。这样，坚持就容易多了。有一位作家分享过他的方法：他每天只要求自己写一百个字，写完就可以去做别的事情。可是往往一坐下来，他就会不知不觉地写下去，常常写到一两千字。他说，一百个字的目标太容易完成了，所以他从来没有因为“不想写”而停下来过。一年以后，他完成了一本长篇小说。
+allow: 心理学家/之所以/难以/公里/作家/不知不觉/长篇
 ask: ★人们为什么难以坚持？
-opt: 没有时间/目标定得太大/不够聪明/没有人帮助
-ans: B
-ask: ★专家建议怎样开始？
-opt: 从很小的目标开始/每天跑十公里/找一个教练/先休息几天
+opt: 目标定得太高/没有足够时间/人不够聪明/没有人帮忙
+ans: A
+ask: ★那位作家每天要求自己写多少字？
+opt: 一百个字/一两千字/五百个字/一万个字
 ans: A
 ask: ★这段话主要谈的是：
-opt: 跑步的好处/怎样更容易坚持/心理学家的研究方法/怎样减肥
-ans: B
-tr: Banyak orang tahu pentingnya ketekunan, tapi sedikit yang mampu. Psikolog menemukan sebabnya sering karena target terlalu besar, misalnya langsung sepuluh kilometer sehari. Mulailah dari target kecil seperti lari lima menit; setelah jadi kebiasaan, tambah pelan-pelan. | Everyone knows perseverance matters, but few manage it — often because the goal is too big, like 10 km a day from the start. Begin tiny, five minutes a day, and build up once it's a habit.
+opt: 坚持下去的办法/跑步有什么好处/怎样写好小说/怎样快速减肥
+ans: A
+tr: Banyak orang tahu pentingnya ketekunan, tapi sedikit yang mampu. Psikolog menemukan sebabnya sering karena target terlalu besar, misalnya langsung sepuluh kilometer sehari. Mulailah dari target kecil seperti lari lima menit; setelah jadi kebiasaan, tambah pelan-pelan. Seorang penulis mewajibkan diri hanya 100 karakter sehari, tetapi sering terus menulis sampai seribu-dua ribu karakter; setahun kemudian novelnya selesai. | Everyone knows perseverance matters, but few manage it — often because the goal is too big, like 10 km a day from the start. Begin tiny, five minutes a day, and build up once it's a habit. One writer requires only 100 characters a day but often writes on to a thousand or two; a year later his novel was finished.
 
 ## rq c2
-text: 在中国的很多城市，你都能看到早上在公园里锻炼的老人。他们有的打太极拳，有的跳广场舞，有的散步聊天儿。对他们来说，早上的锻炼不仅是为了身体健康，也是一种和朋友见面的方式。不过，也有一些年轻人抱怨，广场舞的音乐声音太大，影响了附近居民的休息。为此，一些城市规定了广场舞的时间和音量。
-allow: 太极拳/广场舞/居民/为此/音量/抱怨
+text: 在中国的很多城市，你都能看到早上在公园里锻炼的老人。他们有的打太极拳，有的跳广场舞，有的散步聊天儿。对他们来说，早上的锻炼不仅是为了身体健康，也是一种和朋友见面的方式。不过，也有一些年轻人抱怨，广场舞的音乐声音太大，影响了附近居民的休息。为此，一些城市规定了广场舞的时间和音量。还有的社区想出了好办法：给跳广场舞的老人发了专用的耳机，大家戴着耳机跟着音乐跳，旁边的人几乎听不到声音。也有的社区把跳舞的时间安排在早上八点以后、晚上九点以前，并且在离住宅楼比较远的地方划出了专门的场地。
+allow: 太极拳/广场舞/居民/为此/音量/抱怨/矛盾/专用/耳机/住宅楼/划/场地
 ask: ★老人们早上在公园里做什么？
-opt: 卖东西/锻炼身体/上课/工作
-ans: B
+opt: 运动健身/在那儿卖东西/上课学习/上班工作
+ans: A
 ask: ★对老人们来说，早上锻炼还是：
-opt: 赚钱的方式/和朋友见面的方式/学习的方式/工作的方式
-ans: B
-ask: ★一些城市为什么规定广场舞的时间和音量？
-opt: 老人太多/音乐影响了居民休息/公园太小/年轻人想跳舞
-ans: B
-tr: Di banyak kota Tiongkok, lansia berolahraga pagi di taman: taiji, tari alun-alun, jalan sambil mengobrol — sekaligus cara bertemu teman. Sebagian anak muda mengeluh musik tari terlalu keras, sehingga beberapa kota mengatur waktu dan volumenya. | In many Chinese cities older people exercise in parks every morning — tai chi, square dancing, walking and chatting — which is also how they meet friends. Some young people complain the dance music is too loud, so some cities now limit its hours and volume.
+opt: 见朋友的机会/赚钱的好办法/学东西的机会/带孙子的时间
+ans: A
+ask: ★有的社区给跳舞的老人发耳机，目的是什么？
+opt: 减少音乐的声音/让老人跳得更好/让音乐更好听/方便老人打电话
+ans: A
+tr: Di banyak kota Tiongkok, lansia berolahraga pagi di taman: taiji, tari alun-alun, jalan sambil mengobrol — sekaligus cara bertemu teman. Sebagian anak muda mengeluh musik tari terlalu keras, sehingga beberapa kota mengatur waktu dan volumenya. Beberapa komunitas memberi penari earphone khusus sehingga tetangga hampir tak mendengar musik, atau mengatur jam dan menyediakan lapangan jauh dari gedung. | In many Chinese cities older people exercise in parks every morning — tai chi, square dancing, walking and chatting — which is also how they meet friends. Some young people complain the dance music is too loud, so some cities now limit its hours and volume. Some communities give dancers earphones so neighbours hear almost nothing, or set hours and mark out spaces far from the flats.
 
 ## rq c3
-text: 一家公司做过一个调查，问员工最希望公司提供什么福利。出乎意料的是，排在第一位的不是更高的工资，而是“灵活的工作时间”。很多员工表示，如果能自己安排上下班时间，他们可以更好地照顾家庭，工作效率也会更高。调查结果出来以后，公司决定先在两个部门试行弹性工作制。
-allow: 福利/出乎意料/灵活/试行/弹性/工作制
-ask: ★员工最希望公司提供什么？
-opt: 更高的工资/灵活的工作时间/更多假期/免费午餐
-ans: B
-ask: ★员工为什么希望自己安排上下班时间？
-opt: 可以睡懒觉/可以更好地照顾家庭/可以少工作/可以出去玩儿
-ans: B
-ask: ★调查以后，公司决定：
-opt: 给所有人涨工资/先在两个部门试行/取消调查/增加假期
-ans: B
-tr: Survei sebuah perusahaan: tunjangan yang paling diinginkan karyawan ternyata bukan gaji lebih tinggi, melainkan jam kerja fleksibel, agar bisa mengurus keluarga dan bekerja lebih efisien. Perusahaan lalu mencobanya dulu di dua departemen. | A company survey found staff most wanted not higher pay but flexible hours, to look after their families and work more efficiently. The company is trialling flexitime in two departments.
+text: 近几年，很多城市出现了一种新的商店——付费自习室。它和图书馆有点儿像，但是要按小时付费，一般每小时十几块钱。来这里的人大多是准备考试的大学生和上班族。有人觉得奇怪：图书馆不要钱，为什么还要花钱来自习室？一位正在准备考研的女孩说，图书馆的座位常常不够，早上七点就要去排队；而自习室可以提前在手机上预约座位，而且开到晚上十二点，下班以后也能来学习。另外，这里的环境特别安静，每个座位都有台灯，大家都在认真学习，自己也不好意思偷懒。不过，也有人认为，自习室的价格越来越高，一个月下来要花上千块，并不适合所有人。
+allow: 付费/自习室/按小时/考研/预约/台灯/偷懒/上千/上班族
+ask: ★来付费自习室的大多是什么人？
+opt: 准备考试的人/退休在家的老人/附近的中学生/附近商店的老板
+ans: A
+ask: ★那个女孩为什么选择自习室？
+opt: 能预约，开得晚/比图书馆便宜/离她家特别近/朋友也在那儿
+ans: A
+ask: ★有些人对付费自习室有什么看法？
+opt: 价格越来越贵/环境不够安静/座位常常不够/开门时间太短
+ans: A
+tr: Kini ada “ruang belajar berbayar” per jam, kebanyakan dipakai mahasiswa dan karyawan yang bersiap ujian. Seorang gadis memilihnya karena kursi perpustakaan sering habis, sedangkan ruang ini bisa dipesan lewat ponsel dan buka sampai tengah malam, tenang, dan membuatnya malu bermalas-malasan. Tapi ada yang menilai harganya makin mahal, bisa ribuan yuan sebulan. | Paid study rooms charged by the hour have spread, used mostly by students and workers preparing exams. One young woman prefers one because library seats run out, while here she books by phone, it opens till midnight and the quiet keeps her from slacking. Some find the prices rising — over a thousand yuan a month.
 
 ## rq c4
-text: 小林是一名快递员，每天要送一百多个包裹。他说，这份工作最辛苦的是天气不好的时候，夏天很热，冬天很冷，下雨天路还很滑。但是让他感到温暖的是，很多顾客会对他说一声“谢谢”，有的还会给他一瓶水。小林说，这些小小的关心让他觉得自己的工作很有意义。
-allow: 小林/快递员/包裹/滑
+text: 小林是一名快递员，每天要送一百多个包裹。他说，这份工作最辛苦的是天气不好的时候，夏天很热，冬天很冷，下雨天路还很滑。为了按时送到，小林每天早上七点就要到公司分包裹，按照路线把包裹排好顺序。最让他头疼的是有的顾客留的地址不清楚，或者打电话没人接，他只能等一会儿，再去送下一家。小林说，现在很多小区都有了快递柜，顾客不在家也能把包裹放进柜子里，他的工作轻松了不少。但是让他感到温暖的是，很多顾客会对他说一声“谢谢”，有的还会给他一瓶水。小林说，这些小小的关心让他觉得自己的工作很有意义。
+allow: 小林/快递员/包裹/滑/分/路线/顺序/头疼/快递柜/柜子
 ask: ★小林每天要送多少个包裹？
 opt: 五十多个/一百多个/两百多个/三十多个
 ans: B
 ask: ★小林认为工作最辛苦的是什么时候？
-opt: 早上/天气不好的时候/周末/节假日
-ans: B
-ask: ★什么让小林觉得工作很有意义？
-opt: 工资很高/顾客的关心/老板的表扬/假期很多
-ans: B
-tr: Xiao Lin kurir yang mengantar lebih dari seratus paket sehari. Paling berat saat cuaca buruk, tapi ia terharu ketika pelanggan berterima kasih atau memberinya sebotol air; perhatian kecil itu membuat pekerjaannya bermakna. | Xiao Lin, a courier, delivers over a hundred parcels a day. Bad weather is hardest, but customers' thanks and the odd bottle of water make the work feel meaningful.
+opt: 天气差的时候/早上分包裹时/周末的时候/节假日的时候
+ans: A
+ask: ★快递柜给小林带来了什么变化？
+opt: 工作轻松多了/要送的包裹少了/工资比以前高/不用早上七点到
+ans: A
+tr: Xiao Lin kurir yang mengantar lebih dari seratus paket sehari. Paling berat saat cuaca buruk, tapi ia terharu ketika pelanggan berterima kasih atau memberinya sebotol air; perhatian kecil itu membuat pekerjaannya bermakna. Ia tiba pukul tujuh untuk memilah paket; yang paling merepotkan alamat tak jelas atau telepon tak diangkat, dan loker paket di kompleks membuat kerjanya jauh lebih ringan. | Xiao Lin, a courier, delivers over a hundred parcels a day. Bad weather is hardest, but customers' thanks and the odd bottle of water make the work feel meaningful. He arrives at seven to sort parcels; unclear addresses and unanswered calls are the worst, and parcel lockers in estates have made his work much lighter.
 
 ## rq c5
-text: 你有没有发现，在超市里，牛奶、鸡蛋这些每天都要买的东西，常常放在最里面？这是商家故意这样安排的。顾客为了买这些东西，必须经过很多其他商品，这样就可能顺便买一些原来没打算买的东西。所以，去超市以前最好先写一张购物清单，按照清单买，可以避免浪费。
-allow: 商家/故意/商品/顺便/清单/避免
-ask: ★牛奶、鸡蛋常常放在超市的哪儿？
-opt: 门口/最里面/付钱的地方/二楼
-ans: B
-ask: ★商家为什么这样安排？
-opt: 让顾客多买东西/让超市更干净/方便工作人员/保护商品
+text: 现在，点外卖已经成了很多人生活的一部分。可是你有没有想过，每一份外卖会带来多少垃圾？有调查发现，一份普通的外卖平均会产生三到四个塑料盒、一双一次性筷子和一个塑料袋。为了减少浪费，一些外卖平台在点餐页面上增加了“不需要餐具”的选项，选择这个选项的顾客还能得到一点儿积分。刚开始，选的人并不多；后来平台把这个选项放在了最前面，结果选择不要餐具的人一下子多了好几倍。研究人员说，很多时候，人们并不是不愿意保护环境，只是需要有人提醒一下。
+allow: 外卖/一次性/平台/页面/选项/餐具/积分/点餐
+ask: ★一份普通的外卖平均会产生几个塑料盒？
+opt: 三到四个/一到两个/五到六个/七到八个
 ans: A
-ask: ★作者建议去超市以前做什么？
-opt: 吃饱饭/写一张购物清单/问朋友/看广告
-ans: B
-tr: Susu dan telur sering diletakkan di bagian paling dalam supermarket dengan sengaja, agar pembeli melewati banyak barang lain dan membeli yang tak direncanakan. Maka sebelum belanja tulis daftar dan belanjalah sesuai daftar. | Milk and eggs are often at the very back on purpose: you pass many other goods and buy things you didn't plan to. Write a shopping list and stick to it.
+ask: ★平台把这个选项放在最前面以后，结果怎么样？
+opt: 选的人多了很多/选的人还是很少/外卖价格提高了/积分被取消了
+ans: A
+ask: ★研究人员认为人们需要什么？
+opt: 有人提醒一下/得到更多积分/更便宜的外卖/更好用的餐具
+ans: A
+tr: Satu pesanan antar rata-rata menghasilkan 3–4 kotak plastik, sumpit sekali pakai, dan kantong plastik. Platform menambah pilihan “tidak perlu alat makan” dengan poin kecil; awalnya sedikit yang memilih, tetapi setelah pilihan itu diletakkan paling depan jumlahnya naik berlipat-lipat — orang sering hanya perlu diingatkan. | An average takeaway brings 3–4 plastic boxes, disposable chopsticks and a bag. Platforms added a “no cutlery” option with a few points; few chose it until it was put first, when the number jumped several times — people often just need a reminder.
 
 ## es c1
 ask: 请用下面的词语写一篇短文。
-word: 邻居/热情/帮忙/从此/感谢
+word: 搬家/陌生/适应/后来/习惯
 min: 100
-ex: 我刚搬到这个城市的时候，谁也不认识。搬家那天，我一个人提着很多东西上楼，累得满头大汗。住在对门的邻居看见了，马上过来帮忙。她是一位很热情的阿姨，不但帮我把东西搬进房间，还给我送来了一碗热汤。我非常感谢她。从此，我们成了好朋友，周末经常一起做饭、聊天儿。
-allow: 满头大汗/对门
+ex: 去年，我因为工作搬家到了一个陌生的城市。刚开始，我很不适应：听不懂当地人说话，也吃不惯这里的菜，下班以后常常一个人待在家里。后来，同事带我参加了公司的篮球队，每个周末我们一起打球、吃饭，我慢慢认识了很多朋友。现在，我已经习惯了这里的生活，还学会了几句当地话。我觉得，换一个环境虽然不容易，但是也能让人成长。
+allow: 陌生/当地话/篮球队/成长
 tr: Tulislah karangan pendek dengan kata-kata berikut. | Write a short passage using the words below.
 
 ## el c1
@@ -1010,106 +1010,106 @@ tr: Makin banyak orang memilih “hidup lambat”, ada pula yang berpendapat ana
 
 ## dq d1
 say: 男：这次的项目你负责哪一部分？/女：我主要负责市场调查，还要写最后的报告。/问：女的负责什么？
-opt: 设计产品/市场调查和写报告/联系客户/管理财务
-ans: B
+opt: 调查和报告/设计新产品/联系老客户/管公司的钱
+ans: A
 allow: 财务
 tr: Bagian mana proyek ini yang kamu tangani? — Terutama riset pasar, juga menulis laporan akhir. | Which part of the project are you responsible for? — Mainly the market research, plus the final report.
 
 ## dq d2
 say: 女：你这件衬衫真好看，在哪儿买的？/男：是我太太送的生日礼物，我也不知道在哪儿买的。/问：衬衫是哪儿来的？
-opt: 自己买的/太太送的/朋友送的/公司发的
-ans: B
+opt: 妻子送的/自己买的/朋友送的/公司发的
+ans: A
 tr: Kemejamu bagus sekali, beli di mana? — Hadiah ulang tahun dari istriku, aku tak tahu belinya di mana. | Lovely shirt — where's it from? — A birthday present from my wife; I don't know where she got it.
 
 ## dq d3
 say: 男：你今天怎么这么早就来公司了？/女：我想趁人少的时候把材料整理完，白天电话太多了。/问：女的为什么早来？
-opt: 起得早/想安静地整理材料/要开会/怕堵车
-ans: B
+opt: 趁安静整理材料/今天起得特别早/早上有个会议/担心路上堵车
+ans: A
 allow: 趁
 tr: Kok pagi sekali datang ke kantor? — Aku ingin merapikan bahan selagi sepi, siang terlalu banyak telepon. | Why so early today? — I want to sort the documents while it's quiet; there are too many calls in the daytime.
 
 ## dq d4
 say: 女：这家医院看病的人太多了，要等两个多小时。/男：那我们在网上预约吧，到时间直接来就行。/问：男的建议怎么做？
-opt: 换一家医院/在网上预约/明天再来/不看病了
-ans: B
+opt: 先在网上挂号/换一家别的医院/改天再来看/今天不看了
+ans: A
 tr: Rumah sakit ini terlalu ramai, harus menunggu dua jam lebih. — Kita daftar daring saja, datang tepat waktunya. | This hospital is so busy — over two hours' wait. — Let's book online and just come at our time. What does the man suggest?
 
 ## dq d5
 say: 男：你们孩子今年上几年级了？/女：三年级了，现在作业越来越多，每天都要写到很晚。/问：女的的孩子怎么样？
-opt: 刚上学/作业越来越多/不喜欢学习/成绩很好
-ans: B
+opt: 学习越来越忙/刚开始上学/不喜欢学习/成绩特别好
+ans: A
 tr: Anakmu tahun ini kelas berapa? — Kelas tiga, PR makin banyak, tiap hari mengerjakan sampai larut. | What year is your child in? — Third year; there's more and more homework and she works late every day.
 
 ## dq d6
 say: 女：你昨天怎么没来参加聚会？/男：我本来想去的，可是临时接到通知要加班。/问：男的为什么没去聚会？
-opt: 不想去/临时要加班/生病了/忘了
-ans: B
+opt: 突然要加班/根本不想去/身体不舒服/把聚会忘了
+ans: A
 tr: Kenapa kemarin tak datang ke pesta? — Sebenarnya mau, tapi mendadak disuruh lembur. | Why didn't you come to the party? — I meant to, but I was told at the last minute to work late.
 
 ## dq d7
 say: 男：这套房子各方面都不错，就是价格太高了。/女：要不我们再看看别的吧，不着急。/问：他们觉得房子怎么样？
-opt: 各方面都不好/不错但是太贵/太小了/离学校太远
-ans: B
+opt: 好是好，就是贵/各方面都不好/面积太小了/离学校太远
+ans: A
 tr: Rumah ini bagus dalam segala hal, hanya terlalu mahal. — Kita lihat yang lain saja, tak usah buru-buru. | This flat is good in every way except the price. — Let's look at others; no rush.
 
 ## dq d8
 say: 女：你在看什么书？这么入迷。/男：一本侦探小说，太精彩了，我想今天晚上就看完。/问：男的在看什么书？
-opt: 历史书/侦探小说/汉语书/杂志
+opt: 历史书/侦探小说/汉语书/一本杂志
 ans: B
 allow: 入迷/侦探
 tr: Baca buku apa? Asyik sekali. — Novel detektif, seru sekali, ingin kuselesaikan malam ini. | What are you reading so intently? — A detective novel; it's so good I want to finish it tonight.
 
 ## dq d9
 say: 男：今天的会议推迟了，你知道吗？/女：知道了，刚才秘书给我发了短信。/问：女的是怎么知道会议推迟的？
-opt: 经理告诉她的/秘书发了短信/看了通知/男的告诉她的
-ans: B
+opt: 秘书发消息/经理告诉她/看到了通知/男的告诉她
+ans: A
 allow: 秘书
 tr: Rapat hari ini ditunda, kamu tahu? — Tahu, tadi sekretaris mengirimiku pesan. | Did you know today's meeting's been postponed? — Yes, the secretary just texted me.
 
 ## dq d10
 say: 女：你的汉语水平提高得真快！/男：多亏了我的语伴，我们每周见两次面，互相练习。/问：男的汉语为什么提高得快？
-opt: 上了很多课/有语伴互相练习/在中国生活/看了很多电视剧
-ans: B
+opt: 跟语伴一起练/上了很多课/在中国生活/看了很多剧
+ans: A
 allow: 多亏/语伴
 tr: Mandarinmu cepat sekali maju! — Berkat teman tukar bahasaku, kami bertemu dua kali seminggu untuk saling berlatih. | Your Chinese has improved so fast! — Thanks to my language partner; we meet twice a week to practise.
 
 ## dq d11
 say: 男：周末去打羽毛球吧？/女：我的胳膊还没好，上次打得太猛，拉伤了。/问：女的为什么不去打羽毛球？
-opt: 没时间/胳膊受伤了/不会打/天气不好
-ans: B
+opt: 胳膊受了伤/最近没时间/不会打羽毛球/天气不太好
+ans: A
 allow: 胳膊/猛/拉伤
 tr: Akhir pekan main bulu tangkis, yuk? — Lenganku belum sembuh, terakhir kali terlalu keras, ototnya tertarik. | Badminton at the weekend? — My arm hasn't healed; I played too hard last time and strained it.
 
 ## dq d12
 say: 女：听说这家公司待遇很好，你为什么不去？/男：待遇是好，但是要去国外工作，我不想离开家人。/问：男的为什么不去那家公司？
-opt: 待遇不好/不想离开家人/工作太累/不感兴趣
-ans: B
+opt: 不想去国外/待遇不太好/工作太累了/对它没兴趣
+ans: A
 allow: 待遇
 tr: Katanya perusahaan itu kesejahteraannya bagus, kenapa tidak masuk? — Memang bagus, tapi harus kerja di luar negeri, aku tak mau jauh dari keluarga. | That company treats staff well — why not join? — It does, but the job's abroad and I don't want to leave my family.
 
 ## dq d13
 say: 男：你家的花养得真好，有什么秘诀吗？/女：没什么秘诀，就是别浇太多水，多晒晒太阳。/问：女的认为养花要注意什么？
-opt: 多浇水/别浇太多水，多晒太阳/放在屋里/每天施肥
-ans: B
+opt: 少浇水多晒太阳/每天多浇点水/一直放在屋里/每天都要施肥
+ans: A
 allow: 秘诀/浇/晒/施肥
 tr: Bungamu subur sekali, apa rahasianya? — Tak ada, jangan terlalu banyak disiram dan banyak dijemur matahari. | Your plants are thriving — any secret? — Not really; don't overwater and give them plenty of sun.
 
 ## dq d14
 say: 女：这么晚了，你怎么还在办公室？/男：明天要见一个重要的客户，我在准备材料。/问：男的为什么还在办公室？
-opt: 等朋友/准备见客户的材料/在开会/在休息
-ans: B
+opt: 为见客户做准备/在等一个朋友/正在开一个会/在办公室休息
+ans: A
 tr: Sudah larut, kok masih di kantor? — Besok bertemu klien penting, aku menyiapkan bahan. | Why are you still in the office so late? — I'm preparing for an important client meeting tomorrow.
 
 ## dq d15
 say: 男：你觉得网上课程和在教室上课比，哪个更好？/女：各有好处吧，网上更方便，但是教室里能和老师直接交流。/问：女的觉得教室上课有什么好处？
-opt: 更方便/能和老师直接交流/更便宜/时间更自由
-ans: B
+opt: 能直接问老师/上课更方便/学费更便宜/时间更自由
+ans: A
 tr: Menurutmu kursus daring atau di kelas yang lebih baik? — Masing-masing ada kelebihannya; daring lebih praktis, di kelas bisa langsung berinteraksi dengan guru. | Online courses or classroom — which is better? — Both have advantages: online is convenient, in class you can talk directly with the teacher.
 
 ## dq d16
 say: 女：你这个月怎么瘦了这么多？/男：最近每天晚上都去健身房，而且不吃夜宵了。/问：男的为什么瘦了？
-opt: 生病了/锻炼而且不吃夜宵/工作太忙/吃得太少
-ans: B
+opt: 运动加上少吃/最近生病了/工作太忙了/三餐吃得少
+ans: A
 allow: 健身房/夜宵/瘦
 tr: Kok bulan ini kurus sekali? — Belakangan tiap malam ke gym dan tak lagi makan larut malam. | How have you lost so much weight this month? — I go to the gym every evening and I've stopped late-night snacks.
 
@@ -1122,14 +1122,14 @@ tr: Cuaca akhir pekan bagaimana? — Ramalan cuaca: Sabtu cerah, Minggu hujan. |
 
 ## dq d18
 say: 女：你们公司的新同事怎么样？/男：工作很认真，就是不太爱说话，跟大家不太熟。/问：男的觉得新同事怎么样？
-opt: 很爱说话/工作认真，不太爱说话/工作不认真/和大家很熟
-ans: B
+opt: 认真但话少/特别爱说话/工作不认真/跟大家很熟
+ans: A
 tr: Bagaimana rekan baru di kantormu? — Kerjanya sungguh-sungguh, hanya pendiam, belum akrab dengan yang lain. | What's the new colleague like? — Hard-working, but quiet and not close to anyone yet.
 
 ## dq d19
 say: 男：这本书你看完了能借我看看吗？/女：可以，不过这是图书馆的，下周五以前要还。/问：关于这本书，可以知道什么？
-opt: 是女的买的/是图书馆的/已经还了/很便宜
-ans: B
+opt: 从图书馆借的/是女的买的/已经还回去了/价格很便宜
+ans: A
 tr: Kalau bukumu selesai dibaca, boleh kupinjam? — Boleh, tapi itu milik perpustakaan, harus dikembalikan sebelum Jumat depan. | Can I borrow the book when you've finished? — Yes, but it's the library's; it's due back next Friday.
 
 ## mq d1
@@ -1139,15 +1139,15 @@ ask: 张先生去过多少个国家？
 opt: 二十多个/三十多个/五十多个/一百多个
 ans: C
 ask: 张先生最喜欢哪里？
-opt: 欧洲/中国的西部/非洲/东南亚
+opt: 欧洲国家/中国西部/非洲国家/东南亚
 ans: B
 allow: 欧洲/非洲/东南亚
 ask: 张先生为什么喜欢那里？
-opt: 东西便宜/风景壮观，文化独特/离家近/朋友在那儿
-ans: B
+opt: 景美，文化特别/东西比较便宜/离他家比较近/有朋友在那儿
+ans: A
 ask: 张先生给年轻人什么建议？
-opt: 多拍照片/多和当地人交流/多买纪念品/去很多国家
-ans: B
+opt: 多跟当地人聊/多拍一些照片/多买些纪念品/多去几个国家
+ans: A
 allow: 纪念品
 tr: Penulis perjalanan Pak Zhang sudah ke lebih dari lima puluh negara tapi paling suka Tiongkok barat karena pemandangannya megah dan tiap tempat punya budaya unik; ia menyarankan anak muda banyak berinteraksi dengan warga setempat, bukan hanya memotret. | Travel writer Mr Zhang has visited over fifty countries but loves western China most for its spectacular scenery and distinct cultures; he urges young travellers to talk to locals, not just take photos.
 
@@ -1155,24 +1155,24 @@ tr: Penulis perjalanan Pak Zhang sudah ke lebih dari lima puluh negara tapi pali
 say: 有个年轻人去山里找一位老人学习种树。老人给了他一棵小树，让他种在院子里，每天浇水。年轻人很认真，每天浇三次水，可是小树却越来越黄。他很着急，去问老人。老人说：“树需要水，但是水太多了，根反而会烂掉。做事也是这样，太着急，反而做不好。”年轻人听了，明白了其中的道理。
 allow: 院子/浇/根/烂/其中/黄
 ask: 年轻人去山里做什么？
-opt: 旅游/学习种树/找工作/看朋友
-ans: B
+opt: 学怎么种树/去山里旅游/去找份工作/去看望朋友
+ans: A
 ask: 年轻人每天浇几次水？
 opt: 一次/两次/三次/四次
 ans: C
 ask: 小树为什么越来越黄？
-opt: 水太少/水太多/太阳太少/天气太冷
-ans: B
+opt: 浇的水太多/浇的水太少/太阳晒得少/天气太冷了
+ans: A
 ask: 这个故事告诉我们什么？
-opt: 种树很难/做事不能太着急/要多浇水/老人很聪明
-ans: B
+opt: 做事别太急/种树非常难/要多浇些水/老人很聪明
+ans: A
 tr: Seorang pemuda belajar menanam pohon dari kakek di gunung. Ia menyiram tiga kali sehari tapi pohonnya menguning; kakek menjelaskan terlalu banyak air membuat akar busuk — begitu pula bekerja terlalu terburu-buru malah gagal. | A young man learning tree-planting watered his sapling three times a day, yet it yellowed. The old man said too much water rots the roots; likewise, rushing things spoils them.
 
 ## mq d3
 say: 男：你好，我上周在你们这儿买的电视，昨天突然没有声音了。/女：真抱歉。您还记得是哪一天买的吗？/男：上周三，我带了发票。/女：好的，在保修期内，我们可以免费维修。不过需要把电视送到维修中心，大概要一个星期。/男：一个星期太长了，能不能直接换一台新的？/女：我请示一下经理，请稍等。
 allow: 发票/保修期/维修/请示/稍等/画面
 ask: 男的的电视出了什么问题？
-opt: 没有画面/没有声音/打不开/颜色不对
+opt: 没有画面/没有声音/打不开了/颜色不对
 ans: B
 ask: 男的是什么时候买的电视？
 opt: 上周一/上周三/上周五/昨天
@@ -1181,24 +1181,24 @@ ask: 修电视大概需要多长时间？
 opt: 一天/三天/一个星期/一个月
 ans: C
 ask: 男的希望怎么解决？
-opt: 退钱/换一台新的/自己修/等一个星期
-ans: B
+opt: 直接换新的/把钱退给他/自己修一修/等一个星期
+ans: A
 tr: Pembeli mengeluh TV yang dibelinya Rabu lalu mendadak tak bersuara. Masih dalam garansi, bisa diperbaiki gratis di pusat servis sekitar seminggu; ia ingin langsung ditukar baru, petugas menanyakan ke manajer. | A customer's new TV, bought last Wednesday, has lost its sound. It's under warranty and can be repaired free in about a week, but he'd like a replacement; the assistant checks with the manager.
 
 ## mq d4
 say: 很多人都有这样的经验：学了很多单词，可是过一段时间就忘了。研究发现，人的记忆在学完以后的第一天忘得最快。所以，最好的方法是在学完的当天晚上复习一次，第二天再复习一次，一个星期以后再复习一次。另外，把新单词放在句子里记，比单独记要容易得多。
 allow: 记忆/当天/单独
 ask: 根据研究，人在什么时候忘得最快？
-opt: 学完后的第一天/一个星期后/一个月后/一年后
+opt: 刚学完那天/一个星期后/一个月以后/一年多以后
 ans: A
 ask: 说话人建议第一次复习在什么时候？
-opt: 学完的当天晚上/第二天早上/一个星期以后/考试以前
+opt: 学完那天晚上/第二天早上/一个星期以后/快考试的时候
 ans: A
 ask: 怎样记单词更容易？
-opt: 单独记/放在句子里记/每天写一百遍/只听不写
-ans: B
+opt: 在句子里记/一个一个记/每天写很多遍/只听不写字
+ans: A
 ask: 这段话主要谈的是什么？
-opt: 怎样记住单词/为什么会忘记/怎样考试/怎样写句子
+opt: 记单词的方法/人为什么会忘/怎样考好试/怎样写句子
 ans: A
 tr: Banyak orang lupa kata yang dipelajari. Ingatan paling cepat hilang di hari pertama; ulangi malam itu juga, besoknya, lalu seminggu kemudian. Menghafal kata dalam kalimat jauh lebih mudah daripada sendirian. | We forget new words fastest on the first day, so review that evening, the next day and a week later. Learning words in sentences is much easier than on their own.
 
@@ -1268,77 +1268,77 @@ opt: A=所以，在选择工作的时候，不要只看工资的高低。/B=工�
 tr: Gaji hal pertama yang dipertimbangkan banyak orang saat memilih pekerjaan, tapi survei menemukan gaji tinggi tidak selalu memuaskan; banyak yang bergaji tinggi justru merasa tertekan dan tak bermakna. Maka jangan hanya melihat gaji; pertimbangkan kecocokan dan kesempatan belajar. | Pay is most people's first consideration, but surveys show high pay doesn't guarantee satisfaction — many well-paid people feel pressured and unfulfilled. So look beyond salary: is the job right for you, and can you learn?
 
 ## rq d1
-text: 中国有句俗语：“早睡早起身体好。”现代科学也证明了这一点。研究发现，晚上十一点到凌晨三点是人体休息和恢复的重要时间。如果经常熬夜，不仅白天没有精神，还会影响免疫力，容易生病。所以，专家建议最好在晚上十一点以前睡觉，每天保证七到八个小时的睡眠。
-allow: 俗语/凌晨/人体/恢复/熬夜/免疫力
+text: 中国有句俗语：“早睡早起身体好。”现代科学也证明了这一点。研究发现，晚上十一点到凌晨三点是人体休息和恢复的重要时间。如果经常熬夜，不仅白天没有精神，还会影响免疫力，容易生病。所以，专家建议最好在晚上十一点以前睡觉，每天保证七到八个小时的睡眠。有人觉得，晚上睡得晚，第二天多睡一会儿就补回来了。但是研究发现，即使睡的时间一样长，经常晚睡晚起的人，白天的注意力和记忆力也比早睡早起的人差一些。另外，睡前喝咖啡、看手机都会让人更难睡着。如果晚上实在睡不着，可以试着听听轻音乐，或者洗个热水澡。
+allow: 俗语/凌晨/人体/恢复/熬夜/免疫力/补/即使/注意力/记忆力/泡脚/睡着
 ask: ★根据研究，人体休息和恢复的重要时间是：
-opt: 晚上九点到十一点/晚上十一点到凌晨三点/凌晨三点到六点/中午
+opt: 晚上九点到十一点/晚上十一点到凌晨三点/凌晨三点到六点/中午十二点到两点
 ans: B
 ask: ★经常熬夜会怎么样？
-opt: 更有精神/影响免疫力，容易生病/学习更好/变得更聪明
-ans: B
-ask: ★专家建议每天睡多长时间？
-opt: 五到六个小时/七到八个小时/九到十个小时/越多越好
-ans: B
-tr: Pepatah “tidur awal bangun pagi, badan sehat” dibuktikan sains: jam sebelas malam sampai tiga pagi penting untuk pemulihan; sering begadang membuat lesu dan menurunkan imunitas. Tidurlah sebelum jam sebelas, tujuh sampai delapan jam. | “Early to bed, early to rise” has science behind it: 11 p.m. to 3 a.m. matters most for recovery; late nights sap energy and weaken immunity. Sleep before eleven, seven to eight hours.
+opt: 更容易生病/更有精神了/学习更好了/变得更聪明
+ans: A
+ask: ★晚睡晚起的人，即使睡得一样长，白天会怎么样？
+opt: 精神不太集中/身体更加健康/更容易早起/记忆力更好
+ans: A
+tr: Pepatah “tidur awal bangun pagi, badan sehat” dibuktikan sains: jam sebelas malam sampai tiga pagi penting untuk pemulihan; sering begadang membuat lesu dan menurunkan imunitas. Tidurlah sebelum jam sebelas, tujuh sampai delapan jam. Tidur larut lalu bangun siang tak menggantinya: meski lama tidurnya sama, konsentrasi dan ingatan lebih buruk; kopi dan ponsel sebelum tidur mempersulit tidur. | “Early to bed, early to rise” has science behind it: 11 p.m. to 3 a.m. matters most for recovery; late nights sap energy and weaken immunity. Sleep before eleven, seven to eight hours. Sleeping late and rising late doesn't make up for it: even with equal sleep, attention and memory suffer; coffee and phones before bed make sleep harder.
 
 ## rq d2
-text: 以前，人们出门一定要带钱包。现在，越来越多的人出门只带一部手机。坐车、买东西、吃饭，甚至在路边买水果，都可以用手机付钱。这给人们的生活带来了很大的方便。不过，手机支付也有风险，如果手机丢了，或者个人信息被别人知道，就可能造成损失。所以，使用手机支付的时候，一定要注意保护好自己的密码。
-allow: 支付/风险/个人信息/损失/密码
+text: 以前，人们出门一定要带钱包。现在，越来越多的人出门只带一部手机。坐车、买东西、吃饭，甚至在路边买水果，都可以用手机付钱。这给人们的生活带来了很大的方便。很多年轻人已经很少去银行了，转账、交水电费都在手机上完成；街头的小商贩也贴出了付款二维码，连找零钱都不需要了。但是，一些老年人还不太会用手机，在只能用手机付钱的地方，他们常常遇到麻烦。所以，有关部门要求商家在使用手机支付的同时，也必须接受现金。不过，手机支付也有风险，如果手机丢了，或者个人信息被别人知道，就可能造成损失。所以，使用手机支付的时候，一定要注意保护好自己的密码。
+allow: 支付/风险/个人信息/损失/密码/转账/水电费/商贩/二维码/零钱/有关部门/付款/街头
 ask: ★现在很多人出门只带什么？
 opt: 钱包/手机/银行卡/身份证
 ans: B
 ask: ★手机支付有什么风险？
-opt: 太慢了/手机丢了或者信息被泄露会造成损失/不能买水果/太贵了
-ans: B
+opt: 可能会丢钱/付钱太慢了/不能买水果/价格太贵了
+ans: A
 allow: 泄露
-ask: ★作者提醒大家注意什么？
-opt: 多带现金/保护好自己的密码/少买东西/不用手机
-ans: B
+ask: ★有关部门要求商家怎么做？
+opt: 也要收现金/只能用手机/不给顾客找钱/关掉二维码
+ans: A
 allow: 现金
-tr: Dulu orang wajib membawa dompet; kini cukup ponsel untuk naik kendaraan, belanja, makan, bahkan membeli buah di pinggir jalan. Sangat praktis, tapi ada risiko bila ponsel hilang atau data bocor; jagalah kata sandi. | People used to need a wallet; now a phone pays for transport, shopping, meals, even roadside fruit. Convenient — but losing your phone or having data leaked can cost you, so guard your password.
+tr: Dulu orang wajib membawa dompet; kini cukup ponsel untuk naik kendaraan, belanja, makan, bahkan membeli buah di pinggir jalan. Sangat praktis, tapi ada risiko bila ponsel hilang atau data bocor; jagalah kata sandi. Anak muda jarang ke bank dan pedagang kaki lima memasang kode QR, tetapi lansia kesulitan; karena itu pemerintah mewajibkan pedagang tetap menerima uang tunai. | People used to need a wallet; now a phone pays for transport, shopping, meals, even roadside fruit. Convenient — but losing your phone or having data leaked can cost you, so guard your password. Young people rarely visit banks and street sellers show QR codes, but older people struggle, so the authorities require sellers to accept cash too.
 
 ## rq d3
-text: 有一位著名的画家，年轻的时候家里很穷，买不起画纸。他就在沙子上练习画画儿，画完了用水擦掉，再画。就这样坚持了好几年，他的画技越来越好。后来，他成为了很有名的画家。有人问他成功的秘诀，他说：“条件不好不要紧，最重要的是不放弃。”
-allow: 著名/沙子/擦/画技/秘诀/不要紧
+text: 有一位著名的画家，年轻的时候家里很穷，买不起画纸。他就在沙子上练习画画儿，画完了用水擦掉，再画。就这样坚持了好几年，他的画技越来越好。后来，他成为了很有名的画家。有人问他成功的秘诀，他说：“条件不好不要紧，最重要的是不放弃。”成名以后，这位画家常常去农村的学校，给那里的孩子们送去画纸和颜料。他还在家乡开了一个免费的画画儿班，每个周末亲自去上课。有学生问他为什么这样做，他说：“我小时候没有纸，所以我知道一张纸对一个爱画画儿的孩子有多重要。”
+allow: 著名/沙子/擦/画技/秘诀/不要紧/成名/颜料/亲自
 ask: ★画家年轻的时候为什么在沙子上画画儿？
-opt: 喜欢沙子/买不起画纸/老师要求/觉得好玩儿
-ans: B
-ask: ★画家怎样练习？
-opt: 画完用水擦掉再画/每天画一百张/去学校学/看别人的画
+opt: 家里没钱买纸/特别喜欢沙子/老师让他这样/觉得这样好玩
+ans: A
+ask: ★成名以后，画家为农村的孩子做了什么？
+opt: 给他们送画纸/送他们去城里/给他们买沙子/把画卖给他们
 ans: A
 ask: ★画家认为最重要的是什么？
-opt: 条件好/不放弃/有好老师/有钱
-ans: B
-tr: Seorang pelukis terkenal waktu muda terlalu miskin untuk membeli kertas, maka ia melukis di pasir, menghapusnya dengan air dan melukis lagi, bertahun-tahun. Rahasianya: kondisi buruk tak apa, yang penting jangan menyerah. | A famous painter, too poor for paper as a young man, drew in sand, wiped it with water and drew again for years. His secret: poor conditions don't matter; never giving up does.
+opt: 一直坚持下去/条件一定要好/找到好老师/要有很多钱
+ans: A
+tr: Seorang pelukis terkenal waktu muda terlalu miskin untuk membeli kertas, maka ia melukis di pasir, menghapusnya dengan air dan melukis lagi, bertahun-tahun. Rahasianya: kondisi buruk tak apa, yang penting jangan menyerah. Setelah terkenal ia mengirim kertas dan cat ke sekolah desa dan membuka kelas melukis gratis di kampungnya, karena tahu betapa berartinya selembar kertas. | A famous painter, too poor for paper as a young man, drew in sand, wiped it with water and drew again for years. His secret: poor conditions don't matter; never giving up does. Once famous he sent paper and paints to village schools and opened a free painting class at home, knowing what a sheet of paper means to such a child.
 
 ## rq d4
-text: 越来越多的城市开始建设“十五分钟生活圈”，就是让居民走路十五分钟以内，就能找到超市、医院、学校、公园等日常生活需要的地方。这样，人们不需要开车出门，既节约了时间，又减少了污染。有调查显示，住在这样的社区里的人，幸福感明显更高。
-allow: 建设/生活圈/居民/日常/社区/幸福感
+text: 越来越多的城市开始建设“十五分钟生活圈”，就是让居民走路十五分钟以内，就能找到超市、医院、学校、公园等日常生活需要的地方。以前，很多城市的规划是住宅区在一边，学校、医院和商场在另一边，人们去哪儿都要开车或者坐车。现在，一些新建的社区在楼下开了菜市场、小诊所和图书室，老人看病、孩子上学都很方便。不过，在一些老城区，房子多，地方少，建设生活圈就比较困难，需要把一些旧厂房改成社区服务中心。这样，人们不需要开车出门，既节约了时间，又减少了污染。有调查显示，住在这样的社区里的人，幸福感明显更高。
+allow: 建设/生活圈/居民/日常/社区/幸福感/规划/住宅区/菜市场/诊所/图书室/厂房/老城区/服务中心
 ask: ★“十五分钟生活圈”是什么意思？
-opt: 开车十五分钟上班/走路十五分钟能找到生活需要的地方/每天锻炼十五分钟/十五分钟吃完饭
-ans: B
+opt: 附近生活很方便/开车十五分钟上班/每天锻炼一刻钟/十五分钟吃完饭
+ans: A
 ask: ★“十五分钟生活圈”有什么好处？
-opt: 房子便宜/节约时间，减少污染/工资更高/人更多
-ans: B
-ask: ★调查显示住在这种社区的人：
-opt: 更忙/幸福感更高/更喜欢开车/更少出门
-ans: B
-tr: Makin banyak kota membangun “lingkar hidup lima belas menit”: dalam lima belas menit jalan kaki warga bisa menjangkau supermarket, rumah sakit, sekolah, taman. Hemat waktu, kurangi polusi, dan survei menunjukkan warganya lebih bahagia. | Cities are building “15-minute neighbourhoods” where shops, clinics, schools and parks are all within a 15-minute walk — saving time, cutting pollution and, surveys show, making residents happier.
+opt: 省时间又环保/房子价格便宜/大家工资更高/住的人越来越多
+ans: A
+ask: ★在老城区建设生活圈为什么比较困难？
+opt: 房子多，地方少/老人们不同意/那里没人住了/交通特别方便
+ans: A
+tr: Makin banyak kota membangun “lingkar hidup lima belas menit”: dalam lima belas menit jalan kaki warga bisa menjangkau supermarket, rumah sakit, sekolah, taman. Hemat waktu, kurangi polusi, dan survei menunjukkan warganya lebih bahagia. Dulu permukiman terpisah dari sekolah dan rumah sakit; kini kompleks baru punya pasar, klinik, dan ruang baca, tetapi di kota lama lahan sempit sehingga pabrik tua diubah jadi pusat layanan. | Cities are building “15-minute neighbourhoods” where shops, clinics, schools and parks are all within a 15-minute walk — saving time, cutting pollution and, surveys show, making residents happier. Homes used to be far from schools and hospitals; new estates now have markets, clinics and reading rooms, but old districts lack space, so old factories become service centres.
 
 ## rq d5
-text: 很多人在工作中遇到困难时，喜欢一个人解决，不愿意向别人请教。他们担心别人会觉得自己能力不够。其实，向别人请教并不是一件丢脸的事情。别人的经验可以帮你少走很多弯路，节约大量的时间。而且，请教的过程也是和同事交流、建立关系的好机会。
-allow: 请教/丢脸/弯路/大量/建立
+text: 很多人在工作中遇到困难时，喜欢一个人解决，不愿意向别人请教。他们担心别人会觉得自己能力不够。其实，向别人请教并不是一件丢脸的事情。别人的经验可以帮你少走很多弯路，节约大量的时间。而且，请教的过程也是和同事交流、建立关系的好机会。有一项调查发现，在新员工中，经常向同事请教的人，半年以后的工作表现明显比不爱请教的人好。当然，请教也要讲究方法：最好先自己想一想，把问题弄清楚再去问；问之前看看对方是不是正在忙；得到帮助以后，别忘了说一声“谢谢”。
+allow: 请教/丢脸/弯路/大量/建立/讲究/弄清楚
 ask: ★有些人为什么不愿意向别人请教？
-opt: 太忙了/担心别人觉得自己能力不够/同事不友好/不需要帮助
-ans: B
-ask: ★根据这段话，向别人请教可以：
-opt: 让别人看不起自己/少走弯路，节约时间/增加工作量/得到奖金
-ans: B
+opt: 怕显得能力差/自己太忙了/同事不友好/不需要帮忙
+ans: A
+ask: ★调查发现，经常请教同事的新员工怎么样？
+opt: 半年后表现更好/同事不喜欢他们/工作得特别累/很快就离开了
+ans: A
 allow: 看不起/工作量/奖金
-ask: ★作者的观点是：
-opt: 应该自己解决所有问题/向别人请教没什么丢脸的/同事都不可靠/不要和同事交流
-ans: B
-tr: Banyak orang enggan bertanya saat kesulitan karena takut dianggap kurang mampu. Padahal bertanya bukan hal memalukan: pengalaman orang lain menghindarkan jalan memutar dan menghemat waktu, sekaligus mempererat hubungan dengan rekan. | Many people won't ask for help in case they seem incompetent. But asking is nothing to be ashamed of: others' experience saves detours and time, and it builds relationships with colleagues.
+ask: ★根据这段话，请教别人时应该注意什么？
+opt: 先想清楚问题/一定要请吃饭/只问领导一人/马上就去问
+ans: A
+tr: Banyak orang enggan bertanya saat kesulitan karena takut dianggap kurang mampu. Padahal bertanya bukan hal memalukan: pengalaman orang lain menghindarkan jalan memutar dan menghemat waktu, sekaligus mempererat hubungan dengan rekan. Karyawan baru yang sering bertanya tampil jauh lebih baik setelah enam bulan; bertanyalah dengan cara yang benar: pikirkan dulu, lihat apakah orangnya sibuk, dan ucapkan terima kasih. | Many people won't ask for help in case they seem incompetent. But asking is nothing to be ashamed of: others' experience saves detours and time, and it builds relationships with colleagues. New staff who often ask colleagues perform better after six months; ask well: think first, check they're not busy, and say thank you.
 
 ## es d1
 ask: 请用下面的词语写一篇短文。
@@ -1360,42 +1360,42 @@ tr: Ada yang berkata, “Membaca adalah investasi terbaik.” Setujukah kamu? | 
 
 ## dq e1
 say: 女：你怎么把头发染成这个颜色了？/男：公司年会要表演节目，我演一个外国人。/问：男的为什么染头发？
-opt: 喜欢这个颜色/年会要表演节目/女朋友让他染/跟别人打赌
-ans: B
+opt: 为了演节目/喜欢这颜色/女朋友要求/跟人打赌输了
+ans: A
 allow: 染/年会/打赌
 tr: Kenapa rambutmu dicat warna ini? — Untuk pertunjukan acara tahunan kantor, aku memerankan orang asing. | Why have you dyed your hair that colour? — I'm playing a foreigner in a show at the company's annual party.
 
 ## dq e2
 say: 男：你们家附近新开了一家健身房，你去过吗？/女：去过一次，设备挺新的，就是人太多，要排队。/问：女的觉得健身房怎么样？
-opt: 设备很旧/设备新但人太多/价格太贵/离家太远
-ans: B
+opt: 新但要排队/设备太旧了/价格太贵了/离家太远了
+ans: A
 allow: 健身房/设备
 tr: Di dekat rumahmu ada gym baru, sudah ke sana? — Sekali, peralatannya baru, hanya terlalu ramai, harus antre. | Have you tried the new gym near you? — Once; the equipment's new but it's too crowded. What does the woman think?
 
 ## dq e3
 say: 女：这次出国旅游，你最大的收获是什么？/男：认识了很多不同国家的朋友，现在我们还经常联系。/问：男的最大的收获是什么？
-opt: 买了很多东西/认识了很多朋友/学会了外语/看了很多风景
-ans: B
+opt: 交了外国朋友/买了很多东西/学会了外语/看了很多风景
+ans: A
 tr: Apa hasil terbesar perjalanan ke luar negeri ini? — Berkenalan dengan banyak teman dari berbagai negara, sampai sekarang masih sering berhubungan. | What did you gain most from your trip abroad? — Friends from many countries; we're still in touch.
 
 ## dq e4
 say: 男：你今天怎么没开车？/女：车送去保养了，明天才能取回来。/问：女的为什么没开车？
-opt: 车坏了/车送去保养了/不会开车/怕堵车
-ans: B
+opt: 车在保养中/车出了问题/她不会开车/怕路上堵车
+ans: A
 allow: 保养
 tr: Kenapa hari ini tidak menyetir? — Mobil sedang diservis, besok baru bisa diambil. | Why didn't you drive today? — The car's in for a service; I get it back tomorrow.
 
 ## dq e5
 say: 女：你觉得这次的演出怎么样？/男：演员演得都很好，就是剧场的音响效果差了点儿。/问：男的觉得什么不好？
-opt: 演员/音响效果/座位/票价
-ans: B
+opt: 剧场的声音/演员的表演/座位不舒服/票价太高了
+ans: A
 allow: 演出/剧场/音响/座位/票价
 tr: Bagaimana pertunjukannya? — Pemainnya bagus semua, hanya tata suara gedungnya agak kurang. | How was the show? — The actors were great; the theatre's sound wasn't. What was the problem?
 
 ## dq e6
 say: 男：明天的早饭你想吃什么？/女：随便，你做什么我吃什么。/问：女的是什么意思？
-opt: 不想吃早饭/吃什么都可以/想吃面条/想自己做
-ans: B
+opt: 她都愿意吃/不想吃早饭/想吃碗面条/想自己来做
+ans: A
 tr: Besok sarapan mau apa? — Terserah, apa pun yang kamu masak aku makan. | What do you want for breakfast tomorrow? — Anything; I'll eat whatever you make.
 
 ## dq e7
@@ -1406,81 +1406,81 @@ tr: Persiapan ujianmu bagaimana? — Jangan ditanya, yang kuulang tak satu pun k
 
 ## dq e8
 say: 男：这家店的老板人真好，又多送了我两个苹果。/女：是啊，所以我一直在他家买水果。/问：女的为什么一直在这家店买水果？
-opt: 水果最便宜/老板人好/离家最近/水果最新鲜
-ans: B
+opt: 老板对人好/水果最便宜/离家比较近/水果最新鲜
+ans: A
 tr: Pemilik toko ini baik sekali, aku diberi bonus dua apel lagi. — Iya, makanya aku selalu beli buah di sini. | The shopkeeper's so nice — he gave me two extra apples. — That's why I always buy fruit here.
 
 ## dq e9
 say: 女：你是怎么认识你太太的？/男：我们是在一次志愿者活动中认识的，那时候我们都在山区教孩子。/问：男的和太太是在哪儿认识的？
-opt: 大学里/志愿者活动中/公司里/朋友的婚礼上
-ans: B
+opt: 做志愿者时/在大学读书时/在公司上班时/参加婚礼时
+ans: A
 allow: 志愿者/山区/婚礼
 tr: Bagaimana kamu kenal istrimu? — Kami kenal dalam kegiatan relawan, waktu itu sama-sama mengajar anak di pegunungan. | How did you meet your wife? — Volunteering; we were both teaching children in the mountains.
 
 ## dq e10
 say: 男：最近怎么没看见你跑步？/女：天气太冷了，我改在家里跳舞了。/问：女的最近在做什么运动？
-opt: 跑步/在家跳舞/游泳/打球
-ans: B
+opt: 在家里跳舞/在外面跑步/去游泳馆游泳/跟朋友打球
+ans: A
 tr: Belakangan kok tak terlihat lari? — Terlalu dingin, aku ganti menari di rumah. | Haven't seen you running lately. — It's too cold; I dance at home now.
 
 ## dq e11
 say: 女：这个手机的电池怎么用得这么快？/男：你后台开了太多软件，关掉一些就好了。/问：电池为什么用得快？
-opt: 手机太旧/后台开了太多软件/天气太冷/电池坏了
-ans: B
+opt: 开的软件太多/手机太旧了/天气太冷了/电池坏掉了
+ans: A
 allow: 电池/后台/软件
 tr: Kenapa baterai ponsel ini cepat habis? — Terlalu banyak aplikasi berjalan di latar belakang, tutup beberapa saja. | Why does this phone's battery drain so fast? — Too many apps running in the background; close some.
 
 ## dq e12
 say: 男：你的中文名字是谁起的？/女：是我的中文老师起的，意思是“美丽的春天”。/问：女的的中文名字是谁起的？
-opt: 她父母/她的中文老师/她自己/她朋友
-ans: B
+opt: 她的老师/她的父母/她自己起/她的朋友
+ans: A
 tr: Siapa yang memberimu nama Mandarin? — Guru Mandarinku, artinya “musim semi yang indah”. | Who gave you your Chinese name? — My Chinese teacher; it means “beautiful spring”.
 
 ## dq e13
 say: 女：你们公司要新人吗？我表弟刚毕业。/男：正好市场部缺人，你让他把简历发给我吧。/问：男的让女的的表弟做什么？
-opt: 来面试/把简历发给他/去市场部看看/再等一年
-ans: B
+opt: 先发简历/直接来面试/去市场部看/明年再说
+ans: A
 allow: 表弟/简历
 tr: Perusahaanmu mau merekrut? Sepupuku baru lulus. — Kebetulan bagian pemasaran kurang orang, suruh dia kirim CV-nya padaku. | Is your company hiring? My cousin's just graduated. — Marketing needs people; ask him to send me his CV.
 
 ## dq e14
 say: 男：这个周末你有什么安排？/女：我要去参加一个朋友的婚礼，她是我最好的大学同学。/问：女的周末要做什么？
-opt: 去旅游/参加朋友的婚礼/在家休息/加班
-ans: B
+opt: 去参加婚礼/出去旅游玩/在家里休息/去公司加班
+ans: A
 allow: 婚礼
 tr: Akhir pekan ada rencana apa? — Menghadiri pernikahan teman, sahabat kuliahku. | Any weekend plans? — My best friend from university is getting married.
 
 ## dq e15
 say: 女：你最近怎么总是迟到？/男：我搬家了，新家离公司远，还没找到最好的路线。/问：男的为什么总是迟到？
-opt: 起得晚/新家离公司远/车坏了/身体不好
-ans: B
+opt: 搬到了远处/每天起得晚/汽车坏掉了/身体不舒服
+ans: A
 allow: 路线
 tr: Kenapa belakangan selalu terlambat? — Aku pindah, rumah baru jauh dari kantor, belum menemukan rute terbaik. | Why are you always late lately? — I've moved further from work and haven't found the best route yet.
 
 ## dq e16
 say: 男：你点的菜太多了，我们两个人吃不完。/女：没关系，吃不完可以打包带回去。/问：女的是什么意思？
-opt: 再点一些/吃不完可以打包/让男的多吃/不想吃了
-ans: B
+opt: 剩下的带走/再多点一些/让男的多吃/她不想吃了
+ans: A
 allow: 打包
 tr: Kamu pesan terlalu banyak, kita berdua tak akan habis. — Tak apa, sisanya bisa dibungkus. | You've ordered too much for two. — Never mind, we can take the leftovers home.
 
 ## dq e17
 say: 女：这么好的机会，你为什么放弃了？/男：我考虑了很久，觉得还是现在的工作更适合我。/问：男的为什么放弃了机会？
-opt: 工资太低/现在的工作更适合他/家人不同意/太远了
-ans: B
+opt: 现在的更适合/工资太低了/家里人不同意/地方太远了
+ans: A
 tr: Kesempatan sebagus itu, kenapa dilepas? — Lama kupertimbangkan, pekerjaan sekarang lebih cocok untukku. | Why did you turn down such a good chance? — After long thought, my current job suits me better.
 
 ## dq e18
 say: 男：你看过这部电影吗？据说很感人。/女：看过，我哭了好几次。/问：女的觉得电影怎么样？
-opt: 很好笑/很感人/很无聊/很可怕
-ans: B
+opt: 让人很感动/让人很想笑/觉得很无聊/让人很害怕
+ans: A
 allow: 据说/感人/无聊/可怕
 tr: Sudah nonton film ini? Katanya mengharukan. — Sudah, aku menangis beberapa kali. | Have you seen this film? They say it's moving. — Yes, I cried several times.
 
 ## dq e19
 say: 女：我们公司今年的业绩怎么样？/男：比去年增长了百分之二十，大家的年终奖应该会多一点儿。/问：关于公司，可以知道什么？
-opt: 业绩下降了/业绩增长了百分之二十/没有年终奖/员工减少了
-ans: B
+opt: 业绩比去年好/业绩下降了/没有年终奖/员工减少了
+ans: A
 allow: 业绩/增长/年终奖/下降
 tr: Bagaimana kinerja perusahaan tahun ini? — Naik dua puluh persen dari tahun lalu, bonus akhir tahun semua mestinya lebih besar. | How has the company done this year? — Up 20% on last year, so year-end bonuses should be a bit bigger.
 
@@ -1488,11 +1488,11 @@ tr: Bagaimana kinerja perusahaan tahun ini? — Naik dua puluh persen dari tahun
 say: 女：欢迎李医生来到我们的节目。最近很多人关心孩子的视力问题，您怎么看？/男：现在近视的孩子越来越多，而且年龄越来越小。主要原因是孩子们看手机、电脑的时间太长，户外活动太少。/女：家长应该怎么做呢？/男：首先要控制孩子使用电子产品的时间，每次不要超过二十分钟。其次，每天至少保证两个小时的户外活动。阳光对保护视力很有帮助。
 allow: 视力/近视/户外/控制/电子产品/首先/其次/阳光/年龄
 ask: 现在孩子的视力有什么问题？
-opt: 近视的孩子越来越多/视力越来越好/没有问题/只有老人近视
+opt: 更多孩子近视/视力越来越好/没有什么问题/只有老人近视
 ans: A
 ask: 孩子近视的主要原因是什么？
-opt: 看书太多/看电子产品时间长，户外活动少/吃得不好/睡得太晚
-ans: B
+opt: 看屏幕多，出门少/看书的时间太多/饮食不太健康/每天睡得太晚
+ans: A
 ask: 李医生建议每次使用电子产品不超过多长时间？
 opt: 十分钟/二十分钟/半个小时/一个小时
 ans: B
@@ -1508,15 +1508,15 @@ ask: 这个人教鸟说什么？
 opt: 谢谢/你好/再见/欢迎
 ans: B
 ask: 一个月以后鸟怎么样？
-opt: 会说很多话/一句话也不说/飞走了/生病了
-ans: B
+opt: 还是不说话/会说很多话/已经飞走了/突然生病了
+ans: A
 ask: 鸟为什么不说话？
-opt: 太笨/主人忘了喂它/太小了/不喜欢主人
-ans: B
+opt: 主人没喂它/这只鸟太笨/鸟年纪太小/不喜欢主人
+ans: A
 allow: 笨
 ask: 这个故事告诉我们什么？
-opt: 鸟很难养/做事要先打好基础/要多说话/不要买鸟
-ans: B
+opt: 基础要先打好/鸟非常难养/要多开口说/养鸟很不容易
+ans: A
 tr: Seseorang tiap hari mengajari burungnya berkata “halo”, sebulan tetap diam. Penjualnya bertanya apakah ia memberinya makan — ternyata ia lupa. Pelajaran: segala hal harus diletakkan dasarnya dulu. | A man taught his talking bird “hello” daily for a month with no result; the seller asked if he'd fed it — he'd forgotten. Lay the foundations first.
 
 ## mq e3
@@ -1547,11 +1547,11 @@ ask: 慢节奏的音乐能让人怎么样？
 opt: 兴奋/放松/难过/生气
 ans: B
 ask: 有些医院用音乐做什么？
-opt: 让病人睡觉/帮助病人减轻痛苦/让医生放松/做广告
-ans: B
+opt: 减少病人痛苦/帮助病人睡觉/让医生们放松/给医院做广告
+ans: A
 ask: 专家提醒长时间戴耳机要注意什么？
-opt: 不要听慢歌/音量不要太大/每天换耳机/只在家里听
-ans: B
+opt: 声音别开太大/不要听慢的歌/每天换副耳机/只能在家里听
+ans: A
 tr: Musik memengaruhi emosi: tempo cepat membuat bersemangat, cocok saat olahraga; tempo lambat menenangkan, cocok sebelum tidur; beberapa rumah sakit memakainya untuk mengurangi rasa sakit pasien. Jika lama memakai earphone, jangan terlalu keras agar pendengaran tak rusak. | Music affects mood: fast music energises you for exercise, slow music relaxes you before sleep, and some hospitals use it to ease pain. With headphones for long periods, keep the volume down to protect your hearing.
 
 ## cz e1
@@ -1621,77 +1621,77 @@ allow: 节奏/焦虑/心理健康/心理咨询师/咨询/设
 tr: Ritme kerja cepat dan tekanan tinggi membuat banyak orang cemas; bila tak ditangani mengganggu kerja dan kesehatan. Maka makin banyak perusahaan memperhatikan kesehatan mental karyawan: ada yang menyediakan konselor gratis, ada yang membuat ruang istirahat. | Fast-paced, stressful work leaves many people anxious, which harms work and health if ignored. So more companies care for staff mental health — free counsellors, or rest rooms in the office.
 
 ## rq e1
-text: 现在有很多年轻人选择“断舍离”的生活方式，就是把家里不需要的东西清理掉，只留下真正有用的。他们认为，东西越少，生活越轻松，也更容易找到自己需要的东西。不过，也有人担心，扔掉的东西以后可能还会用到。其实，“断舍离”的关键不是扔东西，而是在买东西之前想清楚，自己是不是真的需要。
-allow: 断舍离/清理/关键
+text: 现在有很多年轻人选择“断舍离”的生活方式，就是把家里不需要的东西清理掉，只留下真正有用的。他们认为，东西越少，生活越轻松，也更容易找到自己需要的东西。有一位年轻妈妈说，她以前每次逛街都会买很多衣服，结果衣柜里放得满满的，每天早上却不知道穿什么。开始“断舍离”以后，她把不穿的衣服捐给了需要的人，只留下三十件左右常穿的。现在她每天早上五分钟就能选好衣服，也很少乱花钱了。不过，也有人担心，扔掉的东西以后可能还会用到。其实，“断舍离”的关键不是扔东西，而是在买东西之前想清楚，自己是不是真的需要。
+allow: 断舍离/清理/关键/逛街/衣柜/捐/乱花钱
 ask: ★“断舍离”是什么意思？
-opt: 买很多东西/把不需要的东西清理掉/搬家/打扫房间
-ans: B
-ask: ★选择“断舍离”的人认为：
-opt: 东西越多越好/东西越少生活越轻松/应该多买东西/东西都有用
-ans: B
+opt: 只留有用的东西/买更多的东西/搬到新家去住/把房间打扫干净
+ans: A
+ask: ★那位妈妈把不穿的衣服怎么处理了？
+opt: 捐给别人了/全部扔掉了/拿到网上卖/放在衣柜里
+ans: A
 ask: ★根据这段话，“断舍离”的关键是：
-opt: 扔东西/买东西之前想清楚是不是真的需要/少买衣服/住小房子
-ans: B
-tr: Banyak anak muda memilih gaya hidup “danshari”: membuang barang yang tak perlu dan menyisakan yang benar-benar berguna. Makin sedikit barang makin ringan hidup. Ada yang khawatir barang yang dibuang nanti dibutuhkan; padahal kuncinya berpikir dulu sebelum membeli. | Many young people adopt “danshari”: clearing out what they don't need. Fewer things, lighter life. Some fear they'll need what they threw away — but the key is thinking before you buy.
+opt: 买前先想一想/扔掉很多东西/少买几件衣服/搬进小房子
+ans: A
+tr: Banyak anak muda memilih gaya hidup “danshari”: membuang barang yang tak perlu dan menyisakan yang benar-benar berguna. Makin sedikit barang makin ringan hidup. Ada yang khawatir barang yang dibuang nanti dibutuhkan; padahal kuncinya berpikir dulu sebelum membeli. Seorang ibu muda dulu selalu memborong baju tetapi bingung tiap pagi; kini ia menyumbangkan yang tak dipakai, menyimpan sekitar 30 potong, dan jarang boros. | Many young people adopt “danshari”: clearing out what they don't need. Fewer things, lighter life. Some fear they'll need what they threw away — but the key is thinking before you buy. A young mother used to buy piles of clothes yet never knew what to wear; she gave away what she didn't wear, kept about 30 pieces, and now rarely overspends.
 
 ## rq e2
-text: 小李是一名大学生，暑假的时候，她去一家咖啡店打工。刚开始，她连最简单的咖啡都做不好，经常被店长批评。但是她没有放弃，每天下班以后都留下来练习。一个月以后，她已经能做十几种咖啡了。小李说，这次打工的经历让她明白了，任何工作都不简单，要想做好，必须认真学习。
-allow: 打工/店长/任何
+text: 小李是一名大学生，暑假的时候，她去一家咖啡店打工。刚开始，她连最简单的咖啡都做不好，经常被店长批评。但是她没有放弃，每天下班以后都留下来练习。一个月以后，她已经能做十几种咖啡了。店长后来告诉小李，她当初批评小李，是因为小李做咖啡时总是看手机，没有专心。小李改掉了这个习惯以后，进步特别快。暑假结束的时候，店长还专门给她写了一封推荐信，说她是店里最认真的员工之一。小李说，这次打工的经历让她明白了，任何工作都不简单，要想做好，必须认真学习。
+allow: 打工/店长/任何/当初/专心/推荐信/员工
 ask: ★小李暑假做什么？
-opt: 去旅游/在咖啡店打工/在家学习/去上课
-ans: B
-ask: ★刚开始的时候小李怎么样？
-opt: 做得很好/连简单的咖啡都做不好/不想工作/经常迟到
-ans: B
+opt: 去咖啡店工作/跟朋友旅游/在家里学习/去学校上课
+ans: A
+ask: ★店长当初为什么批评小李？
+opt: 做咖啡不专心/经常上班迟到/咖啡做得太慢/对顾客不礼貌
+ans: A
 ask: ★小李从这次经历中明白了什么？
-opt: 咖啡很好喝/任何工作都不简单，要认真学/打工很累/不要做咖啡
-ans: B
-tr: Xiao Li, mahasiswi, kerja paruh waktu di kedai kopi saat liburan. Awalnya kopi paling sederhana pun gagal dan sering ditegur, tapi ia berlatih tiap pulang kerja; sebulan kemudian bisa belasan jenis. Ia sadar tak ada pekerjaan yang sederhana. | Xiao Li, a student, worked in a café over the summer. At first she couldn't make the simplest coffee and was often told off, but she practised after every shift; a month later she could make over a dozen kinds. No job is simple, she learned.
+opt: 做什么都要认真/咖啡非常好喝/打工非常辛苦/以后不再做咖啡
+ans: A
+tr: Xiao Li, mahasiswi, kerja paruh waktu di kedai kopi saat liburan. Awalnya kopi paling sederhana pun gagal dan sering ditegur, tapi ia berlatih tiap pulang kerja; sebulan kemudian bisa belasan jenis. Ia sadar tak ada pekerjaan yang sederhana. Ternyata ia ditegur karena sambil bekerja terus melihat ponsel; setelah berhenti, kemajuannya pesat dan manajer menuliskan surat rekomendasi untuknya. | Xiao Li, a student, worked in a café over the summer. At first she couldn't make the simplest coffee and was often told off, but she practised after every shift; a month later she could make over a dozen kinds. No job is simple, she learned. She had been scolded for checking her phone while working; once she stopped, she improved fast and the manager wrote her a reference.
 
 ## rq e3
-text: 中国有很多传统节日，每个节日都有自己的习俗。比如，中秋节的时候，一家人会一起吃月饼、看月亮；端午节的时候，人们会吃粽子、看龙舟比赛。这些习俗不仅让节日更有意思，也承载着人们对美好生活的希望。现在，很多年轻人在外地工作，过节的时候也会想办法回家，和家人团聚。
-allow: 传统/习俗/中秋节/月饼/端午节/粽子/龙舟/承载/团聚
+text: 中国有很多传统节日，每个节日都有自己的习俗。比如，中秋节的时候，一家人会一起吃月饼、看月亮；端午节的时候，人们会吃粽子、看龙舟比赛。这些习俗不仅让节日更有意思，也承载着人们对美好生活的希望。现在，很多年轻人在外地工作，过节的时候也会想办法回家，和家人团聚。随着时代的变化，过节的方式也在变。比如，以前中秋节大家常常在家里做月饼，现在大多在商店里买，口味也越来越多，有的甚至做成了水果味的月饼。春节的时候，很多人不再只是在家看电视，而是一家人一起出去旅游。还有人在网上发红包，给远方的亲人送去祝福。
+allow: 传统/习俗/中秋节/月饼/端午节/粽子/龙舟/承载/团聚/时代/口味/红包/远方/亲人/祝福
 ask: ★中秋节的时候人们做什么？
-opt: 吃粽子/吃月饼、看月亮/看龙舟比赛/放鞭炮
-ans: B
+opt: 一起吃月饼/一起吃粽子/看龙舟比赛/一起放鞭炮
+ans: A
 allow: 鞭炮
-ask: ★端午节的时候人们吃什么？
-opt: 月饼/粽子/饺子/汤圆
-ans: B
+ask: ★现在中秋节的月饼和以前相比，有什么不同？
+opt: 大多是买来的/都是自己做的/只有一种口味/不再吃月饼了
+ans: A
 allow: 汤圆
 ask: ★根据这段话，过节的时候很多年轻人会：
-opt: 在外地工作/想办法回家和家人团聚/出去旅游/在家睡觉
-ans: B
-tr: Tiap hari raya tradisional Tiongkok punya adat: saat Festival Pertengahan Musim Gugur keluarga makan kue bulan dan memandang bulan; saat Duanwu makan bakcang dan menonton lomba perahu naga. Adat ini membawa harapan akan hidup yang baik; banyak anak muda yang bekerja jauh berusaha pulang untuk berkumpul. | China's festivals each have customs: mooncakes and moon-gazing at Mid-Autumn, zongzi and dragon-boat races at Duanwu. They carry hopes for a good life, and young people working far away try to get home to their families.
+opt: 回家跟家人过/留在外地工作/在网上买东西/在家里睡觉
+ans: A
+tr: Tiap hari raya tradisional Tiongkok punya adat: saat Festival Pertengahan Musim Gugur keluarga makan kue bulan dan memandang bulan; saat Duanwu makan bakcang dan menonton lomba perahu naga. Adat ini membawa harapan akan hidup yang baik; banyak anak muda yang bekerja jauh berusaha pulang untuk berkumpul. Cara merayakan juga berubah: kue bulan kini kebanyakan dibeli dengan banyak rasa, saat Imlek banyak keluarga bepergian, dan angpau dikirim lewat internet. | China's festivals each have customs: mooncakes and moon-gazing at Mid-Autumn, zongzi and dragon-boat races at Duanwu. They carry hopes for a good life, and young people working far away try to get home to their families. Customs change too: mooncakes are now mostly bought in many flavours, families travel at Spring Festival, and red envelopes go online.
 
 ## rq e4
-text: 很多人在网上购物时，会先看看别人的评价再决定买不买。但是现在，有些商家为了提高销量，会花钱请人写假的好评。这让很多顾客上了当。为了解决这个问题，一些购物网站开始使用新技术，自动识别假评价，并对违规的商家进行处罚。专家也提醒消费者，不要只看好评，也要看看差评，这样才能更全面地了解商品。
-allow: 商家/销量/好评/上当/购物网站/自动/识别/违规/处罚/消费者/差评/全面/商品
+text: 很多人在网上购物时，会先看看别人的评价再决定买不买。但是现在，有些商家为了提高销量，会花钱请人写假的好评。这让很多顾客上了当。有记者调查发现，一条假的好评价格只要几块钱，有的商家一次就买了几千条。一些顾客按照好评买了东西，收到以后才发现质量很差，想退货又很麻烦。目前，相关法律已经规定，花钱请人写假评价是违法的，商家会被罚款。为了解决这个问题，一些购物网站开始使用新技术，自动识别假评价，并对违规的商家进行处罚。专家也提醒消费者，不要只看好评，也要看看差评，这样才能更全面地了解商品。
+allow: 商家/销量/好评/上当/购物网站/自动/识别/违规/处罚/消费者/差评/全面/商品/记者/退货/法律/违法/罚款/相关
 ask: ★有些商家为什么花钱请人写好评？
-opt: 感谢顾客/提高销量/帮助顾客/练习写作
-ans: B
-ask: ★购物网站用新技术做什么？
-opt: 卖更多东西/识别假评价/降低价格/送快递
-ans: B
+opt: 想多卖东西/想感谢顾客/帮顾客选择/练习写文章
+ans: A
+ask: ★根据这段话，花钱请人写假评价会怎么样？
+opt: 商家会被罚钱/东西卖得更贵/顾客更加满意/不会被发现
+ans: A
 ask: ★专家建议消费者怎么做？
-opt: 只看好评/好评、差评都要看/不在网上买东西/只买便宜的
-ans: B
-tr: Banyak pembeli daring melihat ulasan dulu, tapi sebagian penjual membayar orang menulis ulasan palsu sehingga pembeli tertipu. Beberapa situs belanja memakai teknologi baru untuk mendeteksi ulasan palsu dan menghukum pelanggar. Ahli menyarankan melihat ulasan buruk juga agar lebih lengkap. | Many online shoppers read reviews first, but some sellers pay for fake praise. Some sites now use technology to detect fake reviews and punish offenders. Read the bad reviews too for a fuller picture.
+opt: 差评也要看看/只相信好评/不在网上买/只买便宜的
+ans: A
+tr: Banyak pembeli daring melihat ulasan dulu, tapi sebagian penjual membayar orang menulis ulasan palsu sehingga pembeli tertipu. Beberapa situs belanja memakai teknologi baru untuk mendeteksi ulasan palsu dan menghukum pelanggar. Ahli menyarankan melihat ulasan buruk juga agar lebih lengkap. Satu ulasan palsu hanya beberapa yuan dan ada toko membeli ribuan; pembeli tertipu sulit mengembalikan barang, dan kini membayar ulasan palsu melanggar hukum dan didenda. | Many online shoppers read reviews first, but some sellers pay for fake praise. Some sites now use technology to detect fake reviews and punish offenders. Read the bad reviews too for a fuller picture. A fake review costs a few yuan and some shops buy thousands; cheated buyers struggle to return goods, and paying for fake reviews is now illegal and fined.
 
 ## rq e5
-text: 张阿姨今年六十五岁，退休以后报名参加了老年大学的摄影班。刚开始她连相机都不会用，现在她拍的照片已经在比赛中得了好几次奖。她说，学摄影让她发现了生活中很多以前没注意到的美，也认识了很多志同道合的朋友。她觉得退休以后的生活比上班的时候还要忙，还要充实。
-allow: 张阿姨/老年大学/摄影班/摄影/得奖/志同道合/充实/退休
+text: 张阿姨今年六十五岁，退休以后报名参加了老年大学的摄影班。刚开始她连相机都不会用，现在她拍的照片已经在比赛中得了好几次奖。为了拍到好照片，她常常早上五点就出门，去公园拍日出；为了拍候鸟，她和同学们在湖边等了整整一天。她的家人一开始担心她太累，后来看到她身体比以前好了，心情也更开朗了，就开始支持她，儿子还送了她一台新相机。她说，学摄影让她发现了生活中很多以前没注意到的美，也认识了很多志同道合的朋友。她觉得退休以后的生活比上班的时候还要忙，还要充实。
+allow: 张阿姨/老年大学/摄影班/摄影/得奖/志同道合/充实/退休/日出/候鸟/湖边/整整/开朗/支持
 ask: ★张阿姨退休以后学什么？
-opt: 画画儿/摄影/跳舞/唱歌
-ans: B
-ask: ★张阿姨刚开始的时候怎么样？
-opt: 已经很会拍照/连相机都不会用/不想学/经常得奖
-ans: B
+opt: 学拍照片/学画画儿/学跳舞/学唱歌
+ans: A
+ask: ★家人后来为什么开始支持她？
+opt: 看到她更健康了/她得了很多奖/她拍得比别人好/她答应少出门
+ans: A
 ask: ★张阿姨觉得退休以后的生活怎么样？
-opt: 很无聊/比上班的时候还忙、还充实/很孤单/很累
-ans: B
+opt: 忙碌又充实/每天都很无聊/一个人很孤单/身体非常累
+ans: A
 allow: 无聊/孤单
-tr: Bibi Zhang, 65 tahun, setelah pensiun ikut kelas fotografi di universitas lansia. Awalnya kamera pun tak bisa dipakai; kini fotonya beberapa kali menang lomba. Fotografi membuatnya melihat keindahan yang dulu terlewat dan bertemu teman sehati; hidupnya kini lebih sibuk dan berisi daripada saat bekerja. | Auntie Zhang, 65, joined a photography class at a university for seniors. She couldn't use a camera at first; now her photos have won several prizes. She sees beauty she used to miss, has made like-minded friends, and finds retirement busier and fuller than work.
+tr: Bibi Zhang, 65 tahun, setelah pensiun ikut kelas fotografi di universitas lansia. Awalnya kamera pun tak bisa dipakai; kini fotonya beberapa kali menang lomba. Fotografi membuatnya melihat keindahan yang dulu terlewat dan bertemu teman sehati; hidupnya kini lebih sibuk dan berisi daripada saat bekerja. Ia sering keluar pukul lima untuk memotret matahari terbit dan menunggu burung migran seharian; keluarganya yang semula khawatir kini mendukung karena ia lebih sehat dan ceria. | Auntie Zhang, 65, joined a photography class at a university for seniors. She couldn't use a camera at first; now her photos have won several prizes. She sees beauty she used to miss, has made like-minded friends, and finds retirement busier and fuller than work. She often leaves at five to shoot sunrises and waited a whole day for migrating birds; her family, worried at first, now support her as she is healthier and happier.
 
 ## es e1
 ask: 请用下面的词语写一篇短文。
