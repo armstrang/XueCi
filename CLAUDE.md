@@ -381,8 +381,11 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   short = practice (Josh, Dec 2026: HSK 1–3 free while the section has time, HSK 4 3×, HSK 5 2×, HSK 6 1×)).
   **Recordings play as ONE native queue** (`App.sayScript` → `speakScript` → `SpeechEngine.scriptNow`: the first
   line flushes, the rest and the silences are queued, 600 ms between turns, 2.6 s between questions; per line
-  voice + pitch, taken when queued; 男 = `App.otherVoice` (a second offline voice of the same accent) at .96, else
-  the same voice at .9; 女 1.0/1.05). Never chain lines from Dart on done events again: every TTS event carries
+  voice, taken when queued; **pitch is never shifted** (Josh, alpha-69: a shifted voice sounded robotic, both 男 and
+  女); 男 = `App.otherVoice` (`hsk16_ui.tm`: `auto` = a second offline voice of the same locale with quality ≥ the main
+  one, `same` = one voice, or a picked offline voice; Settings › Suara pria di simulasi, `_ManVoiceList`, a pick plays
+  a two-voice line; never an online voice), 女 and 问 the main voice). Matching groups (`paperGroups`): a choice
+  given to another number moves there (`_answer`), one choice per item as in the bank. Never chain lines from Dart on done events again: every TTS event carries
   `sid` (the caller's id) and `_onTtsEv` ends only its own utterance; a late done/stop of an earlier line used to end
   the next one, whose QUEUE_FLUSH then cut the line still speaking (alpha-68: "amburadul"). HSKK prompts use it too.
   `ttsNormalize` reads CA4108/G105, phone numbers and room numbers (房间是805, 楼1205) digit by digit, 1 = 幺.

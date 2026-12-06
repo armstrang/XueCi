@@ -485,6 +485,37 @@ void runs() {
       await shot(t, 'sheet-$name', size: const Size(412, 1400), after: () => open(navKey.currentContext!));
     });
   }
+  testWidgets('sheet settings: the man\'s voice for the simulations', (t) async {
+    await t.runAsync(() => bootApp({...sample(), 'xc_onb': '1'}, lang: 'id'));
+    Native.I.ttsTest = 'ready';
+    Native.callTest = (m, a) async => m == 'ttsVoices'
+        ? '[{"name":"cmn-cn-x-cce-local","locale":"zh-CN","quality":400,"offline":true,"active":true},'
+              '{"name":"cmn-cn-x-ccd-local","locale":"zh-CN","quality":400,"offline":true,"active":false},'
+              '{"name":"cmn-cn-x-ssa-local","locale":"zh-CN","quality":300,"offline":true,"active":false}]'
+        : null;
+    await t.runAsync(app.loadTtsVoices);
+    t.view.physicalSize = const Size(412, 1400) * 2.625;
+    t.view.devicePixelRatio = 2.625;
+    app.deviceCores = 8;
+    await t.pumpWidget(const XueCiApp());
+    await t.pump(const Duration(milliseconds: 600));
+    app.openSettings!(navKey.currentContext!);
+    await t.pump(const Duration(milliseconds: 800));
+    expect(find.text(app.t.ttsManT), findsOneWidget);
+    await t.ensureVisible(find.text(app.t.ttsManT));
+    await t.pump(const Duration(milliseconds: 300));
+    t.widget<SRow>(find.ancestor(of: find.text(app.t.ttsManT), matching: find.byType(SRow)).first).onTap!();
+    for (var i = 0; i < 4; i++) {
+      await t.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
+      await t.pump(const Duration(milliseconds: 200));
+    }
+    expect(find.text(app.t.ttsManSame), findsOneWidget);
+    expect(find.text('ccd'), findsWidgets);
+    await expectLater(find.byType(XueCiApp), matchesGoldenFile('goldens/sheet-settings-voices.png'));
+    Native.callTest = null;
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 8));
+  });
   testWidgets('placement intro', (t) async {
     await t.runAsync(() => bootApp({'xc_onb': '1'}));
     await shot(t, 'placement-intro', before: () => app.go('placement'));

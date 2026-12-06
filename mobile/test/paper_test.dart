@@ -9,7 +9,7 @@ import 'package:xueci/app/native.dart';
 import 'package:xueci/app/paper.dart';
 import 'package:xueci/engine/learn.dart';
 import 'package:xueci/ui/glass.dart';
-import 'package:xueci/ui/paper.dart' show paperSeed;
+import 'package:xueci/ui/paper.dart' show PaperScreen, paperSeed;
 import 'package:xueci/ui/qi.dart' show qiOn;
 import 'package:xueci/ui/shell.dart';
 import 'package:xueci/ui/splash.dart' show splashOn;
@@ -33,6 +33,25 @@ void main() {
     expect([for (final l in [1, 2, 3, 4, 5, 6, 101, 102]) paperPlays(l, short: true)], [
       paperPlaysFree, paperPlaysFree, paperPlaysFree, 3, 2, 1, 2, 1, //
     ]);
+  });
+
+  testWidgets('the man\'s voice: as good as the main one, or the learner\'s pick, never a worse one', (t) async {
+    await t.runAsync(() => bootApp({'hsk16_theme': '"light"', 'xc_onb': '1'}));
+    TtsVoiceInfo v(String n, int q, {bool on = false, bool off = true}) =>
+        TtsVoiceInfo(name: n, locale: 'zh-CN', quality: q, offline: off, active: on);
+    app.ttsVoices = [v('cmn-cn-x-cce-local', 400, on: true), v('cmn-cn-x-ccd-local', 300), v('cmn-cn-x-ccc-network', 400, off: false)];
+    app.ttsVoiceM = 'auto';
+    expect(app.otherVoice, isNull, reason: 'a worse offline voice and an online one are not used');
+    app.ttsVoices = [...app.ttsVoices, v('cmn-cn-x-ssa-local', 400)];
+    expect(app.otherVoice, 'cmn-cn-x-ssa-local');
+    app.ttsVoiceM = 'same';
+    expect(app.otherVoice, isNull);
+    app.ttsVoiceM = 'cmn-cn-x-ccd-local';
+    expect(app.otherVoice, 'cmn-cn-x-ccd-local', reason: 'the learner may pick any offline voice');
+    app.ttsVoiceM = 'cmn-cn-x-ccc-network';
+    expect(app.otherVoice, isNull, reason: 'never an online voice');
+    app.ttsVoiceM = 'auto';
+    app.ttsVoices = const [];
   });
 
   testWidgets('a recording: a late event of another one does not end it', (t) async {
@@ -231,6 +250,17 @@ void main() {
         await t.pump(const Duration(milliseconds: 300));
       }
       await snap('first-answered');
+      if (L == 3) {
+        // a picture answers one number only: given to the next number, it leaves the first (A, C, then A again)
+        await t.tap(find.text('A').last, warnIfMissed: false);
+        await t.pump(const Duration(milliseconds: 300));
+        final r = (t.state(find.byType(PaperScreen)) as dynamic).run as PaperRun;
+        final pg = r.page;
+        final got = [for (var i = 0; i < pg.n; i++) r.ans[pg.key(pg.qi[i])]];
+        expect(got.where((a) => a == 'A').length, 1, reason: '$got');
+        expect(got[0], isNull, reason: '$got');
+        expect(got[1], 'C', reason: '$got');
+      }
       final names = <String>[];
       // walk the paper: next, next … (a section's end asks once more)
       for (var k = 0; k < 90 && app.screen == 'paper'; k++) {

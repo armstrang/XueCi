@@ -341,6 +341,10 @@ class App extends ChangeNotifier {
   String gramBook = 'h3'; // the grammar book shown: h3 HSK 3.0, h2 HSK 2.0, bct, yct (v1.8)
   double ttsRate = 0.9; // preferred Mandarin TTS speed (0.7 / 0.9 / 1.05)
   String? ttsVoice; // preferred Mandarin voice id (null = built-in neural default or system best)
+  /// the man's voice in the simulations' recordings: 'auto' (a second offline voice as good as the main one, if the
+  /// phone has one), 'same' (one voice for both) or a voice name; the woman speaks with the main voice. Pitch is
+  /// never shifted: a shifted voice sounds robotic (Josh, alpha-69)
+  String ttsVoiceM = 'auto';
   bool sfx = true; // crisp offline UI sound cues (jade/wood tones; toggleable in Settings)
   String theme = 'auto';
   String fxPref = 'full'; // Josh: glassy by default; auto and low stay in Settings
@@ -363,6 +367,7 @@ class App extends ChangeNotifier {
     if (study != 'hsk') 'sm': study,
     if ((ttsRate - 0.9).abs() > 0.01) 'tr': ttsRate,
     if (ttsVoice != null && ttsVoice!.isNotEmpty) 'tv': ttsVoice,
+    if (ttsVoiceM != 'auto') 'tm': ttsVoiceM,
     if (!sfx) 'sfx': 0,
     if (hx != 'full') 'hx': hx,
   });
@@ -409,6 +414,8 @@ class App extends ChangeNotifier {
       if (tv is String && tv.isNotEmpty && tv != 'system' && !tv.startsWith('neural:')) {
         ttsVoice = tv;
       }
+      final tm = ui['tm'];
+      if (tm is String && tm.isNotEmpty) ttsVoiceM = tm;
       if (ui['sfx'] == 0) sfx = false;
     }
     final th = store.get('hsk16_theme', null);
@@ -758,18 +765,46 @@ class App extends ChangeNotifier {
     return done.future;
   }
 
-  /// a second Mandarin voice on the phone (offline, same accent, not the one in use) for a recording's other
-  /// speaker; null when the phone has only one, and the speakers then differ by pitch alone
+  /// the voice the man speaks with in a recording, or null = the main voice (one voice for both speakers): the
+  /// learner's pick ([ttsVoiceM]) when the phone still has it offline, else on 'auto' a second offline Mandarin
+  /// voice of the same accent that is at least as good as the main one (a male-sounding name first)
   String? get otherVoice {
+    if (ttsVoiceM == 'same') return null;
     final now = ttsVoices.where((v) => v.active).firstOrNull;
+    final offline = ttsVoices.where((v) => !v.builtin && v.offline);
+    if (ttsVoiceM != 'auto') {
+      return offline.any((v) => v.name == ttsVoiceM) && ttsVoiceM != now?.name ? ttsVoiceM : null;
+    }
     if (now == null) return null;
     final male = RegExp(r'(?<!fe)male|smtm|[-_]m\d', caseSensitive: false);
-    final c = ttsVoices.where((v) => !v.active && !v.builtin && v.offline && v.locale == now.locale).toList()
+    final c = offline.where((v) => !v.active && v.locale == now.locale && v.quality >= now.quality).toList()
       ..sort((a, b) {
         final ma = male.hasMatch(a.name) ? 1 : 0, mb = male.hasMatch(b.name) ? 1 : 0;
         return ma != mb ? mb - ma : b.quality.compareTo(a.quality);
       });
     return c.isEmpty ? null : c.first.name;
+  }
+
+  /// what Settings shows for the man's voice: the pick, or on 'auto' the voice found (or "one voice")
+  String ttsManLabel() {
+    if (ttsVoiceM == 'same') return t.ttsManSame;
+    final v = otherVoice;
+    final name = v == null ? t.ttsManOne : ttsVoiceLabel(v);
+    return ttsVoiceM == 'auto' ? '${t.ttsManAuto} · $name' : name;
+  }
+
+  /// sets the man's voice for the simulations and plays a short dialogue with it
+  void setTtsVoiceM(String v) {
+    ttsVoiceM = v;
+    saveUI();
+    notifyListeners();
+    final m = otherVoice;
+    unawaited(
+      sayScript([
+        const TtsLine('您好，请问您贵姓？', gapMs: 600),
+        TtsLine('我姓王，很高兴认识您。', voice: m),
+      ], id: '_voice_pair'),
+    );
   }
 
   /// Hints upcoming Mandarin card/quiz items to the native speech bridge (currently a no-op for system TTS).

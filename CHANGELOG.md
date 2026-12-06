@@ -15,6 +15,8 @@ Regular changes to main produce alpha test builds. An explicitly authorized fina
 - Listening in the simulations plays cleanly: a page's recording is played as one piece, so lines no longer cut each other off, and the man and the woman speak with two different voices when the phone has them.
 - Flight, train, room and phone numbers are read digit by digit, as a Chinese speaker says them.
 - Fairer questions in every simulation. The choices are alike in kind and length, so the longest one no longer gives the answer away. At HSK 4–6 and BCT (B) the right answer is said in other words, and the wrong ones often come from what you hear or read. HSK 5–6 reading passages are longer, as on the real test. Each gap has exactly one right word, no question repeats between papers, and HSK 1 picture questions show pictures that belong to the question.
+- Simulation recordings now use your phone's Mandarin voice as it is, so they sound as natural as everywhere else in the app. The man speaks with a second voice only when the phone has one just as clear, and Settings lets you pick his voice or use one voice for both.
+- In matching parts, a picture, word or sentence answers only one number: choosing it for another number moves it there.
 - Replays follow the real exam in a full simulation (HSK 1–3 twice, HSK 4–6 once). A short simulation is more forgiving: replay freely at HSK 1–3, three times at HSK 4, twice at HSK 5.
 
 ## v1.15

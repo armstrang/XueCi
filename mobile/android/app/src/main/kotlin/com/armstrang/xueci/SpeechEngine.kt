@@ -109,7 +109,7 @@ class SpeechEngine(
         return arr.toString()
     }
 
-    /** [pitch] 1.0 = the voice as it is; the HSK simulation lowers it for 男 and raises it for 女 */
+    /** [pitch] 1.0 = the voice as it is (the app no longer shifts it: a shifted voice sounds robotic) */
     fun speak(text: String, rate: Float = 0.9f, pitch: Float = 1.0f, sid: String? = null) {
         speakSegments(listOf(text), rate, 0L, pitch, sid)
     }

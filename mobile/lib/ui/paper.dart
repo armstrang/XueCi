@@ -228,6 +228,12 @@ class _PaperState extends State<PaperScreen> {
 
   void _answer(PPage pg, int i, String v) {
     final r = run!;
+    if (paperGroups.contains(pg.u.k)) {
+      // one choice answers one item (as on the paper): a choice given to another number moves here
+      for (var j = 0; j < pg.n; j++) {
+        if (j != i && r.ans[pg.key(pg.qi[j])] == v) r.ans.remove(pg.key(pg.qi[j]));
+      }
+    }
     r.ans[pg.key(pg.qi[i])] = v;
     Hx.tap();
     active = i;
@@ -382,10 +388,8 @@ class _PaperState extends State<PaperScreen> {
   }
 
   // ---------------------------------------------------------------- the recording
-  /// the speakers: 男 takes the phone's second Mandarin voice when there is one (a touch lower), else the same voice
-  /// a little lower; 女 the voice in use (a touch higher when it is the only voice); the narrator's 问 as it is
-  static double pitchOf(String w, {bool twoVoices = false}) =>
-      w == '男' ? (twoVoices ? .96 : .9) : (w == '女' ? (twoVoices ? 1.0 : 1.05) : 1.0);
+  /// the speakers: 男 takes the man's voice ([App.otherVoice]: a second offline voice as good as the main one, or the
+  /// learner's pick), 女 and the narrator's 问 the voice in use; pitch is never shifted (it made both sound robotic)
 
   /// what the open page plays: each item's lines in turn (a group), the dialogue, the text then its questions
   List<({int row, PLine line})> _script(PPage pg) {
@@ -434,7 +438,6 @@ class _PaperState extends State<PaperScreen> {
       for (var i = 0; i < script.length; i++)
         TtsLine(
           script[i].line.z,
-          pitch: pitchOf(script[i].line.w, twoVoices: other != null),
           voice: script[i].line.w == '男' ? other : null,
           gapMs: i == script.length - 1 ? 0 : (script[i + 1].row != script[i].row ? 2600 : 600),
           row: script[i].row,
