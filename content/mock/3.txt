@@ -310,10 +310,10 @@ ans: B
 tr: Sore ini kita nonton film atau belanja? — Tiket filmnya sudah dibeli, nonton dulu saja. Sore ini mereka melakukan apa dulu? | Shall we see a film this afternoon or go shopping? — I've already bought the tickets, let's see the film first. What will they do first this afternoon?
 
 ## dq b6
-say: 男：老师，这个字怎么读？/女：这个字读“hǎo”，第三声。/问：他们在说什么？
+say: 男：老师，这个字怎么读？/女：这个字读第三声，和“好”一样。/问：他们在说什么？
 opt: 一个字/一本书/一个人
 ans: A
-tr: Guru, huruf ini dibaca bagaimana? — Dibaca “hǎo”, nada ketiga. Mereka membicarakan apa? | Teacher, how do you read this character? — It's “hǎo”, third tone. What are they talking about?
+tr: Guru, huruf ini dibaca bagaimana? — Dibaca nada ketiga, sama seperti “好”. Mereka membicarakan apa? | Teacher, how do you read this character? — Third tone, just like “好”. What are they talking about?
 
 ## dq b7
 say: 女：你的汉语说得真好，学了多长时间了？/男：两年多了，我每天都跟中国朋友聊天。/问：男的学汉语多长时间了？

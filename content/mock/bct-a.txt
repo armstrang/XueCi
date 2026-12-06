@@ -30,10 +30,10 @@ ans: B
 tr: Tolong fotokopikan dokumen ini. | Please copy this document for me.
 
 ## pq a3
-say: 我们用现金还是刷卡？
+say: 我没带现金，可以刷卡吗？
 img: A=receipt B=envelope C=credit-card
 ans: C
-tr: Kita bayar tunai atau pakai kartu? | Shall we pay cash or by card?
+tr: Saya tidak bawa uang tunai, boleh bayar pakai kartu? | I have no cash on me — can I pay by card?
 
 ## pq a4
 say: 王经理，有您的电话。
