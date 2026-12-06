@@ -38,32 +38,32 @@ tr: Ini kucingku. | This is my cat.
 
 ## pq2 a1
 say: 你在哪儿工作？
-img: A=hospital B=red-apple C=dog
-ans: A
+img: A=briefcase B=hospital C=man-office-worker
+ans: B
 tr: Kamu bekerja di mana? | Where do you work?
 
 ## pq2 a2
 say: 你想吃什么？
-img: A=airplane B=cooked-rice C=books
+img: A=chopsticks B=cooked-rice C=hot-beverage
 ans: B
 tr: Kamu mau makan apa? | What would you like to eat?
 
 ## pq2 a3
 say: 明天天气怎么样？
-img: A=sun B=chair C=taxi
-ans: A
+img: A=calendar B=mantelpiece-clock C=sun
+ans: C
 tr: Besok cuacanya bagaimana? | What will the weather be like tomorrow?
 
 ## pq2 a4
 say: 你怎么去学校？
-img: A=teacup-without-handle B=cat C=bus
-ans: C
+img: A=backpack B=bus C=school
+ans: B
 tr: Kamu ke sekolah naik apa? | How do you get to school?
 
 ## pq2 a5
 say: 桌子上有什么？
-img: A=books B=man-running C=cloud-with-rain
-ans: A
+img: A=chair B=books C=couch-and-lamp
+ans: B
 tr: Di atas meja ada apa? | What's on the table?
 
 ## pic a1
@@ -199,32 +199,32 @@ tr: Kursi ini cantik. | This chair is pretty.
 
 ## pq2 b1
 say: 你喜欢喝什么？
-img: A=teacup-without-handle B=chair C=airplane
-ans: A
+img: A=cooked-rice B=bread C=teacup-without-handle
+ans: C
 tr: Kamu suka minum apa? | What do you like to drink?
 
 ## pq2 b2
 say: 你家有小狗吗？
-img: A=sun B=dog C=hospital
-ans: B
+img: A=dog B=baby C=house
+ans: A
 tr: Di rumahmu ada anjing kecil? | Do you have a puppy at home?
 
 ## pq2 b3
 say: 你明天去哪儿？
-img: A=cooked-rice B=cat C=school
+img: A=calendar B=bus C=school
 ans: C
 tr: Besok kamu ke mana? | Where are you going tomorrow?
 
 ## pq2 b4
 say: 今天天气怎么样？
-img: A=cloud-with-rain B=books C=teacup-without-handle
-ans: A
+img: A=watch B=tear-off-calendar C=cloud-with-rain
+ans: C
 tr: Cuaca hari ini bagaimana? | What's the weather like today?
 
 ## pq2 b5
 say: 你想买什么？
-img: A=hospital B=red-apple C=sun
-ans: B
+img: A=shopping-cart B=coin C=red-apple
+ans: C
 tr: Kamu mau beli apa? | What do you want to buy?
 
 ## pic b1
@@ -358,31 +358,31 @@ tr: Dia sedang menelepon. | She's on the phone.
 
 ## pq2 c1
 say: 你的儿子在做什么？
-img: A=man-swimming B=red-apple C=chair
-ans: A
+img: A=boy B=chair C=man-swimming
+ans: C
 tr: Putramu sedang apa? | What's your son doing?
 
 ## pq2 c2
 say: 你几点起床？
-img: A=dog B=alarm-clock C=bus
-ans: B
+img: A=alarm-clock B=bed C=calendar
+ans: A
 tr: Kamu bangun jam berapa? | What time do you get up?
 
 ## pq2 c3
 say: 你在哪儿买的东西？
-img: A=cloud-with-rain B=shopping-cart C=teacup-without-handle
-ans: B
+img: A=shopping-bags B=coin C=department-store
+ans: C
 tr: Kamu belanja di mana? | Where did you buy these things?
 
 ## pq2 c4
 say: 他是做什么的？
-img: A=sun B=cooked-rice C=teacher
+img: A=books B=school C=teacher
 ans: C
 tr: Dia bekerja sebagai apa? | What does he do?
 
 ## pq2 c5
 say: 你喜欢什么水果？
-img: A=banana B=books C=taxi
+img: A=banana B=bread C=cooked-rice
 ans: A
 tr: Kamu suka buah apa? | What fruit do you like?
 
@@ -499,10 +499,10 @@ ans: B
 tr: Hari ini hujan. | It's raining today.
 
 ## pq d3
-say: 我们坐出租车去吧。
+say: 出租车来了，我们上车吧。
 img: A=bus B=airplane C=taxi
 ans: C
-tr: Ayo naik taksi. | Let's take a taxi.
+tr: Taksinya sudah datang, ayo naik. | The taxi's here, let's get in.
 
 ## pq d4
 say: 她是医生。
@@ -518,31 +518,31 @@ tr: Ini kucing kecilku. | This is my kitten.
 
 ## pq2 d1
 say: 你想吃什么？
-img: A=dumpling B=bicycle C=books
-ans: A
+img: A=chopsticks B=hot-beverage C=dumpling
+ans: C
 tr: Kamu mau makan apa? | What would you like to eat?
 
 ## pq2 d2
 say: 你怎么去学校？
-img: A=red-apple B=bus C=television
-ans: B
+img: A=bus B=school C=student
+ans: A
 tr: Kamu ke sekolah naik apa? | How do you get to school?
 
 ## pq2 d3
 say: 他在哪儿？
-img: A=banana B=cup-with-straw C=hospital
-ans: C
+img: A=man B=hospital C=telephone-receiver
+ans: B
 tr: Dia di mana? | Where is he?
 
 ## pq2 d4
 say: 你下午做什么？
-img: A=man-running B=chair C=cooked-rice
-ans: A
+img: A=mantelpiece-clock B=calendar C=man-running
+ans: C
 tr: Sore ini kamu mau apa? | What are you doing this afternoon?
 
 ## pq2 d5
 say: 你喜欢喝什么？
-img: A=dog B=hot-beverage C=airplane
+img: A=bread B=hot-beverage C=cooked-rice
 ans: B
 tr: Kamu suka minum apa? | What do you like to drink?
 
@@ -624,11 +624,11 @@ ans: B
 tr: Baju ini cantik, berapa harganya? | This is a lovely piece of clothing. How much is it?
 
 ## rq d3
-text: 你的电话是多少？我明天给你打电话。
+text: 你叫什么名字？我是这个学校的老师。
 ask: 说话人想知道什么？
 opt: 名字/电话/学校
-ans: B
-tr: Nomor teleponmu berapa? Besok aku telepon. | What's your phone number? I'll call you tomorrow.
+ans: A
+tr: Namamu siapa? Aku guru di sekolah ini. | What's your name? I'm a teacher at this school.
 
 ## rq d4
 text: 你妈妈做的菜很好吃，她是在哪儿学的？
@@ -678,32 +678,32 @@ tr: Ayahku sedang nonton TV. | My dad is watching TV.
 
 ## pq2 e1
 say: 现在几点？
-img: A=mantelpiece-clock B=cat C=bread
-ans: A
+img: A=calendar B=mantelpiece-clock C=sun-behind-cloud
+ans: B
 tr: Sekarang jam berapa? | What time is it?
 
 ## pq2 e2
 say: 明天天气怎么样？
-img: A=books B=sun C=chair
+img: A=calendar B=sun C=watch
 ans: B
 tr: Besok cuacanya bagaimana? | What will the weather be like tomorrow?
 
 ## pq2 e3
 say: 她是做什么的？
-img: A=bus B=watermelon C=woman-cook
-ans: C
+img: A=woman B=woman-cook C=cooked-rice
+ans: B
 tr: Dia bekerja sebagai apa? | What does she do?
 
 ## pq2 e4
 say: 你在看什么？
-img: A=desktop-computer B=red-apple C=taxi
+img: A=desktop-computer B=chair C=glasses
 ans: A
 tr: Kamu sedang melihat apa? | What are you looking at?
 
 ## pq2 e5
 say: 你要买什么？
-img: A=sun B=t-shirt C=airplane
-ans: B
+img: A=t-shirt B=department-store C=credit-card
+ans: A
 tr: Kamu mau beli apa? | What do you want to buy?
 
 ## pic e1

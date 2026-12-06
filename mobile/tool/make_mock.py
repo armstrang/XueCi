@@ -467,7 +467,7 @@ CHOICE = ('dq', 'dq2', 'dq4', 'mq', 'ml', 'rq')
 LONGEST_MAX = 0.12  # right = strictly longest at most chance + 12 points (and strictly shortest the same)
 VERBATIM_MAX = {4: 0.30, 5: 0.25, 6: 0.22, 102: 0.25}  # only the right option is found word for word
 OPT_RATIO = 2.0  # within one question: longest option ≤ 2 × the shortest (+2 characters)
-QUALITY_STRICT = False  # on once every bank meets the standard (the rewrite of Dec 2026 is under way)
+QUALITY_STRICT = True
 
 
 def _han(s):

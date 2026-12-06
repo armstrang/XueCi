@@ -623,10 +623,10 @@ img: A=cat B=red-apple C=open-book D=mobile-phone E=airplane F=bed
 - 男：你在看什么？/女：一本中国书。 = C | Kamu baca apa? — Buku Tiongkok. | What are you reading? — A Chinese book.
 
 ## dq d1
-say: 女：你什么时候去北京？/男：下个星期一，我要去那儿工作三天。/问：男的去北京做什么？
+say: 男：你什么时候去上海？/女：下个星期三，我去那儿看一个朋友。/问：女的去上海做什么？
 opt: 旅游/工作/看朋友
-ans: B
-tr: Kapan kamu ke Beijing? — Senin depan, aku kerja di sana tiga hari. Si laki-laki ke Beijing untuk apa? | When are you going to Beijing? — Next Monday; I'm working there for three days. Why is the man going to Beijing?
+ans: C
+tr: Kapan kamu ke Shanghai? — Rabu depan, aku mau menengok seorang teman di sana. Si perempuan ke Shanghai untuk apa? | When are you going to Shanghai? — Next Wednesday; I'm visiting a friend there. Why is the woman going to Shanghai?
 
 ## dq d2
 say: 男：你的汉语说得真好！/女：谢谢，我学了两年了。/问：女的学汉语多长时间了？
@@ -641,16 +641,16 @@ ans: A
 tr: Baju ini terlalu besar, ada yang lebih kecil? — Ada, tunggu sebentar. Menurut si perempuan bajunya bagaimana? | This is too big; is there a smaller one? — Yes, just a moment. What does the woman think of it?
 
 ## dq d4
-say: 男：你妹妹今年多大了？/女：十五岁，比我小五岁。/问：女的今年多大？
-opt: 十岁/十五岁/二十岁
-ans: C
-tr: Adikmu umur berapa? — Lima belas, lima tahun lebih muda dariku. Umur si perempuan berapa? | How old is your sister? — Fifteen, five years younger than me. How old is the woman?
+say: 女：你哥哥今年多大了？/男：二十五岁，比我大三岁。/问：男的今年多大？
+opt: 二十二岁/二十五岁/二十八岁
+ans: A
+tr: Kakakmu umur berapa? — Dua puluh lima, tiga tahun lebih tua dariku. Umur si laki-laki berapa? | How old is your brother? — Twenty-five, three years older than me. How old is the man?
 
 ## dq d5
-say: 女：我们晚上去看电影吧。/男：今天不能去，我要准备明天的考试。/问：男的晚上要做什么？
-opt: 看电影/准备考试/去上班
+say: 男：明天下午去打篮球吧。/女：明天我没有时间，我要去医院看我妈妈。/问：女的明天下午要做什么？
+opt: 打篮球/去医院/去上课
 ans: B
-tr: Malam ini nonton film yuk. — Hari ini tidak bisa, aku harus siap-siap ujian besok. Malam ini si laki-laki mau apa? | Let's see a film tonight. — Not today; I have to prepare for tomorrow's exam. What will the man do tonight?
+tr: Besok sore main basket yuk. — Besok aku tidak sempat, aku mau ke rumah sakit menengok ibuku. Besok sore si perempuan mau apa? | Let's play basketball tomorrow afternoon. — I've no time tomorrow; I'm going to the hospital to see my mum. What will the woman do tomorrow afternoon?
 
 ## dq d6
 say: 男：请问，火车站在哪儿？/女：往前走，十分钟就到了。/问：男的想去哪儿？
