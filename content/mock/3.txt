@@ -33,7 +33,7 @@ tr: Filmnya mulai jam berapa? — Jam setengah delapan. Sekarang baru jam enam, 
 
 ## dq a3
 say: 男：这件衣服你穿着有点儿大。/女：是吗？那我试试小一点儿的。/问：那件衣服怎么样？
-opt: 太贵了/有点儿大/颜色不好
+opt: 太贵了/大了一点儿/颜色不好
 ans: B
 tr: Baju ini agak besar untukmu. — Oh ya? Aku coba yang lebih kecil. Bagaimana baju itu? | This top is a bit big on you. — Really? I'll try a smaller one. What's wrong with the top?
 
@@ -63,7 +63,7 @@ tr: Kenapa Xiao Wang hari ini tidak masuk kelas? — Dia flu, juga agak demam. X
 
 ## dq a8
 say: 女：这个房间太小了，有没有大一点儿的？/男：有，但是要贵一百块。/问：女的觉得房间怎么样？
-opt: 太贵/太小/太远
+opt: 太贵/小了一点儿/太远
 ans: B
 tr: Kamar ini terlalu kecil, ada yang lebih besar? — Ada, tapi seratus yuan lebih mahal. Menurut si perempuan kamarnya bagaimana? | This room is too small, is there a bigger one? — Yes, but it's 100 yuan more. What does the woman think of the room?
 
@@ -95,7 +95,7 @@ ask: 今年夏天天气怎么样？
 opt: 很冷/很热/常常下雨
 ans: B
 ask: 说话人常常和谁去游泳？
-opt: 弟弟/朋友/妈妈
+opt: 他的弟弟/他的朋友/他的妈妈
 ans: A
 tr: Musim panas tahun ini panas sekali, banyak orang malas keluar. Dekat rumahku baru buka kolam renang, tiap malam banyak yang berenang. Aku dan adik laki-lakiku juga sering ke sana, habis berenang makan buah, nyaman sekali. | This summer is very hot and many people don't want to go out. A new pool opened near my home and it's busy every evening. My younger brother and I often go too, and have some fruit afterwards. It's lovely.
 
@@ -105,8 +105,8 @@ ask: 爷爷每天早上做什么？
 opt: 看书/跑步/画画儿
 ans: B
 ask: 爷爷觉得老人应该怎么样？
-opt: 多休息/多学习、多运动/少出门
-ans: B
+opt: 学习和运动/多休息/少出门
+ans: A
 tr: Kakekku tahun ini 70 tahun, masih sehat. Tiap pagi dia lari di taman, sore membaca dan melukis di rumah. Katanya, sudah tua pun harus banyak belajar dan berolahraga. | My grandpa is seventy and still very healthy. He runs in the park every morning and reads and paints at home in the afternoon. He says old people should keep learning and exercising.
 
 ## mq a4
@@ -116,15 +116,15 @@ ask: 说话人去哪儿旅游了？
 opt: 上海/北京/西安
 ans: B
 ask: 说话人最喜欢北京的什么？
-opt: 菜/天气/公园
+opt: 吃的东西/天气/公园
 ans: A
 tr: Minggu lalu aku jalan-jalan ke Beijing. Beijing besar, banyak tempat terkenal. Yang paling kusukai makanannya, murah dan enak. Tapi waktunya terlalu singkat, lain kali aku mau ke sana lagi. | Last week I travelled to Beijing. It's big, with lots of famous places. What I liked most was the food, cheap and tasty. But the trip was too short; I want to go again.
 
 ## mq a5
 say: 同学们，明天学校有考试，请大家早上八点以前到教室，别忘了带笔和本子。考试的时候不能用手机。希望大家考出好成绩！
 ask: 明天学生要做什么？
-opt: 上课/考试/参加比赛
-ans: B
+opt: 参加考试/上课/参加比赛
+ans: A
 ask: 考试的时候不能做什么？
 opt: 带笔/用手机/带本子
 ans: B
@@ -196,7 +196,7 @@ tr: Bulan depan kantor kami pindah ke gedung baru. Gedungnya di samping stasiun 
 ## rq a5
 text: 妹妹今年九岁，很喜欢画画儿。她画的小猫、小狗都像真的一样。妈妈打算让她周末去学画画儿。
 ask: ★妈妈打算让妹妹做什么？
-opt: 学跳舞/学画画儿/养小狗
+opt: 学跳舞/上画画儿课/养小狗
 ans: B
 tr: Adik perempuanku umur sembilan tahun, suka sekali menggambar. Kucing dan anjing yang dia gambar seperti sungguhan. Ibu berencana menyuruhnya les menggambar tiap akhir pekan. | My little sister is nine and loves drawing; her cats and dogs look real. Mum plans to send her to drawing lessons at the weekend.
 
@@ -220,7 +220,7 @@ tr: Waktu baru tiba di kota ini, aku tidak kenal siapa pun dan belum terbiasa de
 ## rq a8
 text: 明天是哥哥的生日。他的电脑太旧了，所以我和妈妈一起给他买了新电脑。
 ask: ★说话人送哥哥什么？
-opt: 电脑/手机/衣服
+opt: 新的电脑/手机/衣服
 ans: A
 tr: Besok ulang tahun kakak laki-lakiku. Komputernya sudah terlalu tua, jadi aku dan Ibu membelikannya komputer baru. | Tomorrow is my older brother's birthday. His computer is too old, so Mum and I bought him a new one.
 
@@ -299,7 +299,7 @@ tr: Masakan ini agak manis, kamu bisa makan? — Tidak masalah, aku suka yang ma
 
 ## dq b4
 say: 男：你的新家离公司远吗？/女：不远，走路十五分钟就到了。/问：女的怎么去公司？
-opt: 走路/开车/坐出租车
+opt: 走着去/开车/坐出租车
 ans: A
 tr: Rumah barumu jauh dari kantor? — Tidak, jalan kaki lima belas menit sampai. Si perempuan ke kantor dengan cara apa? | Is your new home far from work? — No, it's a fifteen-minute walk. How does the woman get to work?
 
@@ -330,8 +330,8 @@ tr: Celana ini berapa? — Asalnya dua ratus, hari ini lebih murah empat puluh, 
 
 ## dq b9
 say: 女：你怎么又迟到了？/男：对不起，路上车太多了，我下次早点儿出门。/问：男的为什么迟到了？
-opt: 起晚了/车太多/忘了时间
-ans: B
+opt: 路上车多/起晚了/忘了时间
+ans: A
 tr: Kok kamu terlambat lagi? — Maaf, jalanan macet, lain kali aku berangkat lebih awal. Kenapa si laki-laki terlambat? | Why are you late again? — Sorry, the traffic was bad; I'll leave earlier next time. Why was the man late?
 
 ## dq b10
@@ -344,7 +344,7 @@ tr: Akhir pekan biasanya kamu ngapain? — Membaca di rumah, kadang lari di tama
 say: 我是一名大学生，今年大三。我的专业是中文，以后想做老师。每个周末我都去一个小学教孩子们画画儿，孩子们都叫我“大姐姐”。
 allow: 专业/大三
 ask: 说话人以后想做什么？
-opt: 老师/医生/画家
+opt: 教书/看病/画画儿
 ans: A
 ask: 周末说话人去小学做什么？
 opt: 学汉语/教画画儿/打扫教室
@@ -354,7 +354,7 @@ tr: Saya mahasiswa tahun ketiga, jurusan bahasa Mandarin, nanti ingin jadi guru.
 ## mq b2
 say: 我家楼下有一个小商店，东西不多，但是很方便。开这个店的是一位老奶奶，她对每个人都很热情。有时候我忘了带钱，她就说：“没关系，下次再给吧。”
 ask: 那个商店怎么样？
-opt: 东西很多/很方便/很贵
+opt: 东西很多/买东西方便/东西很贵
 ans: B
 ask: 关于老奶奶，可以知道什么？
 opt: 对人很热情/不喜欢说话/是说话人的奶奶
@@ -364,7 +364,7 @@ tr: Di bawah rumahku ada toko kecil; barangnya tidak banyak tapi praktis. Pemili
 ## mq b3
 say: 昨天我和朋友去爬山。早上出发的时候天气很好，可是到了山上就下起雨来。我们都没带雨伞，所以在一个小房子里等了一个多小时，雨不下了才下山。
 ask: 他们早上出发的时候天气怎么样？
-opt: 下雨了/很好/很冷
+opt: 下雨了/天气不错/很冷
 ans: B
 ask: 他们为什么等了一个多小时？
 opt: 在等朋友/下雨了/找不到路
@@ -375,8 +375,8 @@ tr: Kemarin aku dan teman naik gunung. Pagi saat berangkat cuacanya bagus, tapi 
 say: 现在很多年轻人喜欢在网上买东西，因为又快又方便，不用出门。但是我妈妈不喜欢，她说衣服一定要自己穿上试试，才知道合适不合适。
 allow: 年轻人/网上
 ask: 年轻人为什么喜欢在网上买东西？
-opt: 便宜/方便/东西好
-ans: B
+opt: 很快很方便/东西便宜/东西好
+ans: A
 ask: 妈妈觉得买衣服应该怎么样？
 opt: 在网上买/先试一试/让孩子买
 ans: B
@@ -386,10 +386,10 @@ tr: Sekarang banyak anak muda suka belanja online karena cepat dan praktis, tida
 say: 我的同事小李上个月结婚了。他和他的妻子是在一次比赛上认识的，两个人都喜欢打篮球。现在他们每个星期六都一起去体育馆打球。
 allow: 体育馆
 ask: 小李和他的妻子是在哪儿认识的？
-opt: 公司/比赛上/朋友家
+opt: 公司/比赛的时候/朋友家
 ans: B
 ask: 他们每个星期六做什么？
-opt: 打篮球/去爬山/看比赛
+opt: 去打篮球/去爬山/看比赛
 ans: A
 tr: Rekan kerjaku Xiao Li menikah bulan lalu. Dia dan istrinya berkenalan di sebuah pertandingan; keduanya suka main basket. Sekarang tiap Sabtu mereka main basket bersama di gedung olahraga. | My colleague Xiao Li got married last month. He and his wife met at a match; they both love basketball. Now they play together at the sports hall every Saturday.
 
@@ -468,7 +468,7 @@ tr: Tetanggaku seorang kakek berusia lebih dari tujuh puluh tahun yang tinggal s
 ## rq b6
 text: 学一种语言，最好的办法是多听、多说。不要怕说错，说错了别人会帮你，你也会记得更清楚。
 ask: ★说话人觉得学语言应该：
-opt: 多写/多听多说/少说话
+opt: 多写/常听常说/少说话
 ans: B
 tr: Cara terbaik belajar bahasa adalah banyak mendengar dan banyak bicara. Jangan takut salah; kalau salah orang lain akan membantumu, dan kamu akan mengingatnya lebih jelas. | The best way to learn a language is to listen and speak a lot. Don't be afraid of mistakes; others will help, and you'll remember better.
 
@@ -559,13 +559,13 @@ tr: Kamu lihat kamusku? — Ada di samping TV. Si perempuan mencari apa? | Have 
 
 ## dq c3
 say: 男：今天怎么这么多人？/女：今天是周末，大家都出来买东西了。/问：今天为什么人很多？
-opt: 是周末/东西便宜/天气好
+opt: 人们不上班/东西便宜/天气好
 ans: A
 tr: Kenapa hari ini ramai sekali? — Hari ini akhir pekan, semua keluar belanja. Kenapa hari ini ramai? | Why are there so many people today? — It's the weekend, everyone's out shopping. Why is it busy today?
 
 ## dq c4
 say: 女：你哪儿不舒服？/男：我头疼，昨天晚上一直没睡好。/问：男的怎么了？
-opt: 头疼/没吃饭/发烧了
+opt: 头不舒服/没吃饭/发烧了
 ans: A
 tr: Kamu sakit di mana? — Kepalaku sakit, semalam tidak bisa tidur nyenyak. Si laki-laki kenapa? | What's the matter? — I've got a headache; I didn't sleep well last night. What's wrong with the man?
 
@@ -613,7 +613,7 @@ ask: 这个班有多少个学生？
 opt: 八个/十二个/二十个
 ans: C
 ask: 关于这个班的学生，可以知道什么？
-opt: 来自一个国家/是好朋友/下课不说话
+opt: 来自一个国家/关系很好/下课不说话
 ans: B
 tr: Kelas kami ada dua puluh siswa dari delapan negara. Saat pelajaran semua berbahasa Mandarin, setelah kelas juga sering main bersama. Walau negara kami berbeda, kami semua teman baik. | Our class has twenty students from eight countries. We speak Chinese in class and often hang out after. Although we come from different countries, we're all good friends.
 
@@ -633,7 +633,7 @@ ask: 坐火车去奶奶家要多长时间？
 opt: 一个小时/两个小时/三个小时
 ans: B
 ask: 说话人什么时候去奶奶家？
-opt: 每年夏天/每个周末/每年春节
+opt: 夏天的时候/每个周末/每年春节
 ans: A
 tr: Rumah nenekku di kota kecil, tidak jauh dari rumahku, dua jam naik kereta. Di sana orangnya tidak banyak, lingkungannya bagus, buahnya juga enak sekali. Tiap musim panas aku tinggal sebulan di rumah nenek. | My grandma lives in a small city not far away, two hours by train. It's quiet there, the surroundings are lovely and the fruit is delicious. Every summer I stay with her for a month.
 
@@ -650,7 +650,7 @@ tr: Halo Xiao Wang, ini Xiao Zhang. Kantorku ada rapat malam ini, jadi aku tidak
 ## mq c5
 say: 很多人喜欢在晚上运动，但是医生说，晚上运动不要太晚，最好在睡觉前两个小时完成。运动以后要多喝水，也不要马上洗澡。
 ask: 医生觉得晚上运动应该什么时候完成？
-opt: 睡觉前两个小时/睡觉以前/吃饭以前
+opt: 睡前两小时/睡觉的时候/吃饭以前
 ans: A
 ask: 运动以后应该怎么做？
 opt: 马上洗澡/多喝水/马上睡觉
@@ -700,7 +700,7 @@ tr: Dekat rumahku baru buka toko buku; selain banyak buku, di sana juga bisa min
 text: 小李打算明年去中国留学，所以现在每天都在学习汉语。他说，去了中国以后，他想多认识一些中国朋友。
 allow: 留学
 ask: ★小李明年打算做什么？
-opt: 去中国留学/去中国工作/教汉语
+opt: 到中国读书/去中国工作/教汉语
 ans: A
 tr: Xiao Li berencana kuliah di Tiongkok tahun depan, jadi sekarang tiap hari belajar Mandarin. Katanya, setelah di Tiongkok, dia mau berkenalan dengan lebih banyak teman Tiongkok. | Xiao Li plans to study in China next year, so he's learning Chinese every day. He says he wants to make more Chinese friends once he's there.
 
@@ -715,7 +715,7 @@ tr: Pagi ini aku lupa bawa ponsel saat berangkat, baru sadar setelah sampai kant
 text: 我们小区后面有一个很大的公园，公园里有一条小河。每天早上很多老人在那儿跑步、跳舞。晚上，年轻人喜欢在河边走走，聊聊天。
 allow: 小区/年轻人
 ask: ★公园在哪儿？
-opt: 小区后面/小区前面/河的旁边
+opt: 小区的后边/小区前面/河的旁边
 ans: A
 ask: ★晚上，年轻人在公园里：
 opt: 跳舞/跑步/散步聊天
@@ -727,7 +727,7 @@ tr: Di belakang kompleks kami ada taman besar dengan sungai kecil. Tiap pagi ban
 text: 这个饭馆的服务员很热情，菜也上得很快。唯一的问题是饭馆太小了，只有六张桌子，所以中午常常要等很长时间。
 allow: 唯一/服务员
 ask: ★这个饭馆有什么问题？
-opt: 菜不好吃/太小了/服务员不热情
+opt: 菜不好吃/地方不大/服务员不热情
 ans: B
 tr: Pelayan di restoran ini ramah, makanannya juga cepat datang. Satu-satunya masalah, restorannya terlalu kecil, hanya enam meja, jadi siang hari sering harus menunggu lama. | The staff at this restaurant are friendly and the food comes fast. The only problem is that it's tiny, just six tables, so at lunchtime you often wait a long time.
 
@@ -746,7 +746,7 @@ ask: ★说话人的同屋：
 opt: 常常晚睡/很安静/喜欢说话
 ans: B
 ask: ★说话人现在：
-opt: 早睡早起/晚上不睡觉/起得很晚
+opt: 睡得早起得早/晚上不睡觉/起得很晚
 ans: A
 tr: Teman sekamarku orang yang pendiam; jam sepuluh malam sudah tidur, jam enam pagi bangun. Dulu aku sering tidur larut, sekarang aku juga tidur dan bangun lebih awal seperti dia. | My roommate is very quiet; he's asleep by ten and up at six. I used to stay up late, but now I go to bed early and get up early like him.
 
@@ -830,8 +830,8 @@ tr: Rapat besok mulai jam berapa? — Awalnya jam sembilan, sekarang diubah jadi
 
 ## dq d3
 say: 女：你周末一般做什么？/男：在家看看书，有时候也和朋友去爬山。/问：男的周末有时候做什么？
-opt: 去上班/去爬山/去游泳
-ans: B
+opt: 跟朋友爬山/去上班/去游泳
+ans: A
 tr: Akhir pekan biasanya kamu ngapain? — Baca buku di rumah, kadang naik gunung dengan teman. Apa yang kadang dilakukan si laki-laki akhir pekan? | What do you usually do at weekends? — Read at home, and sometimes go hiking with friends. What does the man sometimes do?
 
 ## dq d4
@@ -842,13 +842,13 @@ tr: Soal ini kamu bisa? — Aku juga kurang paham, ayo tanya guru. Apa maksud si
 
 ## dq d5
 say: 女：你的汉语水平提高得真快！/男：谢谢，我每天都和中国朋友聊天儿。/问：男的汉语为什么提高得快？
-opt: 每天和中国朋友聊天儿/每天看电视/每天上课
+opt: 常跟中国人聊天/每天看电视/每天去上课
 ans: A
 tr: Mandarinmu cepat sekali meningkat! — Terima kasih, tiap hari aku mengobrol dengan teman Tiongkok. Kenapa Mandarin si laki-laki cepat meningkat? | Your Chinese has improved so fast! — Thanks, I chat with Chinese friends every day. Why has his Chinese improved quickly?
 
 ## dq d6
 say: 男：你看起来不太高兴，怎么了？/女：我的钱包丢了，里面有三百块钱。/问：女的为什么不高兴？
-opt: 考试没考好/钱包丢了/生病了
+opt: 考试没考好/丢了钱包/生病了
 ans: B
 allow: 钱包
 tr: Kamu kelihatan kurang senang, kenapa? — Dompetku hilang, isinya tiga ratus yuan. Kenapa si perempuan tidak senang? | You look unhappy — what's wrong? — I've lost my wallet; it had 300 yuan in it. Why is the woman unhappy?
@@ -868,13 +868,13 @@ tr: Adikmu kerja apa? — Dia bekerja di bank, sudah lima tahun. Adik si perempu
 
 ## dq d9
 say: 女：我们下个月去北京旅游，你去吗？/男：我很想去，但是下个月我要搬家。/问：男的为什么不能去旅游？
-opt: 要上班/要搬家/没有钱
+opt: 要上班/下个月搬家/没有钱
 ans: B
 tr: Bulan depan kami wisata ke Beijing, kamu ikut? — Aku ingin sekali, tapi bulan depan aku pindah rumah. Kenapa si laki-laki tidak bisa ikut? | We're going to Beijing next month — coming? — I'd love to, but I'm moving house next month. Why can't the man go?
 
 ## dq d10
 say: 男：这条裤子有点儿长。/女：没关系，我们可以帮您改短一点儿。/问：男的觉得裤子怎么样？
-opt: 有点儿短/有点儿长/有点儿贵
+opt: 有点儿短/长了一点儿/有点儿贵
 ans: B
 allow: 改
 tr: Celana ini agak panjang. — Tidak apa-apa, bisa kami pendekkan. Menurut si laki-laki celananya bagaimana? | These trousers are a bit long. — No problem, we can shorten them. What does the man think of the trousers?
@@ -886,7 +886,7 @@ ask: 王丽的爱好是什么？
 opt: 唱歌/画画儿/跳舞
 ans: B
 ask: 王丽以后想做什么？
-opt: 老师/画家/医生
+opt: 老师/画画儿的人/医生
 ans: B
 tr: Namaku Wang Li, mahasiswi. Hobiku menggambar; tiap akhir pekan aku menggambar di taman. Menurutku bunga, pohon dan orang di taman semuanya indah. Nanti aku ingin jadi pelukis. | I'm Wang Li, a university student. My hobby is drawing; every weekend I draw in the park. I find the flowers, trees and people there beautiful. I'd like to be a painter one day.
 
@@ -908,7 +908,7 @@ ask: 超市几点关门？
 opt: 七点/十点/十一点
 ans: C
 ask: 说话人觉得这家超市怎么样？
-opt: 很贵/很方便/很远
+opt: 很贵/买菜方便/很远
 ans: B
 tr: Di bawah gedung rumahku baru buka supermarket, barangnya banyak dan murah. Buka jam tujuh pagi, tutup jam sebelas malam. Sepulang kerja aku sering belanja sayur di sana, sangat praktis. | A new supermarket has opened downstairs: lots of goods, cheap. It opens at seven and closes at eleven. I often buy food there after work — very handy.
 
@@ -919,7 +919,7 @@ ask: 明天他们去哪儿？
 opt: 公园/博物馆/图书馆
 ans: B
 ask: 老师让大家带什么？
-opt: 午饭和水/书和笔/照相机
+opt: 吃的和喝的/书和笔/照相机
 ans: A
 allow: 照相机
 tr: Anak-anak, besok kita mengunjungi museum. Jam delapan pagi naik bus di gerbang sekolah, jam sembilan tiba. Bawa makan siang dan air sendiri, jangan lupa pakai sepatu olahraga karena banyak berjalan. | Class, tomorrow we're visiting the museum. We'll board the coach at the school gate at eight and arrive at nine. Bring your own lunch and water, and wear trainers — there's a lot of walking.
@@ -1023,7 +1023,7 @@ tr: Barang di toko ini agak mahal, tapi kualitasnya bagus. Sepatuku ini dibeli d
 ## rq d7
 text: 以前我不喜欢运动，身体也不太好，经常感冒。去年我开始每天跑步，现在很少生病了，人也比以前高兴多了。
 ask: ★说话人去年开始做什么？
-opt: 每天跑步/每天游泳/每天爬山
+opt: 天天跑步/每天游泳/每天爬山
 ans: A
 ask: ★说话人现在：
 opt: 经常感冒/很少生病/不喜欢运动
@@ -1110,7 +1110,7 @@ tr: Akhir pekan ini ada rencana apa? — Aku mau menemui teman lama, sudah tiga 
 
 ## dq e3
 say: 男：你的手怎么了？/女：做饭的时候不小心被刀切了一下，没什么问题。/问：女的手怎么了？
-opt: 被刀切了/被狗咬了/被门夹了
+opt: 做饭时切到了/被狗咬了/被门夹了
 ans: A
 allow: 刀/切/咬/夹
 tr: Tanganmu kenapa? — Waktu memasak tak sengaja teriris pisau, tidak apa-apa. Tangan si perempuan kenapa? | What happened to your hand? — I cut it with a knife while cooking; it's nothing. What happened to the woman's hand?
@@ -1171,7 +1171,7 @@ ask: 说话人是什么时候来中国的？
 opt: 去年九月/今年九月/去年十月
 ans: A
 ask: 说话人明年打算做什么？
-opt: 回国/去上海找工作/继续学汉语
+opt: 回国/到上海工作/继续学汉语
 ans: B
 allow: 回国/继续
 tr: Aku datang ke Tiongkok belajar Mandarin September tahun lalu. Saat baru datang aku hanya bisa bilang “halo” dan “terima kasih”. Sekarang sudah bisa mengobrol dengan orang Tiongkok dan punya banyak teman. Tahun depan aku berencana mencari kerja di Shanghai. | I came to China to study Chinese last September knowing only “hello” and “thank you”. Now I can chat with Chinese people and have many friends. Next year I plan to look for work in Shanghai.
@@ -1180,11 +1180,11 @@ tr: Aku datang ke Tiongkok belajar Mandarin September tahun lalu. Saat baru data
 say: 喂，李老师，您好！我是王小明的妈妈。小明今天早上发烧了，三十八度，我想带他去医院看看，所以今天不能去上课了。真不好意思，麻烦您了。
 allow: 王小明/发烧/度/麻烦
 ask: 王小明今天怎么了？
-opt: 发烧了/头疼/肚子疼
+opt: 有点儿发烧/头疼/肚子疼
 ans: A
 allow: 肚子
 ask: 王小明的妈妈给谁打电话？
-opt: 医生/老师/小明的爸爸
+opt: 医生/他的老师/小明的爸爸
 ans: B
 tr: Halo, Bu Guru Li! Saya ibunya Wang Xiaoming. Pagi ini Xiaoming demam 38 derajat, saya ingin membawanya ke rumah sakit, jadi hari ini dia tidak bisa masuk sekolah. Mohon maaf merepotkan. | Hello, Teacher Li, this is Wang Xiaoming's mother. Xiaoming has a fever of 38 this morning and I'm taking him to the hospital, so he won't be in class today. Sorry for the trouble.
 
@@ -1220,7 +1220,7 @@ ask: 今天菜为什么更便宜？
 opt: 是周末/饭馆开业十周年/客人很多
 ans: B
 ask: 每桌客人可以免费得到什么？
-opt: 一瓶饮料/一个水果拼盘/一个蛋糕
+opt: 一瓶饮料/一些水果/一个蛋糕
 ans: B
 allow: 饮料
 tr: Selamat datang di rumah makan kami! Hari ini ulang tahun ke-10, semua menu lebih murah. Selain itu, tiap meja mendapat sepiring buah gratis. Selamat menikmati! | Welcome! It's our tenth anniversary, so everything is cheaper, and every table gets a free fruit platter. Enjoy your meal!
@@ -1319,7 +1319,7 @@ ask: ★公司要招几个新员工？
 opt: 一个/两个/三个
 ans: B
 ask: ★新员工需要：
-opt: 会说英语和汉语/会开车/刚毕业
+opt: 会两种语言/会开车/刚毕业
 ans: A
 allow: 毕业
 tr: Perusahaan kami bulan depan merekrut dua karyawan baru: bisa bahasa Inggris dan Mandarin, pengalaman kerja minimal dua tahun. Yang berminat kirim CV ke email perusahaan. | Next month our company is hiring two people who speak English and Chinese and have at least two years' experience. Send your CV to the company email.
@@ -1328,7 +1328,7 @@ tr: Perusahaan kami bulan depan merekrut dua karyawan baru: bisa bahasa Inggris 
 text: 这个周末是中秋节，我们一家人要在一起吃饭、吃月饼、看月亮。虽然我哥哥在国外工作不能回来，但是我们会和他视频聊天儿。
 allow: 中秋节/一家人/月饼/月亮/国外/视频
 ask: ★哥哥为什么不能回来？
-opt: 生病了/在国外工作/工作太忙
+opt: 生病了/人在国外/工作太忙
 ans: B
 tr: Akhir pekan ini Festival Pertengahan Musim Gugur; sekeluarga makan bersama, makan kue bulan dan melihat bulan. Kakakku bekerja di luar negeri tak bisa pulang, tapi kami akan video call dengannya. | This weekend is the Mid-Autumn Festival: the family will eat together, have mooncakes and look at the moon. My brother works abroad and can't come home, but we'll video-chat with him.
 
