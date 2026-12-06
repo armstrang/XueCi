@@ -383,6 +383,19 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   shrinks, never broken inside a word). The intro lists each section's name over its counts (no squeeze at 160 % text). `make_mock.py` `SPLIT_OK` (学会 才能 得了 一道; 成 from HSK 5) lists word splits that are not
   above-level words. `paper_test` checks the bank, every level's structure and full marks, and films each kind of
   page into `test/goldens/paper*-…` (look at them).
+- **The BCT papers (Dec 2026, Josh: "a standard BCT mock, not one that looks like HSK")**: research in
+  `reports/Gaya soal mock BCT.md` (Claude's session, from the official samples BCTA0001 / BCTB0001). Written banks
+  `content/mock/bct-a.txt` (level **101**) and `bct-b.txt` (**102**), three papers A–C each, checked against HSK 1–2 +
+  `content/bct/words-a.txt`, or HSK 1–5 + all BCT words (`make_mock.py` `BCT`). `paperPlan[101]` = 听力 `tf` 10 (picture +
+  heard word → √/×) · `pq` 10 · `dq` 10 (3 options) | 阅读 `gap` 5 + `form` 5 (a form, bank A–F) · `rq` 20 (★, 3
+  options) | 书写 `py` 10; 20/30/10 min, every recording twice. `paperPlan[102]` = 听力 `dq2` 20 · `dq4` 15 · `mq` 15
+  (questions heard, four options printed) | 阅读 `rq` 20 · `ins` 10 (seven options A–G) · `mt` 10 (four texts A–D, a
+  letter may come back) | 写作 `es` (a chart, ≥80 字) + `el` (a letter reply with (1)(2)(3), ≥150 字); 35/60/40 min,
+  every recording once. Materials print as they look (`PaperDoc`: `look:` email/sms/web/notice/card/table/sign/
+  chart/article, `head:` lines, "/" paragraphs, "|" table cells, `__underlined__`; `PaperChart` draws bar/line/pie
+  from `chart:` with every value read to TalkBack). Essays mark by `need:` groups (hidden; the guide only). No pass
+  mark: the result says so (`ppBctNoPass`). Ujian BCT's A/B open the written paper (`app.startPaper(101/102)`);
+  `LM.bctExam` stays for section practice and the engine fixtures.
 - **Backup**: one line `XUECI1:` + base64url(deflate-raw(JSON)) (`XUECI0:` uncompressed) with progress, memory states,
   goal, fitted parameters, realm, rest days, tests, mock history and study days (not the answer log). Restore finds the
   code in any pasted text, checks every entry, shows a summary, applies in place. A quiet dot on Settings when ≥30 words

@@ -2747,7 +2747,8 @@ class _MockPick extends StatelessWidget {
                   big(
                     'A',
                     t.mkPickBctA,
-                    () => pick(() {
+                    // the written BCT paper (ui/paper.dart) where the bank has it, else the older word-built one
+                    () => paperPlan.containsKey(101) ? app.startPaper(101) : pick(() {
                       app.mockBook = 'a';
                       app.mockSec = null;
                     }),
@@ -2757,7 +2758,8 @@ class _MockPick extends StatelessWidget {
                   big(
                     'B',
                     t.mkPickBctB,
-                    () => pick(() {
+                    // the written BCT paper (ui/paper.dart) where the bank has it, else the older word-built one
+                    () => paperPlan.containsKey(102) ? app.startPaper(102) : pick(() {
                       app.mockBook = 'b';
                       app.mockSec = null;
                     }),

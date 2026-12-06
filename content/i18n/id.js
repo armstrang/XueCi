@@ -710,6 +710,17 @@ I18N.id = {
   ppCellDone: 'terjawab',
   ppCellFlag: 'ditandai',
   ppCellHere: 'halaman ini',
+  ppBctA: 'Simulasi BCT (A)',
+  ppBctB: 'Simulasi BCT (B)',
+  ppBctIntro:
+    'Susunannya mengikuti contoh soal resmi BCT: bagian, jumlah soal, waktu, dan berapa kali rekaman diputar. Soalnya ditulis untuk XueCi, bukan soal resmi. Di akhir kamu dapat nilai tiap bagian dan pembahasan semua soal.',
+  ppBctNoPass: 'BCT tidak punya nilai lulus. Nilai ini panduan dari XueCi untuk melihat bagian mana yang perlu dilatih.',
+  ppBctEsGuide:
+    'Nilai tulisan hanya panduan: cukup panjang dan menyebut hal yang diminta. Penguji asli juga menilai isi, tata bahasa, dan bentuk surat, jadi bandingkan dengan contoh.',
+  ppTfHow: 'Lihat gambarnya, dengarkan kata. Pilih √ kalau cocok, × kalau tidak.',
+  ppMtHow: 'Untuk tiap kalimat, pilih teks yang cocok. Satu teks boleh dipakai lagi.',
+  ppTrue: 'cocok',
+  ppFalse: 'tidak cocok',
   ppOrdHint: 'Ketuk potongannya sesuai urutan. Ketuk lagi untuk melepas.',
   ppOrdClear: 'Ulang',
   ppEsWords: 'Pakai semua kata ini',

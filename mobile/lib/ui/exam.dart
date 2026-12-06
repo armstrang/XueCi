@@ -1262,7 +1262,7 @@ class _BctHero extends StatelessWidget {
     ];
     final best = pts.isEmpty ? null : pts.reduce(math.max).round();
     const zh = {'listen': ('听力', Pastel.lav), 'read': ('阅读', Pastel.pea), 'write': ('书写', Pastel.mint)};
-    final paper = LM.bctPaper[book == 'b' ? 102 : 101];
+    final paper = paperShape(lv);
     return Paper(
       radius: 26,
       padding: const EdgeInsets.fromLTRB(18, 18, 16, 16),
@@ -1291,7 +1291,7 @@ class _BctHero extends StatelessWidget {
               ),
             ],
           ),
-          if (paper != null) ...[
+          ...[
             const SizedBox(height: 14),
             Wrap(
               spacing: 6,

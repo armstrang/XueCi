@@ -47,7 +47,8 @@ class _PaperState extends State<PaperScreen> {
   final _scroll = ScrollController();
 
   int get L => app.paperL;
-  int get maxPlays => L <= 2 ? 2 : 1;
+  // HSK 1–2 and BCT（A） play each recording twice; HSK 3 up and BCT（B） once
+  int get maxPlays => L <= 2 || L == 101 ? 2 : 1;
 
   @override
   void initState() {
@@ -386,7 +387,7 @@ class _PaperState extends State<PaperScreen> {
   List<({int row, PLine line})> _script(PPage pg) {
     final u = pg.u;
     final out = <({int row, PLine line})>[];
-    if (u.k == 'pic') {
+    if (u.k == 'pic' || u.k == 'tf') {
       for (var i = 0; i < pg.n; i++) {
         for (final l in splitLines(u.qs[pg.qi[i]].z)) {
           out.add((row: i, line: l));
@@ -470,7 +471,7 @@ class _PaperState extends State<PaperScreen> {
     final t = app.t;
     final r = run;
     final inPage = ph == _Ph.page && r != null;
-    String title = t.mkIntroT(L);
+    String title = paperBct(L) ? (L == 101 ? t.ppBctA : t.ppBctB) : t.mkIntroT(L);
     if (inPage || ph == _Ph.sec) title = L10.text(t.partN[r!.sec.k]);
     // a wide landscape screen shows a reading page as the computer test does: the text left, the questions right
     final sideBySide = inPage && _splitKinds.contains(r.page.u.k) && r.sec.k != 'listen' && MediaQuery.sizeOf(context).width >= 960;
@@ -578,7 +579,7 @@ class _PaperState extends State<PaperScreen> {
     final noTts = !app.lm.ttsReady();
     final prev = app.lm.mocks.where((x) => x[1] == L).toList();
     return _frame([
-      Text(t.mkIntro, style: F.s(14.5, c: p.soft, h: 1.45)),
+      Text(paperBct(L) ? t.ppBctIntro : t.mkIntro, style: F.s(14.5, c: p.soft, h: 1.45)),
       const SizedBox(height: 14),
       SegPill(
         items: [t.mkLenFull, t.mkLenShort],
@@ -658,7 +659,8 @@ class _PaperState extends State<PaperScreen> {
     );
   }
 
-  static String _secZh(String k) => const {'listen': '听力', 'read': '阅读', 'write': '书写'}[k] ?? '';
+  // BCT（B） calls its writing 写作
+  String _secZh(String k) => k == 'write' && L == 102 ? '写作' : (const {'listen': '听力', 'read': '阅读', 'write': '书写'}[k] ?? '');
 
   Widget _secIntro(BuildContext context) {
     final th = Th.of(context);
@@ -812,18 +814,20 @@ class _PaperState extends State<PaperScreen> {
 
   /// a reading page as the computer test shows it: the sentences or the text above, the choices below, a handle
   /// between the two to give either more room
-  static const _splitKinds = {'pair', 'gap', 'gapw', 'ins', 'po', 'picr', 'rq', 'cz'};
+  static const _splitKinds = {'pair', 'gap', 'gapw', 'ins', 'po', 'picr', 'form', 'rq', 'cz', 'mt'};
 
   ({List<Widget> top, List<Widget> bottom})? _splitOf(PPage pg, bool listen) {
     if (listen) return null;
     final u = pg.u;
     switch (u.k) {
-      case 'pair' || 'gap' || 'gapw' || 'ins' || 'po' || 'picr':
+      case 'pair' || 'gap' || 'gapw' || 'ins' || 'po' || 'picr' || 'form':
         final g = _groupParts(context, pg, false);
         return (top: g.top, bottom: g.bottom);
+      case 'mt':
+        return _matchParts(context, pg);
       case 'rq' || 'cz':
         return (
-          top: [ZhText(u.text, size: 19, py: u.tp)],
+          top: [if (u.look.isNotEmpty || u.chart != null) PaperDoc(u) else ZhText(u.text, size: 19, py: u.tp)],
           bottom: [
             for (var i = 0; i < pg.n; i++) ...[
               _qHead(context, pg, i, ask: u.qs[pg.qi[i]].ask, py: u.qs[pg.qi[i]].askp),
@@ -884,15 +888,20 @@ class _PaperState extends State<PaperScreen> {
     final u = pg.u;
     final listen = run!.sec.k == 'listen';
     switch (u.k) {
-      case 'pic' || 'picr' || 'pair' || 'gap' || 'gapw' || 'ins' || 'po':
+      case 'pic' || 'picr' || 'pair' || 'gap' || 'gapw' || 'ins' || 'po' || 'form':
         return _group(context, pg, listen);
+      case 'tf':
+        return _tfItems(context, pg);
+      case 'mt':
+        final m = _matchParts(context, pg);
+        return [...m.top, const SizedBox(height: 12), ...m.bottom];
       case 'ord':
         return [for (var i = 0; i < pg.n; i++) _ordItem(context, pg, i)];
       case 'es' || 'el':
         return [_esItem(context, pg)];
       case 'pq' || 'pq2':
         return [_qHead(context, pg, 0), _picChoices(context, pg)];
-      case 'dq':
+      case 'dq' || 'dq2' || 'dq4':
         return [_qHead(context, pg, 0), _choices(context, pg, 0, u.opt)];
       case 'mq' || 'ml':
         return [
@@ -1296,13 +1305,192 @@ class _PaperState extends State<PaperScreen> {
 
     return (
       top: [
-        if (u.text.isNotEmpty) ...[ZhText(u.text, size: 18, py: u.tp), const SizedBox(height: 12)],
+        if (u.k == 'form') ...[PaperDoc(u), const SizedBox(height: 12)]
+        // a BCT passage's paragraphs are split by "/" (HSK texts have none)
+        else if (u.text.isNotEmpty) ...[ZhText(u.tp.isEmpty ? u.text.replaceAll('/', '\n') : u.text, size: 18, py: u.tp), const SizedBox(height: 12)],
         Text(u.k == 'po' ? t.ppTextOrder : t.ppPick, style: F.s(13, c: p.soft)),
         const SizedBox(height: 10),
         if (listen) grid([for (var i = 0; i < pg.n; i++) chip(i)], wide: 2) else for (var i = 0; i < pg.n; i++) row(i),
       ],
       bottom: [
         if (pics) grid([for (final o in opts) opt(o)]) else for (final o in opts) opt(o),
+      ],
+    );
+  }
+
+  /// BCT（A） listening 1: a picture and a heard word each; √ when they match, × when not
+  List<Widget> _tfItems(BuildContext context, PPage pg) {
+    final th = Th.of(context);
+    final p = th.p;
+    final t = app.t;
+    final r = run!;
+    final u = pg.u;
+    Widget mark(int i, String v, String label) {
+      final got = r.ans[pg.key(pg.qi[i])];
+      final on = got == v;
+      return Press(
+        onTap: () => _answer(pg, i, v),
+        selected: on,
+        label: '${pg.first + i}, $label',
+        scale: .94,
+        child: Container(
+          width: 56,
+          height: 48,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: on ? th.acc : p.cardC,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: on ? th.acc : p.line, width: on ? 1.6 : 1),
+          ),
+          child: Text(
+            v,
+            style: F.s(22, w: FontWeight.w800, c: on ? Pal.on(th.acc) : p.fg),
+          ),
+        ),
+      );
+    }
+
+    Widget item(int i) {
+      final q = u.qs[pg.qi[i]];
+      final speaking = playing == i;
+      final flag = r.flags.contains(pg.key(pg.qi[i]));
+      return Press(
+        onTap: () => setState(() => active = i),
+        selected: active == i,
+        label: '${pg.first + i}',
+        scale: .99,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
+          decoration: BoxDecoration(
+            color: speaking ? th.acc.withValues(alpha: .10) : p.cardC,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: speaking || active == i ? th.acc : p.line, width: active == i ? 1.6 : 1),
+          ),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 40,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Text(
+                          '${pg.first + i}',
+                          style: F.s(15, w: FontWeight.w800, c: speaking ? th.acc : p.soft, feat: F.tab),
+                        ),
+                        if (flag) ...[const SizedBox(width: 3), Icon2(I.star, size: 12, color: th.acc, width: 2.4)],
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Icon2(I.speaker, size: 15, color: speaking ? th.acc : p.mute, width: 2),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: SizedBox(height: 84, child: SceneImg(q.img, color: p.fg)),
+              ),
+              const SizedBox(width: 10),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [mark(i, '√', t.ppTrue), const SizedBox(height: 8), mark(i, '×', t.ppFalse)],
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return [
+      Text(t.ppTfHow, style: F.s(13, c: p.soft)),
+      const SizedBox(height: 10),
+      LayoutBuilder(
+        builder: (c, k) {
+          final cols = k.maxWidth >= 560 ? 2 : 1;
+          final w = (k.maxWidth - (cols - 1) * 10) / cols;
+          return Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [for (var i = 0; i < pg.n; i++) SizedBox(width: w, child: item(i))],
+          );
+        },
+      ),
+    ];
+  }
+
+  /// BCT（B） reading 3: four texts A–D above; under them each statement takes a text (a text may come back)
+  ({List<Widget> top, List<Widget> bottom}) _matchParts(BuildContext context, PPage pg) {
+    final th = Th.of(context);
+    final p = th.p;
+    final t = app.t;
+    final r = run!;
+    final u = pg.u;
+    Widget text(POpt o) => Paper(
+      radius: 16,
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 26,
+            height: 26,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: th.acc.withValues(alpha: .14), shape: BoxShape.circle),
+            child: Text(
+              o.a,
+              style: F.s(13.5, w: FontWeight.w800, c: th.acc),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(child: ZhText(o.z, size: 16.5)),
+        ],
+      ),
+    );
+    Widget letters(int i) {
+      final got = r.ans[pg.key(pg.qi[i])];
+      return Row(
+        children: [
+          for (final (k, o) in u.opt.indexed) ...[
+            if (k > 0) const SizedBox(width: 8),
+            Expanded(
+              child: Press(
+                onTap: () => _answer(pg, i, o.a),
+                selected: got == o.a,
+                label: '${pg.first + i}, ${o.a}',
+                scale: .95,
+                child: Container(
+                  height: 48,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: got == o.a ? th.acc : p.cardC,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: got == o.a ? th.acc : p.line),
+                  ),
+                  child: Text(
+                    o.a,
+                    style: F.s(17, w: FontWeight.w800, c: got == o.a ? Pal.on(th.acc) : p.fg),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      );
+    }
+
+    return (
+      top: [
+        if (u.ask.isNotEmpty) ...[ZhText(u.ask, size: 16.5), const SizedBox(height: 10)],
+        for (final o in u.opt) ...[text(o), const SizedBox(height: 8)],
+      ],
+      bottom: [
+        Text(t.ppMtHow, style: F.s(13, c: p.soft)),
+        const SizedBox(height: 10),
+        for (var i = 0; i < pg.n; i++) ...[
+          _qHead(context, pg, i, ask: u.qs[pg.qi[i]].z),
+          letters(i),
+          const SizedBox(height: 16),
+        ],
       ],
     );
   }
@@ -1500,6 +1688,8 @@ class _PaperState extends State<PaperScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _qHead(context, pg, 0, ask: u.ask),
+        // BCT（B）: the chart or the letter the task is about
+        if (u.chart != null || u.text.isNotEmpty) ...[PaperDoc(u), const SizedBox(height: 12)],
         if (u.img.isNotEmpty)
           Container(
             height: 150,
@@ -1512,6 +1702,7 @@ class _PaperState extends State<PaperScreen> {
             padding: const EdgeInsets.all(20),
             child: SceneImg(u.img.first.z, color: p.fg),
           ),
+        if (u.words.isNotEmpty) ...[
         Text(
           t.ppEsWords,
           style: F.s(13, w: FontWeight.w700, c: p.soft),
@@ -1543,6 +1734,7 @@ class _PaperState extends State<PaperScreen> {
           ],
         ),
         const SizedBox(height: 12),
+        ],
         Glass(
           inner: true,
           radius: 16,
@@ -1627,6 +1819,403 @@ class _PaperState extends State<PaperScreen> {
       ],
     );
   }
+}
+
+/// a BCT page's material as it is printed: an email, a text message, a shop page, a notice, a business card, a table,
+/// a sign, a chart or an article (u.look; a form when u.k is 'form'). Text only: lines split by "/", table cells by
+/// "|", "__word__" underlined
+class PaperDoc extends StatelessWidget {
+  final PUnit u;
+  const PaperDoc(this.u, {super.key});
+
+  static List<String> _lines(String s) => [for (final x in s.split('/')) if (x.trim().isNotEmpty) x.trim()];
+
+  /// a line with its underlined words (the article's "第二段中画线的词语")
+  static Widget rich(String z, TextStyle st, {TextAlign align = TextAlign.start}) {
+    if (!z.contains('__')) return Text(z, style: st, textAlign: align);
+    final parts = z.split('__');
+    return Text.rich(
+      TextSpan(
+        children: [
+          for (final (i, x) in parts.indexed)
+            TextSpan(text: x, style: i.isOdd ? st.copyWith(decoration: TextDecoration.underline, decorationThickness: 1.6) : null),
+        ],
+      ),
+      style: st,
+      textAlign: align,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final th = Th.of(context);
+    final p = th.p;
+    final body = F.s(17, family: F.hz, c: p.fg, h: 1.6);
+    final small = F.s(14, family: F.hz, c: p.soft, h: 1.45);
+    final lines = _lines(u.text);
+    Widget frame(Widget child, {EdgeInsets pad = const EdgeInsets.fromLTRB(16, 14, 16, 14), double radius = 16}) => Container(
+      padding: pad,
+      decoration: BoxDecoration(
+        color: p.cardC,
+        borderRadius: BorderRadius.circular(radius),
+        border: Border.all(color: p.line),
+      ),
+      child: child,
+    );
+    Widget paras() => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final l in lines)
+          Padding(padding: const EdgeInsets.only(bottom: 6), child: rich(l, body)),
+      ],
+    );
+
+    if (u.k == 'form') {
+      // a form: label and value per row; a blank is the question's number in brackets
+      return frame(
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (u.head.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Text(u.head.first, textAlign: TextAlign.center, style: F.s(18, family: F.hz, w: FontWeight.w700, c: p.fg)),
+              ),
+            for (final l in lines)
+              Container(
+                padding: const EdgeInsets.symmetric(vertical: 7),
+                decoration: BoxDecoration(border: Border(bottom: BorderSide(color: p.line))),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(flex: 2, child: Text(l.split('：').first, style: body.copyWith(color: p.soft))),
+                    Expanded(flex: 3, child: Text(l.contains('：') ? l.substring(l.indexOf('：') + 1) : '', style: body)),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      );
+    }
+    switch (u.look) {
+      case 'email':
+        return frame(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final h in u.head) Text(h, style: small),
+              Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Divider(height: 1, color: p.line)),
+              paras(),
+            ],
+          ),
+        );
+      case 'sms':
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (u.head.isNotEmpty) Padding(padding: const EdgeInsets.only(left: 6, bottom: 6), child: Text(u.head.join('  '), style: small)),
+            Container(
+              padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+              margin: const EdgeInsets.only(right: 40),
+              decoration: BoxDecoration(
+                color: th.acc.withValues(alpha: .10),
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(4),
+                  topRight: Radius.circular(18),
+                  bottomLeft: Radius.circular(18),
+                  bottomRight: Radius.circular(18),
+                ),
+              ),
+              child: paras(),
+            ),
+          ],
+        );
+      case 'web':
+        return frame(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, h) in u.head.indexed)
+                Text(h, style: i == 0 ? F.s(18, family: F.hz, w: FontWeight.w700, c: p.fg) : F.s(16, family: F.hz, w: FontWeight.w700, c: p.bad)),
+              const SizedBox(height: 8),
+              paras(),
+            ],
+          ),
+        );
+      case 'notice':
+        return Container(
+          padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+          decoration: BoxDecoration(
+            color: p.cardC,
+            borderRadius: BorderRadius.circular(6),
+            border: Border.all(color: p.fg.withValues(alpha: .45), width: 1.6),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (u.head.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Text(u.head.first, textAlign: TextAlign.center, style: F.s(20, family: F.hz, w: FontWeight.w700, c: p.fg)),
+                ),
+              paras(),
+              for (final h in u.head.skip(1)) Text(h, textAlign: TextAlign.right, style: body),
+            ],
+          ),
+        );
+      case 'card':
+        // a business card: company, the name large, the title, then the contact lines
+        return Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 380),
+            child: AspectRatio(
+              aspectRatio: 1.7,
+              child: frame(
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (u.head.isNotEmpty) Text(u.head[0], style: small.copyWith(fontWeight: FontWeight.w700)),
+                    const Spacer(),
+                    if (u.head.length > 1)
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(u.head[1], style: F.s(24, family: F.hz, w: FontWeight.w700, c: p.fg)),
+                          if (u.head.length > 2) ...[const SizedBox(width: 10), Text(u.head[2], style: small)],
+                        ],
+                      ),
+                    const Spacer(),
+                    for (final l in lines) Text(l, style: F.s(13, family: F.hz, c: p.soft, h: 1.35)),
+                  ],
+                ),
+                radius: 10,
+              ),
+            ),
+          ),
+        );
+      case 'table':
+        final rows = [for (final l in lines) l.split('|').map((x) => x.trim()).toList()];
+        final cols = rows.fold<int>(0, (a, r) => math.max(a, r.length));
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (u.head.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(u.head.first, textAlign: TextAlign.center, style: F.s(17, family: F.hz, w: FontWeight.w700, c: p.fg)),
+              ),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Table(
+                defaultColumnWidth: const IntrinsicColumnWidth(),
+                border: TableBorder.all(color: p.line),
+                children: [
+                  for (final (i, r) in rows.indexed)
+                    TableRow(
+                      decoration: BoxDecoration(color: i == 0 ? p.sunk : p.cardC),
+                      children: [
+                        for (var c = 0; c < cols; c++)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                            child: Text(
+                              c < r.length ? r[c] : '',
+                              style: F.s(15, family: F.hz, w: i == 0 ? FontWeight.w700 : FontWeight.w400, c: p.fg, h: 1.4),
+                            ),
+                          ),
+                      ],
+                    ),
+                ],
+              ),
+            ),
+            for (final h in u.head.skip(1)) Padding(padding: const EdgeInsets.only(top: 6), child: Text(h, style: small)),
+          ],
+        );
+      case 'sign':
+        return Center(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 18),
+            decoration: BoxDecoration(
+              color: p.cardC,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: p.bad, width: 2.4),
+            ),
+            child: Column(
+              children: [
+                for (final (i, l) in lines.indexed)
+                  Text(
+                    l,
+                    textAlign: TextAlign.center,
+                    style: i == 0 ? F.s(26, family: F.hz, w: FontWeight.w800, c: p.fg) : small,
+                  ),
+              ],
+            ),
+          ),
+        );
+    }
+    // a chart (with its commentary), an article, or the task's letter
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (u.head.isNotEmpty && u.look != 'article')
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(u.head.first, textAlign: TextAlign.center, style: F.s(17, family: F.hz, w: FontWeight.w700, c: p.fg)),
+          ),
+        if (u.chart != null) ...[PaperChart(u.chart!), const SizedBox(height: 10)],
+        if (u.look == 'article' && u.head.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(u.head.first, textAlign: TextAlign.center, style: F.s(18, family: F.hz, w: FontWeight.w700, c: p.fg)),
+          ),
+        if (lines.isNotEmpty)
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final l in lines)
+                Padding(padding: const EdgeInsets.only(bottom: 8), child: rich('　　$l', body)),
+            ],
+          ),
+      ],
+    );
+  }
+}
+
+/// a chart as printed (no numbers on the bars: read them off the scale); TalkBack hears every value
+class PaperChart extends StatelessWidget {
+  final PChart c;
+  const PaperChart(this.c, {super.key});
+  @override
+  Widget build(BuildContext context) {
+    final th = Th.of(context);
+    final p = th.p;
+    final colors = [th.acc, p.fg.withValues(alpha: .55), p.good, p.bad, p.soft, p.mute];
+    final legend = c.t == 'pie' ? [for (final r in c.rows) r.label] : c.series;
+    return Semantics(
+      label: c.spoken(),
+      child: ExcludeSemantics(
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
+          decoration: BoxDecoration(color: p.cardC, borderRadius: BorderRadius.circular(16), border: Border.all(color: p.line)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (c.unit.isNotEmpty) Text(c.unit, style: F.s(13, family: F.hz, c: p.soft)),
+              const SizedBox(height: 6),
+              SizedBox(
+                height: 190,
+                child: CustomPaint(
+                  painter: _ChartPainter(c, colors, p.fg, p.line, p.soft),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 14,
+                runSpacing: 6,
+                children: [
+                  for (final (i, s) in legend.indexed)
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          width: 12,
+                          height: 12,
+                          decoration: BoxDecoration(color: colors[i % colors.length], borderRadius: BorderRadius.circular(3)),
+                        ),
+                        const SizedBox(width: 6),
+                        Text(s, style: F.s(13.5, family: F.hz, c: p.fg)),
+                      ],
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ChartPainter extends CustomPainter {
+  final PChart c;
+  final List<Color> colors;
+  final Color ink, line, soft;
+  _ChartPainter(this.c, this.colors, this.ink, this.line, this.soft);
+
+  void _text(Canvas cv, String s, Offset at, {double size = 12, Color? color, bool center = true, bool right = false}) {
+    final tp = TextPainter(
+      text: TextSpan(text: s, style: F.s(size, family: F.hz, c: color ?? soft)),
+      textDirection: TextDirection.ltr,
+    )..layout(maxWidth: 120);
+    final dx = right ? at.dx - tp.width : (center ? at.dx - tp.width / 2 : at.dx);
+    tp.paint(cv, Offset(dx, at.dy));
+  }
+
+  @override
+  void paint(Canvas cv, Size size) {
+    if (c.t == 'pie') {
+      final total = c.rows.fold<double>(0, (a, r) => a + (r.v.isEmpty ? 0 : r.v.first));
+      final rr = math.min(size.width, size.height) / 2 - 6;
+      final ctr = Offset(size.width / 2, size.height / 2);
+      var a0 = -math.pi / 2;
+      for (final (i, r) in c.rows.indexed) {
+        final sw = total == 0 ? 0.0 : (r.v.first / total) * math.pi * 2;
+        cv.drawArc(Rect.fromCircle(center: ctr, radius: rr), a0, sw, true, Paint()..color = colors[i % colors.length]);
+        final mid = a0 + sw / 2;
+        _text(cv, '${(r.v.first / math.max(1e-9, total) * 100).round()}%', ctr + Offset(math.cos(mid), math.sin(mid)) * rr * .62 - const Offset(0, 7),
+            color: ink, size: 12.5);
+        a0 += sw;
+      }
+      return;
+    }
+    // the scale: a round top, five lines
+    final top = c.rows.fold<double>(0, (a, r) => r.v.fold(a, math.max));
+    var step = 1.0;
+    for (final s in [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000]) {
+      step = s.toDouble();
+      if (top / step <= 5) break;
+    }
+    final maxV = (top / step).ceil() * step;
+    const left = 34.0, bottom = 22.0;
+    final h = size.height - bottom, w = size.width - left;
+    final grid = Paint()..color = line..strokeWidth = 1;
+    for (var y = 0.0; y <= maxV + 1e-9; y += step) {
+      final py = h - y / maxV * h;
+      cv.drawLine(Offset(left, py), Offset(size.width, py), grid);
+      _text(cv, y == y.roundToDouble() ? '${y.round()}' : '$y', Offset(left - 6, py - 7), right: true);
+    }
+    final n = c.rows.length;
+    final slot = w / n;
+    final ns = math.max(1, c.series.length);
+    if (c.t == 'line') {
+      for (var s = 0; s < ns; s++) {
+        final path = Path();
+        for (final (i, r) in c.rows.indexed) {
+          final pt = Offset(left + slot * (i + .5), h - r.v[s] / maxV * h);
+          i == 0 ? path.moveTo(pt.dx, pt.dy) : path.lineTo(pt.dx, pt.dy);
+          cv.drawCircle(pt, 3.5, Paint()..color = colors[s % colors.length]);
+        }
+        cv.drawPath(path, Paint()..color = colors[s % colors.length]..style = PaintingStyle.stroke..strokeWidth = 2.4);
+      }
+    } else {
+      final bw = math.min(26.0, slot * .7 / ns);
+      for (final (i, r) in c.rows.indexed) {
+        final x0 = left + slot * (i + .5) - bw * ns / 2;
+        for (var s = 0; s < ns && s < r.v.length; s++) {
+          final bh = r.v[s] / maxV * h;
+          cv.drawRRect(
+            RRect.fromRectAndCorners(Rect.fromLTWH(x0 + s * bw + 1, h - bh, bw - 2, bh), topLeft: const Radius.circular(3), topRight: const Radius.circular(3)),
+            Paint()..color = colors[s % colors.length],
+          );
+        }
+      }
+    }
+    for (final (i, r) in c.rows.indexed) {
+      _text(cv, r.label, Offset(left + slot * (i + .5), h + 4), color: ink);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_ChartPainter o) => o.c != c || o.ink != ink;
 }
 
 class _Pill extends StatelessWidget {
@@ -1936,6 +2525,7 @@ class _PaperResultState extends State<_PaperResult> {
                     ),
                   ),
                   const Spacer(),
+                  if (!paperBct(r.L))
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
@@ -1950,7 +2540,7 @@ class _PaperResultState extends State<_PaperResult> {
                 ],
               ),
               const SizedBox(height: 4),
-              Text(t.mkNeed(need, s.max), style: F.s(13, c: p.soft)),
+              Text(paperBct(r.L) ? t.ppBctNoPass : t.mkNeed(need, s.max), style: F.s(13, c: p.soft, h: 1.4)),
               const SizedBox(height: 14),
               for (final part in s.parts) ...[
                 Row(
@@ -1996,7 +2586,7 @@ class _PaperResultState extends State<_PaperResult> {
         ],
         if (r.secs.any((x) => x.pages.any((g) => paperEssay(g.u.k)))) ...[
           const SizedBox(height: 6),
-          Text(t.ppEsGuide, style: F.s(13, c: p.soft, h: 1.4)),
+          Text(paperBct(r.L) ? t.ppBctEsGuide : t.ppEsGuide, style: F.s(13, c: p.soft, h: 1.4)),
         ],
         const SizedBox(height: 10),
         for (final sec in r.secs)
@@ -2020,13 +2610,17 @@ class _PaperResultState extends State<_PaperResult> {
     final open = _open.contains(u.id);
     final script = <String>[
       for (final l in u.say) '${l.w.isEmpty ? '' : '${l.w}：'}${l.z}',
-      if (u.text.isNotEmpty) u.text,
+      ...u.head,
+      if (u.text.isNotEmpty) u.text.replaceAll('__', '').replaceAll('|', '　').replaceAll('/', '\n'),
+      if (u.k == 'mt')
+        for (final o in u.opt) '${o.a}  ${o.z}',
       if (u.k == 'po')
         for (final o in u.opt) '${o.a}  ${o.z}',
     ];
     final model = u.k == 'mk' || paperEssay(u.k);
     final allRight = [for (var i = 0; i < pg.n; i++) paperRight(r, pg, pg.qi[i])].every((x) => x == true);
     String optText(String a) {
+      if (u.k == 'mt' || u.k == 'tf') return a;
       for (final o in [...u.opt, ...u.img]) {
         if (o.a == a) return u.img.isNotEmpty ? a : '$a  ${o.z}';
       }

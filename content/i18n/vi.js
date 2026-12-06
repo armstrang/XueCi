@@ -695,6 +695,17 @@ I18N.vi = {
   ppCellDone: 'đã trả lời',
   ppCellFlag: 'đã đánh dấu',
   ppCellHere: 'trang này',
+  ppBctA: 'Thi thử BCT (A)',
+  ppBctB: 'Thi thử BCT (B)',
+  ppBctIntro:
+    'Cấu trúc theo đề mẫu chính thức của BCT: các phần, số câu, thời gian và số lần phát bài nghe. Câu hỏi được viết cho XueCi, không phải đề chính thức. Cuối bài bạn có điểm từng phần và lời giải mọi câu.',
+  ppBctNoPass: 'BCT không có điểm đỗ. Điểm này là hướng dẫn của XueCi để biết phần nào cần luyện thêm.',
+  ppBctEsGuide:
+    'Điểm phần viết chỉ là hướng dẫn: đủ dài và nêu những điều đề bài yêu cầu. Giám khảo thật còn chấm nội dung, ngữ pháp và hình thức thư, nên hãy so với bài mẫu.',
+  ppTfHow: 'Xem tranh và nghe từ. Chọn √ nếu khớp, × nếu không.',
+  ppMtHow: 'Với mỗi câu, chọn đoạn văn phù hợp. Một đoạn có thể dùng lại.',
+  ppTrue: 'khớp',
+  ppFalse: 'không khớp',
   ppOrdHint: 'Chạm các mảnh theo đúng thứ tự. Chạm lần nữa để bỏ ra.',
   ppOrdClear: 'Làm lại',
   ppEsWords: 'Dùng hết các từ này',

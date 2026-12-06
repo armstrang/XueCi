@@ -707,6 +707,17 @@ I18N.en = {
   ppCellDone: 'answered',
   ppCellFlag: 'marked',
   ppCellHere: 'this page',
+  ppBctA: 'BCT (A) mock exam',
+  ppBctB: 'BCT (B) mock exam',
+  ppBctIntro:
+    'It follows the official BCT sample papers: the parts, the number of questions, the time and how often each recording plays. The questions are written for XueCi, not official ones. At the end you get a score for each part and every question explained.',
+  ppBctNoPass: 'The BCT has no pass mark. This score is a XueCi guide to show which part needs practice.',
+  ppBctEsGuide:
+    'The writing score is a guide: long enough and covering what the task asks. Real examiners also mark content, grammar and letter form, so compare with the example.',
+  ppTfHow: 'Look at the picture and listen to the word. Choose √ if they match, × if not.',
+  ppMtHow: 'For each sentence, choose the text it belongs to. A text can be used again.',
+  ppTrue: 'matches',
+  ppFalse: 'does not match',
   ppOrdHint: 'Tap the pieces in order. Tap one again to take it back.',
   ppOrdClear: 'Start over',
   ppEsWords: 'Use all of these words',

@@ -15,6 +15,7 @@ kinds and their keys:
     pic   img: A=<scene> B=… (3–6 pictures); items = what is heard (listen) or read (read), answer = the picture
     pq    one question, three pictures: say: (heard) or text: (read), img: A=… B=… C=…, ans:
     dq    say: the recording (男：…/女：… lines, 问：the question); opt: A/B/C(/D); ans:
+    dq2/dq4  the same, BCT B's two-line and four-line dialogues (four options)
     mq    say: one recording; then ask:/opt:/ans: per question (two or three questions)
     pair  opt: A=…/B=…/… (replies); items = sentences, answer = the reply that goes with it
     gap   opt: A=…/…/F=… (a word bank); items = sentences with （ ）, answer = the word
@@ -28,6 +29,20 @@ kinds and their keys:
     py    items = sentences with {字|pīnyīn}: write the character for the pinyin
     mk    img: <scene>; word: <word>; ex: model sentences (/); write a sentence with the word
     tr:   (any kind) the translation of the whole block: <id> | <en>
+
+The BCT papers (Business Chinese Test, 汉考国际 sample papers BCTA0001 / BCTB0001: practice in that print, not official
+questions) live in bct-a.txt (level 101) and bct-b.txt (level 102), checked against HSK 1–2 + the BCT A words, or
+HSK 1–5 + all BCT words. They add:
+    tf    items = - <heard word> @ <scene> = √ (or ×): a picture and a heard word, true or false (BCT A listening 1)
+    form  text: a form, fields split by "/" ("姓名：张明/（36）：销售部"); opt: A–F bank; items = - （36） = C
+    mt    opt: A=<text>/B=…/D=… four texts; items = statements, answer = the text (a letter may come back; each
+          text is used at least once) (BCT B reading 3)
+    rq    may add look: email|sms|web|notice|card|table|sign|chart|article, head: lines over the text (/),
+          chart: <spec> (below); in a table the text's rows are split by "/" and the cells by "|"
+    es/el may add text: a document to answer (look: as rq), chart: <spec>, need: what a good answer covers, groups
+          split by "/", alternatives inside a group by "|" (not shown; the guide mark checks them)
+    chart spec: bar|<unit>|<series,series>|<category>=<v,v>|…  or  pie|<unit>|<label>=<v>|…  or  line|<unit>|…
+Options may run to G (BCT B reading 2: seven sentences, two spare).
 
 Options are separated by "/", dialogue lines too ("男：…/女：…"). Checks: every hanzi is in the bundled fonts, no word
 above the paper's level outside a block's "allow:" line, every picture exists, every answer is one of the options,
@@ -52,8 +67,11 @@ SPEAKERS = ('男', '女', '问')
 # names any paper may use (places and people, as on the real papers)
 NAMES = ('北京', '上海', '西安', '王丽', '张明', '李明', '大卫', '小王', '小李', '小张', '小明', '王经理', '李经理')
 SPLIT_OK = ('学会', '才能', '得了', '一道')
-GROUPS = ('pic', 'picr', 'pair', 'gap', 'gapw', 'ins', 'po')  # questions sharing pictures, replies or a list
-LETTERS = 'ABCDEF'
+GROUPS = ('pic', 'picr', 'pair', 'gap', 'gapw', 'ins', 'po', 'form')  # questions sharing pictures, replies or a list
+LETTERS = 'ABCDEFG'
+LOOKS = ('email', 'sms', 'web', 'notice', 'card', 'table', 'sign', 'chart', 'article')
+# the BCT papers: file, the HSK level their words may reach, the BCT word lists they add
+BCT = {101: ('bct-a.txt', 2, ('words-a.txt',)), 102: ('bct-b.txt', 5, ('words-a.txt', 'words.txt'))}
 
 
 def is_han(c):
@@ -65,7 +83,7 @@ def split_opts(v):
     parts = [p.strip() for p in v.split('/') if p.strip()]
     out = []
     for i, p in enumerate(parts):
-        m = re.match(r'^([A-F])\s*=\s*(.*)$', p)
+        m = re.match(r'^([A-G])\s*=\s*(.*)$', p)
         out.append((m.group(1), m.group(2).strip()) if m else (LETTERS[i], p))
     return out
 
@@ -99,6 +117,10 @@ def parse(path, level):
             head = segs[0]
             if cur['k'] == 'py':
                 q['z'] = head
+            elif cur['k'] == 'tf':
+                m = re.match(r'^(.+?)\s*@\s*(\S+)\s*=\s*(√|×)$', head)
+                assert m, f'{path}:{n}: a tf item is "- <word> @ <scene> = √|×"'
+                q['z'], q['img'], q['ans'] = m.group(1).strip(), m.group(2), m.group(3)
             else:
                 assert '=' in head, f'{path}:{n}: an item needs "= answer"'
                 q['z'], q['ans'] = [x.strip() for x in head.rsplit('=', 1)]
@@ -125,11 +147,12 @@ def parse(path, level):
 
 
 class Checker:
-    def __init__(self, vocab, level):
+    def __init__(self, vocab, level, extra=()):
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import make_speak
         self.reader = make_speak.Reader(vocab)
         self.level = level
+        self.extra = tuple(sorted(set(extra), key=len, reverse=True))  # a BCT paper's own words, longest first
         self.charset = set(open(CHARSET, encoding='utf8').read())
         self.problems = []
 
@@ -140,8 +163,10 @@ class Checker:
                     self.problems.append(f'{where}: {c} is not in the fonts')
             z = z.replace(a, '，')
         for c in z:
-            if is_han(c) and c not in self.charset:
+            if (is_han(c) or 0x2460 <= ord(c) <= 0x24ff) and c not in self.charset:
                 self.problems.append(f'{where}: {c} is not in the fonts')
+        for w in self.extra:
+            z = z.replace(w, '，')
         for w, s, l in self.reader.cut(z):
             if s is None or w in allow:
                 continue
@@ -158,14 +183,57 @@ class Checker:
         return self.reader.pinyin(z)
 
 
+def bct_words(names):
+    out = []
+    for n in names:
+        for line in open(os.path.join(ROOT, 'content', 'bct', n), encoding='utf8'):
+            if line.strip() and not line.startswith('#'):
+                out.append(line.split('|')[0].strip())
+    return out
+
+
+def parse_chart(spec, where, ck, allow):
+    """'bar|单位：万元|2011,2012|亚洲=4.3,2.5|欧洲=2.5,4.5' → {t, unit, series, rows: [[label, [v…]]]}"""
+    f = [x.strip() for x in spec.split('|')]
+    t = f[0]
+    if t not in ('bar', 'line', 'pie') or len(f) < 3:
+        ck.problems.append(f'{where}: chart is bar|unit|series|label=v,…, line|… or pie|unit|label=v|…')
+        return None
+    c = {'t': t, 'unit': f[1]}
+    rest = f[2:]
+    if t != 'pie':
+        c['series'] = [x.strip() for x in rest[0].split(',') if x.strip()]
+        rest = rest[1:]
+    rows = []
+    for x in rest:
+        lab, _, vals = x.partition('=')
+        try:
+            vs = [float(v) for v in vals.split(',') if v.strip()]
+        except ValueError:
+            vs = []
+        n = 1 if t == 'pie' else len(c['series'])
+        if len(vs) != n:
+            ck.problems.append(f'{where}: chart row "{x}" needs {n} value(s)')
+        rows.append([lab.strip(), vs])
+        ck.text(where, lab, allow)
+    if len(rows) < 2:
+        ck.problems.append(f'{where}: a chart needs two rows or more')
+    c['rows'] = rows
+    for x in [c['unit'], *c.get('series', [])]:
+        ck.text(where, x, allow)
+    return c
+
+
 def build_level(level, vocab, scenes, secret):
-    path = os.path.join(MOCK, f'{level}.txt')
+    bct = BCT.get(level)
+    path = os.path.join(MOCK, bct[0] if bct else f'{level}.txt')
     if not os.path.exists(path):
         return None, []
-    ck = Checker(vocab, level)
+    ck = Checker(vocab, bct[1] if bct else level, bct_words(bct[2]) if bct else ())
+    fname = os.path.basename(path)
     out = []
     for b in parse(path, level):
-        k, raw, where = b['k'], b['raw'], f'{level}.txt:{b["line"]} {b["id"]}'
+        k, raw, where = b['k'], b['raw'], f'{fname}:{b["line"]} {b["id"]}'
         allow = tuple(x for x in raw.get('allow', '').split('/') if x) + NAMES
         u = {'k': k, 'id': b['id']}
         tr = raw.get('tr', '')
@@ -184,11 +252,28 @@ def build_level(level, vocab, scenes, secret):
                 ck.text(where, x['z'], allow)
         if 'text' in raw:
             u['text'] = raw['text']
-            ck.text(where, raw['text'], allow)
+            ck.text(where, raw['text'].replace('__', '').replace('|', '，'), allow)
+        if 'look' in raw:
+            u['look'] = raw['look']
+            if raw['look'] not in LOOKS:
+                ck.problems.append(f'{where}: look: is one of {LOOKS}')
+        if 'head' in raw:
+            u['head'] = [x.strip() for x in raw['head'].split('/') if x.strip()]
+            for x in u['head']:
+                ck.text(where, x, allow)
+        if 'chart' in raw:
+            c = parse_chart(raw['chart'], where, ck, allow)
+            if c:
+                u['chart'] = c
+        if 'need' in raw:
+            u['need'] = [x.strip() for x in raw['need'].split('/') if x.strip()]
         if 'opt' in raw:
             u['opt'] = [[a, z] for a, z in split_opts(raw['opt'])]
             for _, z in u['opt']:
                 ck.text(where, z, allow)
+        if k == 'mt' and raw.get('ask'):
+            u['ask'] = raw['ask']  # the frame some groups have ("你的老板要去北京出差，请你预订一家宾馆。…")
+            ck.text(where, u['ask'], allow)
         if k in ('es', 'el'):
             u['ask'] = raw.get('ask', '')
             u['words'] = [x.strip() for x in raw.get('word', '').split('/') if x.strip()]
@@ -202,8 +287,11 @@ def build_level(level, vocab, scenes, secret):
             for w in u['words']:
                 if w not in u['ex'][0]:
                     ck.problems.append(f'{where}: the model essay does not use {w}')
-            if not u['words'] or not u['min']:
-                ck.problems.append(f'{where}: es needs word: and min:')
+            for g in u.get('need', []):
+                if not any(x in u['ex'][0] for x in g.split('|')):
+                    ck.problems.append(f'{where}: the model essay covers none of {g}')
+            if not (u['words'] or u.get('need')) or not u['min']:
+                ck.problems.append(f'{where}: es needs word: (or need:) and min:')
         elif 'word' in raw:
             u['word'] = raw['word']
             u['ex'] = [x.strip() for x in raw.get('ex', '').split('/') if x.strip()]
@@ -216,7 +304,12 @@ def build_level(level, vocab, scenes, secret):
         qs = []
         for q in b['qs']:
             qq = {}
-            if k == 'py':
+            if k == 'tf':
+                qq['z'], qq['img'], qq['ans'] = q['z'], q['img'], q['ans']
+                if q['img'] not in scenes:
+                    ck.problems.append(f'{where}: no picture "{q["img"]}"')
+                ck.text(where, q['z'], allow)
+            elif k == 'py':
                 m = re.search(r'\{(.+?)\|(.+?)\}', q['z'])
                 assert m, f'{where}: py item needs {{字|pīnyīn}}'
                 qq['z'] = q['z'][:m.start()] + '{}' + q['z'][m.end():]
@@ -245,7 +338,7 @@ def build_level(level, vocab, scenes, secret):
             else:
                 qq['z'] = q['z']
                 qq['ans'] = q['ans']
-                if k in GROUPS:
+                if k in GROUPS or k == 'mt':
                     ck.text(where, re.sub(r'^(男|女)[：:]', '', q['z']).replace('/', '。'), allow)
             if q.get('tr', {}).get('id'):
                 qq['tr'] = q['tr']
@@ -262,7 +355,22 @@ def build_level(level, vocab, scenes, secret):
             dup = {a for a in got if got.count(a) > 1}
             if dup:
                 ck.problems.append(f'{where}: {sorted(dup)} answer two items')
-        if k in ('dq', 'pq', 'pq2'):
+        if k == 'mt':
+            letters = [a for a, _ in u.get('opt', [])]
+            got = [q['ans'] for q in qs]
+            if len(letters) != 4:
+                ck.problems.append(f'{where}: mt needs four texts A–D')
+            for a in got:
+                if a not in letters:
+                    ck.problems.append(f'{where}: answer {a} is not a text')
+            for a in letters:
+                if a not in got:
+                    ck.problems.append(f'{where}: text {a} answers nothing')
+        if k == 'tf':
+            got = [q['ans'] for q in qs]
+            if len(qs) >= 4 and (got.count('√') == 0 or got.count('×') == 0):
+                ck.problems.append(f'{where}: tf needs both √ and ×')
+        if k in ('dq', 'dq2', 'dq4', 'pq', 'pq2'):
             letters = [a for a, _ in (u.get('opt') or u.get('img') or [])]
             if u.get('ans') not in letters:
                 ck.problems.append(f'{where}: answer {u.get("ans")} is not an option')
@@ -293,7 +401,7 @@ def build_level(level, vocab, scenes, secret):
 def shuffle_letters(u):
     """the bank is written with the right answer wherever it fell (often B); like a real paper, the options are put
     in an order of their own, the same on every build (seeded by the page's id), and the letters follow them"""
-    if u['k'] in ('py', 'mk', 'ord', 'es', 'el'):
+    if u['k'] in ('py', 'mk', 'ord', 'es', 'el', 'tf'):
         return
     rnd = random.Random(u['id'])
 
@@ -356,7 +464,7 @@ def build(vocab, secret, extra=(), prune=False):
     for x in extra:
         if x not in scenes:
             problems.append(f'speak: no picture "{x}"')
-    for level in range(1, 7):
+    for level in (*range(1, 7), *BCT):
         units, pr = build_level(level, vocab, scenes, secret)
         problems += pr
         if units:
@@ -364,6 +472,9 @@ def build(vocab, secret, extra=(), prune=False):
             for u in units:
                 for _, s in u.get('img', []):
                     used.add(s)
+                for q in u.get('qs', []):
+                    if q.get('img'):
+                        used.add(q['img'])
     made = render_scenes(used & set(scenes), scenes, prune)
     return bank, problems, made
 

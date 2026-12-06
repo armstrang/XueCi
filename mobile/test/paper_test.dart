@@ -28,9 +28,11 @@ void main() {
     final b = bankFromDisk();
     for (final l in paperPlan.keys) {
       expect(b.has(l), isTrue, reason: 'HSK $l has a plan but no bank');
+      // three options up to HSK 3 and in BCT（A）, four from HSK 4 and in BCT（B）
+      final three = l <= 3 || l == 101;
       for (final u in b.by[l]!) {
         switch (u.k) {
-          case 'pic' || 'picr' || 'pair' || 'gap' || 'gapw' || 'ins' || 'po':
+          case 'pic' || 'picr' || 'pair' || 'gap' || 'gapw' || 'ins' || 'po' || 'form':
             expect(u.qs.length, 5, reason: u.id);
             final letters = (u.img.isNotEmpty ? u.img : u.opt).map((o) => o.a).toSet();
             final ans = u.qs.map((q) => q.ans).toList();
@@ -40,14 +42,25 @@ void main() {
             expect(u.img.length, 3, reason: u.id);
             expect(u.img.map((o) => o.a), contains(u.ans), reason: u.id);
             expect(u.say, isNotEmpty, reason: u.id);
-          case 'dq':
+          case 'dq' || 'dq2' || 'dq4':
             expect(u.opt.map((o) => o.a), contains(u.ans), reason: u.id);
-            expect(u.opt.length, l <= 3 ? 3 : 4, reason: u.id);
+            expect(u.opt.length, three ? 3 : 4, reason: u.id);
+            if (u.k == 'dq2') expect(u.say.where((x) => x.w != '问').length, 2, reason: '${u.id}: two lines');
+            if (u.k == 'dq4') expect(u.say.where((x) => x.w != '问').length, 4, reason: '${u.id}: four lines');
           case 'mq' || 'ml' || 'rq':
             for (final q in u.qs) {
               expect(q.opt.map((o) => o.a), contains(q.ans), reason: u.id);
-              expect(q.opt.length, l <= 3 ? 3 : 4, reason: u.id);
+              expect(q.opt.length, three ? 3 : 4, reason: u.id);
             }
+          case 'tf':
+            for (final q in u.qs) {
+              expect(['√', '×'], contains(q.ans), reason: u.id);
+              expect(File('assets/scenes/${q.img}.png').existsSync(), isTrue, reason: '${u.id}: ${q.img}');
+            }
+          case 'mt':
+            // four texts; a text may answer twice, each answers at least once
+            expect(u.opt.length, 4, reason: u.id);
+            expect(u.qs.map((q) => q.ans).toSet(), u.opt.map((o) => o.a).toSet(), reason: u.id);
           case 'cz':
             for (final q in u.qs) {
               expect(q.opt.map((o) => o.a), contains(q.ans), reason: u.id);
@@ -60,10 +73,13 @@ void main() {
               expect(q.ans, isNotEmpty, reason: u.id);
             }
           case 'es' || 'el':
-            expect(u.words, isNotEmpty, reason: u.id);
+            expect(u.words.isNotEmpty || u.need.isNotEmpty, isTrue, reason: u.id);
             expect(u.min, greaterThan(0), reason: u.id);
             for (final w in u.words) {
               expect(u.ex.first, contains(w), reason: '${u.id}: the model essay does not use $w');
+            }
+            for (final g in u.need) {
+              expect(g.split('|').any(u.ex.first.contains), isTrue, reason: '${u.id}: the model misses $g');
             }
           case 'py':
             for (final q in u.qs) {
@@ -144,7 +160,7 @@ void main() {
     expect(paperRight(r, mk, 0), isFalse);
   });
 
-  for (final (L, theme) in [(3, 'light'), (3, 'dark'), (1, 'light'), (2, 'light'), (4, 'light'), (5, 'light'), (6, 'light')]) {
+  for (final (L, theme) in [(3, 'light'), (3, 'dark'), (1, 'light'), (2, 'light'), (4, 'light'), (5, 'light'), (6, 'light'), (101, 'light'), (102, 'light'), (102, 'dark')]) {
     testWidgets('screens HSK $L $theme', (t) async {
       await t.runAsync(() => bootApp({...sample(), 'hsk16_theme': '"$theme"', 'xc_onb': '1'}, lang: 'id'));
       app.lm.ttsReady = () => true;
@@ -180,9 +196,11 @@ void main() {
       await tapText(app.t.mkPartGo);
       await snap('first');
       // the first page: answer by tapping pictures
-      await t.tap(find.text('A').last, warnIfMissed: false);
-      await t.pump(const Duration(milliseconds: 300));
-      await t.tap(find.text('C').last, warnIfMissed: false);
+      // (BCT（A） opens on true/false items: √ and ×)
+      for (final x in L == 101 ? const ['√', '×'] : const ['A', 'C']) {
+        await t.tap(find.text(x).last, warnIfMissed: false);
+        await t.pump(const Duration(milliseconds: 300));
+      }
       await snap('first-answered');
       final names = <String>[];
       // walk the paper: next, next … (a section's end asks once more)
