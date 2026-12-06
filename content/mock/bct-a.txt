@@ -101,8 +101,8 @@ tr: Komputer ini berapa? — Dulu lima ribu, sekarang diskon 20 %, jadi empat ri
 
 ## dq a4
 say: 女：你下午有空吗？我们讨论一下那个计划。/男：下午我要去机场接客户，明天上午吧。/问：男的下午要做什么？
-opt: 开会/去机场/写计划
-ans: B
+opt: 去接人/讨论计划/写计划
+ans: A
 allow: 接
 tr: Sore ini ada waktu? Kita bahas rencana itu. — Sore aku harus jemput klien ke bandara, besok pagi saja. Sore ini si laki-laki mau ke mana? | Are you free this afternoon? Let's discuss that plan. — I'm picking up a client at the airport; tomorrow morning then. What will the man do this afternoon?
 
@@ -191,7 +191,7 @@ look: notice
 head: 通知/行政部/5月20日
 text: 下星期一（5月23日）上午九点在三楼会议室开会，请各部门经理准时参加。
 ask: ★谁要参加这个会议？
-opt: 所有员工/各部门经理/新同事
+opt: 所有员工/部门的经理/新同事
 ans: B
 allow: 行政部/各/所有
 tr: Pengumuman: Senin depan (23 Mei) jam 9 pagi rapat di ruang rapat lantai 3; semua manajer bagian harap hadir tepat waktu. | Notice: next Monday (23 May) at 9 a.m., meeting in the third-floor meeting room; all department managers please attend on time.
@@ -201,7 +201,7 @@ look: sms
 head: 张先生
 text: 李经理，我的航班推迟了，可能要晚两个小时到。会议能不能改到下午四点？
 ask: ★张先生为什么要改会议时间？
-opt: 生病了/航班推迟了/太忙了
+opt: 生病了/飞机晚了/太忙了
 ans: B
 tr: SMS dari Tuan Zhang: Manajer Li, penerbangan saya tertunda, mungkin terlambat dua jam. Bisakah rapat diundur ke jam 4 sore? | Text from Mr Zhang: Manager Li, my flight is delayed and I may be two hours late. Could the meeting move to 4 p.m.?
 
@@ -223,7 +223,7 @@ ask: ★这家公司要找什么人？
 opt: 司机/销售员/会计
 ans: B
 ask: ★要做这个工作，需要：
-opt: 会开车/会说汉语和英语/会用电脑
+opt: 会开车/汉语英语都会/会用电脑
 ans: B
 allow: 招聘/要求/以上/有意者/简历
 tr: Lowongan: kami mencari dua tenaga penjual; syarat bisa bahasa Mandarin dan Inggris, pengalaman kerja minimal satu tahun; kerja Senin–Jumat; kirim CV ke hr@dongfang.com. | Hiring: two salespeople wanted; must speak Chinese and English, at least a year's experience; Mon–Fri; send your CV to hr@dongfang.com.
@@ -453,13 +453,13 @@ tr: Kamar Anda 805, ini kartu kamarnya. — Terima kasih, sarapan mulai jam bera
 
 ## dq b4
 say: 男：我们的样品你看了吗？/女：看了，质量不错，就是价格有点儿贵。/问：女的觉得样品怎么样？
-opt: 质量不好/价格有点儿贵/颜色不好看
+opt: 质量不好/不太便宜/颜色不好看
 ans: B
 tr: Sampel kami sudah dilihat? — Sudah, kualitasnya bagus, hanya harganya agak mahal. Bagaimana pendapat si perempuan tentang sampel itu? | Have you looked at our samples? — Yes, good quality, just a bit expensive. What does the woman think of the samples?
 
 ## dq b5
 say: 女：喂，你到哪儿了？会议马上开始了。/男：路上堵车，我还要二十分钟。/问：男的为什么还没到？
-opt: 起晚了/堵车/走错路了
+opt: 起晚了/车太多/走错路了
 ans: B
 allow: 起晚
 tr: Halo, sudah sampai mana? Rapat segera mulai. — Macet di jalan, masih dua puluh menit lagi. Kenapa si laki-laki belum sampai? | Hello, where are you? The meeting's about to start. — Stuck in traffic; another twenty minutes. Why hasn't the man arrived?
@@ -586,7 +586,7 @@ look: notice
 head: 寻物启事
 text: 本人昨天下午在三楼会议室丢了一个黑色的包，里面有笔记本电脑和文件。有人看见请给我打电话：13911116655。非常感谢！——销售部小林
 ask: ★小林的包里有什么？
-opt: 钱和手机/电脑和文件/护照和机票
+opt: 钱和手机/文件和电脑/护照和机票
 ans: B
 allow: 寻物启事/本人/丢/感谢/销售部/小林
 tr: Barang hilang: kemarin sore tas hitam saya tertinggal di ruang rapat lantai 3, isinya laptop dan dokumen; yang melihat mohon telepon 13911116655. — Xiao Lin, bagian penjualan | Lost: a black bag left in the third-floor meeting room yesterday afternoon, with a laptop and documents inside; please call 13911116655. — Xiao Lin, Sales
@@ -634,7 +634,7 @@ tr: Mr Li, penerbangan MU5103 Anda tertunda karena cuaca; jadwal baru 14.20, moh
 ## rq b12
 text: 我叫王明，是一家电脑公司的销售员。我每天早上八点半到公司，先看电子邮件，然后给客户打电话。下午我经常出去见客户，介绍我们的新产品。我的工作很忙，但是我很喜欢。
 ask: ★王明下午经常做什么？
-opt: 看邮件/见客户/写报告
+opt: 看邮件/跟客户见面/写报告
 ans: B
 ask: ★王明觉得他的工作怎么样？
 opt: 很忙，但是喜欢/很累，不喜欢/不忙，很简单
@@ -824,7 +824,7 @@ tr: Bahasa Mandarinmu bagus, sudah belajar berapa lama? — Tiga tahun, setiap h
 
 ## dq c7
 say: 男：明天的会议取消了，你知道吗？/女：不知道，为什么取消了？/男：经理生病了。/问：会议为什么取消了？
-opt: 经理生病了/下雨了/客户没来
+opt: 经理病了/下雨了/客户没来
 ans: A
 tr: Rapat besok dibatalkan, tahu? — Tidak, kenapa? — Manajer sakit. Kenapa rapat dibatalkan? | Tomorrow's meeting's been cancelled, did you know? — No, why? — The manager's ill. Why was the meeting cancelled?
 
