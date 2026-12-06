@@ -30,7 +30,7 @@ class PLine {
 
 /// one question of a page
 class PQ {
-  final String z, zp, ask, askp, ans, hz, py;
+  final String z, zp, ask, askp, ans, hz, py, img; // img: a true/false item's picture (BCT A listening 1)
   final List<POpt> opt;
   final Map<String, String> tr;
   const PQ({
@@ -41,18 +41,45 @@ class PQ {
     this.ans = '',
     this.hz = '',
     this.py = '',
+    this.img = '',
     this.opt = const [],
     this.tr = const {},
   });
 }
 
+/// a chart printed on a BCT page (bar / line with series, or pie): rows of a label and its values
+class PChart {
+  final String t, unit;
+  final List<String> series;
+  final List<({String label, List<double> v})> rows;
+  const PChart(this.t, this.unit, this.series, this.rows);
+  static PChart? of(Object? v) {
+    if (v is! Map) return null;
+    return PChart('${v['t']}', '${v['unit'] ?? ''}', [for (final x in (v['series'] as List? ?? const [])) '$x'], [
+      for (final r in (v['rows'] as List? ?? const []))
+        (label: '${(r as List)[0]}', v: [for (final x in r[1] as List) (x as num).toDouble()]),
+    ]);
+  }
+
+  /// every number in words, for TalkBack (the printed chart has none on its bars)
+  String spoken() => [
+    unit,
+    for (final r in rows) '${r.label} ${[for (final (i, x) in r.v.indexed) '${series.length > i ? '${series[i]} ' : ''}${_n(x)}'].join('，')}',
+  ].where((x) => x.isNotEmpty).join('；');
+  static String _n(double x) => x == x.roundToDouble() ? '${x.round()}' : '$x';
+}
+
 /// one page of the paper: a group of questions sharing what is heard or read
 class PUnit {
   final String k, id, text, tp, ans, word, ask;
+  final String look; // a BCT page's material: email, sms, web, notice, card, table, sign, chart, article ('' = text)
+  final List<String> head; // the lines over it (sender, subject, a notice's title…)
+  final PChart? chart;
   final int min; // an essay: the least characters
   final List<POpt> img, opt;
   final List<PLine> say;
   final List<String> ex, words;
+  final List<String> need; // what a good BCT answer covers (groups, alternatives split by |): the guide mark only
   final List<PQ> qs;
   final Map<String, String> tr;
   const PUnit({
@@ -63,6 +90,10 @@ class PUnit {
     this.ans = '',
     this.word = '',
     this.ask = '',
+    this.look = '',
+    this.head = const [],
+    this.chart,
+    this.need = const [],
     this.min = 0,
     this.words = const [],
     this.img = const [],
@@ -86,6 +117,10 @@ class PUnit {
     ans: '${j['ans'] ?? ''}',
     word: '${j['word'] ?? ''}',
     ask: '${j['ask'] ?? ''}',
+    look: '${j['look'] ?? ''}',
+    head: [for (final x in (j['head'] as List? ?? const [])) '$x'],
+    chart: PChart.of(j['chart']),
+    need: [for (final x in (j['need'] as List? ?? const [])) '$x'],
     min: (j['min'] as num?)?.toInt() ?? 0,
     words: [for (final x in (j['words'] as List? ?? const [])) '$x'],
     img: POpt.list(j['img']),
@@ -102,6 +137,7 @@ class PUnit {
           ans: '${q['ans'] ?? ''}',
           hz: '${q['hz'] ?? ''}',
           py: '${q['py'] ?? ''}',
+          img: '${q['img'] ?? ''}',
           opt: POpt.list(q['opt']),
           tr: _tr(q['tr']),
         ),
@@ -146,18 +182,24 @@ class PPart {
   const PPart(this.sec, this.no, this.zh, this.k, this.n);
 }
 
+/// the BCT papers sit in the bank as levels 101 (BCT A) and 102 (BCT B), like their saved results
+bool paperBct(int L) => L >= 101;
+
 /// minutes per section (listen, read, write): LM.mockPaper's, except the HSK 5–6 writing, which is two essays on the
-/// new paper (40 and 45 minutes; the engine's own mock keeps its six sentences in 30)
+/// new paper (40 and 45 minutes; the engine's own mock keeps its six sentences in 30), and the BCT papers (sample
+/// papers BCTA0001 / BCTB0001: A listening about 20, reading 30, writing 10; B about 35, 60, 40)
 List<int> paperMinutes(int L) => switch (L) {
   5 => const [25, 35, 40],
   6 => const [30, 40, 45],
+  101 => const [20, 30, 10],
+  102 => const [35, 60, 40],
   _ => LM.mockPaper[L]!.min,
 };
 
 /// questions and minutes per section as the Tests screen shows them: the written paper's where there is one
 ({List<int> n, List<int> min}) paperShape(int L) {
   final plan = paperPlan[L];
-  if (plan == null) return LM.mockPaper[L]!;
+  if (plan == null) return paperBct(L) ? LM.bctPaper[L]! : LM.mockPaper[L]!;
   return (
     n: [for (final k in LM.mockSections) plan.where((p) => p.sec == k).fold(0, (a, p) => a + p.n)],
     min: [for (final (i, k) in LM.mockSections.indexed) plan.any((p) => p.sec == k) ? paperMinutes(L)[i] : 0],
@@ -215,6 +257,27 @@ const Map<int, List<PPart>> paperPlan = {
     PPart('write', 1, '用所给词语写短文', 'es', 1),
     PPart('write', 2, '根据题目写文章', 'el', 1),
   ],
+  // BCT（A）: 30 / 30 / 10, every recording twice; the real paper prints no instruction, only 第N部分 and the numbers
+  101: [
+    PPart('listen', 1, '看图片，听词语，判断对错', 'tf', 10),
+    PPart('listen', 2, '听句子，选择对应的图片', 'pq', 10),
+    PPart('listen', 3, '听对话，选择正确答案', 'dq', 10),
+    PPart('read', 1, '选词填空', 'gap', 5),
+    PPart('read', 1, '选词填表', 'form', 5),
+    PPart('read', 2, '阅读材料，选择正确答案', 'rq', 20),
+    PPart('write', 1, '看拼音，写汉字', 'py', 10),
+  ],
+  // BCT（B）: 50 / 40 / 2, every recording once, four options; writing: a chart (80 字) and a letter (150 字)
+  102: [
+    PPart('listen', 1, '听对话，选择正确答案', 'dq2', 20),
+    PPart('listen', 2, '听较长的对话，选择正确答案', 'dq4', 15),
+    PPart('listen', 3, '听对话或讲话，选择正确答案', 'mq', 15),
+    PPart('read', 1, '阅读材料，选择正确答案', 'rq', 20),
+    PPart('read', 2, '选句填空', 'ins', 10),
+    PPart('read', 3, '请确定哪个句子和哪段文字有关系', 'mt', 10),
+    PPart('write', 1, '看图写短文', 'es', 1),
+    PPart('write', 2, '写信', 'el', 1),
+  ],
   3: [
     PPart('listen', 1, '听对话，选择最匹配的图片', 'pic', 10),
     PPart('listen', 2, '听对话，选择正确答案', 'dq', 10),
@@ -228,7 +291,7 @@ const Map<int, List<PPart>> paperPlan = {
 };
 
 /// the kinds of page where five questions share one list of pictures, replies or words
-const paperGroups = {'pic', 'picr', 'pair', 'gap', 'gapw', 'ins', 'po'};
+const paperGroups = {'pic', 'picr', 'pair', 'gap', 'gapw', 'ins', 'po', 'form'};
 
 /// pages with a recording and several questions (a dialogue or a talk)
 const paperTalks = {'mq', 'ml'};
@@ -238,6 +301,9 @@ const paperTexts = {'rq', 'cz'};
 
 /// an essay page (short or long)
 bool paperEssay(String k) => k == 'es' || k == 'el';
+
+/// a page of one dialogue and its question (dq2 / dq4: BCT B's two- and four-line dialogues)
+bool paperOne(String k) => k == 'dq' || k == 'dq2' || k == 'dq4';
 
 /// a page of the paper being sat: its part, its page from the bank, the questions of it asked (a short paper may
 /// ask fewer of a page of writing) and the number of its first question
@@ -296,12 +362,14 @@ bool? paperRight(PaperRun r, PPage pg, int i) {
       final h = _hanOnly(got);
       return got.contains(u.word) && h.length >= mkMinChars(r.L);
     case 'es' || 'el':
-      // a guide too: every given word is used and it is long enough
-      return u.words.every(got.contains) && _hanOnly(got).length >= u.min;
+      // a guide too: every given word is used, what the task asks for is there (BCT) and it is long enough
+      return u.words.every(got.contains) &&
+          u.need.every((g) => g.split('|').any(got.contains)) &&
+          _hanOnly(got).length >= u.min;
     case 'ord':
       final h = _hanOnly(got);
       return u.qs[i].ans.split('；').any((a) => _hanOnly(a) == h);
-    case 'dq' || 'pq' || 'pq2':
+    case 'dq' || 'dq2' || 'dq4' || 'pq' || 'pq2':
       return got == u.ans;
     default:
       return got == u.qs[i].ans;
@@ -312,7 +380,7 @@ String paperAnswer(PPage pg, int i) => switch (pg.u.k) {
   'py' => pg.u.qs[i].hz,
   'mk' || 'es' || 'el' => pg.u.ex.isEmpty ? '' : pg.u.ex.first,
   'ord' => pg.u.qs[i].ans.split('；').first,
-  'dq' || 'pq' || 'pq2' => pg.u.ans,
+  'dq' || 'dq2' || 'dq4' || 'pq' || 'pq2' => pg.u.ans,
   _ => pg.u.qs[i].ans,
 };
 
@@ -320,7 +388,7 @@ class PaperScore {
   final List<({String k, int n, int right, int score})> parts;
   final int total, max;
   const PaperScore(this.parts, this.total, this.max);
-  bool get pass => total >= max * 0.6;
+  bool get pass => total >= max * 0.6; // HSK's guide line; the BCT has no pass mark and shows none
 }
 
 PaperScore paperScore(PaperRun r) {

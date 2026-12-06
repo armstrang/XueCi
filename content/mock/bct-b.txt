@@ -1,0 +1,1410 @@
+# BCT（B） simulation bank (商务汉语考试 BCT（B）: 听力 50 · 阅读 40 · 写作 2; about 35 / 60 / 40 minutes; every
+# recording once, four options). Format: make_mock.py. Written for XueCi (Claude, Dec 2026) after the official sample
+# paper BCTB0001; not official questions. Words: HSK 1–5 and the BCT word lists (content/bct).
+# Paper A
+
+## dq2 a1
+say: 女：王经理，李总让您十点去他办公室。/男：好，我把这份报告改完就去。/问：男的现在在做什么？
+opt: 开会/改报告/打电话/见客户
+ans: B
+tr: Manajer Wang, Direktur Li meminta Anda ke kantornya jam sepuluh. — Baik, setelah laporan ini selesai saya revisi, saya ke sana. Apa yang sedang dilakukan si laki-laki? | Manager Wang, Director Li wants you in his office at ten. — OK, I'll go once I've finished revising this report. What is the man doing now?
+
+## dq2 a2
+allow: 九五折/折
+say: 男：这批货的价格还能再低一点儿吗？/女：这已经是最低价了，如果您订五千个以上，我们可以再打九五折。/问：女的是什么意思？
+opt: 价格不能再低/订得多可以便宜/现在打九折/五千个太多了
+ans: B
+tr: Harga barang ini masih bisa turun? — Ini sudah harga terendah; kalau pesan di atas 5.000 kami beri diskon 5 % lagi. Apa maksud si perempuan? | Can the price of this batch come down further? — This is our lowest price, but for 5,000 or more we'll take another 5 % off. What does the woman mean?
+
+## dq2 a3
+say: 女：你们的新产品什么时候上市？/男：原来计划下个月，现在可能要推迟到年底了。/问：新产品可能什么时候上市？
+opt: 这个月/下个月/年底/明年
+ans: C
+tr: Produk baru kalian kapan diluncurkan? — Rencananya bulan depan, sekarang mungkin mundur ke akhir tahun. Kapan produk baru mungkin diluncurkan? | When does your new product go on sale? — It was planned for next month; it may slip to the end of the year. When might it go on sale?
+
+## dq2 a4
+say: 男：听说你们部门新来了一位经理？/女：对，他以前在一家外国公司做了十年的市场工作。/问：新经理以前做什么工作？
+opt: 市场/财务/人事/技术
+ans: A
+tr: Katanya bagian kalian punya manajer baru? — Ya, dulu dia sepuluh tahun di bidang pemasaran di perusahaan asing. Apa pekerjaan manajer baru sebelumnya? | I hear your department has a new manager? — Yes, he did marketing at a foreign company for ten years. What did the new manager do before?
+
+## dq2 a5
+say: 女：这次去广州出差，你坐飞机还是坐高铁？/男：高铁吧，从公司到火车站更方便，时间也差不多。/问：男的为什么坐高铁？
+opt: 更便宜/更方便/更安全/更舒服
+ans: B
+tr: Dinas ke Guangzhou kali ini naik pesawat atau kereta cepat? — Kereta cepat saja, dari kantor ke stasiun lebih praktis dan waktunya hampir sama. Kenapa si laki-laki naik kereta cepat? | Are you flying or taking the high-speed train to Guangzhou? — The train; the station's easier to reach from the office and it takes about the same time. Why does the man take the train?
+
+## dq2 a6
+say: 男：小林，客户的邮件你回复了吗？/女：还没有，我正在等技术部的数据。/问：女的为什么还没回复邮件？
+opt: 太忙了/在等数据/忘记了/客户没发邮件
+ans: B
+tr: Xiao Lin, email klien sudah dibalas? — Belum, saya masih menunggu data dari bagian teknis. Kenapa si perempuan belum membalas? | Xiao Lin, have you replied to the client's email? — Not yet; I'm waiting for data from the technical department. Why hasn't she replied?
+
+## dq2 a7
+allow: 客户
+say: 女：这家饭店的菜怎么样？/男：味道一般，不过环境很好，适合请客户吃饭。/问：男的觉得这家饭店怎么样？
+opt: 菜很好吃/环境不错/价格太贵/服务不好
+ans: B
+tr: Bagaimana masakan restoran ini? — Rasanya biasa, tapi suasananya bagus, cocok untuk menjamu klien. Bagaimana pendapat si laki-laki tentang restoran ini? | How's the food at this restaurant? — Average, but the setting is nice — good for entertaining clients. What does the man think of the restaurant?
+
+## dq2 a8
+say: 男：我们和那家公司的合同签了吗？/女：还没有，他们对付款方式还有一些意见。/问：合同为什么还没签？
+opt: 价格太高/付款方式有问题/交货太晚/质量不好
+ans: B
+tr: Kontrak dengan perusahaan itu sudah ditandatangani? — Belum, mereka masih keberatan soal cara pembayaran. Kenapa kontrak belum ditandatangani? | Have we signed the contract with that company? — Not yet; they still have issues with the payment terms. Why isn't the contract signed?
+
+## dq2 a9
+say: 女：请问，三号会议室怎么走？/男：坐电梯到五楼，出来往右走，第二个门就是。/问：三号会议室在几楼？
+opt: 二楼/三楼/四楼/五楼
+ans: D
+tr: Permisi, ruang rapat nomor 3 lewat mana? — Naik lift ke lantai lima, keluar belok kanan, pintu kedua. Ruang rapat nomor 3 di lantai berapa? | Excuse me, how do I get to meeting room 3? — Take the lift to the fifth floor, turn right, second door. Which floor is meeting room 3 on?
+
+## dq2 a10
+allow: 因
+say: 男：今年公司的销售情况怎么样？/女：比去年增长了百分之十五，主要是网上销售做得好。/问：销售增长主要是因为什么？
+opt: 价格降低了/网上销售好/新产品多/广告多
+ans: B
+tr: Bagaimana penjualan perusahaan tahun ini? — Naik 15 % dari tahun lalu, terutama karena penjualan daring bagus. Kenaikan penjualan terutama karena apa? | How are the company's sales this year? — Up 15 % on last year, mainly thanks to online sales. What mainly drove the growth?
+
+## dq2 a11
+say: 女：您好，我想把明天的房间改成后天的，可以吗？/男：没问题，后天还有单人间，我给您改一下。/问：女的想做什么？
+opt: 取消房间/换房间/改入住日期/多住一天
+ans: C
+tr: Halo, bisakah kamar untuk besok saya ubah ke lusa? — Tentu, lusa masih ada kamar single, saya ubahkan. Apa yang ingin dilakukan si perempuan? | Hello, can I change tomorrow's room booking to the day after? — Sure, there's still a single then; I'll change it. What does the woman want to do?
+
+## dq2 a12
+say: 男：这台机器又坏了，你给厂家打个电话吧。/女：好，还在保修期内，他们应该免费修理。/问：关于机器，可以知道什么？
+opt: 是新买的/还在保修期/要花钱修/不能修了
+ans: B
+tr: Mesin ini rusak lagi, tolong telepon pabriknya. — Baik, masih dalam garansi, seharusnya diperbaiki gratis. Apa yang bisa diketahui tentang mesin itu? | This machine's broken again; give the manufacturer a call. — OK, it's still under warranty, so the repair should be free. What do we learn about the machine?
+
+## dq2 a13
+say: 女：你下周的出差安排好了吗？/男：机票和酒店都订好了，就差签证还没办下来。/问：男的还有什么没准备好？
+opt: 机票/酒店/签证/护照
+ans: C
+tr: Dinas minggu depan sudah siap? — Tiket pesawat dan hotel sudah dipesan, tinggal visa yang belum keluar. Apa yang belum siap? | Is next week's trip sorted? — Flights and hotel are booked; only the visa hasn't come through. What isn't ready yet?
+
+## dq2 a14
+say: 男：这次的广告效果怎么样？/女：不太理想，看的人不少，可是买的人不多。/问：女的觉得广告怎么样？
+opt: 效果很好/看的人少/买的人少/花钱太多
+ans: C
+tr: Bagaimana hasil iklan kali ini? — Kurang memuaskan; banyak yang melihat tapi sedikit yang membeli. Bagaimana menurut si perempuan iklan itu? | How did this ad campaign do? — Not great; plenty of people saw it but few bought. What does the woman think of the ad?
+
+## dq2 a15
+say: 女：明天的面试你准备得怎么样了？/男：差不多了，我把公司的情况都查了一遍。/问：男的明天要做什么？
+opt: 开会/面试/出差/考试
+ans: B
+tr: Persiapan wawancara besok bagaimana? — Hampir siap, saya sudah mempelajari seluk-beluk perusahaannya. Apa yang akan dilakukan si laki-laki besok? | How's your preparation for tomorrow's interview? — Nearly there; I've looked into the company thoroughly. What will the man do tomorrow?
+
+## dq2 a16
+say: 男：这个月的工资怎么还没发？/女：财务部说银行系统出了点儿问题，明天才能到。/问：工资为什么还没发？
+opt: 公司没钱/银行系统有问题/财务部忘了/今天放假
+ans: B
+tr: Kok gaji bulan ini belum dibayar? — Kata bagian keuangan sistem bank sedang bermasalah, besok baru masuk. Kenapa gaji belum dibayar? | Why haven't this month's wages been paid? — Finance says the bank's system had a problem; they'll arrive tomorrow. Why are the wages late?
+
+## dq2 a17
+say: 女：你觉得我们应该在哪个城市开新店？/男：我看成都不错，那里的年轻人多，消费也高。/问：男的为什么选成都？
+opt: 房租便宜/年轻人多/离公司近/交通方便
+ans: B
+tr: Menurutmu toko baru sebaiknya di kota mana? — Chengdu bagus, banyak anak muda dan konsumsinya tinggi. Kenapa si laki-laki memilih Chengdu? | Which city should we open the new shop in? — Chengdu looks good: lots of young people who spend a lot. Why does the man choose Chengdu?
+
+## dq2 a18
+say: 男：这份合同你看完了吗？/女：看完了，第五条关于交货时间的地方我觉得要改一下。/问：女的觉得合同哪里有问题？
+opt: 价格/交货时间/付款方式/质量要求
+ans: B
+tr: Kontrak ini sudah selesai dibaca? — Sudah, pasal lima tentang waktu pengiriman menurut saya perlu diubah. Di mana masalah kontrak menurut si perempuan? | Have you read the contract? — Yes; I think clause five on delivery time needs changing. What does the woman think is wrong?
+
+## dq2 a19
+say: 女：您的行李超重了三公斤，需要另外付费。/男：那我把这几本书拿出来吧。/问：他们最可能在哪儿？
+opt: 酒店/机场/银行/商店
+ans: B
+tr: Bagasi Anda kelebihan tiga kilo, perlu bayar tambahan. — Kalau begitu beberapa buku ini saya keluarkan. Di mana mereka paling mungkin berada? | Your luggage is three kilos over; there's an extra charge. — Then I'll take these books out. Where are they most likely?
+
+## dq2 a20
+say: 男：我们的网站访问量最近下降得很厉害。/女：我也发现了，可能是因为页面太慢了，我让技术部检查一下。/问：女的打算怎么做？
+opt: 做广告/让技术部检查/换网站/降价
+ans: B
+tr: Jumlah kunjungan situs kita turun drastis akhir-akhir ini. — Saya juga perhatikan, mungkin karena halamannya terlalu lambat; saya minta bagian teknis memeriksanya. Apa rencana si perempuan? | Our website traffic has dropped sharply lately. — I noticed too; maybe the pages are too slow. I'll have the technical department check. What will the woman do?
+
+## dq4 a1
+say: 男：张小姐，下周二的会议改时间了。/女：改到什么时候了？/男：改到周四上午九点，地点不变。/女：好的，我通知一下其他同事。/问：会议改到什么时候了？
+opt: 周二上午/周三上午/周四上午/周四下午
+ans: C
+tr: Nona Zhang, rapat Selasa depan diubah waktunya. — Jadi kapan? — Kamis jam 9 pagi, tempatnya sama. — Baik, saya beri tahu rekan lain. Rapat diubah ke kapan? | Ms Zhang, next Tuesday's meeting has moved. — To when? — Thursday 9 a.m., same place. — OK, I'll tell the others. When is the meeting now?
+
+## dq4 a2
+say: 女：您好，我是新华公司的，想了解一下你们的打印机。/男：您需要多少台？/女：大概二十台，主要是办公室用。/男：好的，我马上给您发一份报价单。/问：男的接下来要做什么？
+opt: 送样品/发报价单/去新华公司/打电话
+ans: B
+tr: Halo, saya dari Xinhua, ingin tahu tentang printer kalian. — Perlu berapa unit? — Sekitar dua puluh, untuk kantor. — Baik, segera saya kirimkan daftar harga. Apa yang akan dilakukan si laki-laki? | Hello, I'm from Xinhua and I'd like to know about your printers. — How many do you need? — About twenty, mainly for offices. — I'll send you a quotation right away. What will the man do next?
+
+## dq4 a3
+say: 男：你的简历上写着会三种语言？/女：是的，汉语、英语和印尼语。/男：你以前用过这些语言工作吗？/女：在上一家公司，我负责和东南亚客户联系。/问：女的以前负责什么工作？
+opt: 翻译/联系东南亚客户/教语言/市场调查
+ans: B
+tr: CV-mu bilang bisa tiga bahasa? — Ya, Mandarin, Inggris dan Indonesia. — Pernah dipakai bekerja? — Di perusahaan sebelumnya saya mengurus klien Asia Tenggara. Apa tugas si perempuan dulu? | Your CV says three languages? — Yes: Chinese, English and Indonesian. — Have you used them at work? — At my last company I handled our Southeast Asian clients. What did the woman do before?
+
+## dq4 a4
+say: 女：这个月的电费怎么这么高？/男：天太热了，办公室的空调一直开着。/女：下班以后一定要记得关空调。/男：好，我明天发个通知提醒大家。/问：电费高的原因是什么？
+opt: 电价涨了/空调一直开着/加班太多/电脑太多
+ans: B
+tr: Kok tagihan listrik bulan ini tinggi sekali? — Panas sekali, AC kantor menyala terus. — Pulang kerja harus ingat matikan AC. — Baik, besok saya kirim pengumuman. Kenapa tagihan listrik tinggi? | Why is this month's electricity bill so high? — It's so hot the office air-con has been on non-stop. — Remember to switch it off after work. — OK, I'll send a reminder tomorrow. Why is the bill high?
+
+## dq4 a5
+say: 男：我们这次展会的展位订好了吗？/女：订好了，在三号馆，比去年的大一些。/男：价格呢？/女：贵了两千块，不过位置好多了。/问：关于今年的展位，下列哪项正确？
+opt: 比去年小/比去年便宜/位置更好/在五号馆
+ans: C
+tr: Stan pameran kita sudah dipesan? — Sudah, di hall 3, sedikit lebih besar dari tahun lalu. — Harganya? — Lebih mahal dua ribu, tapi lokasinya jauh lebih baik. Mana yang benar tentang stan tahun ini? | Is our booth for the trade fair booked? — Yes, in Hall 3, a bit bigger than last year. — And the price? — Two thousand more, but a much better spot. Which is true about this year's booth?
+
+## dq4 a6
+say: 女：李经理，有一位客户说收到的货少了两箱。/男：你查一下发货记录。/女：我查了，我们确实发了五十箱。/男：那可能是运输公司的问题，你马上联系他们。/问：男的认为问题可能出在哪儿？
+opt: 仓库/客户/运输公司/财务部
+ans: C
+tr: Manajer Li, ada klien bilang barangnya kurang dua dus. — Cek catatan pengiriman. — Sudah, kita memang kirim lima puluh dus. — Kalau begitu mungkin masalah perusahaan ekspedisi, segera hubungi mereka. Menurut si laki-laki masalahnya di mana? | Manager Li, a client says two boxes are missing. — Check the dispatch record. — I did; we really sent fifty. — Then it's probably the carrier; contact them now. Where does the man think the problem lies?
+
+## dq4 a7
+say: 男：听说你要去总部工作了？/女：是的，下个月就走。/男：那边工资高吗？/女：差不多，主要是那里的发展机会多。/问：女的为什么去总部？
+opt: 工资高/离家近/发展机会多/工作轻松
+ans: C
+tr: Katanya kamu mau pindah ke kantor pusat? — Ya, bulan depan. — Gajinya lebih tinggi? — Hampir sama, yang utama peluang berkembangnya banyak. Kenapa si perempuan pindah ke kantor pusat? | I hear you're moving to head office? — Yes, next month. — Is the pay better? — About the same; it's mainly the career opportunities. Why is the woman going?
+
+## dq4 a8
+say: 女：这次的年会你打算表演什么节目？/男：我不会唱歌，也不会跳舞。/女：那你可以当主持人啊，你说话很有意思。/男：好吧，我试试。/问：男的可能在年会上做什么？
+opt: 唱歌/跳舞/当主持人/不参加
+ans: C
+tr: Di acara tahunan nanti kamu mau tampil apa? — Saya tidak bisa menyanyi atau menari. — Jadi pembawa acara saja, kamu lucu kalau bicara. — Baiklah, saya coba. Apa yang mungkin dilakukan si laki-laki? | What act are you doing at the annual party? — I can't sing or dance. — Then be the host — you're funny. — OK, I'll try. What will the man probably do?
+
+## dq4 a9
+allow: 陈总/宏达
+say: 男：王总，下午三点有一位客户要来。/女：是哪家公司的？/男：是上海宏达公司的陈总，来谈下半年的订单。/女：好，你先准备一下他们去年的订货资料。/问：陈总来做什么？
+opt: 谈订单/参观工厂/签合同/送样品
+ans: A
+tr: Bu Direktur Wang, jam tiga sore ada klien datang. — Dari perusahaan mana? — Direktur Chen dari Hongda Shanghai, membahas pesanan semester dua. — Baik, siapkan data pesanan mereka tahun lalu. Apa tujuan Direktur Chen datang? | Director Wang, a client is coming at three. — From which company? — Mr Chen of Hongda, Shanghai, to discuss second-half orders. — Prepare their order records from last year. Why is Mr Chen coming?
+
+## dq4 a10
+say: 女：你们的产品能用多少年？/男：一般来说十年没问题。/女：保修多长时间？/男：三年，三年内有问题我们免费上门修理。/问：产品保修多长时间？
+opt: 一年/三年/五年/十年
+ans: B
+tr: Produk kalian bisa dipakai berapa tahun? — Biasanya sepuluh tahun tidak masalah. — Garansinya berapa lama? — Tiga tahun; selama itu kami perbaiki gratis ke rumah. Berapa lama garansinya? | How long do your products last? — Ten years, usually. — And the warranty? — Three years, with free on-site repairs. How long is the warranty?
+
+## dq4 a11
+say: 男：明天去机场接客户，你开公司的车去吧。/女：公司的车今天送去修了。/男：那你就打车吧，留好发票。/女：好的，回来交给财务。/问：女的明天怎么去机场？
+opt: 开公司的车/坐地铁/打车/坐公共汽车
+ans: C
+tr: Besok jemput klien di bandara, pakai mobil kantor. — Mobil kantor hari ini sedang diperbaiki. — Kalau begitu naik taksi, simpan kuitansinya. — Baik, nanti saya serahkan ke bagian keuangan. Bagaimana si perempuan ke bandara besok? | Take the company car to collect the client at the airport tomorrow. — It went in for repairs today. — Then take a taxi and keep the receipt. — OK, I'll give it to finance. How will the woman get to the airport?
+
+## dq4 a12
+say: 女：这个季度我们的成本又提高了。/男：主要是原材料涨价了。/女：有没有办法降低一点儿？/男：我们可以考虑换一家供应商。/问：男的有什么建议？
+opt: 提高价格/换供应商/减少员工/少生产
+ans: B
+tr: Biaya kita kuartal ini naik lagi. — Terutama karena harga bahan baku naik. — Ada cara menurunkannya? — Kita bisa pertimbangkan ganti pemasok. Apa saran si laki-laki? | Our costs rose again this quarter. — Mainly raw-material prices. — Any way to bring them down? — We could consider another supplier. What does the man suggest?
+
+## dq4 a13
+say: 男：你看了这次员工满意度调查的结果吗？/女：看了，大家对工资还比较满意。/男：最不满意的是什么？/女：是加班太多，休息时间不够。/问：员工最不满意的是什么？
+opt: 工资/加班太多/同事关系/办公环境
+ans: B
+tr: Sudah lihat hasil survei kepuasan karyawan? — Sudah, soal gaji cukup puas. — Yang paling tidak puas apa? — Lembur terlalu banyak, waktu istirahat kurang. Apa yang paling membuat karyawan tidak puas? | Seen the staff satisfaction survey results? — Yes; people are fairly happy with pay. — The biggest complaint? — Too much overtime, not enough rest. What are staff least satisfied with?
+
+## dq4 a14
+say: 女：您好，请问这件大衣可以退吗？/男：您买了几天了？/女：五天，我一次也没穿。/男：七天内可以退，请把发票给我。/问：男的让女的给他什么？
+opt: 大衣/发票/身份证/银行卡
+ans: B
+tr: Halo, mantel ini bisa dikembalikan? — Sudah berapa hari dibeli? — Lima hari, belum pernah saya pakai. — Dalam tujuh hari bisa dikembalikan, tolong berikan fakturnya. Apa yang diminta si laki-laki? | Can I return this coat? — How long ago did you buy it? — Five days; I've never worn it. — Returns are fine within seven days; may I have the receipt? What does the man ask for?
+
+## dq4 a15
+say: 男：这次培训你参加了吗？/女：参加了，讲的是怎么和客户谈判。/男：有用吗？/女：很有用，老师讲了很多真实的例子。/问：女的觉得培训怎么样？
+opt: 没意思/时间太长/很有用/太难了
+ans: C
+tr: Ikut pelatihan kali ini? — Ikut, tentang cara bernegosiasi dengan klien. — Berguna? — Sangat, pengajarnya memberi banyak contoh nyata. Bagaimana pendapat si perempuan tentang pelatihan itu? | Did you go to the training? — Yes, on negotiating with clients. — Any use? — Very; the trainer gave lots of real examples. What does the woman think of it?
+
+## mq a1
+say: 各位旅客请注意：由于天气原因，您乘坐的由北京飞往成都的CA4108次航班不能按时起飞，起飞时间推迟到晚上八点二十分。请您在候机厅耐心等候，航空公司将为您免费提供晚餐。给您带来的不便，我们深表歉意。
+ask: 航班为什么推迟？
+opt: 飞机有问题/天气不好/乘客太多/机场太忙
+ans: B
+ask: 航班几点起飞？
+opt: 6:20/7:20/8:20/9:20
+ans: C
+ask: 航空公司为旅客提供什么？
+opt: 酒店/晚餐/机票/出租车
+ans: B
+tr: Pengumuman: karena cuaca, penerbangan CA4108 Beijing–Chengdu tidak bisa berangkat tepat waktu, diundur ke 20.20; mohon menunggu di ruang tunggu, maskapai menyediakan makan malam gratis. | Announcement: owing to weather, flight CA4108 from Beijing to Chengdu is delayed to 20:20; please wait in the lounge; the airline is providing free dinner.
+
+## mq a2
+allow: 二线城市/二线/预算/短视频/平台
+say: 男：李经理，这是我们下半年的市场计划，您看一下。/女：你们打算在哪些城市做广告？/男：主要是北京、上海和广州，另外还有几个二线城市。/女：网上的广告呢？/男：网上的预算占了一半，我们打算和几个短视频平台合作。/女：好，计划写得很清楚，下周一你在部门会议上给大家介绍一下。
+ask: 男的给女的看什么？
+opt: 销售报告/市场计划/合同/广告
+ans: B
+ask: 网上广告的预算占多少？
+opt: 四分之一/三分之一/一半/全部
+ans: C
+ask: 女的让男的什么时候介绍计划？
+opt: 今天下午/明天上午/下周一/下个月
+ans: C
+tr: Manajer Li, ini rencana pemasaran semester dua. — Iklan di kota mana saja? — Terutama Beijing, Shanghai, Guangzhou, plus beberapa kota lapis dua. — Iklan daring? — Separuh anggaran, kami akan bekerja sama dengan beberapa platform video pendek. — Rencananya jelas; Senin depan presentasikan di rapat bagian. | Manager Li, here's our second-half marketing plan. — Which cities? — Mainly Beijing, Shanghai, Guangzhou and some second-tier cities. — Online? — Half the budget, with short-video platforms. — Clear plan; present it at next Monday's department meeting.
+
+## mq a3
+say: 女：您好，欢迎参加我们公司的面试。请先介绍一下您自己。/男：好的。我叫张伟，今年二十八岁，大学学的是国际贸易。毕业以后在一家进出口公司工作了四年，主要负责和日本、韩国的客户联系。/女：您为什么想来我们公司？/男：贵公司是这个行业最好的企业之一，而且我听说你们正在开发东南亚市场，我很希望在这方面有更多的发展。
+ask: 张伟大学学的是什么？
+opt: 外语/国际贸易/市场/会计
+ans: B
+ask: 张伟以前工作了几年？
+opt: 两年/三年/四年/五年
+ans: C
+ask: 张伟为什么想来这家公司？
+opt: 工资高/离家近/想在东南亚市场发展/朋友介绍
+ans: C
+tr: Wawancara kerja: Zhang Wei, 28 tahun, jurusan perdagangan internasional, empat tahun di perusahaan ekspor-impor mengurus klien Jepang dan Korea; ingin bergabung karena perusahaan ini terbaik di bidangnya dan sedang membuka pasar Asia Tenggara. | Job interview: Zhang Wei, 28, studied international trade, four years at an import-export firm handling Japanese and Korean clients; wants to join because the company leads its field and is expanding into Southeast Asia.
+
+## mq a4
+allow: 杭州/销售额/一个亿/亿/走出国门/海外/办事处
+say: 各位同事，大家好！过去的一年，在大家的努力下，我们公司的销售额第一次超过了一个亿，比前年增长了百分之三十。我们在杭州开了新的分公司，员工也从两百人增加到了三百人。明年我们的目标是走出国门，在东南亚建立第一个海外办事处。我相信，只要大家继续努力，我们一定能做得更好。最后，祝大家新年快乐，身体健康！
+ask: 这段话最可能是在什么时候说的？
+opt: 开会讨论问题时/年会上/面试时/培训时
+ans: B
+ask: 公司现在有多少员工？
+opt: 一百人/两百人/三百人/四百人
+ans: C
+ask: 公司明年的目标是什么？
+opt: 开新的分公司/在海外建办事处/增加员工/提高工资
+ans: B
+tr: Pidato acara tahunan: berkat kerja keras semua, penjualan pertama kali melampaui 100 juta, naik 30 %; cabang baru di Hangzhou, karyawan dari 200 menjadi 300; tahun depan membuka kantor perwakilan pertama di Asia Tenggara. | Annual-party speech: sales passed 100 million for the first time, up 30 %; a new Hangzhou branch; staff grew from 200 to 300; next year the first overseas office, in Southeast Asia.
+
+## mq a5
+say: 最近有一项调查，问了一千名刚工作一年的大学毕业生："你对第一份工作满意吗？"结果，只有百分之三十五的人说满意。不满意的原因中，排第一的是"工资太低"，第二是"和自己学的专业没关系"，第三是"发展机会少"。调查还发现，有百分之四十的人在一年内换过工作。专家认为，大学生在找工作以前，应该先想清楚自己真正想做什么。
+ask: 对第一份工作满意的人占多少？
+opt: 百分之二十五/百分之三十五/百分之四十/百分之六十五
+ans: B
+ask: 不满意的原因中排第一的是什么？
+opt: 工资太低/和专业没关系/发展机会少/工作太累
+ans: A
+ask: 专家建议大学生怎么做？
+opt: 多换工作/先想清楚想做什么/选工资高的/读研究生
+ans: B
+tr: Survei terhadap 1.000 lulusan yang baru setahun bekerja: hanya 35 % puas dengan pekerjaan pertama; alasan tidak puas: gaji rendah, tidak sesuai jurusan, peluang berkembang sedikit; 40 % sudah pindah kerja dalam setahun. Pakar menyarankan pikirkan dulu apa yang benar-benar ingin dilakukan. | A survey of 1,000 graduates a year into work: only 35 % were satisfied; top complaints were low pay, a job unrelated to their degree and few prospects; 40 % had changed jobs within a year. Experts advise working out what you really want first.
+
+## rq a1
+look: email
+head: 发件人：王丽（销售部）/收件人：全体销售人员/主题：关于本月销售会议
+text: 各位同事：/本月的销售会议定在3月28日（周五）下午两点，地点在八楼大会议室。请大家带上本月的销售数据和下个月的计划。如果有特殊情况不能参加，请提前一天告诉我。/谢谢！/王丽
+allow: 发件人/收件人/主题/全体/销售人员/销售部/定在/大会议室/特殊/代替/材料/数据
+ask: 写这封邮件是为了：
+opt: 通知开会/介绍产品/邀请客人/讨论计划
+ans: A
+ask: 开会时大家需要带什么？
+opt: 合同/销售数据和计划/产品样品/电脑
+ans: B
+ask: 不能参加会议的人应该：
+opt: 写报告/提前一天告诉王丽/找人代替/会后交材料
+ans: B
+tr: Email Wang Li kepada seluruh tenaga penjual: rapat penjualan bulan ini Jumat 28 Maret jam 14.00 di ruang rapat besar lantai 8; bawa data penjualan bulan ini dan rencana bulan depan; yang berhalangan beri tahu sehari sebelumnya. | Email from Wang Li to all sales staff: this month's sales meeting is Fri 28 March, 2 p.m., big meeting room, 8th floor; bring this month's figures and next month's plan; tell me a day ahead if you can't attend.
+
+## rq a2
+look: web
+head: 佳能彩色激光打印机 LBP623/￥2399　月销量1200+
+text: 打印速度：每分钟21页/支持手机无线打印/全国联保一年/满2000元免费送货上门/7天无理由退换
+allow: 佳能/彩色/激光/打印机/月销量/打印速度/无线/全国联保/联保/退换/送货上门/支持
+ask: 这台打印机：
+opt: 只能黑白打印/可以用手机打印/保修三年/不能退换
+ans: B
+ask: 关于送货，可以知道：
+opt: 要另外付运费/满2000元免费送货/只送北京/三天内送到
+ans: B
+ask: 下列哪项说法不正确？
+opt: 一分钟能打21页/一个月卖出一千多台/价格是2399元/15天内可以退
+ans: D
+tr: Halaman toko: printer laser warna Canon LBP623, ¥2.399, terjual 1.200+ per bulan; 21 halaman per menit; cetak nirkabel dari ponsel; garansi nasional satu tahun; gratis antar untuk belanja ≥2.000; retur 7 hari tanpa alasan. | Shop page: Canon colour laser printer LBP623, ¥2,399, 1,200+ sold a month; 21 pages a minute; wireless printing from phones; one-year nationwide warranty; free delivery over ¥2,000; 7-day no-reason returns.
+
+## rq a3
+look: sms
+head: 宏达公司人事部
+text: 张伟先生您好！感谢您应聘我公司市场部经理一职。我们邀请您在4月10日（周四）上午十点到公司参加第二次面试，地址：北京市海淀区中关村大街18号B座12层。请带上身份证和学历证书。如时间不方便，请回复本短信。
+allow: 宏达/人事部/应聘/一职/海淀区/中关村/大街/座/身份证/学历证书/证书/如/本短信/录取/推荐信/作品
+ask: 张伟收到这条短信以后，可能会：
+opt: 去上班/去参加面试/去出差/去培训
+ans: B
+ask: 面试时需要带什么？
+opt: 简历和照片/身份证和学历证书/推荐信/作品
+ans: B
+ask: 根据短信，可以知道：
+opt: 这是第一次面试/张伟应聘市场部经理/面试在下午/张伟已经被录取了
+ans: B
+tr: SMS dari bagian SDM Hongda: terima kasih telah melamar posisi manajer pemasaran; Anda diundang wawancara kedua Kamis 10 April jam 10 di Zhongguancun Street 18, Gedung B lt. 12, Haidian, Beijing; bawa KTP dan ijazah; balas jika waktunya tidak cocok. | Text from Hongda HR: thank you for applying for marketing manager; please attend a second interview on Thu 10 April at 10 a.m., 12F, Block B, 18 Zhongguancun St., Haidian, Beijing; bring ID and degree certificate; reply if the time doesn't suit.
+
+## rq a4
+look: table
+head: 2026中国国际汽车展览会日程
+text: 日期|时间|内容/4月20日|9:00—12:00|开幕式（只对媒体开放）/4月20日—21日|9:00—17:00|专业观众参观/4月22日—27日|9:00—18:00|公众参观/4月27日|16:00|闭幕
+ask: 普通人最早哪天可以参观？
+opt: 4月20日/4月21日/4月22日/4月27日
+ans: C
+ask: 4月25日展览几点结束？
+opt: 12:00/16:00/17:00/18:00
+ans: D
+ask: 根据日程表，下列哪项正确？
+opt: 开幕式谁都可以参加/展览一共八天/专业观众每天参观到18点/4月27日上午展览结束
+ans: B
+tr: Jadwal Pameran Mobil Internasional 2026: 20 April 09.00–12.00 pembukaan (khusus media); 20–21 April 09.00–17.00 pengunjung profesional; 22–27 April 09.00–18.00 umum; 27 April 16.00 penutupan. | 2026 China International Auto Show: 20 April 9–12 opening (press only); 20–21 April 9–17 trade visitors; 22–27 April 9–18 public; 27 April 16:00 closing.
+
+## rq a5
+look: chart
+head: 大学生毕业后的第一选择（调查人数：2000人）
+chart: pie|单位：%|进外企=32|进国企=28|考公务员=20|自己创业=12|继续读书=8
+text: 调查显示，外企仍然是大学毕业生的第一选择。不过和五年前相比，选择进国企和考公务员的人明显增加了，这说明越来越多的年轻人开始看重工作的稳定性。
+ask: 大学生的第一选择是什么？
+opt: 进外企/进国企/考公务员/自己创业
+ans: A
+ask: 选择自己创业的人占多少？
+opt: 8%/12%/20%/28%
+ans: B
+ask: 根据这段话，越来越多的年轻人：
+opt: 看重工作稳定/喜欢创业/想出国/想读研究生
+ans: A
+ask: 和五年前相比，哪种选择的人明显增加了？
+opt: 进外企/继续读书/考公务员/自己创业
+ans: C
+tr: Survei 2.000 mahasiswa: pilihan pertama setelah lulus — perusahaan asing 32 %, BUMN 28 %, PNS 20 %, usaha sendiri 12 %, lanjut studi 8 %. Perusahaan asing tetap utama, tapi pemilih BUMN dan PNS meningkat jelas dibanding lima tahun lalu: anak muda makin menghargai stabilitas kerja. | Survey of 2,000 graduates' first choice: foreign firms 32 %, state firms 28 %, civil service 20 %, own business 12 %, further study 8 %. Foreign firms still lead, but state firms and the civil service have clearly grown since five years ago: stability matters more to young people.
+
+## rq a6
+look: article
+head: 怎样写好一封商务邮件
+text: 在工作中，电子邮件是最常用的沟通方式之一。一封好的商务邮件，能给对方留下专业的印象。/首先，主题要清楚。对方每天可能收到几十封邮件，一个清楚的主题能让他马上知道你要说什么，比如"关于5月订单的交货时间"就比"你好"好得多。/其次，内容要简单。最重要的事情放在第一段，每段话不要太长。如果有很多数据，最好做成表格放在__附件__里。/最后，发送以前一定要再检查一遍，看看有没有错字，附件有没有加上，收件人有没有写对。很多人都有过忘了加附件，又发一封邮件说"对不起，附件在这里"的经历。/总之，一封好邮件，要让对方用最短的时间看懂你的意思。
+allow: 画线/商务/沟通/方式/专业/印象/主题/内容/表格/附件/发送/错字/收件人/总之/对方
+ask: 根据第二段，好的主题应该：
+opt: 很长/让对方马上知道你要说什么/用"你好"开头/写上日期
+ans: B
+ask: 第三段中画线的"附件"指的是：
+opt: 邮件的主题/和邮件一起发的文件/邮件的第一段/对方的地址
+ans: B
+ask: 发送邮件以前，作者建议：
+opt: 给对方打电话/再检查一遍/写得长一点儿/多加几个附件
+ans: B
+ask: 这篇文章主要谈的是：
+opt: 怎样写好商务邮件/怎样用电脑/怎样找工作/怎样做表格
+ans: A
+tr: Artikel “Cara menulis email bisnis yang baik”: subjek harus jelas; isi sederhana, hal terpenting di paragraf pertama, data dalam tabel di lampiran; periksa lagi sebelum mengirim (salah ketik, lampiran, penerima); intinya pembaca cepat paham. | Article “How to write a good business email”: a clear subject; simple content with the key point first and data in an attached table; check typos, attachments and recipients before sending; the aim is to be understood fast.
+
+## ins a1
+text: 很多公司在给产品定价时，喜欢用"9"结尾，比如99元、199元。这是因为（1）。虽然199元和200元只差1块钱，但是消费者看到"1"开头的价格，会觉得比"2"开头的便宜很多。/不过，这种方法并不适合所有的产品。（2），它们的价格常常是整数，比如2000元、5000元。因为对这些产品来说，（3）。如果一块很贵的手表卖19999元，顾客反而可能觉得它不够高档。/另外，定价还要考虑竞争对手的价格。（4），顾客就会选择别人的产品；如果太低，（5），会怀疑产品的质量有问题。
+opt: A=比如一些高档的品牌/B=人们看价格时，习惯先看第一个数字/C=顾客也不一定会买/D=如果价格比对手高得太多/E=顾客更看重的是品质和形象/F=很多工厂都在降低成本/G=这样的价格更容易记住
+- （1） = B | (1) | (1)
+- （2） = A | (2) | (2)
+- （3） = E | (3) | (3)
+- （4） = D | (4) | (4)
+- （5） = C | (5) | (5)
+allow: 定价/结尾/整数/高档/竞争对手/怀疑/品质/形象/开头
+tr: Banyak harga berakhiran 9 karena orang melihat angka pertama dulu; tapi barang mewah memakai angka bulat, karena pembeli lebih mementingkan kualitas dan citra; harga juga harus memperhitungkan pesaing — terlalu tinggi pembeli pergi, terlalu rendah pembeli ragu akan kualitasnya. | Prices end in 9 because people read the first digit first; luxury brands use round numbers because buyers value quality and image; competitors matter too — too high and buyers leave, too low and they doubt the quality.
+
+## ins a2
+text: 现在，越来越多的公司开始允许员工在家办公。（1），员工不用每天花一两个小时在路上，可以更好地安排自己的时间。公司也能节省办公室的房租和电费。/但是，在家办公也有一些问题。（2），有些员工在家里很难集中注意力。另外，同事之间见面少了，（3）。/所以，很多公司选择了"混合办公"的方式，（4）。这样既能让员工有更多的自由，（5）。
+opt: A=也能保证团队之间的交流/B=比如家里有孩子的时候/C=这样做的好处很明显/D=沟通起来没有以前方便/E=每周有两三天在家办公，其他时间来公司/F=所以公司的收入增加了/G=员工的工资也提高了
+- （1） = C | (1) | (1)
+- （2） = B | (2) | (2)
+- （3） = D | (3) | (3)
+- （4） = E | (4) | (4)
+- （5） = A | (5) | (5)
+allow: 允许/在家办公/节省/房租/集中/注意力/混合办公/混合/保证/团队/收入
+tr: Makin banyak perusahaan mengizinkan kerja dari rumah: hemat waktu perjalanan, kantor hemat sewa; tapi sulit fokus bila ada anak, komunikasi tidak semudah dulu; maka banyak memilih kerja hibrida — dua-tiga hari di rumah — yang memberi kebebasan sekaligus menjaga komunikasi tim. | More firms allow working from home: no commute, lower rent; but focus suffers with children around and communication is harder; so many choose hybrid work — two or three days at home — giving freedom while keeping the team talking.
+
+## mt a1
+ask: 你的老板要去上海出差，请你预订一家宾馆。请带着下面问题查看宾馆说明。
+opt: A=锦江饭店：位于市中心，离地铁站步行三分钟。酒店有200间客房，设有中餐厅和西餐厅，可以为客人免费提供早餐。/B=和平宾馆：1929年开业，是上海最有名的老酒店之一。酒店有会议室五间，最大的可以坐三百人，很适合开会。/C=江南商务酒店：离虹桥机场只有十分钟车程，酒店提供免费机场接送。所有房间都有办公桌和高速网络。/D=海天度假酒店：在海边，环境安静，有游泳池和健身房。周末房价比平时高百分之二十。
+- 哪家酒店历史最长？ = B | Hotel mana yang paling tua? | Which hotel is the oldest?
+- 哪家酒店最适合坐飞机来的人？ = C | Hotel mana paling cocok bagi yang datang naik pesawat? | Which suits air travellers best?
+- 想吃免费早饭，应该住哪家？ = A | Ingin sarapan gratis, menginap di mana? | Where should you stay for free breakfast?
+- 老板要请两百位客户开会，应该订哪家？ = B | Bos mau rapat dengan 200 klien, pesan yang mana? | The boss needs a meeting for 200 clients: which hotel?
+- 老板想在周末运动和休息，应该订哪家？ = D | Bos ingin berolahraga dan beristirahat akhir pekan, pesan yang mana? | The boss wants exercise and rest at the weekend: which hotel?
+allow: 锦江/位于/步行/客房/设有/中餐厅/西餐厅/和平/开业/江南/虹桥/车程/接送/高速/海天/度假/游泳池/健身房/房价/平时/宾馆/预订/查看/说明
+tr: Memilih hotel untuk dinas bos ke Shanghai: Jinjiang (pusat kota, sarapan gratis), Heping (buka 1929, lima ruang rapat hingga 300 orang), Jiangnan (10 menit dari bandara Hongqiao, antar-jemput gratis), Haitian (tepi laut, kolam renang dan gym, akhir pekan 20 % lebih mahal). | Choosing a hotel for the boss's Shanghai trip: Jinjiang (centre, free breakfast), Heping (opened 1929, meeting rooms for up to 300), Jiangnan (10 min from Hongqiao airport, free transfers), Haitian (seaside, pool and gym, weekends 20 % dearer).
+
+## mt a2
+ask: 请确定哪个句子和哪段文字有关系。
+opt: A=接电话时，最好在电话响三声以内接起来，先说"您好"，再说公司的名字。如果让对方等太久，会给人留下不好的印象。/B=打电话以前，应该先想好要说的内容，最好写在纸上。这样既能节省时间，也不会忘记重要的事情。/C=打电话要注意时间。一般来说，早上九点以前、中午十二点到两点、晚上六点以后，最好不要给客户打电话。/D=如果对方要找的人不在，应该问清楚对方的名字、电话和要转告的内容，并且马上记下来。
+- 有午休习惯的人，中午不要给他打电话。 = C | Jangan menelepon siang hari orang yang biasa tidur siang. | Don't call people who nap at lunchtime.
+- 接电话不能太慢。 = A | Jangan lambat mengangkat telepon. | Answer calls promptly.
+- 打电话前要准备好说什么。 = B | Siapkan apa yang akan dikatakan sebelum menelepon. | Prepare what to say before calling.
+- 帮同事接电话时，要把信息记下来。 = D | Saat menerima telepon untuk rekan, catat pesannya. | When taking a call for a colleague, write the message down.
+- 不要太早或太晚给客户打电话。 = C | Jangan menelepon klien terlalu pagi atau terlalu malam. | Don't call clients too early or too late.
+allow: 午休/习惯/以内/响/留下/印象/节省/转告/记下来/信息
+tr: Etika telepon bisnis: angkat dalam tiga dering dan sebut nama perusahaan; siapkan isi pembicaraan; perhatikan waktu menelepon; catat pesan bila orang yang dicari tidak ada. | Business phone etiquette: answer within three rings and give the company name; prepare what you'll say; mind the time of day; take down messages for absent colleagues.
+
+## es a1
+ask: 某公司2024年和2025年在不同地区的手机销售量（单位：万台）如下图所示。根据下图，请写一篇短文：对该公司2024年和2025年的手机销售情况做简要对比，并根据销售情况提出销售建议。要求：不少于80字。
+chart: bar|单位：万台|2024年,2025年|亚洲=430,250|欧洲=250,450|北美洲=230,150
+min: 80
+need: 亚洲/欧洲/北美洲|美洲/增加|增长|上升|提高/减少|下降|降低/建议|应该
+ex: 从图中可以看出，2025年该公司在欧洲的手机销售量增长很快，从250万台增加到450万台。但是在亚洲和北美洲，销售量都下降了，亚洲从430万台下降到250万台，北美洲从230万台下降到150万台。我建议公司继续扩大欧洲市场，同时找出亚洲和北美洲销售下降的原因，比如调整价格或者加强广告，争取明年让这两个地区的销售量重新增长。
+allow: 不少于/某/该/地区/销售量/万台/北美洲/简要/对比/根据/提出/扩大/调整/加强/争取/重新/找出
+tr: Tulis karangan ≥80 karakter: bandingkan penjualan ponsel perusahaan tahun 2024 dan 2025 di Asia, Eropa dan Amerika Utara berdasarkan grafik, lalu beri saran penjualan. | Write at least 80 characters comparing the company's 2024 and 2025 phone sales in Asia, Europe and North America from the chart, and give sales advice.
+
+## el a1
+ask: 你是一家电脑公司的客服经理，收到了一位顾客的投诉信（见下）。请给这位顾客写一封回信，内容包括：（1）简要概括其投诉的内容；（2）说明公司的态度；（3）提出解决的办法。要求：不少于150字。
+look: email
+head: 发件人：周明/收件人：客服部/主题：投诉
+text: 客服部经理：/您好！我9月15日在你们的网上商店买了一台笔记本电脑。用了四天，屏幕就开始一闪一闪的。9月20日，我把电脑送到你们的维修点，可是工作人员说已经超过了七天无理由退换的时间，只能修理，不能换新的。而且他们的态度很不好，说话很不客气。我对你们的产品和服务都非常失望，希望你们在10月底以前给我一个满意的答复。/周明/9月25日
+min: 150
+need: 屏幕|电脑/态度/抱歉|道歉|对不起/换|退|修理/联系|电话
+ex: 周明先生：您好！我们收到了您的来信。您在9月15日买的笔记本电脑，用了四天屏幕就出现了问题，送去维修点时，工作人员不但没有给您更换，而且态度很不好。对此，我们向您表示真诚的道歉。公司一直把顾客的满意放在第一位，产品出现质量问题，责任在我们，工作人员的服务态度也是我们管理上的问题，我们已经对他们进行了批评和培训。我们决定为您免费更换一台新的电脑，并且把保修时间延长一年。请您方便的时候给我打电话：010-8888 6666，我们会派人把新电脑送到您家。再次向您表示歉意，谢谢您的理解！客服部经理 王丽
+allow: 不少于/客服/投诉信/投诉/回信/概括/其/态度/解决/网上商店/屏幕/一闪一闪/维修点/超过/无理由/退换/失望/答复/真诚/责任/管理/批评/延长/派/歉意/来信/工作人员/对此/更换/表示
+tr: Kamu manajer layanan pelanggan perusahaan komputer; balas surat keluhan Zhou Ming (laptop berkedip setelah empat hari, ditolak tukar dan dilayani kasar): (1) ringkas keluhannya, (2) sikap perusahaan, (3) solusi; minimal 150 karakter. | You are a computer company's customer-service manager; reply to Zhou Ming's complaint (screen flickering after four days, exchange refused, rude staff): (1) summarise it, (2) state the company's position, (3) offer a solution; at least 150 characters.
+
+# Paper B
+
+## dq2 b1
+say: 男：小王，你帮我把这份合同复印三份。/女：好的，复印完给您送到办公室去。/问：男的让女的做什么？
+opt: 签合同/复印合同/写合同/寄合同
+ans: B
+tr: Xiao Wang, tolong fotokopi kontrak ini tiga rangkap. — Baik, setelah selesai saya antar ke ruangan Anda. Apa yang diminta si laki-laki? | Xiao Wang, please make three copies of this contract. — Sure, I'll bring them to your office. What does the man ask her to do?
+
+## dq2 b2
+say: 女：你们公司的产品主要出口到哪些国家？/男：以东南亚为主，特别是印度尼西亚和越南。/问：这家公司的产品主要出口到哪里？
+opt: 欧洲/美国/东南亚/日本
+ans: C
+allow: 以/为主/越南
+tr: Produk perusahaan kalian terutama diekspor ke mana? — Terutama Asia Tenggara, khususnya Indonesia dan Vietnam. Ke mana produknya terutama diekspor? | Where do you mainly export to? — Mostly Southeast Asia, especially Indonesia and Vietnam. Where do the products mainly go?
+
+## dq2 b3
+say: 男：明天的会我可能参加不了，孩子生病了。/女：没关系，会议记录我会发给你的。/问：女的会给男的发什么？
+opt: 会议通知/会议记录/医院地址/工作计划
+ans: B
+tr: Rapat besok mungkin saya tidak bisa ikut, anak saya sakit. — Tidak apa-apa, notulennya nanti saya kirimkan. Apa yang akan dikirim si perempuan? | I may miss tomorrow's meeting; my child's ill. — No problem, I'll send you the minutes. What will the woman send him?
+
+## dq2 b4
+say: 女：这个价格我们还得再考虑一下。/男：好的，不过这个优惠只到月底，下个月就恢复原价了。/问：男的是什么意思？
+opt: 价格还能降/优惠月底结束/下个月更便宜/不卖了
+ans: B
+allow: 恢复/原价
+tr: Harga ini masih harus kami pertimbangkan. — Baik, tapi diskonnya hanya sampai akhir bulan, bulan depan kembali ke harga semula. Apa maksud si laki-laki? | We need to think about this price. — Fine, but the offer ends this month; next month it's back to full price. What does the man mean?
+
+## dq2 b5
+say: 男：你们这儿可以开发票吗？/女：可以，请把公司名称和税号告诉我。/问：男的想要什么？
+opt: 名片/发票/合同/收据
+ans: B
+allow: 开发票/名称/税号/收据
+tr: Di sini bisa buat faktur? — Bisa, tolong beri tahu nama perusahaan dan NPWP-nya. Apa yang diinginkan si laki-laki? | Can you issue an invoice? — Yes, tell me the company name and tax number. What does the man want?
+
+## dq2 b6
+say: 女：李总，上海的客户想把交货时间提前一个星期。/男：工厂那边恐怕来不及，你先问问生产部。/问：男的让女的做什么？
+opt: 联系客户/问生产部/去工厂/改合同
+ans: B
+allow: 恐怕/来不及/生产部/李总
+tr: Direktur Li, klien Shanghai ingin pengiriman dimajukan seminggu. — Pabrik mungkin tidak sempat, tanyakan dulu ke bagian produksi. Apa yang diminta si laki-laki? | Director Li, the Shanghai client wants delivery a week earlier. — The factory may not manage it; ask production first. What does the man ask her to do?
+
+## dq2 b7
+say: 男：你在这家公司做了多久了？/女：快八年了，从前台一直做到现在的部门经理。/问：女的现在是做什么的？
+opt: 前台/秘书/部门经理/总经理
+ans: C
+tr: Sudah berapa lama di perusahaan ini? — Hampir delapan tahun, dari resepsionis sampai sekarang manajer bagian. Apa jabatan si perempuan sekarang? | How long have you been here? — Nearly eight years, from reception to department manager now. What is the woman's job now?
+
+## dq2 b8
+say: 女：我们的网店评价怎么越来越差了？/男：主要是快递太慢，很多顾客等了一个多星期。/问：评价变差的主要原因是什么？
+opt: 质量不好/价格太高/快递太慢/客服态度差
+ans: C
+allow: 网店/评价/客服/态度
+tr: Kok ulasan toko daring kita makin buruk? — Terutama pengirimannya lambat, banyak pembeli menunggu lebih dari seminggu. Apa sebab utama ulasan memburuk? | Why are our online shop reviews getting worse? — Mainly slow delivery; many customers waited over a week. What's the main reason?
+
+## dq2 b9
+say: 男：这次去北京，住的酒店离会场远吗？/女：不远，走路五分钟就到了。/问：酒店离会场怎么样？
+opt: 很远/要坐车/很近/在旁边
+ans: C
+allow: 会场
+tr: Kali ini ke Beijing, hotelnya jauh dari tempat acara? — Tidak, jalan kaki lima menit sampai. Bagaimana jarak hotel ke tempat acara? | Is the hotel far from the venue in Beijing? — No, five minutes' walk. How far is the hotel from the venue?
+
+## dq2 b10
+say: 女：你觉得新来的实习生怎么样？/男：工作挺认真的，就是经验少了点儿，还需要多学习。/问：男的觉得实习生有什么不足？
+opt: 不认真/经验少/不聪明/不爱说话
+ans: B
+allow: 实习生/不足
+tr: Bagaimana anak magang yang baru? — Kerjanya cukup serius, hanya pengalamannya kurang, masih perlu banyak belajar. Apa kekurangan anak magang menurut si laki-laki? | What do you think of the new intern? — Very conscientious, just short on experience; still lots to learn. What does the man see as the intern's weakness?
+
+## dq2 b11
+say: 男：咱们的新办公室什么时候装修好？/女：说是月底，不过我看下个月中旬才能搬进去。/问：女的认为什么时候能搬进新办公室？
+opt: 这周/月底/下个月中旬/年底
+ans: C
+allow: 咱们/装修/中旬
+tr: Kantor baru kita kapan selesai direnovasi? — Katanya akhir bulan, tapi menurutku baru pertengahan bulan depan bisa pindah. Kapan menurut si perempuan bisa pindah? | When will our new office be finished? — They say month-end, but I reckon we won't move in till mid next month. When does she think they'll move in?
+
+## dq2 b12
+say: 女：这个牌子的咖啡机卖得怎么样？/男：卖得很好，上个月就卖了五百多台，现在快没货了。/问：关于咖啡机，可以知道什么？
+opt: 卖得不好/很便宜/快卖完了/质量有问题
+ans: C
+allow: 咖啡机/牌子/没货
+tr: Mesin kopi merek ini lakunya bagaimana? — Laris, bulan lalu terjual lebih dari 500 unit, sekarang hampir habis. Apa yang diketahui tentang mesin kopi itu? | How's this brand of coffee machine selling? — Very well, 500+ last month; we're almost out. What do we learn about it?
+
+## dq2 b13
+say: 男：我想请三天假，回老家参加妹妹的婚礼。/女：可以，你把手上的工作安排好就行。/问：男的为什么要请假？
+opt: 生病了/参加婚礼/去旅游/搬家
+ans: B
+allow: 老家/婚礼/手上
+tr: Saya mau izin tiga hari, pulang kampung menghadiri pernikahan adik. — Boleh, asal pekerjaanmu diatur dulu. Kenapa si laki-laki minta izin? | I'd like three days off to go home for my sister's wedding. — Fine, just sort out your work first. Why does the man want leave?
+
+## dq2 b14
+say: 女：今年的年终奖什么时候发？/男：听说春节前一个星期，比去年多发一个月的工资。/问：今年的年终奖怎么样？
+opt: 比去年少/和去年一样/比去年多/不发了
+ans: C
+allow: 年终奖/春节
+tr: Bonus akhir tahun kapan dibayar? — Katanya seminggu sebelum Imlek, lebih banyak sebulan gaji dari tahun lalu. Bagaimana bonus tahun ini? | When's the year-end bonus paid? — A week before Spring Festival, I hear, a month's pay more than last year. What about this year's bonus?
+
+## dq2 b15
+say: 男：您好，我订的是双人间，怎么给了我一个单人间？/女：非常抱歉，我马上给您换。/问：男的为什么不满意？
+opt: 房间太小/房间不对/价格太贵/房间不干净
+ans: B
+tr: Halo, saya pesan kamar double, kenapa diberi single? — Mohon maaf, segera saya ganti. Kenapa si laki-laki tidak puas? | Hello, I booked a double; why have I got a single? — I'm so sorry, I'll change it right away. Why is the man unhappy?
+
+## dq2 b16
+say: 女：这批样品客户看了以后有什么意见？/男：他们对颜色很满意，但是希望包装再简单一点儿。/问：客户对什么不太满意？
+opt: 颜色/价格/包装/质量
+ans: C
+tr: Setelah melihat sampel ini, apa tanggapan klien? — Puas dengan warnanya, tapi ingin kemasannya lebih sederhana. Apa yang kurang memuaskan klien? | What did the client say about the samples? — They love the colours but want simpler packaging. What are they less happy with?
+
+## dq2 b17
+say: 男：我们下午的视频会议几点开始？/女：三点，美国那边是凌晨两点，所以不能再晚了。/问：美国那边开会时是几点？
+opt: 下午三点/晚上十点/凌晨两点/早上八点
+ans: C
+allow: 视频/凌晨/美国
+tr: Rapat video sore ini mulai jam berapa? — Jam tiga; di Amerika jam dua dini hari, jadi tidak bisa lebih malam. Jam berapa di Amerika saat rapat? | What time is this afternoon's video call? — Three; it's 2 a.m. in America, so it can't be later. What time is it there?
+
+## dq2 b18
+say: 女：你们公司对新员工有培训吗？/男：有，入职第一周都要参加培训，了解公司的规定和产品。/问：新员工第一周要做什么？
+opt: 见客户/参加培训/出差/写报告
+ans: B
+allow: 入职/规定
+tr: Perusahaan kalian ada pelatihan untuk karyawan baru? — Ada, minggu pertama wajib ikut pelatihan tentang aturan dan produk perusahaan. Apa yang dilakukan karyawan baru minggu pertama? | Does your company train new staff? — Yes, everyone does training in their first week on rules and products. What do new staff do in week one?
+
+## dq2 b19
+say: 男：这台电脑的价格包括安装吗？/女：包括，送货上门以后我们的工程师会帮您装好。/问：关于这台电脑，可以知道什么？
+opt: 要自己安装/免费安装/不能送货/没有保修
+ans: B
+allow: 包括/送货上门
+tr: Harga komputer ini termasuk pemasangan? — Termasuk, setelah diantar insinyur kami memasangkannya. Apa yang diketahui tentang komputer itu? | Does the price include installation? — Yes; after delivery our engineer sets it up. What do we learn?
+
+## dq2 b20
+say: 女：张经理，有人在会议室等您。/男：是约好的客户吗？/问：男的想知道什么？
+opt: 会议室在哪儿/等他的人是谁/会议几点开始/客户要什么
+ans: B
+allow: 约好
+tr: Manajer Zhang, ada yang menunggu Anda di ruang rapat. — Klien yang sudah janjian? Apa yang ingin diketahui si laki-laki? | Manager Zhang, someone's waiting for you in the meeting room. — The client I'm expecting? What does the man want to know?
+
+## dq4 b1
+say: 女：您好，这里是快递公司，您有一个包裹今天下午送到。/男：我下午不在公司。/女：那您看送到哪里方便？/男：请放在一楼前台吧。/问：包裹会送到哪里？
+opt: 男的家里/一楼前台/快递站/男的办公室
+ans: B
+allow: 快递站
+tr: Halo, dari perusahaan kurir, ada paket untuk Anda sore ini. — Sore saya tidak di kantor. — Jadi diantar ke mana? — Taruh di resepsionis lantai satu. Ke mana paketnya diantar? | Hello, courier here; a parcel for you this afternoon. — I'm out this afternoon. — Where shall we leave it? — At reception on the ground floor. Where will the parcel go?
+
+## dq4 b2
+say: 男：小李，下个月的展会准备得怎么样了？/女：宣传资料已经印好了，样品还在路上。/男：样品什么时候能到？/女：物流说下周三。/问：还有什么没准备好？
+opt: 宣传资料/样品/展位/机票
+ans: B
+allow: 宣传/印/物流/展会
+tr: Xiao Li, persiapan pameran bulan depan bagaimana? — Materi promosi sudah dicetak, sampel masih dalam perjalanan. — Kapan sampelnya tiba? — Kata ekspedisi Rabu depan. Apa yang belum siap? | Xiao Li, how's prep for next month's fair? — Brochures are printed; samples are on their way. — When will they arrive? — Logistics says next Wednesday. What isn't ready?
+
+## dq4 b3
+say: 女：你们餐厅可以包场吗？/男：可以，最多能坐八十人。/女：我们公司有六十人，想下个月十号办年会。/男：好的，我先帮您记下来，您需要交一千元订金。/问：女的想做什么？
+opt: 订年会场地/买订金/找工作/请客人吃饭
+ans: A
+allow: 包场/订金/场地/办
+tr: Restoran ini bisa disewa penuh? — Bisa, maksimal 80 orang. — Kantor kami 60 orang, mau acara tahunan tanggal 10 bulan depan. — Baik, saya catat dulu, ada uang muka seribu yuan. Apa yang ingin dilakukan si perempuan? | Can we book the whole restaurant? — Yes, up to eighty. — We're sixty and want our annual party on the 10th next month. — I'll note it; there's a 1,000-yuan deposit. What does the woman want to do?
+
+## dq4 b4
+say: 男：王小姐，您的简历我们看过了，想请您明天来面试。/女：明天上午我有课，下午可以吗？/男：下午两点怎么样？/女：没问题，谢谢！/问：面试是什么时候？
+opt: 今天下午/明天上午/明天下午两点/后天上午
+ans: C
+tr: Nona Wang, CV Anda sudah kami lihat, besok silakan datang wawancara. — Besok pagi saya ada kuliah, sore bisa? — Jam dua sore bagaimana? — Tidak masalah, terima kasih! Kapan wawancaranya? | Ms Wang, we've read your CV and would like to interview you tomorrow. — I have class in the morning; could it be afternoon? — 2 p.m.? — Fine, thanks! When is the interview?
+
+## dq4 b5
+say: 女：这个月我们部门的报销单太多了。/男：都是什么费用？/女：主要是出差的交通费和住宿费。/男：下个月开始，出差一定要先申请。/问：男的是什么意思？
+opt: 不能出差了/出差要先申请/不能报销了/少住酒店
+ans: B
+allow: 报销单/报销/住宿费/交通费/申请/费用
+tr: Bulan ini formulir penggantian biaya bagian kita banyak sekali. — Biaya apa saja? — Terutama transportasi dan penginapan dinas. — Mulai bulan depan dinas harus diajukan dulu. Apa maksud si laki-laki? | Our department has loads of expense claims this month. — For what? — Mostly travel and hotels on business trips. — From next month, trips must be approved first. What does the man mean?
+
+## dq4 b6
+say: 男：听说你们公司要上市了？/女：是的，计划明年在香港上市。/男：那员工有股票吗？/女：工作满三年的员工都有一点儿。/问：哪些员工有股票？
+opt: 所有员工/经理/工作满三年的员工/新员工
+ans: C
+allow: 上市/香港/股票/满
+tr: Katanya perusahaanmu akan IPO? — Ya, rencananya tahun depan di Hong Kong. — Karyawan dapat saham? — Yang sudah tiga tahun dapat sedikit. Karyawan mana yang dapat saham? | I hear your company's going public? — Yes, in Hong Kong next year. — Do staff get shares? — Those with three years' service get a few. Which staff get shares?
+
+## dq4 b7
+say: 女：喂，是物业吗？我们办公室的空调坏了。/男：您在几楼？/女：十二楼1205。/男：好的，半个小时以内会有人过去。/问：女的为什么打电话？
+opt: 办公室没电/空调坏了/电梯坏了/门打不开
+ans: B
+allow: 物业/以内
+tr: Halo, pengelola gedung? AC kantor kami rusak. — Lantai berapa? — Lantai 12, nomor 1205. — Baik, dalam setengah jam ada yang datang. Kenapa si perempuan menelepon? | Hello, building management? Our office air-con is broken. — Which floor? — Twelfth, 1205. — Someone will be there within half an hour. Why is she calling?
+
+## dq4 b8
+say: 男：这个月的销售冠军又是小林。/女：她真厉害，已经连续三个月第一了。/男：她有什么好方法吗？/女：她说就是多听客户的想法。/问：小林成功的方法是什么？
+opt: 多打电话/多听客户的想法/降低价格/多加班
+ans: B
+allow: 冠军/连续/想法/小林
+tr: Juara penjualan bulan ini Xiao Lin lagi. — Hebat, sudah tiga bulan berturut-turut nomor satu. — Apa rahasianya? — Katanya cuma lebih banyak mendengarkan klien. Apa cara sukses Xiao Lin? | This month's top seller is Xiao Lin again. — Amazing, three months running. — What's her secret? — She says it's listening to clients more. How does Xiao Lin succeed?
+
+## dq4 b9
+say: 女：先生，您的签证材料还少一份。/男：少什么？/女：公司出的在职证明。/男：好，我明天让秘书送过来。/问：男的还需要什么材料？
+opt: 护照/照片/在职证明/银行流水
+ans: C
+allow: 签证/材料/在职证明/证明/流水/出
+tr: Tuan, dokumen visa Anda kurang satu. — Kurang apa? — Surat keterangan kerja dari perusahaan. — Baik, besok sekretaris saya mengantarnya. Dokumen apa yang masih dibutuhkan? | Sir, your visa file is missing a document. — Which? — An employment letter from your company. — My secretary will bring it tomorrow. What does the man still need?
+
+## dq4 b10
+say: 男：我们和东方公司的合作谈得怎么样了？/女：他们同意了我们的价格，但是要求先付百分之三十。/男：这个可以接受。/女：那我准备合同了。/问：女的接下来要做什么？
+opt: 降低价格/准备合同/付款/见客户
+ans: B
+allow: 接受/付/东方/款
+tr: Kerja sama dengan Dongfang bagaimana? — Mereka setuju harga kita, tapi minta uang muka 30 %. — Itu bisa diterima. — Kalau begitu saya siapkan kontraknya. Apa yang akan dilakukan si perempuan? | How are talks with Dongfang going? — They accept our price but want 30 % up front. — That's acceptable. — Then I'll draw up the contract. What will the woman do next?
+
+## dq4 b11
+say: 女：你怎么这么晚还在公司？/男：明天要交年度报告，还差一部分数据没整理。/女：要不要我帮你？/男：太好了，你帮我做一下表格吧。/问：女的要帮男的做什么？
+opt: 写报告/做表格/找数据/打印
+ans: B
+allow: 年度/整理/表格/交
+tr: Kok semalam ini masih di kantor? — Besok laporan tahunan harus diserahkan, sebagian data belum dirapikan. — Mau kubantu? — Bagus, tolong buatkan tabelnya. Apa yang akan dibantu si perempuan? | Why are you still here so late? — The annual report's due tomorrow and some data isn't sorted. — Want help? — Great, could you make the tables? What will the woman help with?
+
+## dq4 b12
+say: 男：这款手机为什么卖得这么好？/女：价格不贵，拍照效果又好。/男：年轻人是不是特别喜欢？/女：对，买的人里有一半是大学生。/问：买这款手机的人中，大学生占多少？
+opt: 很少/三分之一/一半/大部分
+ans: C
+allow: 款/拍照/效果/占
+tr: Kenapa ponsel ini laris sekali? — Harganya tidak mahal dan kameranya bagus. — Anak muda paling suka? — Ya, separuh pembelinya mahasiswa. Berapa porsi mahasiswa di antara pembeli? | Why does this phone sell so well? — It's affordable with a great camera. — Popular with young people? — Yes, half the buyers are students. What share of buyers are students?
+
+## dq4 b13
+say: 女：明天去工厂参观，几点出发？/男：早上七点半，在公司门口坐大巴。/女：中午在哪儿吃饭？/男：工厂的食堂，下午四点回来。/问：他们中午在哪儿吃饭？
+opt: 公司/饭店/工厂食堂/车上
+ans: C
+allow: 大巴/食堂/参观
+tr: Besok kunjungan pabrik berangkat jam berapa? — Jam setengah delapan, naik bus di depan kantor. — Makan siang di mana? — Kantin pabrik, jam empat sore kembali. Di mana mereka makan siang? | What time do we leave for the factory visit? — 7:30, coach from the office gate. — Lunch? — In the factory canteen; back at four. Where do they have lunch?
+
+## dq4 b14
+say: 男：您好，我想咨询一下贵公司的会员服务。/女：我们有普通会员和高级会员两种。/男：有什么区别？/女：高级会员每年交五百元，买东西都打八折。/问：高级会员有什么好处？
+opt: 免费送货/打八折/送礼物/不用交钱
+ans: B
+allow: 咨询/会员/普通/高级/区别/八折
+tr: Halo, saya ingin tanya layanan keanggotaan perusahaan Anda. — Ada anggota biasa dan premium. — Apa bedanya? — Premium bayar 500 yuan setahun, belanja selalu diskon 20 %. Apa keuntungan anggota premium? | Hello, I'd like to ask about your membership. — We have standard and premium. — The difference? — Premium is 500 yuan a year, with 20 % off everything. What's the premium benefit?
+
+## dq4 b15
+say: 女：这家公司的经理我以前见过。/男：在哪儿见的？/女：去年的广州交易会上，他们的展位就在我们旁边。/男：那这次谈判你来负责吧。/问：女的在哪儿见过那位经理？
+opt: 上海/广州交易会/北京/他们公司
+ans: B
+allow: 交易会/展位/谈判
+tr: Saya pernah bertemu manajer perusahaan ini. — Di mana? — Di pameran dagang Guangzhou tahun lalu, stan mereka di sebelah stan kita. — Kalau begitu negosiasi kali ini kamu yang pegang. Di mana si perempuan bertemu manajer itu? | I've met this company's manager before. — Where? — At last year's Canton Fair; their booth was next to ours. — Then you lead these talks. Where did she meet him?
+
+## mq b1
+say: 女：王总，您好！作为一家年轻的公司，你们只用了五年就成为了行业里的前三名，能说说你们成功的原因吗？/男：我觉得最重要的是我们一直把顾客放在第一位。我们的产品在设计以前，都会先做大量的市场调查，了解顾客真正需要什么。/女：听说你们公司的员工平均年龄只有二十七岁？/男：对，我们很重视年轻人的想法。在我们公司，新员工也可以直接把意见发给我。
+ask: 这家公司成立了多长时间？
+opt: 三年/五年/七年/十年
+ans: B
+ask: 男的认为成功最重要的原因是什么？
+opt: 价格低/把顾客放在第一位/广告多/员工多
+ans: B
+ask: 关于这家公司，可以知道：
+opt: 员工年龄比较大/新员工可以直接给总经理提意见/不做市场调查/是行业第一名
+ans: B
+allow: 作为/行业/前三名/设计/大量/调查/平均/年龄/重视/想法/直接/成立
+tr: Wawancara: perusahaan muda ini dalam lima tahun masuk tiga besar industrinya; kuncinya menempatkan pelanggan di urutan pertama dan riset pasar sebelum mendesain; rata-rata usia karyawan 27 tahun, karyawan baru boleh langsung menyampaikan pendapat ke direktur. | Interview: in five years this young firm reached its industry's top three by putting customers first and researching the market before design; staff average 27, and new hires can send ideas straight to the boss.
+
+## mq b2
+say: 男：喂，您好，是天华公司吗？我是长城贸易公司的李明，我们上个月订了两百台空调，按合同应该是这个星期五交货，可是到现在还没有收到发货通知。/女：李先生，非常抱歉。因为最近订单太多，工厂那边的生产慢了一些。我们保证下星期二以前一定发货。/男：好吧，但是请一定准时，我们的客户已经在催了。如果再推迟，我们只能按合同要求赔偿了。
+ask: 男的为什么打电话？
+opt: 想订空调/还没收到发货通知/空调坏了/想取消订单
+ans: B
+ask: 生产为什么慢了？
+opt: 工人太少/订单太多/机器坏了/原料不够
+ans: B
+ask: 女的保证什么时候以前发货？
+opt: 这个星期五/下星期一/下星期二/下个月
+ans: C
+allow: 天华/长城/贸易/按/发货/保证/催/赔偿/原料
+tr: Li Ming dari Changcheng Trading menelepon Tianhua: 200 AC seharusnya diserahkan Jumat ini tapi belum ada pemberitahuan pengiriman; karena pesanan banyak produksi melambat, dijamin dikirim sebelum Selasa depan; kalau terlambat lagi akan menuntut ganti rugi sesuai kontrak. | Li Ming of Changcheng Trading calls Tianhua: 200 air-conditioners were due Friday but there's no dispatch notice; too many orders slowed production; dispatch is promised before next Tuesday, or he'll claim compensation under the contract.
+
+## mq b3
+say: 各位旅客，欢迎乘坐G105次高铁列车。本次列车由北京南站开往上海虹桥站，途中停靠济南西、南京南两个车站。列车上设有餐车，在第五节车厢，供应盒饭和饮料。为了您的安全，请不要在车厢内吸烟。祝您旅途愉快！
+ask: 这次列车开往哪里？
+opt: 北京/济南/南京/上海
+ans: D
+ask: 列车途中停几个车站？
+opt: 一个/两个/三个/四个
+ans: B
+ask: 餐车在第几节车厢？
+opt: 第三节/第四节/第五节/第六节
+ans: C
+allow: 乘坐/列车/北京南站/开往/虹桥/途中/停靠/济南西/济南/南京南/南京/设有/餐车/节/车厢/供应/盒饭/饮料/吸烟/旅途/愉快/为了
+tr: Pengumuman kereta cepat G105 Beijing Selatan–Shanghai Hongqiao, berhenti di Jinan Barat dan Nanjing Selatan; gerbong restoran di gerbong 5 menyediakan nasi kotak dan minuman; dilarang merokok. | Train announcement: G105 from Beijing South to Shanghai Hongqiao, stopping at Jinan West and Nanjing South; dining car in coach 5 with boxed meals and drinks; no smoking.
+
+## mq b4
+say: 有一个年轻人去一家大公司面试。面试结束后，他走出办公室，看见地上有一张纸，就把它捡起来，放进了垃圾桶。没想到，这时候经理从后面叫住了他："你被录取了。"年轻人很奇怪："为什么？"经理说："前面有十几个人面试，他们说得都比你好，可是只有你看到了地上的那张纸。"很多时候，一个人能不能成功，不只是看他的能力，还要看他有没有好的习惯。
+ask: 年轻人走出办公室时做了什么？
+opt: 打电话/捡起一张纸/和经理说话/看文件
+ans: B
+ask: 经理为什么录取了这个年轻人？
+opt: 他说得最好/他有好习惯/他学历最高/他认识经理
+ans: B
+ask: 这个故事告诉我们：
+opt: 面试要多说话/好习惯很重要/要早点儿到/能力最重要
+ans: B
+allow: 捡/垃圾桶/没想到/录取/奇怪/学历/能力
+tr: Kisah: seorang pemuda sesudah wawancara memungut selembar kertas di lantai dan membuangnya ke tempat sampah; manajer memanggilnya — dia diterima, karena dari belasan pelamar hanya dia yang melihat kertas itu. Keberhasilan juga bergantung pada kebiasaan baik. | Story: after his interview a young man picks up a piece of paper and bins it; the manager calls him back — he's hired, because of a dozen candidates only he noticed it. Success depends on good habits too.
+
+## mq b5
+say: 现在，越来越多的人习惯用手机付款。一项调查显示，在中国的大城市，百分之八十五的人出门已经很少带现金了。手机付款不仅方便，而且还能帮助人们记录每一笔花费。但是，手机付款也带来了一些问题，比如有的老年人不会用手机付款，买东西时遇到了困难。另外，手机丢了或者密码被别人知道，也可能造成钱的损失。专家提醒大家，使用手机付款时一定要注意安全。
+ask: 在大城市，很少带现金的人占多少？
+opt: 百分之五十/百分之六十五/百分之七十五/百分之八十五
+ans: D
+ask: 手机付款给谁带来了困难？
+opt: 年轻人/老年人/商店/银行
+ans: B
+ask: 专家提醒大家注意什么？
+opt: 多带现金/安全/少买东西/换手机
+ans: B
+allow: 付款/显示/记录/笔/花费/老年人/造成/损失/提醒/使用/困难
+tr: Makin banyak orang membayar dengan ponsel; di kota besar Tiongkok 85 % jarang membawa uang tunai. Praktis dan mencatat setiap pengeluaran, tapi lansia kesulitan, dan ponsel hilang atau kata sandi bocor bisa menimbulkan kerugian; pakar mengingatkan soal keamanan. | More people pay by phone: in big Chinese cities 85 % rarely carry cash. It's handy and records every expense, but older people struggle, and a lost phone or leaked password can cost money; experts urge caution.
+
+## rq b1
+look: email
+head: 发件人：陈红（人事部）/收件人：全体员工/主题：关于春节放假的通知
+text: 各位同事：/根据国家规定，结合公司实际情况，今年春节放假时间为2月14日至2月22日，共九天。2月23日（星期一）正常上班。/放假期间，请各部门安排好值班人员，并在2月10日以前把值班表交给人事部。离开办公室前，请关好门窗、电脑和空调。/祝大家春节快乐！/人事部
+ask: 春节放假一共几天？
+opt: 七天/八天/九天/十天
+ans: C
+ask: 各部门要在什么时候以前交值班表？
+opt: 2月10日/2月14日/2月22日/2月23日
+ans: A
+ask: 这封邮件没有提到：
+opt: 放假时间/值班安排/离开前关电脑/放假期间的工资
+ans: D
+allow: 陈红/人事部/全体/春节/放假/根据/国家/规定/结合/实际/为/至/共/正常/期间/值班/值班人员/值班表/门窗/提到
+tr: Email SDM: libur Imlek 14–22 Februari (sembilan hari), masuk Senin 23 Februari; tiap bagian atur petugas piket dan serahkan jadwalnya sebelum 10 Februari; matikan pintu, jendela, komputer dan AC sebelum pergi. | HR email: Spring Festival holiday 14–22 Feb (nine days), back Mon 23 Feb; each department arranges duty staff and submits the rota by 10 Feb; shut doors, windows, computers and air-con before leaving.
+
+## rq b2
+look: web
+head: 【新品】小米智能电饭煲 4L/￥299　已售3万件
+text: 12种烹饪模式，一键操作/手机APP远程控制，下班路上就能做饭/24小时预约/赠送：量杯、饭勺/30天价格保护：买贵退差价
+ask: 用这个电饭煲，可以：
+opt: 在路上用手机做饭/做烤面包/洗碗/烧开水
+ans: A
+ask: 买了以后如果降价了，顾客可以：
+opt: 退货/退差价/换新的/免费修理
+ans: B
+ask: 下列哪项说法正确？
+opt: 价格是399元/已经卖了三万件/有十种烹饪模式/送一个电饭煲
+ans: B
+allow: 新品/小米/智能/电饭煲/已售/件/种/烹饪/模式/一键/操作/远程/控制/预约/赠送/量杯/饭勺/价格保护/保护/差价/烤面包/洗碗/烧开水/降价
+tr: Halaman produk: penanak nasi pintar Xiaomi 4 L, ¥299, terjual 30.000; 12 mode memasak sekali tekan; kendali jarak jauh lewat aplikasi; timer 24 jam; bonus gelas takar dan sendok nasi; jaminan harga 30 hari — selisih dikembalikan. | Product page: Xiaomi smart rice cooker 4 L, ¥299, 30,000 sold; 12 one-touch modes; remote control by app; 24-hour timer; free measuring cup and paddle; 30-day price protection — the difference refunded.
+
+## rq b3
+look: sms
+head: 中国银行
+text: 【中国银行】您尾号3829的账户于12月5日15:32支出人民币5,800.00元（网上转账），余额12,350.60元。如非本人操作，请立即致电95566。
+ask: 这条短信是谁发的？
+opt: 银行/快递公司/商店/公司财务
+ans: A
+ask: 这个账户发生了什么？
+opt: 收到5800元/支出5800元/余额5800元/存了5800元
+ans: B
+ask: 如果不是自己操作的，应该：
+opt: 去银行/打95566/回复短信/报警
+ans: B
+allow: 中国银行/尾号/账户/于/支出/转账/余额/如/非/本人/操作/立即/致电/发生/存/报警
+tr: SMS Bank of China: rekening berakhiran 3829 pada 5 Desember 15.32 mengeluarkan 5.800 yuan (transfer daring), saldo 12.350,60 yuan; jika bukan Anda, segera hubungi 95566. | SMS from Bank of China: account ending 3829 paid out 5,800 yuan (online transfer) on 5 Dec at 15:32; balance 12,350.60 yuan; if this wasn't you, call 95566 at once.
+
+## rq b4
+look: table
+head: 2026春季商务汉语培训课程表/注意：所有课程3月2日开课，共12周。两门以上打九折。
+text: 课程|时间|费用/商务口语（初级）|每周一、三晚上 7:00—9:00|2400元/商务写作|每周二、四晚上 7:00—9:00|2800元/商务谈判|每周六上午 9:00—12:00|3200元/HSK5辅导|每周日下午 2:00—5:00|2600元
+ask: 周末上午有什么课？
+opt: 商务口语/商务写作/商务谈判/HSK5辅导
+ans: C
+ask: 最贵的课是哪一门？
+opt: 商务口语/商务写作/商务谈判/HSK5辅导
+ans: C
+ask: 工作日白天上班的人不能上哪门课？
+opt: 商务口语/商务写作/商务谈判/都能上
+ans: D
+allow: 春季/商务/培训/课程表/课程/费用/口语/初级/写作/谈判/辅导/工作日/白天/门/所有/开课/共/以上/九折
+tr: Jadwal kursus Mandarin bisnis musim semi 2026: percakapan bisnis (Senin & Rabu malam, 2.400), menulis bisnis (Selasa & Kamis malam, 2.800), negosiasi bisnis (Sabtu pagi, 3.200), bimbingan HSK 5 (Minggu sore, 2.600). | Spring 2026 business Chinese timetable: speaking (Mon & Wed evenings, 2,400), writing (Tue & Thu evenings, 2,800), negotiation (Sat mornings, 3,200), HSK 5 coaching (Sun afternoons, 2,600).
+
+## rq b5
+look: chart
+head: 某公司2025年各季度利润（单位：万元）
+chart: line|单位：万元|利润|第一季度=120|第二季度=180|第三季度=150|第四季度=260
+text: 2025年公司利润全年保持增长，但第三季度因为原料涨价，利润比第二季度有所下降。第四季度由于新产品上市，利润达到了全年最高。
+ask: 哪个季度利润最高？
+opt: 第一季度/第二季度/第三季度/第四季度
+ans: D
+ask: 第三季度利润下降的原因是：
+opt: 新产品上市/原料涨价/员工增加/卖得太少
+ans: B
+ask: 第二季度的利润是多少？
+opt: 120万元/150万元/180万元/260万元
+ans: C
+ask: 和第一季度相比，第四季度的利润增加了多少？
+opt: 120万元/140万元/260万元/380万元
+ans: B
+allow: 某/各/季度/利润/单位/全年/保持/有所/由于/上市/达到/原料/涨价/相比
+tr: Laba per kuartal 2025 (10.000 yuan): K1 120, K2 180, K3 150, K4 260. K3 turun karena bahan baku naik; K4 tertinggi karena produk baru diluncurkan. | 2025 quarterly profit (10,000 yuan): Q1 120, Q2 180, Q3 150, Q4 260; Q3 dipped on raw-material costs; Q4 peaked with a new product launch.
+
+## rq b6
+look: article
+head: 为什么"开会"让人这么累？
+text: 很多上班族都有这样的感觉：一天开了好几个会，却什么事情都没做完。一项调查发现，普通员工每周有大约十个小时在开会，而经理开会的时间更长，几乎占了工作时间的一半。/会议为什么让人这么累？一个重要的原因是很多会议没有明确的目标。大家坐在一起讨论了一个小时，最后却没有做出任何决定。另外，有的会议参加的人太多，真正需要说话的只有两三个人，其他人只能在旁边__陪坐__。/怎样才能让会议更有效率呢？专家建议：第一，开会前要把会议的目的和需要讨论的问题发给大家；第二，只请必须参加的人；第三，控制时间，一般的会议不要超过三十分钟；第四，会议结束时要明确每个人接下来要做的事情。
+ask: 根据第一段，经理开会的时间：
+opt: 每周十个小时/比普通员工短/差不多占工作时间的一半/很少
+ans: C
+ask: 第二段中"陪坐"的意思最可能是：
+opt: 坐在旁边，没有什么事做/陪客户坐车/坐在前面讲话/坐着休息
+ans: A
+ask: 专家认为，一般的会议最好不要超过：
+opt: 十分钟/二十分钟/三十分钟/一个小时
+ans: C
+ask: 这篇文章主要谈的是：
+opt: 怎样找工作/怎样提高会议效率/怎样当经理/怎样休息
+ans: B
+allow: 上班族/普通/大约/几乎/占/明确/目标/任何/陪坐/陪/有效率/效率/目的/必须/控制/超过/接下来/却
+tr: Artikel “Mengapa rapat begitu melelahkan?”: karyawan rata-rata rapat sepuluh jam seminggu, manajer hampir separuh waktunya; banyak rapat tanpa tujuan jelas dan terlalu banyak peserta yang hanya “menemani duduk”; saran: kirim tujuan dulu, undang yang perlu saja, batasi 30 menit, tutup dengan tugas tiap orang. | Article “Why are meetings so tiring?”: staff spend ten hours a week in meetings, managers nearly half their time; many lack clear aims and have people just “sitting in”; tips: send the purpose first, invite only who's needed, keep to 30 minutes, end with each person's next steps.
+
+## ins b1
+text: "双十一"本来是年轻人的"光棍节"，后来变成了中国最大的网上购物节。每年的11月11日，（1），很多商品的价格比平时便宜很多。/对商家来说，"双十一"是一年中最重要的销售机会。为了吸引顾客，（2）。有的商家提前一个月就开始宣传，有的还请明星直播卖货。/但是，"双十一"也带来了一些问题。（3），快递公司每年都要多请很多临时工。还有一些消费者因为价格便宜，（4），结果买了很多用不上的东西。/专家提醒，购物以前最好先列一个清单，（5）。
+opt: A=只买真正需要的东西/B=各大网站都会推出很多优惠活动/C=商家们想出了各种各样的办法/D=由于订单太多，快递常常送得很慢/E=忍不住买了很多计划外的商品/F=很多年轻人在这一天结婚/G=网上购物越来越不安全了
+- （1） = B | (1) | (1)
+- （2） = C | (2) | (2)
+- （3） = D | (3) | (3)
+- （4） = E | (4) | (4)
+- （5） = A | (5) | (5)
+allow: 双十一/本来/光棍节/购物节/商家/吸引/宣传/明星/直播/卖货/临时工/消费者/用不上/提醒/列/清单/推出/各大/各种各样/忍不住/计划外/平时
+tr: “Double 11” dulu hari jomblo, kini festival belanja daring terbesar; situs besar menggelar banyak promo; pedagang memakai berbagai cara — promosi sebulan sebelumnya, siaran langsung dengan selebritas; pesanan terlalu banyak sehingga kiriman lambat; konsumen tergoda membeli di luar rencana; buat daftar belanja dan beli yang benar-benar perlu. | “Double 11” went from Singles' Day to China's biggest online shopping festival; big sites run deals, sellers use every trick from early promotion to celebrity livestreams; parcels slow down, shoppers buy on impulse; make a list and buy only what you need.
+
+## ins b2
+text: 在中国做生意，请客吃饭是很常见的事。（1），很多合作都是在饭桌上谈成的。/请客的时候，座位的安排很有讲究。一般来说，（2），主人坐在他的旁边。点菜时，主人会先问客人有没有不吃的东西，（3）。/吃饭的时候，主人常常会给客人敬酒。如果你不能喝酒，（4），一般对方都会理解。/另外，在中国请客，一般是主人付钱。（5），对方可能会觉得没有面子。
+opt: A=可以用茶或者饮料代替/B=最重要的客人坐在正对门口的位置/C=饭桌是中国人交流感情的地方/D=如果客人坚持自己付钱/E=然后点一些当地有特色的菜/F=中国菜比西餐便宜/G=吃饭时不能说工作的事情
+- （1） = C | (1) | (1)
+- （2） = B | (2) | (2)
+- （3） = E | (3) | (3)
+- （4） = A | (4) | (4)
+- （5） = D | (5) | (5)
+allow: 做生意/常见/谈成/饭桌/讲究/主人/敬酒/理解/面子/代替/正对/位置/交流/感情/坚持/当地/特色/西餐
+tr: Menjamu makan dalam bisnis di Tiongkok: meja makan tempat membangun hubungan; tamu terpenting duduk menghadap pintu, tuan rumah di sampingnya; tanyakan pantangan lalu pesan hidangan khas setempat; tidak minum alkohol boleh diganti teh; tuan rumah yang membayar — kalau tamu memaksa membayar, tuan rumah bisa merasa kehilangan muka. | Business dinners in China: the table is where relationships are built; the chief guest faces the door with the host beside; ask about food restrictions, then order local dishes; tea can replace alcohol in toasts; the host pays — a guest who insists may cost the host face.
+
+## mt b1
+ask: 公司要组织员工旅游，请你选择旅行社。请带着下面问题查看旅行社介绍。
+opt: A=阳光旅行社：成立于1995年，是本市最早的旅行社之一。主要做国内旅游，线路有一百多条，价格比较便宜。/B=环球旅行社：专门做出国旅游，可以帮客人办签证。东南亚五日游只要3999元，含机票和酒店。/C=快乐旅行社：主要为公司组织团队旅游和年会活动，可以根据客户要求设计行程，三十人以上团体打八五折。/D=绿色旅行社：主要做农村和山区旅游，客人可以住在农民家里，体验当地生活，很受家庭欢迎。
+- 哪家旅行社最适合公司组织团队旅游？ = C | Biro mana paling cocok untuk wisata tim perusahaan? | Which agency suits a company team trip best?
+- 想去国外旅游，应该找哪家？ = B | Ingin wisata ke luar negeri, cari yang mana? | For an overseas trip, which agency?
+- 哪家旅行社历史最长？ = A | Biro mana yang paling lama berdiri? | Which agency is the oldest?
+- 想带孩子体验农村生活，应该找哪家？ = D | Ingin anak merasakan hidup di desa, cari yang mana? | To show children village life, which agency?
+- 人多可以打折的是哪家？ = C | Biro mana yang memberi diskon untuk rombongan? | Which gives a group discount?
+allow: 组织/旅行社/查看/阳光/成立/于/本市/国内/线路/环球/专门/出国/五日游/含/团队/年会/根据/设计/行程/以上/团体/八五折/农村/山区/农民/体验/当地/家庭/国外
+tr: Memilih biro perjalanan untuk wisata karyawan: Yangguang (berdiri 1995, wisata domestik murah), Huanqiu (khusus luar negeri, urus visa), Kuaile (wisata tim dan acara tahunan, diskon 15 % untuk 30+ orang), Lüse (wisata desa, menginap di rumah petani). | Choosing a travel agency for a staff trip: Sunshine (since 1995, cheap domestic tours), Global (overseas, visas handled), Happy (team trips and annual parties, 15 % off for 30+), Green (village tours, farm stays).
+
+## mt b2
+ask: 请确定哪个句子和哪段文字有关系。
+opt: A=名片应该放在名片夹里，不要放在裤子口袋里。交换名片时，要用双手把名片递给对方，名字朝向对方。/B=收到别人的名片后，应该认真看一看，确认对方的名字和职位，不要马上放起来，更不能在上面写字。/C=第一次见面时，一般要握手。握手时间不要太长，三秒左右就可以了，同时要看着对方的眼睛。/D=介绍别人的时候，应该先把年轻的介绍给年长的，把职位低的介绍给职位高的，把主人介绍给客人。
+- 拿到名片以后，不要在上面记东西。 = B | Setelah menerima kartu nama, jangan menulis di atasnya. | Don't write on a business card you've received.
+- 握手的时候要看对方的眼睛。 = C | Saat berjabat tangan, tatap mata orang itu. | Look the other person in the eye when shaking hands.
+- 先把李经理的秘书介绍给李经理的客户。 = D | Perkenalkan sekretaris Manajer Li kepada klien Manajer Li terlebih dahulu. | Introduce Manager Li's secretary to his client first.
+- 递名片要用两只手。 = A | Serahkan kartu nama dengan dua tangan. | Hand over a card with both hands.
+- 别人给你名片时，要看清楚上面的名字。 = B | Saat diberi kartu nama, baca jelas namanya. | When given a card, read the name carefully.
+allow: 名片夹/裤子/口袋/交换/双手/递给/递/朝向/对方/确认/职位/握手/秒/左右/年长/拿到
+tr: Etika bisnis: simpan kartu nama di tempatnya dan serahkan dengan dua tangan; baca kartu yang diterima, jangan langsung disimpan atau ditulisi; jabat tangan sekitar tiga detik sambil menatap mata; perkenalkan yang muda kepada yang tua, bawahan kepada atasan, tuan rumah kepada tamu. | Business etiquette: keep cards in a holder and present them with both hands; read cards you receive and never write on them; shake hands for about three seconds with eye contact; introduce younger to older, junior to senior, host to guest.
+
+## es b1
+ask: 某公司2025年员工离职原因的调查结果如下图所示。根据下图，请写一篇短文：简单介绍员工离职的主要原因，并为公司提出建议。要求：不少于80字。
+chart: bar|单位：%|离职原因|工资低=38|发展机会少=27|工作压力大=20|离家远=10|其他=5
+min: 80
+need: 工资/发展|机会/压力/建议|应该
+ex: 从图中可以看出，2025年该公司员工离职的第一个原因是工资低，占百分之三十八；第二是发展机会少，占百分之二十七；第三是工作压力大，占百分之二十。另外，也有一些员工因为离家远而离职。我建议公司适当提高员工的工资，给员工更多的培训和发展机会，同时合理安排工作，减少加班，降低员工的压力，这样才能留住人才。
+allow: 不少于/某/该/离职/原因/调查/结果/如下/所示/根据/其他/占/适当/合理/留住/人才/而/压力
+tr: Tulis karangan ≥80 karakter: jelaskan alasan utama karyawan keluar berdasarkan grafik (gaji rendah 38 %, kurang peluang berkembang 27 %, tekanan kerja 20 %, jauh dari rumah 10 %, lain-lain 5 %) dan beri saran. | Write at least 80 characters on why staff left (low pay 38 %, few prospects 27 %, stress 20 %, long commute 10 %, other 5 %) and give the company advice.
+
+## el b1
+ask: 你是一家宾馆的经理，收到了一位客人的投诉邮件（见下）。请给这位客人写一封回信，内容包括：（1）简要概括其投诉的内容；（2）说明宾馆的态度；（3）提出解决的办法。要求：不少于150字。
+look: email
+head: 发件人：林先生/收件人：经理/主题：对贵宾馆的投诉
+text: 经理：/您好！我上周（10月8日至10日）住在贵宾馆的808房间。入住时，我发现房间的空调坏了，打电话给前台，等了两个小时也没有人来修。第二天早上，房间里又没有热水。我要求换房间，可是前台说已经没有空房间了。我是你们的老客人，这次的经历让我非常失望，希望你们给我一个合理的解释。/林先生
+min: 150
+need: 空调/热水/抱歉|道歉|对不起/退|免费|优惠|折/改进|检查|培训
+ex: 林先生：您好！感谢您的来信。您10月8日至10日住在我们宾馆808房间时，房间的空调坏了，两个小时没有人来修，第二天又没有热水，您要求换房间也没有得到解决。对于给您带来的不便，我们表示真诚的道歉。您是我们的老客人，我们非常重视您的意见。这次的问题说明我们在设备检查和服务管理上做得不够，我们已经对所有房间的空调和热水进行了检查，并且对前台的工作人员进行了培训。为了表示歉意，我们决定退还您这次住宿的一半费用，并送您一张两晚的免费住宿券。希望您能继续给我们改进的机会。宾馆经理 王华
+allow: 不少于/宾馆/投诉/回信/概括/其/态度/解决/贵/至/入住/前台/空房间/老客人/经历/失望/合理/解释/对于/真诚/重视/设备/管理/进行/表示/歉意/退还/住宿/住宿券/券/改进/来信/得到/所有/工作人员/王华
+tr: Kamu manajer hotel; balas email keluhan Tuan Lin (8–10 Oktober kamar 808: AC rusak dua jam tidak diperbaiki, besok paginya tidak ada air panas, minta pindah kamar ditolak): (1) ringkas keluhannya, (2) sikap hotel, (3) solusi; minimal 150 karakter. | You manage a hotel; reply to Mr Lin's complaint (8–10 Oct, room 808: broken air-con unrepaired for two hours, no hot water next morning, room change refused): (1) summarise, (2) the hotel's position, (3) a solution; at least 150 characters.
+
+# Paper C
+
+## dq2 c1
+say: 女：这份报价单是最新的吗？/男：不是，上周原料涨价以后我们又调整了一次，我马上发新的给您。/问：男的接下来要做什么？
+opt: 降低价格/发新的报价单/去工厂/联系供应商
+ans: B
+allow: 报价单/原料/调整/供应商
+tr: Daftar harga ini yang terbaru? — Bukan, setelah bahan baku naik minggu lalu kami sesuaikan lagi; segera saya kirim yang baru. Apa yang akan dilakukan si laki-laki? | Is this the latest quotation? — No, we adjusted it after last week's raw-material rise; I'll send the new one now. What will the man do next?
+
+## dq2 c2
+say: 男：你们公司周末需要加班吗？/女：一般不用，只有月底结账的时候会忙一点儿。/问：女的什么时候比较忙？
+opt: 每个周末/月底/月初/年底
+ans: B
+allow: 结账
+tr: Perusahaanmu perlu lembur akhir pekan? — Biasanya tidak, hanya akhir bulan saat tutup buku agak sibuk. Kapan si perempuan sibuk? | Do you work weekends? — Not usually; only at month-end when we close the accounts. When is the woman busy?
+
+## dq2 c3
+say: 女：王经理今天怎么没来？/男：他去深圳参加一个行业会议了，后天回来。/问：王经理去做什么了？
+opt: 出差谈合同/参加行业会议/看客户/休假
+ans: B
+allow: 深圳/行业/休假
+tr: Kenapa Manajer Wang tidak datang hari ini? — Dia ke Shenzhen menghadiri konferensi industri, lusa kembali. Ke mana Manajer Wang pergi? | Why isn't Manager Wang in today? — He's at an industry conference in Shenzhen, back the day after tomorrow. What is Manager Wang doing?
+
+## dq2 c4
+say: 男：这个月的销售目标我们完成了吗？/女：还差一点儿，完成了百分之九十五。/问：销售目标完成得怎么样？
+opt: 已经完成了/超过了目标/差一点儿/只完成了一半
+ans: C
+tr: Target penjualan bulan ini tercapai? — Kurang sedikit, baru 95 %. Bagaimana pencapaian targetnya? | Did we hit this month's sales target? — Almost: 95 %. How did they do against the target?
+
+## dq2 c5
+say: 女：您好，请问您有预约吗？/男：有，我和贵公司的张总约了上午十点。/问：男的来做什么？
+opt: 面试/见张总/送快递/修电脑
+ans: B
+allow: 张总
+tr: Halo, apakah sudah ada janji? — Ada, saya janjian dengan Direktur Zhang jam sepuluh pagi. Untuk apa si laki-laki datang? | Hello, do you have an appointment? — Yes, with Director Zhang at 10 a.m. Why has the man come?
+
+## dq2 c6
+say: 男：这批衣服的质量怎么这么差？/女：可能是工厂换了面料，我马上去查一下。/问：女的认为质量差的原因是什么？
+opt: 工人不认真/工厂换了面料/运输问题/设计问题
+ans: B
+allow: 面料
+tr: Kenapa kualitas pakaian ini buruk sekali? — Mungkin pabrik ganti bahan kain, segera saya periksa. Apa sebab kualitas buruk menurut si perempuan? | Why is this batch of clothing so poor? — Maybe the factory changed fabric; I'll check now. What does the woman think caused it?
+
+## dq2 c7
+say: 女：这次招聘的人数确定了吗？/男：定了，销售部要三个，技术部要两个。/问：这次一共要招几个人？
+opt: 两个/三个/五个/六个
+ans: C
+allow: 招聘/人数/确定/定/销售部/技术部/招
+tr: Jumlah rekrutmen kali ini sudah pasti? — Sudah, penjualan tiga, teknis dua. Berapa orang yang direkrut? | Have we fixed how many to hire? — Yes: three for sales, two for tech. How many in total?
+
+## dq2 c8
+say: 男：你觉得我们应该在网上卖还是开实体店？/女：先在网上试试吧，成本低，风险也小。/问：女的为什么建议先在网上卖？
+opt: 顾客多/成本低风险小/方便管理/价格高
+ans: B
+allow: 实体店/成本/风险/管理
+tr: Menurutmu jualan daring atau buka toko fisik? — Coba daring dulu, biaya rendah dan risikonya kecil. Kenapa si perempuan menyarankan daring dulu? | Should we sell online or open a shop? — Try online first: low cost, low risk. Why does she suggest online first?
+
+## dq2 c9
+say: 女：您的护照快过期了，最好先去换一本新的。/男：好，那我下周再来办签证。/问：男的下周来做什么？
+opt: 换护照/办签证/买机票/取护照
+ans: B
+allow: 过期/签证/办
+tr: Paspor Anda hampir kedaluwarsa, sebaiknya ganti dulu. — Baik, minggu depan saya datang lagi mengurus visa. Untuk apa si laki-laki datang minggu depan? | Your passport's about to expire; get a new one first. — OK, I'll come back next week for the visa. What will the man come for next week?
+
+## dq2 c10
+say: 男：这个新软件你用得习惯吗？/女：刚开始不太习惯，现在觉得比原来的方便多了。/问：女的觉得新软件怎么样？
+opt: 不习惯/比原来方便/太复杂/没有用
+ans: B
+allow: 软件/原来/复杂
+tr: Sudah terbiasa dengan perangkat lunak baru ini? — Awalnya belum, sekarang terasa jauh lebih praktis dari yang lama. Bagaimana pendapat si perempuan? | Are you used to the new software? — Not at first, but now it's much easier than the old one. What does the woman think?
+
+## dq2 c11
+say: 女：听说你们公司今年要搬到新区？/男：对，那边房租便宜一半，而且离机场很近。/问：公司为什么要搬家？
+opt: 离家近/房租便宜/交通方便/环境好
+ans: B
+allow: 新区/房租
+tr: Katanya perusahaanmu tahun ini pindah ke kawasan baru? — Ya, sewanya separuh lebih murah dan dekat bandara. Kenapa perusahaannya pindah? | I hear you're moving to the new district? — Yes, the rent's half and it's near the airport. Why is the company moving?
+
+## dq2 c12
+say: 男：客户说我们的报价比别人高了百分之十。/女：我们的质量好，售后服务也好，这个你要跟他解释清楚。/问：女的是什么意思？
+opt: 应该降价/要解释价格高的原因/不卖给这个客户/报价错了
+ans: B
+allow: 报价/售后服务/售后/解释
+tr: Klien bilang penawaran kita 10 % lebih mahal dari yang lain. — Kualitas dan layanan purnajual kita bagus, jelaskan itu dengan baik. Apa maksud si perempuan? | The client says our quote is 10 % above others. — Our quality and after-sales are better; explain that clearly. What does the woman mean?
+
+## dq2 c13
+say: 女：这次的产品发布会定在哪里？/男：本来想在公司开，后来觉得地方太小，改在了国际会议中心。/问：发布会在哪里开？
+opt: 公司/酒店/国际会议中心/展览馆
+ans: C
+allow: 发布会/本来/国际/中心/展览馆
+tr: Peluncuran produk kali ini di mana? — Awalnya di kantor, tapi terlalu kecil, jadi pindah ke pusat konferensi internasional. Di mana peluncurannya? | Where's the product launch? — We planned the office, but it's too small, so it's at the international conference centre. Where is the launch?
+
+## dq2 c14
+say: 男：小陈，这个月你迟到三次了。/女：对不起，最近地铁在修路，我以后早点儿出门。/问：女的为什么迟到？
+opt: 起晚了/地铁修路/生病了/孩子上学
+ans: B
+allow: 小陈/修路
+tr: Xiao Chen, bulan ini kamu sudah tiga kali terlambat. — Maaf, akhir-akhir ini ada perbaikan jalur kereta, nanti saya berangkat lebih awal. Kenapa si perempuan terlambat? | Xiao Chen, you've been late three times this month. — Sorry, there's metro roadwork; I'll leave earlier. Why was she late?
+
+## dq2 c15
+say: 女：你们的退货政策是怎样的？/男：十五天内，只要商品没有损坏，都可以退。/问：关于退货，可以知道什么？
+opt: 不能退货/十五天内可以退/要付钱/只能换不能退
+ans: B
+allow: 退货/政策/损坏
+tr: Bagaimana kebijakan retur kalian? — Dalam 15 hari, asal barang tidak rusak, bisa dikembalikan. Apa yang diketahui tentang retur? | What's your returns policy? — Within fifteen days, as long as it isn't damaged. What do we learn about returns?
+
+## dq2 c16
+say: 男：今天的会怎么开了这么久？/女：大家对明年的预算意见很不一样，讨论了三个小时。/问：会议为什么开了很久？
+opt: 人太多/对预算意见不同/经理迟到了/电脑坏了
+ans: B
+allow: 预算
+tr: Kok rapat hari ini lama sekali? — Pendapat soal anggaran tahun depan sangat berbeda, dibahas tiga jam. Kenapa rapatnya lama? | Why did today's meeting run so long? — Views on next year's budget differed a lot; three hours of debate. Why was it long?
+
+## dq2 c17
+say: 女：您要寄到哪里？/男：寄到雅加达，这些是样品，越快越好。/问：男的要寄什么？
+opt: 合同/样品/礼物/文件
+ans: B
+allow: 雅加达/寄/越快越好
+tr: Mau dikirim ke mana? — Ke Jakarta, ini sampel, makin cepat makin baik. Apa yang dikirim si laki-laki? | Where to? — Jakarta; they're samples, the faster the better. What is the man sending?
+
+## dq2 c18
+say: 男：你在这儿工作感觉怎么样？/女：同事都很好，就是离家太远，每天路上要两个小时。/问：女的对工作有什么不满意？
+opt: 同事/工资/离家远/工作太累
+ans: C
+tr: Bagaimana rasanya bekerja di sini? — Rekan-rekan baik, hanya terlalu jauh dari rumah, dua jam di jalan tiap hari. Apa yang kurang memuaskan? | How do you like working here? — The colleagues are great; it's just far — two hours' commute a day. What's she unhappy about?
+
+## dq2 c19
+say: 女：这个项目什么时候能完成？/男：如果人手够的话，下个月底就能完成。/问：项目完成的条件是什么？
+opt: 钱够/人手够/时间够/设备够
+ans: B
+allow: 项目/人手/条件/设备
+tr: Proyek ini kapan selesai? — Kalau tenaganya cukup, akhir bulan depan selesai. Apa syarat proyek selesai? | When will this project finish? — By the end of next month, if we have enough people. What's the condition?
+
+## dq2 c20
+say: 男：我们和印尼那家公司的合同什么时候到期？/女：今年十二月，我们得早点儿开始谈续签的事。/问：女的认为应该做什么？
+opt: 取消合同/早点儿谈续签/找新客户/降低价格
+ans: B
+allow: 印尼/到期/续签/得
+tr: Kontrak dengan perusahaan Indonesia itu habis kapan? — Desember ini; kita harus mulai bicara soal perpanjangan lebih awal. Apa yang perlu dilakukan menurut si perempuan? | When does our contract with that Indonesian firm expire? — This December; we should start talking renewal early. What does she think they should do?
+
+## dq4 c1
+say: 女：张经理，客户要的样品已经做好了。/男：质量检查了吗？/女：检查了，都合格。/男：那今天下午就用快递寄出去吧。/问：样品什么时候寄出去？
+opt: 今天上午/今天下午/明天/下周
+ans: B
+allow: 合格/寄
+tr: Manajer Zhang, sampel klien sudah jadi. — Kualitasnya sudah dicek? — Sudah, semua lolos. — Kirim lewat kurir sore ini. Kapan sampelnya dikirim? | Manager Zhang, the client's samples are ready. — Quality-checked? — Yes, all passed. — Courier them this afternoon. When are they sent?
+
+## dq4 c2
+say: 男：您好，我想租一间办公室，大概五十平米。/女：您看这间怎么样？在十八楼，采光很好。/男：每个月多少钱？/女：一万二，包括物业费。/问：这间办公室每月租金是多少？
+opt: 五千/八千/一万二/一万八
+ans: C
+allow: 租/平米/采光/包括/物业费/租金
+tr: Halo, saya mau sewa kantor sekitar 50 m². — Bagaimana yang ini? Lantai 18, cahayanya bagus. — Sebulan berapa? — 12.000, termasuk biaya pengelolaan. Berapa sewa per bulan? | I'd like to rent an office of about 50 m². — How about this one, 18th floor, lots of light? — Monthly rent? — 12,000 including service charge. What's the monthly rent?
+
+## dq4 c3
+say: 女：明天的谈判你准备得怎么样？/男：资料都准备好了，就是对方的底价还不清楚。/女：我听说他们最低能接受八折。/男：太好了，这个信息很重要。/问：男的还不清楚什么？
+opt: 谈判时间/对方的底价/谈判地点/合同内容
+ans: B
+allow: 谈判/对方/底价/接受/八折/信息
+tr: Persiapan negosiasi besok bagaimana? — Data sudah siap, hanya harga terendah pihak lawan belum jelas. — Kudengar mereka paling rendah mau diskon 20 %. — Bagus, informasi penting. Apa yang belum jelas bagi si laki-laki? | Ready for tomorrow's negotiation? — The papers are, but I don't know their bottom line. — I hear they'd accept 20 % off at most. — Great, that's key. What didn't the man know?
+
+## dq4 c4
+say: 男：今年的年会在哪儿办？/女：还在去年那家酒店。/男：那儿的菜不太好吃。/女：可是那儿离公司近，大家来回都方便。/问：为什么还在那家酒店办年会？
+opt: 菜好吃/便宜/离公司近/地方大
+ans: C
+allow: 年会/办/来回
+tr: Acara tahunan tahun ini di mana? — Masih di hotel tahun lalu. — Masakannya kurang enak. — Tapi dekat kantor, semua mudah pulang pergi. Kenapa tetap di hotel itu? | Where's this year's party? — Same hotel as last year. — The food's not great. — But it's near the office, easy for everyone. Why that hotel again?
+
+## dq4 c5
+say: 女：喂，李先生吗？您订的会议室我们已经安排好了。/男：能放投影仪吗？/女：可以，还可以提供茶水。/男：太好了，我们一共二十个人。/问：男的问了什么？
+opt: 会议室多大/能不能用投影仪/价格多少/几点开门
+ans: B
+allow: 投影仪/提供/茶水
+tr: Halo, Tuan Li? Ruang rapat yang Anda pesan sudah kami siapkan. — Bisa pakai proyektor? — Bisa, kami juga sediakan teh. — Bagus, kami dua puluh orang. Apa yang ditanyakan si laki-laki? | Hello, Mr Li? Your meeting room is ready. — Can we use a projector? — Yes, and we'll provide tea. — Great, we're twenty. What did the man ask?
+
+## dq4 c6
+say: 男：你的电脑怎么了？/女：中病毒了，很多文件都打不开。/男：重要文件有备份吗？/女：幸好上周都存在了公司的服务器上。/问：女的重要文件怎么样了？
+opt: 都丢了/有备份/打不开/发给别人了
+ans: B
+allow: 病毒/中/备份/幸好/存/服务器
+tr: Komputermu kenapa? — Kena virus, banyak berkas tidak bisa dibuka. — Berkas penting ada cadangannya? — Untung minggu lalu sudah disimpan di server kantor. Bagaimana berkas penting si perempuan? | What's wrong with your computer? — A virus; lots of files won't open. — Are important files backed up? — Luckily they went onto the company server last week. What about her important files?
+
+## dq4 c7
+say: 女：你们部门这个季度的奖金发了吗？/男：发了，比上个季度多了不少。/女：为什么这么多？/男：我们的新客户增加了一倍。/问：奖金为什么多了？
+opt: 工资涨了/新客户增加了/加班多了/公司上市了
+ans: B
+allow: 季度/奖金/增加/倍/上市
+tr: Bonus kuartal bagianmu sudah dibayar? — Sudah, jauh lebih besar dari kuartal lalu. — Kenapa? — Klien baru kami bertambah dua kali lipat. Kenapa bonusnya lebih besar? | Has your department's quarterly bonus been paid? — Yes, a lot more than last quarter. — Why? — Our new clients doubled. Why was it bigger?
+
+## dq4 c8
+say: 男：这次去雅加达，你需要翻译吗？/女：不用，那边的合作方会说中文。/男：那你带点儿礼物吧。/女：我已经准备了一些中国茶。/问：女的准备了什么礼物？
+opt: 中国茶/酒/水果/书
+ans: A
+allow: 雅加达/合作方/礼物
+tr: Ke Jakarta kali ini perlu penerjemah? — Tidak, mitra di sana bisa bahasa Mandarin. — Bawalah oleh-oleh. — Sudah saya siapkan teh Tiongkok. Hadiah apa yang disiapkan si perempuan? | Do you need an interpreter in Jakarta? — No, our partners there speak Chinese. — Take a gift. — I've got some Chinese tea. What gift has she prepared?
+
+## dq4 c9
+say: 女：请问贵公司在招聘会计吗？/男：是的，要求有注册会计师证书。/女：我有，而且有五年经验。/男：好的，请您把简历发到我们的邮箱。/问：男的让女的做什么？
+opt: 来面试/发简历/打电话/填表
+ans: B
+allow: 招聘/会计/注册会计师/证书/简历/邮箱/填表
+tr: Permisi, perusahaan Anda sedang mencari akuntan? — Ya, syaratnya punya sertifikat akuntan publik. — Saya punya, pengalaman lima tahun. — Baik, kirim CV ke email kami. Apa yang diminta si laki-laki? | Are you hiring accountants? — Yes, CPA certificate required. — I have one, and five years' experience. — Then email us your CV. What does the man ask her to do?
+
+## dq4 c10
+say: 男：这台机器每天能生产多少个零件？/女：大概三千个。/男：如果我们订两台呢？/女：那一天就有六千个，交货时间可以缩短一半。/问：订两台机器，交货时间会怎么样？
+opt: 不变/缩短一半/延长一倍/缩短三天
+ans: B
+allow: 机器/零件/缩短/延长/倍/订
+tr: Mesin ini sehari bisa menghasilkan berapa komponen? — Sekitar 3.000. — Kalau kami pesan dua? — Sehari jadi 6.000, waktu pengiriman bisa dipersingkat separuh. Bagaimana waktu pengirimannya? | How many parts does this machine make a day? — About 3,000. — If we order two? — 6,000 a day, and delivery time halves. What happens to delivery time?
+
+## dq4 c11
+say: 女：王总，下周的出差需要订几张机票？/男：我、李经理，还有两个技术员。/女：都订经济舱吗？/男：对，我和李经理也坐经济舱。/问：一共要订几张机票？
+opt: 两张/三张/四张/五张
+ans: C
+allow: 技术员/经济舱/王总
+tr: Pak Wang, dinas minggu depan perlu pesan berapa tiket? — Saya, Manajer Li, dan dua teknisi. — Semua kelas ekonomi? — Ya, saya dan Manajer Li juga ekonomi. Berapa tiket yang dipesan? | Mr Wang, how many tickets for next week's trip? — Me, Manager Li and two technicians. — All economy? — Yes, us too. How many tickets?
+
+## dq4 c12
+say: 男：你们的网站最近访问量增加了很多。/女：是的，我们做了一个短视频广告。/男：花了多少钱？/女：不多，效果比电视广告还好。/问：访问量增加的原因是什么？
+opt: 电视广告/短视频广告/降价/新产品
+ans: B
+allow: 访问量/短视频/效果
+tr: Kunjungan situs kalian naik banyak akhir-akhir ini. — Ya, kami membuat iklan video pendek. — Habis berapa? — Tidak banyak, hasilnya lebih baik dari iklan TV. Kenapa kunjungan naik? | Your website traffic has jumped. — Yes, we ran a short-video ad. — How much did it cost? — Not much, and it worked better than TV. Why did traffic rise?
+
+## dq4 c13
+say: 女：这批货是走海运还是空运？/男：客户不急，走海运吧，便宜很多。/女：海运要多长时间？/男：到雅加达大概十天。/问：为什么选择海运？
+opt: 快/便宜/安全/方便
+ans: B
+allow: 批/海运/空运/雅加达
+tr: Barang ini lewat laut atau udara? — Klien tidak terburu-buru, lewat laut saja, jauh lebih murah. — Lewat laut berapa lama? — Ke Jakarta sekitar sepuluh hari. Kenapa memilih jalur laut? | Sea or air freight for this lot? — The client's not in a hurry; sea is much cheaper. — How long? — About ten days to Jakarta. Why sea freight?
+
+## dq4 c14
+say: 男：听说你要辞职了？/女：是的，我想自己开一家咖啡店。/男：有经验吗？/女：我大学的时候在咖啡店打过三年工。/问：女的辞职以后打算做什么？
+opt: 去别的公司/开咖啡店/读书/出国
+ans: B
+allow: 辞职/打工
+tr: Katanya kamu mau berhenti kerja? — Ya, saya ingin membuka kedai kopi sendiri. — Ada pengalaman? — Waktu kuliah saya kerja paruh waktu tiga tahun di kedai kopi. Apa rencana si perempuan? | I hear you're resigning? — Yes, I want to open my own café. — Any experience? — I worked in a café for three years at university. What will she do after leaving?
+
+## dq4 c15
+say: 女：这份合同的中文版和英文版都准备好了吗？/男：中文版好了，英文版还在翻译。/女：签约是后天上午，来得及吗？/男：没问题，明天下午一定能完成。/问：英文版什么时候能完成？
+opt: 今天/明天上午/明天下午/后天上午
+ans: C
+allow: 中文版/英文版/签约/来得及
+tr: Versi Mandarin dan Inggris kontrak ini sudah siap? — Versi Mandarin sudah, Inggris masih diterjemahkan. — Penandatanganan lusa pagi, sempat? — Tidak masalah, besok sore pasti selesai. Kapan versi Inggris selesai? | Are the Chinese and English versions of the contract ready? — Chinese yes; English is being translated. — Signing's the day after tomorrow — in time? — Yes, done by tomorrow afternoon. When will the English version be ready?
+
+## mq c1
+say: 男：您好，我是这次新产品推广活动的负责人小王。我们公司想在全国二十个城市的大商场做现场推广，每场活动大约需要十名工作人员，您的公司能提供吗？/女：可以，我们有专业的活动团队。不过二十个城市同时做的话，人手可能不够，最好分成两批，先做十个城市。/男：没问题，第一批在下个月十号开始。费用怎么算？/女：按场次算，每场八千元，包括人员和设备。
+ask: 男的想请女的公司做什么？
+opt: 做广告/提供活动人员/卖产品/设计产品
+ans: B
+ask: 女的建议怎么安排？
+opt: 二十个城市同时做/分成两批做/只做十个城市/推迟一个月
+ans: B
+ask: 每场活动的费用是多少？
+opt: 五千元/八千元/一万元/两万元
+ans: B
+allow: 推广/负责人/商场/现场/大约/工作人员/专业/团队/人手/批/费用/按/场次/场/包括/人员/设备
+tr: Xiao Wang, penanggung jawab promosi produk baru, ingin promosi langsung di mal 20 kota, tiap acara perlu sekitar 10 staf; perusahaan si perempuan sanggup tapi menyarankan dua gelombang (10 kota dulu, mulai tanggal 10 bulan depan); biaya 8.000 yuan per acara termasuk staf dan peralatan. | Xiao Wang wants live promotions in malls in 20 cities, ten staff per event; the agency suggests two waves of ten cities, the first from the 10th next month, at 8,000 yuan per event including staff and equipment.
+
+## mq c2
+say: 各位来宾，欢迎参加第十届中国—东盟博览会。本届博览会共有来自三十多个国家的两千多家企业参展，展览面积比上届增加了百分之二十。展会期间，我们还将举办十几场商务洽谈会和投资论坛。请各位来宾注意，展馆内禁止吸烟，如有需要，请到服务台咨询。祝大家在这里找到满意的合作伙伴！
+ask: 这是第几届博览会？
+opt: 第五届/第八届/第十届/第十二届
+ans: C
+ask: 本届展览面积比上届：
+opt: 减少了百分之十/增加了百分之十/增加了百分之二十/一样
+ans: C
+ask: 有问题可以去哪里？
+opt: 服务台/展馆门口/会议室/办公室
+ans: A
+allow: 来宾/届/东盟/博览会/本届/来自/企业/参展/面积/上届/期间/将/举办/洽谈会/投资/论坛/展馆/禁止/吸烟/如/服务台/咨询/伙伴/合作伙伴
+tr: Sambutan Pameran China–ASEAN ke-10: lebih dari 2.000 perusahaan dari 30-an negara, luas pameran naik 20 %, belasan pertemuan bisnis dan forum investasi; dilarang merokok di hall, pertanyaan ke meja layanan. | Welcome to the 10th China–ASEAN Expo: 2,000+ firms from 30-odd countries, 20 % more space, a dozen business-matching sessions and investment forums; no smoking in the halls; ask at the service desk.
+
+## mq c3
+say: 女：李总，您是怎么想到做跨境电商的？/男：十年前我在印度尼西亚工作，发现当地人很喜欢中国的小家电，可是在当地很难买到，价格也很贵。我就想，能不能通过网络把中国的产品直接卖给他们。/女：刚开始顺利吗？/男：一点儿也不顺利。最大的问题是物流，一个包裹有时候要一个多月才能到。后来我们在雅加达建了自己的仓库，现在三天就能送到顾客手里。
+ask: 男的为什么想做跨境电商？
+opt: 在国内找不到工作/发现印尼人喜欢中国小家电/朋友建议/想去国外生活
+ans: B
+ask: 刚开始最大的问题是什么？
+opt: 价格/质量/物流/语言
+ans: C
+ask: 现在包裹几天能送到？
+opt: 一天/三天/一个星期/一个月
+ans: B
+allow: 跨境/电商/当地/小家电/家电/通过/直接/顺利/物流/包裹/雅加达/建/仓库/印尼人/国内/国外
+tr: Wawancara Direktur Li: sepuluh tahun lalu di Indonesia ia melihat warga menyukai peralatan rumah tangga kecil buatan Tiongkok yang mahal dan sulit dicari, lalu mulai e-commerce lintas negara; masalah terbesar logistik — paket butuh lebih dari sebulan — hingga ia membangun gudang di Jakarta, kini tiga hari sampai. | Mr Li saw Indonesians wanted affordable Chinese small appliances, so he started cross-border e-commerce; logistics was the big problem — parcels took over a month — until a Jakarta warehouse cut it to three days.
+
+## mq c4
+say: 很多人以为，开会时说得越多，越能表现自己的能力。其实不一定。有一位经理说，他最欣赏的员工，不是说话最多的，而是在开会前认真准备、开会时能提出具体办法的人。他发现，有些人在会上说了很多，可是大部分都是重复别人的意见，没有什么新内容。所以，下次开会以前，不妨先想一想：我要说的话，能不能帮助大家解决问题？
+ask: 很多人以为开会时：
+opt: 应该少说话/说得越多越好/不用准备/要听经理的
+ans: B
+ask: 经理最欣赏哪种员工？
+opt: 说话最多的/能提出具体办法的/年龄大的/工作时间长的
+ans: B
+ask: 说话人建议开会前：
+opt: 多说话/想一想自己的话有没有帮助/少参加会议/多问问题
+ans: B
+allow: 表现/能力/不一定/欣赏/具体/重复/内容/不妨/解决
+tr: Banyak orang mengira semakin banyak bicara dalam rapat semakin menunjukkan kemampuan; seorang manajer paling menghargai karyawan yang bersiap matang dan memberi solusi konkret, bukan yang mengulang pendapat orang lain. Sebelum rapat, pikirkan apakah ucapanmu membantu menyelesaikan masalah. | Many think talking more in meetings shows ability; one manager values those who prepare and offer concrete solutions, not those who repeat others. Before a meeting, ask whether what you'll say helps solve the problem.
+
+## mq c5
+say: 最近，一家研究机构对一千名上班族做了一次调查，问他们"每天花多长时间在上下班的路上"。结果显示，平均时间是五十二分钟。其中，北京人花的时间最长，平均每天要九十七分钟。调查还发现，上下班时间超过一个小时的人，对工作的满意度明显比较低。专家认为，公司可以通过弹性工作时间或者在家办公等方式，减少员工花在路上的时间。
+ask: 上班族每天上下班平均花多长时间？
+opt: 三十二分钟/五十二分钟/九十七分钟/两个小时
+ans: B
+ask: 上下班时间超过一个小时的人：
+opt: 工资比较高/对工作满意度低/更喜欢开车/住在郊区
+ans: B
+ask: 专家建议公司怎么做？
+opt: 提高工资/搬到市中心/实行弹性工作时间/给员工买车
+ans: C
+allow: 研究机构/机构/上班族/显示/平均/其中/超过/满意度/明显/通过/弹性/在家办公/方式/郊区/实行/市中心
+tr: Survei 1.000 pekerja: rata-rata 52 menit sehari untuk pergi-pulang kerja, terlama di Beijing (97 menit); yang lebih dari satu jam jelas kurang puas dengan pekerjaannya; pakar menyarankan jam kerja fleksibel atau kerja dari rumah. | Survey of 1,000 commuters: 52 minutes a day on average, Beijing longest at 97; those over an hour are clearly less satisfied; experts suggest flexible hours or working from home.
+
+## rq c1
+look: email
+head: 发件人：林强（采购部）/收件人：张华（宏远电子公司）/主题：关于订单交货时间的问题
+text: 张经理：/您好！我们3月10日向贵公司订购的500台显示器，按合同应该在4月15日以前交货，可是到今天（4月18日）还没有收到。我们的客户已经多次来电话催问，这件事已经影响了我们和客户的关系。/请您尽快告诉我具体的发货时间。如果4月25日以前还不能到货，我们只能按合同要求取消订单，并要求赔偿。/期待您的回复。/林强
+ask: 林强写这封邮件的主要目的是：
+opt: 订购显示器/催货/取消订单/介绍新产品
+ans: B
+ask: 按合同，显示器应该什么时候以前交货？
+opt: 3月10日/4月15日/4月18日/4月25日
+ans: B
+ask: 如果4月25日以前还没到货，林强会：
+opt: 再等一个月/亲自去工厂/取消订单并要求赔偿/换一家公司
+ans: C
+allow: 林强/采购部/张华/宏远/电子/订购/显示器/按/以前/多次/来电话/催问/催货/关系/尽快/具体/发货/到货/赔偿/期待/亲自/目的
+tr: Email Lin Qiang (bagian pengadaan) kepada Zhang Hua: 500 monitor yang dipesan 10 Maret seharusnya tiba sebelum 15 April, sampai 18 April belum datang dan klien terus menanyakan; mohon segera tanggal pengiriman; bila belum tiba sebelum 25 April, pesanan dibatalkan dan menuntut ganti rugi. | Email from Lin Qiang (purchasing): 500 monitors ordered on 10 March were due by 15 April but haven't arrived by 18 April; clients keep chasing; please confirm dispatch — if they're not here by 25 April, the order is cancelled with compensation claimed.
+
+## rq c2
+look: web
+head: 【商务套餐】海景大酒店　双人商务间/￥688/晚　（原价￥980）
+text: 含双人自助早餐/免费使用健身房和游泳池/房间内有办公桌和打印机/距离国际会展中心步行5分钟/入住时间：14:00以后　退房时间：12:00以前/提前三天取消免费
+ask: 这个套餐的价格比原价便宜了多少？
+opt: 188元/292元/688元/980元
+ans: B
+ask: 这家酒店最适合什么人？
+opt: 来参加展会的商务客人/带孩子旅游的家庭/学生/老年人
+ans: A
+ask: 下列哪项说法不正确？
+opt: 早餐免费/可以免费游泳/离会展中心很近/中午12点以后退房
+ans: D
+allow: 商务/套餐/海景/大酒店/商务间/原价/含/自助/使用/健身房/游泳池/打印机/距离/国际/会展中心/步行/入住/退房/展会/家庭/老年人
+tr: Paket bisnis Hotel Haijing kamar bisnis double ¥688/malam (harga normal ¥980): sarapan prasmanan untuk dua, gym dan kolam gratis, meja kerja dan printer di kamar, 5 menit jalan ke pusat konvensi; check-in setelah 14.00, check-out sebelum 12.00; batal gratis tiga hari sebelumnya. | Business package, Sea View Hotel double business room ¥688/night (was ¥980): buffet breakfast for two, free gym and pool, desk and printer in room, 5-minute walk to the convention centre; check-in after 14:00, out by 12:00; free cancellation three days ahead.
+
+## rq c3
+look: sms
+head: 东方航空
+text: 【东方航空】尊敬的王先生，您预订的MU5137航班（上海虹桥—北京首都，12月20日08:00起飞）因航空管制取消。我们已为您改签至同日10:30的MU5139航班，座位12C。如需退票，可免费办理。详情请致电95530。
+ask: 王先生原来的航班为什么取消？
+opt: 天气原因/航空管制/飞机故障/乘客太少
+ans: B
+ask: 王先生新航班几点起飞？
+opt: 8:00/9:30/10:30/12:00
+ans: C
+ask: 根据短信，王先生如果不想坐新航班：
+opt: 要付手续费/可以免费退票/只能改签/要去机场办理
+ans: B
+allow: 东方/航空/尊敬/预订/虹桥/首都/因/管制/已/为/改签/至/同日/如需/退票/办理/详情/致电/故障/手续费/原来/乘客
+tr: SMS China Eastern: penerbangan MU5137 Hongqiao–Beijing Capital 20 Desember 08.00 dibatalkan karena pengaturan lalu lintas udara; Anda dipindahkan ke MU5139 pukul 10.30 hari yang sama, kursi 12C; pengembalian tiket gratis. | China Eastern SMS: MU5137 Hongqiao–Beijing Capital, 20 Dec 08:00, cancelled by air-traffic control; rebooked on MU5139 at 10:30 the same day, seat 12C; refunds free.
+
+## rq c4
+look: table
+head: 2025年各部门员工培训情况/注：培训满意度满分为5分。
+text: 部门|参加人数|培训时间（小时）|满意度/销售部|45|32|4.5/技术部|30|48|4.2/人事部|12|20|3.8/财务部|15|24|4.0
+ask: 哪个部门参加培训的人最多？
+opt: 销售部/技术部/人事部/财务部
+ans: A
+ask: 哪个部门的培训时间最长？
+opt: 销售部/技术部/人事部/财务部
+ans: B
+ask: 对培训最不满意的是哪个部门？
+opt: 销售部/技术部/人事部/财务部
+ans: C
+allow: 各/部门/培训/情况/注/满意度/满分/为/参加人数/人数/销售部/技术部/人事部/财务部
+tr: Pelatihan karyawan 2025 per bagian (peserta / jam / kepuasan dari 5): penjualan 45/32/4,5; teknis 30/48/4,2; SDM 12/20/3,8; keuangan 15/24/4,0. | 2025 staff training by department (people / hours / satisfaction out of 5): Sales 45/32/4.5; Tech 30/48/4.2; HR 12/20/3.8; Finance 15/24/4.0.
+
+## rq c5
+look: chart
+head: 中国消费者网上购物最常买的商品（调查人数：3000人）
+chart: bar|单位：%|比例|服装=68|食品=55|电子产品=47|家居用品=35|图书=22
+text: 调查发现，服装仍然是网上购物最受欢迎的商品，食品排第二。值得注意的是，购买食品的人比三年前增加了将近一倍，这主要是因为物流越来越快，很多新鲜食品也能当天送到。
+ask: 网上购物最常买的是什么？
+opt: 服装/食品/电子产品/图书
+ans: A
+ask: 购买食品的人增加，主要是因为：
+opt: 食品便宜了/物流越来越快/服装太贵/人们不爱做饭
+ans: B
+ask: 买电子产品的人占多少？
+opt: 22%/35%/47%/55%
+ans: C
+ask: 根据这段话，可以知道：
+opt: 图书最受欢迎/买食品的人比三年前多/服装比三年前少/物流变慢了
+ans: B
+allow: 消费者/比例/服装/食品/电子产品/家居用品/图书/仍然/排/值得/购买/将近/倍/物流/新鲜/当天/占/调查人数
+tr: Barang yang paling sering dibeli konsumen Tiongkok secara daring (3.000 responden): pakaian 68 %, makanan 55 %, elektronik 47 %, perlengkapan rumah 35 %, buku 22 %; pembeli makanan hampir dua kali lipat dibanding tiga tahun lalu karena logistik makin cepat. | What Chinese shoppers buy online most (3,000 surveyed): clothing 68 %, food 55 %, electronics 47 %, home goods 35 %, books 22 %; food buyers have nearly doubled in three years thanks to faster delivery.
+
+## rq c6
+look: article
+head: 年轻人为什么爱"跳槽"？
+text: 在很多年轻人看来，换工作已经是一件很平常的事。一项调查显示，九零后员工在第一家公司平均只工作了一年半，比八零后少了将近一年。/年轻人为什么频繁"__跳槽__"？调查中，排在前三位的原因是：工资不满意、看不到发展前景、和领导关系不好。有意思的是，有百分之二十的年轻人说，换工作只是"想换个环境，试试新的生活"。/对企业来说，员工频繁离职会增加招聘和培训的成本。一些公司开始想办法留住年轻人，比如为他们设计清楚的职业发展路线，提供更灵活的工作时间，甚至允许员工在公司内部换岗位。/专家认为，换工作本身并不是坏事，但年轻人在做决定以前，应该想清楚自己真正想要的是什么，而不是一遇到困难就离开。
+ask: 九零后员工在第一家公司平均工作多长时间？
+opt: 半年/一年/一年半/两年半
+ans: C
+ask: 第二段中"跳槽"的意思最可能是：
+opt: 换工作/跳舞/运动/出差
+ans: A
+ask: 下列哪项不是公司留住年轻人的办法？
+opt: 设计职业发展路线/提供灵活的工作时间/允许内部换岗位/提高所有人的工资
+ans: D
+ask: 专家对换工作的看法是：
+opt: 换工作是坏事/应该想清楚再决定/越多越好/不应该换工作
+ans: B
+allow: 看来/平常/显示/九零后/八零后/平均/将近/频繁/跳槽/前三位/前景/领导/关系/企业/离职/招聘/成本/留住/设计/职业/路线/提供/灵活/甚至/允许/内部/岗位/本身/并不是/而不是/一遇到
+tr: Artikel “Mengapa anak muda suka pindah kerja?”: generasi 90-an rata-rata 1,5 tahun di perusahaan pertama, hampir setahun lebih singkat dari generasi 80-an; alasannya gaji, prospek, hubungan dengan atasan, atau ingin suasana baru; perusahaan menahan mereka dengan jalur karier jelas, jam fleksibel, pindah posisi internal; pakar: pikirkan dulu apa yang diinginkan. | Article “Why do young people job-hop?”: post-90s staff stay 1.5 years at their first firm, nearly a year less than post-80s; reasons are pay, prospects, bosses or wanting change; firms respond with career paths, flexible hours and internal moves; experts say decide what you really want first.
+
+## ins c1
+text: 现在，很多公司都开始重视员工的健康。（1），一些公司在办公室里建了健身房，还请了专业的教练。/为什么公司愿意在员工健康上花钱呢？研究发现，（2），工作效率也比较高。而且，健康的员工请病假的次数少，（3）。/不过，也有专家指出，（4）。如果员工每天都要加班到很晚，即使公司里有健身房，他们也没有时间去用。所以，（5），才是对员工健康最好的帮助。
+opt: A=合理安排工作时间，让员工按时下班/B=比如经常运动的员工/C=为了鼓励员工多运动/D=公司的成本也会降低/E=只建健身房是不够的/F=员工的工资也提高了/G=健身房的费用很贵
+- （1） = C | (1) | (1)
+- （2） = B | (2) | (2)
+- （3） = D | (3) | (3)
+- （4） = E | (4) | (4)
+- （5） = A | (5) | (5)
+allow: 重视/建/健身房/专业/教练/愿意/研究/效率/病假/次数/指出/即使/合理/按时/鼓励/成本/降低/费用
+tr: Perusahaan mulai memperhatikan kesehatan karyawan — membangun gym kantor dan mendatangkan pelatih; karyawan yang rajin berolahraga lebih produktif dan jarang cuti sakit, sehingga biaya turun; tapi gym saja tidak cukup bila lembur tiap malam — mengatur jam kerja agar pulang tepat waktu adalah bantuan terbaik. | Firms now invest in staff health with office gyms and trainers; active staff work better and take fewer sick days, cutting costs; but a gym is not enough if people work late every night — letting them leave on time helps most.
+
+## ins c2
+text: 中国人做生意很重视"关系"。（1），往往要先成为朋友，然后才谈生意。/在和中国客户第一次见面时，（2），大家会先聊聊家庭、爱好或者旅游，互相了解。如果对方请你吃饭，最好不要拒绝，（3）。/另外，中国人谈判时一般比较含蓄，不太喜欢直接说"不"。（4），可能意思就是不同意。所以，（5），要注意对方的语气和态度。
+opt: A=因为这是建立关系的好机会/B=如果对方说"我们再研究研究"/C=一般不会马上谈工作/D=和中国人做生意/E=除了听对方说的话以外/F=中国人不喜欢喝茶/G=很多合同都是在网上签的
+- （1） = D | (1) | (1)
+- （2） = C | (2) | (2)
+- （3） = A | (3) | (3)
+- （4） = B | (4) | (4)
+- （5） = E | (5) | (5)
+allow: 做生意/重视/关系/往往/成为/家庭/爱好/互相/拒绝/谈判/含蓄/直接/语气/态度/建立/研究研究/研究/除了/以外/对方
+tr: Berbisnis di Tiongkok menekankan “guanxi”: biasanya berteman dulu baru bicara bisnis; pertemuan pertama jarang langsung soal kerja; undangan makan sebaiknya diterima karena kesempatan membangun hubungan; orang Tiongkok jarang berkata “tidak” secara langsung — “kami pelajari lagi” bisa berarti tidak setuju; perhatikan nada dan sikap, bukan hanya kata-katanya. | Doing business in China rests on guanxi: friendship first, deals later; first meetings rarely start with work; accept dinner invitations, which build relationships; people seldom say no outright — “let us study it” may mean no — so listen for tone and attitude, not just words.
+
+## mt c1
+ask: 你的公司要租一间新办公室，请你查看下面的写字楼介绍。
+opt: A=金融大厦：位于市中心，周围有很多银行和大公司。每平米每月租金180元，有地下停车场，适合需要经常见客户的公司。/B=科技园创业中心：离市中心较远，租金只有每平米每月60元。前三个月免租金，适合刚成立的小公司。/C=港湾商务楼：在机场附近，有自己的会议中心和餐厅，提供翻译和秘书服务，很多外国公司都在这里。/D=绿地办公园：周围有公园和河，环境很好，楼高只有六层，每层都有大阳台，员工可以在户外休息。
+- 公司想节省成本，应该选哪里？ = B | Perusahaan ingin hemat biaya, pilih yang mana? | To save money, which?
+- 经常要接待外国客户并需要翻译，应该选哪里？ = C | Sering menerima klien asing dan butuh penerjemah, pilih yang mana? | Often hosting foreign clients and needing interpreters: which?
+- 员工希望工作环境安静、空气好，应该选哪里？ = D | Karyawan ingin lingkungan tenang dan udara bagus, pilih yang mana? | Staff want quiet and fresh air: which?
+- 哪里的租金最贵？ = A | Sewa termahal di mana? | Where is the rent highest?
+- 刚成立的公司想先免费用几个月，应该选哪里？ = B | Perusahaan baru ingin gratis beberapa bulan dulu, pilih yang mana? | A new firm wanting some months rent-free: which?
+allow: 租/写字楼/查看/金融/大厦/位于/周围/平米/租金/地下/停车场/科技园/创业/中心/较/免/成立/港湾/商务楼/会议中心/提供/绿地/办公园/阳台/户外/节省/成本/接待/空气
+tr: Memilih kantor sewaan: Gedung Keuangan (pusat kota, 180 yuan/m²/bulan, parkir bawah tanah), Pusat Startup Taman Teknologi (jauh, 60 yuan/m², tiga bulan pertama gratis), Gedung Bisnis Ganghwan (dekat bandara, pusat rapat, layanan penerjemah dan sekretaris), Taman Kantor Hijau (dekat taman dan sungai, balkon luas). | Choosing an office: Finance Tower (centre, 180 yuan/m²/month, underground parking), Tech Park Start-up Centre (out of town, 60 yuan/m², first three months free), Harbour Business Building (near the airport, conference centre, interpreting and secretarial services), Green Office Park (park and river, big balconies).
+
+## mt c2
+ask: 请确定哪个句子和哪段文字有关系。
+opt: A=写商务邮件时，主题要简单明了，让对方一看就知道邮件的内容。如果有附件，要在正文中说明。/B=给客户发短信或微信时，不要太早或太晚，内容要简短，最好在开头说明自己是谁。/C=开视频会议前，要先检查网络、电脑和摄像头，选择安静的地方，并穿着整齐。/D=接到客户投诉时，首先要耐心听完，不要打断对方，然后向客户道歉，并尽快提出解决办法。
+- 有客户打电话来投诉，应该先听他说完。 = D | Klien menelepon untuk mengeluh, dengarkan dulu sampai selesai. | When a client calls to complain, hear them out first.
+- 邮件里有文件的话，要告诉对方。 = A | Jika email berisi berkas, beri tahu penerimanya. | If an email has an attachment, say so.
+- 在线开会以前，要先试一下电脑。 = C | Sebelum rapat daring, uji komputer dulu. | Test your computer before an online meeting.
+- 用微信联系客户时，先介绍一下自己。 = B | Saat menghubungi klien lewat WeChat, perkenalkan diri dulu. | Introduce yourself first when messaging a client on WeChat.
+- 别人说话的时候不要打断。 = D | Jangan memotong saat orang lain berbicara. | Don't interrupt when others are speaking.
+allow: 商务/主题/明了/对方/内容/附件/正文/说明/短信/微信/简短/开头/视频会议/视频/网络/摄像头/整齐/投诉/耐心/打断/道歉/尽快/提出/解决/在线
+tr: Etika komunikasi bisnis: subjek email singkat jelas dan sebutkan lampiran di badan email; SMS/WeChat ke klien jangan terlalu pagi atau malam, singkat, perkenalkan diri di awal; sebelum rapat video cek jaringan, komputer dan kamera; menerima keluhan: dengarkan sabar tanpa memotong, minta maaf, segera beri solusi. | Business communication: clear email subjects, mention attachments in the body; short messages to clients at sensible hours, introduce yourself first; check network, computer and camera before video calls; with complaints, listen patiently without interrupting, apologise and offer a fix quickly.
+
+## es c1
+ask: 某公司2021年到2025年的网上销售额和实体店销售额（单位：百万元）如下图所示。根据下图，请写一篇短文：对该公司五年来两种销售方式的变化做简要说明，并提出发展建议。要求：不少于80字。
+chart: line|单位：百万元|网上销售额,实体店销售额|2021=20,60|2022=30,55|2023=45,50|2024=60,42|2025=75,35
+min: 80
+need: 网上/实体店/增长|增加|上升|提高/减少|下降|降低/建议|应该
+ex: 从图中可以看出，2021年到2025年，该公司的网上销售额增长很快，从2000万元增加到7500万元；而实体店销售额一直在下降，从6000万元降到了3500万元。2023年以后，网上销售额已经超过了实体店。我建议公司把发展的重点放在网上销售，同时对实体店进行调整，比如减少店的数量，把实体店变成顾客体验产品的地方，让网上和实体店互相支持。
+allow: 不少于/某/该/销售额/实体店/单位/如下/所示/根据/方式/变化/简要/说明/发展/而/超过/重点/进行/调整/数量/体验/互相/支持
+tr: Tulis karangan ≥80 karakter: jelaskan perubahan penjualan daring dan toko fisik perusahaan 2021–2025 berdasarkan grafik (daring naik 20→75, toko turun 60→35 juta yuan) dan beri saran pengembangan. | Write at least 80 characters on how the company's online and in-store sales changed 2021–2025 (online up 20→75, stores down 60→35 million yuan) and suggest a strategy.
+
+## el c1
+ask: 你是一家物流公司的客服主管，收到了一位客户的投诉邮件（见下）。请给这位客户写一封回信，内容包括：（1）简要概括其投诉的内容；（2）说明公司的态度；（3）提出解决的办法。要求：不少于150字。
+look: email
+head: 发件人：陈女士/收件人：客服部/主题：包裹损坏的投诉
+text: 客服主管：/您好！我11月3日通过你们公司给广州的客户寄了一箱玻璃样品，运单号是SF20261103。客户11月6日收到包裹时，发现箱子被压坏了，里面的样品有一半都碎了。我打电话给你们的客服，他们只说"会调查"，到现在一个星期了还没有任何消息。这批样品对我们很重要，客户已经对我们很不满意了。请你们尽快处理这件事，并给我一个说法。/陈女士/11月13日
+min: 150
+need: 样品|包裹/碎|损坏|压坏/抱歉|道歉|对不起/赔偿|赔/联系|电话
+ex: 陈女士：您好！我们收到了您的投诉邮件。您11月3日通过我们公司寄往广州的一箱玻璃样品，客户收到时发现箱子被压坏，有一半样品碎了，而且您联系客服以后一个星期都没有得到回复。对此，我们向您表示真诚的道歉。包裹在运输中损坏，是我们的责任；客服没有及时回复，也说明我们的服务需要改进。我们已经调查清楚，问题出在中途转运的时候。公司决定按照样品的价值全额赔偿您的损失，并免费为您重新寄送一批样品，保证三天内送到客户手里。我们的工作人员会在明天上午给您打电话，商量具体的赔偿办法。再次向您和您的客户表示歉意！客服主管 王丽
+allow: 陈女士/不少于/物流/客服/主管/投诉/回信/概括/其/态度/解决/包裹/损坏/通过/玻璃/样品/运单号/箱子/压坏/碎/调查/任何/消息/批/尽快/处理/说法/寄往/得到/对此/表示/真诚/道歉/运输/责任/及时/改进/中途/转运/按照/价值/全额/赔偿/损失/重新/寄送/保证/工作人员/商量/具体/再次/歉意
+tr: Kamu kepala layanan pelanggan perusahaan logistik; balas keluhan Ibu Chen (sampel kaca dikirim 3 November ke Guangzhou, kardus penyok dan separuh sampel pecah, seminggu tanpa kabar): (1) ringkas keluhannya, (2) sikap perusahaan, (3) solusi; minimal 150 karakter. | You head customer service at a logistics firm; reply to Ms Chen (glass samples sent to Guangzhou on 3 Nov arrived crushed, half broken, no word for a week): (1) summarise, (2) the company's position, (3) a solution; at least 150 characters.

@@ -712,6 +712,11 @@ mixin L10Keys {
   String get playDone => s('playDone');
   String playN(Object? a0) => f('playN', [a0]);
   String ppAnswered(Object? a0, Object? a1) => f('ppAnswered', [a0, a1]);
+  String get ppBctA => s('ppBctA');
+  String get ppBctB => s('ppBctB');
+  String get ppBctEsGuide => s('ppBctEsGuide');
+  String get ppBctIntro => s('ppBctIntro');
+  String get ppBctNoPass => s('ppBctNoPass');
   String get ppCellDone => s('ppCellDone');
   String get ppCellFlag => s('ppCellFlag');
   String get ppCellHere => s('ppCellHere');
@@ -722,6 +727,7 @@ mixin L10Keys {
   String get ppEsGuide => s('ppEsGuide');
   String get ppEsPh => s('ppEsPh');
   String get ppEsWords => s('ppEsWords');
+  String get ppFalse => s('ppFalse');
   String get ppFlag => s('ppFlag');
   String get ppGuide => s('ppGuide');
   String get ppHeard => s('ppHeard');
@@ -729,6 +735,7 @@ mixin L10Keys {
   String ppMkHint(Object? a0) => f('ppMkHint', [a0]);
   String get ppMkPh => s('ppMkPh');
   String get ppModel => s('ppModel');
+  String get ppMtHow => s('ppMtHow');
   String get ppNext => s('ppNext');
   String get ppNoBack => s('ppNoBack');
   String get ppNoPic => s('ppNoPic');
@@ -744,7 +751,9 @@ mixin L10Keys {
   String get ppSheetHow => s('ppSheetHow');
   String get ppText => s('ppText');
   String get ppTextOrder => s('ppTextOrder');
+  String get ppTfHow => s('ppTfHow');
   String get ppTimeUp => s('ppTimeUp');
+  String get ppTrue => s('ppTrue');
   String get ppUnflag => s('ppUnflag');
   String practiced(Object? a0) => f('practiced', [a0]);
   String get prepNote => s('prepNote');

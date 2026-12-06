@@ -10,6 +10,7 @@ Regular changes to main produce alpha test builds. An explicitly authorized fina
 - The paper looks like the computer-based test: an answer sheet to jump to any question, a star to mark questions to come back to, and the passage and its questions side by side with a handle to resize them.
 - Five complete papers for every level, so a new simulation rarely repeats what you saw last time.
 - On a tablet held sideways, reading passages sit beside their questions. The answer sheet fills the screen, and large text no longer squeezes the buttons.
+- The BCT mock exams now follow the official BCT (A) and BCT (B) papers: picture true/false, forms, emails, text messages, shop pages, timetables, charts, matching four texts, a chart report and a reply to a complaint letter. Three papers for each, scored per part out of 300, with no pass mark, as on the real test.
 - HSKK: Dasar gains the photo part, and Menengah and Lanjutan the story told from three pictures.
 
 ## v1.15
