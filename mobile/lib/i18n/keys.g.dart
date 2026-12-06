@@ -1142,6 +1142,12 @@ mixin L10Keys {
   List<dynamic> get ttsGuide => v('ttsGuide') as List<dynamic>? ?? const [];
   String get ttsGuideBtn => s('ttsGuideBtn');
   String get ttsGuideT => s('ttsGuideT');
+  String get ttsManAuto => s('ttsManAuto');
+  String get ttsManAutoD => s('ttsManAutoD');
+  String get ttsManOne => s('ttsManOne');
+  String get ttsManSame => s('ttsManSame');
+  String get ttsManSameD => s('ttsManSameD');
+  String get ttsManT => s('ttsManT');
   String get ttsMissing => s('ttsMissing');
   String get ttsMuted => s('ttsMuted');
   String get ttsNo => s('ttsNo');

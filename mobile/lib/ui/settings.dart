@@ -251,6 +251,7 @@ class _Settings extends StatefulWidget {
 class _SettingsState extends State<_Settings> {
   bool langOpen = false;
   bool voiceOpen = false;
+  bool manOpen = false;
   bool _loadingVoices = false;
 
   /// rows that open another sheet or screen close Settings first, so sheets never stack
@@ -380,6 +381,26 @@ class _SettingsState extends State<_Settings> {
                   loading: _loadingVoices,
                   onPick: () => setState(() => voiceOpen = false),
                 ),
+              ),
+            SRow(
+              icon: Icon2(I.speaker, size: 22, color: th.acc),
+              title: t.ttsManT,
+              sub: app.ttsManLabel(),
+              chev: manOpen ? '⌄' : '›',
+              onTap: () async {
+                setState(() => manOpen = !manOpen);
+                if (manOpen) {
+                  await app.loadTtsVoices();
+                  if (mounted) setState(() {});
+                }
+              },
+            ),
+            if (manOpen)
+              Glass(
+                solid: true,
+                radius: 18,
+                padding: const EdgeInsets.all(4),
+                child: _ManVoiceList(onPick: () => setState(() => manOpen = false)),
               ),
           ],
           SRow(
@@ -742,6 +763,73 @@ class _VoiceList extends StatelessWidget {
               '${v.locale}${v.offline ? ' · Offline' : ''}',
               selected: app.ttsVoice == v.name,
             ),
+        ],
+      ],
+    );
+  }
+}
+
+/// the man's voice in the simulations: automatic, one voice for both, or one of the phone's offline Mandarin voices
+/// (never the main one); a pick plays a short two-voice dialogue
+class _ManVoiceList extends StatelessWidget {
+  final VoidCallback onPick;
+  const _ManVoiceList({required this.onPick});
+
+  @override
+  Widget build(BuildContext context) {
+    final th = Th.of(context);
+    final p = th.p;
+    final t = app.t;
+    final voices = [for (final v in app.ttsVoices) if (!v.builtin && v.offline && !v.active) v];
+
+    Widget row(String value, String title, String? sub) {
+      final selected = app.ttsVoiceM == value;
+      return Semantics(
+        selected: selected,
+        button: true,
+        label: sub != null ? '$title, $sub' : title,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            onPick();
+            app.setTtsVoiceM(value);
+          },
+          child: ExcludeSemantics(
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 48),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+              decoration: BoxDecoration(
+                color: selected ? th.acc.withValues(alpha: .12) : null,
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: F.s(14.5, w: FontWeight.w700, c: p.fg, h: 1.25)),
+                        if (sub != null)
+                          Text(sub, maxLines: 2, overflow: TextOverflow.ellipsis, style: F.s(11.5, c: p.soft, h: 1.25)),
+                      ],
+                    ),
+                  ),
+                  if (selected) Icon2(I.check, size: 16, color: th.acc),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      children: [
+        row('auto', t.ttsManAuto, t.ttsManAutoD),
+        row('same', t.ttsManSame, t.ttsManSameD),
+        if (voices.isNotEmpty) ...[
+          Container(height: 1, color: p.line, margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 8)),
+          for (final v in voices) row(v.name, app.ttsVoiceLabel(v.name), v.locale),
         ],
       ],
     );
