@@ -695,10 +695,10 @@ ans: C
 tr: Dia bekerja sebagai apa? | What does she do?
 
 ## pq2 e4
-say: 你的电脑在哪儿？
+say: 你在看什么？
 img: A=desktop-computer B=red-apple C=taxi
 ans: A
-tr: Komputermu di mana? | Where's your computer?
+tr: Kamu sedang melihat apa? | What are you looking at?
 
 ## pq2 e5
 say: 你要买什么？

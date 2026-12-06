@@ -422,6 +422,10 @@ class SpeechEngine(
         val all = runCatching { t.voices.orEmpty() }.getOrDefault(emptySet())
         var cur = base?.name
         var ok = true
+        // a short silence first: on some phones the audio path wakes late and a one-word recording (BCT A's
+        // 名片, 银行…) loses its first syllable; it also flushes whatever was playing
+        val lead = runCatching { t.playSilentUtterance(200L, TextToSpeech.QUEUE_FLUSH, "xc${seq}_lead") }
+            .getOrDefault(TextToSpeech.ERROR) == TextToSpeech.SUCCESS
         for ((i, l) in lines.withIndex()) {
             // voice and pitch are read when a line is queued, so each line keeps its speaker's
             val want = l.voice ?: base?.name
@@ -432,7 +436,7 @@ class SpeechEngine(
             runCatching { t.setPitch(l.pitch.coerceIn(0.5f, 2.0f)) }
             val id = "xc${seq}_$i"
             rowOf[id] = l.row
-            val mode = if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
+            val mode = if (i == 0 && !lead) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
             val r = runCatching { t.speak(l.text.trim(), mode, null, id) }.getOrDefault(TextToSpeech.ERROR)
             if (r != TextToSpeech.SUCCESS) {
                 ok = false

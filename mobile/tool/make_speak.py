@@ -40,6 +40,8 @@ NAMES = {'小李': 'Xiǎo Lǐ', '小王': 'Xiǎo Wáng', '小张': 'Xiǎo Zhāng
          '上海': 'Shànghǎi'}
 # words of another reading that the shortest split would pick wrongly, and the same syllables split or whole (no harm)
 NOT_WORDS = {'个人'}
+# phrases whose split reads a character wrongly (长 alone is cháng in the word list): pinyin only, levels kept
+READINGS = {'长高': 'zhǎng gāo'}
 EXEMPT = {'学会', '才能', '好不', '个人'}
 
 
@@ -102,6 +104,9 @@ class Reader:
         for w, py in NAMES.items():
             self.words[w] = [py]
             self.level[w] = 0
+        for w, py in READINGS.items():
+            self.words[w] = [py]
+            self.level[w] = max(self.level.get(c, 0) for c in w)
         self.maxlen = max(len(w) for w in self.words)
 
     def cut(self, text):

@@ -457,6 +457,98 @@ def render_scenes(names, scenes, prune=False):
     return len(todo)
 
 
+# ---------------------------------------------------------------------------------------------------- item quality
+# How the real papers are written (Josh, Dec 2026: "follow the standard even though the questions are our own"):
+# the options of a question are alike in kind and length, so the right one is not the longest more often than
+# chance; from HSK 4 the right answer is said in other words and the recording or text also mentions what a wrong
+# option says, so a learner cannot answer by spotting the one option that was heard word for word; no item twice.
+# Checked over each level's choice questions of a kind (20 or more); a bank that misses a line is refused.
+CHOICE = ('dq', 'dq2', 'dq4', 'mq', 'ml', 'rq')
+LONGEST_MAX = 0.12  # right = strictly longest at most chance + 12 points (and strictly shortest the same)
+VERBATIM_MAX = {4: 0.30, 5: 0.25, 6: 0.22, 102: 0.25}  # only the right option is found word for word
+OPT_RATIO = 2.0  # within one question: longest option ≤ 2 × the shortest (+2 characters)
+QUALITY_STRICT = False  # on once every bank meets the standard (the rewrite of Dec 2026 is under way)
+
+
+def _han(s):
+    return re.sub(r'[^一-鿿0-9A-Za-z]', '', s)
+
+
+def choice_items(u):
+    """(where, what is heard or read, options, answer) of a page's choice questions"""
+    if u['k'] not in CHOICE:
+        return []
+    if u.get('say'):
+        src = ''.join(x['z'] for x in u['say'] if x.get('w') != '问')
+    else:
+        src = u.get('text', '')
+    out = []
+    if u.get('opt') and u.get('ans'):
+        out.append((u['id'], src, u['opt'], u['ans']))
+    for i, q in enumerate(u.get('qs', [])):
+        if q.get('opt') and q.get('ans'):
+            out.append((f'{u["id"]}#{i + 1}', src, q['opt'], q['ans']))
+    return out
+
+
+def quality(bank, report=False):
+    """the standard above, over the built bank; returns problems (and prints the numbers when [report])"""
+    problems = []
+    for lv, units in bank.items():
+        level = int(lv)
+        stats = {}
+        seen = {}
+        for u in units:
+            for where, src, opt, ans in choice_items(u):
+                lens = {o[0]: len(_han(o[1])) for o in opt}
+                mx, mn = max(lens.values()), min(lens.values())
+                if level >= 3 and mx > OPT_RATIO * mn + 2:
+                    problems.append(f'{lv} {where}: options too unequal ({mn}–{mx} characters)')
+                s = stats.setdefault(u['k'], {'n': 0, 'long': 0, 'short': 0, 'chance': 0.0, 'verb': 0, 'heard': 0})
+                s['n'] += 1
+                s['chance'] += 1 / len(opt)
+                if list(lens.values()).count(mx) == 1 and lens[ans] == mx:
+                    s['long'] += 1
+                if list(lens.values()).count(mn) == 1 and lens[ans] == mn:
+                    s['short'] += 1
+                h = _han(src)
+                inn = {o[0]: bool(_han(o[1])) and _han(o[1]) in h for o in opt}
+                if inn[ans] and sum(inn.values()) == 1:
+                    s['verb'] += 1
+                if any(v for k, v in inn.items() if k != ans):
+                    s['heard'] += 1
+            # the same sentence on two pages of one level (question stems like 女的是什么意思 are fine)
+            texts = [x['z'] for x in u.get('say', []) if x.get('w') != '问']
+            texts += [q['z'] for q in u.get('qs', []) if q.get('z') and not re.fullmatch(r'（\d）|第.句', q['z'])]
+            if u.get('text'):
+                texts.append(u['text'])
+            for t in texts:
+                for part in t.split('/'):
+                    key = _han(re.sub(r'^(男|女|问)[：:]', '', part))
+                    if len(key) >= 8:
+                        if key in seen and seen[key] != u['id']:
+                            problems.append(f'{lv} {u["id"]}: "{part[:20]}" is also in {seen[key]}')
+                        seen.setdefault(key, u['id'])
+        for k, s in sorted(stats.items()):
+            n = s['n']
+            chance = s['chance'] / n
+            line = (f'{lv} {k}: {n} questions · right is longest {s["long"]} · shortest {s["short"]} '
+                    f'(chance ≈{chance * n:.0f}) · only right heard {s["verb"]} · a wrong option heard {s["heard"]}')
+            if report:
+                print(line)
+            if n < 20:
+                continue
+            if s['long'] / n > chance + LONGEST_MAX:
+                problems.append(f'{lv} {k}: the right option is the longest in {s["long"]} of {n} (chance ≈{chance * n:.0f})')
+            if s['short'] / n > chance + LONGEST_MAX:
+                problems.append(f'{lv} {k}: the right option is the shortest in {s["short"]} of {n} (chance ≈{chance * n:.0f})')
+            vmax = VERBATIM_MAX.get(level)
+            if vmax and s['verb'] / n > vmax:
+                problems.append(f'{lv} {k}: only the right option is heard word for word in {s["verb"]} of {n} '
+                                f'(at most {vmax:.0%})')
+    return problems
+
+
 def build(vocab, secret, extra=(), prune=False):
     """[extra]: pictures other banks use (the speaking bank's photo part)"""
     scenes = json.load(open(os.path.join(MOCK, 'scenes.json'), encoding='utf8'))
@@ -475,6 +567,9 @@ def build(vocab, secret, extra=(), prune=False):
                 for q in u.get('qs', []):
                     if q.get('img'):
                         used.add(q['img'])
+    q = quality(bank)
+    if QUALITY_STRICT:
+        problems += q
     made = render_scenes(used & set(scenes), scenes, prune)
     return bank, problems, made
 
@@ -485,3 +580,6 @@ if __name__ == '__main__':
     for p in problems:
         print('mock:', p)
     print({k: len(v) for k, v in bank.items()}, 'pictures made:', made)
+    if '--report' in sys.argv:
+        for p in quality(bank, report=True):
+            print('quality:', p)

@@ -211,7 +211,7 @@ tr: Kegagalan tidak selalu buruk: setiap kegagalan menunjukkan kekurangan kita d
 text: 随着网络的发展，越来越多的人选择在网上学习。网上学习最大的（1）是方便，只要有网络，在哪儿都可以学。而且，很多课程是免费的，大大（2）了学习的成本。不过，网上学习也对学习者提出了更高的（3）。因为没有老师在旁边监督，很多人学着学着就放弃了。所以，想要在网上学好，一定要能（4）好自己的时间，还要给自己制定一个（5）的学习计划。
 allow: 监督/成本
 ask: （1）
-opt: 优点/缺点/特点/重点
+opt: 优点/缺点/地点/重点
 ans: A
 ask: （2）
 opt: 提高/降低/增加/改变
@@ -1566,7 +1566,7 @@ opt: 培养/培训/养成/养活
 ans: A
 allow: 培训/养活
 ask: （3）
-opt: 此外/另外/除了/以外
+opt: 此外/意外/除了/以外
 ans: A
 allow: 此外
 ask: （4）
@@ -1581,9 +1581,9 @@ tr: Sebagian orang menganggap di era internet tak perlu lagi berlatih menulis ha
 text: 随着生活水平的提高，人们越来越重视健康。很多人开始（1）饮食，少吃油炸食品，多吃蔬菜水果。也有越来越多的人加入了运动的（2），跑步、游泳、骑车都很受欢迎。不过，有些人运动的时候（3）方法不对，反而受了伤。专家提醒，运动以前一定要做好准备活动，运动量也要（4）增加，不能一开始就运动得太（5）。
 allow: 饮食/油炸/运动量
 ask: （1）
-opt: 注意/注意力/关注/专注
+opt: 注意/注意力/主意/专注
 ans: A
-allow: 关注/专注
+allow: 专注
 ask: （2）
 opt: 队伍/队员/部队/团队
 ans: A
