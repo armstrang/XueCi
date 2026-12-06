@@ -809,17 +809,17 @@ allow: 高铁/弹/吉他/出院/打折/邻居
 
 ## pic d2
 img: A=laptop B=cloud-with-snow C=ticket D=man-cook E=sleeping-face
-- 男：你的电脑怎么了？/女：不知道，突然就打不开了。 = A | Komputermu kenapa? — Tidak tahu, tiba-tiba tidak bisa dibuka. | What's wrong with your computer? — No idea; it suddenly won't open.
+- 女：你的电脑是新买的吗？/男：对，上个星期刚买的，用起来很快。 = A | Komputermu baru dibeli? — Iya, baru minggu lalu, cepat sekali dipakainya. | Is your computer new? — Yes, I bought it last week; it's really fast.
 - 女：外面下雪了，真漂亮！/男：是啊，今年第一次下雪。 = B | Di luar turun salju, indah sekali! — Iya, salju pertama tahun ini. | It's snowing — beautiful! — Yes, the first snow this year.
 - 男：电影票买好了吗？/女：买好了，晚上七点半的。 = C | Tiket film sudah dibeli? — Sudah, yang jam setengah delapan malam. | Have you got the cinema tickets? — Yes, for half seven tonight.
 - 女：今天的菜是你做的吗？/男：是啊，我最近在学做饭。 = D | Masakan hari ini kamu yang buat? — Iya, akhir-akhir ini aku belajar memasak. | Did you cook today? — Yes, I've been learning to cook lately.
 - 男：你怎么这么累？/女：昨天晚上只睡了四个小时。 = E | Kenapa kamu capek sekali? — Semalam cuma tidur empat jam. | Why are you so tired? — I only slept four hours last night.
 
 ## dq d1
-say: 女：你的新家离公司远吗？/男：不远，骑自行车十五分钟就到了。/问：男的怎么去公司？
-opt: 坐地铁/骑自行车/开车
-ans: B
-tr: Rumah barumu jauh dari kantor? — Tidak, naik sepeda lima belas menit. Si laki-laki ke kantor naik apa? | Is your new place far from work? — No, fifteen minutes by bike. How does the man get to work?
+say: 男：你每天怎么去学校？/女：一般坐地铁，下雨的时候就打车。/问：女的平时怎么去学校？
+opt: 坐地铁/骑自行车/打车
+ans: A
+tr: Tiap hari kamu ke sekolah naik apa? — Biasanya naik MRT, kalau hujan naik taksi. Biasanya si perempuan ke sekolah naik apa? | How do you get to school every day? — Usually by metro; when it rains I take a taxi. How does the woman usually get to school?
 
 ## dq d2
 say: 男：明天的会几点开始？/女：本来是九点，现在改到十点了。/问：明天的会几点开始？
@@ -955,7 +955,7 @@ allow: 祝贺/路口/通过
 
 ## gap d1
 opt: A=习惯/B=检查/C=简单/D=发现/E=应该/F=照顾
-- 这个题很（ ），大家都会做。 = C | Soal ini mudah, semua bisa. | This question is easy; everyone can do it.
+- 这次考试很（ ），我半个小时就做完了。 = C | Ujian kali ini mudah, setengah jam aku sudah selesai. | This exam was easy; I finished in half an hour.
 - 我刚来中国的时候，不太（ ）这里的天气。 = A | Waktu baru datang ke Tiongkok, aku kurang terbiasa dengan cuacanya. | When I first came to China I wasn't used to the weather.
 - 你身体不舒服，（ ）去医院看看。 = E | Kamu tidak enak badan, sebaiknya ke rumah sakit. | You're not well; you should see a doctor.
 - 写完以后，再（ ）一下有没有错字。 = B | Setelah selesai, periksa lagi ada salah tulis tidak. | When you've finished, check for wrong characters.
@@ -967,7 +967,7 @@ opt: A=其实/B=终于/C=一边/D=如果/E=只有/F=刚才
 - 我等了一个小时，他（ ）来了。 = B | Aku menunggu sejam, akhirnya dia datang. | I waited an hour and he finally came.
 - （ ）明天不下雨，我们就去公园。 = D | Kalau besok tidak hujan, kita ke taman. | If it doesn't rain tomorrow, we'll go to the park.
 - 他（ ）吃饭，一边看电视。 = C | Dia makan sambil nonton TV. | He eats while watching TV.
-- 大家都以为他是老师，（ ）他是学生。 = A | Semua mengira dia guru, padahal dia murid. | Everyone thought he was a teacher, but actually he's a student.
+- 这件衣服看起来很贵，（ ）只要五十块。 = A | Baju ini kelihatannya mahal, padahal cuma lima puluh yuan. | This coat looks expensive, but it was actually only fifty yuan.
 - 你（ ）去哪儿了？我找了你半天。 = F | Tadi kamu ke mana? Aku mencarimu lama sekali. | Where were you just now? I've been looking for you for ages.
 allow: 半天
 

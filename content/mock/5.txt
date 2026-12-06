@@ -935,7 +935,7 @@ ans: A
 tr: Banyak orang tahu pentingnya ketekunan, tapi sedikit yang mampu. Psikolog menemukan sebabnya sering karena target terlalu besar, misalnya langsung sepuluh kilometer sehari. Mulailah dari target kecil seperti lari lima menit; setelah jadi kebiasaan, tambah pelan-pelan. Seorang penulis mewajibkan diri hanya 100 karakter sehari, tetapi sering terus menulis sampai seribu-dua ribu karakter; setahun kemudian novelnya selesai. | Everyone knows perseverance matters, but few manage it — often because the goal is too big, like 10 km a day from the start. Begin tiny, five minutes a day, and build up once it's a habit. One writer requires only 100 characters a day but often writes on to a thousand or two; a year later his novel was finished.
 
 ## rq c2
-text: 在中国的很多城市，你都能看到早上在公园里锻炼的老人。他们有的打太极拳，有的跳广场舞，有的散步聊天儿。对他们来说，早上的锻炼不仅是为了身体健康，也是一种和朋友见面的方式。不过，也有一些年轻人抱怨，广场舞的音乐声音太大，影响了附近居民的休息。为此，一些城市规定了广场舞的时间和音量。还有的社区想出了好办法：给跳广场舞的老人发了专用的耳机，大家戴着耳机跟着音乐跳，旁边的人几乎听不到声音。也有的社区把跳舞的时间安排在早上八点以后、晚上九点以前，并且在离住宅楼比较远的地方划出了专门的场地。
+text: 在中国的很多城市，你都能看到早上在公园里锻炼的老人。他们有的打太极拳，有的跳广场舞，有的散步聊天儿。对他们来说，早上的锻炼不仅是为了身体健康，也是一种和朋友见面的方式。不过，也有一些年轻人抱怨，广场舞的音乐声音太大，影响了附近居民的休息。为此，一些城市规定了广场舞的时间和音量。还有的社区想出了好办法：给跳广场舞的老人发了专用的耳机，大家戴着耳机跟着音乐跳，旁边的人几乎听不到声音。也有的社区把跳舞的时间安排在早上八点以后、晚上九点以前，并且在离住宅楼比较远的地方划出了专门的场地。大家都希望，在这些办法的帮助下，老人们能继续开心地跳舞，邻居们也能安静地休息。
 allow: 太极拳/广场舞/居民/为此/音量/抱怨/矛盾/专用/耳机/住宅楼/划/场地
 ask: ★老人们早上在公园里做什么？
 opt: 运动健身/在那儿卖东西/上课学习/上班工作
@@ -946,7 +946,7 @@ ans: A
 ask: ★有的社区给跳舞的老人发耳机，目的是什么？
 opt: 减少音乐的声音/让老人跳得更好/让音乐更好听/方便老人打电话
 ans: A
-tr: Di banyak kota Tiongkok, lansia berolahraga pagi di taman: taiji, tari alun-alun, jalan sambil mengobrol — sekaligus cara bertemu teman. Sebagian anak muda mengeluh musik tari terlalu keras, sehingga beberapa kota mengatur waktu dan volumenya. Beberapa komunitas memberi penari earphone khusus sehingga tetangga hampir tak mendengar musik, atau mengatur jam dan menyediakan lapangan jauh dari gedung. | In many Chinese cities older people exercise in parks every morning — tai chi, square dancing, walking and chatting — which is also how they meet friends. Some young people complain the dance music is too loud, so some cities now limit its hours and volume. Some communities give dancers earphones so neighbours hear almost nothing, or set hours and mark out spaces far from the flats.
+tr: Di banyak kota Tiongkok, lansia berolahraga pagi di taman: taiji, tari alun-alun, jalan sambil mengobrol — sekaligus cara bertemu teman. Sebagian anak muda mengeluh musik tari terlalu keras, sehingga beberapa kota mengatur waktu dan volumenya. Beberapa komunitas memberi penari earphone khusus sehingga tetangga hampir tak mendengar musik, atau mengatur jam dan menyediakan lapangan jauh dari gedung. Semua berharap dengan cara-cara ini para lansia tetap bisa menari dengan gembira dan tetangga bisa beristirahat dengan tenang. | In many Chinese cities older people exercise in parks every morning — tai chi, square dancing, walking and chatting — which is also how they meet friends. Some young people complain the dance music is too loud, so some cities now limit its hours and volume. Some communities give dancers earphones so neighbours hear almost nothing, or set hours and mark out spaces far from the flats. Everyone hopes these measures let the elderly keep dancing happily and the neighbours rest in peace.
 
 ## rq c3
 text: 近几年，很多城市出现了一种新的商店——付费自习室。它和图书馆有点儿像，但是要按小时付费，一般每小时十几块钱。来这里的人大多是准备考试的大学生和上班族。有人觉得奇怪：图书馆不要钱，为什么还要花钱来自习室？一位正在准备考研的女孩说，图书馆的座位常常不够，早上七点就要去排队；而自习室可以提前在手机上预约座位，而且开到晚上十二点，下班以后也能来学习。另外，这里的环境特别安静，每个座位都有台灯，大家都在认真学习，自己也不好意思偷懒。不过，也有人认为，自习室的价格越来越高，一个月下来要花上千块，并不适合所有人。
@@ -963,7 +963,7 @@ ans: A
 tr: Kini ada “ruang belajar berbayar” per jam, kebanyakan dipakai mahasiswa dan karyawan yang bersiap ujian. Seorang gadis memilihnya karena kursi perpustakaan sering habis, sedangkan ruang ini bisa dipesan lewat ponsel dan buka sampai tengah malam, tenang, dan membuatnya malu bermalas-malasan. Tapi ada yang menilai harganya makin mahal, bisa ribuan yuan sebulan. | Paid study rooms charged by the hour have spread, used mostly by students and workers preparing exams. One young woman prefers one because library seats run out, while here she books by phone, it opens till midnight and the quiet keeps her from slacking. Some find the prices rising — over a thousand yuan a month.
 
 ## rq c4
-text: 小林是一名快递员，每天要送一百多个包裹。他说，这份工作最辛苦的是天气不好的时候，夏天很热，冬天很冷，下雨天路还很滑。为了按时送到，小林每天早上七点就要到公司分包裹，按照路线把包裹排好顺序。最让他头疼的是有的顾客留的地址不清楚，或者打电话没人接，他只能等一会儿，再去送下一家。小林说，现在很多小区都有了快递柜，顾客不在家也能把包裹放进柜子里，他的工作轻松了不少。但是让他感到温暖的是，很多顾客会对他说一声“谢谢”，有的还会给他一瓶水。小林说，这些小小的关心让他觉得自己的工作很有意义。
+text: 小林是一名快递员，每天要送一百多个包裹。他说，这份工作最辛苦的是天气不好的时候，夏天很热，冬天很冷，下雨天路还很滑。为了按时送到，小林每天早上七点就要到公司分包裹，按照路线把包裹排好顺序。最让他头疼的是有的顾客留的地址不清楚，或者打电话没人接，他只能等一会儿，再去送下一家。小林说，现在很多小区都有了快递柜，顾客不在家也能把包裹放进柜子里，他的工作轻松了不少。但是让他感到温暖的是，很多顾客会对他说一声“谢谢”，有的还会给他一瓶水。小林说，这些小小的关心让他觉得自己的工作很有意义。小林说，他打算再干几年，存一些钱，以后回老家开一家自己的小店。
 allow: 小林/快递员/包裹/滑/分/路线/顺序/头疼/快递柜/柜子
 ask: ★小林每天要送多少个包裹？
 opt: 五十多个/一百多个/两百多个/三十多个
@@ -974,10 +974,10 @@ ans: A
 ask: ★快递柜给小林带来了什么变化？
 opt: 工作轻松多了/要送的包裹少了/工资比以前高/不用早上七点到
 ans: A
-tr: Xiao Lin kurir yang mengantar lebih dari seratus paket sehari. Paling berat saat cuaca buruk, tapi ia terharu ketika pelanggan berterima kasih atau memberinya sebotol air; perhatian kecil itu membuat pekerjaannya bermakna. Ia tiba pukul tujuh untuk memilah paket; yang paling merepotkan alamat tak jelas atau telepon tak diangkat, dan loker paket di kompleks membuat kerjanya jauh lebih ringan. | Xiao Lin, a courier, delivers over a hundred parcels a day. Bad weather is hardest, but customers' thanks and the odd bottle of water make the work feel meaningful. He arrives at seven to sort parcels; unclear addresses and unanswered calls are the worst, and parcel lockers in estates have made his work much lighter.
+tr: Xiao Lin kurir yang mengantar lebih dari seratus paket sehari. Paling berat saat cuaca buruk, tapi ia terharu ketika pelanggan berterima kasih atau memberinya sebotol air; perhatian kecil itu membuat pekerjaannya bermakna. Ia tiba pukul tujuh untuk memilah paket; yang paling merepotkan alamat tak jelas atau telepon tak diangkat, dan loker paket di kompleks membuat kerjanya jauh lebih ringan. Xiao Lin bilang dia mau bekerja beberapa tahun lagi, menabung, lalu membuka toko kecil di kampung halamannya. | Xiao Lin, a courier, delivers over a hundred parcels a day. Bad weather is hardest, but customers' thanks and the odd bottle of water make the work feel meaningful. He arrives at seven to sort parcels; unclear addresses and unanswered calls are the worst, and parcel lockers in estates have made his work much lighter. Xiao Lin plans to work a few more years, save some money, then open his own small shop back home.
 
 ## rq c5
-text: 现在，点外卖已经成了很多人生活的一部分。可是你有没有想过，每一份外卖会带来多少垃圾？有调查发现，一份普通的外卖平均会产生三到四个塑料盒、一双一次性筷子和一个塑料袋。为了减少浪费，一些外卖平台在点餐页面上增加了“不需要餐具”的选项，选择这个选项的顾客还能得到一点儿积分。刚开始，选的人并不多；后来平台把这个选项放在了最前面，结果选择不要餐具的人一下子多了好几倍。研究人员说，很多时候，人们并不是不愿意保护环境，只是需要有人提醒一下。
+text: 现在，点外卖已经成了很多人生活的一部分。可是你有没有想过，每一份外卖会带来多少垃圾？有调查发现，一份普通的外卖平均会产生三到四个塑料盒、一双一次性筷子和一个塑料袋。为了减少浪费，一些外卖平台在点餐页面上增加了“不需要餐具”的选项，选择这个选项的顾客还能得到一点儿积分。刚开始，选的人并不多；后来平台把这个选项放在了最前面，结果选择不要餐具的人一下子多了好几倍。研究人员说，很多时候，人们并不是不愿意保护环境，只是需要有人提醒一下。现在，越来越多的平台开始学习这种做法。有的城市还规定，顾客不要求的话，外卖平台不能主动提供用一次就扔的餐具。
 allow: 外卖/一次性/平台/页面/选项/餐具/积分/点餐
 ask: ★一份普通的外卖平均会产生几个塑料盒？
 opt: 三到四个/一到两个/五到六个/七到八个
@@ -988,7 +988,7 @@ ans: A
 ask: ★研究人员认为人们需要什么？
 opt: 有人提醒一下/得到更多积分/更便宜的外卖/更好用的餐具
 ans: A
-tr: Satu pesanan antar rata-rata menghasilkan 3–4 kotak plastik, sumpit sekali pakai, dan kantong plastik. Platform menambah pilihan “tidak perlu alat makan” dengan poin kecil; awalnya sedikit yang memilih, tetapi setelah pilihan itu diletakkan paling depan jumlahnya naik berlipat-lipat — orang sering hanya perlu diingatkan. | An average takeaway brings 3–4 plastic boxes, disposable chopsticks and a bag. Platforms added a “no cutlery” option with a few points; few chose it until it was put first, when the number jumped several times — people often just need a reminder.
+tr: Satu pesanan antar rata-rata menghasilkan 3–4 kotak plastik, sumpit sekali pakai, dan kantong plastik. Platform menambah pilihan “tidak perlu alat makan” dengan poin kecil; awalnya sedikit yang memilih, tetapi setelah pilihan itu diletakkan paling depan jumlahnya naik berlipat-lipat — orang sering hanya perlu diingatkan. Kini makin banyak platform meniru cara ini, dan beberapa kota mengatur agar alat makan sekali pakai hanya diberikan bila diminta. | An average takeaway brings 3–4 plastic boxes, disposable chopsticks and a bag. Platforms added a “no cutlery” option with a few points; few chose it until it was put first, when the number jumped several times — people often just need a reminder. More platforms now copy the idea, and some cities rule that disposable cutlery is given only when asked for.
 
 ## es c1
 ask: 请用下面的词语写一篇短文。
@@ -1298,7 +1298,7 @@ allow: 现金
 tr: Dulu orang wajib membawa dompet; kini cukup ponsel untuk naik kendaraan, belanja, makan, bahkan membeli buah di pinggir jalan. Sangat praktis, tapi ada risiko bila ponsel hilang atau data bocor; jagalah kata sandi. Anak muda jarang ke bank dan pedagang kaki lima memasang kode QR, tetapi lansia kesulitan; karena itu pemerintah mewajibkan pedagang tetap menerima uang tunai. | People used to need a wallet; now a phone pays for transport, shopping, meals, even roadside fruit. Convenient — but losing your phone or having data leaked can cost you, so guard your password. Young people rarely visit banks and street sellers show QR codes, but older people struggle, so the authorities require sellers to accept cash too.
 
 ## rq d3
-text: 有一位著名的画家，年轻的时候家里很穷，买不起画纸。他就在沙子上练习画画儿，画完了用水擦掉，再画。就这样坚持了好几年，他的画技越来越好。后来，他成为了很有名的画家。有人问他成功的秘诀，他说：“条件不好不要紧，最重要的是不放弃。”成名以后，这位画家常常去农村的学校，给那里的孩子们送去画纸和颜料。他还在家乡开了一个免费的画画儿班，每个周末亲自去上课。有学生问他为什么这样做，他说：“我小时候没有纸，所以我知道一张纸对一个爱画画儿的孩子有多重要。”
+text: 有一位著名的画家，年轻的时候家里很穷，买不起画纸。他就在沙子上练习画画儿，画完了用水擦掉，再画。就这样坚持了好几年，他的画技越来越好。后来，他成为了很有名的画家。有人问他成功的秘诀，他说：“条件不好不要紧，最重要的是不放弃。”成名以后，这位画家常常去农村的学校，给那里的孩子们送去画纸和颜料。他还在家乡开了一个免费的画画儿班，每个周末亲自去上课。有学生问他为什么这样做，他说：“我小时候没有纸，所以我知道一张纸对一个爱画画儿的孩子有多重要。”现在，他的画室里已经有了几十个孩子，其中有几个还在全国比赛中得了奖。
 allow: 著名/沙子/擦/画技/秘诀/不要紧/成名/颜料/亲自
 ask: ★画家年轻的时候为什么在沙子上画画儿？
 opt: 家里没钱买纸/特别喜欢沙子/老师让他这样/觉得这样好玩
@@ -1309,7 +1309,7 @@ ans: A
 ask: ★画家认为最重要的是什么？
 opt: 一直坚持下去/条件一定要好/找到好老师/要有很多钱
 ans: A
-tr: Seorang pelukis terkenal waktu muda terlalu miskin untuk membeli kertas, maka ia melukis di pasir, menghapusnya dengan air dan melukis lagi, bertahun-tahun. Rahasianya: kondisi buruk tak apa, yang penting jangan menyerah. Setelah terkenal ia mengirim kertas dan cat ke sekolah desa dan membuka kelas melukis gratis di kampungnya, karena tahu betapa berartinya selembar kertas. | A famous painter, too poor for paper as a young man, drew in sand, wiped it with water and drew again for years. His secret: poor conditions don't matter; never giving up does. Once famous he sent paper and paints to village schools and opened a free painting class at home, knowing what a sheet of paper means to such a child.
+tr: Seorang pelukis terkenal waktu muda terlalu miskin untuk membeli kertas, maka ia melukis di pasir, menghapusnya dengan air dan melukis lagi, bertahun-tahun. Rahasianya: kondisi buruk tak apa, yang penting jangan menyerah. Setelah terkenal ia mengirim kertas dan cat ke sekolah desa dan membuka kelas melukis gratis di kampungnya, karena tahu betapa berartinya selembar kertas. Kini puluhan anak belajar di sanggarnya, beberapa bahkan menang lomba tingkat nasional. | A famous painter, too poor for paper as a young man, drew in sand, wiped it with water and drew again for years. His secret: poor conditions don't matter; never giving up does. Once famous he sent paper and paints to village schools and opened a free painting class at home, knowing what a sheet of paper means to such a child. Dozens of children now study in his studio, and a few have won national prizes.
 
 ## rq d4
 text: 越来越多的城市开始建设“十五分钟生活圈”，就是让居民走路十五分钟以内，就能找到超市、医院、学校、公园等日常生活需要的地方。以前，很多城市的规划是住宅区在一边，学校、医院和商场在另一边，人们去哪儿都要开车或者坐车。现在，一些新建的社区在楼下开了菜市场、小诊所和图书室，老人看病、孩子上学都很方便。不过，在一些老城区，房子多，地方少，建设生活圈就比较困难，需要把一些旧厂房改成社区服务中心。这样，人们不需要开车出门，既节约了时间，又减少了污染。有调查显示，住在这样的社区里的人，幸福感明显更高。
@@ -1326,7 +1326,7 @@ ans: A
 tr: Makin banyak kota membangun “lingkar hidup lima belas menit”: dalam lima belas menit jalan kaki warga bisa menjangkau supermarket, rumah sakit, sekolah, taman. Hemat waktu, kurangi polusi, dan survei menunjukkan warganya lebih bahagia. Dulu permukiman terpisah dari sekolah dan rumah sakit; kini kompleks baru punya pasar, klinik, dan ruang baca, tetapi di kota lama lahan sempit sehingga pabrik tua diubah jadi pusat layanan. | Cities are building “15-minute neighbourhoods” where shops, clinics, schools and parks are all within a 15-minute walk — saving time, cutting pollution and, surveys show, making residents happier. Homes used to be far from schools and hospitals; new estates now have markets, clinics and reading rooms, but old districts lack space, so old factories become service centres.
 
 ## rq d5
-text: 很多人在工作中遇到困难时，喜欢一个人解决，不愿意向别人请教。他们担心别人会觉得自己能力不够。其实，向别人请教并不是一件丢脸的事情。别人的经验可以帮你少走很多弯路，节约大量的时间。而且，请教的过程也是和同事交流、建立关系的好机会。有一项调查发现，在新员工中，经常向同事请教的人，半年以后的工作表现明显比不爱请教的人好。当然，请教也要讲究方法：最好先自己想一想，把问题弄清楚再去问；问之前看看对方是不是正在忙；得到帮助以后，别忘了说一声“谢谢”。
+text: 很多人在工作中遇到困难时，喜欢一个人解决，不愿意向别人请教。他们担心别人会觉得自己能力不够。其实，向别人请教并不是一件丢脸的事情。别人的经验可以帮你少走很多弯路，节约大量的时间。而且，请教的过程也是和同事交流、建立关系的好机会。有一项调查发现，在新员工中，经常向同事请教的人，半年以后的工作表现明显比不爱请教的人好。当然，请教也要讲究方法：最好先自己想一想，把问题弄清楚再去问；问之前看看对方是不是正在忙；得到帮助以后，别忘了说一声“谢谢”。总之，会请教的人往往进步得更快，因为在请教的过程中，大家也互相了解了，和同事的关系也会更好。
 allow: 请教/丢脸/弯路/大量/建立/讲究/弄清楚
 ask: ★有些人为什么不愿意向别人请教？
 opt: 怕显得能力差/自己太忙了/同事不友好/不需要帮忙
@@ -1338,7 +1338,7 @@ allow: 看不起/工作量/奖金
 ask: ★根据这段话，请教别人时应该注意什么？
 opt: 先想清楚问题/一定要请吃饭/只问领导一人/马上就去问
 ans: A
-tr: Banyak orang enggan bertanya saat kesulitan karena takut dianggap kurang mampu. Padahal bertanya bukan hal memalukan: pengalaman orang lain menghindarkan jalan memutar dan menghemat waktu, sekaligus mempererat hubungan dengan rekan. Karyawan baru yang sering bertanya tampil jauh lebih baik setelah enam bulan; bertanyalah dengan cara yang benar: pikirkan dulu, lihat apakah orangnya sibuk, dan ucapkan terima kasih. | Many people won't ask for help in case they seem incompetent. But asking is nothing to be ashamed of: others' experience saves detours and time, and it builds relationships with colleagues. New staff who often ask colleagues perform better after six months; ask well: think first, check they're not busy, and say thank you.
+tr: Banyak orang enggan bertanya saat kesulitan karena takut dianggap kurang mampu. Padahal bertanya bukan hal memalukan: pengalaman orang lain menghindarkan jalan memutar dan menghemat waktu, sekaligus mempererat hubungan dengan rekan. Karyawan baru yang sering bertanya tampil jauh lebih baik setelah enam bulan; bertanyalah dengan cara yang benar: pikirkan dulu, lihat apakah orangnya sibuk, dan ucapkan terima kasih. Intinya, orang yang pandai bertanya biasanya lebih cepat maju, dan hubungannya dengan rekan kerja ikut membaik. | Many people won't ask for help in case they seem incompetent. But asking is nothing to be ashamed of: others' experience saves detours and time, and it builds relationships with colleagues. New staff who often ask colleagues perform better after six months; ask well: think first, check they're not busy, and say thank you. In short, people who know how to ask tend to improve faster, and get on better with colleagues too.
 
 ## es d1
 ask: 请用下面的词语写一篇短文。
@@ -1635,7 +1635,7 @@ ans: A
 tr: Banyak anak muda memilih gaya hidup “danshari”: membuang barang yang tak perlu dan menyisakan yang benar-benar berguna. Makin sedikit barang makin ringan hidup. Ada yang khawatir barang yang dibuang nanti dibutuhkan; padahal kuncinya berpikir dulu sebelum membeli. Seorang ibu muda dulu selalu memborong baju tetapi bingung tiap pagi; kini ia menyumbangkan yang tak dipakai, menyimpan sekitar 30 potong, dan jarang boros. | Many young people adopt “danshari”: clearing out what they don't need. Fewer things, lighter life. Some fear they'll need what they threw away — but the key is thinking before you buy. A young mother used to buy piles of clothes yet never knew what to wear; she gave away what she didn't wear, kept about 30 pieces, and now rarely overspends.
 
 ## rq e2
-text: 小李是一名大学生，暑假的时候，她去一家咖啡店打工。刚开始，她连最简单的咖啡都做不好，经常被店长批评。但是她没有放弃，每天下班以后都留下来练习。一个月以后，她已经能做十几种咖啡了。店长后来告诉小李，她当初批评小李，是因为小李做咖啡时总是看手机，没有专心。小李改掉了这个习惯以后，进步特别快。暑假结束的时候，店长还专门给她写了一封推荐信，说她是店里最认真的员工之一。小李说，这次打工的经历让她明白了，任何工作都不简单，要想做好，必须认真学习。
+text: 小李是一名大学生，暑假的时候，她去一家咖啡店打工。刚开始，她连最简单的咖啡都做不好，经常被店长批评。但是她没有放弃，每天下班以后都留下来练习。一个月以后，她已经能做十几种咖啡了。店长后来告诉小李，她当初批评小李，是因为小李做咖啡时总是看手机，没有专心。小李改掉了这个习惯以后，进步特别快。暑假结束的时候，店长还专门给她写了一封推荐信，说她是店里最认真的员工之一。小李说，这次打工的经历让她明白了，任何工作都不简单，要想做好，必须认真学习。开学以后，她回到了学校，可是周末有空的时候，她还会回那家咖啡店帮忙。
 allow: 打工/店长/任何/当初/专心/推荐信/员工
 ask: ★小李暑假做什么？
 opt: 去咖啡店工作/跟朋友旅游/在家里学习/去学校上课
@@ -1646,7 +1646,7 @@ ans: A
 ask: ★小李从这次经历中明白了什么？
 opt: 做什么都要认真/咖啡非常好喝/打工非常辛苦/以后不再做咖啡
 ans: A
-tr: Xiao Li, mahasiswi, kerja paruh waktu di kedai kopi saat liburan. Awalnya kopi paling sederhana pun gagal dan sering ditegur, tapi ia berlatih tiap pulang kerja; sebulan kemudian bisa belasan jenis. Ia sadar tak ada pekerjaan yang sederhana. Ternyata ia ditegur karena sambil bekerja terus melihat ponsel; setelah berhenti, kemajuannya pesat dan manajer menuliskan surat rekomendasi untuknya. | Xiao Li, a student, worked in a café over the summer. At first she couldn't make the simplest coffee and was often told off, but she practised after every shift; a month later she could make over a dozen kinds. No job is simple, she learned. She had been scolded for checking her phone while working; once she stopped, she improved fast and the manager wrote her a reference.
+tr: Xiao Li, mahasiswi, kerja paruh waktu di kedai kopi saat liburan. Awalnya kopi paling sederhana pun gagal dan sering ditegur, tapi ia berlatih tiap pulang kerja; sebulan kemudian bisa belasan jenis. Ia sadar tak ada pekerjaan yang sederhana. Ternyata ia ditegur karena sambil bekerja terus melihat ponsel; setelah berhenti, kemajuannya pesat dan manajer menuliskan surat rekomendasi untuknya. Setelah kuliah mulai lagi dia kembali ke kampus, tapi saat akhir pekan senggang dia masih membantu di kafe itu. | Xiao Li, a student, worked in a café over the summer. At first she couldn't make the simplest coffee and was often told off, but she practised after every shift; a month later she could make over a dozen kinds. No job is simple, she learned. She had been scolded for checking her phone while working; once she stopped, she improved fast and the manager wrote her a reference. Back at school after the holidays, she still helps at the café at weekends when she's free.
 
 ## rq e3
 text: 中国有很多传统节日，每个节日都有自己的习俗。比如，中秋节的时候，一家人会一起吃月饼、看月亮；端午节的时候，人们会吃粽子、看龙舟比赛。这些习俗不仅让节日更有意思，也承载着人们对美好生活的希望。现在，很多年轻人在外地工作，过节的时候也会想办法回家，和家人团聚。随着时代的变化，过节的方式也在变。比如，以前中秋节大家常常在家里做月饼，现在大多在商店里买，口味也越来越多，有的甚至做成了水果味的月饼。春节的时候，很多人不再只是在家看电视，而是一家人一起出去旅游。还有人在网上发红包，给远方的亲人送去祝福。
@@ -1665,7 +1665,7 @@ ans: A
 tr: Tiap hari raya tradisional Tiongkok punya adat: saat Festival Pertengahan Musim Gugur keluarga makan kue bulan dan memandang bulan; saat Duanwu makan bakcang dan menonton lomba perahu naga. Adat ini membawa harapan akan hidup yang baik; banyak anak muda yang bekerja jauh berusaha pulang untuk berkumpul. Cara merayakan juga berubah: kue bulan kini kebanyakan dibeli dengan banyak rasa, saat Imlek banyak keluarga bepergian, dan angpau dikirim lewat internet. | China's festivals each have customs: mooncakes and moon-gazing at Mid-Autumn, zongzi and dragon-boat races at Duanwu. They carry hopes for a good life, and young people working far away try to get home to their families. Customs change too: mooncakes are now mostly bought in many flavours, families travel at Spring Festival, and red envelopes go online.
 
 ## rq e4
-text: 很多人在网上购物时，会先看看别人的评价再决定买不买。但是现在，有些商家为了提高销量，会花钱请人写假的好评。这让很多顾客上了当。有记者调查发现，一条假的好评价格只要几块钱，有的商家一次就买了几千条。一些顾客按照好评买了东西，收到以后才发现质量很差，想退货又很麻烦。目前，相关法律已经规定，花钱请人写假评价是违法的，商家会被罚款。为了解决这个问题，一些购物网站开始使用新技术，自动识别假评价，并对违规的商家进行处罚。专家也提醒消费者，不要只看好评，也要看看差评，这样才能更全面地了解商品。
+text: 很多人在网上购物时，会先看看别人的评价再决定买不买。但是现在，有些商家为了提高销量，会花钱请人写假的好评。这让很多顾客上了当。有记者调查发现，一条假的好评价格只要几块钱，有的商家一次就买了几千条。一些顾客按照好评买了东西，收到以后才发现质量很差，想退货又很麻烦。目前，相关法律已经规定，花钱请人写假评价是违法的，商家会被罚款。为了解决这个问题，一些购物网站开始使用新技术，自动识别假评价，并对违规的商家进行处罚。专家也提醒消费者，不要只看好评，也要看看差评，这样才能更全面地了解商品。毕竟，只有真实的评价，才能真正帮助大家买到满意的商品。
 allow: 商家/销量/好评/上当/购物网站/自动/识别/违规/处罚/消费者/差评/全面/商品/记者/退货/法律/违法/罚款/相关
 ask: ★有些商家为什么花钱请人写好评？
 opt: 想多卖东西/想感谢顾客/帮顾客选择/练习写文章
@@ -1676,10 +1676,10 @@ ans: A
 ask: ★专家建议消费者怎么做？
 opt: 差评也要看看/只相信好评/不在网上买/只买便宜的
 ans: A
-tr: Banyak pembeli daring melihat ulasan dulu, tapi sebagian penjual membayar orang menulis ulasan palsu sehingga pembeli tertipu. Beberapa situs belanja memakai teknologi baru untuk mendeteksi ulasan palsu dan menghukum pelanggar. Ahli menyarankan melihat ulasan buruk juga agar lebih lengkap. Satu ulasan palsu hanya beberapa yuan dan ada toko membeli ribuan; pembeli tertipu sulit mengembalikan barang, dan kini membayar ulasan palsu melanggar hukum dan didenda. | Many online shoppers read reviews first, but some sellers pay for fake praise. Some sites now use technology to detect fake reviews and punish offenders. Read the bad reviews too for a fuller picture. A fake review costs a few yuan and some shops buy thousands; cheated buyers struggle to return goods, and paying for fake reviews is now illegal and fined.
+tr: Banyak pembeli daring melihat ulasan dulu, tapi sebagian penjual membayar orang menulis ulasan palsu sehingga pembeli tertipu. Beberapa situs belanja memakai teknologi baru untuk mendeteksi ulasan palsu dan menghukum pelanggar. Ahli menyarankan melihat ulasan buruk juga agar lebih lengkap. Satu ulasan palsu hanya beberapa yuan dan ada toko membeli ribuan; pembeli tertipu sulit mengembalikan barang, dan kini membayar ulasan palsu melanggar hukum dan didenda. Bagaimanapun, hanya ulasan yang jujur yang benar-benar membantu orang membeli barang yang memuaskan. | Many online shoppers read reviews first, but some sellers pay for fake praise. Some sites now use technology to detect fake reviews and punish offenders. Read the bad reviews too for a fuller picture. A fake review costs a few yuan and some shops buy thousands; cheated buyers struggle to return goods, and paying for fake reviews is now illegal and fined. After all, only honest reviews really help people buy things they're happy with.
 
 ## rq e5
-text: 张阿姨今年六十五岁，退休以后报名参加了老年大学的摄影班。刚开始她连相机都不会用，现在她拍的照片已经在比赛中得了好几次奖。为了拍到好照片，她常常早上五点就出门，去公园拍日出；为了拍候鸟，她和同学们在湖边等了整整一天。她的家人一开始担心她太累，后来看到她身体比以前好了，心情也更开朗了，就开始支持她，儿子还送了她一台新相机。她说，学摄影让她发现了生活中很多以前没注意到的美，也认识了很多志同道合的朋友。她觉得退休以后的生活比上班的时候还要忙，还要充实。
+text: 张阿姨今年六十五岁，退休以后报名参加了老年大学的摄影班。刚开始她连相机都不会用，现在她拍的照片已经在比赛中得了好几次奖。为了拍到好照片，她常常早上五点就出门，去公园拍日出；为了拍候鸟，她和同学们在湖边等了整整一天。她的家人一开始担心她太累，后来看到她身体比以前好了，心情也更开朗了，就开始支持她，儿子还送了她一台新相机。她说，学摄影让她发现了生活中很多以前没注意到的美，也认识了很多志同道合的朋友。她觉得退休以后的生活比上班的时候还要忙，还要充实。现在，她正在准备自己的第一次摄影展，想让更多人看到家乡的美。
 allow: 张阿姨/老年大学/摄影班/摄影/得奖/志同道合/充实/退休/日出/候鸟/湖边/整整/开朗/支持
 ask: ★张阿姨退休以后学什么？
 opt: 学拍照片/学画画儿/学跳舞/学唱歌
@@ -1691,7 +1691,7 @@ ask: ★张阿姨觉得退休以后的生活怎么样？
 opt: 忙碌又充实/每天都很无聊/一个人很孤单/身体非常累
 ans: A
 allow: 无聊/孤单
-tr: Bibi Zhang, 65 tahun, setelah pensiun ikut kelas fotografi di universitas lansia. Awalnya kamera pun tak bisa dipakai; kini fotonya beberapa kali menang lomba. Fotografi membuatnya melihat keindahan yang dulu terlewat dan bertemu teman sehati; hidupnya kini lebih sibuk dan berisi daripada saat bekerja. Ia sering keluar pukul lima untuk memotret matahari terbit dan menunggu burung migran seharian; keluarganya yang semula khawatir kini mendukung karena ia lebih sehat dan ceria. | Auntie Zhang, 65, joined a photography class at a university for seniors. She couldn't use a camera at first; now her photos have won several prizes. She sees beauty she used to miss, has made like-minded friends, and finds retirement busier and fuller than work. She often leaves at five to shoot sunrises and waited a whole day for migrating birds; her family, worried at first, now support her as she is healthier and happier.
+tr: Bibi Zhang, 65 tahun, setelah pensiun ikut kelas fotografi di universitas lansia. Awalnya kamera pun tak bisa dipakai; kini fotonya beberapa kali menang lomba. Fotografi membuatnya melihat keindahan yang dulu terlewat dan bertemu teman sehati; hidupnya kini lebih sibuk dan berisi daripada saat bekerja. Ia sering keluar pukul lima untuk memotret matahari terbit dan menunggu burung migran seharian; keluarganya yang semula khawatir kini mendukung karena ia lebih sehat dan ceria. Kini dia sedang menyiapkan pameran foto pertamanya, agar lebih banyak orang melihat indahnya kampung halamannya. | Auntie Zhang, 65, joined a photography class at a university for seniors. She couldn't use a camera at first; now her photos have won several prizes. She sees beauty she used to miss, has made like-minded friends, and finds retirement busier and fuller than work. She often leaves at five to shoot sunrises and waited a whole day for migrating birds; her family, worried at first, now support her as she is healthier and happier. She's now preparing her first photo exhibition, so more people can see how beautiful her hometown is.
 
 ## es e1
 ask: 请用下面的词语写一篇短文。

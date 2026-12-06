@@ -363,7 +363,14 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   (a sentence with a word), `ord` (pieces · in · order; `；` between right orders), `es`/`el` (an essay: `word:`
   all to use, `min:` characters, `ex:` a model). The tool **refuses** words above the paper's level, hanzi outside
   the font subset, secret words, a missing picture, an answer not among the options, two items with one answer in a
-  group; HSK 1–2 get pinyin on every line and option. Options are written with the answer wherever it fell and the
+  group; HSK 1–2 get pinyin on every line and option. **Item standard** (`quality()`, `QUALITY_STRICT`, Josh Dec
+  2026: "follow the standard even if the content differs"; `python3 mobile/tool/make_mock.py --report` prints the
+  numbers): from HSK 3 the choices of one question are alike (longest ≤ 2× shortest + 2 hanzi); per level and kind the
+  right choice is the only longest no more than chance + 12 points; the right choice is the only one heard/read word
+  for word in at most 30/25/22 % (HSK 4/5/6) and 25 % (BCT B), so answers are paraphrased and wrong choices come from
+  the script; no sentence (≥8 hanzi) on two pages of a level. Not checked by the tool but kept by hand: one right word
+  per gap, HSK 5–6 passages ~250–400 / ~350–550 characters, HSK 1 `pq2` pictures related to the question (a place
+  for 哪儿, food for 吃) with only one that answers it. Options are written with the answer wherever it fell and the
   tool puts them in an order of their own per page (`shuffle_letters`, seeded by the page id), so the letters spread. `app/paper.dart`: `paperPlan[L]` (the official parts, counts,
   instructions), `paperMinutes` (HSK 5–6 writing 40/45 min; the engine's own `mockPaper` stays for the fixtures),
   `paperShape` (what the Tests screen shows), `buildPaper` (recently used pages last, `note['mku']`; pages kept whole,
