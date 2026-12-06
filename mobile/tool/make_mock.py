@@ -465,7 +465,7 @@ def render_scenes(names, scenes, prune=False):
 # Checked over each level's choice questions of a kind (20 or more); a bank that misses a line is refused.
 CHOICE = ('dq', 'dq2', 'dq4', 'mq', 'ml', 'rq')
 LONGEST_MAX = 0.12  # right = strictly longest at most chance + 12 points (and strictly shortest the same)
-VERBATIM_MAX = {4: 0.30, 5: 0.25, 6: 0.22, 102: 0.25}  # only the right option is found word for word
+VERBATIM_MAX = {3: 0.35, 4: 0.30, 5: 0.25, 6: 0.22, 101: 0.35, 102: 0.25}  # only the right option is found word for word
 OPT_RATIO = 2.0  # within one question: longest option ≤ 2 × the shortest (+2 characters)
 QUALITY_STRICT = True
 

@@ -367,7 +367,7 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   2026: "follow the standard even if the content differs"; `python3 mobile/tool/make_mock.py --report` prints the
   numbers): from HSK 3 the choices of one question are alike (longest ≤ 2× shortest + 2 hanzi); per level and kind the
   right choice is the only longest no more than chance + 12 points; the right choice is the only one heard/read word
-  for word in at most 30/25/22 % (HSK 4/5/6) and 25 % (BCT B), so answers are paraphrased and wrong choices come from
+  for word in at most 35/30/25/22 % (HSK 3/4/5/6), 35 % (BCT A) and 25 % (BCT B), so answers are paraphrased and wrong choices come from
   the script; no sentence (≥8 hanzi) on two pages of a level. Not checked by the tool but kept by hand: one right word
   per gap, HSK 5–6 passages ~250–400 / ~350–550 characters, HSK 1 `pq2` pictures related to the question (a place
   for 哪儿, food for 吃) with only one that answers it. Options are written with the answer wherever it fell and the
