@@ -187,7 +187,7 @@ opt: A=竟然/B=按照/C=到底/D=尤其/E=只好/F=顺便
 - 最后一班车已经走了，我们（ ）打车回家。 = E | Bus terakhir sudah lewat, terpaksa kita naik taksi pulang. | The last bus has gone, so we'll have to take a taxi home.
 
 ## rq a1
-text: 小李大学毕业以后，在一家公司卖了三年电脑。虽然工资不低，但是他一直觉得这不是自己真正喜欢的工作。去年，他离开了公司，开了一家咖啡馆。刚开始的时候客人很少，后来他在网上介绍自己的咖啡馆，客人越来越多。现在，他每天都很忙，但是很快乐。
+text: 小李大学毕业以后，在一家公司卖了三年电脑。虽然工资不低，但是他一直觉得这不是自己真正喜欢的工作。去年，他离开了公司，开了一家咖啡馆。刚开始的时候客人很少，后来他在网上介绍自己的咖啡馆，客人越来越多。现在，他每天都很忙，但是很快乐。他说，做自己喜欢的事，再忙也不觉得累。他还打算明年再开一家店。
 ask: ★小李以前做什么工作？
 opt: 在公司卖电脑/在学校当老师/在医院工作/给公司开车
 ans: A
@@ -197,10 +197,10 @@ ans: A
 ask: ★咖啡馆的客人为什么越来越多？
 opt: 上网做了介绍/价格比别家便宜/离学校很近/朋友来帮忙
 ans: A
-tr: Setelah lulus kuliah, Xiao Li tiga tahun bekerja di bagian penjualan sebuah perusahaan. Gajinya tidak rendah, tapi ia merasa itu bukan pekerjaan yang benar-benar ia sukai. Tahun lalu ia berhenti dan membuka kedai kopi. Awalnya sepi, lalu ia memperkenalkan kedainya di internet dan tamunya makin banyak. Kini ia sibuk tiap hari, tapi bahagia. | After university Xiao Li spent three years in sales. The pay was fine, but he never felt it was work he loved. Last year he quit and opened a café. At first there were few customers; then he promoted it online and more and more came. Now he's busy every day, but happy.
+tr: Setelah lulus kuliah, Xiao Li tiga tahun bekerja di bagian penjualan sebuah perusahaan. Gajinya tidak rendah, tapi ia merasa itu bukan pekerjaan yang benar-benar ia sukai. Tahun lalu ia berhenti dan membuka kedai kopi. Awalnya sepi, lalu ia memperkenalkan kedainya di internet dan tamunya makin banyak. Kini ia sibuk tiap hari, tapi bahagia. Katanya, melakukan hal yang disukai tidak terasa melelahkan, sesibuk apa pun. Tahun depan dia berencana membuka satu toko lagi. | After university Xiao Li spent three years in sales. The pay was fine, but he never felt it was work he loved. Last year he quit and opened a café. At first there were few customers; then he promoted it online and more and more came. Now he's busy every day, but happy. He says doing what you love never feels tiring, however busy; he plans to open another shop next year.
 
 ## rq a2
-text: 有的人认为，孩子越早学习越好，所以让孩子三四岁就开始上各种课。但是，很多教育工作者不同意这种看法。他们认为，对小孩子来说，玩儿也是一种学习。在玩儿的过程中，孩子能学着和别人交流，也能发现自己的兴趣。
+text: 有的人认为，孩子越早学习越好，所以让孩子三四岁就开始上各种课。但是，很多教育工作者不同意这种看法。他们认为，对小孩子来说，玩儿也是一种学习。在玩儿的过程中，孩子能学着和别人交流，也能发现自己的兴趣。当然，这不是说孩子不用学习，而是说学习的方法要适合孩子的年龄。家长可以多陪孩子玩儿一些有意思的游戏，让他们在快乐中长大。
 ask: ★很多教育工作者认为：
 opt: 玩儿也能学东西/应该早点去上课/孩子不用学习/三岁就该上学
 ans: A
@@ -210,10 +210,10 @@ ans: A
 ask: ★这段话主要说的是：
 opt: 小孩该怎么学/怎样上好一节课/老师的工作/怎样交朋友
 ans: A
-tr: Sebagian orang menganggap makin dini anak belajar makin baik, jadi anak umur tiga empat tahun sudah ikut berbagai kelas. Tapi banyak ahli pendidikan tak setuju. Menurut mereka, bagi anak kecil bermain juga belajar. Saat bermain anak belajar berkomunikasi dan menemukan minatnya. | Some think the earlier children study the better, so three- and four-year-olds go to all kinds of classes. Many educators disagree: for small children play is learning too. Through play they learn to talk with others and find their own interests.
+tr: Sebagian orang menganggap makin dini anak belajar makin baik, jadi anak umur tiga empat tahun sudah ikut berbagai kelas. Tapi banyak ahli pendidikan tak setuju. Menurut mereka, bagi anak kecil bermain juga belajar. Saat bermain anak belajar berkomunikasi dan menemukan minatnya. Tentu ini bukan berarti anak tidak perlu belajar, tapi cara belajarnya harus cocok dengan usia anak. Orang tua bisa sering menemani anak bermain permainan yang menarik. | Some think the earlier children study the better, so three- and four-year-olds go to all kinds of classes. Many educators disagree: for small children play is learning too. Through play they learn to talk with others and find their own interests. That doesn't mean children needn't learn, only that the way they learn should suit their age; parents can play interesting games with them.
 
 ## rq a3
-text: 这家饭馆的菜很有名，价格也不贵，所以每到周末都要排很长时间的队。为了让客人少等一会儿，饭馆推出了网上排队服务。客人可以提前在手机上选好时间，到了就能吃饭。
+text: 这家饭馆的菜很有名，价格也不贵，所以每到周末都要排很长时间的队。为了让客人少等一会儿，饭馆推出了网上排队服务。客人可以提前在手机上选好时间，到了就能吃饭。这个办法很受欢迎，现在一半以上的客人都会先在网上排队。不过，饭馆还是给不会用手机的老人留了一些位子。很多客人都说，这个服务让他们周末吃饭轻松了很多。
 ask: ★这家饭馆周末怎么样？
 opt: 人非常多/客人很少/周末关门/菜价很高
 ans: A
@@ -223,10 +223,10 @@ ans: A
 ask: ★关于网上排队，可以知道：
 opt: 能先约好时间/需要先付一半钱/只在周末用/要打电话订
 ans: A
-tr: Masakan rumah makan ini khas dan harganya tidak mahal, jadi tiap akhir pekan antreannya panjang. Agar tamu tidak lama menunggu, rumah makan itu meluncurkan pemesanan daring. Tamu bisa memilih waktu lebih dulu di ponsel dan langsung makan begitu tiba. | This restaurant's food is distinctive and not expensive, so at weekends the queue is long. To cut the wait it launched online booking: guests choose a time on their phones in advance and eat as soon as they arrive.
+tr: Masakan rumah makan ini khas dan harganya tidak mahal, jadi tiap akhir pekan antreannya panjang. Agar tamu tidak lama menunggu, rumah makan itu meluncurkan pemesanan daring. Tamu bisa memilih waktu lebih dulu di ponsel dan langsung makan begitu tiba. Cara ini sangat disukai; kini lebih dari separuh tamu antre lewat internet dulu. Namun restoran tetap menyisakan beberapa kursi untuk lansia yang tidak bisa memakai ponsel. Banyak tamu bilang layanan ini membuat makan di akhir pekan jauh lebih santai. | This restaurant's food is distinctive and not expensive, so at weekends the queue is long. To cut the wait it launched online booking: guests choose a time on their phones in advance and eat as soon as they arrive. It's popular: over half the customers now queue online first, though the restaurant keeps some seats for older people who can't use phones. Many customers say it has made weekend meals much easier.
 
 ## rq a4
-text: 我的邻居张阿姨今年六十五岁了。不工作以后，她开始学习画画儿。她每天上午去老年大学上课，下午在家练习。两年过去了，她的画儿越来越好，上个月还参加了一次比赛，拿到了第二名。张阿姨说，学习不分年龄，只要感兴趣，什么时候开始都不晚。
+text: 我的邻居张阿姨今年六十五岁了。不工作以后，她开始学习画画儿。她每天上午去老年大学上课，下午在家练习。两年过去了，她的画儿越来越好，上个月还参加了一次比赛，拿到了第二名。张阿姨说，学习不分年龄，只要感兴趣，什么时候开始都不晚。现在，她还在小区里教几个邻居画画儿，大家都叫她“张老师”。
 allow: 张阿姨/老年
 ask: ★张阿姨不工作以后开始学习什么？
 opt: 唱歌/画画儿/跳舞/弹钢琴
@@ -237,10 +237,10 @@ ans: B
 ask: ★张阿姨的看法是：
 opt: 老了也可以学/老人不用学/比赛最重要/应该多休息
 ans: A
-tr: Tetanggaku Bibi Zhang tahun ini 65 tahun. Setelah pensiun ia mulai belajar melukis. Pagi kuliah di universitas lansia, sore berlatih di rumah. Dua tahun berlalu, lukisannya makin bagus; bulan lalu ia ikut lomba dan juara dua. Katanya belajar tak dibatasi usia; asal tertarik, kapan mulai pun tak terlambat. | My neighbour Auntie Zhang is 65. After retiring she took up painting: classes at a university for seniors in the morning, practice at home in the afternoon. Two years on her paintings keep improving, and last month she came second in a competition. She says learning has no age limit; if you're interested, it's never too late to start.
+tr: Tetanggaku Bibi Zhang tahun ini 65 tahun. Setelah pensiun ia mulai belajar melukis. Pagi kuliah di universitas lansia, sore berlatih di rumah. Dua tahun berlalu, lukisannya makin bagus; bulan lalu ia ikut lomba dan juara dua. Katanya belajar tak dibatasi usia; asal tertarik, kapan mulai pun tak terlambat. Kini dia juga mengajari beberapa tetangga melukis di lingkungannya, dan semua memanggilnya "Bu Guru Zhang". | My neighbour Auntie Zhang is 65. After retiring she took up painting: classes at a university for seniors in the morning, practice at home in the afternoon. Two years on her paintings keep improving, and last month she came second in a competition. She says learning has no age limit; if you're interested, it's never too late to start. She now also teaches a few neighbours to paint, and everyone calls her "Teacher Zhang".
 
 ## rq a5
-text: 很多人习惯一边吃饭一边看手机。这样做不但会让人吃得更多，而且对身体也不好。医生建议，吃饭的时候最好放下手机，慢慢吃，和家人聊聊天儿，这样对身体和心情都有好处。
+text: 很多人习惯一边吃饭一边看手机。这样做不但会让人吃得更多，而且对身体也不好。医生建议，吃饭的时候最好放下手机，慢慢吃，和家人聊聊天儿，这样对身体和心情都有好处。有调查发现，吃饭时看手机的人，常常不知道自己已经吃饱了。另外，一边吃一边看，也很难尝出饭菜真正的味道。
 ask: ★一边吃饭一边看手机会：
 opt: 会吃得太多/会吃得太少/吃得更快乐/吃得更健康
 ans: A
@@ -250,7 +250,7 @@ ans: A
 ask: ★这段话最可能是在介绍：
 opt: 健康知识/旅游景点/一家饭馆/新手机
 ans: A
-tr: Banyak orang terbiasa makan sambil melihat ponsel. Itu membuat kita makan lebih banyak dan buruk untuk pencernaan. Ahli menyarankan saat makan sebaiknya letakkan ponsel, makan pelan-pelan dan mengobrol dengan keluarga; baik untuk tubuh dan suasana hati. | Many people look at their phones while eating. That makes you eat more and is bad for digestion. Experts suggest putting the phone down, eating slowly and chatting with your family — good for body and mood.
+tr: Banyak orang terbiasa makan sambil melihat ponsel. Itu membuat kita makan lebih banyak dan buruk untuk pencernaan. Ahli menyarankan saat makan sebaiknya letakkan ponsel, makan pelan-pelan dan mengobrol dengan keluarga; baik untuk tubuh dan suasana hati. Survei menemukan orang yang melihat ponsel saat makan sering tidak sadar sudah kenyang, dan sulit merasakan rasa makanan yang sebenarnya. | Many people look at their phones while eating. That makes you eat more and is bad for digestion. Experts suggest putting the phone down, eating slowly and chatting with your family — good for body and mood. Surveys find people on their phones at meals often don't notice they're full, and hardly taste the food.
 
 ## cz a1
 text: 去年夏天，我第一次一个人去国外旅行。（1）。到了机场以后，我发现自己的行李箱不见了。我很着急，不知道该怎么办。（2），帮我找到了行李箱。后来在旅行中，我又遇到了很多热情的人。（3）。
@@ -477,7 +477,7 @@ opt: A=往往/B=顺便/C=难道/D=确实/E=千万/F=仍然
 - 虽然失败了很多次，他（ ）没有放弃。 = F | Meski gagal berkali-kali, dia tetap tidak menyerah. | Though he failed many times, he still didn't give up.
 
 ## rq b1
-text: 现在很多年轻人喜欢养宠物，特别是猫和狗。有人说，养宠物可以让人不那么孤单，下班回家以后有个“家人”在等自己。但是养宠物也需要很多时间和耐心，比如每天要喂它们、带它们散步，生病了还要带它们去看医生。所以，决定养宠物以前，一定要考虑清楚。
+text: 现在很多年轻人喜欢养宠物，特别是猫和狗。有人说，养宠物可以让人不那么孤单，下班回家以后有个“家人”在等自己。但是养宠物也需要很多时间和耐心，比如每天要喂它们、带它们散步，生病了还要带它们去看医生。所以，决定养宠物以前，一定要考虑清楚。有的人因为工作太忙，养了以后又没时间照顾，最后只好把宠物送给别人，这样对宠物很不好。
 allow: 宠物/孤单/喂
 ask: ★有人认为养宠物的好处是：
 opt: 有人陪着自己/可以赚一些钱/不用花时间/能锻炼身体
@@ -488,10 +488,10 @@ ans: A
 ask: ★作者的意思是：
 opt: 想好了再养/年轻人别养/养猫比养狗好/宠物不生病
 ans: A
-tr: Kini banyak anak muda suka memelihara hewan, terutama kucing dan anjing. Ada yang bilang hewan peliharaan membuat orang tidak terlalu kesepian; pulang kerja ada “keluarga” yang menunggu. Tapi memelihara hewan butuh banyak waktu dan kesabaran: memberi makan tiap hari, mengajak jalan, membawa ke dokter saat sakit. Jadi sebelum memutuskan, pikirkan baik-baik. | Many young people keep pets, especially cats and dogs. Some say a pet makes you less lonely — someone at home waiting for you. But pets take time and patience: feeding, walks, trips to the vet. So think it through before you get one.
+tr: Kini banyak anak muda suka memelihara hewan, terutama kucing dan anjing. Ada yang bilang hewan peliharaan membuat orang tidak terlalu kesepian; pulang kerja ada “keluarga” yang menunggu. Tapi memelihara hewan butuh banyak waktu dan kesabaran: memberi makan tiap hari, mengajak jalan, membawa ke dokter saat sakit. Jadi sebelum memutuskan, pikirkan baik-baik. Ada orang yang terlalu sibuk sehingga setelah memelihara tidak sempat merawat, lalu terpaksa memberikan hewannya ke orang lain; ini buruk bagi hewan itu. | Many young people keep pets, especially cats and dogs. Some say a pet makes you less lonely — someone at home waiting for you. But pets take time and patience: feeding, walks, trips to the vet. So think it through before you get one. Some people get too busy to look after a pet and end up giving it away, which is bad for the animal.
 
 ## rq b2
-text: 小张是一名记者，经常要出差。为了不浪费时间，他总是在飞机上或者火车上写文章。他说，在路上的时候没有人打扰，所以能写得更快。不过，他也说，长时间在外面工作，有时候会很想家。
+text: 小张是一名记者，经常要出差。为了不浪费时间，他总是在飞机上或者火车上写文章。他说，在路上的时候没有人打扰，所以能写得更快。不过，他也说，长时间在外面工作，有时候会很想家。所以，每次出差回来，他都会带孩子出去玩儿一天，好好陪陪家人。他的孩子也很理解爸爸的工作，常常给他打电话。
 ask: ★小张是做什么工作的？
 opt: 司机/记者/导游/警察
 ans: B
@@ -501,10 +501,10 @@ ans: A
 ask: ★小张长时间在外面工作，有时会：
 opt: 想家里的人/身体会生病/找不到路/不想再工作
 ans: A
-tr: Xiao Zhang seorang wartawan, sering dinas ke luar kota. Agar tidak membuang waktu, ia selalu menulis artikel di pesawat atau kereta. Katanya di jalan tak ada yang mengganggu, justru lebih cepat menulis. Tapi ia mengaku, lama bekerja di luar kadang membuatnya rindu rumah. | Xiao Zhang is a journalist who travels a lot. Not to waste time, he writes on planes and trains — nobody disturbs him, so he writes faster. But he admits that long stretches away sometimes make him homesick.
+tr: Xiao Zhang seorang wartawan, sering dinas ke luar kota. Agar tidak membuang waktu, ia selalu menulis artikel di pesawat atau kereta. Katanya di jalan tak ada yang mengganggu, justru lebih cepat menulis. Tapi ia mengaku, lama bekerja di luar kadang membuatnya rindu rumah. Jadi setiap pulang dinas, dia mengajak anaknya bermain seharian dan menemani keluarganya. Anaknya juga memahami pekerjaan ayahnya dan sering meneleponnya. | Xiao Zhang is a journalist who travels a lot. Not to waste time, he writes on planes and trains — nobody disturbs him, so he writes faster. But he admits that long stretches away sometimes make him homesick. So after every trip he takes his child out for a day and spends time with his family. His child understands his job and often phones him.
 
 ## rq b3
-text: 很多人以为，只有聪明人能学好数学。其实，学数学最重要的不是聪明，而是方法和习惯。比如，遇到不懂的问题要马上问，做完题以后要检查，错了的题要再做一遍。只要坚持这样做，每个人的数学成绩都能提高。
+text: 很多人以为，只有聪明人能学好数学。其实，学数学最重要的不是聪明，而是方法和习惯。比如，遇到不懂的问题要马上问，做完题以后要检查，错了的题要再做一遍。只要坚持这样做，每个人的数学成绩都能提高。另外，还要每天练习一点儿，不要等到考试前才开始复习。数学老师也常常这样告诉学生：别怕难，一步一步来。
 ask: ★作者认为学好数学最重要的是：
 opt: 好方法好习惯/人一定要聪明/有一个好老师/花很多时间
 ans: A
@@ -514,10 +514,10 @@ ans: A
 ask: ★这段话主要想告诉我们：
 opt: 谁都能学好/数学非常难/只有聪明人行/不用多做题
 ans: A
-tr: Banyak orang mengira hanya orang pintar yang bisa pandai matematika. Sebenarnya yang terpenting bukan kepintaran, melainkan cara dan kebiasaan: langsung bertanya bila tak paham, memeriksa setelah mengerjakan, mengulang soal yang salah. Asal tekun, nilai siapa pun bisa naik. | Many think only clever people do well at maths. In fact what matters most is method and habit: ask at once when you don't understand, check your work, redo what you got wrong. Keep at it and anyone's marks can rise.
+tr: Banyak orang mengira hanya orang pintar yang bisa pandai matematika. Sebenarnya yang terpenting bukan kepintaran, melainkan cara dan kebiasaan: langsung bertanya bila tak paham, memeriksa setelah mengerjakan, mengulang soal yang salah. Asal tekun, nilai siapa pun bisa naik. Selain itu, berlatihlah sedikit setiap hari, jangan baru mengulang menjelang ujian. Guru matematika juga sering bilang begitu kepada murid: jangan takut sulit, selangkah demi selangkah. | Many think only clever people do well at maths. In fact what matters most is method and habit: ask at once when you don't understand, check your work, redo what you got wrong. Keep at it and anyone's marks can rise. Practise a little every day too, rather than revising only just before the exam. Maths teachers often tell pupils the same: don't fear hard problems, take them step by step.
 
 ## rq b4
-text: 我们小区附近新开了一家超市。超市不大，但是东西很全，菜和水果都很新鲜。最方便的是，超市晚上十一点才关门，下班晚的人也能买到东西。开业第一个月，所有东西都打九折，所以这几天人特别多。
+text: 我们小区附近新开了一家超市。超市不大，但是东西很全，菜和水果都很新鲜。最方便的是，超市晚上十一点才关门，下班晚的人也能买到东西。开业第一个月，所有东西都打九折，所以这几天人特别多。超市还提供送货服务，买满一百块就可以免费送到家，这对老人来说特别方便。大家都希望这家超市能一直开下去。
 allow: 小区/开业/折
 ask: ★关于这家超市，下面哪个是对的？
 opt: 晚上很晚关门/超市非常大/只卖菜和水果/离小区很远
@@ -528,10 +528,10 @@ ans: A
 ask: ★这家超市的菜和水果：
 opt: 很贵/很新鲜/不多/是外国的
 ans: B
-tr: Di dekat kompleks kami baru buka sebuah supermarket. Tidak besar tapi barangnya lengkap, sayur dan buahnya segar. Paling praktis, tutupnya baru jam sebelas malam, jadi yang pulang kerja larut pun bisa belanja. Bulan pertama semua barang diskon sepuluh persen, jadi beberapa hari ini ramai sekali. | A new supermarket has opened near our estate. It's small but has everything, with fresh fruit and veg. Best of all it closes at 11 pm, so people who finish late can still shop. Everything is 10% off in the first month, so it's very busy these days.
+tr: Di dekat kompleks kami baru buka sebuah supermarket. Tidak besar tapi barangnya lengkap, sayur dan buahnya segar. Paling praktis, tutupnya baru jam sebelas malam, jadi yang pulang kerja larut pun bisa belanja. Bulan pertama semua barang diskon sepuluh persen, jadi beberapa hari ini ramai sekali. Supermarket itu juga mengantar belanjaan: belanja seratus yuan diantar gratis ke rumah, sangat praktis bagi lansia. Semua berharap supermarket ini bisa terus buka. | A new supermarket has opened near our estate. It's small but has everything, with fresh fruit and veg. Best of all it closes at 11 pm, so people who finish late can still shop. Everything is 10% off in the first month, so it's very busy these days. It also delivers: spend 100 yuan and it's brought home free, which suits older people. Everyone hopes the shop stays open for good.
 
 ## rq b5
-text: 有一次，我在公共汽车上把钱包丢了，里面有我所有的证件。我非常着急。第二天，一个陌生人给我打电话，说他在车上捡到了我的钱包。见面以后，他把钱包还给了我，什么也没有要就走了。这件事让我很感动，我也决定以后要多帮助别人。
+text: 有一次，我在公共汽车上把钱包丢了，里面有我所有的证件。我非常着急。第二天，一个陌生人给我打电话，说他在车上捡到了我的钱包。见面以后，他把钱包还给了我，什么也没有要就走了。这件事让我很感动，我也决定以后要多帮助别人。后来我才知道，他每天都坐这路车上班，我们就这样认识了，现在是很好的朋友。
 allow: 证件/陌生人/捡
 ask: ★说话人的钱包是在哪儿丢的？
 opt: 地铁上/公共汽车上/出租车上/商店里
@@ -542,7 +542,7 @@ ans: A
 ask: ★这件事以后，说话人决定：
 opt: 以后也帮别人/不坐公共汽车/买新的钱包/不再带证件
 ans: A
-tr: Suatu kali dompetku hilang di bus, isinya semua kartu identitasku. Aku sangat panik. Esoknya seorang tak dikenal meneleponku, katanya ia menemukan dompetku di bus. Setelah bertemu, ia mengembalikannya dan pergi tanpa meminta apa pun. Aku sangat terharu dan memutuskan untuk lebih sering menolong orang. | I once lost my wallet with all my ID on a bus. The next day a stranger rang to say he'd found it. When we met he handed it back and left without asking for anything. I was moved and decided to help others more.
+tr: Suatu kali dompetku hilang di bus, isinya semua kartu identitasku. Aku sangat panik. Esoknya seorang tak dikenal meneleponku, katanya ia menemukan dompetku di bus. Setelah bertemu, ia mengembalikannya dan pergi tanpa meminta apa pun. Aku sangat terharu dan memutuskan untuk lebih sering menolong orang. Belakangan aku baru tahu dia setiap hari naik bus jalur itu ke kantor, dan begitulah kami jadi teman. | I once lost my wallet with all my ID on a bus. The next day a stranger rang to say he'd found it. When we met he handed it back and left without asking for anything. I was moved and decided to help others more. Later I found out he takes that bus to work every day, and that's how we became friends.
 
 ## cz b1
 text: 很多人都有一个坏习惯，知道事情很重要，（1）。其实，改变这个习惯并不难。首先，可以把大事情分为几个小部分，（2）。另外，给自己定一个时间表，（3）。
@@ -775,7 +775,7 @@ opt: A=其实/B=到处/C=终于/D=按时/E=尤其/F=不仅
 - 他喜欢运动，（ ）喜欢踢足球。 = E | Ia suka olahraga, terutama sepak bola. | He likes sport, especially football.
 
 ## rq c1
-text: 我的爷爷今年八十岁了，身体还很健康。他每天早上六点起床，先去公园散步，然后回家看报纸。他说，健康的秘密很简单：吃饭吃到七分饱，每天多走路，心情要好。很多年轻人听了都说要向爷爷学习。
+text: 我的爷爷今年八十岁了，身体还很健康。他每天早上六点起床，先去公园散步，然后回家看报纸。他说，健康的秘密很简单：吃饭吃到七分饱，每天多走路，心情要好。很多年轻人听了都说要向爷爷学习。爷爷还有一个习惯，就是每天晚上十点以前一定睡觉。他说，睡得好，第二天就不会觉得累。
 allow: 秘密/饱
 ask: ★爷爷每天早上先做什么？
 opt: 去公园走走/在家看报纸/在家做早饭/去公园打球
@@ -786,10 +786,10 @@ ans: A
 ask: ★关于爷爷，可以知道：
 opt: 已经八十岁了/身体不太好/每天起床很晚/不爱看报纸
 ans: A
-tr: Kakekku 80 tahun dan masih sehat. Ia bangun jam enam, jalan-jalan di taman, lalu membaca koran. Rahasianya sederhana: makan sampai tujuh persepuluh kenyang, banyak berjalan, hati senang. | My grandfather is 80 and healthy. He rises at six, walks in the park, then reads the paper. His secret: eat until 70% full, walk a lot, stay cheerful.
+tr: Kakekku 80 tahun dan masih sehat. Ia bangun jam enam, jalan-jalan di taman, lalu membaca koran. Rahasianya sederhana: makan sampai tujuh persepuluh kenyang, banyak berjalan, hati senang. Kakek juga punya kebiasaan selalu tidur sebelum jam sepuluh malam. Katanya, tidur nyenyak membuat besoknya segar. | My grandfather is 80 and healthy. He rises at six, walks in the park, then reads the paper. His secret: eat until 70% full, walk a lot, stay cheerful. Grandpa also always goes to bed before ten; a good night's sleep, he says, keeps him lively the next day.
 
 ## rq c2
-text: 现在越来越多的人选择骑自行车上班。有人是为了锻炼身体，有人是因为城市里堵车太厉害，骑车更快。为了鼓励大家骑车，很多城市修了专门的自行车道。不过，骑车上班也有缺点，比如遇到下雨或者天气特别热的时候，就不太方便了。
+text: 现在越来越多的人选择骑自行车上班。有人是为了锻炼身体，有人是因为城市里堵车太厉害，骑车更快。为了鼓励大家骑车，很多城市修了专门的自行车道。不过，骑车上班也有缺点，比如遇到下雨或者天气特别热的时候，就不太方便了。所以，有些人只在天气好的时候骑车，其他时候还是坐地铁或者公共汽车。
 allow: 自行车道
 ask: ★有些人为什么骑车上班？
 opt: 锻炼或者怕堵车/买不起汽车/公司要求他们骑/喜欢下雨天
@@ -800,10 +800,10 @@ ans: A
 ask: ★骑车上班的缺点是：
 opt: 雨天和热天不方便/比开车慢很多/价格比较贵/路上不是很安全
 ans: A
-tr: Makin banyak orang bersepeda ke kantor, ada yang untuk olahraga, ada karena macet sehingga sepeda lebih cepat. Banyak kota membangun jalur sepeda khusus. Kekurangannya, saat hujan atau sangat panas tidak praktis. | More people cycle to work, for exercise or because traffic is so bad that cycling is quicker. Many cities have built cycle lanes. The downside: rain or great heat make it awkward.
+tr: Makin banyak orang bersepeda ke kantor, ada yang untuk olahraga, ada karena macet sehingga sepeda lebih cepat. Banyak kota membangun jalur sepeda khusus. Kekurangannya, saat hujan atau sangat panas tidak praktis. Jadi sebagian orang hanya bersepeda saat cuaca bagus, selebihnya tetap naik MRT atau bus. | More people cycle to work, for exercise or because traffic is so bad that cycling is quicker. Many cities have built cycle lanes. The downside: rain or great heat make it awkward. So some people cycle only in good weather and take the metro or bus otherwise.
 
 ## rq c3
-text: 小王上个月换了一份新工作。新公司离家很近，走路只要十分钟，工资也比以前高。不过，新工作的压力比较大，经常要加班。小王觉得，虽然累一点儿，但是能学到很多东西，所以他很满意。
+text: 小王上个月换了一份新工作。新公司离家很近，走路只要十分钟，工资也比以前高。不过，新工作的压力比较大，经常要加班。小王觉得，虽然累一点儿，但是能学到很多东西，所以他很满意。他的经理也很照顾新同事，常常教他做事的方法，所以他提高得很快。他打算在这家公司好好干几年，以后当一名经理。
 allow: 小王
 ask: ★小王的新公司：
 opt: 走路十分钟就到/离家比较远/工资比以前低/没有什么压力
@@ -814,10 +814,10 @@ ans: A
 ask: ★小王为什么对新工作很满意？
 opt: 能学到不少东西/工作很轻松/不用常常加班/经常能去出差
 ans: A
-tr: Bulan lalu Xiao Wang pindah kerja: kantor baru dekat rumah, jalan kaki sepuluh menit, gaji lebih tinggi. Tekanannya besar dan sering lembur, tapi ia puas karena banyak belajar. | Xiao Wang changed jobs last month: ten minutes' walk from home and better pay. It's stressful with lots of overtime, but he's happy because he learns a lot.
+tr: Bulan lalu Xiao Wang pindah kerja: kantor baru dekat rumah, jalan kaki sepuluh menit, gaji lebih tinggi. Tekanannya besar dan sering lembur, tapi ia puas karena banyak belajar. Manajernya juga perhatian pada karyawan baru dan sering mengajarinya cara bekerja, jadi dia cepat maju. Dia berencana bekerja sungguh-sungguh di perusahaan ini beberapa tahun dan kelak jadi manajer. | Xiao Wang changed jobs last month: ten minutes' walk from home and better pay. It's stressful with lots of overtime, but he's happy because he learns a lot. His manager looks after new staff and often shows him how to do things, so he's improving fast. He plans to work hard there for a few years and become a manager one day.
 
 ## rq c4
-text: 中国人过春节有很多习惯。除夕晚上，一家人要在一起吃年夜饭，北方人一般吃饺子。大年初一，人们穿上新衣服，去亲戚朋友家拜年。孩子们最高兴，因为他们能收到红包。
+text: 中国人过春节有很多习惯。除夕晚上，一家人要在一起吃年夜饭，北方人一般吃饺子。大年初一，人们穿上新衣服，去亲戚朋友家拜年。孩子们最高兴，因为他们能收到红包。现在，很多年轻人也会在网上给朋友发红包，大家一起玩儿，非常热闹。不过，老人们还是更喜欢一家人坐在一起的感觉。
 allow: 除夕/年夜饭/初一/拜年/红包/亲戚
 ask: ★除夕晚上，一家人要做什么？
 opt: 全家一起吃饭/出去旅游/到亲戚家去拜年/穿新衣服
@@ -828,10 +828,10 @@ ans: A
 ask: ★孩子们为什么最高兴？
 opt: 可以拿到红包/可以穿新衣服/不用去上学/能去亲戚家
 ans: A
-tr: Malam tahun baru Imlek keluarga makan malam bersama; orang utara makan pangsit. Hari pertama orang berbaju baru mengunjungi kerabat dan teman. Anak-anak paling senang karena menerima angpau. | On New Year's Eve families eat together; northerners eat dumplings. On New Year's Day people wear new clothes and visit relatives. Children love it because they get red envelopes.
+tr: Malam tahun baru Imlek keluarga makan malam bersama; orang utara makan pangsit. Hari pertama orang berbaju baru mengunjungi kerabat dan teman. Anak-anak paling senang karena menerima angpau. Kini banyak anak muda juga mengirim angpao lewat internet dan berebut bersama, ramai sekali. Tapi orang tua tetap lebih suka suasana keluarga duduk bersama. | On New Year's Eve families eat together; northerners eat dumplings. On New Year's Day people wear new clothes and visit relatives. Children love it because they get red envelopes. Many young people now send red envelopes online and race to grab them, but older people still prefer the family sitting together.
 
 ## rq c5
-text: 我们公司每年都会安排一次旅游，今年大家决定去海边。出发前，经理提醒大家带好帽子和太阳镜，因为海边的太阳很厉害。这次旅游一共三天，第一天游泳，第二天爬山，第三天大家自己安排。
+text: 我们公司每年都会安排一次旅游，今年大家决定去海边。出发前，经理提醒大家带好帽子和太阳镜，因为海边的太阳很厉害。这次旅游一共三天，第一天游泳，第二天爬山，第三天大家自己安排。大家都很高兴能去旅游，因为平时工作太忙了，很少有机会一起出去玩儿。有的同事已经开始在网上找海边好吃的饭馆了。
 allow: 太阳镜
 ask: ★今年公司去哪儿旅游？
 opt: 山上/海边/国外/北京
@@ -842,7 +842,7 @@ ans: A
 ask: ★旅游第二天做什么？
 opt: 游泳/爬山/自己安排/回家
 ans: B
-tr: Perusahaan kami tiap tahun mengadakan wisata; tahun ini ke pantai. Manajer mengingatkan membawa topi dan kacamata hitam karena matahari terik. Tiga hari: berenang, mendaki, bebas. | Our company's annual trip is to the seaside this year. The manager reminds us to bring hats and sunglasses. Three days: swimming, hill walking, free time.
+tr: Perusahaan kami tiap tahun mengadakan wisata; tahun ini ke pantai. Manajer mengingatkan membawa topi dan kacamata hitam karena matahari terik. Tiga hari: berenang, mendaki, bebas. Semua menantikan perjalanan ini karena biasanya terlalu sibuk dan jarang bisa jalan-jalan bersama. Beberapa rekan sudah mulai mencari restoran enak di pantai lewat internet. | Our company's annual trip is to the seaside this year. The manager reminds us to bring hats and sunglasses. Three days: swimming, hill walking, free time. Everyone is looking forward to it, since work keeps them too busy to go out together. Some colleagues have already started looking online for good restaurants by the sea.
 
 ## cz c1
 text: 我以前很不喜欢运动，下班回家就躺在沙发上看手机。（1）。医生说我应该多运动。于是我开始每天晚上去公园跑步。刚开始跑十分钟就很累，（2）。现在，我每天能跑五公里，（3）。（4）。
@@ -1077,7 +1077,7 @@ opt: A=偶尔/B=干净/C=大概/D=一切/E=顺利/F=刚刚
 - 房间打扫得很（ ）。 = B | Kamarnya dibersihkan dengan rapi. | The room has been cleaned spotless.
 
 ## rq d1
-text: 小张很喜欢旅游，每年都要出去两三次。他旅游的时候不喜欢跟团，而是自己安排路线。他说，自己安排虽然麻烦一点儿，但是想去哪儿就去哪儿，想在哪儿多待几天都可以。每次旅游回来，他都会把照片和经历写在网上，很多人都喜欢看。
+text: 小张很喜欢旅游，每年都要出去两三次。他旅游的时候不喜欢跟团，而是自己安排路线。他说，自己安排虽然麻烦一点儿，但是想去哪儿就去哪儿，想在哪儿多待几天都可以。每次旅游回来，他都会把照片和经历写在网上，很多人都喜欢看。他还说，旅游最重要的不是看到了多少地方，而是认识了很多有意思的人。
 allow: 跟团/路线/待
 ask: ★小张旅游的时候喜欢：
 opt: 自己定路线/跟大家一起走/和家人一起/只坐飞机
@@ -1088,10 +1088,10 @@ ans: A
 ask: ★小张旅游回来会做什么？
 opt: 写到网上让人看/马上去上班/给朋友们送礼物/休息一个星期
 ans: A
-tr: Xiao Zhang suka berwisata dua tiga kali setahun, tak suka ikut rombongan, menyusun rute sendiri. Lebih repot tapi lebih bebas. Sepulangnya ia menulis foto dan pengalamannya di internet, banyak yang suka membaca. | Xiao Zhang travels two or three times a year and plans his own route rather than joining tours: more hassle but more freedom. Afterwards he posts his photos and stories online, which many people enjoy.
+tr: Xiao Zhang suka berwisata dua tiga kali setahun, tak suka ikut rombongan, menyusun rute sendiri. Lebih repot tapi lebih bebas. Sepulangnya ia menulis foto dan pengalamannya di internet, banyak yang suka membaca. Katanya juga, hasil terbesar jalan-jalan bukan berapa banyak tempat yang dilihat, tapi banyak orang menarik yang dikenal. | Xiao Zhang travels two or three times a year and plans his own route rather than joining tours: more hassle but more freedom. Afterwards he posts his photos and stories online, which many people enjoy. He says the best thing about travel isn't how many places you see but the interesting people you meet.
 
 ## rq d2
-text: 很多家长担心孩子玩儿手机的时间太长。我的办法是和孩子一起定一个规定：每天写完作业以后，可以玩儿半个小时手机；周末可以玩儿一个小时。如果遵守规定，周末就带他去公园玩儿。现在孩子已经养成了习惯，不需要我每天提醒了。
+text: 很多家长担心孩子玩儿手机的时间太长。我的办法是和孩子一起定一个规定：每天写完作业以后，可以玩儿半个小时手机；周末可以玩儿一个小时。如果遵守规定，周末就带他去公园玩儿。现在孩子已经养成了习惯，不需要我每天提醒了。我觉得，规定最好由家长和孩子一起商量着定，这样孩子才愿意遵守。
 allow: 规定/遵守/养成
 ask: ★孩子每天什么时候可以玩儿手机？
 opt: 作业写完以后/早上起床以后/吃饭的时候/睡觉以前
@@ -1102,10 +1102,10 @@ ans: B
 ask: ★现在孩子怎么样？
 opt: 每天都要人提醒/已经习惯了/不玩儿手机了/不写作业
 ans: B
-tr: Banyak orang tua khawatir anaknya terlalu lama main ponsel. Caraku membuat aturan bersama anak: setelah PR boleh setengah jam, akhir pekan sejam; kalau patuh, akhir pekan diajak ke taman. Kini sudah jadi kebiasaan. | Many parents worry about screen time. My solution: a rule agreed with my child — half an hour after homework, an hour at weekends, and a trip to the park for keeping to it. It's now a habit.
+tr: Banyak orang tua khawatir anaknya terlalu lama main ponsel. Caraku membuat aturan bersama anak: setelah PR boleh setengah jam, akhir pekan sejam; kalau patuh, akhir pekan diajak ke taman. Kini sudah jadi kebiasaan. Menurutku aturan sebaiknya dibuat orang tua bersama anak, supaya anak mau menaatinya. | Many parents worry about screen time. My solution: a rule agreed with my child — half an hour after homework, an hour at weekends, and a trip to the park for keeping to it. It's now a habit. I think the rules are best agreed by parent and child together, so the child is willing to keep them.
 
 ## rq d3
-text: 我们小区有一个小花园，以前没人管，到处都是垃圾。去年，几个退休的老人自己来打扫，还种了很多花。后来，越来越多的邻居也加入了进来。现在，小花园变得特别漂亮，变成了大家散步、聊天儿的好地方。
+text: 我们小区有一个小花园，以前没人管，到处都是垃圾。去年，几个退休的老人自己来打扫，还种了很多花。后来，越来越多的邻居也加入了进来。现在，小花园变得特别漂亮，变成了大家散步、聊天儿的好地方。每到周末，大家还会一起照顾这些花，邻居之间的关系也比以前好多了。小区的其他地方也开始学习这个办法了。
 allow: 小区/垃圾/退休
 ask: ★以前小花园怎么样？
 opt: 又脏又乱/非常漂亮/人特别多/门总关着
@@ -1116,10 +1116,10 @@ ans: A
 ask: ★现在小花园变成了什么地方？
 opt: 邻居们见面的地方/停车的地方/卖东西的地方/孩子们上课的地方
 ans: A
-tr: Di kompleks kami ada taman kecil yang dulu terbengkalai dan penuh sampah. Tahun lalu beberapa lansia pensiunan mulai membersihkan dan menanam bunga; tetangga lain ikut. Kini taman itu cantik, tempat jalan-jalan dan mengobrol. | Our estate's little garden used to be full of rubbish. Last year some retired residents cleaned it up and planted flowers; more neighbours joined in. Now it's a lovely place to walk and chat.
+tr: Di kompleks kami ada taman kecil yang dulu terbengkalai dan penuh sampah. Tahun lalu beberapa lansia pensiunan mulai membersihkan dan menanam bunga; tetangga lain ikut. Kini taman itu cantik, tempat jalan-jalan dan mengobrol. Setiap akhir pekan semua menyiram bunga bersama, dan hubungan antartetangga jauh lebih baik dari dulu. Bagian lain kompleks juga mulai meniru cara ini. | Our estate's little garden used to be full of rubbish. Last year some retired residents cleaned it up and planted flowers; more neighbours joined in. Now it's a lovely place to walk and chat. At weekends everyone waters the flowers together, and neighbours get on much better than before. Other parts of the estate have started to copy the idea.
 
 ## rq d4
-text: 网上购物越来越方便，但是退货有时候很麻烦。我上个月在网上买了一双鞋，收到以后发现太大了。我联系了商家，他们说可以退，但是运费要我自己付。我觉得这样不对，因为是他们的尺码写错了。最后商家同意了，帮我付了运费。
+text: 网上购物越来越方便，但是退货有时候很麻烦。我上个月在网上买了一双鞋，收到以后发现太大了。我联系了商家，他们说可以退，但是运费要我自己付。我觉得这样不对，因为是他们的尺码写错了。最后商家同意了，帮我付了运费。这次经历让我明白，遇到不对的事情，应该礼貌地说出自己的看法。
 allow: 退货/商家/运费/尺码/双/退
 ask: ★说话人在网上买了什么？
 opt: 衣服/鞋/书/手机
@@ -1130,10 +1130,10 @@ ans: A
 ask: ★最后运费是谁付的？
 opt: 卖鞋的人/说话人自己/朋友/两个人一起
 ans: A
-tr: Belanja daring praktis, tapi retur kadang repot. Bulan lalu aku membeli sepatu yang ternyata kebesaran. Penjual mau menerima retur tapi ongkos kirim kutanggung; menurutku tak adil karena ukuran mereka yang salah. Akhirnya penjual menanggung ongkosnya. | Online shopping is easy but returns can be a pain. The shoes I bought were too big; the seller agreed to a return but wanted me to pay postage, though their sizing was wrong. In the end they paid.
+tr: Belanja daring praktis, tapi retur kadang repot. Bulan lalu aku membeli sepatu yang ternyata kebesaran. Penjual mau menerima retur tapi ongkos kirim kutanggung; menurutku tak adil karena ukuran mereka yang salah. Akhirnya penjual menanggung ongkosnya. Pengalaman ini membuatku paham: kalau menemui hal yang tidak masuk akal, sampaikan pendapat dengan sopan. | Online shopping is easy but returns can be a pain. The shoes I bought were too big; the seller agreed to a return but wanted me to pay postage, though their sizing was wrong. In the end they paid. It taught me to say politely what I think when something isn't fair.
 
 ## rq d5
-text: 学习外语的时候，很多人害怕说错，所以不敢开口。其实，说错是学习中很正常的事情。小孩子学说话的时候也经常说错，但是他们不怕，所以学得很快。我们应该像小孩子一样，大胆地说，在错误中提高。
+text: 学习外语的时候，很多人害怕说错，所以不敢开口。其实，说错是学习中很正常的事情。小孩子学说话的时候也经常说错，但是他们不怕，所以学得很快。我们应该像小孩子一样，大胆地说，在错误中提高。另外，多听也很重要。听得多了，说的时候就会更自然。只要坚持下去，你一定会越说越好。
 allow: 大胆/错误
 ask: ★很多人学外语的时候为什么不敢开口？
 opt: 怕说得不对/没有时间学/没有好老师/对外语没兴趣
@@ -1144,7 +1144,7 @@ ans: A
 ask: ★作者的意思是：
 opt: 别怕错，多开口说/最好不要说错/外语太难学了/应该每天多写汉字
 ans: A
-tr: Saat belajar bahasa asing banyak yang takut salah sehingga tak berani bicara. Padahal salah itu wajar; anak kecil sering salah tapi tak takut, jadi cepat belajar. Bicaralah dengan berani dan majulah lewat kesalahan. | Many learners are afraid of mistakes and won't speak. But mistakes are normal: small children make plenty and learn fast because they aren't afraid. Speak boldly and learn from your errors.
+tr: Saat belajar bahasa asing banyak yang takut salah sehingga tak berani bicara. Padahal salah itu wajar; anak kecil sering salah tapi tak takut, jadi cepat belajar. Bicaralah dengan berani dan majulah lewat kesalahan. Selain itu, banyak mendengar juga penting; makin banyak mendengar, bicara jadi lebih alami. Asal terus berlatih, bicaramu pasti makin lancar. | Many learners are afraid of mistakes and won't speak. But mistakes are normal: small children make plenty and learn fast because they aren't afraid. Speak boldly and learn from your errors. Listening a lot matters too: the more you hear, the more naturally you speak. Keep going and you'll keep getting better.
 
 ## cz d1
 text: 有一天，我在路上看到一个老人提着很多东西，走得很慢。（1）。我走过去问他住在哪儿，（2）。到了他家门口，老人一定要请我进去喝茶。（3），我只好进去坐了一会儿。原来老人一个人住，孩子们都在外地工作。（4）。
@@ -1385,7 +1385,7 @@ opt: A=连/B=随便/C=并且/D=一直/E=专门/F=差不多
 - 你（ ）坐吧，别客气。 = B | Duduk saja di mana pun, jangan sungkan. | Sit wherever you like; make yourself at home.
 
 ## rq e1
-text: 我们学校每年秋天都会举行一次运动会。今年的运动会有一个新项目，叫“家庭接力”，每个家庭由一个孩子和两个家长组成。很多家长都报了名，比赛的时候，大家都很认真，场上非常热闹。比赛结束以后，学校给每个家庭都送了一张照片做纪念。
+text: 我们学校每年秋天都会举行一次运动会。今年的运动会有一个新项目，叫“家庭接力”，每个家庭由一个孩子和两个家长组成。很多家长都报了名，比赛的时候，大家都很认真，场上非常热闹。比赛结束以后，学校给每个家庭都送了一张照片做纪念。孩子们都说，这是他们参加过的最有意思的运动会，希望明年还能和爸爸妈妈一起跑。
 allow: 项目/接力/组成/纪念/家长/场
 ask: ★运动会什么时候举行？
 opt: 春天/夏天/秋天/冬天
@@ -1396,10 +1396,10 @@ ans: B
 ask: ★比赛结束以后，学校送了什么？
 opt: 一本书/一张照片/一个奖杯/一件衣服
 ans: B
-tr: Sekolah kami tiap musim gugur mengadakan pekan olahraga; tahun ini ada lomba baru “estafet keluarga”: satu anak dan dua orang tua. Banyak orang tua mendaftar, suasananya ramai; setelah itu tiap keluarga mendapat foto kenang-kenangan. | Our school's autumn sports day added a “family relay”: one child and two parents per team. Many parents joined in and it was lively; each family got a souvenir photo.
+tr: Sekolah kami tiap musim gugur mengadakan pekan olahraga; tahun ini ada lomba baru “estafet keluarga”: satu anak dan dua orang tua. Banyak orang tua mendaftar, suasananya ramai; setelah itu tiap keluarga mendapat foto kenang-kenangan. Anak-anak bilang ini pekan olahraga paling seru yang pernah mereka ikuti, dan berharap tahun depan bisa berlari lagi bersama orang tua. | Our school's autumn sports day added a “family relay”: one child and two parents per team. Many parents joined in and it was lively; each family got a souvenir photo. The children say it was the best sports day ever and hope to run with their parents again next year.
 
 ## rq e2
-text: 很多人觉得自己没有时间读书。其实，时间就像海绵里的水，只要愿意挤，总是有的。比如，上下班的路上可以听书，午饭以后可以读几页，睡觉以前也可以看半个小时。一年下来，就能读完很多本书。
+text: 很多人觉得自己没有时间读书。其实，时间就像海绵里的水，只要愿意挤，总是有的。比如，上下班的路上可以听书，午饭以后可以读几页，睡觉以前也可以看半个小时。一年下来，就能读完很多本书。关键是要找到自己喜欢的书，这样读起来才会有兴趣，也更容易坚持。你也可以试一试，从每天读十页开始。
 allow: 海绵/挤
 ask: ★作者认为时间像什么？
 opt: 河里的水/海绵里的水/杯子里的水/路上的车
@@ -1410,10 +1410,10 @@ ans: A
 ask: ★这段话主要想说：
 opt: 想读书总能有时间/读书是很难的事/上班的人很累/书的价格太贵
 ans: A
-tr: Banyak orang merasa tak punya waktu membaca. Padahal waktu seperti air dalam spons, asal mau diperas selalu ada: dengarkan buku audio di perjalanan, baca beberapa halaman setelah makan siang, setengah jam sebelum tidur. Setahun bisa banyak buku. | People say they've no time to read, but time is like water in a sponge: squeeze and there's always some. Listen on the commute, read a few pages after lunch and half an hour before bed, and you'll finish many books in a year.
+tr: Banyak orang merasa tak punya waktu membaca. Padahal waktu seperti air dalam spons, asal mau diperas selalu ada: dengarkan buku audio di perjalanan, baca beberapa halaman setelah makan siang, setengah jam sebelum tidur. Setahun bisa banyak buku. Kuncinya menemukan buku yang disukai, supaya membacanya menarik dan lebih mudah konsisten. Kamu juga bisa mencoba, mulai dari sepuluh halaman sehari. | People say they've no time to read, but time is like water in a sponge: squeeze and there's always some. Listen on the commute, read a few pages after lunch and half an hour before bed, and you'll finish many books in a year. The key is finding books you like, so reading stays interesting and easier to keep up. You could try it too, starting with ten pages a day.
 
 ## rq e3
-text: 我的同事老李今年五十岁，最近开始学英语。他说，年轻的时候没有机会学，现在孩子大了，自己有时间了，想圆一个梦。他每天早上提前一个小时到办公室，听英语，背单词。虽然学得慢，但是他很快乐。
+text: 我的同事老李今年五十岁，最近开始学英语。他说，年轻的时候没有机会学，现在孩子大了，自己有时间了，想圆一个梦。他每天早上提前一个小时到办公室，听英语，背单词。虽然学得慢，但是他很快乐。大家都说，年轻人应该向老李学习。老李说，他最大的希望是明年能用英语给大家讲一个小故事。
 allow: 老李/圆一个梦/圆/背/单词
 ask: ★老李为什么现在学英语？
 opt: 年轻时没机会学/工作上需要用/孩子要他学/准备去国外
@@ -1424,10 +1424,10 @@ ans: A
 ask: ★老李学英语学得怎么样？
 opt: 不快但是很开心/学得非常快/不想再学了/说得很流利
 ans: A
-tr: Rekanku Lao Li, 50 tahun, mulai belajar bahasa Inggris karena dulu tak ada kesempatan; kini anak sudah besar dan ia punya waktu. Tiap pagi ia datang sejam lebih awal untuk mendengar dan menghafal kata. Lambat, tapi ia bahagia. | My colleague Old Li, 50, has started learning English — he had no chance when young and now has time. He arrives an hour early each day to listen and learn words. It's slow, but he's happy.
+tr: Rekanku Lao Li, 50 tahun, mulai belajar bahasa Inggris karena dulu tak ada kesempatan; kini anak sudah besar dan ia punya waktu. Tiap pagi ia datang sejam lebih awal untuk mendengar dan menghafal kata. Lambat, tapi ia bahagia. Semua bilang semangat Lao Li patut dicontoh anak muda. Kata Lao Li, harapan terbesarnya tahun depan bisa menceritakan kisah pendek dalam bahasa Inggris kepada semua orang. | My colleague Old Li, 50, has started learning English — he had no chance when young and now has time. He arrives an hour early each day to listen and learn words. It's slow, but he's happy. Everyone says the young could learn from Lao Li's spirit. Lao Li's biggest hope is to tell everyone a short story in English next year.
 
 ## rq e4
-text: 很多年轻人喜欢晚上出去吃夜宵。夜宵虽然好吃，但是吃得太晚对身体不好，因为晚上人的消化能力比较弱，容易影响睡觉。如果晚上真的饿了，最好吃一些简单的东西，比如一杯牛奶或者一个苹果。
+text: 很多年轻人喜欢晚上出去吃夜宵。夜宵虽然好吃，但是吃得太晚对身体不好，因为晚上人的消化能力比较弱，容易影响睡觉。如果晚上真的饿了，最好吃一些简单的东西，比如一杯牛奶或者一个苹果。另外，常吃夜宵的人也更容易长胖。所以，最好的办法是晚饭吃得好一点儿，晚上就不容易饿了。
 allow: 夜宵/消化/弱
 ask: ★为什么吃得太晚对身体不好？
 opt: 不好消化，睡不好/东西不太新鲜/价格太贵了/夜里容易感冒
@@ -1438,10 +1438,10 @@ ans: A
 ask: ★这段话主要谈的是：
 opt: 吃夜宵对身体的影响/怎样做好吃的菜/年轻人的爱好/哪儿的夜宵好吃
 ans: A
-tr: Banyak anak muda suka makan larut malam. Enak, tapi tidak baik: malam hari pencernaan lemah dan tidur terganggu. Kalau lapar, makan yang sederhana seperti segelas susu atau apel. | Many young people love late-night snacks, but eating late is bad for you: digestion is weaker at night and sleep suffers. If you're hungry, have something simple like milk or an apple.
+tr: Banyak anak muda suka makan larut malam. Enak, tapi tidak baik: malam hari pencernaan lemah dan tidur terganggu. Kalau lapar, makan yang sederhana seperti segelas susu atau apel. Selain itu, orang yang sering makan larut malam lebih mudah gemuk. Jadi cara terbaik adalah makan malam yang cukup, supaya malam tidak lapar. | Many young people love late-night snacks, but eating late is bad for you: digestion is weaker at night and sleep suffers. If you're hungry, have something simple like milk or an apple. People who often eat late also put on weight more easily, so the best way is a proper dinner so you don't get hungry.
 
 ## rq e5
-text: 我家楼下新开了一家面包店。开店的是一对年轻夫妻，他们每天早上五点就开始做面包。店里的面包种类很多，价格也不贵，而且每天晚上八点以后打五折。所以每天晚上都有很多人来买。
+text: 我家楼下新开了一家面包店。开店的是一对年轻夫妻，他们每天早上五点就开始做面包。店里的面包种类很多，价格也不贵，而且每天晚上八点以后打五折。所以每天晚上都有很多人来买。很多上班的人说，早上路过这里买一个面包，一天的心情都很好。有时候面包卖完了，晚来的人只好第二天早点儿再来。
 allow: 夫妻/种类/折
 ask: ★面包店是谁开的？
 opt: 一个老人/一对年轻夫妻/一个学生/作者的朋友
@@ -1452,7 +1452,7 @@ ans: B
 ask: ★晚上为什么有很多人来买？
 opt: 八点后便宜一半/晚上有新面包/晚上很晚才关门/买面包送牛奶
 ans: A
-tr: Di bawah rumahku baru buka toko roti milik pasangan muda yang mulai membuat roti jam lima pagi. Rotinya beragam, tidak mahal, dan setelah jam delapan malam diskon separuh, jadi tiap malam ramai. | A new bakery below my flat is run by a young couple who start baking at five. There's lots of choice at fair prices, and everything is half price after 8 p.m., so it's busy every evening.
+tr: Di bawah rumahku baru buka toko roti milik pasangan muda yang mulai membuat roti jam lima pagi. Rotinya beragam, tidak mahal, dan setelah jam delapan malam diskon separuh, jadi tiap malam ramai. Banyak pekerja kantoran bilang, membeli roti di sini saat lewat pagi hari membuat suasana hati senang seharian. Kadang rotinya habis, dan yang datang terlambat harus datang lebih pagi esok harinya. | A new bakery below my flat is run by a young couple who start baking at five. There's lots of choice at fair prices, and everything is half price after 8 p.m., so it's busy every evening. Many commuters say buying a loaf here in the morning puts them in a good mood all day. Sometimes the bread sells out and latecomers have to come earlier the next day.
 
 ## cz e1
 text: 我的第一份工作是在一家小公司当翻译。（1），我常常因为翻译错了被经理批评。我很难过，（2）。后来，一个老同事告诉我：“（3）。”从那以后，我每天下班以后都花两个小时学习，（4）。
