@@ -185,6 +185,17 @@ class PPart {
 /// the BCT papers sit in the bank as levels 101 (BCT A) and 102 (BCT B), like their saved results
 bool paperBct(int L) => L >= 101;
 
+/// How many times a recording of the paper may be played. The full paper keeps the official rule (the HSK papers
+/// say 每题听两次 at HSK 1–3 and 每题听一次 at HSK 4–6; BCT（A） twice, BCT（B） once). The short paper is practice and
+/// more forgiving, since the phone's voice is harder than a studio recording (Josh, Dec 2026): HSK 1–3 as often as
+/// the section's time allows ([paperPlaysFree]), HSK 4 three times, HSK 5 twice, HSK 6 once.
+int paperPlaysOfficial(int L) => L == 101 ? 2 : (L == 102 ? 1 : (L <= 3 ? 2 : 1));
+const paperPlaysFree = 99;
+int paperPlays(int L, {bool short = false}) {
+  if (!short || paperBct(L)) return paperPlaysOfficial(L);
+  return L <= 3 ? paperPlaysFree : (L == 4 ? 3 : (L == 5 ? 2 : 1));
+}
+
 /// minutes per section (listen, read, write): LM.mockPaper's, except the HSK 5–6 writing, which is two essays on the
 /// new paper (40 and 45 minutes; the engine's own mock keeps its six sentences in 30), and the BCT papers (sample
 /// papers BCTA0001 / BCTB0001: A listening about 20, reading 30, writing 10; B about 35, 60, 40)

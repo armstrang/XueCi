@@ -251,6 +251,12 @@ const Map<String, String> _polyTts = {
 const _hanDigitsMap = '零一二三四五六七八九';
 final _serialCodeRe = RegExp(r'\b([A-Za-z]{1,4})-(\d{2,6})\b');
 final _yearRe = RegExp(r'(?<!\d)(\d{4})年');
+// flight and train numbers (CA4108, G105), phone numbers (7+ digits), room numbers (房间是805, 十二楼1205): said
+// digit by digit, 1 as 幺, as a Chinese speaker reads them
+final _flightRe = RegExp(r'(?<![A-Za-z0-9])([A-Z]{1,3})(\d{2,5})(?![\d])');
+final _phoneRe = RegExp(r'(?<!\d)\d{7,}(?!\d)');
+final _roomRe = RegExp(r'(?<=(?:房间|房号|房|楼|室)[是在：:]?)(\d{3,4})(?![\d年月日元块点分号个])');
+String _codeDigits(String d) => d.split('').map((c) => c == '1' ? '幺' : _hanDigitsMap[int.parse(c)]).join();
 final _straySpaceRe = RegExp(r'([\u4e00-\u9fff])\s+([A-Za-z0-9])');
 final _straySpaceAfterRe = RegExp(r'([A-Za-z0-9])\s+([\u4e00-\u9fff])');
 final _dialogueSplitRe = RegExp(r'["”]\s*["“]');
@@ -260,6 +266,7 @@ final _sentenceBreakRe = RegExp(r'(?<=[。！？!?])\s*');
 /// - Disambiguates isolated polyphonic single characters when [pinyin] is provided.
 /// - Reads serial codes like XC-2048 digit-by-digit ("X C，二零四八") instead of "减两千零四十八".
 /// - Reads 4-digit years like 2018年 digit-by-digit ("二零一八年").
+/// - Reads flight/train codes (CA4108), phone numbers and room numbers (房间是805) digit by digit, 1 as 幺.
 /// - Strips stray ASCII spaces around single letters/numbers next to Hanzi.
 String ttsNormalize(String text, {String? pinyin}) {
   final trimmed = text.trim();
@@ -276,12 +283,16 @@ String ttsNormalize(String text, {String? pinyin}) {
     final digits = m.group(2)!.split('').map((c) => _hanDigitsMap[int.parse(c)]).join();
     return '$letters，$digits';
   });
+  out = out.replaceAllMapped(_flightRe, (m) => '${m.group(1)!.split('').join(' ')}${_codeDigits(m.group(2)!)}');
+  out = out.replaceAllMapped(_phoneRe, (m) => _codeDigits(m.group(0)!));
+  out = out.replaceAllMapped(_roomRe, (m) => _codeDigits(m.group(1)!));
   out = out.replaceAllMapped(_yearRe, (m) {
     final digits = m.group(1)!.split('').map((c) => _hanDigitsMap[int.parse(c)]).join();
     return '$digits年';
   });
-  out = out.replaceAll(_straySpaceRe, r'$1$2');
-  out = out.replaceAll(_straySpaceAfterRe, r'$1$2');
+  // (replaceAll would write "$1$2" literally: Dart's replacement strings have no group references)
+  out = out.replaceAllMapped(_straySpaceRe, (m) => '${m[1]}${m[2]}');
+  out = out.replaceAllMapped(_straySpaceAfterRe, (m) => '${m[1]}${m[2]}');
   return out;
 }
 

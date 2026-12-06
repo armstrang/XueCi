@@ -162,6 +162,10 @@ class Native {
         if (pitch != 1.0) 'pitch': pitch,
         if (id != null && id.isNotEmpty) 'id': id,
       });
+  /// a whole recording in one native queue (no line can cut off another): each line {t text, p pitch, v voice or
+  /// absent, g silence after in ms, r row}; its events come back through [ttsEv] with `sid` = [id]
+  Future<void> speakScript(List<Map<String, Object?>> lines, {double rate = 0.9, required String id}) =>
+      _call('speakScript', {'lines': lines, 'rate': rate, 'id': id});
   Future<void> ttsPrefetch(List<String> texts, {double rate = 0.9}) =>
       _call('ttsPrefetch', {'texts': texts, 'rate': rate});
   Future<void> playSfx(String kind) => _call('playSfx', kind);

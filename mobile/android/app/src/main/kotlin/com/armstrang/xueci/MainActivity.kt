@@ -209,7 +209,7 @@ class MainActivity : FlutterActivity() {
                     val pitch = (call.argument<Number>("pitch")?.toFloat() ?: 1.0f)
                     listener.unmuteNow()
                     talkRecording.pause()
-                    speech.speak(text, rate, pitch)
+                    speech.speak(text, rate, pitch, call.argument<String>("id"))
                     result.success(null)
                 }
                 "speakSegments" -> {
@@ -220,7 +220,27 @@ class MainActivity : FlutterActivity() {
                     val pitch = (call.argument<Number>("pitch")?.toFloat() ?: 1.0f)
                     listener.unmuteNow()
                     talkRecording.pause()
-                    speech.speakSegments(segments, rate, pauseMs, pitch)
+                    speech.speakSegments(segments, rate, pauseMs, pitch, call.argument<String>("id"))
+                    result.success(null)
+                }
+                "speakScript" -> {
+                    // a whole recording in one queue: [{t: text, p: pitch, v: voice?, g: silence after (ms), r: row}]
+                    val raw = call.argument<List<*>>("lines") ?: emptyList<Any>()
+                    val lines = raw.mapNotNull { e ->
+                        val m = e as? Map<*, *> ?: return@mapNotNull null
+                        val text = m["t"] as? String ?: return@mapNotNull null
+                        SpeechEngine.ScriptLine(
+                            text,
+                            (m["p"] as? Number)?.toFloat() ?: 1.0f,
+                            (m["v"] as? String)?.takeIf { it.isNotBlank() },
+                            ((m["g"] as? Number)?.toLong() ?: 0L).coerceIn(0L, 4000L),
+                            (m["r"] as? Number)?.toInt() ?: -1,
+                        )
+                    }
+                    val rate = (call.argument<Number>("rate")?.toFloat() ?: 0.9f)
+                    listener.unmuteNow()
+                    talkRecording.pause()
+                    speech.speakScript(lines, rate, call.argument<String>("id"))
                     result.success(null)
                 }
                 "ttsPrefetch" -> result.success(null)

@@ -369,8 +369,17 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   `paperShape` (what the Tests screen shows), `buildPaper` (recently used pages last, `note['mku']`; pages kept whole,
   other orders tried until a part adds up; short = a third of each part, a page cut to what is left), `paperRight`
   (essays and sentences: a guide — words used and long enough), `paperScore` → `mockSaveRaw`. `ui/paper.dart`
-  `PaperScreen` (intro → section intro → pages → result with every question, script and translation; two voices
-  by pitch, recordings twice at HSK 1–2, once from HSK 3). **Computer-test layout** (Dec 2026, Josh's video of an HSK
+  `PaperScreen` (intro → section intro → pages → result with every question, script and translation; replays
+  `paperPlays(L, short:)`: full = the official rule (每题听两次 HSK 1–3, 每题听一次 HSK 4–6; BCT（A） 2, （B） 1),
+  short = practice (Josh, Dec 2026: HSK 1–3 free while the section has time, HSK 4 3×, HSK 5 2×, HSK 6 1×)).
+  **Recordings play as ONE native queue** (`App.sayScript` → `speakScript` → `SpeechEngine.scriptNow`: the first
+  line flushes, the rest and the silences are queued, 600 ms between turns, 2.6 s between questions; per line
+  voice + pitch, taken when queued; 男 = `App.otherVoice` (a second offline voice of the same accent) at .96, else
+  the same voice at .9; 女 1.0/1.05). Never chain lines from Dart on done events again: every TTS event carries
+  `sid` (the caller's id) and `_onTtsEv` ends only its own utterance; a late done/stop of an earlier line used to end
+  the next one, whose QUEUE_FLUSH then cut the line still speaking (alpha-68: "amburadul"). HSKK prompts use it too.
+  `ttsNormalize` reads CA4108/G105, phone numbers and room numbers (房间是805, 楼1205) digit by digit, 1 = 幺.
+  **Computer-test layout** (Dec 2026, Josh's video of an HSK
   CBT mock, in XueCi style): a top bar with the answer sheet (`_TopBtn(I.grid)` → `_openSheet`: number cells ≥52 dp
   stretched to fill the row (5–12 columns), answered = tint + a small bar (not colour alone) / ★ flagged / current page,
   each read to TalkBack with its state (`ppCellDone/Flag/Here`), tap jumps via `_jump`), a ★ flag for the active question (`PaperRun.flags`,

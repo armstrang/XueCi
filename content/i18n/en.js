@@ -681,6 +681,8 @@ I18N.en = {
   hzHelp: 'Use your phone’s Chinese keyboard. Type the character for the pinyin in brackets.',
   ppNoBack: 'Once you move on to the next section, you can’t come back.',
   ppPlays: n => (n === 1 ? 'Each recording plays once.' : `Each recording plays ${n} times.`),
+  ppPlaysFree: 'You can replay a recording as long as the section has time left.',
+  ppPlaysEasy: n => `This is practice, so it is more forgiving. In the real exam a recording plays ${n === 1 ? 'once' : n + ' times'}.`,
   ppPlay: 'Play the recording',
   ppPlaying: 'Playing…',
   ppPlayed: 'Recording played',

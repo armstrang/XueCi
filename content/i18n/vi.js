@@ -669,6 +669,8 @@ I18N.vi = {
   hzHelp: 'Dùng bàn phím tiếng Trung trên điện thoại. Gõ chữ Hán khớp với pinyin trong ngoặc.',
   ppNoBack: 'Khi đã sang phần tiếp theo, bạn không thể quay lại.',
   ppPlays: n => (n === 1 ? 'Mỗi đoạn ghi âm phát một lần.' : `Mỗi đoạn ghi âm phát ${n} lần.`),
+  ppPlaysFree: 'Bạn có thể nghe lại khi phần này vẫn còn thời gian.',
+  ppPlaysEasy: n => `Đây là luyện tập nên dễ hơn. Trong kỳ thi thật, mỗi đoạn ghi âm phát ${n === 1 ? 'một lần' : n + ' lần'}.`,
   ppPlay: 'Phát ghi âm',
   ppPlaying: 'Đang phát…',
   ppPlayed: 'Đã phát ghi âm',

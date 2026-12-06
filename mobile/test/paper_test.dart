@@ -5,9 +5,11 @@ import 'dart:io';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xueci/app/app.dart';
+import 'package:xueci/app/native.dart';
 import 'package:xueci/app/paper.dart';
 import 'package:xueci/engine/learn.dart';
 import 'package:xueci/ui/glass.dart';
+import 'package:xueci/ui/paper.dart' show paperSeed;
 import 'package:xueci/ui/qi.dart' show qiOn;
 import 'package:xueci/ui/shell.dart';
 import 'package:xueci/ui/splash.dart' show splashOn;
@@ -21,7 +23,34 @@ void main() {
     noBlur = true;
     qiOn = false;
     splashOn = false;
+    paperSeed = 7;
     await loadFonts();
+  });
+
+  test('replays: the full paper keeps the official rule, the short one is more forgiving', () {
+    // HSK papers: 每题听两次 at HSK 1–3, 每题听一次 at HSK 4–6; BCT（A） twice, BCT（B） once
+    expect([for (final l in [1, 2, 3, 4, 5, 6, 101, 102]) paperPlays(l)], [2, 2, 2, 1, 1, 1, 2, 1]);
+    expect([for (final l in [1, 2, 3, 4, 5, 6, 101, 102]) paperPlays(l, short: true)], [
+      paperPlaysFree, paperPlaysFree, paperPlaysFree, 3, 2, 1, 2, 1, //
+    ]);
+  });
+
+  testWidgets('a recording: a late event of another one does not end it', (t) async {
+    await t.runAsync(() => bootApp({'hsk16_theme': '"light"', 'xc_onb': '1'}));
+    Native.I.ttsTest = 'ready';
+    app.ttsTest = true;
+    // off the phone a recording ends at once
+    await t.runAsync(() => app.sayScript([const TtsLine('你好。', gapMs: 600)], id: 'a'));
+    expect(app.activeTts.value, isNull);
+    // the highlight ends only with an event of its own utterance (a late "done" of an earlier one cut lines off)
+    app.activeTts.value = 'b';
+    Native.I.ttsEv!({'t': 'done', 'sid': 'old'});
+    Native.I.ttsEv!({'t': 'stop', 'sid': 'old'});
+    expect(app.activeTts.value, 'b');
+    Native.I.ttsEv!({'t': 'done', 'sid': 'b'});
+    expect(app.activeTts.value, isNull);
+    app.ttsTest = false;
+    Native.I.ttsTest = 'missing';
   });
 
   test('the bank: every page whole, answers among the options, pictures there', () {

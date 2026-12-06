@@ -442,8 +442,11 @@ class App extends ChangeNotifier {
 
   void _onTtsEv(Map ev) {
     final kind = '${ev['t'] ?? ''}';
+    final sid = ev['sid'] is String ? ev['sid'] as String : null;
+    if (sid != null) _scripts[sid]?.call(kind, ev);
     if (kind == 'done' || kind == 'error' || (kind == 'stop' && ev['interrupted'] != true)) {
-      if (activeTts.value != null) activeTts.value = null;
+      // only the utterance that is playing ends its highlight: a late event of an earlier one must not
+      if (activeTts.value != null && (sid == null || sid == activeTts.value)) activeTts.value = null;
     } else if (kind == 'muted') {
       final now = DateTime.now().millisecondsSinceEpoch;
       if (now - _lastMutedToast > 10000) {
@@ -696,7 +699,77 @@ class App extends ChangeNotifier {
 
   void stopSpeaking() {
     activeTts.value = null;
+    for (final f in _scripts.values.toList()) {
+      f('stop', const {});
+    }
     Native.I.stopSpeaking();
+  }
+
+  /// the recordings playing now (by id): their event handlers
+  final _scripts = <String, void Function(String kind, Map ev)>{};
+
+  /// Plays a recording (the simulations' listening, HSKK prompts) as ONE native queue, so no line can cut off
+  /// another and the engine keeps the time; completes once its last line has been said, or it was stopped or
+  /// replaced. [onRow] hears the row of each line as it starts. Off Android it completes at once.
+  Future<void> sayScript(List<TtsLine> lines, {required String id, void Function(int row)? onRow, double? rate}) {
+    if (!canSpeak() || lines.isEmpty) return Future.value();
+    final r = (rate ?? ttsRate).clamp(0.55, 1.35).toDouble();
+    final out = <Map<String, Object?>>[];
+    var chars = 0, gaps = 0;
+    for (final l in lines) {
+      final segs = ttsSegments(l.text);
+      for (var j = 0; j < segs.length; j++) {
+        final g = j == segs.length - 1 ? l.gapMs : 320;
+        out.add({'t': segs[j], 'p': l.pitch, if (l.voice != null) 'v': l.voice, 'g': g, 'r': l.row});
+        chars += segs[j].runes.length;
+        gaps += g;
+      }
+    }
+    if (out.isEmpty) return Future.value();
+    _scripts.remove(id)?.call('stop', const {});
+    final done = Completer<void>();
+    Timer? guard;
+    late final void Function(String, Map) handler;
+    void end() {
+      if (done.isCompleted) return;
+      guard?.cancel();
+      if (identical(_scripts[id], handler)) _scripts.remove(id);
+      if (activeTts.value == id && !_scripts.containsKey(id)) activeTts.value = null;
+      done.complete();
+    }
+
+    handler = (kind, ev) {
+      if (kind == 'start') {
+        final row = ev['row'];
+        if (row is num) onRow?.call(row.toInt());
+      } else if (kind == 'done' || kind == 'error' || kind == 'stop') {
+        end();
+      }
+    };
+    _scripts[id] = handler;
+    activeTts.value = id;
+    if (Native.off) {
+      scheduleMicrotask(end);
+      return done.future;
+    }
+    // only for an event that never came: about two characters a second at this speed, the silences, and some slack
+    guard = Timer(Duration(milliseconds: (chars / (2.0 * r) * 1000).round() + gaps + 12000), end);
+    unawaited(Native.I.speakScript(out, rate: r, id: id));
+    return done.future;
+  }
+
+  /// a second Mandarin voice on the phone (offline, same accent, not the one in use) for a recording's other
+  /// speaker; null when the phone has only one, and the speakers then differ by pitch alone
+  String? get otherVoice {
+    final now = ttsVoices.where((v) => v.active).firstOrNull;
+    if (now == null) return null;
+    final male = RegExp(r'(?<!fe)male|smtm|[-_]m\d', caseSensitive: false);
+    final c = ttsVoices.where((v) => !v.active && !v.builtin && v.offline && v.locale == now.locale).toList()
+      ..sort((a, b) {
+        final ma = male.hasMatch(a.name) ? 1 : 0, mb = male.hasMatch(b.name) ? 1 : 0;
+        return ma != mb ? mb - ma : b.quality.compareTo(a.quality);
+      });
+    return c.isEmpty ? null : c.first.name;
   }
 
   /// Hints upcoming Mandarin card/quiz items to the native speech bridge (currently a no-op for system TTS).
@@ -1378,4 +1451,14 @@ class App extends ChangeNotifier {
     uiVer.value = tick;
     super.notifyListeners();
   }
+}
+
+/// one line of a recording for [App.sayScript]: what is said, the speaker's pitch and voice (null = the voice in
+/// use), the silence after it (ms) and the row (question) it belongs to
+class TtsLine {
+  final String text;
+  final double pitch;
+  final String? voice;
+  final int gapMs, row;
+  const TtsLine(this.text, {this.pitch = 1.0, this.voice, this.gapMs = 0, this.row = -1});
 }

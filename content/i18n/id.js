@@ -684,6 +684,8 @@ I18N.id = {
   hzHelp: 'Pakai keyboard Mandarin di HP-mu. Tulis hanzi yang cocok dengan pinyin di kurung.',
   ppNoBack: 'Setelah pindah ke bagian berikutnya, kamu tidak bisa kembali.',
   ppPlays: n => (n === 1 ? 'Tiap rekaman diputar sekali.' : `Tiap rekaman diputar ${n} kali.`),
+  ppPlaysFree: 'Rekaman boleh diputar ulang selama waktu bagian ini masih ada.',
+  ppPlaysEasy: n => `Ini latihan, jadi lebih longgar. Di ujian asli rekaman diputar ${n === 1 ? 'sekali' : n + ' kali'}.`,
   ppPlay: 'Putar rekaman',
   ppPlaying: 'Rekaman diputar…',
   ppPlayed: 'Rekaman sudah diputar',

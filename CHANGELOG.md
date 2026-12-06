@@ -12,6 +12,9 @@ Regular changes to main produce alpha test builds. An explicitly authorized fina
 - On a tablet held sideways, reading passages sit beside their questions. The answer sheet fills the screen, and large text no longer squeezes the buttons.
 - The BCT mock exams now follow the official BCT (A) and BCT (B) papers: picture true/false, forms, emails, text messages, shop pages, timetables, charts, matching four texts, a chart report and a reply to a complaint letter. Three papers for each, scored per part out of 300, with no pass mark, as on the real test.
 - HSKK: Dasar gains the photo part, and Menengah and Lanjutan the story told from three pictures.
+- Listening in the simulations plays cleanly: a page's recording is played as one piece, so lines no longer cut each other off, and the man and the woman speak with two different voices when the phone has them.
+- Flight, train, room and phone numbers are read digit by digit, as a Chinese speaker says them.
+- Replays follow the real exam in a full simulation (HSK 1–3 twice, HSK 4–6 once). A short simulation is more forgiving: replay freely at HSK 1–3, three times at HSK 4, twice at HSK 5.
 
 ## v1.15
 
