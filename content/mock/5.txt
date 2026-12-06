@@ -138,7 +138,7 @@ ans: A
 tr: Wawancara dengan Profesor Zhang tentang bukunya mengenai kehidupan pensiun lansia di kota: masyarakat kurang memperhatikan kebutuhan batin lansia; mereka bisa belajar hal baru, ikut kegiatan komunitas, bahkan tetap bekerja; ia menyarankan anak muda lebih banyak menemani orang tua. | An interview with Professor Zhang about his book on how older city dwellers spend retirement: society neglects their emotional needs; they can learn new things, join community activities or keep working; he urges young people to spend more time with their parents.
 
 ## mq a2
-say: 有一个年轻人去见一位有名的画家，问他：“为什么我画一幅画只要一天，可是卖出去要等一年？”画家笑着说：“你试试反过来，用一年的时间去画一幅画，那么也许一天就能卖出去。”年轻人听了，觉得很有道理。回去以后，他不再追求速度，而是认真观察生活，仔细修改每一幅作品。几年以后，他也成为了一位受欢迎的画家。
+say: 有一个年轻人去见一位有名的画家，问他：“为什么我画一幅画只要一天，可是卖出去要等一年？”画家笑着说：“你试试反过来，用一年的时间去画一幅画，那么也许一天就能卖出去。”年轻人听了，觉得很有道理。回去以后，他不再追求速度，而是认真观察生活，仔细修改每一幅作品。几年以后，他也成为了一位受欢迎的画家。后来，他也常常对来找他的年轻人说：“好作品需要时间，不能着急。”
 ask: 年轻人遇到了什么问题？
 opt: 画很难卖出去/画画速度太慢/没有人教他/没有钱买纸
 ans: A
@@ -151,10 +151,10 @@ ans: A
 ask: 这个故事主要想说明什么？
 opt: 认真才能做好/做事速度最重要/画家都很有钱/年轻人别画画
 ans: A
-tr: Seorang pemuda bertanya kepada pelukis terkenal kenapa lukisan yang ia buat sehari baru laku setahun. Pelukis menyarankan sebaliknya: lukis setahun, mungkin laku sehari. Pemuda itu lalu berhenti mengejar kecepatan, mengamati hidup dengan saksama dan memperbaiki tiap karya; beberapa tahun kemudian ia menjadi pelukis yang disukai. | A young man asked a famous painter why a picture he painted in a day took a year to sell. Try the reverse, said the painter: spend a year on one and it may sell in a day. The young man stopped chasing speed, observed closely and revised every work; years later he too was a popular painter.
+tr: Seorang pemuda bertanya kepada pelukis terkenal kenapa lukisan yang ia buat sehari baru laku setahun. Pelukis menyarankan sebaliknya: lukis setahun, mungkin laku sehari. Pemuda itu lalu berhenti mengejar kecepatan, mengamati hidup dengan saksama dan memperbaiki tiap karya; beberapa tahun kemudian ia menjadi pelukis yang disukai. Belakangan dia juga sering berkata kepada anak muda yang datang kepadanya: "Karya bagus butuh waktu, tidak bisa terburu-buru." | A young man asked a famous painter why a picture he painted in a day took a year to sell. Try the reverse, said the painter: spend a year on one and it may sell in a day. The young man stopped chasing speed, observed closely and revised every work; years later he too was a popular painter. Later he too would tell young people who came to him: "Good work takes time; it can't be rushed."
 
 ## mq a3
-say: 男：您好，我上周在你们网站上买的洗衣机，今天送到了，可是打开以后发现外面有一块明显的划痕。/女：非常抱歉给您带来不便。请问您能拍几张照片发给我们吗？/男：可以。那你们能给我换一台新的吗？/女：当然可以。我们确认以后，明天就安排师傅上门换货，旧的直接带走，不用您另外付费。
+say: 男：您好，我上周在你们网站上买的洗衣机，今天送到了，可是打开以后发现外面有一块明显的划痕。/女：非常抱歉给您带来不便。请问您能拍几张照片发给我们吗？/男：可以。那你们能给我换一台新的吗？/女：当然可以。我们确认以后，明天就安排师傅上门换货，旧的直接带走，不用您另外付费。/男：太好了，那我需要准备什么吗？/女：不用，您只要在家等着就行，师傅到之前会先给您打电话。
 allow: 划痕
 ask: 男的为什么打电话？
 opt: 洗衣机被划了/洗衣机没送到/洗衣机不能用/想把钱要回来
@@ -168,10 +168,10 @@ ans: A
 ask: 关于换货，可以知道什么？
 opt: 明天有人来换/需要另外付钱/他自己送回去/要等一个星期
 ans: A
-tr: Seorang pembeli menelepon: mesin cuci yang dibelinya daring datang dengan goresan jelas. Petugas meminta foto, lalu setelah dikonfirmasi besok teknisi datang menukar dengan yang baru dan membawa yang lama, tanpa biaya tambahan. | A customer rings: the washing machine he bought online arrived with an obvious scratch. The agent asks for photos; once confirmed, a technician will come tomorrow, swap it for a new one and take the old one away, at no extra cost.
+tr: Seorang pembeli menelepon: mesin cuci yang dibelinya daring datang dengan goresan jelas. Petugas meminta foto, lalu setelah dikonfirmasi besok teknisi datang menukar dengan yang baru dan membawa yang lama, tanpa biaya tambahan. — Bagus. Saya perlu menyiapkan apa? — Tidak perlu, cukup tunggu di rumah; teknisi akan menelepon dulu sebelum datang. | A customer rings: the washing machine he bought online arrived with an obvious scratch. The agent asks for photos; once confirmed, a technician will come tomorrow, swap it for a new one and take the old one away, at no extra cost. — Great, do I need to prepare anything? — No, just be at home; the technician will call before coming.
 
 ## mq a4
-say: 现在很多人喜欢在睡觉以前看手机，觉得这样可以放松。但是研究发现，手机屏幕发出的光会让大脑以为还是白天，从而影响睡眠质量。专家建议，睡前一个小时最好放下手机，可以看看纸质书、听听轻音乐或者泡个热水澡。如果实在需要用手机，也应该把屏幕调暗一些。另外，卧室里最好不要放电视和电脑，让卧室只用来休息。
+say: 现在很多人喜欢在睡觉以前看手机，觉得这样可以放松。但是研究发现，手机屏幕发出的光会让大脑以为还是白天，从而影响睡眠质量。专家建议，睡前一个小时最好放下手机，可以看看纸质书、听听轻音乐或者泡个热水澡。如果实在需要用手机，也应该把屏幕调暗一些。另外，卧室里最好不要放电视和电脑，让卧室只用来休息。如果按照这些方法做了两个星期还是睡不好，最好去医院看看医生。
 allow: 屏幕/纸质/泡/卧室
 ask: 根据研究，睡前看手机会怎么样？
 opt: 睡得没那么好/让人更加放松/可以保护眼睛/让人更快睡着
@@ -185,7 +185,7 @@ ans: C
 ask: 关于卧室，说话人的看法是什么？
 opt: 只在里面休息/应该放台电视/要装很亮的灯/可以在里面工作
 ans: A
-tr: Banyak orang suka melihat ponsel sebelum tidur. Riset menemukan cahaya layar membuat otak mengira masih siang sehingga kualitas tidur turun. Ahli menyarankan meletakkan ponsel sejam sebelum tidur, menggantinya dengan buku kertas, musik lembut atau mandi air hangat; kalau terpaksa, redupkan layar. Kamar tidur sebaiknya tanpa TV dan komputer, hanya untuk istirahat. | Many people look at their phones before bed. Research shows screen light makes the brain think it's still day, harming sleep. Experts advise putting the phone down an hour before bed in favour of a paper book, soft music or a hot bath; dim the screen if you must use it. Keep TVs and computers out of the bedroom.
+tr: Banyak orang suka melihat ponsel sebelum tidur. Riset menemukan cahaya layar membuat otak mengira masih siang sehingga kualitas tidur turun. Ahli menyarankan meletakkan ponsel sejam sebelum tidur, menggantinya dengan buku kertas, musik lembut atau mandi air hangat; kalau terpaksa, redupkan layar. Kamar tidur sebaiknya tanpa TV dan komputer, hanya untuk istirahat. Kalau setelah dua minggu mengikuti cara-cara ini masih tidak bisa tidur nyenyak, sebaiknya periksa ke dokter. | Many people look at their phones before bed. Research shows screen light makes the brain think it's still day, harming sleep. Experts advise putting the phone down an hour before bed in favour of a paper book, soft music or a hot bath; dim the screen if you must use it. Keep TVs and computers out of the bedroom. If you still sleep badly after two weeks of this, it's best to see a doctor.
 
 ## cz a1
 text: 很多人认为，失败是一件坏事。其实，失败（1）是坏事。每一次失败都能让我们发现自己的（2），找到改进的方法。爱迪生在发明电灯的过程中，试验了上千种材料，失败了无数次。有人问他是否感到灰心，他回答说：“我没有失败，我只是找到了上千种（3）的方法。”正是这种积极的（4），让他最终取得了成功。所以，当我们遇到失败时，不要轻易（5），而要认真总结经验。
@@ -482,7 +482,7 @@ ans: A
 tr: Oleh-oleh perjalanan sering berakhir di pojok tanpa pernah dilihat lagi. Kenang-kenangan terbaik tak harus dibeli: ada yang mengirim kartu pos ke diri sendiri dari tiap tempat, mengumpulkan tiket dan menempelnya di buku, atau menulis buku harian perjalanan. Hal sederhana ini bertahun-tahun kemudian sering lebih bermakna daripada hadiah mahal. | Souvenirs often end up in a corner, never looked at again. The best keepsakes needn't be bought: send yourself a postcard from each place, collect tickets in a notebook, or keep a travel diary. Years later such ordinary things often mean more than expensive gifts.
 
 ## mq b3
-say: 女：你好，我是新来的实习生小陈，经理让我来找您。/男：你好，欢迎欢迎！我是你的指导老师，以后工作上有什么问题都可以问我。/女：谢谢！请问我这个星期主要做什么？/男：这个星期你先熟悉一下公司的情况，看看我们以前的项目资料。下个星期开始，你就跟着我们一起去见客户。/女：好的。我们每天几点上班？/男：上午九点到下午六点，中午休息一个小时。对了，每周一早上有例会，别迟到。
+say: 女：你好，我是新来的实习生小陈，经理让我来找您。/男：你好，欢迎欢迎！我是你的指导老师，以后工作上有什么问题都可以问我。/女：谢谢！请问我这个星期主要做什么？/男：这个星期你先熟悉一下公司的情况，看看我们以前的项目资料。下个星期开始，你就跟着我们一起去见客户。/女：好的。我们每天几点上班？/男：上午九点到下午六点，中午休息一个小时。对了，每周一早上有例会，别迟到。/女：明白了。请问公司有食堂吗？/男：有，在三楼，饭菜不贵，味道也不错。
 allow: 实习生/小陈/指导/例会
 ask: 女的是谁？
 opt: 新的实习生/公司的经理/男的的客户/男的的老师
@@ -496,10 +496,10 @@ ans: B
 ask: 男的提醒女的什么？
 opt: 周一开会别迟到/不要经常加班/有问题多问问/穿正式的衣服
 ans: A
-tr: Xiao Chen, pegawai magang baru, menemui pembimbingnya. Minggu ini ia mengenal perusahaan dan membaca dokumen proyek; minggu depan ikut menemui klien. Jam kerja sembilan sampai enam, istirahat siang sejam; tiap Senin pagi ada rapat rutin, jangan telat. | Xiao Chen, a new intern, meets her mentor. This week she'll get to know the company and read past project files; from next week she'll visit clients with the team. Hours are 9 to 6 with an hour for lunch, and there's a meeting every Monday morning — don't be late.
+tr: Xiao Chen, pegawai magang baru, menemui pembimbingnya. Minggu ini ia mengenal perusahaan dan membaca dokumen proyek; minggu depan ikut menemui klien. Jam kerja sembilan sampai enam, istirahat siang sejam; tiap Senin pagi ada rapat rutin, jangan telat. — Mengerti. Apakah kantor punya kantin? — Ada, di lantai tiga, murah dan rasanya enak. | Xiao Chen, a new intern, meets her mentor. This week she'll get to know the company and read past project files; from next week she'll visit clients with the team. Hours are 9 to 6 with an hour for lunch, and there's a meeting every Monday morning — don't be late. — Got it. Is there a canteen? — Yes, on the third floor; cheap and quite good.
 
 ## mq b4
-say: 研究发现，一个人每天说话的数量和他的心情有很大关系。心情好的时候，人们愿意和别人交流，说的话自然就多；心情不好的时候，人们更喜欢一个人待着，说的话就少。有意思的是，这种关系反过来也成立：如果一个人主动和别人多聊天儿，他的心情也会慢慢变好。所以，当你感到不开心的时候，不妨给朋友打个电话，或者和家人聊聊天儿。
+say: 研究发现，一个人每天说话的数量和他的心情有很大关系。心情好的时候，人们愿意和别人交流，说的话自然就多；心情不好的时候，人们更喜欢一个人待着，说的话就少。有意思的是，这种关系反过来也成立：如果一个人主动和别人多聊天儿，他的心情也会慢慢变好。所以，当你感到不开心的时候，不妨给朋友打个电话，或者和家人聊聊天儿。当然，如果长时间心情不好，就要及时去找专业的人帮忙。
 allow: 待着/不妨/成立
 ask: 心情好的时候，人们会怎么样？
 opt: 话会变多/话会变少/喜欢一个人/不想见到人
@@ -513,7 +513,7 @@ ans: A
 ask: 这段话主要谈的是什么？
 opt: 话和心情的关系/怎样交到朋友/怎样打好电话/家人有多么重要
 ans: A
-tr: Riset menunjukkan banyaknya bicara seseorang tiap hari berkaitan dengan suasana hatinya: saat senang orang lebih banyak bicara, saat sedih lebih suka menyendiri. Menariknya, berlaku sebaliknya juga: kalau aktif mengobrol, suasana hati pelan-pelan membaik. Jadi saat tak bahagia, cobalah menelepon teman atau mengobrol dengan keluarga. | Research finds how much we talk each day relates to mood: happy people talk more, unhappy people withdraw. And it works the other way too: chatting more lifts your mood. So when you're down, call a friend or talk with your family.
+tr: Riset menunjukkan banyaknya bicara seseorang tiap hari berkaitan dengan suasana hatinya: saat senang orang lebih banyak bicara, saat sedih lebih suka menyendiri. Menariknya, berlaku sebaliknya juga: kalau aktif mengobrol, suasana hati pelan-pelan membaik. Jadi saat tak bahagia, cobalah menelepon teman atau mengobrol dengan keluarga. Tentu saja, kalau lama merasa murung, segera cari bantuan tenaga profesional. | Research finds how much we talk each day relates to mood: happy people talk more, unhappy people withdraw. And it works the other way too: chatting more lifts your mood. So when you're down, call a friend or talk with your family. Of course, if a low mood lasts a long time, get professional help in time.
 
 ## cz b1
 text: 在我们的生活中，有很多（1）的小事，比如每天按时吃早饭、睡前刷牙、出门前检查一下门窗。这些事情看起来很简单，但是长期（2）下来，就会成为好习惯。好习惯一旦（3），就会让我们的生活变得更有规律、更加健康。相反，如果总是觉得“这点儿小事不重要”，那么坏习惯也会慢慢形成，以后要改就（4）了。所以，我们应该从小事做起，（5）每一个好习惯。
@@ -788,7 +788,7 @@ allow: 郊区/桃花/避开
 tr: Akhir pekan ke pinggir kota, katanya bunga persik mekar. — Ide bagus, berangkat pagi untuk menghindari macet. | Let's go out of town this weekend; the peach blossom's out. — Good idea; let's leave early to beat the traffic.
 
 ## mq c1
-say: 女：今天我们请来了一位年轻的面包师傅，小王。小王，你为什么选择做面包？/男：我小时候家里开了一家小面包店，我每天放学都在店里帮忙，慢慢就爱上了这个工作。/女：做面包最难的是什么？/男：是坚持。每天凌晨四点就要起床，一年到头几乎没有休息的时候。/女：你有什么梦想吗？/男：我希望以后能开一家自己的店，让更多人吃到健康、好吃的面包。
+say: 女：今天我们请来了一位年轻的面包师傅，小王。小王，你为什么选择做面包？/男：我小时候家里开了一家小面包店，我每天放学都在店里帮忙，慢慢就爱上了这个工作。/女：做面包最难的是什么？/男：是坚持。每天凌晨四点就要起床，一年到头几乎没有休息的时候。/女：你有什么梦想吗？/男：我希望以后能开一家自己的店，让更多人吃到健康、好吃的面包。/女：最后，你想对喜欢做面包的年轻人说些什么？/男：别怕辛苦，做自己喜欢的事，再累也是快乐的。
 allow: 面包师傅/凌晨/一年到头/小王
 ask: 小王为什么选择做面包？
 opt: 从小就爱上了/这一行工资高/父母要他做的/找不到别的工作
@@ -802,10 +802,10 @@ ans: B
 ask: 小王的梦想是什么？
 opt: 有自己的店/去国外学习/当面包老师/换一份工作
 ans: A
-tr: Wawancara dengan tukang roti muda Xiao Wang: ia jatuh cinta pada pekerjaan ini karena sejak kecil membantu di toko roti keluarga; tersulit adalah bertahan, bangun jam empat pagi hampir tanpa libur; mimpinya membuka toko sendiri. | An interview with young baker Xiao Wang: he grew to love the work helping in his family's bakery as a child; the hardest part is perseverance — up at 4 a.m., barely a day off; his dream is his own shop.
+tr: Wawancara dengan tukang roti muda Xiao Wang: ia jatuh cinta pada pekerjaan ini karena sejak kecil membantu di toko roti keluarga; tersulit adalah bertahan, bangun jam empat pagi hampir tanpa libur; mimpinya membuka toko sendiri. — Terakhir, apa pesanmu untuk anak muda yang suka membuat roti? — Jangan takut capek; melakukan yang kamu suka tetap menyenangkan walau lelah. | An interview with young baker Xiao Wang: he grew to love the work helping in his family's bakery as a child; the hardest part is perseverance — up at 4 a.m., barely a day off; his dream is his own shop. — Finally, what would you say to young people who love baking? — Don't fear hard work; doing what you love is a joy however tiring.
 
 ## mq c2
-say: 有一位老师给学生们出了一道题：用最少的钱，把一个空房间装满。有的学生买了很多纸箱，有的学生买了气球，但都没有装满。最后，一个学生只花了一块钱买了一支蜡烛，点燃以后，光照满了整个房间。老师非常满意。这个故事告诉我们，解决问题的时候，换一个角度想，也许会有意想不到的结果。
+say: 有一位老师给学生们出了一道题：用最少的钱，把一个空房间装满。有的学生买了很多纸箱，有的学生买了气球，但都没有装满。最后，一个学生只花了一块钱买了一支蜡烛，点燃以后，光照满了整个房间。老师非常满意。这个故事告诉我们，解决问题的时候，换一个角度想，也许会有意想不到的结果。后来，这位老师常常把这个故事讲给新来的学生听。他说，重要的不是花多少钱，而是怎么想。
 allow: 纸箱/气球/蜡烛/点燃/意想不到
 ask: 老师给学生出了一道什么题？
 opt: 少花钱装满房间/把房间打扫干净/用纸箱装满房间/找一间空房间
@@ -819,10 +819,10 @@ ans: A
 ask: 这个故事主要想告诉我们什么？
 opt: 换个方法想想/要节约用钱/要听老师的话/蜡烛很有用
 ans: A
-tr: Seorang guru memberi soal: penuhi ruangan kosong dengan uang sesedikit mungkin. Ada yang membeli kardus, ada balon, tak ada yang penuh. Seorang murid membeli lilin seharga satu yuan; nyalanya menerangi seluruh ruangan. Pelajarannya: lihat masalah dari sudut lain. | A teacher asked students to fill an empty room as cheaply as possible. Boxes and balloons failed; one student bought a one-yuan candle whose light filled the room. Look at problems from another angle.
+tr: Seorang guru memberi soal: penuhi ruangan kosong dengan uang sesedikit mungkin. Ada yang membeli kardus, ada balon, tak ada yang penuh. Seorang murid membeli lilin seharga satu yuan; nyalanya menerangi seluruh ruangan. Pelajarannya: lihat masalah dari sudut lain. Guru itu kemudian sering menceritakan kisah ini kepada murid baru. Katanya, yang penting bukan berapa uang yang dikeluarkan, tapi cara berpikirnya. | A teacher asked students to fill an empty room as cheaply as possible. Boxes and balloons failed; one student bought a one-yuan candle whose light filled the room. Look at problems from another angle. The teacher later told the story to every new class: what matters isn't how much you spend but how you think.
 
 ## mq c3
-say: 男：您好，我想咨询一下租房的事。我想租一套两室一厅的房子，离地铁近一点儿的。/女：好的，您的预算是多少？/男：每个月四千左右。/女：我们这儿正好有一套，离地铁站走路五分钟，月租四千二，家具家电都有。/男：听起来不错，今天下午能去看看吗？/女：可以，三点我在小区门口等您。
+say: 男：您好，我想咨询一下租房的事。我想租一套两室一厅的房子，离地铁近一点儿的。/女：好的，您的预算是多少？/男：每个月四千左右。/女：我们这儿正好有一套，离地铁站走路五分钟，月租四千二，家具家电都有。/男：听起来不错，今天下午能去看看吗？/女：可以，三点我在小区门口等您。/男：好的，我需要带什么吗？/女：带上您的身份证就行，如果看了满意，今天就可以签合同。
 allow: 咨询/租房/两室一厅/预算/月租/家具/家电/小区
 ask: 男的想租哪种房子？
 opt: 两室一厅，近地铁/一室一厅的房子/三室一厅的房子/离公司近的房子
@@ -836,10 +836,10 @@ ans: B
 ask: 他们约好几点见面？
 opt: 一点/两点/三点/四点
 ans: C
-tr: Seorang pria mencari apartemen dua kamar dekat stasiun, anggaran sekitar 4.000; agen menawarkan satu lima menit jalan kaki dari stasiun, 4.200 per bulan, perabot lengkap; mereka janji melihat jam tiga sore. | A man wants a two-bedroom flat near the metro for about 4,000; the agent has one five minutes' walk away at 4,200, furnished, and they arrange to view it at three.
+tr: Seorang pria mencari apartemen dua kamar dekat stasiun, anggaran sekitar 4.000; agen menawarkan satu lima menit jalan kaki dari stasiun, 4.200 per bulan, perabot lengkap; mereka janji melihat jam tiga sore. — Baik, saya perlu membawa apa? — Cukup bawa KTP; kalau cocok, kontrak bisa ditandatangani hari itu juga. | A man wants a two-bedroom flat near the metro for about 4,000; the agent has one five minutes' walk away at 4,200, furnished, and they arrange to view it at three. — OK, what should I bring? — Just your ID; if you like it, you can sign the same day.
 
 ## mq c4
-say: 你知道吗？笑不仅能让人心情变好，对身体也有很多好处。研究发现，笑的时候，人的心跳会加快，血液循环也会变好，这就像做了一次小小的运动。另外，笑还能减轻压力，帮助人更好地入睡。所以，专家建议大家每天至少笑十五分钟。可以看看喜剧，或者和朋友聊聊开心的事情。
+say: 你知道吗？笑不仅能让人心情变好，对身体也有很多好处。研究发现，笑的时候，人的心跳会加快，血液循环也会变好，这就像做了一次小小的运动。另外，笑还能减轻压力，帮助人更好地入睡。所以，专家建议大家每天至少笑十五分钟。可以看看喜剧，或者和朋友聊聊开心的事情。当然，笑也要注意时候，在别人难过的时候，最好不要大笑。
 allow: 心跳/血液/循环/减轻/入睡/喜剧
 ask: 根据这段话，笑的时候人的身体会有什么变化？
 opt: 心跳得更快/心跳变得慢/体温会降低/让人想睡觉
@@ -853,7 +853,7 @@ ans: C
 ask: 下面哪一个不是笑的好处？
 opt: 让心情变好/减轻压力/帮助入睡/让人变瘦
 ans: D
-tr: Tertawa bukan hanya memperbaiki suasana hati tapi juga baik bagi tubuh: jantung berdetak lebih cepat, sirkulasi darah membaik seperti olahraga kecil; juga mengurangi stres dan membantu tidur. Ahli menyarankan tertawa minimal lima belas menit sehari. | Laughing lifts your mood and helps your body: your heart speeds up and circulation improves, like a little exercise; it also eases stress and helps sleep. Experts suggest at least fifteen minutes of laughter a day.
+tr: Tertawa bukan hanya memperbaiki suasana hati tapi juga baik bagi tubuh: jantung berdetak lebih cepat, sirkulasi darah membaik seperti olahraga kecil; juga mengurangi stres dan membantu tidur. Ahli menyarankan tertawa minimal lima belas menit sehari. Tentu saja tertawa juga harus melihat situasi; saat orang lain sedih, sebaiknya jangan tertawa keras. | Laughing lifts your mood and helps your body: your heart speeds up and circulation improves, like a little exercise; it also eases stress and helps sleep. Experts suggest at least fifteen minutes of laughter a day. Of course, laughter has its moments; don't laugh loudly when someone else is sad.
 
 ## cz c1
 text: 现在很多年轻人喜欢“说走就走”的旅行。他们觉得，生活太（1）了，需要偶尔出去放松一下。不过，说走就走并不（2）不做准备。出发以前，至少应该了解目的地的天气和交通，（3）好住的地方。另外，还要（4）好自己的时间，不要因为旅行影响了工作。只有这样，旅行才能真正让人感到（5）。
@@ -1133,7 +1133,7 @@ ans: A
 tr: Kalau bukumu selesai dibaca, boleh kupinjam? — Boleh, tapi itu milik perpustakaan, harus dikembalikan sebelum Jumat depan. | Can I borrow the book when you've finished? — Yes, but it's the library's; it's due back next Friday.
 
 ## mq d1
-say: 女：今天我们请到了一位旅行作家，张先生。张先生，您去过多少个国家？/男：大概五十多个吧，不过我最喜欢的还是中国的西部。/女：为什么呢？/男：那里的风景非常壮观，而且每个地方都有自己独特的文化。比如在西藏，我看到了很多以前只在书上看到的东西。/女：您对想去旅行的年轻人有什么建议？/男：不要只拍照片，要多和当地人交流，这样才能真正了解一个地方。
+say: 女：今天我们请到了一位旅行作家，张先生。张先生，您去过多少个国家？/男：大概五十多个吧，不过我最喜欢的还是中国的西部。/女：为什么呢？/男：那里的风景非常壮观，而且每个地方都有自己独特的文化。比如在西藏，我看到了很多以前只在书上看到的东西。/女：您对想去旅行的年轻人有什么建议？/男：不要只拍照片，要多和当地人交流，这样才能真正了解一个地方。/女：您下一本书打算写哪里？/男：我打算去东南亚走一走，那里有很多有意思的小城市。
 allow: 作家/壮观/独特/西藏/当地人
 ask: 张先生去过多少个国家？
 opt: 二十多个/三十多个/五十多个/一百多个
@@ -1149,10 +1149,10 @@ ask: 张先生给年轻人什么建议？
 opt: 多跟当地人聊/多拍一些照片/多买些纪念品/多去几个国家
 ans: A
 allow: 纪念品
-tr: Penulis perjalanan Pak Zhang sudah ke lebih dari lima puluh negara tapi paling suka Tiongkok barat karena pemandangannya megah dan tiap tempat punya budaya unik; ia menyarankan anak muda banyak berinteraksi dengan warga setempat, bukan hanya memotret. | Travel writer Mr Zhang has visited over fifty countries but loves western China most for its spectacular scenery and distinct cultures; he urges young travellers to talk to locals, not just take photos.
+tr: Penulis perjalanan Pak Zhang sudah ke lebih dari lima puluh negara tapi paling suka Tiongkok barat karena pemandangannya megah dan tiap tempat punya budaya unik; ia menyarankan anak muda banyak berinteraksi dengan warga setempat, bukan hanya memotret. — Buku berikutnya mau menulis tentang mana? — Saya berencana keliling Asia Tenggara; banyak kota kecil yang menarik di sana. | Travel writer Mr Zhang has visited over fifty countries but loves western China most for its spectacular scenery and distinct cultures; he urges young travellers to talk to locals, not just take photos. — Where will your next book be about? — I plan to travel round Southeast Asia; it has many interesting small towns.
 
 ## mq d2
-say: 有个年轻人去山里找一位老人学习种树。老人给了他一棵小树，让他种在院子里，每天浇水。年轻人很认真，每天浇三次水，可是小树却越来越黄。他很着急，去问老人。老人说：“树需要水，但是水太多了，根反而会烂掉。做事也是这样，太着急，反而做不好。”年轻人听了，明白了其中的道理。
+say: 有个年轻人去山里找一位老人学习种树。老人给了他一棵小树，让他种在院子里，每天浇水。年轻人很认真，每天浇三次水，可是小树却越来越黄。他很着急，去问老人。老人说：“树需要水，但是水太多了，根反而会烂掉。做事也是这样，太着急，反而做不好。”年轻人听了，明白了其中的道理。后来，他按照老人说的，不再着急，小树慢慢变绿了，长得越来越高。
 allow: 院子/浇/根/烂/其中/黄
 ask: 年轻人去山里做什么？
 opt: 学怎么种树/去山里旅游/去找份工作/去看望朋友
@@ -1166,10 +1166,10 @@ ans: A
 ask: 这个故事告诉我们什么？
 opt: 做事别太急/种树非常难/要多浇些水/老人很聪明
 ans: A
-tr: Seorang pemuda belajar menanam pohon dari kakek di gunung. Ia menyiram tiga kali sehari tapi pohonnya menguning; kakek menjelaskan terlalu banyak air membuat akar busuk — begitu pula bekerja terlalu terburu-buru malah gagal. | A young man learning tree-planting watered his sapling three times a day, yet it yellowed. The old man said too much water rots the roots; likewise, rushing things spoils them.
+tr: Seorang pemuda belajar menanam pohon dari kakek di gunung. Ia menyiram tiga kali sehari tapi pohonnya menguning; kakek menjelaskan terlalu banyak air membuat akar busuk — begitu pula bekerja terlalu terburu-buru malah gagal. Kemudian dia mengikuti nasihat orang tua itu dan tidak terburu-buru lagi; pohon kecil itu perlahan menghijau dan makin tinggi. | A young man learning tree-planting watered his sapling three times a day, yet it yellowed. The old man said too much water rots the roots; likewise, rushing things spoils them. After that he followed the old man's advice and stopped rushing; the sapling slowly turned green and grew taller.
 
 ## mq d3
-say: 男：你好，我上周在你们这儿买的电视，昨天突然没有声音了。/女：真抱歉。您还记得是哪一天买的吗？/男：上周三，我带了发票。/女：好的，在保修期内，我们可以免费维修。不过需要把电视送到维修中心，大概要一个星期。/男：一个星期太长了，能不能直接换一台新的？/女：我请示一下经理，请稍等。
+say: 男：你好，我上周在你们这儿买的电视，昨天突然没有声音了。/女：真抱歉。您还记得是哪一天买的吗？/男：上周三，我带了发票。/女：好的，在保修期内，我们可以免费维修。不过需要把电视送到维修中心，大概要一个星期。/男：一个星期太长了，能不能直接换一台新的？/女：我请示一下经理，请稍等。/女：经理说可以给您换新的，不过新的要明天才能送过来。/男：没问题，明天我在家等着。
 allow: 发票/保修期/维修/请示/稍等/画面
 ask: 男的的电视出了什么问题？
 opt: 没有画面/没有声音/打不开了/颜色不对
@@ -1183,10 +1183,10 @@ ans: C
 ask: 男的希望怎么解决？
 opt: 直接换新的/把钱退给他/自己修一修/等一个星期
 ans: A
-tr: Pembeli mengeluh TV yang dibelinya Rabu lalu mendadak tak bersuara. Masih dalam garansi, bisa diperbaiki gratis di pusat servis sekitar seminggu; ia ingin langsung ditukar baru, petugas menanyakan ke manajer. | A customer's new TV, bought last Wednesday, has lost its sound. It's under warranty and can be repaired free in about a week, but he'd like a replacement; the assistant checks with the manager.
+tr: Pembeli mengeluh TV yang dibelinya Rabu lalu mendadak tak bersuara. Masih dalam garansi, bisa diperbaiki gratis di pusat servis sekitar seminggu; ia ingin langsung ditukar baru, petugas menanyakan ke manajer. — Manajer bilang bisa diganti yang baru, tapi harus menunggu gudang mengirim barangnya besok. — Tidak masalah, besok saya tunggu di rumah. | A customer's new TV, bought last Wednesday, has lost its sound. It's under warranty and can be repaired free in about a week, but he'd like a replacement; the assistant checks with the manager. — The manager says we can replace it, but the warehouse delivers tomorrow. — No problem, I'll be home tomorrow.
 
 ## mq d4
-say: 很多人都有这样的经验：学了很多单词，可是过一段时间就忘了。研究发现，人的记忆在学完以后的第一天忘得最快。所以，最好的方法是在学完的当天晚上复习一次，第二天再复习一次，一个星期以后再复习一次。另外，把新单词放在句子里记，比单独记要容易得多。
+say: 很多人都有这样的经验：学了很多单词，可是过一段时间就忘了。研究发现，人的记忆在学完以后的第一天忘得最快。所以，最好的方法是在学完的当天晚上复习一次，第二天再复习一次，一个星期以后再复习一次。另外，把新单词放在句子里记，比单独记要容易得多。很多学习好的同学都说，他们并不是记得比别人快，而是复习得比别人多。
 allow: 记忆/当天/单独
 ask: 根据研究，人在什么时候忘得最快？
 opt: 刚学完那天/一个星期后/一个月以后/一年多以后
@@ -1200,7 +1200,7 @@ ans: A
 ask: 这段话主要谈的是什么？
 opt: 记单词的方法/人为什么会忘/怎样考好试/怎样写句子
 ans: A
-tr: Banyak orang lupa kata yang dipelajari. Ingatan paling cepat hilang di hari pertama; ulangi malam itu juga, besoknya, lalu seminggu kemudian. Menghafal kata dalam kalimat jauh lebih mudah daripada sendirian. | We forget new words fastest on the first day, so review that evening, the next day and a week later. Learning words in sentences is much easier than on their own.
+tr: Banyak orang lupa kata yang dipelajari. Ingatan paling cepat hilang di hari pertama; ulangi malam itu juga, besoknya, lalu seminggu kemudian. Menghafal kata dalam kalimat jauh lebih mudah daripada sendirian. Banyak murid berprestasi bilang mereka bukan menghafal lebih cepat, tapi mengulang lebih sering daripada orang lain. | We forget new words fastest on the first day, so review that evening, the next day and a week later. Learning words in sentences is much easier than on their own. Many good students say they don't memorise faster than others; they just review more.
 
 ## cz d1
 text: 很多人觉得，只有在大城市才能找到好的工作。（1）近几年，越来越多的年轻人选择回到家乡发展。一方面，家乡的生活（2）比较低，压力没有那么大；另一方面，国家也出台了很多政策，（3）年轻人回乡创业。小王就是其中的一个，他大学毕业后回到农村，利用网络把家乡的水果卖到全国各地，不仅自己（4）了，还帮助很多农民增加了收入。他说：“只要用心，在哪里都可以（5）自己的梦想。”
@@ -1485,7 +1485,7 @@ allow: 业绩/增长/年终奖/下降
 tr: Bagaimana kinerja perusahaan tahun ini? — Naik dua puluh persen dari tahun lalu, bonus akhir tahun semua mestinya lebih besar. | How has the company done this year? — Up 20% on last year, so year-end bonuses should be a bit bigger.
 
 ## mq e1
-say: 女：欢迎李医生来到我们的节目。最近很多人关心孩子的视力问题，您怎么看？/男：现在近视的孩子越来越多，而且年龄越来越小。主要原因是孩子们看手机、电脑的时间太长，户外活动太少。/女：家长应该怎么做呢？/男：首先要控制孩子使用电子产品的时间，每次不要超过二十分钟。其次，每天至少保证两个小时的户外活动。阳光对保护视力很有帮助。
+say: 女：欢迎李医生来到我们的节目。最近很多人关心孩子的视力问题，您怎么看？/男：现在近视的孩子越来越多，而且年龄越来越小。主要原因是孩子们看手机、电脑的时间太长，户外活动太少。/女：家长应该怎么做呢？/男：首先要控制孩子使用电子产品的时间，每次不要超过二十分钟。其次，每天至少保证两个小时的户外活动。阳光对保护视力很有帮助。/女：如果孩子已经近视了呢？/男：那就要及时去医院检查，戴合适的眼镜，以后每半年再去检查一次。
 allow: 视力/近视/户外/控制/电子产品/首先/其次/阳光/年龄
 ask: 现在孩子的视力有什么问题？
 opt: 更多孩子近视/视力越来越好/没有什么问题/只有老人近视
@@ -1499,10 +1499,10 @@ ans: B
 ask: 李医生建议每天至少有多长时间的户外活动？
 opt: 半个小时/一个小时/两个小时/三个小时
 ans: C
-tr: Dokter Li: anak rabun jauh makin banyak dan makin muda karena terlalu lama menatap ponsel dan komputer serta kurang aktivitas luar ruang. Batasi gawai maksimal dua puluh menit sekali, dan minimal dua jam di luar ruangan tiap hari. | Dr Li: more and younger children are short-sighted from screens and too little time outdoors. Limit devices to twenty minutes at a time and ensure at least two hours outside daily.
+tr: Dokter Li: anak rabun jauh makin banyak dan makin muda karena terlalu lama menatap ponsel dan komputer serta kurang aktivitas luar ruang. Batasi gawai maksimal dua puluh menit sekali, dan minimal dua jam di luar ruangan tiap hari. — Kalau anak sudah rabun jauh? — Segera periksa ke rumah sakit, pakai kacamata yang pas, lalu periksa lagi setiap enam bulan. | Dr Li: more and younger children are short-sighted from screens and too little time outdoors. Limit devices to twenty minutes at a time and ensure at least two hours outside daily. — And if a child is already short-sighted? — Get checked at a hospital promptly, wear suitable glasses, and have a check every six months.
 
 ## mq e2
-say: 有一个人买了一只会说话的鸟，他每天教鸟说“你好”。可是一个月过去了，鸟一句话也不说。他很生气，去找卖鸟的人。卖鸟的人问他：“你每天给它喂食物了吗？”他这才想起来，自己只顾着教它说话，忘了喂它吃东西。这个故事告诉我们，做任何事情都要先打好基础。
+say: 有一个人买了一只会说话的鸟，他每天教鸟说“你好”。可是一个月过去了，鸟一句话也不说。他很生气，去找卖鸟的人。卖鸟的人问他：“你每天给它喂食物了吗？”他这才想起来，自己只顾着教它说话，忘了喂它吃东西。这个故事告诉我们，做任何事情都要先打好基础。后来，他每天先喂鸟，再教它说话。过了不久，鸟终于开口说了一句“你好”。
 allow: 鸟/喂/食物/只顾/任何
 ask: 这个人教鸟说什么？
 opt: 谢谢/你好/再见/欢迎
@@ -1517,10 +1517,10 @@ allow: 笨
 ask: 这个故事告诉我们什么？
 opt: 基础要先打好/鸟非常难养/要多开口说/养鸟很不容易
 ans: A
-tr: Seseorang tiap hari mengajari burungnya berkata “halo”, sebulan tetap diam. Penjualnya bertanya apakah ia memberinya makan — ternyata ia lupa. Pelajaran: segala hal harus diletakkan dasarnya dulu. | A man taught his talking bird “hello” daily for a month with no result; the seller asked if he'd fed it — he'd forgotten. Lay the foundations first.
+tr: Seseorang tiap hari mengajari burungnya berkata “halo”, sebulan tetap diam. Penjualnya bertanya apakah ia memberinya makan — ternyata ia lupa. Pelajaran: segala hal harus diletakkan dasarnya dulu. Setelah itu dia memberi makan burung dulu baru mengajarinya bicara. Tak lama kemudian burung itu akhirnya berkata "ni hao". | A man taught his talking bird “hello” daily for a month with no result; the seller asked if he'd fed it — he'd forgotten. Lay the foundations first. After that he fed the bird first and taught it second; before long it finally said "nǐ hǎo".
 
 ## mq e3
-say: 男：你好，我想报名参加你们的汉语课。/女：欢迎！请问您现在是什么水平？/男：我学了一年多，能进行简单的日常对话。/女：那您适合我们的中级班。中级班每周上三次课，每次两个小时。/男：上课时间是什么时候？/女：周一、周三、周五晚上七点到九点。/男：好的，学费是多少？/女：一个学期三千五。
+say: 男：你好，我想报名参加你们的汉语课。/女：欢迎！请问您现在是什么水平？/男：我学了一年多，能进行简单的日常对话。/女：那您适合我们的中级班。中级班每周上三次课，每次两个小时。/男：上课时间是什么时候？/女：周一、周三、周五晚上七点到九点。/男：好的，学费是多少？/女：一个学期三千五。/男：可以先试听一次吗？/女：当然可以，这周三晚上就有课，您可以先来听听。
 allow: 日常/对话/中级班/学期/学费
 ask: 男的学汉语多长时间了？
 opt: 半年/一年多/两年/三年
@@ -1535,10 +1535,10 @@ ans: B
 ask: 一个学期的学费是多少？
 opt: 两千五/三千/三千五/四千
 ans: C
-tr: Seorang pria ingin mendaftar kursus Mandarin; setelah setahun lebih belajar ia bisa bercakap sederhana, cocok di kelas menengah: tiga kali seminggu, dua jam, Senin-Rabu-Jumat jam tujuh sampai sembilan malam, 3.500 per semester. | A man who can manage simple conversation after a year joins the intermediate class: three two-hour evenings a week (Mon, Wed, Fri, seven to nine), 3,500 a term.
+tr: Seorang pria ingin mendaftar kursus Mandarin; setelah setahun lebih belajar ia bisa bercakap sederhana, cocok di kelas menengah: tiga kali seminggu, dua jam, Senin-Rabu-Jumat jam tujuh sampai sembilan malam, 3.500 per semester. — Boleh ikut kelas percobaan dulu? — Tentu, Rabu malam ini ada kelas, silakan datang mendengarkan dulu. | A man who can manage simple conversation after a year joins the intermediate class: three two-hour evenings a week (Mon, Wed, Fri, seven to nine), 3,500 a term. — Can I sit in on a class first? — Of course; there's one this Wednesday evening.
 
 ## mq e4
-say: 你有没有注意过，同一首歌，在不同的心情下听，感觉会完全不一样？心理学家发现，音乐能够影响人的情绪。快节奏的音乐能让人兴奋，适合运动的时候听；慢节奏的音乐能让人放松，适合睡觉以前听。有些医院还会用音乐来帮助病人减轻痛苦。不过，专家也提醒，长时间戴耳机听音乐，音量不要太大，否则会伤害听力。
+say: 你有没有注意过，同一首歌，在不同的心情下听，感觉会完全不一样？心理学家发现，音乐能够影响人的情绪。快节奏的音乐能让人兴奋，适合运动的时候听；慢节奏的音乐能让人放松，适合睡觉以前听。有些医院还会用音乐来帮助病人减轻痛苦。不过，专家也提醒，长时间戴耳机听音乐，音量不要太大，否则会伤害听力。所以，选择适合自己的音乐，也是照顾自己的一种方法。
 allow: 心理学家/情绪/节奏/痛苦/耳机/音量/否则/伤害/听力
 ask: 根据这段话，快节奏的音乐适合什么时候听？
 opt: 睡觉以前/运动的时候/吃饭的时候/学习的时候
@@ -1552,7 +1552,7 @@ ans: A
 ask: 专家提醒长时间戴耳机要注意什么？
 opt: 声音别开太大/不要听慢的歌/每天换副耳机/只能在家里听
 ans: A
-tr: Musik memengaruhi emosi: tempo cepat membuat bersemangat, cocok saat olahraga; tempo lambat menenangkan, cocok sebelum tidur; beberapa rumah sakit memakainya untuk mengurangi rasa sakit pasien. Jika lama memakai earphone, jangan terlalu keras agar pendengaran tak rusak. | Music affects mood: fast music energises you for exercise, slow music relaxes you before sleep, and some hospitals use it to ease pain. With headphones for long periods, keep the volume down to protect your hearing.
+tr: Musik memengaruhi emosi: tempo cepat membuat bersemangat, cocok saat olahraga; tempo lambat menenangkan, cocok sebelum tidur; beberapa rumah sakit memakainya untuk mengurangi rasa sakit pasien. Jika lama memakai earphone, jangan terlalu keras agar pendengaran tak rusak. Jadi memilih musik yang cocok juga salah satu cara merawat diri sendiri. | Music affects mood: fast music energises you for exercise, slow music relaxes you before sleep, and some hospitals use it to ease pain. With headphones for long periods, keep the volume down to protect your hearing. So choosing music that suits you is also a way of looking after yourself.
 
 ## cz e1
 text: 有些人认为，现在是网络时代，不需要再练习写汉字了，用手机打字就行。但是，很多教育专家并不（1）这种看法。他们认为，写汉字不仅能帮助人们更好地记住汉字，还能（2）人的耐心和专注力。（3），研究发现，经常手写的学生，阅读能力往往更强。因此，专家建议，即使在网络时代，也不要（4）写汉字的习惯，每天可以抽出一点儿时间，（5）写一写。
