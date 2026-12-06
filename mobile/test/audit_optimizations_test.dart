@@ -129,6 +129,16 @@ void main() {
       expect(ttsNormalize('觉', pinyin: 'jiào'), '叫');
       expect(ttsNormalize('还', pinyin: 'huán'), '环');
       expect(ttsNormalize('订单XC-2048在2018年发出'), '订单X C，二零四八在二零一八年发出');
+      // flight/train/room/phone numbers digit by digit, 1 as 幺 (the BCT listening reads them so)
+      expect(ttsNormalize('CA4108次航班'), 'C A四幺零八次航班');
+      expect(ttsNormalize('欢迎乘坐G105次列车'), '欢迎乘坐G幺零五次列车');
+      expect(ttsNormalize('您的房间是805，这是房卡。'), '您的房间是八零五，这是房卡。');
+      expect(ttsNormalize('十二楼1205。'), '十二楼幺二零五。');
+      expect(ttsNormalize('我的手机号码是13811112222。'), '我的手机号码是幺三八幺幺幺幺二二二二。');
+      expect(ttsNormalize('我们 A 组'), '我们A组');
+      // quantities stay quantities
+      expect(ttsNormalize('换100美元'), '换100美元');
+      expect(ttsNormalize('4月25日'), '4月25日');
     });
 
     test('preserves question intonation and splits quoted dialogues & long passages', () {

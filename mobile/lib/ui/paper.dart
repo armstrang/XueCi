@@ -10,7 +10,6 @@ import 'package:flutter/material.dart';
 
 import '../app/app.dart';
 import '../app/haptics.dart';
-import '../app/native.dart';
 import '../app/paper.dart';
 import '../app/speech.dart' show isHan;
 import '../engine/learn.dart';
@@ -23,6 +22,10 @@ import 'theme.dart';
 import 'widgets.dart';
 
 enum _Ph { load, intro, sec, page, result }
+
+/// tests draw the same paper every run (null = a new one each time)
+@visibleForTesting
+int? paperSeed;
 
 class PaperScreen extends StatefulWidget {
   const PaperScreen({super.key});
@@ -47,8 +50,7 @@ class _PaperState extends State<PaperScreen> {
   final _scroll = ScrollController();
 
   int get L => app.paperL;
-  // HSK 1–2 and BCT（A） play each recording twice; HSK 3 up and BCT（B） once
-  int get maxPlays => L <= 2 || L == 101 ? 2 : 1;
+  int get maxPlays => paperPlays(L, short: short);
 
   @override
   void initState() {
@@ -66,14 +68,13 @@ class _PaperState extends State<PaperScreen> {
 
   void _build() {
     if (bank == null || !bank!.has(L)) return;
-    run = buildPaper(bank!, L, short: short);
+    run = buildPaper(bank!, L, short: short, rnd: paperSeed == null ? null : math.Random(paperSeed));
   }
 
   @override
   void dispose() {
     _tick?.cancel();
     _playSeq++;
-    Native.I.ttsDone = null;
     app.stopSpeaking();
     for (final c in _inputs.values) {
       c.dispose();
@@ -381,7 +382,10 @@ class _PaperState extends State<PaperScreen> {
   }
 
   // ---------------------------------------------------------------- the recording
-  static double pitchOf(String w) => w == '男' ? 0.8 : (w == '女' ? 1.14 : 1.0);
+  /// the speakers: 男 takes the phone's second Mandarin voice when there is one (a touch lower), else the same voice
+  /// a little lower; 女 the voice in use (a touch higher when it is the only voice); the narrator's 问 as it is
+  static double pitchOf(String w, {bool twoVoices = false}) =>
+      w == '男' ? (twoVoices ? .96 : .9) : (w == '女' ? (twoVoices ? 1.0 : 1.05) : 1.0);
 
   /// what the open page plays: each item's lines in turn (a group), the dialogue, the text then its questions
   List<({int row, PLine line})> _script(PPage pg) {
@@ -408,59 +412,46 @@ class _PaperState extends State<PaperScreen> {
 
   void _stopAudio() {
     _playSeq++;
-    Native.I.ttsDone = null;
     app.stopSpeaking();
     _playOn = false;
     playing = -1;
   }
 
+  /// plays the open page's recording as one queue on the phone (the lines can no longer cut each other off); a
+  /// longer silence between questions than between the turns of one dialogue
   Future<void> _play() async {
     final r = run;
     if (r == null || r.sec.k != 'listen' || plays >= maxPlays || _playOn) return;
-    final pg = r.page;
+    final script = _script(r.page);
     final seq = ++_playSeq;
     setState(() {
       _playOn = true;
       plays++;
+      playing = script.isEmpty ? -1 : script.first.row;
     });
-    var prevRow = -2;
-    for (final s in _script(pg)) {
-      if (!mounted || seq != _playSeq) return;
-      if (s.row != prevRow && prevRow != -2) await Future.delayed(const Duration(milliseconds: 900));
-      if (!mounted || seq != _playSeq) return;
-      if (s.row != playing) setState(() => playing = s.row);
-      prevRow = s.row;
-      await _say(s.line, seq);
-      await Future.delayed(const Duration(milliseconds: 450));
-    }
+    final other = app.otherVoice;
+    final lines = [
+      for (var i = 0; i < script.length; i++)
+        TtsLine(
+          script[i].line.z,
+          pitch: pitchOf(script[i].line.w, twoVoices: other != null),
+          voice: script[i].line.w == '男' ? other : null,
+          gapMs: i == script.length - 1 ? 0 : (script[i + 1].row != script[i].row ? 2600 : 600),
+          row: script[i].row,
+        ),
+    ];
+    await app.sayScript(
+      lines,
+      id: 'pp:$seq',
+      onRow: (row) {
+        if (mounted && seq == _playSeq && row != playing) setState(() => playing = row);
+      },
+    );
     if (!mounted || seq != _playSeq) return;
     setState(() {
       _playOn = false;
       playing = -1;
     });
-  }
-
-  Future<void> _say(PLine l, int seq) async {
-    final done = Completer<void>();
-    final tag = 'pp:$seq:${l.z.hashCode}';
-    void onActive() {
-      if (app.activeTts.value != tag && !done.isCompleted) done.complete();
-    }
-
-    app.activeTts.addListener(onActive);
-    Native.I.ttsDone = () {
-      if (!done.isCompleted) done.complete();
-    };
-    final n = l.z.runes.length;
-    final timer = Timer(Duration(milliseconds: (n / 3.0 * 1000).round() + 2500), () {
-      if (!done.isCompleted) done.complete();
-    });
-    final ok = app.speakText(l.z, id: tag, pitch: pitchOf(l.w));
-    if (!ok && !done.isCompleted) done.complete();
-    await done.future;
-    timer.cancel();
-    app.activeTts.removeListener(onActive);
-    if (seq == _playSeq) Native.I.ttsDone = null;
   }
 
   // ---------------------------------------------------------------- screen
@@ -626,7 +617,8 @@ class _PaperState extends State<PaperScreen> {
       ],
       const SizedBox(height: 8),
       _note(t.ppNoBack),
-      _note(t.ppPlays(maxPlays)),
+      _note(maxPlays >= paperPlaysFree ? t.ppPlaysFree : t.ppPlays(maxPlays)),
+      if (maxPlays > paperPlaysOfficial(L)) _note(t.ppPlaysEasy(paperPlaysOfficial(L))),
       if (r.secs.any((s) => s.pages.any((g) => g.u.img.isNotEmpty))) _note(t.ppNoPic),
       if (noTts) _note(t.mkNoTts, warn: true),
       if (prev.isNotEmpty) ...[
@@ -870,7 +862,7 @@ class _PaperState extends State<PaperScreen> {
                 label,
                 style: F.s(12.5, w: FontWeight.w700, c: can || _playOn ? p.fg : p.mute),
               ),
-              if (maxPlays > 1) ...[
+              if (maxPlays > 1 && maxPlays < paperPlaysFree) ...[
                 const SizedBox(width: 6),
                 Text(
                   '×${maxPlays - plays}',

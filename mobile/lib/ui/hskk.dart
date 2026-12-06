@@ -735,8 +735,6 @@ enum _Ph { load, intro, part, listen, prep, speak, result, end, mockEnd }
 @visibleForTesting
 HkMock? hkTestMock;
 
-final _hkPunctRe = RegExp(r'[，。！？；：、,.!?;:]');
-
 class _HkRunState extends State<HkRunScreen> {
   late final ({int lv, String k, bool mock}) run = app.hkRun ?? (lv: app.hkLv, k: hkKinds(app.hkLv).first, mock: false);
   _Ph ph = _Ph.load;
@@ -777,7 +775,6 @@ class _HkRunState extends State<HkRunScreen> {
   void dispose() {
     _tick?.cancel();
     _playSeq++;
-    Native.I.ttsDone = null;
     if (busy) Native.I.listenStop();
     app.stopSpeaking();
     Native.I.listenEv = null;
@@ -890,28 +887,8 @@ class _HkRunState extends State<HkRunScreen> {
       _playingTts = true;
       played++;
     });
-    final tag = 'hk:$seq:${it.id}';
-    final done = Completer<void>();
-    void onActive() {
-      if (app.activeTts.value != tag && !done.isCompleted) done.complete();
-    }
-
-    app.activeTts.addListener(onActive);
-    Native.I.ttsDone = () {
-      if (!done.isCompleted) done.complete();
-    };
-    final puncts = _hkPunctRe.allMatches(it.zh).length;
-    final cps = slow ? 2.1 : math.max(2.2, 3.3 * (app.ttsRate / 0.9));
-    final est = Duration(milliseconds: (it.chars / cps * 1000).round() + puncts * 340 + 2500);
-    final timer = Timer(est, () {
-      if (!done.isCompleted) done.complete();
-    });
-    final ok = app.speakText(it.zh, slow: slow, id: tag);
-    if (!ok && !done.isCompleted) done.complete();
-    await done.future;
-    timer.cancel();
-    app.activeTts.removeListener(onActive);
-    if (seq == _playSeq) Native.I.ttsDone = null;
+    // one queue on the phone: the engine says it whole, nothing cuts it off, and it ends when the voice ends
+    await app.sayScript([TtsLine(it.zh)], id: 'hk:$seq:${it.id}', rate: slow ? math.max(0.6, app.ttsRate * 0.72) : null);
     if (!mounted || seq != _playSeq) return;
     setState(() => _playingTts = false);
     if (ph != _Ph.listen) return;

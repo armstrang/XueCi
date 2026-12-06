@@ -746,6 +746,8 @@ mixin L10Keys {
   String get ppPlayed => s('ppPlayed');
   String get ppPlaying => s('ppPlaying');
   String ppPlays(Object? a0) => f('ppPlays', [a0]);
+  String ppPlaysEasy(Object? a0) => f('ppPlaysEasy', [a0]);
+  String get ppPlaysFree => s('ppPlaysFree');
   String get ppPrev => s('ppPrev');
   String get ppSheet => s('ppSheet');
   String get ppSheetHow => s('ppSheetHow');

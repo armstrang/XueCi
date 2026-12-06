@@ -45,12 +45,14 @@ class SpeechEngine(
     @Volatile var state: String = "init" // init | ready | missing | unsupported | none
         private set
 
-    private var pendingSegments: List<String>? = null
-    private var pendingRate = 0.9f
-    private var pendingPauseMs = 0L
-    private var pendingPitch = 1.0f
+    /** what to say once the engine is ready (asked while it was still starting) */
+    private var pending: (() -> Unit)? = null
     private var utteranceSeq = 0
     private var activeFinalId: String? = null
+    /** the caller's id of each request (by sequence number), sent back with its events as "sid" */
+    private val sidOf = HashMap<Int, String>()
+    /** a recording's utterance id → the row (question) it belongs to, sent with its start event */
+    private val rowOf = HashMap<String, Int>()
     private var focusRequest: AudioFocusRequest? = null
     private var hasFocus = false
     private var released = false
@@ -108,41 +110,61 @@ class SpeechEngine(
     }
 
     /** [pitch] 1.0 = the voice as it is; the HSK simulation lowers it for 男 and raises it for 女 */
-    fun speak(text: String, rate: Float = 0.9f, pitch: Float = 1.0f) {
-        speakSegments(listOf(text), rate, 0L, pitch)
+    fun speak(text: String, rate: Float = 0.9f, pitch: Float = 1.0f, sid: String? = null) {
+        speakSegments(listOf(text), rate, 0L, pitch, sid)
     }
 
     /** Speaks one or more segments sequentially with silent pauses between them. */
-    fun speakSegments(segments: List<String>, rate: Float = 0.9f, pauseMs: Long = 280L, pitch: Float = 1.0f) {
+    fun speakSegments(segments: List<String>, rate: Float = 0.9f, pauseMs: Long = 280L, pitch: Float = 1.0f, sid: String? = null) {
         val clean = segments.map { it.trim() }.filter { it.isNotEmpty() }
         if (clean.isEmpty()) return
         val clampedRate = rate.coerceIn(0.45f, 1.5f)
+        val p = pitch.coerceIn(0.5f, 2.0f)
         when (state) {
-            "ready" -> speakNow(clean, clampedRate, pauseMs, pitch.coerceIn(0.5f, 2.0f))
-            "init" -> {
-                pendingSegments = clean
-                pendingRate = clampedRate
-                pendingPauseMs = pauseMs
-                pendingPitch = pitch.coerceIn(0.5f, 2.0f)
-            }
-            else -> emit("error", mapOf("code" to -100, "state" to state))
+            "ready" -> speakNow(clean, clampedRate, pauseMs, p, sid)
+            "init" -> pending = { speakNow(clean, clampedRate, pauseMs, p, sid) }
+            else -> emit("error", mapOf("code" to -100, "state" to state, "sid" to sid))
+        }
+    }
+
+    /** One line of a recording: the text, its speaker's pitch and voice (null = the voice in use), the silence
+     *  after it and the row (question) it belongs to. */
+    class ScriptLine(val text: String, val pitch: Float, val voice: String?, val gapMs: Long, val row: Int)
+
+    /**
+     * Plays a whole recording (the HSK/BCT simulation's listening) as ONE queue: the first line flushes whatever was
+     * playing, every other line and the silences between them are queued after it, so lines never cut each other off
+     * and the engine itself keeps the time. Each line keeps its own voice and pitch (taken when it is queued).
+     * Events carry [sid]; a line's start event carries its row; the last line's done event ends the recording.
+     */
+    fun speakScript(lines: List<ScriptLine>, rate: Float, sid: String?) {
+        val clean = lines.filter { it.text.isNotBlank() }
+        if (clean.isEmpty()) {
+            emit("done", mapOf("id" to "", "sid" to sid))
+            return
+        }
+        val clampedRate = rate.coerceIn(0.45f, 1.5f)
+        when (state) {
+            "ready" -> scriptNow(clean, clampedRate, sid)
+            "init" -> pending = { scriptNow(clean, clampedRate, sid) }
+            else -> emit("error", mapOf("code" to -100, "state" to state, "sid" to sid))
         }
     }
 
     fun stop(notify: Boolean = true) {
-        pendingSegments = null
+        pending = null
         val prev = activeFinalId
         activeFinalId = null
         runCatching { tts?.stop() }
         abandonFocus()
         if (notify && prev != null) {
-            emit("stop", mapOf("id" to prev))
+            emit("stop", mapOf("id" to prev, "sid" to sidFor(prev)))
         }
     }
 
     fun release() {
         released = true
-        pendingSegments = null
+        pending = null
         activeFinalId = null
         abandonFocus()
         val t = tts
@@ -186,7 +208,7 @@ class SpeechEngine(
                         return@post
                     }
                     state = "none"
-                    pendingSegments = null
+                    pending = null
                     onState(state)
                     return@post
                 }
@@ -204,11 +226,11 @@ class SpeechEngine(
                 state = next
                 onState(state)
                 if (state == "ready") {
-                    val segs = pendingSegments
-                    pendingSegments = null
-                    if (segs != null) speakNow(segs, pendingRate, pendingPauseMs, pendingPitch)
+                    val run = pending
+                    pending = null
+                    run?.invoke()
                 } else {
-                    pendingSegments = null
+                    pending = null
                 }
             }
         }
@@ -217,7 +239,7 @@ class SpeechEngine(
             else TextToSpeech(appCtx, listener)
         } catch (_: Exception) {
             state = "none"
-            pendingSegments = null
+            pending = null
             onState(state)
             return
         }
@@ -308,7 +330,7 @@ class SpeechEngine(
             override fun onStart(utteranceId: String?) {
                 main.post {
                     if (released || gen != generation || utteranceId == null) return@post
-                    emit("start", mapOf("id" to utteranceId))
+                    emit("start", mapOf("id" to utteranceId, "sid" to sidFor(utteranceId), "row" to rowOf[utteranceId]))
                 }
             }
 
@@ -318,7 +340,7 @@ class SpeechEngine(
                     if (utteranceId == activeFinalId) {
                         activeFinalId = null
                         abandonFocus()
-                        emit("done", mapOf("id" to utteranceId))
+                        emit("done", mapOf("id" to utteranceId, "sid" to sidFor(utteranceId)))
                         onLegacyDone()
                     }
                 }
@@ -340,14 +362,14 @@ class SpeechEngine(
                         activeFinalId = null
                         abandonFocus()
                     }
-                    emit("stop", mapOf("id" to utteranceId, "interrupted" to interrupted))
+                    emit("stop", mapOf("id" to utteranceId, "interrupted" to interrupted, "sid" to sidFor(utteranceId)))
                 }
             }
 
             override fun onRangeStart(utteranceId: String?, start: Int, end: Int, frame: Int) {
                 main.post {
                     if (released || gen != generation || utteranceId == null) return@post
-                    emit("range", mapOf("id" to utteranceId, "start" to start, "end" to end))
+                    emit("range", mapOf("id" to utteranceId, "start" to start, "end" to end, "sid" to sidFor(utteranceId)))
                 }
             }
         })
@@ -361,7 +383,7 @@ class SpeechEngine(
                 activeFinalId = null
                 abandonFocus()
             }
-            emit("error", mapOf("id" to (utteranceId ?: ""), "code" to code))
+            emit("error", mapOf("id" to (utteranceId ?: ""), "code" to code, "sid" to utteranceId?.let { sidFor(it) }))
             if (isCurrent) onLegacyDone()
             if (code == TextToSpeech.ERROR_SERVICE || code == TextToSpeech.ERROR_INVALID_REQUEST) {
                 bind(enginePkg = if (triedGoogleFallback) GOOGLE_TTS_PKG else null)
@@ -369,7 +391,69 @@ class SpeechEngine(
         }
     }
 
-    private fun speakNow(segments: List<String>, rate: Float, pauseMs: Long, pitch: Float = 1.0f) {
+    /** the caller's id of utterance "xc<seq>_…" */
+    private fun sidFor(utteranceId: String): String? {
+        if (!utteranceId.startsWith("xc")) return null
+        val seq = utteranceId.substring(2).substringBefore('_').toIntOrNull() ?: return null
+        return sidOf[seq]
+    }
+
+    private fun nextSeq(sid: String?): Int {
+        val seq = ++utteranceSeq
+        sidOf.keys.removeAll { it < seq - 16 }
+        if (rowOf.size > 400) rowOf.clear()
+        if (sid != null) sidOf[seq] = sid
+        return seq
+    }
+
+    private fun scriptNow(lines: List<ScriptLine>, rate: Float, sid: String?) {
+        val t = tts ?: return
+        checkMediaVolume()
+        requestFocus()
+        runCatching {
+            t.setAudioAttributes(speechAttrs)
+            t.setSpeechRate(rate)
+        }
+        val seq = nextSeq(sid)
+        val lastIdx = lines.lastIndex
+        val finalId = "xc${seq}_$lastIdx"
+        activeFinalId = finalId
+        val base = runCatching { t.voice }.getOrNull()
+        val all = runCatching { t.voices.orEmpty() }.getOrDefault(emptySet())
+        var cur = base?.name
+        var ok = true
+        for ((i, l) in lines.withIndex()) {
+            // voice and pitch are read when a line is queued, so each line keeps its speaker's
+            val want = l.voice ?: base?.name
+            if (want != null && want != cur) {
+                val v = all.firstOrNull { it.name == want }
+                if (v != null && runCatching { t.setVoice(v) }.getOrDefault(TextToSpeech.ERROR) == TextToSpeech.SUCCESS) cur = want
+            }
+            runCatching { t.setPitch(l.pitch.coerceIn(0.5f, 2.0f)) }
+            val id = "xc${seq}_$i"
+            rowOf[id] = l.row
+            val mode = if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
+            val r = runCatching { t.speak(l.text.trim(), mode, null, id) }.getOrDefault(TextToSpeech.ERROR)
+            if (r != TextToSpeech.SUCCESS) {
+                ok = false
+                break
+            }
+            if (l.gapMs > 0 && i < lastIdx) {
+                runCatching { t.playSilentUtterance(l.gapMs.coerceAtMost(4000L), TextToSpeech.QUEUE_ADD, "xc${seq}_p$i") }
+            }
+        }
+        if (base != null && cur != base.name) runCatching { t.setVoice(base) }
+        runCatching { t.setPitch(1.0f) }
+        if (!ok) {
+            activeFinalId = null
+            abandonFocus()
+            emit("error", mapOf("id" to finalId, "code" to TextToSpeech.ERROR, "sid" to sid))
+            onLegacyDone()
+            bind(enginePkg = if (triedGoogleFallback) GOOGLE_TTS_PKG else null)
+        }
+    }
+
+    private fun speakNow(segments: List<String>, rate: Float, pauseMs: Long, pitch: Float = 1.0f, sid: String? = null) {
         val t = tts ?: return
         checkMediaVolume()
         requestFocus()
@@ -378,7 +462,7 @@ class SpeechEngine(
             t.setSpeechRate(rate)
             t.setPitch(pitch)
         }
-        val seq = ++utteranceSeq
+        val seq = nextSeq(sid)
         val lastIdx = segments.lastIndex
         val finalId = "xc${seq}_$lastIdx"
         activeFinalId = finalId
@@ -399,7 +483,7 @@ class SpeechEngine(
         if (!ok) {
             activeFinalId = null
             abandonFocus()
-            emit("error", mapOf("id" to finalId, "code" to TextToSpeech.ERROR))
+            emit("error", mapOf("id" to finalId, "code" to TextToSpeech.ERROR, "sid" to sid))
             onLegacyDone()
             // Re-bind once in case the TTS service binder died in the background.
             bind(enginePkg = if (triedGoogleFallback) GOOGLE_TTS_PKG else null)
