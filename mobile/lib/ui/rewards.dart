@@ -29,8 +29,10 @@ class RwBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = Th.pal(context);
+    // a donor's title not opened yet shows the scroll alone (its gold sunburst would read as a plain disc)
+    final file = locked && id != rwPatronBadge && rwById[id]?.kind == RwKind.patron ? 'pLocked' : id;
     final img = Image.asset(
-      'assets/badges/$id.png',
+      'assets/badges/$file.png',
       width: size,
       height: size,
       filterQuality: FilterQuality.medium,
@@ -131,8 +133,8 @@ class CollectionRow extends StatelessWidget {
           row(
             label: t.rwT,
             sub: title != null
-                ? '${t.rwRowSub(got.length, rwDefs.length)} · ${rwById[title]!.zh}'
-                : t.rwRowSub(got.length, rwDefs.length),
+                ? '${t.rwRowSub(app.rw.count, rwDefs.length)} · ${rwById[title]!.zh}'
+                : t.rwRowSub(app.rw.count, rwDefs.length),
             lead: Stack(
               children: [
                 if (recent.isEmpty) const Positioned(left: 0, top: 0, child: RwBadge('start', size: 44, locked: true)),
@@ -213,6 +215,69 @@ class _RewardsState extends State<RewardsScreen> {
       );
     }
 
+    // 护法 (Josh, Dec 2026): the donor's badge beside a short line, then the four titles; silhouettes with their names
+    // until a donation, then all open
+    final donor = got.containsKey(rwPatronBadge);
+    final patron = Paper(
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Press(
+                onTap: () => openReward(context, rwPatronBadge),
+                scale: .95,
+                label: '${rwById[rwPatronBadge]!.zh}, ${tr(rwById[rwPatronBadge]!.name, app.lang)}${donor ? '' : ', ${t.rwLocked}'}',
+                child: RwBadge(rwPatronBadge, size: 92, locked: !donor),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: '护法',
+                            style: F.s(22, family: F.brush, c: donor ? p.fg : p.soft),
+                          ),
+                          TextSpan(
+                            text: '  hùfǎ',
+                            style: F.s(13, c: p.soft),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(donor ? t.rwPatronOn : t.rwPatronOff, style: F.s(13.5, c: p.soft, h: 1.4)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          GridView.count(
+            crossAxisCount: 4,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 8,
+            childAspectRatio: w >= 600 ? .74 : .6,
+            children: [
+              for (final d in rwPatron)
+                if (d.id != rwPatronBadge) _Cell(d, got: got[d.id], lines: 2),
+            ],
+          ),
+          if (!donor && app.openDonate != null) ...[
+            const SizedBox(height: 10),
+            Tonal(label: t.rwPatronGo, onTap: () => app.openDonate?.call(context)),
+          ],
+        ],
+      ),
+    );
+
     return Stack(
       children: [
         ListView(
@@ -231,7 +296,7 @@ class _RewardsState extends State<RewardsScreen> {
                           TextSpan(
                             children: [
                               TextSpan(
-                                text: app.fmt(got.length),
+                                text: app.fmt(rw.count),
                                 style: F.s(34, w: FontWeight.w300, c: p.fg, feat: F.tab, ls: -1),
                               ),
                               TextSpan(
@@ -276,6 +341,8 @@ class _RewardsState extends State<RewardsScreen> {
             Paper(padding: const EdgeInsets.fromLTRB(10, 14, 10, 10), child: grid(RwKind.title)),
             SecTitle(t.rwRelics),
             Paper(padding: const EdgeInsets.fromLTRB(10, 14, 10, 10), child: grid(RwKind.relic)),
+            SecTitle(t.dnT),
+            patron,
             SecTitle(t.rwSeals),
             Paper(
               padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
@@ -353,7 +420,8 @@ class _Cell extends StatelessWidget {
   final RwDef d;
   final num? got;
   final (int, int)? prog;
-  const _Cell(this.d, {this.got, this.prog});
+  final int lines; // lines for the name (the donors' titles are longer)
+  const _Cell(this.d, {this.got, this.prog, this.lines = 1});
   @override
   Widget build(BuildContext context) {
     final th = Th.of(context);
@@ -376,11 +444,16 @@ class _Cell extends StatelessWidget {
             maxLines: 1,
             style: F.s(14, family: F.hz, w: FontWeight.w700, c: on ? p.fg : p.soft),
           ),
-          Text(
-            name,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: F.s(11.5, c: p.soft),
+          SizedBox(
+            // the same height for every name in a row, so the pictures line up
+            height: lines > 1 ? MediaQuery.textScalerOf(context).scale(11.5) * 1.2 * lines + 1 : null,
+            child: Text(
+              name,
+              maxLines: lines,
+              textAlign: TextAlign.center,
+              overflow: TextOverflow.ellipsis,
+              style: F.s(11.5, c: p.soft, h: 1.2),
+            ),
           ),
           if (!on && prog != null) ...[
             const SizedBox(height: 4),
@@ -451,7 +524,7 @@ Future<void> openReward(BuildContext context, String id) {
         ],
         const SizedBox(height: 16),
         _QuoteBox(q),
-        if (d.kind == RwKind.title && at != null) ...[
+        if (d.wearable && at != null) ...[
           const SizedBox(height: 16),
           worn
               ? Tonal(

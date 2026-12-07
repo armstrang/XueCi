@@ -208,11 +208,11 @@ void main() {
       await t.pump(const Duration(milliseconds: 500));
       expect(app.soulTab, 0);
       expect(find.text('Soul Sea'), findsWidgets);
-      // v14 · 100 %: the full statistics open from the journey card under the dial
-      await t.scrollUntilVisible(find.text(app.t.jrMore), 300, scrollable: find.byType(Scrollable).first);
-      Scrollable.ensureVisible(t.element(find.text(app.t.jrMore)), alignment: .5);
+      // the full statistics open from the path card under the dial (Dec 2026: mastery and path in one card)
+      await t.scrollUntilVisible(find.text(app.t.pcStats), 300, scrollable: find.byType(Scrollable).first);
+      Scrollable.ensureVisible(t.element(find.text(app.t.pcStats)), alignment: .5);
       await t.pump(const Duration(milliseconds: 300));
-      await t.tap(find.text(app.t.jrMore));
+      await t.tap(find.text(app.t.pcStats));
       await t.pump(const Duration(milliseconds: 500));
       expect(app.soulTab, 1);
       expect(find.text('Statistics'), findsOneWidget);

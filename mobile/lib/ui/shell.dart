@@ -5,6 +5,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -754,11 +755,22 @@ class _Gated extends StatelessWidget {
 /// blur behind floating glass, the mist and the orb's turn until it has stopped for 120 ms
 Timer? _scrollRest;
 int _scrollsActive = 0;
+// a scroll can start inside a layout (a page grew shorter under a scrolled list and springs back): then the change
+// waits for the end of the frame, since listeners may not rebuild during one
+void _setScrolling(bool v) {
+  final b = SchedulerBinding.instance;
+  if (b.schedulerPhase == SchedulerPhase.persistentCallbacks) {
+    b.addPostFrameCallback((_) => scrolling.value = v);
+  } else {
+    scrolling.value = v;
+  }
+}
+
 bool _scrollNote(ScrollNotification n) {
   if (n is ScrollStartNotification) {
     _scrollsActive++;
     _scrollRest?.cancel();
-    scrolling.value = true;
+    _setScrolling(true);
   } else if (n is ScrollEndNotification) {
     _scrollsActive = math.max(0, _scrollsActive - 1);
     if (_scrollsActive == 0) {

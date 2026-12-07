@@ -1,5 +1,7 @@
 // Rewards, the charm, Sharp Ear, weak simulation kinds and the look back (Dec 2026): the rules, the data they keep and
 // the backup code that carries them.
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xueci/app/app.dart';
 import 'package:xueci/app/backup.dart';
@@ -25,8 +27,9 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('every reward has its picture, its line and four languages', () {
-    for (final d in rwDefs) {
+    for (final d in [...rwDefs, ...rwPatron]) {
       expect(rwQuotes[d.quote], isNotNull, reason: d.id);
+      expect(File('assets/badges/${d.id}.png').existsSync(), isTrue, reason: d.id);
       for (final s in [d.name.$1, d.name.$2, d.name.$3, d.name.$4, d.cond.$1, d.cond.$2, d.cond.$3, d.cond.$4]) {
         expect(s.trim(), isNotEmpty, reason: d.id);
       }
@@ -47,6 +50,21 @@ void main() {
     app.rw.seen();
     expect(app.rw.pending, isEmpty);
     expect(app.rw.has('start'), isTrue);
+  });
+
+  test('a donation gives the 护法 badge and the four titles at once; they are not counted with the rest', () async {
+    app = await boot();
+    app.rw.check();
+    expect(app.rw.has(rwPatronBadge), isFalse);
+    app.donAdd(1);
+    final f = app.rw.check();
+    expect(f.toSet(), containsAll(rwPatron.map((d) => d.id)));
+    expect(app.rw.count, 0);
+    app.rw.wear('pZongmen');
+    expect(app.rw.title, 'pZongmen');
+    app.rw.wear(rwPatronBadge);
+    expect(app.rw.title, isNull, reason: 'the badge is not a title');
+    expect(app.rw.check(), isEmpty);
   });
 
   test('30 days of streak give a charm; a missed day that would break the run takes it', () async {

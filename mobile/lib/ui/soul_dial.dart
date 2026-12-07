@@ -538,7 +538,7 @@ class ElPanel extends StatelessWidget {
 }
 
 /// "Perjalananmu": three numbers on paper (cultivation days, solid words, accuracy of the last 7 days), the practice
-/// of the last 14 days as bars (scrub to read a day), the mastery of the realm's level
+/// of the last 14 days as bars (scrub to read a day); the level's mastery went into the path card (realm.dart PathCard)
 class Journey extends StatefulWidget {
   const Journey({super.key});
   @override
@@ -574,8 +574,6 @@ class _JourneyState extends State<Journey> {
     final live = app.memo('tileLive', app.tileLive);
     final r = app.lm.realm();
     final st = app.realmStage(r);
-    final L = r < 1 ? app.level : app.lm.baseLevel();
-    final S = app.memo('sum$L', () => app.summary(app.by(L)));
     final days = app.memo('days14', _days);
     final hi = days.fold<int>(1, math.max);
     // the three numbers in one short strip (Josh, Dec 2026: the three tiles merged and made compact), each with its
@@ -714,98 +712,6 @@ class _JourneyState extends State<Journey> {
                   );
                 },
               ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        Paper(
-          radius: 24,
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    width: 38,
-                    height: 38,
-                    decoration: BoxDecoration(color: p.sky.lav, borderRadius: BorderRadius.circular(12)),
-                    alignment: Alignment.center,
-                    child: Text(
-                      '词',
-                      style: F.s(17, family: F.hz, w: FontWeight.w700, c: p.sky.lavInk, h: 1),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          t.jrMastery(L),
-                          style: F.s(15.5, w: FontWeight.w600, c: p.fg),
-                        ),
-                        Text(t.jrLevelN(app.fmt(S.n)), style: F.s(12.5, c: p.soft)),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Count(
-                S.green,
-                show: (g) => Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text: app.fmt(g),
-                        style: F.s(40, w: FontWeight.w300, c: p.fg, ls: -1.4),
-                      ),
-                      TextSpan(
-                        text: '  ${t.jrSolidU}',
-                        style: F.s(14, c: p.soft),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(5),
-                child: SizedBox(
-                  height: 10,
-                  child: Row(
-                    children: [
-                      for (final (n, c) in [(S.none + S.red, p.sunk), (S.yellow, p.sYellow), (S.green, p.good)])
-                        if (n > 0)
-                          Expanded(
-                            flex: n,
-                            child: ColoredBox(color: c),
-                          ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
-              Row(
-                children: [
-                  for (final (l, n) in [(t.jrNew, S.none + S.red), (t.jrGrow, S.yellow), (t.jrSolidL, S.green)])
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(l, style: F.s(12, c: p.soft)),
-                          Text(
-                            app.fmt(n),
-                            style: F.s(16, w: FontWeight.w600, c: p.fg, feat: F.tab),
-                          ),
-                        ],
-                      ),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Tonal(label: t.jrMore, onTap: () => app.openStatsFull()),
             ],
           ),
         ),

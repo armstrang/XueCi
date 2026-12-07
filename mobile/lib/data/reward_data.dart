@@ -1,6 +1,7 @@
 /// The rewards (Josh, Dec 2026: "rewards for motivation", simple static badges like Duolingo's achievements, one
 /// mascot in a different costume per badge like LingoDeer; every reward its own picture, never a variant of another):
-/// medals 勋章 with Huhu in a costume, titles 称号 (words to wear), the five streak treasures 灵宝 and the unit seals 印.
+/// medals 勋章 with Huhu in a costume, titles 称号 (words to wear), the five streak treasures 灵宝 and the unit seals 印;
+/// apart from them, the donors' 护法 badge and titles (rwPatron).
 /// Each carries a classical line (the audited list "Kutipan 36 pusaka", Dec 2026) in Chinese with its meaning.
 /// Texts are in the four study languages: (id, en, th, vi). The pictures are `assets/badges/<id>.png` (art/badges.html).
 library;
@@ -20,7 +21,7 @@ class RwQuote {
   const RwQuote(this.zh, this.py, this.src, this.mean);
 }
 
-enum RwKind { medal, title, relic }
+enum RwKind { medal, title, relic, patron }
 
 class RwDef {
   final String id;
@@ -32,6 +33,9 @@ class RwDef {
   /// for a count: what it needs (the page shows how far you are)
   final int need;
   const RwDef(this.id, this.kind, this.zh, this.py, this.name, this.cond, this.quote, {this.need = 0});
+
+  /// a title can be worn: the titles, and the donors' titles (not their badge)
+  bool get wearable => kind == RwKind.title || (kind == RwKind.patron && id != rwPatronBadge);
 }
 
 /// the classical lines, by their number in the audited list
@@ -197,6 +201,37 @@ const rwQuotes = <int, RwQuote>{
     "The day will come to ride the long wind through the waves; I'll raise my sail to the clouds and cross the sea.",
     'สักวันจะถึงเวลาลมแรงฝ่าคลื่น จะชักใบเรือสูงเสียดเมฆข้ามทะเลกว้าง',
     'Rồi sẽ có lúc cưỡi gió phá sóng, giương thẳng buồm mây vượt biển khơi.',
+  )),
+  // the donors' lines (outside the audited 36; checked against the classics, Dec 2026)
+  101: RwQuote('德不孤，必有邻', 'dé bù gū, bì yǒu lín', '《论语·里仁》', (
+    'Kebaikan tidak pernah sendirian; ia pasti punya tetangga.',
+    'Virtue is never alone; it is sure to have neighbours.',
+    'คุณธรรมไม่เคยโดดเดี่ยว ย่อมมีเพื่อนบ้านเสมอ',
+    'Người có đức không cô độc, ắt có láng giềng.',
+  )),
+  102: RwQuote('二人同心，其利断金', 'èr rén tóng xīn, qí lì duàn jīn', '《周易·系辞上》', (
+    'Dua orang yang sehati, ketajamannya bisa memotong logam.',
+    'When two are of one heart, their edge can cut through metal.',
+    'สองคนใจเดียวกัน คมแรงพอจะตัดโลหะได้',
+    'Hai người đồng lòng, sắc bén chặt đứt kim loại.',
+  )),
+  103: RwQuote('投我以桃，报之以李', 'tóu wǒ yǐ táo, bào zhī yǐ lǐ', '《诗经·大雅·抑》', (
+    'Kamu memberiku buah persik, kubalas dengan buah plum.',
+    'You give me a peach; I give back a plum.',
+    'ท่านมอบลูกท้อให้ข้า ข้าตอบแทนด้วยลูกพลัม',
+    'Người tặng ta quả đào, ta đáp lại quả mận.',
+  )),
+  104: RwQuote('己欲立而立人，己欲达而达人', 'jǐ yù lì ér lì rén, jǐ yù dá ér dá rén', '《论语·雍也》', (
+    'Kalau ingin berdiri tegak, bantu orang lain berdiri; kalau ingin sampai, bantu orang lain sampai.',
+    'Wishing to stand, help others stand; wishing to arrive, help others arrive.',
+    'อยากยืนหยัดได้ ก็ช่วยให้ผู้อื่นยืนได้ อยากไปถึง ก็ช่วยให้ผู้อื่นไปถึง',
+    'Mình muốn đứng vững thì giúp người đứng vững; mình muốn thành đạt thì giúp người thành đạt.',
+  )),
+  105: RwQuote('道不远人', 'dào bù yuǎn rén', '《中庸》', (
+    'Jalan itu tidak jauh dari manusia.',
+    'The Way is not far from people.',
+    'มรรคาไม่ได้อยู่ห่างไกลจากผู้คน',
+    'Đạo không xa người.',
   )),
 };
 
@@ -548,4 +583,54 @@ const rwDefs = <RwDef>[
 /// the unit seals share one line
 const rwSealQuote = 28;
 
-final rwById = {for (final d in rwDefs) d.id: d};
+/// 护法 (Josh, Dec 2026): a donor's badge and four titles, shown in their own part of the collection (not counted in
+/// the rewards above). Before a donation they show as silhouettes with their names; any donation opens all five.
+/// A thank-you (penghargaan): nothing in learning is locked behind them.
+const rwPatronBadge = 'hufa';
+const _dnCond = (
+  'Didapat dengan donasi apa pun.',
+  'Earned with any donation.',
+  'ได้รับเมื่อบริจาคครั้งใดก็ได้',
+  'Nhận được với bất kỳ khoản ủng hộ nào.',
+);
+const rwPatron = <RwDef>[
+  RwDef(rwPatronBadge, RwKind.patron, '护法', 'hùfǎ', ('Pelindung', 'Guardian', 'ผู้พิทักษ์', 'Hộ pháp'), _dnCond, 101),
+  RwDef(
+    'pHufa',
+    RwKind.patron,
+    '护法',
+    'hùfǎ',
+    ('Pelindung Ajaran', 'Guardian of the Teaching', 'ผู้พิทักษ์คำสอน', 'Người hộ pháp'),
+    _dnCond,
+    102,
+  ),
+  RwDef(
+    'pZongmen',
+    RwKind.patron,
+    '宗门恩人',
+    'zōngmén ēnrén',
+    ('Penyelamat Sekte', 'Saviour of the Sect', 'ผู้มีพระคุณของสำนัก', 'Ân nhân tông môn'),
+    _dnCond,
+    103,
+  ),
+  RwDef(
+    'pJishi',
+    RwKind.patron,
+    '济世',
+    'jìshì',
+    ('Penyelamat Manusia', 'Saviour of Mankind', 'ผู้ช่วยเหลือมวลมนุษย์', 'Cứu thế'),
+    _dnCond,
+    104,
+  ),
+  RwDef(
+    'pHudao',
+    RwKind.patron,
+    '护道者',
+    'hùdàozhě',
+    ('Penjaga Jalan', 'Keeper of the Way', 'ผู้พิทักษ์มรรคา', 'Người hộ đạo'),
+    _dnCond,
+    105,
+  ),
+];
+
+final rwById = {for (final d in [...rwDefs, ...rwPatron]) d.id: d};

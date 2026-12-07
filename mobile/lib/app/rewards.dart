@@ -1,6 +1,7 @@
 /// The rewards (Dec 2026, Josh: rewards for motivation; the plan "Kilas balik, hadiah, dan latihan pintar"): medals,
 /// titles, the streak's treasures and the unit seals, all earned by real work with a plain rule (no draws, nothing
-/// bought: a donation unlocks nothing), and the streak charm 护身符. Kept in `xc_rw` (in backup codes as `rw`):
+/// bought), and the streak charm 护身符. Apart from them, the 护法 badge and titles thank a donor (rwPatron: any
+/// donation gives all five; they unlock nothing in learning and are not counted with the rest). Kept in `xc_rw` (in backup codes as `rw`):
 ///   g  {id: minute earned}                 medals, titles, treasures
 ///   u  {"L-u": minute}                      unit seals (every word of the unit solid)
 ///   t  the title worn (an id of a title earned) or null
@@ -35,10 +36,13 @@ class RewardBook {
   List<String> get pending => [for (final x in (j['p'] as List?) ?? const []) '$x'];
   String? get title {
     final t = j['t'];
-    return t is String && got.containsKey(t) && rwById[t]?.kind == RwKind.title ? t : null;
+    return t is String && got.containsKey(t) && (rwById[t]?.wearable ?? false) ? t : null;
   }
 
   bool has(String id) => got.containsKey(id);
+
+  /// the rewards earned by practice (the donors' ones apart)
+  int get count => rwDefs.where((d) => got.containsKey(d.id)).length;
 
   /// the last check was the first ever (what the learner already had came in quietly)
   bool welcome = false;
@@ -285,6 +289,15 @@ class RewardBook {
       if (!g.containsKey(d.id) && met(d, f)) {
         g[d.id] = now;
         fresh.add(d.id);
+      }
+    }
+    // 护法: a donation (xc_dn) gives the badge and the four titles at once
+    if (a.patron) {
+      for (final d in rwPatron) {
+        if (!g.containsKey(d.id)) {
+          g[d.id] = now;
+          fresh.add(d.id);
+        }
       }
     }
     for (final k in solidUnits()) {

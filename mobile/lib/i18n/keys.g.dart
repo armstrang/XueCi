@@ -719,6 +719,14 @@ mixin L10Keys {
   String get orderDone => s('orderDone');
   Map<String, dynamic> get partN => (v('partN') as Map?)?.cast<String, dynamic>() ?? const {};
   String get pathM => s('pathM');
+  String pcEta(Object? a0) => f('pcEta', [a0]);
+  String get pcGrow => s('pcGrow');
+  String get pcPt => s('pcPt');
+  String pcSolid(Object? a0) => f('pcSolid', [a0]);
+  String get pcStats => s('pcStats');
+  String get pcToward => s('pcToward');
+  String get pcUntested => s('pcUntested');
+  String pcWords(Object? a0) => f('pcWords', [a0]);
   String get peekHold => s('peekHold');
   String get peekL => s('peekL');
   String get peekTap => s('peekTap');
@@ -931,6 +939,9 @@ mixin L10Keys {
   String rwNewN(Object? a0) => f('rwNewN', [a0]);
   String get rwNote => s('rwNote');
   String get rwOpenAll => s('rwOpenAll');
+  String get rwPatronGo => s('rwPatronGo');
+  String get rwPatronOff => s('rwPatronOff');
+  String get rwPatronOn => s('rwPatronOn');
   String get rwRelics => s('rwRelics');
   String rwRowSub(Object? a0, Object? a1) => f('rwRowSub', [a0, a1]);
   String rwSealToast(Object? a0, Object? a1) => f('rwSealToast', [a0, a1]);
