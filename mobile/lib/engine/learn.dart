@@ -3764,6 +3764,26 @@ class LM {
     ls.remove('xc_fit');
   }
 
+  /// Restores answer logs from a HUHU2 file/cloud backup or merged log list (capped at 30,000 entries).
+  void restoreLogs(List<LogE> entries) {
+    final sorted = List<LogE>.of(entries)..sort((a, b) => a.t.compareTo(b.t));
+    final trimmed = sorted.length > 30000 ? sorted.sublist(sorted.length - 30000) : sorted;
+    if (trimmed.length >= 2000) {
+      final split = trimmed.length - 1000;
+      logA = trimmed.sublist(0, split);
+      logR = trimmed.sublist(split);
+    } else {
+      logA = [];
+      logR = trimmed;
+    }
+    _logCache = null;
+    _confMap = null;
+    _medCache.clear();
+    _last = null;
+    ls.set('xc_logA', logA.map((x) => x.toJson()).toList());
+    ls.set('xc_log', logR.map((x) => x.toJson()).toList());
+  }
+
   void clearLog() {
     clearLogs();
     W = List.of(fsrs.w0);

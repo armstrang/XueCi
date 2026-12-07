@@ -17,6 +17,7 @@
 -keep class com.armstrang.xueci.MainActivity { *; }
 -keep class com.armstrang.xueci.XueciWidget { *; }
 -keep class com.armstrang.xueci.XueciWordWidget { *; }
+-keep class com.armstrang.xueci.XueciStreakWidget { *; }
 -keep class com.armstrang.xueci.ReminderReceiver { *; }
 
 # Keep @JavascriptInterface bridge class & method used by legacy v1.x WebView migration
@@ -27,8 +28,10 @@
     @android.webkit.JavascriptInterface <methods>;
 }
 
-# Keep Google Play Billing client API classes (Donate.kt uses billing:8.0.0; AAR also bundles consumer rules)
+# Keep Google Play Billing & Google Play Services Auth client API classes
 -keep class com.android.billingclient.api.** { *; }
+-keep class com.google.android.gms.auth.** { *; }
+-dontwarn com.google.android.gms.**
 
 # Keep sherpa-onnx JNI classes, constructors, fields, and native methods accessed by name from libsherpa-onnx-jni.so
 -keep class com.k2fsa.sherpa.onnx.** { *; }

@@ -26,6 +26,7 @@ import '../i18n/l10.dart';
 import 'bct_prog.dart';
 import 'bct_rank.dart';
 import 'daily_talk.dart';
+import 'drive_sync.dart';
 import 'ear.dart';
 import 'grammar.dart';
 import 'hskk.dart';
@@ -1337,7 +1338,20 @@ class App extends ChangeNotifier {
     go('session');
   }
 
-  // ---------------------------------------------------------------- backup timing (xc_bk = ms since 1970, as v1.x)
+  // ---------------------------------------------------------------- backup timing & Google Drive sync
+  final DriveSyncController driveSync = DriveSyncController();
+  int _lastDirtySig = -1;
+
+  /// Marks Google Drive sync dirty when local progress counts change (no-op when disconnected).
+  void noteDriveDirty() {
+    if (!driveSync.state.connected) return;
+    final sig = lm.stats.length * 31 + lm.logA.length + lm.logR.length + gprog.j.length + bprog.j.length;
+    if (sig != _lastDirtySig) {
+      _lastDirtySig = sig;
+      driveSync.markDirty(this);
+    }
+  }
+
   int nowMs() => lm.now() * 60000 + fsrs.epochMs;
   int practisedN([Map<String, List<num>>? st]) =>
       (st ?? lm.stats).values.where((e) => e.length > 1 && e[0] + e[1] > 0).length;
@@ -1518,7 +1532,10 @@ class App extends ChangeNotifier {
     Timer(const Duration(milliseconds: 1500), () => Native.I.setWords(json.encode(wordsPayload())));
   }
 
-  void changed() => notifyListeners();
+  void changed() {
+    noteDriveDirty();
+    notifyListeners();
+  }
 
   /// The engine's views of the data (soul, streak, stability, advice…) cost real time on a phone, and several screens
   /// and rebuilds ask for the same ones. They are kept while progress data, minute, TTS state, and band are unchanged.

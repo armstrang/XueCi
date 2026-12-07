@@ -105,9 +105,11 @@ class _XueCiAppState extends State<XueCiApp> with WidgetsBindingObserver {
         s == AppLifecycleState.detached) {
       app.lm.pause();
       app.store.flush();
+      if (!App.underTest) unawaited(app.driveSync.syncIfDue(app, onBackground: true));
     }
     if (s == AppLifecycleState.resumed) {
       Native.I.ttsStatus().then((_) => app.changed());
+      if (!App.underTest) unawaited(app.driveSync.syncIfDue(app));
       app.changed();
     }
   }
