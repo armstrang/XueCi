@@ -136,7 +136,7 @@ void main() {
     await shot(t, 'home-small-black', size: const Size(360, 680));
   });
 
-  // the opening (v14): 学词 writes itself, the brush adds the dot, the ink flies into the orb, Home
+  // the opening (v14, Huhulingo): the name, XUECI, the 学词 seal lands, its ink flies into the orb, Home
   for (final (th, bct) in [('dark', false), ('light', false), ('dark', true)]) {
     final name = bct ? '$th-bct' : th;
     testWidgets('splash, $name', (t) async {
@@ -148,7 +148,7 @@ void main() {
       splashOn = true;
       await t.pumpWidget(const XueCiApp());
       var at = 0;
-      for (final ms in th == 'dark' ? [300, 700, 1000, 1400, 2100] : [700, 1400]) {
+      for (final ms in th == 'dark' ? [300, 560, 700, 1000, 1400, 2100] : [400, 700, 1400]) {
         await t.pump(Duration(milliseconds: ms - at));
         at = ms;
         expect(splashPlaying.value, ms < 1820);

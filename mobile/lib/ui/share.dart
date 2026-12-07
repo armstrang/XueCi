@@ -89,8 +89,8 @@ Future<Uint8List> drawCard() async {
   }
 
   // the wordmark and the date
-  final xw = text('Xue', tx(54, FontWeight.w800, _ink), 80, 120, align: -1);
-  text('Ci', tx(54, FontWeight.w800, const Color(0xFF6DBBEA)), 80 + xw, 120, align: -1);
+  final xw = text('Huhu', tx(54, FontWeight.w800, _ink), 80, 120, align: -1);
+  text('lingo', tx(54, FontWeight.w800, const Color(0xFF6DBBEA)), 80 + xw, 120, align: -1);
   text('MANDARIN', tx(20, FontWeight.w800, _gold, ls: 7), 82, 154, align: -1);
   final today = lm.dayDate(lm.today());
   text(DateFormat.yMMMd(app.intlLoc).format(today), tx(26, FontWeight.w500, _ink.withValues(alpha: .62)), w - 80, 120, align: 1);
@@ -178,7 +178,7 @@ Future<Uint8List> drawCard() async {
     );
     text(h2, hz(26, c), x, y + 9);
   }
-  text('XueCi Mandarin', tx(22, FontWeight.w500, _ink.withValues(alpha: .45)), cx, 1318);
+  text('Huhulingo', tx(22, FontWeight.w500, _ink.withValues(alpha: .45)), cx, 1318);
 
   final img = await rec.endRecording().toImage(w.toInt(), h.toInt());
   final bytes = await img.toByteData(format: ui.ImageByteFormat.png);

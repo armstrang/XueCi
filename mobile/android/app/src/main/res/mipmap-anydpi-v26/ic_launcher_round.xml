@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 词 on red (night and gold in mipmap-night-*: dark theme, if the launcher follows it) is the whole background
-     layer (art/icon.html, art/make_icons.py); nothing floats above it -->
+<!-- Huhu the tiger cub in a cream moon on seal red (art/icon.html, art/make_icons.py) is the whole
+     background layer; nothing floats above it. No night variant: the icon is already dark. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@mipmap/ic_launcher_background" />
     <foreground android:drawable="@android:color/transparent" />

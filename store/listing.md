@@ -1,4 +1,4 @@
-# XueCi Mandarin — isi halaman Google Play
+# Huhulingo — isi halaman Google Play
 
 Salin teks di bawah ke **Play Console → Grow → Store presence → Main store listing**.
 Bahasa utama: **Indonesia**; tambahkan **English**, **ไทย** dan **Tiếng Việt** sebagai terjemahan.
@@ -16,16 +16,16 @@ Angka yang dipakai (dihitung dari repo, 25 Nov 2026): 5.334 kata HSK 1–6; 451 
 
 ## Bahasa Indonesia
 
-**Nama aplikasi** (maks. 30): XueCi Mandarin
+**Nama aplikasi** (maks. 30): Huhulingo: Mandarin & HSK
 
 **Deskripsi singkat** (maks. 80):
 Hafal 5.334 kata HSK, naik ranah 凡人 sampai 飞升, plus Mandarin bisnis.
 
 **Deskripsi lengkap** (maks. 4.000):
 
-XueCi Mandarin (学词, "belajar kata") membantu kamu menghafal semua kosakata HSK 1 sampai 6 dari silabus HSK 3.0: 5.334 kata, lengkap dengan pinyin, arti, dan contoh kalimat berpinyin. Ada juga jalur Mandarin bisnis (BCT) dan latihan bicara.
+Huhulingo (学词, "belajar kata") membantu kamu menghafal semua kosakata HSK 1 sampai 6 dari silabus HSK 3.0: 5.334 kata, lengkap dengan pinyin, arti, dan contoh kalimat berpinyin. Ada juga jalur Mandarin bisnis (BCT) dan latihan bicara.
 
-Kenapa kata yang kamu hafal minggu lalu bisa hilang? Karena cara mengulangnya. XueCi dibangun dari riset tentang ingatan: kamu mengulang dengan jeda, bukan sekaligus. Kamu diminta mengingat, bukan sekadar membaca ulang.
+Kenapa kata yang kamu hafal minggu lalu bisa hilang? Karena cara mengulangnya. Huhulingo dibangun dari riset tentang ingatan: kamu mengulang dengan jeda, bukan sekaligus. Kamu diminta mengingat, bukan sekadar membaca ulang.
 
 LATIHAN SETIAP HARI
 Buka aplikasi, ketuk Mulai. Isinya kata yang hampir kamu lupa, beberapa kata baru, dan latihan untuk kelemahanmu. Jadwalnya menyesuaikan diri dengan cara kamu mengingat. Pilih tujuanmu: naik level sebelum tanggal tertentu, siap ujian HSK, atau santai tanpa target. Sibuk? Ada latihan 2 menit.
@@ -69,7 +69,7 @@ Hafalkan kata dari layar utama: satu kata per tampilan, dengan hanzi, pinyin ber
 GRATIS DAN PRIBADI
 Tanpa iklan, tanpa akun. Belajar dan latihan jalan tanpa internet. Kalau mau, kamu bisa berdonasi sebagai 护法, tapi tidak ada fitur yang dikunci. Progresmu hanya tersimpan di HP dan bisa dipindah ke HP lain dengan kode cadangan. Tersedia dalam bahasa Indonesia, English, ไทย, dan Tiếng Việt.
 
-Daftar kata dan pinyin berdasarkan data terbuka hsk30. XueCi Mandarin adalah aplikasi independen dan tidak berafiliasi dengan penyelenggara ujian HSK atau BCT. Latihan BCT bukan soal resmi.
+Daftar kata dan pinyin berdasarkan data terbuka hsk30. Huhulingo adalah aplikasi independen dan tidak berafiliasi dengan penyelenggara ujian HSK atau BCT. Latihan BCT bukan soal resmi.
 
 **Catatan rilis** (maks. 500):
 v1.14: Percakapan harian, 120 adegan HSK 1–6 yang kamu ucapkan giliran demi giliran. Pengenal suara Mandarin kini ada di dalam aplikasi, jadi latihan bicara jalan tanpa internet. Shadowing tata bahasa dan BCT, menulis hanzi di kotak 田字格, grafik di Lautan Jiwa, dan widget streak. Jadwal ulang memakai FSRS-6. Aplikasi lebih cepat dibuka dan lebih mulus.
@@ -78,16 +78,16 @@ v1.14: Percakapan harian, 120 adegan HSK 1–6 yang kamu ucapkan giliran demi gi
 
 ## English
 
-**App name** (max 30): XueCi Mandarin
+**App name** (max 30): Huhulingo: Mandarin & HSK
 
 **Short description** (max 80):
 Learn 5,334 HSK words, rise from 凡人 to 飞升, plus business Chinese.
 
 **Full description** (max 4,000):
 
-XueCi Mandarin (学词, "learn words") helps you learn every HSK 1 to 6 word from the HSK 3.0 syllabus: 5,334 words, each with pinyin, a meaning and an example sentence with pinyin. It also has a business Chinese track (BCT) and speaking practice.
+Huhulingo (学词, "learn words") helps you learn every HSK 1 to 6 word from the HSK 3.0 syllabus: 5,334 words, each with pinyin, a meaning and an example sentence with pinyin. It also has a business Chinese track (BCT) and speaking practice.
 
-Why do the words you learned last week slip away? It's how you review them. XueCi is built on memory research: you review with gaps, not all at once. You're asked to recall, not just reread. And the app knows when it's time to stop and sleep.
+Why do the words you learned last week slip away? It's how you review them. Huhulingo is built on memory research: you review with gaps, not all at once. You're asked to recall, not just reread. And the app knows when it's time to stop and sleep.
 
 A LITTLE EVERY DAY
 Open the app and tap Start. You get the words you're about to forget, a few new ones, and practice on your weak spots. Reviews adapt to how you remember. Pick a goal: a level by a date, the HSK exam, or no target at all. Short on time? There's a 2-minute practice.
@@ -131,7 +131,7 @@ Memorise from your home screen: one word at a time, with the hanzi, pinyin in to
 FREE AND PRIVATE
 No ads, no account. Learning and practice work without internet. You can donate as a 护法 if you like, but nothing is ever locked. Your progress stays on your phone and moves to a new one with a backup code. Available in Indonesian, English, Thai and Vietnamese.
 
-Word list and pinyin based on the open hsk30 data. XueCi Mandarin is an independent app and is not affiliated with the organisers of the HSK or BCT exams. BCT practice is not official exam material.
+Word list and pinyin based on the open hsk30 data. Huhulingo is an independent app and is not affiliated with the organisers of the HSK or BCT exams. BCT practice is not official exam material.
 
 **Release notes** (max 500):
 v1.14: Daily Conversation, 120 HSK 1–6 scenes you speak turn by turn. The Mandarin speech recognizer is now built into the app, so speaking practice works without internet. Shadowing for grammar and BCT, hanzi writing in a 田字格 grid, Soul Sea charts and a streak widget. Reviews use FSRS-6. Faster start and smoother scrolling.
@@ -140,16 +140,16 @@ v1.14: Daily Conversation, 120 HSK 1–6 scenes you speak turn by turn. The Mand
 
 ## ไทย
 
-**ชื่อแอป** (สูงสุด 30): XueCi Mandarin
+**ชื่อแอป** (สูงสุด 30): Huhulingo: Mandarin & HSK
 
 **คำอธิบายสั้น** (สูงสุด 80):
 ท่องศัพท์ HSK 5,334 คำ ไต่ระดับจาก 凡人 ถึง 飞升 พร้อมจีนธุรกิจ
 
 **คำอธิบายฉบับเต็ม** (สูงสุด 4,000):
 
-XueCi Mandarin (学词 แปลว่า "เรียนคำศัพท์") ช่วยให้คุณท่องคำศัพท์ HSK ระดับ 1 ถึง 6 ตามหลักสูตร HSK 3.0 ครบทั้ง 5,334 คำ พร้อมพินอิน ความหมาย และประโยคตัวอย่างที่มีพินอิน และมีเส้นทางภาษาจีนธุรกิจ (BCT) กับการฝึกพูดด้วย
+Huhulingo (学词 แปลว่า "เรียนคำศัพท์") ช่วยให้คุณท่องคำศัพท์ HSK ระดับ 1 ถึง 6 ตามหลักสูตร HSK 3.0 ครบทั้ง 5,334 คำ พร้อมพินอิน ความหมาย และประโยคตัวอย่างที่มีพินอิน และมีเส้นทางภาษาจีนธุรกิจ (BCT) กับการฝึกพูดด้วย
 
-ทำไมคำที่ท่องเมื่อสัปดาห์ก่อนถึงหายไป? เพราะวิธีทบทวน XueCi สร้างจากงานวิจัยเรื่องความจำ คุณทบทวนแบบเว้นช่วง ไม่ใช่อัดทีเดียว ต้องนึกให้ออก ไม่ใช่แค่อ่านซ้ำ และแอปรู้ว่าเมื่อไรควรหยุดไปนอน
+ทำไมคำที่ท่องเมื่อสัปดาห์ก่อนถึงหายไป? เพราะวิธีทบทวน Huhulingo สร้างจากงานวิจัยเรื่องความจำ คุณทบทวนแบบเว้นช่วง ไม่ใช่อัดทีเดียว ต้องนึกให้ออก ไม่ใช่แค่อ่านซ้ำ และแอปรู้ว่าเมื่อไรควรหยุดไปนอน
 
 ฝึกทุกวัน
 เปิดแอปแล้วแตะ เริ่ม จะได้คำที่ใกล้ลืม คำใหม่ไม่กี่คำ และแบบฝึกจุดอ่อน ตารางทบทวนใช้ FSRS และปรับตามวิธีจำของคุณ เลือกเป้าหมายได้: ขึ้นระดับก่อนวันที่กำหนด สอบ HSK หรือเรียนสบาย ๆ ไม่มีเป้า เวลาน้อย? มีแบบฝึก 2 นาที
@@ -193,7 +193,7 @@ BCT A และ B มีคำศัพท์ธุรกิจ 4,579 คำ พ
 ฟรีและเป็นส่วนตัว
 ไม่มีโฆษณา ไม่ต้องสมัครบัญชี เรียนและฝึกได้โดยไม่ต้องใช้อินเทอร์เน็ต หากต้องการ คุณบริจาคเป็น 护法 ได้ แต่ไม่มีฟีเจอร์ใดถูกล็อก ความคืบหน้าเก็บอยู่ในโทรศัพท์ของคุณ และย้ายไปเครื่องใหม่ได้ด้วยรหัสสำรอง มีภาษาอินโดนีเซีย อังกฤษ ไทย และเวียดนาม
 
-รายการคำและพินอินอิงจากข้อมูลเปิด hsk30 XueCi Mandarin เป็นแอปอิสระ ไม่เกี่ยวข้องกับผู้จัดสอบ HSK หรือ BCT แบบฝึก BCT ไม่ใช่ข้อสอบจริง
+รายการคำและพินอินอิงจากข้อมูลเปิด hsk30 Huhulingo เป็นแอปอิสระ ไม่เกี่ยวข้องกับผู้จัดสอบ HSK หรือ BCT แบบฝึก BCT ไม่ใช่ข้อสอบจริง
 
 **บันทึกการอัปเดต** (สูงสุด 500):
 v1.14: สนทนาประจำวัน 120 ฉากสำหรับ HSK 1–6 พูดทีละรอบ ระบบรู้จำเสียงภาษาจีนมีอยู่ในแอปแล้ว ฝึกพูดได้โดยไม่ต้องใช้อินเทอร์เน็ต ฝึกพูดตามประโยคไวยากรณ์และ BCT เขียนตัวอักษรในตาราง 田字格 กราฟในทะเลวิญญาณ และวิดเจ็ตวันต่อเนื่อง ตารางทบทวนใช้ FSRS-6 เปิดแอปเร็วขึ้นและลื่นขึ้น
@@ -202,16 +202,16 @@ v1.14: สนทนาประจำวัน 120 ฉากสำหรับ H
 
 ## Tiếng Việt
 
-**Tên ứng dụng** (tối đa 30): XueCi Mandarin
+**Tên ứng dụng** (tối đa 30): Huhulingo: Mandarin & HSK
 
 **Mô tả ngắn** (tối đa 80):
 Học 5.334 từ HSK, lên cảnh giới từ 凡人 đến 飞升, kèm tiếng Trung thương mại.
 
 **Mô tả đầy đủ** (tối đa 4.000):
 
-XueCi Mandarin (学词, "học từ") giúp bạn ghi nhớ toàn bộ từ vựng HSK 1 đến 6 theo giáo trình HSK 3.0: 5.334 từ, có pinyin, nghĩa và câu ví dụ có pinyin. Ứng dụng còn có lộ trình tiếng Trung thương mại (BCT) và luyện nói.
+Huhulingo (学词, "học từ") giúp bạn ghi nhớ toàn bộ từ vựng HSK 1 đến 6 theo giáo trình HSK 3.0: 5.334 từ, có pinyin, nghĩa và câu ví dụ có pinyin. Ứng dụng còn có lộ trình tiếng Trung thương mại (BCT) và luyện nói.
 
-Vì sao từ bạn học tuần trước lại quên? Do cách ôn. XueCi dựa trên nghiên cứu về trí nhớ: bạn ôn cách quãng chứ không dồn một lần. Bạn được yêu cầu nhớ lại, không chỉ đọc lại. Và ứng dụng biết khi nào nên dừng để đi ngủ.
+Vì sao từ bạn học tuần trước lại quên? Do cách ôn. Huhulingo dựa trên nghiên cứu về trí nhớ: bạn ôn cách quãng chứ không dồn một lần. Bạn được yêu cầu nhớ lại, không chỉ đọc lại. Và ứng dụng biết khi nào nên dừng để đi ngủ.
 
 HỌC MỘT CHÚT MỖI NGÀY
 Mở ứng dụng và chạm Bắt đầu. Bạn nhận những từ sắp quên, vài từ mới và bài tập cho điểm yếu. Lịch ôn dùng FSRS và thích nghi theo cách bạn ghi nhớ. Chọn mục tiêu: lên cấp trước một ngày, thi HSK, hoặc học thong thả không đặt mục tiêu. Ít thời gian? Có bài luyện 2 phút.
@@ -255,7 +255,7 @@ Học ngay từ màn hình chính: mỗi lần một từ, kèm chữ Hán, piny
 MIỄN PHÍ VÀ RIÊNG TƯ
 Không quảng cáo, không cần tài khoản. Học và luyện tập không cần Internet. Nếu muốn, bạn có thể ủng hộ với tư cách 护法, nhưng không có tính năng nào bị khóa. Tiến trình chỉ lưu trên điện thoại và chuyển sang máy mới bằng mã sao lưu. Có tiếng Indonesia, English, ไทย và Tiếng Việt.
 
-Danh sách từ và pinyin dựa trên dữ liệu mở hsk30. XueCi Mandarin là ứng dụng độc lập, không liên kết với đơn vị tổ chức kỳ thi HSK hay BCT. Bài luyện BCT không phải đề thi chính thức.
+Danh sách từ và pinyin dựa trên dữ liệu mở hsk30. Huhulingo là ứng dụng độc lập, không liên kết với đơn vị tổ chức kỳ thi HSK hay BCT. Bài luyện BCT không phải đề thi chính thức.
 
 **Ghi chú phát hành** (tối đa 500):
 v1.14: Hội thoại hằng ngày, 120 cảnh HSK 1–6 nói từng lượt. Bộ nhận dạng giọng nói tiếng Trung nay có sẵn trong ứng dụng, luyện nói không cần Internet. Luyện nói theo câu ngữ pháp và BCT, viết chữ Hán trong ô 田字格, biểu đồ Biển Hồn và widget chuỗi ngày. Lịch ôn dùng FSRS-6. Mở nhanh hơn và mượt hơn.
