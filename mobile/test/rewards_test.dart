@@ -67,6 +67,24 @@ void main() {
     expect(app.rw.check(), isEmpty);
   });
 
+  test('a BCT exam date: checked, kept in the backup code, and a pass gives 金榜', () async {
+    app = await boot();
+    app.setBctExam({'lv': 103, 'date': '2027-03-20'});
+    expect(app.bctExam, isNull, reason: 'only (A) 101 and (B) 102');
+    app.setBctExam({'lv': 102, 'date': '2027-03-20'});
+    final code = makeCode(app);
+    final other = await boot();
+    app = other;
+    expect(app.bctExam, isNull);
+    final b = await readCode(other, code);
+    expect(await applyCode(other, b!), isTrue);
+    expect(app.bctExam?['lv'], 102);
+    expect(app.examPassed, isFalse);
+    app.setBctExam({...app.bctExam!, 'res': 1});
+    expect(app.examPassed, isTrue);
+    expect(app.rw.check(), contains('exam'));
+  });
+
   test('30 days of streak give a charm; a missed day that would break the run takes it', () async {
     app = await boot();
     final lm = app.lm;

@@ -8,6 +8,8 @@ Regular changes to main produce alpha test builds. An explicitly authorized fina
 - Rewards: a new Collection page (from the Soul Sea) with medals, each one Huhu in a different costume, titles you can wear, five rare streak treasures and a seal for every unit whose words are all solid. Each reward carries a classical Chinese line with its meaning. Rewards are earned by practice only: nothing is drawn by luck or bought.
 - A thank-you for donors: the Collection has a 护法 part with one badge and four titles (Pelindung Ajaran, Penyelamat Sekte, Penyelamat Manusia, Penjaga Jalan). Before a donation they show as silhouettes with their names; any donation opens all five. They are for display only and are not counted with the rewards from practice.
 - The Soul Sea's word mastery and Path of Cultivation are one compact card: the realms, the stage and its bars, what comes next, and the level's new, growing and solid words.
+- Share a look back: each weekly, monthly or yearly look back can be shared as a picture (days, solid words, accuracy, the best simulation, rewards and your realm).
+- A date for the real BCT exam: set BCT (A) or (B) and its date in BCT Tests, see the countdown there, and tell the app how it went afterwards. A pass counts for 金榜.
 - Streak charms: every 30 days of streak give a charm (two at most); a missed day that would end the streak uses one.
 - Look back: on Monday a short look at last week (days, words, accuracy, simulations, rewards and what to do next), on the 1st the month, in January the year. All of them stay in the Soul Sea.
 - Sharp Ear: a listening practice for words that sound alike (tones, zh/z, an/ang and more), taken from your own mix-ups and from each level's list. Open it from the quiz settings.

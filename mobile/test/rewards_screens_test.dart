@@ -1,10 +1,16 @@
 // The Dec 2026 pages in screenshots (test/goldens/rw-*.png, not committed: look at them): the Soul Sea without the
 // cards that went, the collection, a reward's sheet, the new-reward sheet, the look back, Sharp Ear, the exam pill.
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xueci/app/app.dart';
+import 'package:xueci/app/wrap.dart' show Recap;
 import 'package:xueci/ui/glass.dart';
+import 'package:xueci/ui/exam_date.dart';
+import 'package:xueci/ui/recap.dart' show wrapName;
 import 'package:xueci/ui/rewards.dart';
+import 'package:xueci/ui/share.dart' show drawRecap;
 import 'package:xueci/ui/shell.dart' show navKey;
 
 import 'screens_test.dart' show bootApp, loadFonts, sample, shot;
@@ -126,5 +132,56 @@ void main() {
       }, lang: 'id'),
     );
     await shot(t, 'rw-home-exam');
+  });
+
+  // the look back as a picture to share, and the real BCT exam's date in Ujian BCT
+  testWidgets('the look back as a picture', (t) async {
+    await t.runAsync(() async {
+      await bootApp({...rich('dark'), 'xc_rw': '{"v":1,"g":{"start":1,"w100":2}}'}, lang: 'id');
+      app.wraps.keep();
+      final all = app.wraps.archive();
+      expect(all, isNotEmpty);
+      final w = all.first;
+      final png = await drawRecap(w, wrapName(w));
+      File('test/goldens/rw-recap-share.png').writeAsBytesSync(png);
+      expect(png.length, greaterThan(10000));
+      // a fuller month: weeks as bars, a simulation, two rewards
+      final m = Recap('m2026-11', 'month', w.from - 30, w.from - 1, {
+        'd': 19, 'so': 214, 'a': 1260, 'ok': 1046, 'nw': 160,
+        'rw': ['start', 'w100'],
+        'sim': [[0, 74], [0, 81]],
+      }, null, [
+        {'d': 4}, {'d': 6}, {'d': 3}, {'d': 6},
+      ]);
+      File('test/goldens/rw-recap-share-month.png').writeAsBytesSync(await drawRecap(m, wrapName(m)));
+    });
+  });
+
+  testWidgets('a BCT exam date counts down in Ujian BCT', (t) async {
+    await t.runAsync(() => bootApp(rich('light'), lang: 'id'));
+    app.setBctExam({'lv': 101, 'date': '2027-03-20'});
+    expect(app.bctExam?['lv'], 101);
+    await shot(
+      t,
+      'rw-bct-exam',
+      size: const Size(412, 1400),
+      before: () {
+        app.setStudy('bct');
+        app.go('exam');
+      },
+      act: () async => expect(find.textContaining('BCT（A） ·'), findsWidgets),
+    );
+  });
+
+  testWidgets('the BCT exam sheet', (t) async {
+    await t.runAsync(() => bootApp(rich('light'), lang: 'id'));
+    await shot(
+      t,
+      'rw-bct-sheet',
+      act: () async {
+        openBctExamSheet(navKey.currentContext!);
+        await t.pump(const Duration(milliseconds: 800));
+      },
+    );
   });
 }

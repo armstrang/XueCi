@@ -14,6 +14,7 @@ import 'hskk.dart' show hkMockMin, hkKindShort;
 import '../engine/learn.dart';
 import '../i18n/l10.dart';
 import 'bct_tower.dart' show openRankPath;
+import 'exam_date.dart' show bctExamPill, openBctExamSheet;
 import 'glass.dart';
 import 'icons.dart';
 import 'kit.dart';
@@ -1324,7 +1325,32 @@ class _BctHero extends StatelessWidget {
               ],
             ),
           ],
-          const SizedBox(height: 16),
+          // the real exam's date (Josh, Dec 2026): a countdown pill, or a quiet link to set one
+          const SizedBox(height: 12),
+          Builder(
+            builder: (c) {
+              final ex = bctExamPill(c);
+              final s = ex != null ? '${ex.text} ›' : '+ ${t.bxSetL}';
+              return Align(
+                alignment: Alignment.centerLeft,
+                child: Press(
+                  onTap: () => openBctExamSheet(context),
+                  scale: .96,
+                  label: ex?.text ?? t.bxSetL,
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 36),
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                    decoration: BoxDecoration(
+                      color: ex?.bg ?? p.sunk,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(s, style: F.s(13, w: FontWeight.w700, c: ex?.ink ?? p.fg)),
+                  ),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 14),
           GoBtn(label: t.exStartBct, onTap: onStart, wide: true, icon: I.chevRight),
         ],
       ),

@@ -1,4 +1,10 @@
-# Rencana rilis XueCi Mandarin di Google Play
+# Rencana rilis Huhulingo (dulu XueCi Mandarin) di Google Play
+
+Status 7 Desember 2026: aplikasi bernama **Huhulingo** (paket tetap `com.armstrang.xueci`); rilis stabil v1.15 sudah
+terbit, v1.16 dibangun dari `main` dengan `[release final 1.16]` (APK di GitHub, AAB terenkripsi ke branch `aab-out`).
+Langkah AAB di `build-apk.yml` gagal kalau secret `XC_UPLOAD_*` kosong, jadi rilis yang lulus berarti kuncinya terpasang.
+Donasi 护法 (Google Play Billing, konsumable sekali bayar) memberi penghargaan tampilan saja; Data safety tetap
+"tidak mengumpulkan data" dari aplikasi, pembayaran diproses Google Play.
 
 Status per 20 Oktober 2026: akun Play Console, GitHub Pages, email kontak, 12 tester dan uji di HP sudah siap (Josh). Aplikasi (Flutter) sedang diuji sebagai **1.0-alpha** (pre-release `v1.0-alpha-N` di
 GitHub Releases). Centang item di bawah saat selesai.
@@ -28,7 +34,7 @@ GitHub Releases). Centang item di bawah saat selesai.
   keytool -genkeypair -v -keystore xueci-upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000
   base64 -w0 xueci-upload.jks > upload.b64      # Windows: certutil -encode xueci-upload.jks upload.b64
   ```
-- [ ] Isi di repo → **Settings → Secrets and variables → Actions**: `XC_UPLOAD_KEYSTORE_B64` (isi `upload.b64`),
+- [x] Isi di repo → **Settings → Secrets and variables → Actions** (terbukti: AAB v1.15, 5 Des 2026, lulus langkah kunci upload): `XC_UPLOAD_KEYSTORE_B64` (isi `upload.b64`),
   `XC_UPLOAD_STORE_PASSWORD`, `XC_UPLOAD_KEY_ALIAS` (`upload`), `XC_UPLOAD_KEY_PASSWORD`. Bundle (.aab) rilis berikutnya
   ditandatangani dengan kunci ini; tanpa secret itu, bundle memakai kunci uji dan jangan diunggah ke Play.
 - [ ] Di Play Console pilih **Play App Signing**.
@@ -52,7 +58,7 @@ GitHub Releases). Centang item di bawah saat selesai.
 
 Teks ada di `store/listing.md`.
 
-- [x] Nama aplikasi: **XueCi Mandarin**; deskripsi singkat dan lengkap (ID + EN).
+- [x] Nama aplikasi: **Huhulingo: Mandarin & HSK** (sebelumnya XueCi Mandarin); deskripsi singkat dan lengkap (ID + EN).
 - [x] Ikon 512×512: `art/play-icon-512.png`.
 - [x] Feature graphic 1024×500 (`store/feature-*.png`) dan 12 screenshot HP 1080×1920 per bahasa (`store/shots/`).
 - [x] Email kontak di Play Console (wajib, tampil di halaman toko).

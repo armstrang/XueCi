@@ -87,6 +87,7 @@ String makeCode(App a) {
       if (a.study != 'hsk') 'sm': a.study,
       if (a.ttsRate != 0.9) 'tr': a.ttsRate,
       if (a.ttsVoice != null && a.ttsVoice!.isNotEmpty) 'tv': a.ttsVoice,
+      'bx': ?a.bctExam,
     },
     'lang': a.langPref,
     'theme': a.theme,
@@ -262,6 +263,7 @@ Future<bool> applyCode(App a, Restore b) async {
     if (ui['sm'] == 'bct' || ui['sm'] == 'hsk') a.study = ui['sm'] as String;
     if (ui['tr'] is num) a.setTtsRate((ui['tr'] as num).toDouble(), silent: true);
     if (ui['tv'] is String && (ui['tv'] as String).isNotEmpty) a.setTtsVoice(ui['tv'] as String, silent: true);
+    if (ui['bx'] != null) a.bctExam = App.checkBctExam(ui['bx']);
   }
   if ((b.lang == 'auto' || langs.contains(b.lang)) && b.lang != a.langPref) {
     await a.setLang(b.lang as String, silent: true);
