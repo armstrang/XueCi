@@ -38,7 +38,8 @@ class RwDef {
   bool get wearable => kind == RwKind.title || (kind == RwKind.patron && id != rwPatronBadge);
 }
 
-/// the classical lines, by their number in the audited list
+/// the classical lines, by their number in the audited list (all checked again Dec 2026: text, source, pinyin with
+/// 一/不 tone changes; 是知也 reads zhì, 知 = 智 as in school editions)
 const rwQuotes = <int, RwQuote>{
   1: RwQuote('千里之行，始于足下', 'qiān lǐ zhī xíng, shǐ yú zú xià', '《道德经》', (
     'Perjalanan seribu li dimulai dari langkah di bawah kakimu.',
@@ -172,7 +173,7 @@ const rwQuotes = <int, RwQuote>{
     'สักวันข้าจะขึ้นไปยืนบนยอดสูงสุด มองเห็นภูเขาทั้งหลายเล็กลง',
     'Ắt có ngày lên tới đỉnh cao, nhìn xuống thấy muôn núi nhỏ bé.',
   )),
-  28: RwQuote('知之为知之，不知为不知，是知也', 'zhī zhī wéi zhī zhī, bù zhī wéi bù zhī, shì zhī yě', '《论语·为政》', (
+  28: RwQuote('知之为知之，不知为不知，是知也', 'zhī zhī wéi zhī zhī, bù zhī wéi bù zhī, shì zhì yě', '《论语·为政》', (
     'Kalau tahu, katakan tahu; kalau tidak tahu, katakan tidak tahu. Itulah tahu yang sebenarnya.',
     "Say you know when you know, and say you don't when you don't — that is knowing.",
     'รู้ก็ว่ารู้ ไม่รู้ก็ว่าไม่รู้ นี่แหละคือความรู้',

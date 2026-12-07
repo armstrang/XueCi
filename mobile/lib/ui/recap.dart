@@ -19,6 +19,7 @@ import 'glass.dart';
 import 'icons.dart';
 import 'kit.dart';
 import 'realm.dart' show AdviceList;
+import 'share.dart' show drawRecap, openPngShare;
 import 'rewards.dart' show RwBadge, openReward;
 import 'stage.dart' show NoPager;
 import 'theme.dart';
@@ -97,6 +98,26 @@ class _RecapState extends State<RecapScreen> {
               title: t.wrT,
               sub: wrapName(cur),
               onBack: app.recapOpen == null ? () => setState(() => w = null) : null,
+              // share the look back as a picture (Josh, Dec 2026)
+              trailing: [
+                if (!cur.empty)
+                  Press(
+                    onTap: () => openPngShare(
+                      context,
+                      title: t.wrShareT,
+                      png: drawRecap(cur, wrapName(cur)),
+                      text: t.wrShareTxt(wrapName(cur)),
+                      label: '${t.wrT} · ${wrapName(cur)}',
+                    ),
+                    scale: .92,
+                    label: t.wrShareT,
+                    child: SizedBox(
+                      width: 46,
+                      height: 46,
+                      child: Center(child: Icon2(I.share, size: 21, color: Th.pal(context).skyInk().fg)),
+                    ),
+                  ),
+              ],
             ),
           ),
           Expanded(

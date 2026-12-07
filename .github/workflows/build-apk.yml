@@ -195,7 +195,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.VER }}
-          name: XueCi Mandarin v${{ env.VER }}
+          name: Huhulingo v${{ env.VER }}
           body_path: notes.md
           files: |
             XueCiMandarin.apk

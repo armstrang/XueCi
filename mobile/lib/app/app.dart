@@ -355,6 +355,24 @@ class App extends ChangeNotifier {
   bool fxDown = false; // the frame watcher stepped down once (xc_fxd)
   Map<String, dynamic> note = {};
 
+  /// the real BCT exam (Dec 2026, Josh): {lv: 101 (A) | 102 (B), date: 'YYYY-MM-DD', res: 1 passed / 0 not yet / -1
+  /// skipped}; kept in hsk16_ui 'bx' and the backup's ui. It only counts down (Ujian BCT) and asks the result after
+  /// the date: the HSK plan stays the goal's.
+  Map<String, dynamic>? bctExam;
+  static Map<String, dynamic>? checkBctExam(Object? o) {
+    if (o is! Map) return null;
+    final lv = o['lv'], d = o['date'], r = o['res'];
+    if (lv != 101 && lv != 102) return null;
+    if (d is! String || !RegExp(r'^\d{4}-\d\d-\d\d$').hasMatch(d)) return null;
+    return {'lv': lv, 'date': d, if (r == 1 || r == 0 || r == -1) 'res': r};
+  }
+
+  void setBctExam(Map<String, dynamic>? x) {
+    bctExam = checkBctExam(x);
+    saveUI();
+    changed();
+  }
+
   int get unit => unitBy[level] ?? 0;
   void saveUI() => store.set('hsk16_ui', {
     'level': level,
@@ -373,6 +391,7 @@ class App extends ChangeNotifier {
     if (ttsVoiceM != 'auto') 'tm': ttsVoiceM,
     if (!sfx) 'sfx': 0,
     if (hx != 'full') 'hx': hx,
+    'bx': ?bctExam,
   });
   void saveNote() => store.set('xc_note', note);
 
@@ -420,6 +439,7 @@ class App extends ChangeNotifier {
       final tm = ui['tm'];
       if (tm is String && tm.isNotEmpty) ttsVoiceM = tm;
       if (ui['sfx'] == 0) sfx = false;
+      bctExam = checkBctExam(ui['bx']);
     }
     final th = store.get('hsk16_theme', null);
     theme = themes.contains(th) ? th as String : 'auto';
@@ -1174,7 +1194,7 @@ class App extends ChangeNotifier {
   /// the real exam of the goal was passed (the result the learner entered after its date)
   bool get examPassed {
     final g = lm.goal;
-    return g != null && g['res'] == 1;
+    return (g != null && g['res'] == 1) || bctExam?['res'] == 1;
   }
 
   /// widget tests drive Home themselves: the rewards' checks, sheets and the weekly sums stay out of them (they are

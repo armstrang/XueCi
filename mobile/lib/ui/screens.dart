@@ -92,7 +92,8 @@ void wireSheets() {
       });
       Timer(const Duration(milliseconds: 1500), () {
         final c = navKey.currentContext;
-        if (c != null && c.mounted) askExamResult(c);
+        // one question a start: the HSK exam's result first, else the BCT exam's
+        if (c != null && c.mounted && !askExamResult(c)) askBctExamResult(c);
       });
     }
     // v1.4 the word widget: a tap on its hanzi opens that word in the List (at start, or while the app runs)
