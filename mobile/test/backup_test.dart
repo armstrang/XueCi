@@ -261,9 +261,16 @@ void main() {
   });
 
   testWidgets('BackupSheet shows clean Google Drive + .huhulingo File UI without XUECI1 text field', (t) async {
-    await clearUndoSnapshot();
-    app = await boot({});
-    await app.setLang('en', silent: true);
+    t.view.physicalSize = const Size(412, 892);
+    t.view.devicePixelRatio = 1.0;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+
+    await t.runAsync(() async {
+      await clearUndoSnapshot();
+      app = await boot({});
+      await app.setLang('en', silent: true);
+    });
 
     await t.pumpWidget(const XueCiApp());
     await t.pump(const Duration(milliseconds: 500));
