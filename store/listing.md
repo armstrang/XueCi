@@ -2,7 +2,7 @@
 
 Salin teks di bawah ke **Play Console → Grow → Store presence → Main store listing**.
 Bahasa utama: **Indonesia**; tambahkan **English**, **ไทย** dan **Tiếng Việt** sebagai terjemahan.
-Diperbarui 7 Des 2026 untuk v2.0 (nama Huhulingo dan maskot Huhu, Koleksi hadiah, kilas balik, jimat streak, Telinga tajam, hitung mundur ujian HSK dan BCT, simulasi HSK 3.0 lima paket per level, simulasi BCT A/B, penghargaan 护法). Josh ingin deskripsi dan catatan rilis bahasa Inggris dipakai di Play. Suara latar sudah dihapus di v1.13.2; yang tersisa hanya bunyi ketuk yang bisa dimatikan, jadi tidak disebut.
+Diperbarui 8 Des 2026 untuk **v2.1**: file cadangan `.huhulingo` (simpan, bagikan, buka langsung; Gabung Progres atau Timpa Penuh; Undo) dan sinkronisasi Google Drive opsional. **Pasang teks ini bersamaan dengan rilis v2.1.** Selama v2.0 yang tayang di Play, pakai teks v2.0 di commit `e65a016` (tanpa Google Drive). Josh ingin deskripsi dan catatan rilis bahasa Inggris dipakai di Play.
 
 | Bagian | File / isi |
 |---|---|
@@ -29,7 +29,7 @@ Huhulingo (学词, "belajar kata") membantu kamu menghafal semua kosakata HSK 1 
 Kenapa kata yang kamu hafal minggu lalu bisa hilang? Karena cara mengulangnya. Huhulingo dibangun dari riset tentang ingatan: kamu mengulang dengan jeda, bukan sekaligus. Kamu diminta mengingat, bukan sekadar membaca ulang.
 
 LATIHAN SETIAP HARI
-Buka aplikasi, ketuk Mulai. Isinya kata yang hampir kamu lupa, beberapa kata baru, dan latihan untuk kelemahanmu, termasuk jenis soal yang masih lemah di simulasimu. Pilih tujuanmu: naik level sebelum tanggal tertentu, siap ujian HSK, atau santai tanpa target. Sibuk? Ada latihan 2 menit.
+Buka aplikasi, ketuk Mulai. Isinya kata yang hampir kamu lupa, beberapa kata baru, dan latihan untuk kelemahanmu, termasuk jenis soal yang masih lemah di simulasimu. Pilih tujuanmu: naik level sebelum tanggal tertentu, siap ujian HSK, atau santai tanpa target.
 
 NAIK RANAH SEPERTI PENDEKAR
 Levelmu adalah ranah kultivasi, dari 凡人 sampai 飞升. Ranah hanya naik kalau ingatanmu benar-benar menguat. Kuatkan kata di levelmu sampai tahap 圆满, lalu hadapi 雷劫: ujian arti, pinyin, pendengaran, kalimat, tata bahasa, dan kecepatan.
@@ -53,7 +53,7 @@ UJIAN: HSK DAN HSKK
 Simulasi HSK mengikuti kertas HSK 3.0: bagian, jumlah soal, dan waktu yang sama, lima paket per level, lembar jawaban dan tanda bintang seperti ujian komputer, dua suara di dialog, dan pembahasan tiap soal dengan naskah serta terjemahannya. Atur tanggal ujianmu dan lihat hitung mundurnya. Latihan HSKK melatih mengulang kalimat, menjawab, dan bercerita dari gambar. Skornya panduan, bukan nilai penguji.
 
 BICARA DAN LIHAT
-Ucapkan kata atau kalimat, dan tiap hanzi jadi hijau atau merah. Pengenal suaranya ada di dalam aplikasi dan jalan tanpa internet. Suara bacanya memakai suara Mandarin di HP kamu.
+Ucapkan kata atau kalimat, dan tiap hanzi jadi hijau atau merah. Pengenal suaranya ada di dalam aplikasi dan jalan tanpa internet.
 
 PERCAKAPAN HARIAN
 120 adegan sehari-hari untuk HSK 1–6. Kamu bicara giliran demi giliran, dan pelatih di HP menilai tiap jawaban.
@@ -68,12 +68,12 @@ WIDGET
 Hafalkan kata dari layar utama, dan lihat ranah serta hari kultivasimu.
 
 GRATIS DAN PRIBADI
-Tanpa iklan, tanpa akun. Belajar dan latihan jalan tanpa internet. Kalau mau, kamu bisa berdonasi sebagai 护法 dan mendapat penghargaan tampilan sebagai terima kasih. Tidak ada latihan yang dikunci. Progresmu tersimpan di HP dan bisa dipindah dengan kode cadangan. Tersedia dalam bahasa Indonesia, English, ไทย, dan Tiếng Việt.
+Tanpa iklan, tanpa akun. Belajar dan latihan jalan tanpa internet. Kalau mau, kamu bisa berdonasi sebagai 护法 dan mendapat penghargaan tampilan sebagai terima kasih. Tidak ada latihan yang dikunci. Progresmu tersimpan di HP. Pindahkan dengan file cadangan .huhulingo, atau nyalakan sinkronisasi Google Drive gratis ke Drive-mu sendiri. Tersedia dalam bahasa Indonesia, English, ไทย, dan Tiếng Việt.
 
 Daftar kata dan pinyin berdasarkan data terbuka hsk30. Huhulingo adalah aplikasi independen dan tidak berafiliasi dengan penyelenggara ujian HSK atau BCT. Soal simulasi ditulis untuk Huhulingo, bukan soal resmi.
 
 **Catatan rilis** (maks. 500):
-v2.0: XueCi Mandarin kini Huhulingo, dengan Huhu si anak harimau. Baru: Koleksi hadiah, kilas balik mingguan dan bulanan yang bisa dibagikan, jimat streak, Telinga tajam, hitung mundur ujian HSK dan BCT. Simulasi HSK mengikuti kertas HSK 3.0 dengan lima paket per level, dan simulasi BCT A/B seperti ujian resmi. Lautan Jiwa lebih ringkas.
+v2.1: Cadangan kini berupa file .huhulingo yang bisa disimpan, dibagikan, dan dibuka langsung, lengkap dengan riwayat jawaban. Pulihkan dengan Gabung Progres atau Timpa Penuh, dan batalkan dengan satu ketukan. Baru: sinkronisasi Google Drive gratis ke Drive-mu sendiri, mati sampai kamu menyalakannya.
 
 ---
 
@@ -116,7 +116,7 @@ EXAMS: HSK AND HSKK
 The HSK mock exam follows the HSK 3.0 paper: the same parts, counts and minutes, five papers per level, an answer sheet and question flags as on the computer test, two voices in the dialogues, and every question explained with its script and translation. Set your exam date and watch the countdown. HSKK practice trains repeating, answering and telling a story from pictures. Scores are a guide, not an examiner's mark.
 
 SPEAK AND SEE
-Say a word or a sentence and every hanzi turns green or red. The speech recognizer is built into the app and works without internet. Words are read with your phone's Mandarin voice.
+Say a word or a sentence and every hanzi turns green or red. The speech recognizer is built into the app and works without internet.
 
 DAILY CONVERSATION
 120 everyday scenes for HSK 1–6. You speak turn by turn, and a coach on your phone scores each answer. There is shadowing too.
@@ -131,12 +131,12 @@ WIDGETS
 Memorise words from your home screen, and see your realm and cultivation days.
 
 FREE AND PRIVATE
-No ads, no account. Learning and practice work without internet. You can donate as a 护法 if you like and receive display-only awards as a thank-you. No practice is ever locked. Your progress stays on your phone and moves to a new one with a backup code. In Indonesian, English, Thai and Vietnamese.
+No ads, no account. Learning and practice work without internet. You can donate as a 护法 if you like and receive display-only awards as a thank-you. No practice is ever locked. Your progress stays on your phone. Move it with a .huhulingo backup file, or turn on free Google Drive sync to your own Drive. In Indonesian, English, Thai and Vietnamese.
 
 Word list and pinyin based on the open hsk30 data. Huhulingo is an independent app and is not affiliated with the organisers of the HSK or BCT exams. Mock exam questions are written for Huhulingo and are not official exam material.
 
 **Release notes** (max 500):
-v2.0: XueCi Mandarin is now Huhulingo, with Huhu the tiger cub. New: a rewards Collection, weekly and monthly look backs you can share, streak charms, Sharp Ear, and countdowns to your HSK and BCT exams. HSK mock exams follow the HSK 3.0 paper with five papers per level, and BCT A/B mocks follow the official tests. A simpler Soul Sea.
+v2.1: Backups are now .huhulingo files you can save, share and open directly, with your full answer history. Restore with Merge Progress or Full Replace, and undo with one tap. New: free Google Drive sync to your own Drive, off until you turn it on.
 
 ---
 
@@ -194,12 +194,12 @@ Huhulingo (学词 แปลว่า "เรียนคำศัพท์") ช
 ท่องคำจากหน้าจอหลัก และดูขั้นกับวันบำเพ็ญของคุณ
 
 ฟรีและเป็นส่วนตัว
-ไม่มีโฆษณา ไม่ต้องมีบัญชี เรียนและฝึกได้โดยไม่ต้องใช้อินเทอร์เน็ต หากต้องการ คุณบริจาคในฐานะ 护法 ได้และจะได้รับรางวัลขอบคุณที่ใช้แสดงผลเท่านั้น ไม่มีการฝึกใดถูกล็อก ความคืบหน้าเก็บในโทรศัพท์และย้ายเครื่องได้ด้วยรหัสสำรอง มีภาษาอินโดนีเซีย อังกฤษ ไทย และเวียดนาม
+ไม่มีโฆษณา ไม่ต้องมีบัญชี เรียนและฝึกได้โดยไม่ต้องใช้อินเทอร์เน็ต หากต้องการ คุณบริจาคในฐานะ 护法 ได้และจะได้รับรางวัลขอบคุณที่ใช้แสดงผลเท่านั้น ไม่มีการฝึกใดถูกล็อก ความคืบหน้าเก็บในโทรศัพท์ ย้ายเครื่องได้ด้วยไฟล์สำรอง .huhulingo หรือเปิดการซิงค์ Google Drive ฟรีไปยังไดรฟ์ของคุณเอง มีภาษาอินโดนีเซีย อังกฤษ ไทย และเวียดนาม
 
 รายการคำและพินอินอิงจากข้อมูลเปิด hsk30 Huhulingo เป็นแอปอิสระ ไม่เกี่ยวข้องกับผู้จัดสอบ HSK หรือ BCT ข้อสอบจำลองเขียนขึ้นสำหรับ Huhulingo ไม่ใช่ข้อสอบจริง
 
 **บันทึกการอัปเดต** (สูงสุด 500):
-v2.0: XueCi Mandarin เปลี่ยนชื่อเป็น Huhulingo มาพร้อมฮูฮู ลูกเสือน้อย ใหม่: คอลเลกชันรางวัล การย้อนดูรายสัปดาห์และรายเดือนที่แชร์ได้ เครื่องรางรักษาการฝึกต่อเนื่อง หูไว และนับถอยหลังวันสอบ HSK และ BCT สอบจำลอง HSK ตามข้อสอบ HSK 3.0 ห้าชุดต่อระดับ และสอบจำลอง BCT A/B ตามข้อสอบจริง ทะเลวิญญาณกระชับขึ้น
+v2.1: การสำรองข้อมูลเป็นไฟล์ .huhulingo ที่บันทึก แชร์ และเปิดได้โดยตรง พร้อมประวัติคำตอบครบ กู้คืนแบบผสานหรือแทนที่ทั้งหมด และย้อนกลับได้ในแตะเดียว ใหม่: ซิงค์ Google Drive ฟรีไปยังไดรฟ์ของคุณเอง ปิดอยู่จนกว่าคุณจะเปิด
 
 ---
 
@@ -257,12 +257,12 @@ TIỆN ÍCH
 Ghi nhớ từ ngay trên màn hình chính, và xem cảnh giới cùng số ngày tu luyện.
 
 MIỄN PHÍ VÀ RIÊNG TƯ
-Không quảng cáo, không cần tài khoản. Học và luyện không cần internet. Nếu muốn, bạn có thể ủng hộ với tư cách 护法 và nhận phần thưởng hiển thị như lời cảm ơn. Không bài luyện nào bị khóa. Tiến độ lưu trên điện thoại và chuyển sang máy mới bằng mã sao lưu. Có tiếng Indonesia, tiếng Anh, tiếng Thái và tiếng Việt.
+Không quảng cáo, không cần tài khoản. Học và luyện không cần internet. Nếu muốn, bạn có thể ủng hộ với tư cách 护法 và nhận phần thưởng hiển thị như lời cảm ơn. Không bài luyện nào bị khóa. Tiến độ lưu trên điện thoại. Chuyển máy bằng tệp sao lưu .huhulingo, hoặc bật đồng bộ Google Drive miễn phí vào Drive của chính bạn. Có tiếng Indonesia, tiếng Anh, tiếng Thái và tiếng Việt.
 
 Danh sách từ và pinyin dựa trên dữ liệu mở hsk30. Huhulingo là ứng dụng độc lập, không liên kết với đơn vị tổ chức kỳ thi HSK hay BCT. Đề thi thử được viết cho Huhulingo, không phải đề chính thức.
 
 **Ghi chú phát hành** (tối đa 500):
-v2.0: XueCi Mandarin nay là Huhulingo, cùng chú hổ con Huhu. Mới: bộ sưu tập phần thưởng, nhìn lại tuần và tháng có thể chia sẻ, bùa giữ chuỗi ngày, Tai thính, đếm ngược đến kỳ thi HSK và BCT. Thi thử HSK theo đề HSK 3.0 với năm bộ đề mỗi cấp, thi thử BCT A/B theo đề chính thức. Biển linh hồn gọn hơn.
+v2.1: Sao lưu giờ là tệp .huhulingo có thể lưu, chia sẻ và mở trực tiếp, kèm toàn bộ lịch sử trả lời. Khôi phục bằng Gộp tiến độ hoặc Ghi đè toàn bộ, và hoàn tác chỉ một chạm. Mới: đồng bộ Google Drive miễn phí vào Drive của bạn, tắt cho đến khi bạn bật.
 
 ---
 ## Isian lain di Play Console
@@ -274,7 +274,7 @@ v2.0: XueCi Mandarin nay là Huhulingo, cùng chú hổ con Huhu. Mới: bộ s�
 - **Akses aplikasi:** semua fitur bisa dipakai tanpa login.
 - **Iklan:** tidak ada.
 - **Pembelian dalam aplikasi:** ya, hanya donasi sukarela 护法 (tiga produk sekali bayar yang bisa dibeli berulang: `dukung_teh` Rp15.000, `dukung_makan` Rp39.000, `dukung_traktir` Rp99.000). Tidak membuka fitur apa pun; donatur hanya mendapat penghargaan tampilan 护法 (satu lencana dan empat gelar) di Koleksi.
-- **Izin aplikasi:** notifikasi (pengingat harian), mulai saat HP dinyalakan (memasang ulang pengingat), getar, mikrofon (latihan bicara dan Bicara BCT, diminta saat pertama dipakai), ubah pengaturan audio (menurunkan suara saat mengenali ucapan), internet dan penagihan Google Play (hanya halaman donasi).
-- **Data safety:** tidak mengumpulkan data, tidak membagikan data, tidak ada data yang keluar dari perangkat. Ucapan diubah jadi teks di perangkat oleh pengenal suara di dalam aplikasi (tanpa internet); kalau gagal, oleh pengenal suara HP. Percakapan harian dan pelatih "AI Lokal" dinilai dengan aturan di HP, tanpa internet. Teks dan skor tidak disimpan. Suara baca memakai TTS HP, yang bisa memakai layanan online penyedianya kalau suara offline belum terpasang. Satu rekaman Bicara BCT (maks. 30 detik) hanya sementara di perangkat dan dihapus setelah dikirim, saat merekam lagi, atau saat keluar; tidak masuk cadangan. Pengenal suara HP bisa memakai layanan penyedianya kalau paket bahasa offline belum terpasang, seperti tertulis di kebijakan privasi. Kalau Play Console menanyakan, jawab sesuai kebijakan privasi, jangan lebih longgar.
+- **Izin aplikasi:** notifikasi (pengingat harian), mulai saat HP dinyalakan (memasang ulang pengingat), getar, mikrofon (latihan bicara dan Bicara BCT, diminta saat pertama dipakai), ubah pengaturan audio (menurunkan suara saat mengenali ucapan), internet dan penagihan Google Play (halaman donasi, dan sejak v2.1 sinkronisasi Google Drive bila dinyalakan). Masuk akun Google lewat layanan Google Play hanya untuk sinkronisasi Google Drive (scope `drive.appdata`).
+- **Data safety:** tidak mengumpulkan data, tidak membagikan data. Sejak v2.1: sinkronisasi Google Drive opsional mengirim file cadangan langsung dari HP ke folder aplikasi tersembunyi (`drive.appdata`) di Google Drive milik pengguna sendiri, tanpa server Huhulingo; menurut panduan Data safety, unggahan ke penyimpanan milik pengguna sendiri (Google Drive) yang diatur oleh ketentuan penyedianya tidak perlu dinyatakan sebagai pengumpulan. File `.huhulingo` dibagikan hanya atas tindakan pengguna (pengecualian berbagi atas inisiatif pengguna). Selain itu, tidak ada data yang keluar dari perangkat. Ucapan diubah jadi teks di perangkat oleh pengenal suara di dalam aplikasi (tanpa internet); kalau gagal, oleh pengenal suara HP. Percakapan harian dan pelatih "AI Lokal" dinilai dengan aturan di HP, tanpa internet. Teks dan skor tidak disimpan. Suara baca memakai TTS HP, yang bisa memakai layanan online penyedianya kalau suara offline belum terpasang. Satu rekaman Bicara BCT (maks. 30 detik) hanya sementara di perangkat dan dihapus setelah dikirim, saat merekam lagi, atau saat keluar; tidak masuk cadangan. Pengenal suara HP bisa memakai layanan penyedianya kalau paket bahasa offline belum terpasang, seperti tertulis di kebijakan privasi. Kalau Play Console menanyakan, jawab sesuai kebijakan privasi, jangan lebih longgar.
 - **Rating konten (IARC):** kuesioner dijawab "tidak" untuk kekerasan, konten seksual, bahasa kasar, obat-obatan, judi, interaksi pengguna. Hasilnya biasanya rating untuk semua umur.
 - **Target usia:** 13 tahun ke atas.

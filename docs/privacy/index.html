@@ -41,8 +41,8 @@ footer{color:var(--soft);font-size:13px;text-align:center;margin-top:24px}
 
 <section id="id" lang="id">
   <h2>Kebijakan Privasi</h2>
-  <p class="date">Berlaku sejak 4 Desember 2026 (pengenal suara offline, percakapan harian, widget streak, ringkasan latihan bicara)</p>
-  <p class="lead">Huhulingo (sebelumnya XueCi Mandarin) adalah aplikasi belajar kosakata HSK 1–6 yang dibuat oleh Armstrang. Aplikasi ini <strong>tidak mengumpulkan, tidak menyimpan di server, dan tidak membagikan data pribadi</strong>. Tidak ada akun, iklan, maupun analitik.</p>
+  <p class="date">Berlaku sejak 8 Desember 2026 (file cadangan <code>.huhulingo</code> dan sinkronisasi Google Drive yang bisa Anda nyalakan sendiri)</p>
+  <p class="lead">Huhulingo (sebelumnya XueCi Mandarin) adalah aplikasi belajar kosakata HSK 1–6 yang dibuat oleh Armstrang. Aplikasi ini <strong>tidak mengumpulkan, tidak menyimpan di server, dan tidak membagikan data pribadi</strong>. Tidak ada akun Huhulingo, iklan, maupun analitik. Jika Anda sendiri menyalakan sinkronisasi Google Drive, cadangan progres Anda disimpan di Google Drive milik Anda (lihat di bawah); kami tidak pernah bisa membacanya.</p>
 
   <h3>Data yang tersimpan di perangkat Anda</h3>
   <p>Agar progres belajar tidak hilang, aplikasi menyimpan hal-hal berikut <strong>hanya di perangkat Anda</strong>, di folder data pribadi aplikasi yang hanya bisa dibaca oleh aplikasi ini:</p>
@@ -53,7 +53,9 @@ footer{color:var(--soft);font-size:13px;text-align:center;margin-top:24px}
     <li>riwayat jawaban: kata yang ditanyakan, waktu menjawab, jenis soal, benar atau salah, pilihan yang keliru, dan lama menjawab;</li>
     <li>tujuan belajar yang Anda atur (target level atau ujian, tanggal, dan porsi harian);</li>
     <li>ranah (level) Anda saat ini, riwayat ranah, hasil tes penempatan (perkiraan kemampuan dan penguasaan per level HSK, yang juga dipakai untuk progres ranah), tanggal tes penempatan serta terobosan Anda (untuk batas satu tes per minggu), mutu fondasi setiap ranah yang Anda tembus, dan tanggal uji stabil terakhir;</li>
-    <li>hari-hari Anda belajar yang dibawa oleh kode cadangan yang dipulihkan, dan tanggal terakhir Anda menyalin atau membagikan kode cadangan;</li>
+    <li>hari-hari Anda belajar yang dibawa oleh cadangan yang dipulihkan, dan tanggal terakhir Anda menyimpan atau membagikan cadangan;</li>
+    <li>jika Anda memulihkan cadangan, satu salinan pengaman dari keadaan sebelum pemulihan (file <code>pre-restore.huhulingo</code> di folder data aplikasi), supaya pemulihan bisa dibatalkan sekali; salinan ini terhapus saat Anda membatalkan pemulihan atau diganti saat Anda memulihkan lagi;</li>
+    <li>jika sinkronisasi Google Drive menyala, waktu sinkron terakhir;</li>
     <li>nomor versi format data, supaya data dari versi aplikasi yang lebih lama bisa diubah ke format baru tanpa hilang;</li>
     <li>hari meditasi (hari istirahat) yang Anda pilih, ujian harian beserta jumlah ujian yang sudah selesai, dan catatan kecil tentang pesan yang sudah ditampilkan (misalnya pesan malam), supaya pesan itu tidak muncul berulang;</li>
     <li>pasangan kata pada soal kalimat yang Anda laporkan sama-sama cocok, supaya tidak dipakai bersama lagi;</li>
@@ -72,14 +74,25 @@ footer{color:var(--soft);font-size:13px;text-align:center;margin-top:24px}
   <h3>Rekomendasi belajar</h3>
   <p>Rencana harian, pilihan soal, wawasan belajar, ranah dan tahap, lima elemen di Lautan Jiwa, hadiah, kilas balik, latihan dari kelemahan simulasi, ujian harian, petunjuk apa yang perlu ditingkatkan, perkiraan progres, saran istirahat, dan tingkat kesulitan kata dihitung oleh aplikasi <strong>di perangkat Anda</strong>, hanya dari data di atas. Model memori disesuaikan dengan riwayat jawaban Anda sendiri, juga di perangkat. Tidak ada data yang dikirim ke server untuk keperluan ini, dan data Anda tidak dipakai untuk melatih model bagi pengguna lain.</p>
 
-  <h3>Kode cadangan</h3>
-  <p>Fitur Cadangan membuat kode teks berisi progres, model memori, tujuan belajar, ranah, tanggal tes, hari meditasi, hasil simulasi HSK, progres tata bahasa, riwayat latihan dan nilai simulasi HSKK, hasil latihan gaya BCT (tanggal, buku A/B, nilai per bagian), hadiah dan jimat, kemajuan Telinga tajam, ringkasan mingguan kilas balik, hari-hari Anda belajar (tanggal saja), dan pengaturan aplikasi (tanpa riwayat jawaban). Kode hanya dibuat saat Anda memintanya, dan Anda sendiri yang memutuskan ke mana kode itu disalin atau dibagikan.</p>
+  <h3>File cadangan (<code>.huhulingo</code>)</h3>
+  <p>Fitur Cadangan membuat file <code>.huhulingo</code> berisi semua data di atas: progres, model memori, <strong>riwayat jawaban lengkap</strong>, tujuan belajar, ranah, tanggal tes, hari meditasi, hasil simulasi HSK, progres tata bahasa, riwayat latihan dan nilai simulasi HSKK, hasil latihan gaya BCT, hadiah dan jimat, jumlah donasi (agar penghargaan 护法 ikut pindah), kemajuan Telinga tajam, ringkasan mingguan kilas balik, hari-hari Anda belajar, dan pengaturan aplikasi. File hanya dibuat saat Anda memintanya. Anda sendiri yang memilih tempat menyimpannya (lewat pemilih file Android) atau aplikasi tujuan saat membagikannya. Siapa pun yang memegang file itu bisa melihat isinya, jadi simpan di tempat yang Anda percaya.</p>
+  <p>Saat memulihkan, Anda memilih file (atau membukanya dengan Huhulingo dari aplikasi lain), melihat ringkasannya, lalu memilih <em>Gabung Progres</em> atau <em>Timpa Penuh</em>. Kode cadangan teks lama (<code>XUECI1:</code>) masih bisa dipulihkan. Aplikasi hanya membaca atau menulis file yang Anda pilih sendiri.</p>
+
+  <h3>Sinkronisasi Google Drive (opsional)</h3>
+  <p>Sinkronisasi Google Drive <strong>mati sampai Anda menyalakannya sendiri</strong> di layar Cadangan. Saat menyalakannya, Anda masuk dengan akun Google lewat layanan Google Play di HP Anda dan memberi izin <code>drive.appdata</code>. Izin ini hanya membuka folder aplikasi tersembunyi di Google Drive Anda sendiri; Huhulingo tidak bisa melihat file Drive Anda yang lain.</p>
+  <ul>
+    <li>Isi yang disimpan: file cadangan yang sama seperti di atas (termasuk riwayat jawaban lengkap), sebagai <code>huhulingo-sync.huhulingo</code> ditambah satu salinan sebelumnya.</li>
+    <li>Kapan: saat Anda membuka atau kembali ke aplikasi (paling sering sekali per 15 menit), setelah Anda belajar atau keluar dari aplikasi bila ada perubahan, dan saat Anda mengetuk <em>Sinkronkan Sekarang</em>. Progres dari HP lain digabung, tidak ditimpa.</li>
+    <li>Ke mana: langsung dari HP Anda ke Google lewat koneksi terenkripsi (HTTPS). Tidak ada server Huhulingo di tengahnya, dan kami tidak punya akses ke Drive Anda. Google memproses data ini menurut <a href="https://policies.google.com/privacy">Kebijakan Privasi Google</a>.</li>
+    <li>Yang disimpan di HP: hanya waktu sinkron terakhir. Akun Google yang dipakai dikelola oleh layanan Google Play, dan alamat emailnya ditampilkan di layar Cadangan agar Anda tahu akun mana yang tersambung.</li>
+    <li>Mematikan: ketuk <em>Putuskan</em> di layar Cadangan. File yang sudah ada di Drive tetap ada sampai Anda menghapusnya di Google Drive (Setelan › Kelola aplikasi › Huhulingo › Hapus data aplikasi tersembunyi). Anda juga bisa mencabut akses Huhulingo di <a href="https://myaccount.google.com/permissions">pengaturan akun Google</a>.</li>
+  </ul>
 
   <h3>Kode data riset (sukarela)</h3>
   <p>Di halaman Statistik (juga lewat Pengaturan) ada pilihan <em>Data untuk riset</em>. Jika Anda memintanya, aplikasi membuat kode teks berisi riwayat jawaban Anda (kata, waktu, jenis soal, benar atau salah, lama menjawab), riwayat ranah, hasil tes penempatan, bahasa aplikasi, dan, jika Anda mengisinya, level, skor, dan bulan ujian HSK resmi Anda (isian ini disimpan di perangkat agar tidak perlu diisi ulang). Kode ini tidak berisi nama, kontak, atau ID perangkat. Aplikasi tidak mengirimkannya ke mana pun: Anda sendiri yang memutuskan apakah dan ke mana kode itu disalin atau dibagikan.</p>
 
   <h3>Simulasi HSK dan widget</h3>
-  <p>Hasil simulasi HSK (tanggal, level, versi lengkap atau pendek, nilai per bagian, nilai total, dan lama mengerjakan) disimpan di perangkat dan ikut dalam kode cadangan. Widget layar utama menampilkan ranah, tahap, rencana hari ini, dan hari kultivasi Anda; datanya disimpan oleh aplikasi di perangkat agar widget bisa tampil saat aplikasi tertutup. Siapa pun yang melihat layar utama Anda dapat membacanya, jadi hapus widget bila tidak diinginkan. Widget streak menampilkan jumlah hari kultivasi berturut-turut, rekor terpanjang, dan apakah Anda sudah berlatih hari ini; datanya juga disimpan di perangkat.</p>
+  <p>Hasil simulasi HSK (tanggal, level, versi lengkap atau pendek, nilai per bagian, nilai total, dan lama mengerjakan) disimpan di perangkat dan ikut dalam cadangan. Widget layar utama menampilkan ranah, tahap, rencana hari ini, dan hari kultivasi Anda; datanya disimpan oleh aplikasi di perangkat agar widget bisa tampil saat aplikasi tertutup. Siapa pun yang melihat layar utama Anda dapat membacanya, jadi hapus widget bila tidak diinginkan. Widget streak menampilkan jumlah hari kultivasi berturut-turut, rekor terpanjang, dan apakah Anda sudah berlatih hari ini; datanya juga disimpan di perangkat.</p>
   <p>Widget hafalan menampilkan kata-kata dari level HSK ranah Anda (hanzi, pinyin, arti, dan kalimat contoh). Aplikasi menyimpan daftar kata itu dan posisi kata terakhir di perangkat agar widget bisa tampil saat aplikasi tertutup. Melihat kata di widget tidak dicatat sebagai jawaban dan tidak dikirim ke mana pun.</p>
 
   <h3>Kartu kultivasi</h3>
@@ -91,7 +104,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;margin-top:24px}
   <p>Jika fitur cadangan Android aktif di perangkat Anda, sistem Android dapat menyertakan data aplikasi ini dalam cadangan ke akun Google Anda. Cadangan itu diatur oleh Anda dan Google; kami tidak memiliki akses ke cadangan tersebut.</p>
 
   <h3>Koneksi internet</h3>
-  <p>Untuk belajar, aplikasi tidak memakai internet. Semua kosakata, jenis huruf (font), dan tampilan sudah ada di dalam aplikasi. Satu-satunya pengecualian adalah donasi (lihat di bawah): saat Anda membuka halaman donasi, aplikasi menghubungi Google Play di HP Anda untuk menampilkan harga dan memproses pembayaran.</p>
+  <p>Untuk belajar, aplikasi tidak memakai internet. Semua kosakata, jenis huruf (font), dan tampilan sudah ada di dalam aplikasi. Ada dua pengecualian: donasi (lihat di bawah), saat Anda membuka halaman donasi dan aplikasi menghubungi Google Play di HP Anda untuk menampilkan harga dan memproses pembayaran; dan sinkronisasi Google Drive, hanya jika Anda menyalakannya (lihat di atas).</p>
 
   <h3>Donasi (护法)</h3>
   <p>Donasi bersifat sukarela dan tidak membuka fitur apa pun. Sebagai tanda terima kasih, donatur mendapat penghargaan 护法 di Koleksi (satu lencana dan empat gelar); penghargaan ini hanya tampilan dan tersimpan di perangkat bersama hadiah lainnya. Pembayaran sepenuhnya diproses oleh Google Play sesuai <a href="https://policies.google.com/privacy">Kebijakan Privasi Google</a>; aplikasi tidak pernah melihat data kartu atau rekening Anda. Aplikasi hanya menyimpan di perangkat Anda berapa kali Anda berdonasi dan pada ranah mana ajakan donasi sudah ditampilkan, supaya ajakan itu tidak muncul berulang. Sebagai pengembang, kami menerima laporan penjualan dari Google Play (misalnya nomor pesanan, tanggal, negara, dan jumlah) seperti semua aplikasi di Google Play; laporan itu tidak berisi riwayat belajar Anda.</p>
@@ -103,21 +116,22 @@ footer{color:var(--soft);font-size:13px;text-align:center;margin-top:24px}
   <p>Saat Anda mengetuk tombol mikrofon, aplikasi mendengarkan menggunakan model pengenal suara Mandarin offline yang berjalan langsung di perangkat Anda. Hanya jika pengenal itu gagal, aplikasi memakai pengenal suara bawaan HP sebagai cadangan; pengenal HP mencoba mode offline lebih dulu, tetapi bila paket bahasa offline tidak terpasang, ia dapat memakai layanan online penyedianya (misalnya Google), dan ucapan Anda diproses menurut kebijakan privasi penyedia itu. Untuk itu aplikasi meminta izin <strong>mikrofon</strong> satu kali. Mikrofon hanya aktif selama tombol itu menyala: berhenti saat Anda mengetuknya lagi, saat waktu soal habis (di latihan dan simulasi HSKK paling lama beberapa menit, sesuai soalnya), atau saat Anda meninggalkan aplikasi. Ucapan diubah menjadi teks di perangkat untuk menilai latihan saat itu, lalu langsung dibuang.</p>
   <p>Percakapan harian, shadowing, dan pelatih <em>AI Lokal</em> berjalan sepenuhnya di perangkat Anda: jawaban dinilai dengan aturan di dalam aplikasi, tidak ada yang dikirim ke internet, dan jawaban tidak disimpan. Yang dicatat hanya jumlah dan rata-rata nilainya per hari (lihat ringkasan latihan bicara di bawah).</p>
   <p>Di Bicara BCT, perangkat dapat merekam satu jawaban hingga 30 detik. Rekaman sementara dipakai untuk pemutaran ulang dan ditranskripsi langsung di perangkat sebelum Anda mengetuk Kirim. Rekaman dihapus segera setelah jawaban dikirim, saat Anda merekam ulang, atau saat latihan ditinggalkan. Rekaman tidak disertakan dalam cadangan.</p>
-  <p>Aplikasi menyimpan di perangkat soal HSKK mana yang sudah Anda latih (agar soal tidak berulang), nilai simulasi HSKK (tanggal, tingkat, nilai per bagian dan total), dan ringkasan latihan bicara per hari selama 30 hari terakhir (jumlah ucapan dan rata-rata nilainya, tanpa isi ucapan). Semuanya ikut dalam kode cadangan. Ucapan dan teks jawaban Anda tidak disimpan. Izin mikrofon dapat dicabut kapan saja di pengaturan HP; fitur lain — termasuk latihan tulis Hanzi di perangkat — tetap berjalan sepenuhnya tanpa internet.</p>
+  <p>Aplikasi menyimpan di perangkat soal HSKK mana yang sudah Anda latih (agar soal tidak berulang), nilai simulasi HSKK (tanggal, tingkat, nilai per bagian dan total), dan ringkasan latihan bicara per hari selama 30 hari terakhir (jumlah ucapan dan rata-rata nilainya, tanpa isi ucapan). Semuanya ikut dalam cadangan. Ucapan dan teks jawaban Anda tidak disimpan. Izin mikrofon dapat dicabut kapan saja di pengaturan HP; fitur lain — termasuk latihan tulis Hanzi di perangkat — tetap berjalan sepenuhnya tanpa internet.</p>
 
   <h3>Tautan ke luar aplikasi</h3>
   <p>Tautan di halaman Tentang (misalnya ke GitHub) dibuka di browser Anda. Situs tersebut memiliki kebijakan privasinya sendiri.</p>
 
   <h3>Izin aplikasi</h3>
   <ul>
-    <li><strong>Internet</strong> dan <strong>Pembayaran Google Play</strong>: hanya dipakai saat Anda membuka halaman donasi, untuk berkomunikasi dengan Google Play.</li>
+    <li><strong>Internet</strong> dan <strong>Pembayaran Google Play</strong>: hanya dipakai saat Anda membuka halaman donasi, untuk berkomunikasi dengan Google Play, dan untuk sinkronisasi Google Drive bila Anda menyalakannya.</li>
+    <li><strong>Akun Google</strong> (lewat layanan Google Play, bukan izin Android terpisah): hanya saat Anda menyalakan sinkronisasi Google Drive, dengan izin <code>drive.appdata</code> saja.</li>
     <li><strong>Getar</strong>: getaran ringan saat menjawab kuis atau menekan tombol.</li>
     <li><strong>Mikrofon</strong>: hanya untuk latihan bicara, selama tombol mikrofon menyala (lihat di atas).</li>
     <li><strong>Ubah pengaturan audio</strong>: mengecilkan suara media sebentar selama aplikasi mendengarkan, supaya bunyi notifikasi pengenal suara tidak terdengar, lalu mengembalikannya.</li>
     <li><strong>Notifikasi</strong>: hanya untuk pengingat belajar harian yang Anda aktifkan sendiri. Bisa dimatikan kapan saja di aplikasi atau di pengaturan HP.</li>
     <li><strong>Berjalan saat HP dinyalakan</strong>: hanya untuk memasang ulang jadwal pengingat setelah HP dinyalakan ulang (Android menghapus jadwal saat HP mati).</li>
   </ul>
-  <p>Aplikasi tidak meminta akses ke lokasi, kontak, kamera, foto, atau file Anda.</p>
+  <p>Aplikasi tidak meminta akses ke lokasi, kontak, kamera, foto, atau file Anda. File cadangan hanya dibaca atau ditulis lewat pemilih file Android, untuk file yang Anda pilih sendiri.</p>
 
   <h3>Anak-anak</h3>
   <p>Aplikasi ini tidak mengumpulkan data pribadi dari siapa pun, termasuk anak-anak.</p>
@@ -125,8 +139,10 @@ footer{color:var(--soft);font-size:13px;text-align:center;margin-top:24px}
   <h3>Menghapus data</h3>
   <ul>
     <li>Progres satu level bisa dihapus di halaman Statistik dengan tombol reset.</li>
-    <li>Riwayat jawaban (termasuk hari belajar dari kode cadangan) bisa dihapus di halaman Statistik dengan tombol <em>Hapus riwayat jawaban</em>. Progres kata tetap ada, dan model memori kembali ke pengaturan awal.</li>
+    <li>Riwayat jawaban (termasuk hari belajar dari cadangan) bisa dihapus di halaman Statistik dengan tombol <em>Hapus riwayat jawaban</em>. Progres kata tetap ada, dan model memori kembali ke pengaturan awal.</li>
     <li>Semua data dihapus dengan memilih <em>Hapus data</em> pada pengaturan aplikasi di Android, atau dengan meng-uninstall aplikasi.</li>
+    <li>File <code>.huhulingo</code> yang Anda simpan atau bagikan ada di tempat yang Anda pilih; hapus di sana.</li>
+    <li>Salinan di Google Drive dihapus di Google Drive (Setelan › Kelola aplikasi › Huhulingo › Hapus data aplikasi tersembunyi).</li>
   </ul>
 
   <h3>Perubahan kebijakan</h3>
@@ -139,8 +155,8 @@ footer{color:var(--soft);font-size:13px;text-align:center;margin-top:24px}
 
 <section id="en" lang="en">
   <h2>Privacy Policy</h2>
-  <p class="date">Effective 4 December 2026 (offline speech recognition, daily conversation, streak widget, speaking summary)</p>
-  <p class="lead">Huhulingo (formerly XueCi Mandarin) is an HSK 1–6 vocabulary app made by Armstrang. The app <strong>does not collect, store on a server, or share any personal data</strong>. There are no accounts, ads, or analytics.</p>
+  <p class="date">Effective 8 December 2026 (<code>.huhulingo</code> backup files and Google Drive sync that you can turn on yourself)</p>
+  <p class="lead">Huhulingo (formerly XueCi Mandarin) is an HSK 1–6 vocabulary app made by Armstrang. The app <strong>does not collect, store on a server, or share any personal data</strong>. There are no Huhulingo accounts, ads, or analytics. If you turn on Google Drive sync yourself, a backup of your progress is kept in your own Google Drive (see below); we can never read it.</p>
 
   <h3>Data kept on your device</h3>
   <p>So that your learning progress is not lost, the app keeps the following <strong>only on your device</strong>, in the app's private data folder, which only this app can read:</p>
@@ -151,7 +167,9 @@ footer{color:var(--soft);font-size:13px;text-align:center;margin-top:24px}
     <li>your answer history: the word asked, when you answered, the question type, right or wrong, the wrong option picked, and how long you took;</li>
     <li>the study goal you set (target level or exam, date, and daily amount);</li>
     <li>your current realm (level), your realm history, your placement test result (an ability estimate and how much of each HSK level you know, also used for realm progress), the dates of your placement tests and breakthroughs (for the one-test-a-week limit), the foundation quality of each realm you broke through to, and the date of your last stabilising trial;</li>
-    <li>the days you studied that a restored backup code brought back, and when you last copied or shared a backup code;</li>
+    <li>the days you studied that a restored backup brought back, and when you last saved or shared a backup;</li>
+    <li>if you restore a backup, one safety copy of your state before the restore (the file <code>pre-restore.huhulingo</code> in the app's data folder), so the restore can be undone once; it is deleted when you undo the restore and replaced when you restore again;</li>
+    <li>if Google Drive sync is on, the time of the last sync;</li>
     <li>a version number for the data format, so data from older versions of the app can be converted to the new format without loss;</li>
     <li>the meditation days (rest days) you choose, today's trial and the number of trials done, and small notes on which messages were already shown (such as the late-night note), so they don't repeat;</li>
     <li>pairs of words in sentence questions that you reported as both fitting, so they are not offered together again;</li>
@@ -170,14 +188,25 @@ footer{color:var(--soft);font-size:13px;text-align:center;margin-top:24px}
   <h3>Learning recommendations</h3>
   <p>The daily plan, the choice of questions, the learning insights, your realm and stage, the five elements in the Sea of Consciousness, rewards, the look back, practice from weak simulation parts, today's trial, guidance on what to improve, progress estimates, rest suggestions, and word difficulty are worked out by the app <strong>on your device</strong>, using only the data above. The memory model is adjusted to your own answer history, also on the device. No data is sent to a server for this, and your data is not used to train a model for other users.</p>
 
-  <h3>Backup code</h3>
-  <p>The Backup feature makes a text code containing your progress, memory model, study goal, realm, test dates, meditation days, HSK mock exam results, grammar progress, HSKK practice history and mock test scores, BCT-style practice results (date, book A/B, score per part), rewards and charms, Sharp Ear progress, the weekly look-back summaries, the days you studied (dates only), and app settings (not your answer history). The code is made only when you ask for it, and you decide where it is copied or shared.</p>
+  <h3>Backup file (<code>.huhulingo</code>)</h3>
+  <p>The Backup feature makes a <code>.huhulingo</code> file holding all the data above: your progress, memory model, <strong>full answer history</strong>, study goal, realm, test dates, meditation days, HSK mock exam results, grammar progress, HSKK practice history and mock scores, BCT-style practice results, rewards and charms, your donation count (so the 护法 awards move with you), Sharp Ear progress, the weekly look-back summaries, the days you studied, and app settings. The file is made only when you ask for it. You choose where it is saved (with Android's file picker) or which app it is shared to. Anyone holding the file can read it, so keep it somewhere you trust.</p>
+  <p>To restore, you pick the file (or open it with Huhulingo from another app), see a summary, and choose <em>Merge Progress</em> or <em>Full Replace</em>. Older text backup codes (<code>XUECI1:</code>) can still be restored. The app only reads or writes files you pick yourself.</p>
+
+  <h3>Google Drive sync (optional)</h3>
+  <p>Google Drive sync <strong>is off until you turn it on yourself</strong> on the Backup screen. When you turn it on, you sign in with your Google account through Google Play services on your phone and grant the <code>drive.appdata</code> permission. That permission only opens a hidden app folder in your own Google Drive; Huhulingo cannot see your other Drive files.</p>
+  <ul>
+    <li>What is stored: the same backup file as above (including the full answer history), as <code>huhulingo-sync.huhulingo</code> plus one previous copy.</li>
+    <li>When: when you open or return to the app (at most once every 15 minutes), after you study or leave the app if something changed, and when you tap <em>Sync Now</em>. Progress from another phone is merged, not overwritten.</li>
+    <li>Where it goes: straight from your phone to Google over an encrypted connection (HTTPS). There is no Huhulingo server in between, and we have no access to your Drive. Google handles this data under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+    <li>What stays on your phone: only the time of the last sync. The Google account is managed by Google Play services, and its email address is shown on the Backup screen so you know which account is connected.</li>
+    <li>Turning it off: tap <em>Disconnect</em> on the Backup screen. Files already in Drive stay until you delete them in Google Drive (Settings › Manage apps › Huhulingo › Delete hidden app data). You can also remove Huhulingo's access in your <a href="https://myaccount.google.com/permissions">Google account settings</a>.</li>
+  </ul>
 
   <h3>Research data code (optional)</h3>
   <p>The Stats screen (also reachable from Settings) has a <em>Research data</em> option. If you ask for it, the app makes a text code containing your answer history (word, time, question type, right or wrong, time taken), your realm history, your placement test result, the app language and, if you fill them in, your official HSK level, score and exam month (these entries are kept on the device so you don't have to type them again). The code contains no name, contacts or device ID. The app does not send it anywhere: you decide whether and where it is copied or shared.</p>
 
   <h3>HSK mock exam and widget</h3>
-  <p>Your HSK mock exam results (date, level, full or short paper, score per part, total score and time taken) are kept on your device and are included in backup codes. The home-screen widget shows your realm, stage, today's plan and cultivation days; the app keeps this on your device so the widget can show it while the app is closed. Anyone who sees your home screen can read it, so remove the widget if you prefer. The streak widget shows your current run of cultivation days, your longest run and whether you have practised today; this too is kept on your device.</p>
+  <p>Your HSK mock exam results (date, level, full or short paper, score per part, total score and time taken) are kept on your device and are included in backups. The home-screen widget shows your realm, stage, today's plan and cultivation days; the app keeps this on your device so the widget can show it while the app is closed. Anyone who sees your home screen can read it, so remove the widget if you prefer. The streak widget shows your current run of cultivation days, your longest run and whether you have practised today; this too is kept on your device.</p>
   <p>The word widget shows words from your realm's HSK level (hanzi, pinyin, meaning and example sentence). The app keeps that word list and the widget's last position on your device so the widget can show them while the app is closed. Looking at words in the widget is not recorded as an answer and is not sent anywhere.</p>
 
   <h3>Cultivation card</h3>
@@ -189,7 +218,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;margin-top:24px}
   <p>If Android backup is turned on for your device, Android may include this app's data in a backup to your Google account. That backup is controlled by you and Google; we have no access to it.</p>
 
   <h3>Internet connection</h3>
-  <p>For learning, the app does not use the internet. All words, fonts and screens are inside the app. The one exception is donations (see below): when you open the donation page, the app talks to Google Play on your phone to show prices and handle the payment.</p>
+  <p>For learning, the app does not use the internet. All words, fonts and screens are inside the app. There are two exceptions: donations (see below), when you open the donation page and the app talks to Google Play on your phone to show prices and handle the payment; and Google Drive sync, only if you turn it on (see above).</p>
 
   <h3>Donations (护法)</h3>
   <p>Donations are voluntary and unlock nothing. As a thank-you, a donor receives the 护法 awards in the Collection (one badge and four titles); they are for display only and are kept on your device with the other rewards. Payment is handled entirely by Google Play under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>; the app never sees your card or account details. The app only keeps, on your device, how many times you have donated and for which realms the invitation has been shown, so it does not appear again. As the developer we receive sales reports from Google Play (for example order number, date, country and amount), as every app on Google Play does; those reports contain none of your study history.</p>
@@ -201,21 +230,22 @@ footer{color:var(--soft);font-size:13px;text-align:center;margin-top:24px}
   <p>When you tap the microphone button, the app listens using an embedded offline Mandarin speech recognition model running directly on your device. Only if that model fails does the app fall back to your phone's own speech recognizer; it tries offline mode first, but if no offline language pack is installed it may use its provider's online service (for example Google), and your speech is then handled under that provider's privacy policy. For this the app asks once for <strong>microphone</strong> permission. The microphone is active only while that button is lit: it stops when you tap it again, when the question timer ends (in HSKK practice and mock tests at most a few minutes, as the question allows), or when you leave the app. Speech is converted to text on-device only to score your attempt, then immediately discarded.</p>
   <p>Daily conversation, shadowing and the <em>Local AI</em> coach run entirely on your device: answers are scored by rules inside the app, nothing is sent to the internet, and answers are not stored. Only how many there were and their average score per day are kept (see the speaking summary below).</p>
   <p>In Speak BCT, your device can record one answer for up to 30 seconds. The temporary recording allows playback and is transcribed on-device before you tap Send. It is deleted as soon as you send the answer, record again, or leave the exercise. Recordings are never included in backups.</p>
-  <p>The app keeps on your device which HSKK questions you have practised (so they don't repeat), your HSKK simulation scores (date, level, score per part and in total) and a daily summary of your speaking practice for the last 30 days (how many answers and their average score, never what you said). All of it is included in backup codes. What you said and the text of your answers are never stored. You can withdraw microphone permission at any time in your phone's settings; everything else — including on-device Hanzi writing practice — continues to work fully offline.</p>
+  <p>The app keeps on your device which HSKK questions you have practised (so they don't repeat), your HSKK simulation scores (date, level, score per part and in total) and a daily summary of your speaking practice for the last 30 days (how many answers and their average score, never what you said). All of it is included in backups. What you said and the text of your answers are never stored. You can withdraw microphone permission at any time in your phone's settings; everything else — including on-device Hanzi writing practice — continues to work fully offline.</p>
 
   <h3>Links outside the app</h3>
   <p>Links on the About page (for example to GitHub) open in your browser. Those sites have their own privacy policies.</p>
 
   <h3>App permissions</h3>
   <ul>
-    <li><strong>Internet</strong> and <strong>Google Play billing</strong>: used only when you open the donation page, to talk to Google Play.</li>
+    <li><strong>Internet</strong> and <strong>Google Play billing</strong>: used only when you open the donation page, to talk to Google Play, and for Google Drive sync if you turn it on.</li>
+    <li><strong>Google account</strong> (through Google Play services, not a separate Android permission): only when you turn on Google Drive sync, with the <code>drive.appdata</code> permission alone.</li>
     <li><strong>Vibrate</strong>: light vibration when you answer a quiz or tap a button.</li>
     <li><strong>Microphone</strong>: only for speaking practice, while the microphone button is lit (see above).</li>
     <li><strong>Change audio settings</strong>: briefly lowers media volume while the app is listening, so the recognizer's chime is not heard, then restores it.</li>
     <li><strong>Notifications</strong>: only for the daily study reminder you turn on yourself. You can turn it off any time in the app or in your phone's settings.</li>
     <li><strong>Run at startup</strong>: only to set the reminder again after the phone restarts (Android clears scheduled reminders when the phone is turned off).</li>
   </ul>
-  <p>The app does not ask for access to your location, contacts, camera, photos, or files.</p>
+  <p>The app does not ask for access to your location, contacts, camera, photos, or files. Backup files are read or written only through Android's file picker, for files you pick yourself.</p>
 
   <h3>Children</h3>
   <p>This app does not collect personal data from anyone, including children.</p>
@@ -223,8 +253,10 @@ footer{color:var(--soft);font-size:13px;text-align:center;margin-top:24px}
   <h3>Deleting your data</h3>
   <ul>
     <li>Progress for one level can be cleared on the Stats screen with the reset button.</li>
-    <li>Your answer history (including study days from a backup code) can be deleted on the Stats screen with <em>Delete answer history</em>. Word progress stays, and the memory model returns to its starting settings.</li>
+    <li>Your answer history (including study days from a restored backup) can be deleted on the Stats screen with <em>Delete answer history</em>. Word progress stays, and the memory model returns to its starting settings.</li>
     <li>All data is removed by choosing <em>Clear storage</em> in the app's Android settings, or by uninstalling the app.</li>
+    <li><code>.huhulingo</code> files you saved or shared are wherever you put them; delete them there.</li>
+    <li>The copy in Google Drive is deleted in Google Drive (Settings › Manage apps › Huhulingo › Delete hidden app data).</li>
   </ul>
 
   <h3>Changes to this policy</h3>
