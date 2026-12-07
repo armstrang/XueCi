@@ -64,6 +64,10 @@ class DriveSyncController extends ChangeNotifier {
   Timer? _debounce;
   static const _minResumeIntervalMs = 15 * 60 * 1000; // 15 minutes
 
+  /// tests: show a sync state without the native side
+  @visibleForTesting
+  void debugState(DriveSyncStatus s) => _emit(s);
+
   void _emit(DriveSyncStatus next) {
     _st = next;
     notifyListeners();

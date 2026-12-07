@@ -24,6 +24,71 @@ void openBackup(BuildContext context) {
   openSheet(context, name: 'backup', (c) => const _Backup());
 }
 
+// ---------------------------------------------------------------- the cloud (Home's capsule, Settings' first row)
+
+/// the cloud for the current state: syncing = arrow, synced to Drive = check, else plain
+Ic bkCloudIc() {
+  final ds = app.driveSync.state;
+  if (ds.syncing) return I.cloudUp;
+  return ds.connected && ds.lastSyncMs > 0 && !ds.pendingUpload ? I.cloudOk : I.cloud;
+}
+
+/// what TalkBack reads for the cloud button: `Backup, state`
+String bkCloudLabel() {
+  final ds = app.driveSync.state;
+  final c = SpeakingCopy(app.lang);
+  final st = ds.syncing
+      ? c.bkDriveSyncing
+      : ds.connected && ds.pendingUpload
+      ? c.bkDrivePending
+      : ds.connected && ds.lastSyncMs > 0
+      ? c.bkDriveSynced
+      : app.bkDue()
+      ? c.bkDueAria
+      : '';
+  return st.isEmpty ? app.t.bkBtn : '${app.t.bkBtn}, $st';
+}
+
+/// Settings' row under the cloud: the Drive state while connected, else the last file backup
+String bkCloudSub() {
+  final ds = app.driveSync.state;
+  final c = SpeakingCopy(app.lang);
+  if (!ds.connected) return bkLastLine();
+  if (ds.syncing) return c.bkDriveSyncing;
+  if (ds.pendingUpload) return c.bkDrivePending;
+  if (ds.lastSyncMs <= 0) return ds.email;
+  final min = ((app.nowMs() - ds.lastSyncMs) / 60000).floor();
+  final ago = c.bkAgo(min < 0 ? 0 : min, bkDate(ds.lastSyncMs));
+  return ds.email.isEmpty ? ago : '$ago · ${ds.email}';
+}
+
+/// the cloud icon with the quiet yellow dot when a backup is due
+class BkCloud extends StatelessWidget {
+  final double size;
+  final Color color;
+  const BkCloud({super.key, this.size = 21, required this.color});
+  @override
+  Widget build(BuildContext context) {
+    final p = Th.pal(context);
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Icon2(bkCloudIc(), size: size, color: color),
+        if (app.bkDue())
+          Positioned(
+            top: -1,
+            right: -3,
+            child: Container(
+              width: 7,
+              height: 7,
+              decoration: BoxDecoration(color: p.sYellow, shape: BoxShape.circle),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
 /// Opens the Backup sheet directly on the Restore Preview for an incoming `.huhulingo` file (e.g. "Open with Huhulingo").
 void openBackupWithBytes(BuildContext context, Uint8List bytes) {
   openSheet(context, name: 'backup', (c) => _Backup(initialBytes: bytes));

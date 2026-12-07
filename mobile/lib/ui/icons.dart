@@ -405,6 +405,26 @@ class I {
     ],
     width: 2.1,
   );
+  // backup & sync: a cloud; with a check = synced to Google Drive, with an arrow = syncing
+  static const cloud = Ic(
+    stroke: ['M7.5 19H17a4.25 4.25 0 0 0 .55-8.46A5.75 5.75 0 0 0 6.6 9.3 4.85 4.85 0 0 0 7.5 19z'],
+    width: 2,
+  );
+  static const cloudOk = Ic(
+    stroke: [
+      'M7.5 19H17a4.25 4.25 0 0 0 .55-8.46A5.75 5.75 0 0 0 6.6 9.3 4.85 4.85 0 0 0 7.5 19z',
+      'm9.4 14.1 1.9 1.9 3.5-3.7',
+    ],
+    width: 2,
+  );
+  static const cloudUp = Ic(
+    stroke: [
+      'M7.5 19H17a4.25 4.25 0 0 0 .55-8.46A5.75 5.75 0 0 0 6.6 9.3 4.85 4.85 0 0 0 7.5 19z',
+      'M12 16.6v-5',
+      'm9.8 13.6 2.2-2.2 2.2 2.2',
+    ],
+    width: 2,
+  );
   static const flask = Ic(
     stroke: ['M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3'],
     width: 2,

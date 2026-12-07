@@ -8,7 +8,7 @@ import '../app/native.dart';
 import '../i18n/l10.dart' show jsTruthy;
 import 'dart:async';
 
-import 'backup_sheet.dart' show openBackupWithBytes;
+import 'backup_sheet.dart' show openBackup, openBackupWithBytes;
 import 'bct_stats.dart';
 import 'bct_study.dart';
 import 'donate.dart';
@@ -68,6 +68,7 @@ void wireSheets() {
   app.openRealm = openRealmSheet;
   app.openShare = openShareSheet;
   app.openSettings = openSettings;
+  app.openBackupSheet = openBackup;
   app.openStreak = openStreak;
   app.openDonate = openDonate;
   wireRewards();

@@ -182,6 +182,16 @@ class SpeakingCopy {
   String get bkDriveDisconnect => _t('Putuskan', 'Disconnect', 'ยกเลิกการเชื่อมต่อ', 'Ngắt kết nối');
   String get bkDriveSynced => _t('Tersinkron ke Google Drive', 'Synced with Google Drive', 'ซิงค์กับ Google Drive แล้ว', 'Đã đồng bộ Google Drive');
   String get bkDrivePending => _t('Ada perubahan menunggu koneksi', 'Changes waiting for connection', 'มีการเปลี่ยนแปลงรอการเชื่อมต่อ', 'Có thay đổi đang chờ kết nối');
+  // the cloud in Home's capsule and the first group of Settings
+  String get bkGroup => _t('Cadangan & Sinkron', 'Backup & Sync', 'สำรองและซิงค์', 'Sao lưu & đồng bộ');
+  String get bkDueAria => _t('sebaiknya buat cadangan', 'time for a backup', 'ควรสำรองข้อมูลแล้ว', 'nên sao lưu ngay');
+  String bkAgo(int min, String date) => min < 1
+      ? _t('baru saja', 'just now', 'เมื่อสักครู่', 'vừa xong')
+      : min < 60
+      ? _t('$min menit lalu', '$min min ago', '$min นาทีที่แล้ว', '$min phút trước')
+      : min < 24 * 60
+      ? _t('${min ~/ 60} jam lalu', '${min ~/ 60} h ago', '${min ~/ 60} ชั่วโมงที่แล้ว', '${min ~/ 60} giờ trước')
+      : date;
   String get bkDriveDisconnected => _t('Sinkronisasi Google Drive diputus.', 'Google Drive sync disconnected.', 'ยกเลิกการเชื่อมต่อ Google Drive แล้ว', 'Đã ngắt đồng bộ Google Drive.');
   String bkDriveErr(String code) => switch (code) {
     'no_gms' => _t(

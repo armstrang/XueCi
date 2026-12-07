@@ -1264,7 +1264,7 @@ class App extends ChangeNotifier {
   void Function(BuildContext)? openDonate;
 
   // ---------------------------------------------------------------- what the screens register (sheets live in the UI)
-  void Function(BuildContext)? openStreak, openSettings, openRealm;
+  void Function(BuildContext)? openStreak, openSettings, openRealm, openBackupSheet;
   void Function(BuildContext, String?)? openInfo;
   void Function(BuildContext, bool, [String?])? openGoal;
   void Function(BuildContext)? openShare;
@@ -1355,9 +1355,12 @@ class App extends ChangeNotifier {
   int nowMs() => lm.now() * 60000 + fsrs.epochMs;
   int practisedN([Map<String, List<num>>? st]) =>
       (st ?? lm.stats).values.where((e) => e.length > 1 && e[0] + e[1] > 0).length;
+  /// the last backup: a saved or shared file (`xc_bk`) or, while connected, the last Google Drive sync
   int bkLastAt() {
     final t = store.get('xc_bk', 0);
-    return t is num && t.isFinite && t > 0 ? t.toInt() : 0;
+    final f = t is num && t.isFinite && t > 0 ? t.toInt() : 0;
+    final ds = driveSync.state;
+    return ds.connected && ds.lastSyncMs > f ? ds.lastSyncMs : f;
   }
 
   int? bkAge() {
