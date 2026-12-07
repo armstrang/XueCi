@@ -25,11 +25,12 @@ class Weak {
   const Weak(this.q, this.level, this.sims, this.asked, this.pct);
 }
 
-/// the weakest practisable kind in the learner's recent simulations (HSK or BCT), or null
+/// the weakest practisable kind in the learner's recent HSK simulations, or null (the BCT papers practise in their
+/// own world, whose words the HSK quiz does not hold)
 Weak? weakOf(List<List<dynamic>> mocks) {
   final withKinds = [
     for (final m in mocks)
-      if (m.length > 7 && m[7] is Map && m[1] is num) m,
+      if (m.length > 7 && m[7] is Map && m[1] is num && (m[1] as num) >= 1 && (m[1] as num) <= 9) m,
   ];
   if (withKinds.isEmpty) return null;
   // by practice type: [[right, asked] per simulation that had it], newest last

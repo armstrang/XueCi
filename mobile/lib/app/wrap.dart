@@ -11,6 +11,7 @@ library;
 import 'dart:math' as math;
 
 import '../engine/learn.dart' show Json, LM;
+import '../engine/model.dart' show LogE;
 import 'app.dart';
 
 /// one look back: a week, a month or a year
@@ -48,8 +49,18 @@ class WrapBook {
     if (days.isEmpty) return;
     from = math.max(from, weekOf(days.reduce(math.min)));
     var changed = false;
+    // the answer log read once, by week (a first start sums up to a year of weeks)
+    final byWeek = <int, List<LogE>>{};
+    if (from < cur) {
+      for (final list in [lm.logR, lm.logA]) {
+        for (final e in list) {
+          final ws = weekOf(lm.dayOf(e.t));
+          if (ws >= from && ws < cur) (byWeek[ws] ??= []).add(e);
+        }
+      }
+    }
     for (var ws = from; ws < cur; ws += 7) {
-      w['$ws'] = row(ws, ws + 6, fading: ws == cur - 7);
+      w['$ws'] = row(ws, ws + 6, fading: ws == cur - 7, log: byWeek[ws] ?? const []);
       changed = true;
     }
     if (!changed) return;
@@ -62,8 +73,8 @@ class WrapBook {
     save();
   }
 
-  /// the numbers of the days [from]..[to]
-  Json row(int from, int to, {bool fading = false}) {
+  /// the numbers of the days [from]..[to] ([log]: the answers of those days, when the caller has sorted them already)
+  Json row(int from, int to, {bool fading = false, List<LogE>? log}) {
     var ans = 0, ok = 0, ms = 0;
     final sk = <String, List<int>>{
       'm': [0, 0],
@@ -71,7 +82,7 @@ class WrapBook {
       's': [0, 0],
     };
     final days = <int>{};
-    for (final list in [lm.logR, lm.logA]) {
+    for (final list in log != null ? [log] : [lm.logR, lm.logA]) {
       for (final e in list) {
         final d = lm.dayOf(e.t);
         if (d < from || d > to) continue;

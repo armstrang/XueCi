@@ -2,8 +2,8 @@ name: Build APK
 
 # The app in mobile/. Official release: assets from content/ (word data, interface text, the sealed part) → analyzer →
 # tests (engine against its recorded runs, screens, contrast, backup, the secret) → a signed APK and the Play bundle →
-# GitHub release v1.N. Only when Josh says a version is ready; test builds come from flutter.yml as v1.0-alpha-N.
-# Run by hand or with an explicitly authorized [release final 1.N] commit on main.
+# GitHub release vX.Y (v2.0 = the first Huhulingo). Only when Josh says a version is ready; test builds come from flutter.yml as v1.0-alpha-N.
+# Run by hand or with an explicitly authorized [release final X.Y] commit on main.
 on:
   push:
     branches: [main]
@@ -173,7 +173,7 @@ jobs:
             exit 1
           fi
 
-      # Release notes: the "## v1.N" section of CHANGELOG.md, then how to install.
+      # Release notes: the "## vX.Y" section of CHANGELOG.md, then how to install.
       - name: Release notes
         run: |
           awk -v v="## v$VER" 'index($0,"## ")==1{if(p)exit; p=($0==v||index($0,v" ")==1)} p' CHANGELOG.md | tail -n +2 > notes.md

@@ -2,7 +2,9 @@
 
 Regular changes to main produce alpha test builds. An explicitly authorized final release publishes the signed APK to GitHub and prepares a Play-signed bundle.
 
-## v1.16
+## v2.0
+
+Version 2.0: a new name, a new look and much of the app rebuilt since v1.15.
 
 - XueCi Mandarin is now **Huhulingo**. Its mascot is Huhu, a tiger cub with 王 on its forehead, and the new icon shows Huhu in a cream moon on seal red. The opening now shows the name with a red 学词 seal, and your progress, backups and settings carry on unchanged.
 - Rewards: a new Collection page (from the Soul Sea) with medals, each one Huhu in a different costume, titles you can wear, five rare streak treasures and a seal for every unit whose words are all solid. Each reward carries a classical Chinese line with its meaning. Rewards are earned by practice only: nothing is drawn by luck or bought.

@@ -131,7 +131,8 @@ class EarBook {
       final pick = r.nextBool() ? p.a : p.b;
       final other = pick == p.a ? p.b : p.a;
       var form = d == 0 ? 1 : (d == 1 ? 2 : 3);
-      if (form == 3 && (upTo < 3 || !pick.z.contains(pick.h))) form = 1 + r.nextInt(2);
+      // the sentence must hold the word heard and not the other one (both in it would leave two right answers)
+      if (form == 3 && (upTo < 3 || !pick.z.contains(pick.h) || pick.z.contains(other.h))) form = 1 + r.nextInt(2);
       if (form == 2) {
         out.add(EarQ(p, 2, pick, second: r.nextBool() ? pick : other));
       } else {
