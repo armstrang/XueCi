@@ -1548,7 +1548,7 @@ Object.assign(I18N.vi, {
   rwCharm: n => `Bùa: ${n} trên 2`,
   rwCharmWhy: 'Cứ 30 ngày chuỗi bạn được một lá bùa (giữ tối đa 2). Nếu bỏ lỡ một ngày và ngày nghỉ của tuần đó đã dùng, một lá bùa sẽ giữ chuỗi ngày cho bạn.',
   rwCharmKept: n => `Bùa đã giữ chuỗi ngày cho bạn ${n} lần.`,
-  rwCharmUsed: 'Hôm qua bạn bỏ lỡ, nhưng một lá bùa đã giữ chuỗi ngày cho bạn.',
+  rwCharmUsed: 'Bạn bỏ lỡ một ngày, nhưng một lá bùa đã giữ chuỗi ngày cho bạn.',
   wrT: 'Nhìn lại',
   wrRowSub: 'Những tuần và tháng đã qua',
   wrArchive: 'Các lần nhìn lại',

@@ -1,7 +1,7 @@
 # Rencana rilis Huhulingo (dulu XueCi Mandarin) di Google Play
 
 Status 7 Desember 2026: aplikasi bernama **Huhulingo** (paket tetap `com.armstrang.xueci`); rilis stabil v1.15 sudah
-terbit, v1.16 dibangun dari `main` dengan `[release final 1.16]` (APK di GitHub, AAB terenkripsi ke branch `aab-out`).
+terbit, v2.0 (Josh: "perubahan total") dibangun dari `main` dengan `[release final 2.0]` (APK di GitHub, AAB terenkripsi ke branch `aab-out`).
 Langkah AAB di `build-apk.yml` gagal kalau secret `XC_UPLOAD_*` kosong, jadi rilis yang lulus berarti kuncinya terpasang.
 Donasi 护法 (Google Play Billing, konsumable sekali bayar) memberi penghargaan tampilan saja; Data safety tetap
 "tidak mengumpulkan data" dari aplikasi, pembayaran diproses Google Play.

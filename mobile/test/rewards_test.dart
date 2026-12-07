@@ -124,6 +124,14 @@ void main() {
       ]),
       isNull,
     );
+    // the BCT papers are practised in their own world, never through the HSK quiz
+    expect(
+      weakOf([
+        m(101, {'dq': [2, 5]}),
+        m(101, {'dq': [2, 5]}),
+      ]),
+      isNull,
+    );
   });
 
   test('Sharp Ear: pairs load, a round asks them, 3 right days pass a pair', () async {
@@ -140,6 +148,26 @@ void main() {
     }
     expect(app.ear.isPassed(q.pair.key), isTrue);
     expect(app.ear.passed, 1);
+    // a sentence question holds the word heard and never the other one of the pair
+    final r6 = app.ear.round(6);
+    for (var day = 0; day < 2; day++) {
+      for (final q in r6) {
+        app.ear.answer(q, true, 900);
+      }
+      now += 1440;
+    }
+    var form3 = 0;
+    for (var k = 0; k < 30; k++) {
+      now += 1;
+      for (final q in app.ear.round(6)) {
+        if (q.form != 3) continue;
+        final other = q.said.id == q.pair.a.id ? q.pair.b : q.pair.a;
+        expect(q.said.z.contains(q.said.h), isTrue);
+        expect(q.said.z.contains(other.h), isFalse, reason: '${q.said.z} ${other.h}');
+        form3++;
+      }
+    }
+    expect(form3, greaterThan(0));
   });
 
   test('the look back sums finished weeks and waits on Monday', () async {

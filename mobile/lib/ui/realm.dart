@@ -889,7 +889,10 @@ void advGo(Json x, int L) {
       app.go('quiz');
     case 'weak':
       final lv = (x['L'] as int).clamp(1, 9);
-      app.runner.pending = Pending('quiz', app.lm.quizRound(app.by(lv).where((d) => app.lm.has(d.id)).toList(), roundQ, x['q'] as String));
+      // the words met at that level, or the whole level while fewer than a round were met
+      final met = app.by(lv).where((d) => app.lm.has(d.id)).toList();
+      final pool = met.length >= roundQ ? met : app.by(lv);
+      app.runner.pending = Pending('quiz', app.lm.quizRound(pool, roundQ, x['q'] as String));
       app.go('quiz');
     case 'ear':
       app.go('ear');

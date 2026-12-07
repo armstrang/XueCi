@@ -1159,10 +1159,15 @@ class App extends ChangeNotifier {
     screen = s;
     scrollTop++;
     if (s == 'home' && !underTest) {
-      charmTick();
-      rewardsCheck();
-      wraps.keep();
-      if (rw.pending.isNotEmpty) onRewards?.call();
+      // after the page has come home (the move draws from pictures; these sums read the whole memory)
+      _homeChecks?.cancel();
+      _homeChecks = Timer(const Duration(milliseconds: 520), () {
+        if (screen != 'home') return;
+        charmTick();
+        rewardsCheck();
+        wraps.keep();
+        if (rw.pending.isNotEmpty) onRewards?.call();
+      });
     }
     notifyListeners();
   }
@@ -1187,6 +1192,8 @@ class App extends ChangeNotifier {
   late EarBook ear;
   late RewardBook rw;
   late WrapBook wraps;
+
+  Timer? _homeChecks;
 
   /// the look back the recap page shows (null: the list of all of them)
   Recap? recapOpen;
