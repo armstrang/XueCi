@@ -401,12 +401,19 @@ Status: di-commit dan di-push ke `main` dengan `[skip ci]` setelah Josh bilang S
      - Josh sudah mendaftarkan proyek Google Cloud Console (`External`, scope non-sensitive `drive.appdata`, Client Android Play Store & Alpha SHA-1 `AA:FE:57:86:78:E9:07:01:DC:EA:FA:5B:4A:A0:38:BA:FE:2D:83:9C`).
   5. **Layar Cadangan Baru Tanpa Kotak Teks `XUECI1` (`backup_sheet.dart`, `speaking_i18n.dart`, `screens.dart`, `shell.dart`)**:
      - UI ringkas 4 bahasa (`id`, `en`, `th`, `vi`): Kartu Google Drive Sync, File `.huhulingo` (Simpan / Bagikan / Pulihkan), Pratinjau Restore (*Gabung Progres (Disarankan)* vs *Timpa Penuh*), dan kartu *Batalkan Restore Terakhir (Undo)*.
-- Cabang & PR: PR #10 (`antigravity/flexible-backup-drive-sync`, berbasis `e65a016`, commit `d247556`, `15623c0`, `9d254ee`).
+- Cabang & PR: PR #10 (`antigravity/flexible-backup-drive-sync`, digabung ke `main` pada `8fb8db5`).
 - File milik Claude (`store/listing.md`, `docs/privacy/`, `CHANGELOG.md`, `.github/workflows/build-apk.yml`) **tidak disentuh**.
 - Hasil verifikasi & CI:
-  - CI `flutter.yml` run `47868506669` (https://github.com/armstrang/XueCi/actions/runs/47868506669) pada `9d254ee`: **HIJAU (success, 11m25s)** — `assets: success`, `pub: success`, `analyze: success`, `test: success` (**`+804 ~229: All tests passed!`** termasuk unit & widget tes `backup_test.dart`, `contrast_test`, `bigtext_test`, `a11y_test`, `screens_test`, `secret_test`), `apk: success` (`120 MiB` / `125.275.448 bytes`, kompilasi Kotlin + `play-services-auth` + R8 bersih, audit **16 KB ELF Google Play ALL PASS**).
-- Catatan Handoff untuk Claude sebelum rilis Play Store berikutnya:
-  1. Perbarui `docs/privacy/index.html` (bagian Cadangan & Koneksi Internet) untuk menjelaskan File `.huhulingo` (termasuk log jawaban) dan opsi **Sinkronisasi Google Drive (`drive.appdata`, opsional/opt-in, tanpa server Huhulingo)**.
-  2. Selaraskan Play Console Data Safety, `CHANGELOG.md`, dan `store/listing.md`.
-- Uji perangkat: **belum diuji di HP fisik** (menunggu `v1.0-alpha-72` selesai dibangun dari `main`).
+  - CI `flutter.yml` di `main` run `47882519651` (https://github.com/armstrang/XueCi/actions/runs/47882519651) pada `8fb8db5`: **HIJAU (completed: success)** — `assets: success`, `pub: success`, `analyze: success`, `test: success` (**`+804 ~229: All tests passed!`** termasuk unit & widget tes `backup_test.dart`, `contrast_test`, `bigtext_test`, `a11y_test`, `screens_test`, `secret_test`), `apk: success` (`120 MiB` / `125.275.468 bytes`, audit **16 KB ELF Google Play ALL PASS**).
+  - Pre-release terbit: **`v1.0-alpha-72`** (https://github.com/armstrang/XueCi/releases/tag/v1.0-alpha-72).
+- **Uji perangkat fisik (HP Android Josh):** **BERHASIL / PASS** pada `v1.0-alpha-72` (Google Drive Sync `drive.appdata` & File `.huhulingo` backup/restore/Smart Merge/Undo terverifikasi langsung di perangkat).
+- **Handover untuk semua AI (Claude & ChatGPT):**
+  - **Basis kode terkini (`main`):** `8fb8db5` (Huhulingo v2.0 + PR #10 Sistem Backup Fleksibel & Google Drive Sync + `docs/index.html`).
+  - **Tugas khusus Claude (file milik Claude, sebelum rilis resmi Play Store berikutnya):**
+    1. Perbarui `docs/privacy/index.html` (ID & EN, bagian *Cadangan* & *Koneksi internet*): jelaskan format File `.huhulingo` (termasuk riwayat jawaban penuh) dan opsi **Sinkronisasi Google Drive (`drive.appdata`, opsional/opt-in, folder aplikasi tersembunyi milik user sendiri, tanpa server Huhulingo)**.
+    2. Perbarui `CHANGELOG.md` & `store/listing.md` (4 bahasa) untuk menyoroti **File `.huhulingo`** (Simpan/Bagikan/Pulihkan + Gabung Progres / Timpa Penuh + Undo 1x) dan **Sinkronisasi Google Drive gratis**.
+    3. Selaraskan deklarasi **Google Play Console → App content → Data safety** (Google Drive Sync opsional ke Drive pribadi user, *no data shared with third parties*).
+  - **Catatan Google Cloud OAuth (sudah disiapkan Josh):** Proyek Google Cloud `External` aktif dengan scope non-sensitive `drive.appdata` + 2 Android OAuth Client (`com.armstrang.xueci`: SHA-1 Play Store App Signing Key & SHA-1 Alpha `AA:FE:57:86:78:E9:07:01:DC:EA:FA:5B:4A:A0:38:BA:FE:2D:83:9C`). Tinggal submit **Brand Verification** gratis di Verification Center bila belum, agar batas 100 user naik ke unlimited.
+  - **Catatan ChatGPT / semua AI:** Jangan ubah kunci `xc_*` atau `xc_schema`; fungsi `makeCode`/`readCode`/`applyCode` tetap utuh untuk kompatibilitas mundur, sementara alur utama memakai `makeBackupBytes` (`HUHU2\n`), `readBackupBytes`, `applyRestore(..., mode: RestoreMode.merge|replace)`, dan `DriveSyncController` (`drive_sync.dart` + `DriveSync.kt`).
+
 
