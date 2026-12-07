@@ -430,9 +430,15 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   from `chart:` with every value read to TalkBack). Essays mark by `need:` groups (hidden; the guide only). No pass
   mark: the result says so (`ppBctNoPass`). Ujian BCT's A/B open the written paper (`app.startPaper(101/102)`);
   `LM.bctExam` stays for section practice and the engine fixtures.
-- **Backup**: one line `XUECI1:` + base64url(deflate-raw(JSON)) (`XUECI0:` uncompressed) with progress, memory states,
-  goal, fitted parameters, realm, rest days, tests, mock history and study days (not the answer log). Restore finds the
-  code in any pasted text, checks every entry, shows a summary, applies in place. A quiet dot on Settings when ≥30 words
+- **Backup** (Antigravity, PR #10, Dec 2026; tested on Josh's phone with alpha-72): a `.huhulingo` file = `HUHU2\n` +
+  deflate-raw(JSON) with everything incl. the full answer log (`makeBackupBytes`/`readBackupBytes` in `app/backup.dart`;
+  the old `XUECI1:`/`XUECI0:` codes still restore, `makeCode`/`readCode`/`applyCode` kept). Save/share/open-with
+  through SAF (`BackupFile.kt`), restore as `RestoreMode.merge` (newest FSRS review per word, logs deduplicated, days
+  and rewards united, realm/gate never lowered) or `replace`; one undo from `pre-restore.huhulingo`. **Google Drive
+  sync** (opt-in, `drive_sync.dart` `DriveSyncController` + `DriveSync.kt`, `play-services-auth`, scope `drive.appdata`,
+  no server): `huhulingo-sync.huhulingo` + one previous copy, synced on open/resume (>15 min), after study/background
+  when dirty, and "Sync Now"; merges other phones. The privacy policy, terms, listing (v2.1 text) and CHANGELOG `## v2.1`
+  describe it. UI `ui/backup_sheet.dart` (texts in `app/speaking_i18n.dart`). A quiet dot on Settings when ≥30 words
   were practised and there's no backup in 30 days.
 - **Reminder** (Android): time and text from the goal sheet; quiet once practised that day or on a meditation day;
   re-armed after reboot/update/time change. **Widget**: realm, stage, today's practice, cultivation days, fed by
