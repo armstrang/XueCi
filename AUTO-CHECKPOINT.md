@@ -383,3 +383,30 @@ Status: di-commit dan di-push ke `main` dengan `[skip ci]` setelah Josh bilang S
   - Grafik: label garis lulus pindah ke sisi yang tidak ditempati titik terakhir.
 - **Tes**: analyzer bersih. Run penuh 733 lulus, 226 dilewati, 0 gagal (termasuk kontras 6 tema, a11y, bigtext, secret).
 - **Belum**: uji di HP, kompilasi Kotlin (tidak berubah di putaran ini).
+
+## AUTO-CHECKPOINT · 7 Desember 2026 · Sistem Backup Fleksibel (`.huhulingo`), Log Jawaban Penuh, Smart Merge, Undo 1x & Google Drive Sync Gratis (Antigravity)
+- Sedang dikerjakan oleh: *(kosong — PR #10 digabung ke `main` atas persetujuan Josh)*
+- Tujuan: menindaklanjuti wawancara `/grill-me` tentang sistem backup `XUECI1` yang kurang fleksibel (berbasis `origin/main` `e65a016` / Huhulingo v2.0):
+  1. **Format File `.huhulingo` (`HUHU2`) dengan Riwayat Jawaban Penuh (`backup.dart`, `learn.dart`)**:
+     - `makeBackupBytes` menyimpan progres lengkap + `logR`/`logA` penuh dalam format biner terkompresi DEFLATE berheader `HUHU2\n`, sehingga Heatmap 12 Minggu, Tren 14 Hari, Jam Fokus, Kecepatan Median, kalibrasi FSRS-6, dan Look Back utuh 100% saat pindah HP.
+     - `readBackupBytes` secara universal menerima `.huhulingo` (`HUHU2`) maupun file `.txt` berisi kode `XUECI1:`/`XUECI0:` lama (kompatibel penuh dengan `backup_test.dart` lama).
+  2. **Smart Cross-Device Merge & Snapshot Pengaman Undo 1x (`backup.dart`)**:
+     - `RestoreMode.merge` menggabungkan progres lintas perangkat (review FSRS terbaru per kata, deduplikasi log jawaban, union hari streak, HSKK, tata bahasa, BCT, hadiah/护法, Sharp Ear, Look Back, ujian simulasi, tanpa pernah menurunkan ranah/gerbang).
+     - Snapshot pengaman lokal (`filesDir/pre-restore.huhulingo`, nol ubah kunci `xc_schema`) tersimpan otomatis sebelum restore untuk Undo 1 ketukan.
+  3. **Native Android File SAF, Share & Open-With (`BackupFile.kt`, `MainActivity.kt`, `AndroidManifest.xml`)**:
+     - Simpan ke File (`ACTION_CREATE_DOCUMENT`), Bagikan File (`FileProvider` + `ACTION_SEND`), Pulihkan dari File (`ACTION_OPEN_DOCUMENT`), serta buka langsung lewat *"Open with Huhulingo"* (`ACTION_VIEW` untuk `.huhulingo`).
+  4. **Sinkronisasi Google Drive Opsional & Gratis (`DriveSync.kt`, `drive_sync.dart`, `build.gradle.kts`, `proguard-rules.pro`)**:
+     - Tanpa server Huhulingo: memakai `play-services-auth:21.3.0` + panggilan HTTPS langsung ke Drive REST API v3 (`scope: drive.appdata`), menyimpan `huhulingo-sync.huhulingo` + 1 salinan sebelumnya (`huhulingo-prev.huhulingo`).
+     - Jadwal sinkron hemat baterai: saat buka/kembali ke aplikasi (>15 mnt), setelah sesi belajar / masuk background bila ada perubahan, plus tombol *Sinkronkan Sekarang*.
+     - Josh sudah mendaftarkan proyek Google Cloud Console (`External`, scope non-sensitive `drive.appdata`, Client Android Play Store & Alpha SHA-1 `AA:FE:57:86:78:E9:07:01:DC:EA:FA:5B:4A:A0:38:BA:FE:2D:83:9C`).
+  5. **Layar Cadangan Baru Tanpa Kotak Teks `XUECI1` (`backup_sheet.dart`, `speaking_i18n.dart`, `screens.dart`, `shell.dart`)**:
+     - UI ringkas 4 bahasa (`id`, `en`, `th`, `vi`): Kartu Google Drive Sync, File `.huhulingo` (Simpan / Bagikan / Pulihkan), Pratinjau Restore (*Gabung Progres (Disarankan)* vs *Timpa Penuh*), dan kartu *Batalkan Restore Terakhir (Undo)*.
+- Cabang & PR: PR #10 (`antigravity/flexible-backup-drive-sync`, berbasis `e65a016`, commit `d247556`, `15623c0`, `9d254ee`).
+- File milik Claude (`store/listing.md`, `docs/privacy/`, `CHANGELOG.md`, `.github/workflows/build-apk.yml`) **tidak disentuh**.
+- Hasil verifikasi & CI:
+  - CI `flutter.yml` run `47868506669` (https://github.com/armstrang/XueCi/actions/runs/47868506669) pada `9d254ee`: **HIJAU (success, 11m25s)** — `assets: success`, `pub: success`, `analyze: success`, `test: success` (**`+804 ~229: All tests passed!`** termasuk unit & widget tes `backup_test.dart`, `contrast_test`, `bigtext_test`, `a11y_test`, `screens_test`, `secret_test`), `apk: success` (`120 MiB` / `125.275.448 bytes`, kompilasi Kotlin + `play-services-auth` + R8 bersih, audit **16 KB ELF Google Play ALL PASS**).
+- Catatan Handoff untuk Claude sebelum rilis Play Store berikutnya:
+  1. Perbarui `docs/privacy/index.html` (bagian Cadangan & Koneksi Internet) untuk menjelaskan File `.huhulingo` (termasuk log jawaban) dan opsi **Sinkronisasi Google Drive (`drive.appdata`, opsional/opt-in, tanpa server Huhulingo)**.
+  2. Selaraskan Play Console Data Safety, `CHANGELOG.md`, dan `store/listing.md`.
+- Uji perangkat: **belum diuji di HP fisik** (menunggu `v1.0-alpha-72` selesai dibangun dari `main`).
+
