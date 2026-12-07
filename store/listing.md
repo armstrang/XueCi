@@ -2,7 +2,7 @@
 
 Salin teks di bawah ke **Play Console → Grow → Store presence → Main store listing**.
 Bahasa utama: **Indonesia**; tambahkan **English**, **ไทย** dan **Tiếng Việt** sebagai terjemahan.
-Diperbarui 3 Des 2026 untuk v1.14 (pengenal suara offline di dalam aplikasi, suara baca dari HP, 120 percakapan harian, shadowing, menulis hanzi, widget streak, grafik Lautan Jiwa, Bicara BCT, BCT 4.579 kata, buku tata bahasa, HSKK). Suara latar sudah dihapus di v1.13.2; yang tersisa hanya bunyi ketuk yang bisa dimatikan, jadi tidak disebut.
+Diperbarui 7 Des 2026 untuk v2.0 (nama Huhulingo dan maskot Huhu, Koleksi hadiah, kilas balik, jimat streak, Telinga tajam, hitung mundur ujian HSK dan BCT, simulasi HSK 3.0 lima paket per level, simulasi BCT A/B, penghargaan 护法). Josh ingin deskripsi dan catatan rilis bahasa Inggris dipakai di Play. Suara latar sudah dihapus di v1.13.2; yang tersisa hanya bunyi ketuk yang bisa dimatikan, jadi tidak disebut.
 
 | Bagian | File / isi |
 |---|---|
@@ -17,251 +17,254 @@ Angka yang dipakai (dihitung dari repo, 25 Nov 2026): 5.334 kata HSK 1–6; 451 
 ## Bahasa Indonesia
 
 **Nama aplikasi** (maks. 30): Huhulingo: Mandarin & HSK
+Saran judul (belum diputuskan): Huhulingo: Belajar Mandarin
 
 **Deskripsi singkat** (maks. 80):
-Hafal 5.334 kata HSK, naik ranah 凡人 sampai 飞升, plus Mandarin bisnis.
+Hafal 5.334 kata HSK bersama Huhu, simulasi HSK 3.0, dan Mandarin bisnis.
 
 **Deskripsi lengkap** (maks. 4.000):
 
-Huhulingo (学词, "belajar kata") membantu kamu menghafal semua kosakata HSK 1 sampai 6 dari silabus HSK 3.0: 5.334 kata, lengkap dengan pinyin, arti, dan contoh kalimat berpinyin. Ada juga jalur Mandarin bisnis (BCT) dan latihan bicara.
+Huhulingo (学词, "belajar kata") membantu kamu menghafal semua kosakata HSK 1 sampai 6 dari silabus HSK 3.0: 5.334 kata, lengkap dengan pinyin, arti, dan contoh kalimat berpinyin. Teman belajarmu Huhu, anak harimau dengan 王 di dahinya. Ada juga jalur Mandarin bisnis (BCT) dan latihan bicara.
 
 Kenapa kata yang kamu hafal minggu lalu bisa hilang? Karena cara mengulangnya. Huhulingo dibangun dari riset tentang ingatan: kamu mengulang dengan jeda, bukan sekaligus. Kamu diminta mengingat, bukan sekadar membaca ulang.
 
 LATIHAN SETIAP HARI
-Buka aplikasi, ketuk Mulai. Isinya kata yang hampir kamu lupa, beberapa kata baru, dan latihan untuk kelemahanmu. Jadwalnya menyesuaikan diri dengan cara kamu mengingat. Pilih tujuanmu: naik level sebelum tanggal tertentu, siap ujian HSK, atau santai tanpa target. Sibuk? Ada latihan 2 menit.
+Buka aplikasi, ketuk Mulai. Isinya kata yang hampir kamu lupa, beberapa kata baru, dan latihan untuk kelemahanmu, termasuk jenis soal yang masih lemah di simulasimu. Pilih tujuanmu: naik level sebelum tanggal tertentu, siap ujian HSK, atau santai tanpa target. Sibuk? Ada latihan 2 menit.
 
 NAIK RANAH SEPERTI PENDEKAR
-Levelmu adalah ranah kultivasi, dari 凡人 sampai 飞升. Ranah hanya naik kalau ingatanmu benar-benar menguat. Kuatkan kata di levelmu sampai tahap 圆满, lalu hadapi 雷劫: sambaran yang menguji arti, pinyin, pendengaran, kalimat, tata bahasa, dan kecepatan.
+Levelmu adalah ranah kultivasi, dari 凡人 sampai 飞升. Ranah hanya naik kalau ingatanmu benar-benar menguat. Kuatkan kata di levelmu sampai tahap 圆满, lalu hadapi 雷劫: ujian arti, pinyin, pendengaran, kalimat, tata bahasa, dan kecepatan.
 
 LAUTAN JIWA
-Semua kata yang sudah kamu pelajari tampil sebagai satu bola cahaya. Kata yang masih kamu ingat bersinar terang. Di sekelilingnya ada lima elemen yang menunjukkan sisi belajarmu yang kuat dan yang lemah, plus grafik perkembanganmu.
+Semua katamu tampil sebagai satu bola cahaya yang bersinar saat kamu masih ingat. Lima elemen menunjukkan sisi belajarmu yang kuat dan yang lemah, dan satu kartu menunjukkan jalan ranahmu.
 
-KARTU DAN KUIS
-Geser ke kanan untuk "Saya tahu", ke kiri untuk "Belum tahu". Bilang tahu? Buktikan dulu. Kuis melatih arti, hanzi, nada, pendengaran, isi kalimat, ketik pinyin, dan terjemahan.
+HADIAH DAN KILAS BALIK
+Kumpulkan medali Huhu berkostum, gelar yang bisa kamu pakai, pusaka streak, dan segel untuk tiap unit yang semua katanya kokoh. Tiap hadiah membawa satu kutipan klasik Tiongkok beserta artinya. Hadiah tidak diundi dan tidak bisa dibeli. Tiap Senin ada kilas balik minggu lalu, tiap tanggal 1 bulan lalu, dan bisa kamu bagikan sebagai gambar. Satu hari terlewat? Jimat menjaga streak-mu.
+
+KARTU, KUIS, DAN TELINGA TAJAM
+Geser ke kanan untuk "Saya tahu", ke kiri untuk "Belum tahu". Bilang tahu? Buktikan dulu. Kuis melatih arti, hanzi, nada, pendengaran, isi kalimat, ketik pinyin, dan terjemahan. Telinga tajam melatihmu membedakan kata yang mirip bunyinya, dari kata yang sering kamu tukar.
 
 BUKU TATA BAHASA
-451 pola tata bahasa HSK 3.0, diurutkan seperti kamu mempelajarinya. Tiap pola punya rumus berwarna, contoh kalimat, kapan dipakai, dan latihan isi celah serta menyusun kalimat.
+451 pola tata bahasa HSK 3.0 dengan rumus berwarna, contoh kalimat, dan latihan isi celah serta menyusun kalimat.
 
 MENULIS HANZI
-Tulis hanzi di kotak 田字格 dengan urutan goresan yang benar. Buka dari daftar kata atau balik kartu.
+Tulis hanzi di kotak 田字格 dengan urutan goresan yang benar.
 
 UJIAN: HSK DAN HSKK
-Simulasi HSK mengikuti susunan HSK 3.0, dengan waktu per bagian dan pembahasan setiap soal di akhir. Latihan HSKK melatih mengulang kalimat, membaca keras, dan menjawab pertanyaan. Skornya hanya panduan, bukan nilai penguji.
+Simulasi HSK mengikuti kertas HSK 3.0: bagian, jumlah soal, dan waktu yang sama, lima paket per level, lembar jawaban dan tanda bintang seperti ujian komputer, dua suara di dialog, dan pembahasan tiap soal dengan naskah serta terjemahannya. Atur tanggal ujianmu dan lihat hitung mundurnya. Latihan HSKK melatih mengulang kalimat, menjawab, dan bercerita dari gambar. Skornya panduan, bukan nilai penguji.
 
 BICARA DAN LIHAT
-Ucapkan kata atau kalimat, dan tiap hanzi jadi hijau atau merah. Kamu langsung tahu bunyi mana yang meleset. Pengenal suaranya ada di dalam aplikasi dan jalan tanpa internet. Suara bacanya memakai suara Mandarin di HP kamu. Pilih ketelitiannya: Mudah, Normal, atau Sulit.
+Ucapkan kata atau kalimat, dan tiap hanzi jadi hijau atau merah. Pengenal suaranya ada di dalam aplikasi dan jalan tanpa internet. Suara bacanya memakai suara Mandarin di HP kamu.
 
 PERCAKAPAN HARIAN
-120 adegan sehari-hari untuk HSK 1–6. Kamu bicara giliran demi giliran, dan pelatih di HP menilai tiap jawaban. Ada juga shadowing: dengar, lalu tirukan kalimat tata bahasa dan BCT.
+120 adegan sehari-hari untuk HSK 1–6. Kamu bicara giliran demi giliran, dan pelatih di HP menilai tiap jawaban.
 
 MANDARIN BISNIS (BCT)
-Jalur BCT A dan B berisi 4.579 kosakata bisnis dengan pinyin, arti, dan contoh kalimat, ditambah 1.100 kalimat latihan tentang surel, rapat, kontrak, dan pembayaran. Ada daftar kata, kartu, kuis, dan peringkat BCT dari 实习 sampai 董事.
-
-BICARA BCT: KLIEN YANG MARAH
-Latihan percakapan dengan suara, bukan ketikan. Seorang klien bisnis sedang kesal, dan kamu menenangkannya dalam bahasa Mandarin. Tiap jawaban dinilai dari sepuluh, dan di akhir ada laporan nilai serta saran kosakata. Penilaiannya jalan di HP. Satu rekaman bersifat sementara (maks. 30 detik) dan dihapus setelah kamu kirim atau keluar.
+4.579 kosakata bisnis BCT A dan B dengan contoh kalimat, 1.100 kalimat latihan, peringkat dari 实习 sampai 董事, simulasi BCT A dan B dengan susunan seperti ujian resmi, dan Bicara BCT: tenangkan klien yang kesal dalam bahasa Mandarin.
 
 ISTIRAHAT JUGA BELAJAR
-Kalau kamu mulai lelah, aplikasi mengajak jeda 5 menit. Pilih hari meditasi tanpa latihan dan tanpa pengingat, dan hitungan harimu tetap jalan.
+Kalau kamu mulai lelah, aplikasi mengajak jeda 5 menit. Pilih hari meditasi tanpa latihan dan tanpa pengingat.
 
 WIDGET
-Hafalkan kata dari layar utama: satu kata per tampilan, dengan hanzi, pinyin berwarna nada, dan arti. Widget streak menunjukkan hari kultivasimu.
+Hafalkan kata dari layar utama, dan lihat ranah serta hari kultivasimu.
 
 GRATIS DAN PRIBADI
-Tanpa iklan, tanpa akun. Belajar dan latihan jalan tanpa internet. Kalau mau, kamu bisa berdonasi sebagai 护法, tapi tidak ada fitur yang dikunci. Progresmu hanya tersimpan di HP dan bisa dipindah ke HP lain dengan kode cadangan. Tersedia dalam bahasa Indonesia, English, ไทย, dan Tiếng Việt.
+Tanpa iklan, tanpa akun. Belajar dan latihan jalan tanpa internet. Kalau mau, kamu bisa berdonasi sebagai 护法 dan mendapat penghargaan tampilan sebagai terima kasih. Tidak ada latihan yang dikunci. Progresmu tersimpan di HP dan bisa dipindah dengan kode cadangan. Tersedia dalam bahasa Indonesia, English, ไทย, dan Tiếng Việt.
 
-Daftar kata dan pinyin berdasarkan data terbuka hsk30. Huhulingo adalah aplikasi independen dan tidak berafiliasi dengan penyelenggara ujian HSK atau BCT. Latihan BCT bukan soal resmi.
+Daftar kata dan pinyin berdasarkan data terbuka hsk30. Huhulingo adalah aplikasi independen dan tidak berafiliasi dengan penyelenggara ujian HSK atau BCT. Soal simulasi ditulis untuk Huhulingo, bukan soal resmi.
 
 **Catatan rilis** (maks. 500):
-v1.14: Percakapan harian, 120 adegan HSK 1–6 yang kamu ucapkan giliran demi giliran. Pengenal suara Mandarin kini ada di dalam aplikasi, jadi latihan bicara jalan tanpa internet. Shadowing tata bahasa dan BCT, menulis hanzi di kotak 田字格, grafik di Lautan Jiwa, dan widget streak. Jadwal ulang memakai FSRS-6. Aplikasi lebih cepat dibuka dan lebih mulus.
+v2.0: XueCi Mandarin kini Huhulingo, dengan Huhu si anak harimau. Baru: Koleksi hadiah, kilas balik mingguan dan bulanan yang bisa dibagikan, jimat streak, Telinga tajam, hitung mundur ujian HSK dan BCT. Simulasi HSK mengikuti kertas HSK 3.0 dengan lima paket per level, dan simulasi BCT A/B seperti ujian resmi. Lautan Jiwa lebih ringkas.
 
 ---
 
 ## English
 
 **App name** (max 30): Huhulingo: Mandarin & HSK
+Suggested title (not decided): Huhulingo: Learn Chinese HSK
 
 **Short description** (max 80):
-Learn 5,334 HSK words, rise from 凡人 to 飞升, plus business Chinese.
+Learn 5,334 HSK words with Huhu, HSK 3.0 mock exams and business Chinese.
 
 **Full description** (max 4,000):
 
-Huhulingo (学词, "learn words") helps you learn every HSK 1 to 6 word from the HSK 3.0 syllabus: 5,334 words, each with pinyin, a meaning and an example sentence with pinyin. It also has a business Chinese track (BCT) and speaking practice.
+Huhulingo (学词, "learn words") helps you learn every HSK 1 to 6 word from the HSK 3.0 syllabus: 5,334 words, each with pinyin, a meaning and an example sentence with pinyin. Your study buddy is Huhu, a tiger cub with 王 on its forehead. There is also a business Chinese track (BCT) and speaking practice.
 
-Why do the words you learned last week slip away? It's how you review them. Huhulingo is built on memory research: you review with gaps, not all at once. You're asked to recall, not just reread. And the app knows when it's time to stop and sleep.
+Why do the words you learned last week slip away? It's how you review them. Huhulingo is built on memory research: you review with gaps, not all at once. You're asked to recall, not just reread.
 
 A LITTLE EVERY DAY
-Open the app and tap Start. You get the words you're about to forget, a few new ones, and practice on your weak spots. Reviews adapt to how you remember. Pick a goal: a level by a date, the HSK exam, or no target at all. Short on time? There's a 2-minute practice.
+Open the app and tap Start. You get the words you're about to forget, a few new ones, and practice on your weak spots, including question types that stay weak in your mock exams. Pick a goal: a level by a date, the HSK exam, or no target at all. Short on time? There's a 2-minute practice.
 
 RISE LIKE A CULTIVATOR
-Your level is a cultivation realm, from 凡人 to 飞升. A realm only rises when your memory really gets stronger. Make your level's words solid until the 圆满 stage, then face the 雷劫: strikes that test meaning, pinyin, listening, sentences, grammar and speed.
+Your level is a cultivation realm, from 凡人 to 飞升. A realm only rises when your memory really gets stronger. Make your level's words solid until the 圆满 stage, then face the 雷劫: a test of meaning, pinyin, listening, sentences, grammar and speed.
 
-THE SEA OF CONSCIOUSNESS
-Every word you've learned becomes one orb of light. The words you still remember shine brightest. Around it, five elements show which side of your learning is strong and which needs work, with charts of your progress.
+THE SOUL SEA
+All your words become one orb of light. The words you still remember shine brightest. Five elements show which side of your learning is strong and which needs work, and one card shows your path through the realms.
 
-CARDS AND QUIZ
-Swipe right for "I know it", left for "Don't know". Say you know it? Prove it first. The quiz covers meanings, hanzi, tones, listening, sentence gaps, typed pinyin and translation.
+REWARDS AND LOOK BACKS
+Collect medals of Huhu in costume, titles you can wear, streak treasures and a seal for every unit whose words are all solid. Each reward carries a classical Chinese line and its meaning. Nothing is drawn by luck or bought. Every Monday a look back at last week, on the 1st at last month, and you can share it as a picture. Missed a day? A charm keeps your streak.
+
+CARDS, QUIZ AND SHARP EAR
+Swipe right for "I know it", left for "Don't know". Say you know it? Prove it first. The quiz covers meanings, hanzi, tones, listening, sentence gaps, typed pinyin and translation. Sharp Ear trains you to tell apart words that sound alike, starting with the ones you mix up.
 
 GRAMMAR BOOK
-451 patterns from HSK 3.0, in the order you learn them. Each has a coloured formula, example sentences, when to use it, and practice: fill the gap and put the sentence in order.
+451 HSK 3.0 patterns with coloured formulas, example sentences, and gap and word-order practice.
 
 WRITE HANZI
-Write each character in a 田字格 grid in the right stroke order. Open it from the word list or the back of a card.
+Write each character in a 田字格 grid in the right stroke order.
 
 EXAMS: HSK AND HSKK
-The HSK mock exam follows the HSK 3.0 paper, with a clock for each section and every question explained at the end. HSKK practice trains repeating sentences, reading aloud and answering questions. Scores are a guide, not an examiner's mark.
+The HSK mock exam follows the HSK 3.0 paper: the same parts, counts and minutes, five papers per level, an answer sheet and question flags as on the computer test, two voices in the dialogues, and every question explained with its script and translation. Set your exam date and watch the countdown. HSKK practice trains repeating, answering and telling a story from pictures. Scores are a guide, not an examiner's mark.
 
 SPEAK AND SEE
-Say a word or a sentence out loud and every hanzi turns green or red, so you see exactly which sound slipped. The speech recognizer is built into the app and works without internet. Words are read aloud with your phone's Mandarin voice. Choose how strict it is: Easy, Normal or Hard.
+Say a word or a sentence and every hanzi turns green or red. The speech recognizer is built into the app and works without internet. Words are read with your phone's Mandarin voice.
 
 DAILY CONVERSATION
-120 everyday scenes for HSK 1–6. You speak turn by turn, and a coach on your phone scores each answer. There is shadowing too: listen, then repeat grammar and BCT sentences.
+120 everyday scenes for HSK 1–6. You speak turn by turn, and a coach on your phone scores each answer. There is shadowing too.
 
 BUSINESS CHINESE (BCT)
-BCT A and B hold 4,579 business words with pinyin, meaning and an example sentence, plus 1,100 practice sentences about emails, meetings, contracts and payments. There is a word list, flashcards, a quiz and a BCT rank from 实习 to 董事.
-
-SPEAK BCT: THE ANGRY CLIENT
-Conversation practice by voice, not by typing. A business client is upset, and you calm them down in Mandarin. Each answer is scored out of ten, and a final report gives your total and vocabulary tips. The scoring runs on your phone. One recording is temporary (up to 30 seconds) and is deleted after you send it or leave.
+4,579 BCT A and B business words with example sentences, 1,100 practice sentences, a rank from 实习 to 董事, BCT A and B mock exams laid out like the official tests, and Speak BCT: calm an upset client in Mandarin.
 
 REST IS PART OF LEARNING
-When you start to tire, the app suggests a 5-minute break. Pick meditation days with no practice and no reminder, and your streak keeps going.
+When you start to tire, the app suggests a 5-minute break. Pick meditation days with no practice and no reminder.
 
 WIDGETS
-Memorise from your home screen: one word at a time, with the hanzi, pinyin in tone colours and the meaning. A streak widget shows your cultivation days.
+Memorise words from your home screen, and see your realm and cultivation days.
 
 FREE AND PRIVATE
-No ads, no account. Learning and practice work without internet. You can donate as a 护法 if you like, but nothing is ever locked. Your progress stays on your phone and moves to a new one with a backup code. Available in Indonesian, English, Thai and Vietnamese.
+No ads, no account. Learning and practice work without internet. You can donate as a 护法 if you like and receive display-only awards as a thank-you. No practice is ever locked. Your progress stays on your phone and moves to a new one with a backup code. In Indonesian, English, Thai and Vietnamese.
 
-Word list and pinyin based on the open hsk30 data. Huhulingo is an independent app and is not affiliated with the organisers of the HSK or BCT exams. BCT practice is not official exam material.
+Word list and pinyin based on the open hsk30 data. Huhulingo is an independent app and is not affiliated with the organisers of the HSK or BCT exams. Mock exam questions are written for Huhulingo and are not official exam material.
 
 **Release notes** (max 500):
-v1.14: Daily Conversation, 120 HSK 1–6 scenes you speak turn by turn. The Mandarin speech recognizer is now built into the app, so speaking practice works without internet. Shadowing for grammar and BCT, hanzi writing in a 田字格 grid, Soul Sea charts and a streak widget. Reviews use FSRS-6. Faster start and smoother scrolling.
+v2.0: XueCi Mandarin is now Huhulingo, with Huhu the tiger cub. New: a rewards Collection, weekly and monthly look backs you can share, streak charms, Sharp Ear, and countdowns to your HSK and BCT exams. HSK mock exams follow the HSK 3.0 paper with five papers per level, and BCT A/B mocks follow the official tests. A simpler Soul Sea.
 
 ---
 
 ## ไทย
 
 **ชื่อแอป** (สูงสุด 30): Huhulingo: Mandarin & HSK
+Saran judul (belum diputuskan): Huhulingo: เรียนภาษาจีน HSK
 
 **คำอธิบายสั้น** (สูงสุด 80):
-ท่องศัพท์ HSK 5,334 คำ ไต่ระดับจาก 凡人 ถึง 飞升 พร้อมจีนธุรกิจ
+ท่องศัพท์ HSK 5,334 คำกับฮูฮู สอบจำลอง HSK 3.0 และภาษาจีนธุรกิจ
 
 **คำอธิบายฉบับเต็ม** (สูงสุด 4,000):
 
-Huhulingo (学词 แปลว่า "เรียนคำศัพท์") ช่วยให้คุณท่องคำศัพท์ HSK ระดับ 1 ถึง 6 ตามหลักสูตร HSK 3.0 ครบทั้ง 5,334 คำ พร้อมพินอิน ความหมาย และประโยคตัวอย่างที่มีพินอิน และมีเส้นทางภาษาจีนธุรกิจ (BCT) กับการฝึกพูดด้วย
+Huhulingo (学词 แปลว่า "เรียนคำศัพท์") ช่วยให้คุณท่องคำศัพท์ HSK ระดับ 1 ถึง 6 ตามหลักสูตร HSK 3.0 ครบทั้ง 5,334 คำ พร้อมพินอิน ความหมาย และประโยคตัวอย่างที่มีพินอิน เพื่อนเรียนของคุณคือฮูฮู ลูกเสือที่มีตัว 王 บนหน้าผาก และยังมีเส้นทางภาษาจีนธุรกิจ (BCT) กับการฝึกพูด
 
-ทำไมคำที่ท่องเมื่อสัปดาห์ก่อนถึงหายไป? เพราะวิธีทบทวน Huhulingo สร้างจากงานวิจัยเรื่องความจำ คุณทบทวนแบบเว้นช่วง ไม่ใช่อัดทีเดียว ต้องนึกให้ออก ไม่ใช่แค่อ่านซ้ำ และแอปรู้ว่าเมื่อไรควรหยุดไปนอน
+ทำไมคำที่ท่องเมื่อสัปดาห์ก่อนถึงหายไป? เพราะวิธีทบทวน Huhulingo สร้างจากงานวิจัยเรื่องความจำ คุณทบทวนแบบเว้นช่วง ไม่ใช่อัดทีเดียว และต้องนึกให้ออก ไม่ใช่แค่อ่านซ้ำ
 
 ฝึกทุกวัน
-เปิดแอปแล้วแตะ เริ่ม จะได้คำที่ใกล้ลืม คำใหม่ไม่กี่คำ และแบบฝึกจุดอ่อน ตารางทบทวนใช้ FSRS และปรับตามวิธีจำของคุณ เลือกเป้าหมายได้: ขึ้นระดับก่อนวันที่กำหนด สอบ HSK หรือเรียนสบาย ๆ ไม่มีเป้า เวลาน้อย? มีแบบฝึก 2 นาที
+เปิดแอปแล้วแตะเริ่ม จะได้คำที่ใกล้ลืม คำใหม่ไม่กี่คำ และการฝึกจุดอ่อน รวมถึงประเภทข้อสอบที่ยังอ่อนในการสอบจำลอง เลือกเป้าหมาย: ขึ้นระดับภายในวันที่กำหนด เตรียมสอบ HSK หรือเรียนสบาย ๆ ไม่ว่าง? มีการฝึก 2 นาที
 
-ไต่ระดับแบบจอมยุทธ์
-ระดับของคุณคือภูมิบำเพ็ญ ตั้งแต่ 凡人 ถึง 飞升 ภูมิจะขึ้นก็ต่อเมื่อความจำแข็งแรงขึ้นจริง ทำคำศัพท์ในระดับให้แน่นจนถึงขั้น 圆满 แล้วฝ่า 雷劫 ที่ทดสอบความหมาย พินอิน การฟัง ประโยค ไวยากรณ์ และความเร็ว เริ่มจากแบบทดสอบวัดระดับที่ปรับตามคำตอบของคุณ
+ขึ้นขั้นแบบผู้บำเพ็ญ
+ระดับของคุณคือขั้นการบำเพ็ญ จาก 凡人 ถึง 飞升 ขั้นจะขึ้นเมื่อความจำแข็งแรงจริงเท่านั้น ทำให้คำในระดับมั่นคงจนถึง 圆满 แล้วฝ่า 雷劫: บททดสอบความหมาย พินอิน การฟัง ประโยค ไวยากรณ์ และความเร็ว
 
 ทะเลวิญญาณ
-คำที่เรียนแล้วทุกคำกลายเป็นลูกแสงลูกเดียว คำที่ยังจำได้จะสว่างที่สุด รอบ ๆ มีธาตุทั้งห้าที่บอกว่าด้านไหนของการเรียนแข็งแรง ด้านไหนต้องฝึกเพิ่ม พร้อมกราฟความก้าวหน้า
+คำทั้งหมดของคุณกลายเป็นลูกแก้วแสง คำที่ยังจำได้จะสว่างที่สุด ธาตุทั้งห้าบอกว่าด้านไหนแข็งแรงและด้านไหนต้องฝึก และการ์ดหนึ่งใบแสดงเส้นทางขั้นของคุณ
 
-การ์ดและควิซ
-ปัดขวาคือ "รู้แล้ว" ปัดซ้ายคือ "ยังไม่รู้" บอกว่ารู้? พิสูจน์ก่อน ควิซฝึกความหมาย ตัวอักษรจีน เสียงวรรณยุกต์ การฟัง เติมประโยค พิมพ์พินอิน และแปล โจทย์เติมประโยคมีตัวช่วยตามระดับ มือใหม่จะได้ไม่ท้อ
+รางวัลและการย้อนดู
+สะสมเหรียญฮูฮูในชุดต่าง ๆ ฉายาที่สวมได้ สมบัติการฝึกต่อเนื่อง และตราประทับของทุกหน่วยที่คำมั่นคงครบ ทุกรางวัลมีวรรคทองจีนโบราณพร้อมความหมาย ไม่มีการสุ่มและซื้อไม่ได้ ทุกวันจันทร์ย้อนดูสัปดาห์ก่อน ทุกวันที่ 1 ย้อนดูเดือนก่อน และแชร์เป็นภาพได้ พลาดไปวันหนึ่ง? เครื่องรางช่วยรักษาการฝึกต่อเนื่องไว้
 
-คลังไวยากรณ์
-ไวยากรณ์ HSK 3.0 จำนวน 451 รูปแบบ เรียงตามลำดับที่ควรเรียน แต่ละรูปแบบมีสูตรสีสัน ประโยคตัวอย่าง วิธีใช้ และแบบฝึกเติมคำกับเรียงประโยค
+การ์ด แบบทดสอบ และหูไว
+ปัดขวาว่า "รู้" ปัดซ้ายว่า "ยังไม่รู้" บอกว่ารู้? พิสูจน์ก่อน แบบทดสอบฝึกความหมาย ตัวอักษร วรรณยุกต์ การฟัง เติมประโยค พิมพ์พินอิน และการแปล หูไวช่วยฝึกแยกคำที่เสียงคล้ายกัน เริ่มจากคำที่คุณสับสนบ่อย
 
-เขียนตัวอักษรจีน
-ฝึกเขียนตัวอักษรในตาราง 田字格 ตามลำดับขีดที่ถูกต้อง เปิดได้จากรายการคำหรือด้านหลังของการ์ด
+หนังสือไวยากรณ์
+451 รูปแบบไวยากรณ์ HSK 3.0 พร้อมสูตรสี ประโยคตัวอย่าง และแบบฝึกเติมคำกับเรียงประโยค
 
-สอบ: HSK และ HSKK
-ข้อสอบจำลอง HSK ตามรูปแบบ HSK 3.0 มีนาฬิกาแยกแต่ละส่วน และมีเฉลยทุกข้อตอนท้าย การฝึก HSKK ฝึกพูดตามประโยค อ่านออกเสียง และตอบคำถาม คะแนนเป็นแค่แนวทาง ไม่ใช่คะแนนจากผู้ตรวจ
+เขียนอักษรจีน
+เขียนตัวอักษรในตาราง 田字格 ตามลำดับขีดที่ถูกต้อง
+
+สอบ HSK และ HSKK
+สอบจำลอง HSK ตามข้อสอบ HSK 3.0: ส่วน จำนวนข้อ และเวลาเหมือนกัน ห้าชุดต่อระดับ กระดาษคำตอบและการปักธงแบบสอบด้วยคอมพิวเตอร์ บทสนทนาสองเสียง และเฉลยทุกข้อพร้อมบทและคำแปล ตั้งวันสอบแล้วดูการนับถอยหลัง การฝึก HSKK ฝึกพูดตาม ตอบคำถาม และเล่าเรื่องจากภาพ คะแนนเป็นเพียงแนวทาง ไม่ใช่คะแนนจากผู้คุมสอบ
 
 พูดแล้วดูผล
-พูดคำหรือประโยค ตัวอักษรแต่ละตัวจะเป็นสีเขียวหรือแดง เห็นทันทีว่าเสียงไหนพลาด ระบบรู้จำเสียงพูดมีอยู่ในแอปและใช้ได้โดยไม่ต้องมีอินเทอร์เน็ต ส่วนเสียงอ่านใช้เสียงภาษาจีนในโทรศัพท์ของคุณ เลือกความเข้มงวดได้: ง่าย ปกติ หรือยาก
+พูดคำหรือประโยค แล้วตัวอักษรแต่ละตัวจะเป็นสีเขียวหรือแดง ระบบรู้จำเสียงอยู่ในแอปและใช้ได้โดยไม่ต้องมีอินเทอร์เน็ต เสียงอ่านใช้เสียงภาษาจีนในโทรศัพท์ของคุณ
 
-สนทนาประจำวัน
-ฉากชีวิตประจำวัน 120 ฉากสำหรับ HSK 1–6 พูดทีละรอบ และโค้ชในโทรศัพท์ให้คะแนนทุกคำตอบ มีการฝึกพูดตาม (shadowing) ด้วย: ฟังแล้วพูดตามประโยคไวยากรณ์และ BCT
+บทสนทนาประจำวัน
+120 ฉากในชีวิตประจำวันสำหรับ HSK 1–6 พูดทีละรอบ และโค้ชในโทรศัพท์ให้คะแนนทุกคำตอบ มีการฝึกพูดตามด้วย
 
-จีนธุรกิจ (BCT)
-BCT A และ B มีคำศัพท์ธุรกิจ 4,579 คำ พร้อมพินอิน ความหมาย และประโยคตัวอย่าง กับประโยคฝึก 1,100 ประโยคเรื่องอีเมล ประชุม สัญญา และการชำระเงิน มีรายการคำ การ์ด ควิซ ตารางทบทวนเจ็ดวัน และระดับ BCT ตั้งแต่ 实习 ถึง 董事
+ภาษาจีนธุรกิจ (BCT)
+คำศัพท์ธุรกิจ BCT A และ B 4,579 คำพร้อมประโยคตัวอย่าง ประโยคฝึก 1,100 ประโยค ตำแหน่งจาก 实习 ถึง 董事 สอบจำลอง BCT A และ B ตามรูปแบบข้อสอบจริง และพูด BCT: ปลอบลูกค้าที่ไม่พอใจเป็นภาษาจีน
 
-พูด BCT: ลูกค้าที่โกรธ
-ฝึกสนทนาด้วยเสียง ไม่ใช่การพิมพ์ ลูกค้าธุรกิจกำลังไม่พอใจ และคุณต้องปลอบเป็นภาษาจีน บันทึกคำตอบ ตรวจข้อความ แล้วส่ง คำตอบแต่ละข้อได้คะแนนเต็มสิบ และตอนจบมีรายงานคะแนนรวมกับคำแนะนำคำศัพท์ การให้คะแนนทำงานในเครื่องของคุณ เสียงที่บันทึกเป็นแบบชั่วคราว (ไม่เกิน 30 วินาที) และถูกลบหลังส่งหรือออกจากหน้า
-
-พักก็คือการเรียน
-เมื่อเริ่มเหนื่อย แอปจะชวนพัก 5 นาที เลือกวันสมาธิที่ไม่มีแบบฝึกและไม่มีแจ้งเตือน แล้วจำนวนวันต่อเนื่องก็ไม่ขาด
+การพักก็คือการเรียน
+เมื่อเริ่มเหนื่อย แอปจะชวนพัก 5 นาที เลือกวันทำสมาธิที่ไม่มีการฝึกและไม่มีการเตือน
 
 วิดเจ็ต
-ท่องจากหน้าจอหลัก ครั้งละหนึ่งคำ พร้อมตัวอักษรจีน พินอินสีตามเสียงวรรณยุกต์ และความหมาย วิดเจ็ตสถิติต่อเนื่องแสดงจำนวนวันบำเพ็ญของคุณ
+ท่องคำจากหน้าจอหลัก และดูขั้นกับวันบำเพ็ญของคุณ
 
 ฟรีและเป็นส่วนตัว
-ไม่มีโฆษณา ไม่ต้องสมัครบัญชี เรียนและฝึกได้โดยไม่ต้องใช้อินเทอร์เน็ต หากต้องการ คุณบริจาคเป็น 护法 ได้ แต่ไม่มีฟีเจอร์ใดถูกล็อก ความคืบหน้าเก็บอยู่ในโทรศัพท์ของคุณ และย้ายไปเครื่องใหม่ได้ด้วยรหัสสำรอง มีภาษาอินโดนีเซีย อังกฤษ ไทย และเวียดนาม
+ไม่มีโฆษณา ไม่ต้องมีบัญชี เรียนและฝึกได้โดยไม่ต้องใช้อินเทอร์เน็ต หากต้องการ คุณบริจาคในฐานะ 护法 ได้และจะได้รับรางวัลขอบคุณที่ใช้แสดงผลเท่านั้น ไม่มีการฝึกใดถูกล็อก ความคืบหน้าเก็บในโทรศัพท์และย้ายเครื่องได้ด้วยรหัสสำรอง มีภาษาอินโดนีเซีย อังกฤษ ไทย และเวียดนาม
 
-รายการคำและพินอินอิงจากข้อมูลเปิด hsk30 Huhulingo เป็นแอปอิสระ ไม่เกี่ยวข้องกับผู้จัดสอบ HSK หรือ BCT แบบฝึก BCT ไม่ใช่ข้อสอบจริง
+รายการคำและพินอินอิงจากข้อมูลเปิด hsk30 Huhulingo เป็นแอปอิสระ ไม่เกี่ยวข้องกับผู้จัดสอบ HSK หรือ BCT ข้อสอบจำลองเขียนขึ้นสำหรับ Huhulingo ไม่ใช่ข้อสอบจริง
 
 **บันทึกการอัปเดต** (สูงสุด 500):
-v1.14: สนทนาประจำวัน 120 ฉากสำหรับ HSK 1–6 พูดทีละรอบ ระบบรู้จำเสียงภาษาจีนมีอยู่ในแอปแล้ว ฝึกพูดได้โดยไม่ต้องใช้อินเทอร์เน็ต ฝึกพูดตามประโยคไวยากรณ์และ BCT เขียนตัวอักษรในตาราง 田字格 กราฟในทะเลวิญญาณ และวิดเจ็ตวันต่อเนื่อง ตารางทบทวนใช้ FSRS-6 เปิดแอปเร็วขึ้นและลื่นขึ้น
+v2.0: XueCi Mandarin เปลี่ยนชื่อเป็น Huhulingo มาพร้อมฮูฮู ลูกเสือน้อย ใหม่: คอลเลกชันรางวัล การย้อนดูรายสัปดาห์และรายเดือนที่แชร์ได้ เครื่องรางรักษาการฝึกต่อเนื่อง หูไว และนับถอยหลังวันสอบ HSK และ BCT สอบจำลอง HSK ตามข้อสอบ HSK 3.0 ห้าชุดต่อระดับ และสอบจำลอง BCT A/B ตามข้อสอบจริง ทะเลวิญญาณกระชับขึ้น
 
 ---
 
 ## Tiếng Việt
 
 **Tên ứng dụng** (tối đa 30): Huhulingo: Mandarin & HSK
+Saran judul (belum diputuskan): Huhulingo: Học tiếng Trung HSK
 
 **Mô tả ngắn** (tối đa 80):
-Học 5.334 từ HSK, lên cảnh giới từ 凡人 đến 飞升, kèm tiếng Trung thương mại.
+Học 5.334 từ HSK cùng Huhu, thi thử HSK 3.0 và tiếng Trung thương mại.
 
 **Mô tả đầy đủ** (tối đa 4.000):
 
-Huhulingo (学词, "học từ") giúp bạn ghi nhớ toàn bộ từ vựng HSK 1 đến 6 theo giáo trình HSK 3.0: 5.334 từ, có pinyin, nghĩa và câu ví dụ có pinyin. Ứng dụng còn có lộ trình tiếng Trung thương mại (BCT) và luyện nói.
+Huhulingo (学词, "học từ") giúp bạn ghi nhớ toàn bộ từ vựng HSK 1 đến 6 theo giáo trình HSK 3.0: 5.334 từ, có pinyin, nghĩa và câu ví dụ có pinyin. Bạn đồng hành là Huhu, chú hổ con có chữ 王 trên trán. Ứng dụng còn có lộ trình tiếng Trung thương mại (BCT) và luyện nói.
 
-Vì sao từ bạn học tuần trước lại quên? Do cách ôn. Huhulingo dựa trên nghiên cứu về trí nhớ: bạn ôn cách quãng chứ không dồn một lần. Bạn được yêu cầu nhớ lại, không chỉ đọc lại. Và ứng dụng biết khi nào nên dừng để đi ngủ.
+Vì sao từ bạn học tuần trước lại quên? Do cách ôn. Huhulingo dựa trên nghiên cứu về trí nhớ: bạn ôn cách quãng chứ không dồn một lần, và phải tự nhớ lại chứ không chỉ đọc lại.
 
-HỌC MỘT CHÚT MỖI NGÀY
-Mở ứng dụng và chạm Bắt đầu. Bạn nhận những từ sắp quên, vài từ mới và bài tập cho điểm yếu. Lịch ôn dùng FSRS và thích nghi theo cách bạn ghi nhớ. Chọn mục tiêu: lên cấp trước một ngày, thi HSK, hoặc học thong thả không đặt mục tiêu. Ít thời gian? Có bài luyện 2 phút.
+MỖI NGÀY MỘT CHÚT
+Mở ứng dụng, chạm Bắt đầu. Bạn nhận những từ sắp quên, vài từ mới và bài luyện cho điểm yếu, kể cả dạng câu hỏi còn yếu trong bài thi thử. Chọn mục tiêu: lên cấp trước một ngày, sẵn sàng thi HSK, hoặc học thoải mái. Bận? Có bài luyện 2 phút.
 
-LÊN CẢNH GIỚI NHƯ TU TIÊN
-Cấp độ của bạn là một cảnh giới tu luyện, từ 凡人 đến 飞升. Cảnh giới chỉ tăng khi trí nhớ thật sự vững hơn. Làm chắc từ vựng của cấp mình đến giai đoạn 圆满, rồi vượt 雷劫: những đòn thử nghĩa, pinyin, nghe, câu, ngữ pháp và tốc độ. Bắt đầu bằng bài kiểm tra xếp trình độ thích nghi theo câu trả lời của bạn.
+TU LUYỆN LÊN CẢNH GIỚI
+Cấp độ của bạn là cảnh giới tu luyện, từ 凡人 đến 飞升. Cảnh giới chỉ tăng khi trí nhớ thật sự vững hơn. Làm vững từ của cấp đến giai đoạn 圆满, rồi vượt 雷劫: bài thử về nghĩa, pinyin, nghe, câu, ngữ pháp và tốc độ.
 
-BIỂN HỒN
-Mọi từ bạn đã học trở thành một quả cầu ánh sáng. Từ bạn còn nhớ sáng nhất. Xung quanh là ngũ hành cho thấy mặt nào của việc học đang mạnh và mặt nào cần luyện thêm, kèm biểu đồ tiến bộ.
+BIỂN LINH HỒN
+Mọi từ của bạn thành một quả cầu ánh sáng. Từ bạn còn nhớ sáng nhất. Năm nguyên tố cho thấy mặt mạnh và mặt cần luyện, và một thẻ cho thấy con đường cảnh giới của bạn.
 
-THẺ VÀ TRẮC NGHIỆM
-Vuốt phải là "Tôi biết", vuốt trái là "Chưa biết". Nói biết ư? Chứng minh trước đã. Trắc nghiệm luyện nghĩa, chữ Hán, thanh điệu, nghe, điền câu, gõ pinyin và dịch. Câu điền chỗ trống có gợi ý theo cấp độ nên người mới không nản.
+PHẦN THƯỞNG VÀ NHÌN LẠI
+Sưu tầm huy chương Huhu trong các bộ trang phục, danh hiệu để mang, bảo vật chuỗi ngày và con dấu cho mỗi bài mà mọi từ đều vững. Mỗi phần thưởng kèm một câu cổ văn Trung Hoa và nghĩa. Không quay số, không mua được. Thứ Hai nhìn lại tuần trước, ngày 1 nhìn lại tháng trước, và có thể chia sẻ thành ảnh. Lỡ một ngày? Bùa hộ mệnh giữ chuỗi ngày cho bạn.
+
+THẺ, TRẮC NGHIỆM VÀ TAI THÍNH
+Vuốt phải là "Tôi biết", vuốt trái là "Chưa biết". Nói biết? Chứng minh trước. Trắc nghiệm luyện nghĩa, chữ Hán, thanh điệu, nghe, điền câu, gõ pinyin và dịch. Tai thính giúp phân biệt những từ phát âm giống nhau, bắt đầu từ các từ bạn hay nhầm.
 
 SÁCH NGỮ PHÁP
-451 mẫu ngữ pháp HSK 3.0, xếp theo thứ tự nên học. Mỗi mẫu có công thức tô màu, câu ví dụ, khi nào dùng và bài tập điền chỗ trống, sắp xếp câu.
+451 mẫu ngữ pháp HSK 3.0 với công thức màu, câu ví dụ, bài điền chỗ trống và sắp xếp câu.
 
 VIẾT CHỮ HÁN
-Viết từng chữ trong ô 田字格 theo đúng thứ tự nét. Mở từ danh sách từ hoặc mặt sau của thẻ.
+Viết từng chữ trong ô 田字格 theo đúng thứ tự nét.
 
-THI: HSK VÀ HSKK
-Thi thử HSK theo đề HSK 3.0, có đồng hồ riêng cho từng phần và giải thích từng câu ở cuối. Luyện HSKK gồm nhắc lại câu, đọc to và trả lời câu hỏi. Điểm chỉ mang tính tham khảo, không phải điểm của giám khảo.
+THI HSK VÀ HSKK
+Thi thử HSK theo đề HSK 3.0: cùng phần, số câu và thời gian, năm bộ đề mỗi cấp, phiếu trả lời và đánh dấu câu như thi trên máy, hội thoại hai giọng, và giải thích từng câu với lời thoại cùng bản dịch. Đặt ngày thi và theo dõi đếm ngược. Luyện HSKK gồm nhắc lại, trả lời và kể chuyện theo tranh. Điểm chỉ để tham khảo, không phải điểm của giám khảo.
 
-NÓI VÀ XEM KẾT QUẢ
-Nói một từ hoặc một câu, mỗi chữ Hán hiện xanh hoặc đỏ nên bạn biết ngay âm nào sai. Bộ nhận dạng giọng nói có sẵn trong ứng dụng và chạy không cần Internet. Giọng đọc dùng giọng tiếng Trung trên điện thoại của bạn. Chọn mức khắt khe: Dễ, Thường hoặc Khó.
+NÓI VÀ XEM
+Nói một từ hay một câu, mỗi chữ Hán chuyển xanh hoặc đỏ. Bộ nhận dạng giọng nói nằm trong ứng dụng và chạy không cần internet. Giọng đọc dùng giọng tiếng Trung trên điện thoại của bạn.
 
 HỘI THOẠI HẰNG NGÀY
-120 cảnh đời thường cho HSK 1–6. Bạn nói từng lượt, và huấn luyện viên trên điện thoại chấm từng câu trả lời. Có cả luyện nói theo (shadowing): nghe rồi nhắc lại câu ngữ pháp và BCT.
+120 tình huống đời thường cho HSK 1–6. Bạn nói từng lượt, và huấn luyện viên trên điện thoại chấm từng câu. Có cả luyện nói đuổi.
 
 TIẾNG TRUNG THƯƠNG MẠI (BCT)
-BCT A và B có 4.579 từ thương mại kèm pinyin, nghĩa và câu ví dụ, cùng 1.100 câu luyện về email, họp, hợp đồng và thanh toán. Có danh sách từ, thẻ, trắc nghiệm, lịch ôn bảy ngày và bậc BCT từ 实习 đến 董事.
-
-NÓI BCT: KHÁCH HÀNG ĐANG GIẬN
-Luyện hội thoại bằng giọng nói, không phải gõ phím. Một khách hàng doanh nghiệp đang bực, và bạn xoa dịu họ bằng tiếng Trung. Ghi âm câu trả lời, xem lại chữ, rồi gửi. Mỗi câu được chấm trên mười, và cuối buổi có báo cáo tổng điểm cùng gợi ý từ vựng. Việc chấm điểm chạy ngay trên điện thoại. Bản ghi âm chỉ là tạm thời (tối đa 30 giây) và bị xóa sau khi gửi hoặc khi thoát.
+4.579 từ thương mại BCT A và B có câu ví dụ, 1.100 câu luyện, cấp bậc từ 实习 đến 董事, thi thử BCT A và B theo cấu trúc đề chính thức, và Nói BCT: xoa dịu khách hàng đang bực bằng tiếng Trung.
 
 NGHỈ NGƠI CŨNG LÀ HỌC
-Khi bạn bắt đầu mệt, ứng dụng gợi ý nghỉ 5 phút. Chọn ngày thiền không bài tập, không nhắc nhở mà chuỗi ngày vẫn giữ.
+Khi bạn bắt đầu mệt, ứng dụng gợi ý nghỉ 5 phút. Chọn ngày thiền không luyện tập và không nhắc nhở.
 
-WIDGET
-Học ngay từ màn hình chính: mỗi lần một từ, kèm chữ Hán, pinyin màu theo thanh điệu và nghĩa. Widget chuỗi ngày cho thấy số ngày tu luyện của bạn.
+TIỆN ÍCH
+Ghi nhớ từ ngay trên màn hình chính, và xem cảnh giới cùng số ngày tu luyện.
 
 MIỄN PHÍ VÀ RIÊNG TƯ
-Không quảng cáo, không cần tài khoản. Học và luyện tập không cần Internet. Nếu muốn, bạn có thể ủng hộ với tư cách 护法, nhưng không có tính năng nào bị khóa. Tiến trình chỉ lưu trên điện thoại và chuyển sang máy mới bằng mã sao lưu. Có tiếng Indonesia, English, ไทย và Tiếng Việt.
+Không quảng cáo, không cần tài khoản. Học và luyện không cần internet. Nếu muốn, bạn có thể ủng hộ với tư cách 护法 và nhận phần thưởng hiển thị như lời cảm ơn. Không bài luyện nào bị khóa. Tiến độ lưu trên điện thoại và chuyển sang máy mới bằng mã sao lưu. Có tiếng Indonesia, tiếng Anh, tiếng Thái và tiếng Việt.
 
-Danh sách từ và pinyin dựa trên dữ liệu mở hsk30. Huhulingo là ứng dụng độc lập, không liên kết với đơn vị tổ chức kỳ thi HSK hay BCT. Bài luyện BCT không phải đề thi chính thức.
+Danh sách từ và pinyin dựa trên dữ liệu mở hsk30. Huhulingo là ứng dụng độc lập, không liên kết với đơn vị tổ chức kỳ thi HSK hay BCT. Đề thi thử được viết cho Huhulingo, không phải đề chính thức.
 
 **Ghi chú phát hành** (tối đa 500):
-v1.14: Hội thoại hằng ngày, 120 cảnh HSK 1–6 nói từng lượt. Bộ nhận dạng giọng nói tiếng Trung nay có sẵn trong ứng dụng, luyện nói không cần Internet. Luyện nói theo câu ngữ pháp và BCT, viết chữ Hán trong ô 田字格, biểu đồ Biển Hồn và widget chuỗi ngày. Lịch ôn dùng FSRS-6. Mở nhanh hơn và mượt hơn.
+v2.0: XueCi Mandarin nay là Huhulingo, cùng chú hổ con Huhu. Mới: bộ sưu tập phần thưởng, nhìn lại tuần và tháng có thể chia sẻ, bùa giữ chuỗi ngày, Tai thính, đếm ngược đến kỳ thi HSK và BCT. Thi thử HSK theo đề HSK 3.0 với năm bộ đề mỗi cấp, thi thử BCT A/B theo đề chính thức. Biển linh hồn gọn hơn.
 
 ---
-
 ## Isian lain di Play Console
 
 - **Kategori:** Aplikasi → Pendidikan (Education). Tag yang cocok: bahasa, kosakata, flashcard.
@@ -270,7 +273,7 @@ v1.14: Hội thoại hằng ngày, 120 cảnh HSK 1–6 nói từng lượt. B�
 - **Ketentuan layanan (trader):** https://armstrang.github.io/XueCi/terms/
 - **Akses aplikasi:** semua fitur bisa dipakai tanpa login.
 - **Iklan:** tidak ada.
-- **Pembelian dalam aplikasi:** ya, hanya donasi sukarela 护法 (tiga produk sekali bayar yang bisa dibeli berulang: `dukung_teh` Rp15.000, `dukung_makan` Rp39.000, `dukung_traktir` Rp99.000). Tidak membuka fitur apa pun.
+- **Pembelian dalam aplikasi:** ya, hanya donasi sukarela 护法 (tiga produk sekali bayar yang bisa dibeli berulang: `dukung_teh` Rp15.000, `dukung_makan` Rp39.000, `dukung_traktir` Rp99.000). Tidak membuka fitur apa pun; donatur hanya mendapat penghargaan tampilan 护法 (satu lencana dan empat gelar) di Koleksi.
 - **Izin aplikasi:** notifikasi (pengingat harian), mulai saat HP dinyalakan (memasang ulang pengingat), getar, mikrofon (latihan bicara dan Bicara BCT, diminta saat pertama dipakai), ubah pengaturan audio (menurunkan suara saat mengenali ucapan), internet dan penagihan Google Play (hanya halaman donasi).
 - **Data safety:** tidak mengumpulkan data, tidak membagikan data, tidak ada data yang keluar dari perangkat. Ucapan diubah jadi teks di perangkat oleh pengenal suara di dalam aplikasi (tanpa internet); kalau gagal, oleh pengenal suara HP. Percakapan harian dan pelatih "AI Lokal" dinilai dengan aturan di HP, tanpa internet. Teks dan skor tidak disimpan. Suara baca memakai TTS HP, yang bisa memakai layanan online penyedianya kalau suara offline belum terpasang. Satu rekaman Bicara BCT (maks. 30 detik) hanya sementara di perangkat dan dihapus setelah dikirim, saat merekam lagi, atau saat keluar; tidak masuk cadangan. Pengenal suara HP bisa memakai layanan penyedianya kalau paket bahasa offline belum terpasang, seperti tertulis di kebijakan privasi. Kalau Play Console menanyakan, jawab sesuai kebijakan privasi, jangan lebih longgar.
 - **Rating konten (IARC):** kuesioner dijawab "tidak" untuk kekerasan, konten seksual, bahasa kasar, obat-obatan, judi, interaksi pengguna. Hasilnya biasanya rating untuk semua umur.
