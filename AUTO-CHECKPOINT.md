@@ -445,3 +445,7 @@ Status: di-commit dan di-push ke `main` dengan `[skip ci]` setelah Josh bilang S
 - Mulai sekarang commit ke `main` atas nama Josh dengan baris `Co-Authored-By` untuk AI-nya (aturan di `CLAUDE.md` › Rules).
 - `README.md` baru: ikon + tombol Google Play/APK + lencana + 4 screenshot HP (`store/listing/s26-id`), fitur ringkas, paragraf English, struktur repo dilipat, sumber data. Tanpa bagian pembuat (Josh). Kalimat "ditulis oleh Claude" tetap di Sumber data.
 - Commit `[skip ci]` (tanpa alpha).
+
+## AUTO-CHECKPOINT · 8 Desember 2026 · Semua rilis alpha dihapus (Claude)
+- Atas permintaan Josh: 68 rilis pre-release `v1.0-alpha…v1.0-alpha-72` dan 72 tag alpha dihapus permanen lewat workflow sekali pakai di branch `cleanup/delete-alpha` (branch itu menghapus dirinya sendiri). Rilis resmi v1.0–v2.0 dan `dev-flutter-sdk` tetap.
+- `flutter.yml`: nomor alpha berikutnya = tertinggi + 1, minimal **73** (nomor lama tidak dipakai ulang). `CLAUDE.md` › CI ikut diperbarui.

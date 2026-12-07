@@ -560,7 +560,7 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
 - **Work happens on `main`** (only branch). `.github/workflows/flutter.yml` (every push): assets → analyze → tests → APK;
   its output (summary, logs, screenshots, `xueci-dev.apk`) goes to branch `ci-out/main`
   (`git fetch origin "+refs/heads/ci-out/main:refs/remotes/origin/ci-out/main"`). When everything passes, the APK is
-  published as pre-release **`v1.0-alpha-N`** (N = highest + 1, versionName 1.0.0-alpha.N, `XueCiMandarin-alpha.apk`,
+  published as pre-release **`v1.0-alpha-N`** (N = highest + 1 and at least 73: alpha-1…72 were deleted on 8 Dec 2026, versionName 1.0.0-alpha.N, `XueCiMandarin-alpha.apk`,
   never latest; the first was plain `v1.0-alpha`). `[skip ci]` in a commit message = no build, no alpha.
 - `.github/workflows/build-apk.yml`: the official release, triggered manually or with an explicitly authorized `[release final X.Y]` commit on main (APK + Play bundle,
   release `vX.Y`, notes from `CHANGELOG.md`; since v1.4 the release carries the APK only: the Play bundle is

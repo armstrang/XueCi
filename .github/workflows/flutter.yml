@@ -75,13 +75,15 @@ jobs:
           flutter test --update-goldens --reporter expanded > ../ci-out/test.txt 2>&1
           mkdir -p ../ci-out/shots && find test -name '*.png' -path '*goldens*' -exec cp {} ../ci-out/shots/ \; || true
 
-      # the next alpha number: one more than the highest v1.0-alpha-N published so far
+      # the next alpha number: one more than the highest v1.0-alpha-N published so far, and never below 73
+      # (Josh, 8 Dec 2026: the alphas up to 72 were deleted; numbers are not used twice)
       - name: Alpha number
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           last=$(gh api "repos/${{ github.repository }}/releases?per_page=100" --jq '.[].tag_name' | sed -n 's/^v1\.0-alpha-\([0-9]\+\)$/\1/p' | sort -n | tail -1)
-          echo "ALPHA=$(( ${last:-0} + 1 ))" >> "$GITHUB_ENV"
+          last=${last:-0}; if [ "$last" -lt 72 ]; then last=72; fi
+          echo "ALPHA=$(( last + 1 ))" >> "$GITHUB_ENV"
 
       - name: Cache offline speech models
         uses: actions/cache@v4
