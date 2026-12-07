@@ -80,8 +80,8 @@ body{{position:relative;font-family:J,T,S,sans-serif;color:#2b2130;
 .brand{{display:flex;align-items:center;gap:18px}}
 .brand img{{width:84px;height:84px;border-radius:22px;
   box-shadow:0 14px 28px -12px rgba(60,30,50,.45),0 0 0 1px rgba(255,255,255,.6)}}
-.cn{{font-family:S;font-weight:900;font-size:17px;letter-spacing:6px;color:#a83a2a}}
-h1{{font-family:N;font-weight:500;font-size:50px;letter-spacing:-.5px;line-height:1.02;color:#2b2130}}
+.cn{{margin-top:8px;font-family:S,J;font-weight:900;font-size:15px;letter-spacing:4px;color:#a83a2a}}
+h1{{font-family:N;font-weight:500;font-size:56px;letter-spacing:-.5px;line-height:1.02;color:#2b2130}}
 .tag{{margin-top:24px;font-weight:600;font-size:24px;line-height:1.34;color:#2b2130}}
 .chips{{margin-top:20px;display:flex;gap:7px;flex-wrap:wrap;max-width:520px}}
 .chips span{{font-weight:600;font-size:14px;padding:7px 12px;border-radius:999px;color:#3a2c36;
@@ -97,7 +97,7 @@ h1{{font-family:N;font-weight:500;font-size:50px;letter-spacing:-.5px;line-heigh
 <div class="phone p1"><img src="{soul}"></div>
 <div class="phone p2"><img src="{home}"></div>
 <div class="left">
-  <div class="brand"><img src="{icon}"><div><div class="cn">学词 · XUÉCÍ</div><h1>XueCi Mandarin</h1></div></div>
+  <div class="brand"><img src="{icon}"><div><h1>Huhulingo</h1><div class="cn">学词 · MANDARIN &amp; HSK</div></div></div>
   <div class="tag">{t['tag']}</div>
   <div class="chips">{chips}</div>
 </div>
