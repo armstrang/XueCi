@@ -1,5 +1,6 @@
 /// Progress backup codes (backup.js): one line of text, "XUECI1:" + base64url(deflate-raw(JSON)) or "XUECI0:" +
-/// base64url(JSON). Backward compatible with v1.x codes; now also preserves donor seal (`xc_dn`), ambiguous cloze pairs
+/// base64url(JSON). Backward compatible with v1.x codes; now also preserves donor seal (`xc_dn`), rewards (`xc_rw`),
+/// Sharp Ear (`xc_ear`), the weekly look backs (`xc_wrap`), ambiguous cloze pairs
 /// (`xc_amb`), daily challenges (`xc_game`), full UI preferences, and fitted parameter metadata (`wMeta`), clears
 /// stale local keys on full restore, and caps raw DEFLATE output to prevent decompression bombs.
 library;
@@ -71,6 +72,9 @@ String makeCode(App a) {
     if (dn is Map && dn.isNotEmpty) 'dn': dn,
     if (amb is List && amb.isNotEmpty) 'amb': amb,
     if (game is Map && game.isNotEmpty) 'game': game,
+    'rw': ?a.rw.exportJ(),
+    if (a.ear.j.isNotEmpty) 'ear': a.ear.j,
+    'wrap': ?a.wraps.exportJ(),
     'days': days.length > 730 ? days.sublist(days.length - 730) : days,
     'ui': {
       'level': a.level,
@@ -94,7 +98,7 @@ String makeCode(App a) {
 class Restore {
   final Map<String, List<num>> stats;
   final int at;
-  final Object? ui, lang, theme, w, wm, lvl, rest, tests, mock, days, spk, gram, bct, dn, amb, game;
+  final Object? ui, lang, theme, w, wm, lvl, rest, tests, mock, days, spk, gram, bct, dn, amb, game, rw, ear, wrap;
   final Map<String, Mem>? mem;
   final bool hasGoal;
   final Object? goal;
@@ -120,6 +124,9 @@ class Restore {
     this.dn,
     this.amb,
     this.game,
+    this.rw,
+    this.ear,
+    this.wrap,
   });
   bool get gate => lvl is Map && jsTruthy((lvl as Map)['gate']);
 }
@@ -183,6 +190,9 @@ Future<Restore?> readCode(App a, String text) async {
       dn: o['dn'],
       amb: o['amb'],
       game: o['game'],
+      rw: o['rw'],
+      ear: o['ear'],
+      wrap: o['wrap'],
     );
   } catch (_) {
     return null;
@@ -230,6 +240,9 @@ Future<bool> applyCode(App a, Restore b) async {
       a.store.set('xc_dn', {'n': n, 'r': r});
     }
   }
+  a.rw.restore(b.rw);
+  a.ear.restore(b.ear);
+  a.wraps.restore(b.wrap);
   a.syncRest();
   final ui = b.ui;
   if (ui is Map) {

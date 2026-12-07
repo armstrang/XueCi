@@ -578,61 +578,77 @@ class _JourneyState extends State<Journey> {
     final S = app.memo('sum$L', () => app.summary(app.by(L)));
     final days = app.memo('days14', _days);
     final hi = days.fold<int>(1, math.max);
-    Widget tile(String label, String value, String? unit, Pastel tone) {
-      final (bg, ink) = pastelOf(p, tone);
-      return Container(
-        constraints: const BoxConstraints(minHeight: 78),
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(20)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: F.s(12, c: ink),
-            ),
-            const SizedBox(height: 8),
-            // the number and its unit stay on one line; a long unit (large text, long words) shrinks with it
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(
-                      text: value,
-                      style: F.s(25, w: FontWeight.w300, c: p.fg, ls: -1),
-                    ),
-                    if (unit != null)
-                      TextSpan(
-                        text: ' $unit',
-                        style: F.s(12, c: ink),
-                      ),
-                  ],
+    // the three numbers in one short strip (Josh, Dec 2026: the three tiles merged and made compact), each with its
+    // tile's colour as a dot so it is still found at a glance
+    Widget cell(String label, String value, String? unit, Pastel tone) {
+      final (_, ink) = pastelOf(p, tone);
+      return Semantics(
+        label: '$label: $value${unit == null ? '' : ' $unit'}',
+        excludeSemantics: true,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          child: Column(
+            children: [
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(text: value, style: F.s(22, w: FontWeight.w600, c: p.fg, ls: -.5)),
+                      if (unit != null) TextSpan(text: ' $unit', style: F.s(12, c: p.soft)),
+                    ],
+                  ),
+                  maxLines: 1,
+                  style: F.s(12, feat: F.tab),
                 ),
-                maxLines: 1,
-                style: F.s(12, feat: F.tab),
               ),
-            ),
-          ],
+              const SizedBox(height: 3),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4, right: 5),
+                    child: Container(
+                      width: 7,
+                      height: 7,
+                      decoration: BoxDecoration(color: ink, shape: BoxShape.circle),
+                    ),
+                  ),
+                  Flexible(
+                    child: Text(
+                      label,
+                      maxLines: 2,
+                      textAlign: TextAlign.center,
+                      style: F.s(12, c: p.soft, h: 1.25),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       );
     }
+
+    Widget rule() => Container(width: 1, height: 34, color: p.line);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SecTitle(t.jrT),
-        Row(
-          children: [
-            Expanded(child: tile(t.jrDays, app.fmt(streak.days), t.jrDayU, Pastel.lav)),
-            const SizedBox(width: 8),
-            Expanded(child: tile(t.jrSolid, app.fmt(st?.solid ?? 0), null, Pastel.mint)),
-            const SizedBox(width: 8),
-            Expanded(child: tile(t.jrAcc, live.acc >= 0 ? '${live.acc}' : '–', live.acc >= 0 ? '%' : null, Pastel.pea)),
-          ],
+        Paper(
+          radius: 22,
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: Row(
+            children: [
+              Expanded(child: cell(t.jrDays, app.fmt(streak.days), null, Pastel.lav)),
+              rule(),
+              Expanded(child: cell(t.jrSolid, app.fmt(st?.solid ?? 0), null, Pastel.mint)),
+              rule(),
+              Expanded(child: cell(t.jrAcc, live.acc >= 0 ? '${live.acc}' : '–', live.acc >= 0 ? '%' : null, Pastel.pea)),
+            ],
+          ),
         ),
         const SizedBox(height: 12),
         Paper(
@@ -773,7 +789,7 @@ class _JourneyState extends State<Journey> {
               const SizedBox(height: 10),
               Row(
                 children: [
-                  for (final (l, n) in [(t.jrNew, S.none + S.red), (t.jrGrow, S.yellow), (t.jrSolidU, S.green)])
+                  for (final (l, n) in [(t.jrNew, S.none + S.red), (t.jrGrow, S.yellow), (t.jrSolidL, S.green)])
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

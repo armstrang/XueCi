@@ -15,6 +15,7 @@ import 'app.dart';
 import 'grammar.dart';
 import 'haptics.dart';
 import 'speech.dart';
+import 'weak.dart';
 import 'native.dart';
 
 const roundQ = 12, roundC = 20;
@@ -120,7 +121,7 @@ class Runner {
       items = [for (final d in lm.cardDeck(a.runPool(), a.cN)) Item.card(d)];
     } else if (mode == 'session') {
       items = lm.session(a.sessionExtra);
-      if (a.sessionQuick) items = quickOf(items);
+      items = a.sessionQuick ? quickOf(items) : _withWeak(items);
     } else if (a.mockMode) {
       exam = true;
       mock = MockRun(a.mockBook.isEmpty ? lm.mockExam(lv, short: a.mockShort) : lm.bctExam(a.mockBook, short: a.mockShort, only: a.mockSec));
@@ -129,6 +130,28 @@ class Runner {
       items = lm.quizRound(a.runPool(), a.qN, a.qType);
     }
     return run = Run(mode, items, exam: exam, lv: lv, after: after, mock: mock)..quick = mode == 'session' && a.sessionQuick;
+  }
+
+  /// a kind of question weak in the simulations (app/weak.dart): up to six questions of it, once a day, spread through
+  /// the day's session from its third item on
+  List<Item> _withWeak(List<Item> items) {
+    final w = a.simWeak;
+    final today = lm.today();
+    if (w == null || w.level > 9 || a.note['wk'] == today || items.isEmpty) return items;
+    final pool = a.by(w.level).where((d) => lm.has(d.id)).toList();
+    if (pool.length < 6) return items;
+    final skip = {for (final it in items) it.d.id};
+    final extra = lm.quizRound(pool.where((d) => !skip.contains(d.id)).toList(), 6, w.q);
+    if (extra.isEmpty) return items;
+    a.note['wk'] = today;
+    a.saveNote();
+    final out = [...items];
+    var at = math.min(2, out.length);
+    for (final it in extra) {
+      out.insert(math.min(at, out.length), it);
+      at += 4;
+    }
+    return out;
   }
 
   /// two minutes: six highest-priority due reviews (or, with none due, the first two new words and what comes with them)

@@ -153,6 +153,10 @@ def main():
         print('mock:', p)
     assert not mock_problems, 'fix content/mock first'
     write(os.path.join(OUT_DATA, 'mock.json'), json.dumps(mock, ensure_ascii=False, separators=(',', ':')))
+    # Telinga tajam: pairs of HSK 1-6 words that sound alike (make_ear.py)
+    import make_ear
+    ear, _ = make_ear.build(words)
+    write(os.path.join(OUT_DATA, 'ear.json'), json.dumps({'v': 1, 'pairs': ear}, ensure_ascii=False, separators=(',', ':')))
     daily_src = os.path.join(ROOT, 'content', 'speak', 'daily_talk.json')
     if os.path.exists(daily_src):
         with open(daily_src, encoding='utf8') as fh:

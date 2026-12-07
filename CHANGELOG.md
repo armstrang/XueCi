@@ -5,6 +5,13 @@ Regular changes to main produce alpha test builds. An explicitly authorized fina
 ## v1.16
 
 - XueCi Mandarin is now **Huhulingo**. Its mascot is Huhu, a tiger cub with 王 on its forehead, and the new icon shows Huhu in a cream moon on seal red. The opening now shows the name with a red 学词 seal, and your progress, backups and settings carry on unchanged.
+- Rewards: a new Collection page (from the Soul Sea) with medals, each one Huhu in a different costume, titles you can wear, five rare streak treasures and a seal for every unit whose words are all solid. Each reward carries a classical Chinese line with its meaning. Rewards are earned by practice only: nothing is drawn by luck or bought.
+- Streak charms: every 30 days of streak give a charm (two at most); a missed day that would end the streak uses one.
+- Look back: on Monday a short look at last week (days, words, accuracy, simulations, rewards and what to do next), on the 1st the month, in January the year. All of them stay in the Soul Sea.
+- Sharp Ear: a listening practice for words that sound alike (tones, zh/z, an/ang and more), taken from your own mix-ups and from each level's list. Open it from the quiz settings.
+- An exam goal now counts down on the Today card (green on time, red behind), and after the exam date the app asks how it went.
+- A kind of question that stays weak in your simulations now adds up to six questions of that kind to the daily session, with the evidence shown in the realm guidance.
+- The Soul Sea is simpler: the guidance, trial, days, rest and history cards are gone, and the three journey numbers sit in one short row.
 - HSK simulations now follow the new HSK 3.0 paper at every level, from a written question bank: the real parts, counts and minutes per section, questions grouped by page as printed, two voices in the dialogues, pictures drawn in the app's ink style, and pinyin over the Chinese at HSK 1–2.
 - New question types: hear a sentence and pick its picture, match dialogues and sentences to pictures, word banks, complete a passage with sentences, put sentences in order, build a sentence from pieces, and essays with words to use and a model to compare.
 - At the end, every question is reviewed with the script and its translation.

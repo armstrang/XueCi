@@ -26,14 +26,17 @@ import '../i18n/l10.dart';
 import 'bct_prog.dart';
 import 'bct_rank.dart';
 import 'daily_talk.dart';
+import 'ear.dart';
 import 'grammar.dart';
 import 'hskk.dart';
 import 'mastery.dart';
 import 'native.dart';
+import 'rewards.dart';
 import 'runner.dart';
 import 'speaking_i18n.dart';
 import 'speech.dart';
 import 'stats_analytics.dart';
+import 'wrap.dart';
 import 'talk/model.dart';
 import 'talk/nlu.dart';
 import 'talk/sound.g.dart';
@@ -424,6 +427,9 @@ class App extends ChangeNotifier {
     fxPref = fxModes.contains(fx) ? fx as String : 'full';
     fxDown = jsTruthy(store.get('xc_fxd', 0));
     spkLog = SpkLog(store.get('xc_spk', null));
+    ear = EarBook(this, store.get('xc_ear', null));
+    rw = RewardBook(this, store.get('xc_rw', null));
+    wraps = WrapBook(this, store.get('xc_wrap', null));
     final n = store.get('xc_note', {});
     note = n is Map ? Map<String, dynamic>.from(n) : {};
     await _ensureLocaleData(lang);
@@ -1132,6 +1138,12 @@ class App extends ChangeNotifier {
     }
     screen = s;
     scrollTop++;
+    if (s == 'home' && !underTest) {
+      charmTick();
+      rewardsCheck();
+      wraps.keep();
+      if (rw.pending.isNotEmpty) onRewards?.call();
+    }
     notifyListeners();
   }
 
@@ -1150,6 +1162,45 @@ class App extends ChangeNotifier {
 
   /// the engine fits its model to this learner now and then (in the background)
   void maybeOptimize() => lm.maybeOptimize(runner: (job) => Isolate.run(job));
+
+  // ---------------------------------------------------------------- rewards, Sharp Ear, the weekly look back (Dec 2026)
+  late EarBook ear;
+  late RewardBook rw;
+  late WrapBook wraps;
+
+  /// the look back the recap page shows (null: the list of all of them)
+  Recap? recapOpen;
+
+  /// the real exam of the goal was passed (the result the learner entered after its date)
+  bool get examPassed {
+    final g = lm.goal;
+    return g != null && g['res'] == 1;
+  }
+
+  /// widget tests drive Home themselves: the rewards' checks, sheets and the weekly sums stay out of them (they are
+  /// tested on their own in rewards_test / rewards_screens_test)
+  static final bool underTest = Platform.environment.containsKey('FLUTTER_TEST');
+
+  /// the reward sheet (ui/rewards.dart): shown on Home while rewards wait in rw.pending
+  void Function()? onRewards;
+
+  /// gives what was earned; a new unit seal alone says so in a toast (medals, titles and treasures get the sheet)
+  List<String> rewardsCheck() {
+    final f = rw.check();
+    if (f.isEmpty) return f;
+    final seals = f.where((x) => x.startsWith('u:')).toList();
+    if (seals.length == f.length && !rw.welcome) {
+      final k = seals.last.substring(2).split('-');
+      toast(t.rwSealToast('HSK ${k[0]}', k[1]), 3500);
+    }
+    return f;
+  }
+
+  /// once at start and on each visit to Home: the charm keeps a missed day, a new 30 days give one
+  void charmTick() {
+    final kept = rw.charmTick();
+    if (kept != null) toast(t.rwCharmUsed, 5000);
+  }
 
   // ---------------------------------------------------------------- 护法: donations (xc_dn: n = how many, r = realms asked)
   static const donIds = ['dukung_teh', 'dukung_makan', 'dukung_traktir'];

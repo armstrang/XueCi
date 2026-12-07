@@ -1818,11 +1818,12 @@ class LM {
     ls.set('xc_mock', mocks);
   }
 
-  /// the same history entry for a paper from the written bank (app/paper.dart)
-  void mockSaveRaw(int L, int total, int max, List<int?> parts, num used, bool short) {
+  /// the same history entry for a paper from the written bank (app/paper.dart); since Dec 2026 also the result per
+  /// kind of question {kind: [right, asked]} at index 7 (index 6 then always holds 1 = short or 0)
+  void mockSaveRaw(int L, int total, int max, List<int?> parts, num used, bool short, [Map<String, List<int>>? kinds]) {
     mocks = [
       ...mocks,
-      [now(), L, total, max, parts, jsRound(used), if (short) 1],
+      [now(), L, total, max, parts, jsRound(used), if (short || kinds != null) short ? 1 : 0, ?kinds],
     ];
     if (mocks.length > 50) mocks = mocks.sublist(mocks.length - 50);
     ls.set('xc_mock', mocks);
@@ -2654,6 +2655,9 @@ class LM {
     return s;
   }
 
+  /// days a streak charm (护身符, app/rewards.dart) kept: they hold the run like a practice day, nothing else
+  Set<int> keep = {};
+
   /// consecutive days of cultivation: a practice day counts; a meditation day and one free day a week keep the run
   ({int days, bool today}) streak() {
     final s = studyDays();
@@ -2662,7 +2666,7 @@ class LM {
     var d = s.contains(today) ? today : today - 1;
     var n = 0, grace = -99;
     for (var k = 0; k < 3650; k++, d--) {
-      if (s.contains(d)) {
+      if (s.contains(d) || keep.contains(d)) {
         n++;
         continue;
       }
@@ -2682,6 +2686,24 @@ class LM {
       n--;
     }
     return (days: n, today: s.contains(today));
+  }
+
+  /// the day the run of [streak] broke at (the first day back it could not cover), or null with no practice
+  int? streakGap() {
+    final s = studyDays();
+    if (s.isEmpty) return null;
+    final today = dayOf(now());
+    var d = s.contains(today) ? today : today - 1;
+    var grace = -99;
+    for (var k = 0; k < 3650; k++, d--) {
+      if (s.contains(d) || keep.contains(d) || isRest(d)) continue;
+      if (grace - d >= 7 || grace == -99) {
+        grace = d;
+        continue;
+      }
+      return d;
+    }
+    return null;
   }
 
   Json game = {};
