@@ -427,3 +427,13 @@ Status: di-commit dan di-push ke `main` dengan `[skip ci]` setelah Josh bilang S
 - `store/listing.md`: deskripsi & catatan rilis **v2.1** empat bahasa (semua di bawah batas Play), izin dan catatan Data safety. Pasang di Play bersamaan dengan rilis v2.1; selama v2.0 tayang, pakai teks v2.0 di commit `e65a016`.
 - `CLAUDE.md`: bagian Backup diperbarui (HUHU2, merge/replace, undo, Drive sync).
 - Belum: Data safety di Play Console (Josh), Brand Verification Google Cloud (Josh), rilis v2.1 (`[release final 2.1]`, hanya atas izin Josh). Kode Drive Sync ditulis Antigravity dan diuji Josh di HP (alpha-72); Claude hanya membaca kodenya untuk dokumen, tidak mengujinya.
+
+## AUTO-CHECKPOINT · 8 Desember 2026 · Tombol Cadangan yang mudah digapai (Claude)
+- Permintaan Josh: tombol cadangan dipindah ke tempat yang mudah dijangkau. Pilihan Josh (setelah melihat mock): **ikon awan di kapsul Beranda** + **baris pertama Pengaturan**. Commit `[skip ci]` (Josh: push tanpa alpha).
+- `ui/backup_sheet.dart`: `BkCloud` (ikon + titik kuning), `bkCloudIc()` (awan / awan+centang = tersinkron Drive / awan+panah = sedang sinkron), `bkCloudLabel()` (TalkBack: "Cadangan, <keadaan>"), `bkCloudSub()` ("5 menit lalu · email" saat Drive aktif, selain itu cadangan file terakhir).
+- `ui/home14.dart` + `ui/home.dart` (HP pendek): awan di kapsul antara koin 护 dan gerigi; gerigi tidak lagi punya titik. `app.openBackupSheet` (didaftarkan di `screens.dart`).
+- `ui/settings.dart`: grup **Cadangan & Sinkron** paling atas; baris cadangan lama di grup Data dihapus.
+- `app/app.dart` `bkLastAt()`: memakai waktu sinkron Drive terakhir bila terhubung dan lebih baru dari `xc_bk` (kunci tidak berubah). `app/drive_sync.dart`: `debugState()` khusus tes.
+- `ui/icons.dart`: `I.cloud`, `I.cloudOk`, `I.cloudUp`. `app/speaking_i18n.dart`: `bkGroup`, `bkDueAria`, `bkAgo()` (4 bahasa).
+- Tes: `test/bk_cloud_test.dart` (keadaan, label, waktu relatif 4 bahasa, ketuk awan membuka lembar Cadangan, tangkapan layar `test/goldens/bk-*`). `CLAUDE.md` + `CHANGELOG.md` `## v2.1` diperbarui.
+- Lokal: `flutter analyze` bersih, `flutter test --update-goldens` (cara CI) **+816 ~229 semua lulus** (termasuk contrast, a11y, bigtext). Belum diuji di HP Josh; tidak ada alpha (commit `[skip ci]`), jadi perubahan ini masuk alpha berikutnya atau rilis v2.1.

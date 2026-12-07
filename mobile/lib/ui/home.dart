@@ -8,6 +8,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import 'backup_sheet.dart' show BkCloud, bkCloudLabel;
+
 import '../app/app.dart';
 import '../engine/learn.dart' show Stage;
 import '../i18n/l10.dart';
@@ -241,7 +243,7 @@ class HomeHeader extends StatelessWidget {
               ),
             ),
           ),
-          // cultivation days · 护法 · Settings in one glass capsule
+          // cultivation days · 护法 · backup · Settings in one glass capsule
           Rise(0, child: Glass(
             frost: true,
             radius: h / 2,
@@ -271,25 +273,18 @@ class HomeHeader extends StatelessWidget {
                   onTap: () => app.openDonate?.call(context),
                   child: Icon2(I.coin, size: 19, color: p.gold),
                 ),
+                ListenableBuilder(
+                  listenable: app.driveSync,
+                  builder: (_, _) => btn(
+                    label: bkCloudLabel(),
+                    onTap: () => app.openBackupSheet?.call(context),
+                    child: BkCloud(size: 20, color: p.fg),
+                  ),
+                ),
                 btn(
                   label: t.setT,
                   onTap: () => app.openSettings?.call(context),
-                  child: Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      Icon2(I.gear, size: 19, color: p.fg),
-                      if (app.bkDue())
-                        Positioned(
-                          top: -2,
-                          right: -3,
-                          child: Container(
-                            width: 7,
-                            height: 7,
-                            decoration: BoxDecoration(color: p.sYellow, shape: BoxShape.circle),
-                          ),
-                        ),
-                    ],
-                  ),
+                  child: Icon2(I.gear, size: 19, color: p.fg),
                 ),
               ],
             ),

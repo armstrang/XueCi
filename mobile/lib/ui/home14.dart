@@ -12,6 +12,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'backup_sheet.dart' show BkCloud, bkCloudLabel;
+
 import '../app/app.dart';
 import '../app/haptics.dart';
 import '../i18n/l10.dart';
@@ -317,7 +319,7 @@ class HomeTop14 extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 10),
-          // cultivation days · 护法 · Settings in one capsule of mist glass
+          // cultivation days · 护法 · backup · Settings in one capsule of mist glass
           Rise(
             0,
             child: Padding(
@@ -358,26 +360,22 @@ class HomeTop14 extends StatelessWidget {
                         child: _Coin(size: 22, color: th.p.sky.goldBar),
                       ),
                       Container(width: 1, height: 18, color: pk.fg.withValues(alpha: .2)),
+                      // backup & sync within reach (Josh, Dec 2026): the cloud shows the state, a tap opens the sheet
+                      ListenableBuilder(
+                        listenable: app.driveSync,
+                        builder: (_, _) => btn(
+                          label: bkCloudLabel(),
+                          onTap: () => app.openBackupSheet?.call(context),
+                          w: 42,
+                          child: BkCloud(color: pk.fg),
+                        ),
+                      ),
+                      Container(width: 1, height: 18, color: pk.fg.withValues(alpha: .2)),
                       btn(
                         label: t.setT,
                         onTap: () => app.openSettings?.call(context),
                         w: 42,
-                        child: Stack(
-                          clipBehavior: Clip.none,
-                          children: [
-                            Icon2(I.gear, size: 19, color: pk.fg),
-                            if (app.bkDue())
-                              Positioned(
-                                top: -2,
-                                right: -3,
-                                child: Container(
-                                  width: 7,
-                                  height: 7,
-                                  decoration: BoxDecoration(color: th.p.sYellow, shape: BoxShape.circle),
-                                ),
-                              ),
-                          ],
-                        ),
+                        child: Icon2(I.gear, size: 19, color: pk.fg),
                       ),
                     ],
                   ),

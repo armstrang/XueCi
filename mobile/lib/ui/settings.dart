@@ -14,6 +14,7 @@ import '../app/app.dart';
 import '../app/haptics.dart';
 import '../app/speech.dart';
 import '../app/native.dart';
+import '../app/speaking_i18n.dart';
 import '../i18n/l10.dart';
 import 'glass.dart';
 import 'kit.dart';
@@ -295,12 +296,27 @@ class _SettingsState extends State<_Settings> {
     final p = th.p;
     final t = app.t;
     final ctx = Navigator.of(context).context;
-    final due = app.bkDue();
     final speedLabels = t.ttsSpeedL;
     final curVoice = app.ttsVoice;
     return SheetBody(
       title: t.setT,
       children: [
+        // backup & sync first (Josh, Dec 2026): the same cloud as on Home
+        SGroup(SpeakingCopy(app.lang).bkGroup, [
+          ListenableBuilder(
+            listenable: app.driveSync,
+            builder: (_, _) {
+              final ds = app.driveSync.state;
+              final synced = ds.connected && ds.lastSyncMs > 0 && !ds.syncing && !ds.pendingUpload;
+              return SRow(
+                icon: Icon2(bkCloudIc(), size: 22, color: app.bkDue() ? p.sYellow : th.acc),
+                title: synced ? SpeakingCopy(app.lang).bkDriveSynced : t.bkBtn,
+                sub: bkCloudSub(),
+                onTap: () => from(() => openBackup(ctx)),
+              );
+            },
+          ),
+        ]),
         SGroup(t.langHead, [
           SRow(
             icon: Icon2(I.globe, size: 22, color: th.acc),
@@ -451,12 +467,6 @@ class _SettingsState extends State<_Settings> {
             ),
         ]),
         SGroup(t.setData, [
-          SRow(
-            icon: Icon2(I.sync, size: 22, color: due ? p.sYellow : th.acc),
-            title: t.bkBtn,
-            sub: bkLastLine(),
-            onTap: () => from(() => openBackup(ctx)),
-          ),
           SRow(
             icon: Icon2(I.flask, size: 22, color: th.acc),
             title: t.rsT,

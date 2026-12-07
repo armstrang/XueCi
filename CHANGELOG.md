@@ -7,6 +7,7 @@ Regular changes to main produce alpha test builds. An explicitly authorized fina
 - Back up to a file: save your progress as a `.huhulingo` file, share it, or open one straight from Files or a chat app. The file now carries your full answer history, so your charts, look backs and the memory model move with you.
 - Restore without losing anything: Merge Progress combines this phone with the backup (the newest review of each word wins, study days and rewards add up, a realm never goes down), or Full Replace swaps everything. One tap undoes the last restore. Older backup codes still work.
 - Free Google Drive sync, off until you turn it on: your backup goes to a hidden app folder in your own Google Drive, never to a Huhulingo server. It syncs when you open the app, after you study, or when you tap Sync Now, and merges progress from your other phones.
+- Backup is one tap away: a cloud at the top of Home shows whether you are synced and opens Backup, and Backup & Sync is now the first section of Settings.
 
 ## v2.0
 

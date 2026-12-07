@@ -88,7 +88,7 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   - `orb.dart` `WordOrb`: the trackball word orb (Home and Soul Sea; momentum, slow turn that comes back, sleeps when
     idle). `flight.dart`: the Home orb flies into the Soul Sea orb (`Flight.orbToSoul`, an `OverlayEntry`).
     `home14.dart` = Home (phones ≥ 560 tall and tablets): greeting + date + `WorldSwitch`, mist capsule (days · 护 ·
-    Settings), realm in brush + `StageSeal`, orb at the halo (tap: it flies into the Soul Sea), mist band, paper Today
+    backup cloud · Settings), realm in brush + `StageSeal`, orb at the halo (tap: it flies into the Soul Sea), mist band, paper Today
     card, pastel tiles. Tablets: the same column at most 600 wide, word mastery (`MasteryFull`) under it upright
     (`extra`, fixed 236 tall: the column measures itself) or beside it in landscape (`side`). The Soul Sea orb shows a
     word tip that sticks to its point and turns with it (`WordOrb.tipI`).
@@ -272,7 +272,7 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   (above; ≈1.8 s, `splashT`, Home's pieces `Rise`); a tap skips; remove animations = a fade. Start tasks (tour, goal
   sheet) wait for it. Tests set `splashOn = false`.
 - Home must fit one screen (360×680 up) and keeps its order (Apple redesign, Josh, Oct 2026): header (wordmark, one
-  frosted capsule: cultivation days, 护法 coin, Settings) → `RealmRow` (small orb beside the realm name and stage bars,
+  frosted capsule: cultivation days, 护法 coin, backup cloud, Settings) → `RealmRow` (small orb beside the realm name and stage bars,
   ? top right) → `PlanCard` (Today: big numbers, one wide Start, 2 min + 试 below, goal link; `tight` on small
   phones/large text puts them in one row) → word mastery (one line: % + bar + "HSK n · words ⌄"; a tap opens the sheet with the HSK lens and counts) → tab bar.
   Tablets: Home14 in a centred column with `MasteryFull` (HSK lens, bar, counts) under or beside it (v14 above). Don't add rows to Home without taking space elsewhere. Text follows the phone's size (clamped 0.85–1.6; compact chrome
@@ -438,8 +438,12 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   sync** (opt-in, `drive_sync.dart` `DriveSyncController` + `DriveSync.kt`, `play-services-auth`, scope `drive.appdata`,
   no server): `huhulingo-sync.huhulingo` + one previous copy, synced on open/resume (>15 min), after study/background
   when dirty, and "Sync Now"; merges other phones. The privacy policy, terms, listing (v2.1 text) and CHANGELOG `## v2.1`
-  describe it. UI `ui/backup_sheet.dart` (texts in `app/speaking_i18n.dart`). A quiet dot on Settings when ≥30 words
-  were practised and there's no backup in 30 days.
+  describe it. UI `ui/backup_sheet.dart` (texts in `app/speaking_i18n.dart`). **Within reach** (Josh, Dec 2026): a cloud in
+  Home's capsule between 护 and Settings (`BkCloud`, `bkCloudLabel` in backup_sheet.dart; plain, + check = synced to
+  Drive, + arrow = syncing; tap = `app.openBackupSheet`) and *Backup & Sync* as the first group of Settings
+  (`bkCloudSub`: "5 min ago · email" while connected, else the last file backup). A quiet yellow dot on the cloud (no
+  longer on the gear) when ≥30 words were practised and there's no backup in 30 days; `bkLastAt` counts the last Drive
+  sync while connected. `bk_cloud_test` (screenshots `test/goldens/bk-*`).
 - **Reminder** (Android): time and text from the goal sheet; quiet once practised that day or on a meditation day;
   re-armed after reboot/update/time change. **Widget**: realm, stage, today's practice, cultivation days, fed by
   `App.syncWidget` only when something changed.
