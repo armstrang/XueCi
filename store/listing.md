@@ -2,7 +2,7 @@
 
 Salin teks di bawah ke **Play Console → Grow → Store presence → Main store listing**.
 Bahasa utama: **Indonesia**; tambahkan **English**, **ไทย** dan **Tiếng Việt** sebagai terjemahan.
-Diperbarui 8 Des 2026 untuk **v2.1**: file cadangan `.huhulingo` (simpan, bagikan, buka langsung; Gabung Progres atau Timpa Penuh; Undo) dan sinkronisasi Google Drive opsional. **Pasang teks ini bersamaan dengan rilis v2.1.** Selama v2.0 yang tayang di Play, pakai teks v2.0 di commit `e65a016` (tanpa Google Drive). Josh ingin deskripsi dan catatan rilis bahasa Inggris dipakai di Play.
+Diperbarui 8 Des 2026 untuk **v2.1**: file cadangan `.huhulingo` (simpan, bagikan, buka langsung; Gabung Progres atau Timpa Penuh; Undo) dan sinkronisasi Google Drive opsional. **Pasang teks ini bersamaan dengan rilis v2.1.** Selama v2.0 yang tayang di Play, pakai teks v2.0 di commit `45f8d1e` (tanpa Google Drive). Josh ingin deskripsi dan catatan rilis bahasa Inggris dipakai di Play.
 
 | Bagian | File / isi |
 |---|---|

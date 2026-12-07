@@ -64,6 +64,12 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   is GitHub Issues only — never publish an email. About never says who wrote the meanings/examples (README does).
   "by Armstrang" only in About. About → Licences shows `mobile/assets/legal/licenses.txt` (hsk30 MIT + the fonts' OFL):
   keep it when fonts or data sources change.
+- **Commit author** (Josh, Dec 2026): commits on `main` are authored *and* committed as
+  `Sultan Jorgi <32195239+armstrang@users.noreply.github.com>` (`git -c user.name=… -c user.email=… commit`, or
+  `GIT_AUTHOR_*`/`GIT_COMMITTER_*`); the AI that helped goes in a `Co-Authored-By:` line. On 8 Dec 2026 the whole history
+  of `main` was rewritten this way (`git filter-repo`, files unchanged); the old commits are on branch
+  `backup/before-author-rewrite` and the release tags still point at them. Any other clone must re-sync:
+  `git fetch origin && git reset --hard origin/main` (after saving its own work).
 - CHANGELOG is in English; the `## vX.Y` section is the release text. v2.0 (Dec 2026, Josh: "perubahan total") is the first Huhulingo release; later ones are 2.N.
 
 ## Look and motion (Josh notices)

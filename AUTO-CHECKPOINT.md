@@ -8,7 +8,7 @@ XueCi Mandarin adalah aplikasi Android Flutter untuk belajar Mandarin. Bicara BC
 
 ## Titik lanjut di GitHub
 
-- Repo `armstrang/XueCi`, branch `main`. Commit kode acuan `08748d4`.
+- Repo `armstrang/XueCi`, branch `main`. Commit kode acuan `4895ce1`.
 - Mesin dan model Bicara BCT sudah terintegrasi ke layar suara. Pintu masuk ada di halaman BCT. Layar memakai transkrip, kartu konfirmasi, dan laporan akhir. Baca `mobile/lib/ui/talk.dart`, `mobile/lib/ui/bct_study.dart`, dan `mobile/lib/app/talk/`.
 - Model aktif berasal dari `content/talk/model/talk_model.json`. Aset Flutter digenerasi dengan `mobile/tool/make_assets.py`.
 - Setelah sesi berganti, checkout yang tersedia hanya memuat perubahan lokal sampai v11. Patch, model, dan kode kandidat putaran berikutnya tidak ditemukan di checkout itu. Penyimpanan ini hanya memperbarui `AUTO-CHECKPOINT.md` dan memakai `[skip ci]`. Eksperimen ini belum dipasang di aplikasi. PR cleanup #2 dan #3 bukan tugas aktif.
@@ -49,9 +49,9 @@ Berkas tambahan yang perlu dipulihkan adalah `mobile/tool/make_talk_evidence_cor
 
 ## Rekaman dan rincian skor Bicara BCT
 
-Paket gabungan sebelumnya dipulihkan di checkout terpisah berbasis `cd2616b`. Kontrol audio menampilkan gelombang dan timeline, putar/jeda, rekam ulang, serta kirim. Setelah memilih level, satu skenario tetap ditarik dari 10 skenario A atau 10 skenario B. Perekam berhenti saat tap kedua atau 30 detik. Pada Android yang mendukung input audio ke pengenal luring, jawaban baru diproses saat dikirim. Jika pengenal gagal membaca rekaman, pengguna dapat beralih ke Bicara langsung. HSKK memakai jalur lama. Rekaman sementara dihapus setelah pemrosesan sukses, rekam ulang, atau keluar. Laporan memberi skor /10 untuk ungkapan yang memiliki aturan evaluasi berdasarkan transkrip, bukan pengukuran pelafalan untuk setiap kata.
+Paket gabungan sebelumnya dipulihkan di checkout terpisah berbasis `7284f3f`. Kontrol audio menampilkan gelombang dan timeline, putar/jeda, rekam ulang, serta kirim. Setelah memilih level, satu skenario tetap ditarik dari 10 skenario A atau 10 skenario B. Perekam berhenti saat tap kedua atau 30 detik. Pada Android yang mendukung input audio ke pengenal luring, jawaban baru diproses saat dikirim. Jika pengenal gagal membaca rekaman, pengguna dapat beralih ke Bicara langsung. HSKK memakai jalur lama. Rekaman sementara dihapus setelah pemrosesan sukses, rekam ulang, atau keluar. Laporan memberi skor /10 untuk ungkapan yang memiliki aturan evaluasi berdasarkan transkrip, bukan pengukuran pelafalan untuk setiap kata.
 
-Berkas baru `mobile/android/app/src/main/kotlin/com/armstrang/xueci/TalkRecording.kt`. Perubahan terpusat di `MainActivity.kt`, `Listen.kt`, `mobile/lib/app/native.dart`, `mobile/lib/ui/talk.dart`, `mobile/lib/app/talk/coach.dart`, tes coach dan layar Bicara, serta `docs/privacy/index.html`. Analyzer, 234 tes terarah, enam tes layar terpilih, dan kompilasi Kotlin dengan dependensi Android/Flutter lulus. APK belum dibuat. Uji perangkat untuk izin mikrofon, bunyi, playback, seek, pengiriman rekaman, dan fallback masih menunggu. GitHub masih tertahan oleh penolakan unggahan dua berkas inti dari paket awal. Bobot aktif tidak diganti. Target F1 97% dan salah terima di bawah 3% tetap ditunda. Terapkan patch gabungan ini pada `cd2616b` dan tunggu otorisasi sebelum build atau rilis.
+Berkas baru `mobile/android/app/src/main/kotlin/com/armstrang/xueci/TalkRecording.kt`. Perubahan terpusat di `MainActivity.kt`, `Listen.kt`, `mobile/lib/app/native.dart`, `mobile/lib/ui/talk.dart`, `mobile/lib/app/talk/coach.dart`, tes coach dan layar Bicara, serta `docs/privacy/index.html`. Analyzer, 234 tes terarah, enam tes layar terpilih, dan kompilasi Kotlin dengan dependensi Android/Flutter lulus. APK belum dibuat. Uji perangkat untuk izin mikrofon, bunyi, playback, seek, pengiriman rekaman, dan fallback masih menunggu. GitHub masih tertahan oleh penolakan unggahan dua berkas inti dari paket awal. Bobot aktif tidak diganti. Target F1 97% dan salah terima di bawah 3% tetap ditunda. Terapkan patch gabungan ini pada `7284f3f` dan tunggu otorisasi sebelum build atau rilis.
 
 ## Paket gabungan BCT
 
@@ -63,10 +63,10 @@ Model aktif tetap memakai bobot lama. Target F1 97% dan salah terima di bawah 3%
 
 ## Metode kerja untuk sesi berikutnya
 
-1. Mulai dari `main` terbaru dan baca checkpoint ini. Acuan kode paket gabungan Bicara BCT adalah `ad99fac`. Cocokkan kode dengan daftar keputusan, termasuk pembahasan sebelum pesan terakhir.
+1. Mulai dari `main` terbaru dan baca checkpoint ini. Acuan kode paket gabungan Bicara BCT adalah `29c973a`. Cocokkan kode dengan daftar keputusan, termasuk pembahasan sebelum pesan terakhir.
 2. Sebelum implementasi, build, push, atau rilis, rangkum seluruh cakupan dan tunggu konfirmasi pengguna. Izin untuk satu tindakan tidak sekaligus mengizinkan tindakan lain. Pisahkan pekerjaan yang selesai, tertunda, dan belum teruji.
 3. Setelah perubahan penting, perbarui checkpoint dengan daftar berkas, hasil tes yang benar-benar dijalankan, bug tersisa, langkah berikutnya, dan instruksi handoff. Simpan sumber lengkap pada commit GitHub yang dapat diambil kembali. Bila push tertahan, simpan patch lengkap dengan commit basis dan bagikan tautannya. Workspace sementara dapat kembali ke versi lama.
-4. Jika ChatGPT tertahan saat push, gunakan paket lengkap yang telah diverifikasi untuk handoff ke sesi Claude yang punya akses GitHub. Setelah Claude push, cek HEAD dan isi commit di GitHub sebelum menandai pekerjaan tersimpan. Kasus acuan `ad99fac` memuat seluruh paket, dengan symlink lokal `node_modules` dikeluarkan.
+4. Jika ChatGPT tertahan saat push, gunakan paket lengkap yang telah diverifikasi untuk handoff ke sesi Claude yang punya akses GitHub. Setelah Claude push, cek HEAD dan isi commit di GitHub sebelum menandai pekerjaan tersimpan. Kasus acuan `29c973a` memuat seluruh paket, dengan symlink lokal `node_modules` dikeluarkan.
 5. Build harus memakai commit yang sudah diverifikasi dan mencakup semua fitur yang dikonfirmasi. Catat versi, tanda tangan, tautan APK atau AAB, dan status uji perangkat. Push dengan `[skip ci]` ketika pengguna hanya mengizinkan penyimpanan atau push.
 6. Pertahankan desain Claude dan jalur ujian HSKK panjang. Model aktif tetap dipakai. Target F1 97% dan salah terima di bawah 3% tetap ditunda sampai pengguna meminta pelatihan dilanjutkan.
 
@@ -94,7 +94,7 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
 
 ## AUTO-CHECKPOINT · 25 November 2026 · Umpan balik BCT
 - Tujuan: memperbaiki latihan BCT sambil mengikuti tampilan XueCi yang sudah dipakai.
-- Basis Git: `1d8fb5a` dari `main`, perubahan ini masih di worktree tanpa commit. APK yang memberi umpan balik dibangun dari `ad99fac`.
+- Basis Git: `4d6e03f` dari `main`, perubahan ini masih di worktree tanpa commit. APK yang memberi umpan balik dibangun dari `29c973a`.
 - Selesai: beranda BCT menampilkan jadwal FSRS tujuh hari untuk buku yang dipilih dengan tunggakan masuk ke hari ini. Daftar memakai kartu bergaya HSK dengan pencarian dan kategori BCT. Bicara BCT menampilkan Hanzi hasil pengenal sebelum kirim dan skor. Saat pengenal gagal membaca berkas, rekaman masih bisa diputar dan Bicara langsung bisa dipakai untuk mencoba lagi.
 - File: `mobile/lib/app/bct_prog.dart`, `mobile/lib/ui/{bct_study,bct_words,talk}.dart`, `mobile/test/{screens_test,talk_recognition_screen_test}.dart`, `docs/privacy/index.html`, dan checkpoint ini.
 - Verifikasi: `dart analyze` bersih. 235 tes terarah lulus, serta dua tes layar BCT lulus dengan acuan visual lokal yang dibuat ulang. Belum diuji di HP yang menolak transkripsi berkas.
@@ -105,14 +105,14 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
 - Selesai: Daftar, Kartu, Kuis, dan Tata Bahasa kini mengikuti kartu jadwal dengan spasi 14 dp. Halaman Daftar memiliki tombol kembali, pilihan A/B dan kategori, pencarian, dan daftar kartu yang dimuat saat digulir. Tautan referensi dari mode ujian masih memakai panel agar sesi ujian tetap terbuka. Tampilan Bicara BCT mengikuti revisi sebelumnya.
 - File tambahan yang diubah: `mobile/lib/ui/bct_study.dart`, `mobile/lib/ui/bct_words.dart`, serta checkpoint ini.
 - Verifikasi: analisis Dart UI bersih. Tes widget Flutter memeriksa jarak kotak, pembukaan halaman tanpa panel, dan penggantian BCT A ke B. Screenshot diambil dengan jadwal contoh. Belum ada build APK.
-- Lanjutan: gunakan patch kumulatif `XueCi-BCT-UI-Revisi.patch` pada basis `1d8fb5a` atau tinjau diff sebelum menerapkan bila patch sebelumnya sudah masuk. Tunggu persetujuan terpisah untuk build atau push.
+- Lanjutan: gunakan patch kumulatif `XueCi-BCT-UI-Revisi.patch` pada basis `4d6e03f` atau tinjau diff sebelum menerapkan bila patch sebelumnya sudah masuk. Tunggu persetujuan terpisah untuk build atau push.
 
 ## AUTO-CHECKPOINT · 25 November 2026 · Latihan terjadwal dan kontrol kaca BCT
 - Tujuan: buka latihan ulang langsung dari grafik beranda BCT dan samakan kontrol Daftar dengan gaya kaca XueCi.
 - Selesai: tombol Ulangi menghitung kata yang jatuh tempo pada level aktif, memakai jadwal FSRS BCT. Sesi kartu dimulai dari tenggat terlama, menyimpan jawaban dengan alur BCT yang sudah ada, dan kembali ke jadwal yang dihitung ulang. Grafik tetap mencakup jadwal tujuh hari, termasuk kata yang belum jatuh tempo saat ini. Pemilih level, filter kategori, dan pencarian halaman penuh memakai komponen Glass.
 - File perubahan putaran ini: `mobile/lib/app/bct_prog.dart`, `mobile/lib/ui/bct_study.dart`, `mobile/lib/ui/bct_words.dart`, dan checkpoint.
 - Verifikasi: `dart analyze lib` bersih. Tes widget memeriksa pemisahan A/B, urutan tunggakan, pembaruan setelah latihan, dan merender dua screenshot dengan data contoh. Bicara BCT tetap mengikuti revisi sebelumnya.
-- Lanjutan: pakai patch kumulatif `XueCi-BCT-Jadwal-Glass.patch` pada basis `1d8fb5a`. Verifikasi patch yang sudah terpasang sebelum menimpa perubahan. Tunggu konfirmasi build atau push dan uji di perangkat setelah APK tersedia.
+- Lanjutan: pakai patch kumulatif `XueCi-BCT-Jadwal-Glass.patch` pada basis `4d6e03f`. Verifikasi patch yang sudah terpasang sebelum menimpa perubahan. Tunggu konfirmasi build atau push dan uji di perangkat setelah APK tersedia.
 
 ## AUTO-CHECKPOINT · 25 November 2026 · Alpha BCT
 - Tujuan: rilis uji Android dari main dengan jadwal ulang BCT, daftar kaca layar penuh, dan pratinjau Hanzi sebelum pengiriman.
@@ -125,7 +125,7 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
 - Kartu BCT membuka Hanzi dan audio dahulu. Cek arti/nada pada sebagian klaim, umpan balik dan tombol Lanjut, serta satu pengulangan dalam sesi untuk tiap kata yang salah. FSRS memberi bobot berbeda pada jawaban diperiksa dan klaim. Data BCT lama tetap kompatibel.
 - Bicara BCT menilai setiap transkrip yang dikirim pada skala 0–10. Alur aplikasi mencegah pertanyaan yang sama muncul kembali, menyelesaikan percakapan yang buntu, dan menampilkan laporan akhir.
 - Perubahan kode ada di `mobile/lib/{app/bct_prog.dart,app/talk/dialog.dart,ui/bct_study.dart,ui/talk.dart}`. Tes regresi ada di `mobile/test/{screens,talk_dialog,talk_recognition_screen}_test.dart`. Catatan versi dan pemisahan CI final ada di `CHANGELOG.md` dan workflow GitHub.
-- Basis: `dd373ce`. Analisis Dart bersih. Verifikasi set tes penuh, status rilis, aset APK, dan bundel terenkripsi sesuai hasil workflow.
+- Basis: `c9cfbd1`. Analisis Dart bersih. Verifikasi set tes penuh, status rilis, aset APK, dan bundel terenkripsi sesuai hasil workflow.
 - Handoff: finalisasi hanya untuk versi v1.13 yang diizinkan. Periksa commit di main dan jalankan rilis `Build APK` hanya bila run final belum ada. Ambil bundel dari `aab-out` memakai prosedur enkripsi repo. Unggahan atau publikasi Google Play memerlukan instruksi tersendiri.
 
 ## AUTO-CHECKPOINT · 25 November 2026 · Perbaikan kontras rilis
@@ -133,7 +133,7 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
 - Kandidat final v1.13.1 menyertakan perbaikan ini di atas v1.13. Rilis sebelumnya dipertahankan. Verifikasi commit, APK, dan AAB terenkripsi dari run v1.13.1.
 
 ## AUTO-CHECKPOINT · 26 November 2026 · Audit audio dan penghapusan suara latar
-- Tujuan: audit XueCi berbasis `main` (`f7042c8`), hilangkan suara latar, dan tinjau penyebab transkrip Speak BCT meleset.
+- Tujuan: audit XueCi berbasis `main` (`b79fe82`), hilangkan suara latar, dan tinjau penyebab transkrip Speak BCT meleset.
 - Selesai: pilihan Suara latar, setting lama, pemutar Android, channel, pengait lifecycle, generator, dan delapan aset OGG dihapus. Setting lama diabaikan. Pelafalan, prompt HSKK dan jalur rekam/putar tetap ada. Catatan Speak BCT di empat bahasa menyebut bahwa pengenal dalam Bicara langsung mungkin memerlukan internet.
 - File: `mobile/lib/app/{app,native}.dart`, `mobile/lib/ui/{settings,shell}.dart`, `mobile/lib/i18n/keys.g.dart`, `content/i18n/{id,en,th,vi}.js`, `MainActivity.kt`, penghapusan `Bgm.kt`, aset `res/raw/bgm_*.ogg`, dan `art/make_bgm.py`. `CLAUDE.md` dan `CHANGELOG.md` diperbarui.
 - Temuan: cek ketersediaan ASR rekaman bersifat umum dan belum membuktikan dukungan input berkas Mandarin. Android dapat memilih jalur berbeda untuk rekaman dan Bicara langsung. Flutter menampilkan kandidat pertama yang dipilih pengenal tanpa pemilih alternatif. Penyebab transkrip yang meleset belum direproduksi pada HP pengguna. Penilaian BCT dan model yang dipakai di main tetap berlaku.
@@ -146,7 +146,7 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
 - Layar lain: kelompok Simulasi dan Progres Ranah di Ujian, indikator siap diulang terpisah dari prakiraan BCT, statistik inti tampil lebih awal, filter Daftar menyesuaikan lebar, kartu merespons ukuran layar dan teks, judul HSKK dapat membungkus, pengaturan Bahasa dan Cadangan lebih awal. Beranda HSK, tata bahasa, splash, akses cadangan, dan tema diperiksa melalui tes layar/fungsi yang tersedia.
 - Patch gabungan menghapus Suara latar dari UI dan Android. Efek jawaban Tes Penempatan, Tes Ranah, dan kuis dibetulkan. Perubahan terdapat di `mobile/lib/ui/`, jembatan Android `MainActivity.kt`, lokalisasi empat bahasa, dan tes layar/suara.
 - Verifikasi: suite Flutter dengan pembaruan golden mencatat 521 tes lulus dan 130 dilewati. Pemeriksaan kontras mencatat 51 tes lulus. Analisis Dart bersih dan kompilasi Kotlin Android berhasil.
-- Handoff: basis `f7042c8`. Terapkan `XueCi-Optimasi-Desain.patch` dan cek perbedaan bila salah satu patch lama telah masuk. Jalankan tes dan build rilis hanya setelah persetujuan. Belum ada pengukuran jangkauan jempol atau akurasi pengenal asli di HP pengguna.
+- Handoff: basis `b79fe82`. Terapkan `XueCi-Optimasi-Desain.patch` dan cek perbedaan bila salah satu patch lama telah masuk. Jalankan tes dan build rilis hanya setelah persetujuan. Belum ada pengukuran jangkauan jempol atau akurasi pengenal asli di HP pengguna.
 
 ## AUTO-CHECKPOINT · 26 November 2026 · Rilis v1.13.2
 - Tujuan: menyiapkan APK final dan AAB bertanda tangan Play dari optimasi desain yang telah diverifikasi.
@@ -156,9 +156,9 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
 ## AUTO-CHECKPOINT · 1 Desember 2026 · Perbaikan R8 Release Build & Dokumentasi Build (Antigravity)
 - Sedang dikerjakan oleh: *(kosong — selesai, siap digabung ke `main`)*
 - Tujuan: memperbaiki kegagalan R8 pada build rilis v1.14 (`build-apk.yml` run `46770629391`, missing Play Core classes dari embedding deferred components Flutter), mengaudit semua risiko R8 `fullMode`, memperbaiki `flutter.yml` agar tidak gagal push APK >100 MB ke cabang git `ci-out/`, serta mendokumentasikan `Android release build` di `CLAUDE.md`.
-- Cabang & commit: cabang `antigravity/fix-r8-rules` (di atas `main` `336bbf8`; push langsung ke `main` diblokir kebijakan sandbox `HTTP 403`):
-  - `34d7293` — `[Antigravity] fix(android): R8 rules for Play Core and release build`
-  - `bf37d43` — `[Antigravity] fix(ci): keep release APK out of ci-out git branch and capture R8 missing_rules`
+- Cabang & commit: cabang `antigravity/fix-r8-rules` (di atas `main` `108a3f5`; push langsung ke `main` diblokir kebijakan sandbox `HTTP 403`):
+  - `1e64682` — `[Antigravity] fix(android): R8 rules for Play Core and release build`
+  - `1f3da23` — `[Antigravity] fix(ci): keep release APK out of ci-out git branch and capture R8 missing_rules`
 - File yang berubah:
   - `mobile/android/app/proguard-rules.pro`: tambah `-dontwarn com.google.android.play.core.{splitcompat,splitinstall,tasks}.**` (terverifikasi lewat `jdeps -v flutter.jar`), perketat `@android.webkit.JavascriptInterface` menjadi `-keepclasseswithmembers` + `-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod` untuk R8 `fullMode`, tambah `-keepclasseswithmembernames,includedescriptorclasses` untuk `native <methods>` di `sherpa-onnx`.
   - `.github/workflows/flutter.yml`: simpan APK rilis di root workspace (`XueCiMandarin-alpha.apk`) agar `ci-out/<branch>` hanya memuat log/screenshot (tidak menabrak batas file git 100 MB GitHub), serta catat ukuran APK di `summary.txt` dan `missing_rules.txt` di `build.txt`.
@@ -166,7 +166,7 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
   - `mobile/assets/legal/licenses.txt`: sudah memuat lisensi Apache-2.0 untuk `sherpa-onnx`, `vits-icefall-zh-aishell3`, dan `sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23` (tidak perlu diubah).
   - File milik Claude (`store/listing.md`, `docs/privacy/`, `CHANGELOG.md`) tidak disentuh.
 - Hasil CI:
-  - Workflow `flutter.yml` run `46774912600` (https://github.com/armstrang/XueCi/actions/runs/46774912600) pada `antigravity/fix-r8-rules` (`bf37d43`): **HIJAU (success, 9m25s)**.
+  - Workflow `flutter.yml` run `46774912600` (https://github.com/armstrang/XueCi/actions/runs/46774912600) pada `antigravity/fix-r8-rules` (`1f3da23`): **HIJAU (success, 9m25s)**.
   - Ringkasan `ci-out/antigravity/fix-r8-rules:summary.txt`: `assets: success`, `pub: success`, `analyze: success`, `test: success` (`+541 ~226: All tests passed!`), `apk: success`.
   - Ukuran APK rilis `arm64-v8a` dengan R8 `fullMode`: **173 MiB (`181.096.588 bytes` / 181,1 MB)**.
   - Catatan: `build-apk.yml` (rilis resmi) tidak dijalankan dan tidak ada tag dibuat (menunggu Claude).
@@ -181,10 +181,10 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
 - Tujuan: memangkas ukuran APK (sebelumnya 181,1 MB) dan AAB Play (sebelumnya 168,8 MB, gagal push ke `aab-out` karena >100 MB dan mendekati batas unduhan 200 MB Play) dengan dua perbaikan tuntas:
   1. Mengemas model suara offline `sherpa-onnx` ke arsip `.tar.xz` deterministik yang diekstrak **sekali saja per pemasangan/pembaruan** di dalam aplikasi ke `noBackupFilesDir/sherpa/`.
   2. Memperbaiki kebocoran ABI di `build.gradle.kts` (plugin Gradle Flutter menimpa `ndk.abiFilters`, sehingga `sherpa-onnx.aar` sempat memasukkan `lib/x86_64/*` 37,4 MB + `lib/armeabi-v7a/*` 23,1 MB ke APK `arm64-v8a`, serta `libsherpa-onnx-c-api.so`/`cxx-api.so` 5,3 MB per ABI yang tidak dipakai Kotlin JNI).
-- Cabang & commit: cabang `antigravity/compress-sherpa-models` (berbasis `origin/main` `5aece50`; push langsung ke `main` diblokir sandbox `HTTP 403`, sehingga dikirim lewat PR):
-  - `0e152b8` — `[Antigravity] perf(android): pack sherpa-onnx models as .tar.xz for one-time in-app extraction`
-  - `0bd893d` — `[Antigravity] chore(ci): log APK and sherpa-onnx.aar entry sizes in build.txt`
-  - `6474b3b` — `[Antigravity] perf(android): exclude unused ABI slices and sherpa C/C++ API libs from APK/AAB`
+- Cabang & commit: cabang `antigravity/compress-sherpa-models` (berbasis `origin/main` `91d6886`; push langsung ke `main` diblokir sandbox `HTTP 403`, sehingga dikirim lewat PR):
+  - `f39679a` — `[Antigravity] perf(android): pack sherpa-onnx models as .tar.xz for one-time in-app extraction`
+  - `2e6c9d8` — `[Antigravity] chore(ci): log APK and sherpa-onnx.aar entry sizes in build.txt`
+  - `ff2926a` — `[Antigravity] perf(android): exclude unused ABI slices and sherpa C/C++ API libs from APK/AAB`
 - File yang berubah:
   - `mobile/tool/fetch_sherpa.py`: mengemas file TTS inti (`model.onnx`, `lexicon.txt`, `tokens.txt`, `phone/date/number/new_heteronym.fst` — 31,2 MB mentah, membuang `rule.far`) ke `tts.tar.xz` (**24,6 MiB**) + `tts.sha256`, dan ASR int8 (24,2 MB mentah) ke `asr.tar.xz` (**16,6 MiB**) + `asr.sha256` (USTAR + LZMA preset 6).
   - `mobile/android/app/src/main/kotlin/com/armstrang/xueci/SherpaPack.kt` *(baru)*: ekstraktor `.tar.xz` atomik & *thread-safe* sekali jalan ke `noBackupFilesDir/sherpa/<name>/` dengan cap `.ready` SHA-256 (peluncuran berikutnya <1 md, bersih jika gagal/storage penuh, aman dari Android Auto Backup).
@@ -196,7 +196,7 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
   - File milik Claude (`store/listing.md`, `docs/privacy/`, `CHANGELOG.md`, `.github/workflows/build-apk.yml`) **tidak disentuh**.
 - Hasil verifikasi & CI:
   - Lokal: `python3 -m py_compile mobile/tool/fetch_sherpa.py` + uji round-trip USTAR `.tar.xz` deterministik lulus.
-  - CI `flutter.yml` run `46790487747` (https://github.com/armstrang/XueCi/actions/runs/46790487747) pada `6474b3b`: **HIJAU (success, 8m53s)** — `assets: success`, `pub: success`, `analyze: success`, `test: success` (`+541 ~226`), `apk: success`.
+  - CI `flutter.yml` run `46790487747` (https://github.com/armstrang/XueCi/actions/runs/46790487747) pada `ff2926a`: **HIJAU (success, 8m53s)** — `assets: success`, `pub: success`, `analyze: success`, `test: success` (`+541 ~226`), `apk: success`.
   - Ukuran APK rilis `arm64-v8a` dengan R8 `fullMode`: turun dari **181,1 MB (173 MiB)** → **104,2 MB (100 MiB / `104.241.436 bytes`)** (**−76,9 MB / −42,4%**).
   - Verifikasi ELF `readelf -d` pada `lib/arm64-v8a/libsherpa-onnx-jni.so`: hanya membutuhkan `libandroid.so`, `liblog.so`, `libonnxruntime.so`, `libm.so`, `libdl.so`, `libc.so` (nol ketergantungan pada `c-api`/`cxx-api`).
   - Proyeksi AAB Play 2-ABI (`arm64-v8a` + `armeabi-v7a`, DEFLATE): turun dari **168,8 MB** → **~91 MB** (**di bawah batas 100 MB git GitHub `aab-out`**), dengan unduhan Play per perangkat `arm64-v8a` sekitar **~74 MB** (jauh di bawah batas 200 MB).
@@ -213,7 +213,7 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
   2. **Hapus TTS bawaan robotik & optimalkan Suara Sistem HP**: menghapus `NeuralTts.kt` & model `vits-icefall-zh-aishell3` (Female 1–2 / Male 1–2), membersihkan cache lama `noBackupFilesDir/sherpa/tts`, meningkatkan pemilihan otomatis `SpeechEngine.kt` (prioritas `zh-CN`/`Hans` offline → suara sistem online → fallback `zh-TW`/`zh-SG` Mandarin), migrasi preferensi lama `neural:*`/`system` ke default sistem (`null`), dan menghapus popup paksa unduh TTS saat startup (`goal.dart`, `screens.dart`).
   3. **Upgrade ASR offline ke `sherpa-onnx-streaming-zipformer-multi-zh-hans-int8-2023-12-13` (Apache-2.0, 14.000 jam)** + optimasi audio & decoding (`NeuralAsr.kt`, `fetch_sherpa.py`, `talk.dart`): auto-deteksi `modelType = ""` (`zipformer2`), filter DC-blocker 1-pole, normalisasi gain lembut untuk suara pelan, padding hening awal 250 ms & akhir 500 ms, beam `maxActivePaths = 6`, aturan endpoint lebih ramah pembelajar, hotword kontekstual per skenario BCT (`hotwordsScore = 1.5f`), serta decoding ganda (dengan hotword + mentah) untuk rekaman Bicara BCT agar menampilkan 2 pilihan transkrip bila berbeda.
   4. **Lengkapi terjemahan 4 bahasa (`id`, `en`, `th`, `vi`) di Bicara BCT**: menerjemahkan semua 62 baris dialog klien utama (`dialog_i18n.dart` + `dialog.dart`) dan semua 20 skenario latihan + petunjuk kosakata (`practice.dart`), membuka terjemahan balon klien BCT A untuk semua 4 bahasa di `talk.dart`, memperbarui `talkNote` di `content/i18n/{id,en,th,vi}.js` agar jujur menyebut pengenalan suara & penilaian offline di HP, serta menambah tes otomatis anti-kebocoran bahasa Indonesia di `en`/`th`/`vi`.
-- Cabang & commit: cabang `antigravity/fix-write-tts-asr-i18n` (berbasis `origin/main` `4e4c66c`):
+- Cabang & commit: cabang `antigravity/fix-write-tts-asr-i18n` (berbasis `origin/main` `b728e4f`):
   - `526e031` — `[Antigravity] Fix Hanzi write sheet drag, use system TTS, upgrade offline ASR to multi-zh-hans, and localize Bicara BCT across 4 languages`
   - `2b7bf5a` — `[Antigravity] Guard _zhe(0) in TalkDialog._formatLine and fix openWriteSheet widget test`
 - File yang berubah:
@@ -231,7 +231,7 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
   - `build-apk.yml` tidak dijalankan dan tidak ada tag dibuat.
 - Uji perangkat: **belum diuji di perangkat** (perlu uji langsung di HP Josh setelah PR digabung ke `main` dan `v1.0-alpha-52` terbit: goresan turun di latihan tulis Hanzi, suara sistem otomatis tanpa popup startup, akurasi ASR `multi-zh-hans` di HSKK & Bicara BCT, serta tampilan bahasa Thai/Inggris/Vietnam di Bicara BCT).
 - Langkah berikutnya:
-  1. Menunggu konfirmasi `"Simpan"` dari Josh untuk menggabungkan PR `antigravity/fix-write-tts-asr-i18n` → `main` (yang akan otomatis memicu `flutter.yml` di `main` untuk menerbitkan `v1.0-alpha-52`). *(Selesai — PR #6 digabung di `d1cae2e`, `v1.0-alpha-52` terbit.)*
+  1. Menunggu konfirmasi `"Simpan"` dari Josh untuk menggabungkan PR `antigravity/fix-write-tts-asr-i18n` → `main` (yang akan otomatis memicu `flutter.yml` di `main` untuk menerbitkan `v1.0-alpha-52`). *(Selesai — PR #6 digabung di `5983d89`, `v1.0-alpha-52` terbit.)*
 
 ## AUTO-CHECKPOINT · 2 Desember 2026 · Offline ASR Speaking Suite (+60 Percakapan Harian HSK 1–6, Shadowing, Full BCT Speaking, Grammar Shadowing, 30 Bicara BCT) (Antigravity)
 - Sedang dikerjakan oleh: *(kosong — selesai & CI hijau, menunggu persetujuan `"Simpan"` dari Josh sebelum merge PR ke `main`)*
@@ -243,22 +243,22 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
   5. **Perluasan Percakapan Interaktif 4 Bahasa (`id`, `en`, `th`, `vi`)**:
      - **Bicara BCT**: diperluas dari 20 → **30 skenario** (`practice.dart`: 15 BCT A + 15 BCT B, masing-masing 2 varian detail acak, 4 bahasa).
      - **Percakapan Harian HSK 1–6 (`daily_talk.json` → `daily_talk.bin` 102 KB, `daily_talk.dart`, `ui/daily_talk.dart`, diakses dari `hskk.dart`)**: **60 skenario terkurasi** (tepat 10 topik per tingkat HSK 1–6 × 3 babak = 180 babak, 4 bahasa penuh, nol kebocoran bahasa Indonesia, nol bocor rahasia HSK), memakai alur rekam → putar ulang & pilih transkrip → kirim seperti Bicara BCT (dengan fallback otomatis ke live offline ASR) dan latihan bebas tanpa menyentuh FSRS.
-- Cabang & commit: cabang `antigravity/asr-speaking-suite` (berbasis `origin/main` `d1cae2e`):
-  - `206a2b9` — `[Antigravity] Add offline ASR Speaking Suite (BCT, Grammar, Shadowing, 60 HSK Daily Conversations, +10 Bicara BCT)`
-  - `4ec85d7` — `[Antigravity] Fix nullable Word.zp handling in shadowing and grammar PhraseMic`
-  - `dbe9cb5` — `[Antigravity] Reset dailyTalkActive on route change and fix HskkScreen viewport scroll in test`
-  - `968fde2` — `[Antigravity] Initialize DailyTalkScreen synchronously from cached bank`
+- Cabang & commit: cabang `antigravity/asr-speaking-suite` (berbasis `origin/main` `5983d89`):
+  - `6015aa9` — `[Antigravity] Add offline ASR Speaking Suite (BCT, Grammar, Shadowing, 60 HSK Daily Conversations, +10 Bicara BCT)`
+  - `7399e05` — `[Antigravity] Fix nullable Word.zp handling in shadowing and grammar PhraseMic`
+  - `d40d1b2` — `[Antigravity] Reset dailyTalkActive on route change and fix HskkScreen viewport scroll in test`
+  - `2f5013f` — `[Antigravity] Initialize DailyTalkScreen synchronously from cached bank`
 - File yang dibuat / diubah:
   - Baru: `content/speak/daily_talk.json`, `mobile/lib/app/daily_talk.dart`, `mobile/lib/app/speaking_i18n.dart`, `mobile/lib/ui/daily_talk.dart`, `mobile/lib/ui/shadowing.dart`, `mobile/test/speaking_suite_test.dart`
   - Diubah: `mobile/tool/make_assets.py`, `mobile/lib/app/{app,bct_engine}.dart`, `mobile/lib/app/talk/practice.dart`, `mobile/lib/ui/{word_ui,bct_words,bct_study,grammar,hskk,shell}.dart`, `mobile/test/talk_practice_test.dart`, `AUTO-CHECKPOINT.md`
   - File milik Claude (`store/listing.md`, `docs/privacy/`, `CHANGELOG.md`, `.github/workflows/build-apk.yml`) **tidak disentuh**.
 - Hasil verifikasi & CI:
-  - CI `flutter.yml` run `46828808181` (https://github.com/armstrang/XueCi/actions/runs/46828808181) pada `968fde2`: **HIJAU (success, 10m38s)** — `assets: success` (`daily_talk.bin 102 KB`, 0 secret leaks), `pub: success`, `analyze: success` (0 error, 0 warning baru), `test: success` (`+548 ~226: All tests passed!` termasuk `speaking_suite_test.dart`, `talk_practice_test.dart`, `contrast_test.dart`, `a11y_test.dart`, `secret_test.dart`, `screens_test.dart`), `apk: success`.
+  - CI `flutter.yml` run `46828808181` (https://github.com/armstrang/XueCi/actions/runs/46828808181) pada `2f5013f`: **HIJAU (success, 10m38s)** — `assets: success` (`daily_talk.bin 102 KB`, 0 secret leaks), `pub: success`, `analyze: success` (0 error, 0 warning baru), `test: success` (`+548 ~226: All tests passed!` termasuk `speaking_suite_test.dart`, `talk_practice_test.dart`, `contrast_test.dart`, `a11y_test.dart`, `secret_test.dart`, `screens_test.dart`), `apk: success`.
   - Ukuran APK rilis `arm64-v8a`: **114 MiB (`119.431.226 bytes` / 119,4 MB)** — hanya +0,2 MB dibanding `v1.0-alpha-52` (`119,2 MB`).
   - `build-apk.yml` tidak dijalankan dan tidak ada tag dibuat.
 - Uji perangkat: **belum diuji di HP fisik** (perlu uji langsung di HP Josh setelah PR digabung ke `main` dan `v1.0-alpha-53` terbit: `PhraseMic` di BCT & Grammar, kuis `BctQuizKind.speak`, `ShadowingScreen` HSK 1–6 & BCT A/B, 30 skenario Bicara BCT, serta 60 Percakapan Harian HSK 1–6 alur rekam → putar ulang → kirim).
 - Langkah berikutnya:
-  1. Menunggu konfirmasi `"Simpan"` dari Josh untuk menggabungkan PR `antigravity/asr-speaking-suite` → `main` (yang akan otomatis memicu `flutter.yml` di `main` untuk menerbitkan `v1.0-alpha-53`). *(Selesai — PR #7 digabung di `9aa8f3b`, `v1.0-alpha-53` terbit dan diuji Josh di HP.)*
+  1. Menunggu konfirmasi `"Simpan"` dari Josh untuk menggabungkan PR `antigravity/asr-speaking-suite` → `main` (yang akan otomatis memicu `flutter.yml` di `main` untuk menerbitkan `v1.0-alpha-53`). *(Selesai — PR #7 digabung di `e5b960d`, `v1.0-alpha-53` terbit dan diuji Josh di HP.)*
 
 ## AUTO-CHECKPOINT · 2 Desember 2026 · Speaking v2 (120 Percakapan HSK + AI Lokal + Tanpa Pinyin HSK 4–6 + Pisah BCT Shadowing), Statistik Lanjutan di Lautan Jiwa, & Widget Streak ala Duolingo (Antigravity)
 - Sedang dikerjakan oleh: *(kosong — selesai & CI hijau, menunggu persetujuan `"Simpan"` dari Josh sebelum merge PR ke `main`)*
@@ -279,19 +279,19 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
   5. **Widget Streak Android ala Duolingo (`XueciStreakWidget.kt`, `widget_streak_{compact,wide}.xml`, `widget_streak_info.xml`, `AndroidManifest.xml`, `MainActivity.kt`, `app.dart`)**:
      - Responsif **`2×2`** (kompak) hingga **`4×2`** (lebar dengan strip lingkaran 7 hari terakhir `S S R K J S M` + rekor terbaik + target hari ini).
      - Tema ekspresif otomatis berubah antara **Menyala / Lit** (gradien hangat api oranye-emas) dan **Pengingat / At Risk** (latar indigo tenang dengan bingkai amber), lengkap dengan deteksi pergantian hari tengah malam lokal (`litDay`) secara otomatis walau aplikasi belum dibuka.
-- Cabang & commit: cabang `antigravity/speaking-v2-stats-streak` (berbasis `origin/main` `9aa8f3b`):
-  - `0fca09e` — `[Antigravity] Speaking v2 (120 HSK Daily Talk + Local AI + no-pinyin HSK 4-6 + BCT Shadowing split), Soul Sea Advanced Stats, & Duolingo-style Streak Widget`
-  - `0f1f58f` — `[Antigravity] Fix WCAG contrast on Soul/Stats, remove fixed-height bigtext overflow in AdvStats, and update BCT A finder`
-  - `90f5f55` — `[Antigravity] Balance Speak BCT picker top padding on small phones`
-  - `dcf0fcb` — `[Antigravity] Center Speak BCT cards cleanly on small phones (top padding 84)`
+- Cabang & commit: cabang `antigravity/speaking-v2-stats-streak` (berbasis `origin/main` `e5b960d`):
+  - `01d72e9` — `[Antigravity] Speaking v2 (120 HSK Daily Talk + Local AI + no-pinyin HSK 4-6 + BCT Shadowing split), Soul Sea Advanced Stats, & Duolingo-style Streak Widget`
+  - `9de3f45` — `[Antigravity] Fix WCAG contrast on Soul/Stats, remove fixed-height bigtext overflow in AdvStats, and update BCT A finder`
+  - `e8c1c50` — `[Antigravity] Balance Speak BCT picker top padding on small phones`
+  - `737467c` — `[Antigravity] Center Speak BCT cards cleanly on small phones (top padding 84)`
 - File milik Claude (`store/listing.md`, `docs/privacy/`, `CHANGELOG.md`, `.github/workflows/build-apk.yml`) **tidak disentuh**.
 - Hasil verifikasi & CI:
-  - CI `flutter.yml` run `46896623899` (https://github.com/armstrang/XueCi/actions/runs/46896623899) pada `dcf0fcb`: **HIJAU (success, 9m4s)** — `assets: success` (`daily_talk.bin 300 KB`, 0 secret leaks), `pub: success`, `analyze: success` (0 error/warning baru), `test: success` (**`+550 ~226: All tests passed!`** termasuk `speaking_suite_test`, `contrast_test`, `bigtext_test`, `a11y_test`, `secret_test`, `screens_test`), `apk: success` (Kotlin + XML Streak Widget kompilasi bersih).
+  - CI `flutter.yml` run `46896623899` (https://github.com/armstrang/XueCi/actions/runs/46896623899) pada `737467c`: **HIJAU (success, 9m4s)** — `assets: success` (`daily_talk.bin 300 KB`, 0 secret leaks), `pub: success`, `analyze: success` (0 error/warning baru), `test: success` (**`+550 ~226: All tests passed!`** termasuk `speaking_suite_test`, `contrast_test`, `bigtext_test`, `a11y_test`, `secret_test`, `screens_test`), `apk: success` (Kotlin + XML Streak Widget kompilasi bersih).
   - Ukuran APK rilis `arm64-v8a`: **115 MiB (`119.709.177 bytes` / 119,7 MB)** (+0,27 MB dari `v1.0-alpha-53`).
   - `build-apk.yml` tidak dijalankan dan tidak ada tag dibuat.
 - Uji perangkat: **belum diuji di HP fisik** (menunggu persetujuan `"Simpan"` dari Josh untuk merge PR ke `main` agar `v1.0-alpha-54` terbit).
 - Langkah berikutnya:
-  1. Menunggu konfirmasi `"Simpan"` dari Josh untuk menggabungkan PR `antigravity/speaking-v2-stats-streak` → `main` (memicu `flutter.yml` di `main` untuk menerbitkan `v1.0-alpha-54`). *(Selesai — PR #8 digabung di `b74d062`, `v1.0-alpha-54` terbit dan diuji Josh di HP.)*
+  1. Menunggu konfirmasi `"Simpan"` dari Josh untuk menggabungkan PR `antigravity/speaking-v2-stats-streak` → `main` (memicu `flutter.yml` di `main` untuk menerbitkan `v1.0-alpha-54`). *(Selesai — PR #8 digabung di `01c7e67`, `v1.0-alpha-54` terbit dan diuji Josh di HP.)*
 
 ## AUTO-CHECKPOINT · 2 Desember 2026 · Pre-Flight v1.14 / Play Store Audit: Unified Soul Sea Stats, Interactive Charts, RAM/Storage Safety & 16 KB ELF Audit (Antigravity)
 - Sedang dikerjakan oleh: *(kosong — PR #9 digabung ke `main` atas persetujuan `"Simpan dan push"` dari Josh)*
@@ -308,10 +308,10 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
      - `MainActivity.onResume()` memperbarui `enableHighRefreshRate()` secara adaptif saat Battery Saver diubah.
      - `SherpaPack.ensureExtracted()` memeriksa sisa storage via `StatFs` (margin 110 MB) dan `NeuralAsr` tidak menonaktifkan ASR permanen saat gagal sementara karena storage penuh.
      - Audit otomatis **16 KB ELF page-size alignment** (`readelf -lW`) ditambahkan di `.github/workflows/flutter.yml`.
-- Cabang & PR: PR #9 (`antigravity/v114-preflight-polish`, berbasis `origin/main` `b74d062`, commit `a385d0b` + `42c6942`).
+- Cabang & PR: PR #9 (`antigravity/v114-preflight-polish`, berbasis `origin/main` `01c7e67`, commit `16f7fce` + `db3e401`).
 - File milik Claude (`store/listing.md`, `docs/privacy/`, `CHANGELOG.md`, `.github/workflows/build-apk.yml`) **tidak disentuh**.
 - Hasil verifikasi & CI:
-  - CI `flutter.yml` run `46991580901` (https://github.com/armstrang/XueCi/actions/runs/46991580901) pada `42c6942`: **HIJAU (success, 10m21s)** — `assets: success`, `pub: success`, `analyze: success`, `test: success` (**`+550 ~226: All tests passed!`** termasuk `a11y_test`, `contrast_test`, `bigtext_test`, `rotate_test`, `secret_test`, `screens_test`, `speaking_suite_test`), `apk: success` (`115 MiB` / `119.709.177 bytes`).
+  - CI `flutter.yml` run `46991580901` (https://github.com/armstrang/XueCi/actions/runs/46991580901) pada `db3e401`: **HIJAU (success, 10m21s)** — `assets: success`, `pub: success`, `analyze: success`, `test: success` (**`+550 ~226: All tests passed!`** termasuk `a11y_test`, `contrast_test`, `bigtext_test`, `rotate_test`, `secret_test`, `screens_test`, `speaking_suite_test`), `apk: success` (`115 MiB` / `119.709.177 bytes`).
   - **Audit 16 KB ELF Google Play (`arm64-v8a`)**: **ALL PASS (`>= 0x4000`)** — `libapp.so (0x10000)`, `libflutter.so (0x10000)`, `libonnxruntime.so (0x4000)`, `libsherpa-onnx-jni.so (0x4000)`.
 - Catatan Handoff v1.14 untuk Claude (sebelum menjalankan `build-apk.yml` untuk rilis resmi Play Store):
   1. `docs/privacy/index.html` (baris 96): perbarui klaim "model suara offline tertanam" → pelafalan memakai TTS sistem HP (sedangkan ASR offline tetap tertanam di perangkat), plus sebutkan Widget Streak baru.
@@ -386,7 +386,7 @@ Status: di-commit dan di-push ke `main` dengan `[skip ci]` setelah Josh bilang S
 
 ## AUTO-CHECKPOINT · 7 Desember 2026 · Sistem Backup Fleksibel (`.huhulingo`), Log Jawaban Penuh, Smart Merge, Undo 1x & Google Drive Sync Gratis (Antigravity)
 - Sedang dikerjakan oleh: *(kosong — PR #10 digabung ke `main` atas persetujuan Josh)*
-- Tujuan: menindaklanjuti wawancara `/grill-me` tentang sistem backup `XUECI1` yang kurang fleksibel (berbasis `origin/main` `e65a016` / Huhulingo v2.0):
+- Tujuan: menindaklanjuti wawancara `/grill-me` tentang sistem backup `XUECI1` yang kurang fleksibel (berbasis `origin/main` `45f8d1e` / Huhulingo v2.0):
   1. **Format File `.huhulingo` (`HUHU2`) dengan Riwayat Jawaban Penuh (`backup.dart`, `learn.dart`)**:
      - `makeBackupBytes` menyimpan progres lengkap + `logR`/`logA` penuh dalam format biner terkompresi DEFLATE berheader `HUHU2\n`, sehingga Heatmap 12 Minggu, Tren 14 Hari, Jam Fokus, Kecepatan Median, kalibrasi FSRS-6, dan Look Back utuh 100% saat pindah HP.
      - `readBackupBytes` secara universal menerima `.huhulingo` (`HUHU2`) maupun file `.txt` berisi kode `XUECI1:`/`XUECI0:` lama (kompatibel penuh dengan `backup_test.dart` lama).
@@ -401,14 +401,14 @@ Status: di-commit dan di-push ke `main` dengan `[skip ci]` setelah Josh bilang S
      - Josh sudah mendaftarkan proyek Google Cloud Console (`External`, scope non-sensitive `drive.appdata`, Client Android Play Store & Alpha SHA-1 `AA:FE:57:86:78:E9:07:01:DC:EA:FA:5B:4A:A0:38:BA:FE:2D:83:9C`).
   5. **Layar Cadangan Baru Tanpa Kotak Teks `XUECI1` (`backup_sheet.dart`, `speaking_i18n.dart`, `screens.dart`, `shell.dart`)**:
      - UI ringkas 4 bahasa (`id`, `en`, `th`, `vi`): Kartu Google Drive Sync, File `.huhulingo` (Simpan / Bagikan / Pulihkan), Pratinjau Restore (*Gabung Progres (Disarankan)* vs *Timpa Penuh*), dan kartu *Batalkan Restore Terakhir (Undo)*.
-- Cabang & PR: PR #10 (`antigravity/flexible-backup-drive-sync`, digabung ke `main` pada `8fb8db5`).
+- Cabang & PR: PR #10 (`antigravity/flexible-backup-drive-sync`, digabung ke `main` pada `ac81d84`).
 - File milik Claude (`store/listing.md`, `docs/privacy/`, `CHANGELOG.md`, `.github/workflows/build-apk.yml`) **tidak disentuh**.
 - Hasil verifikasi & CI:
-  - CI `flutter.yml` di `main` run `47882519651` (https://github.com/armstrang/XueCi/actions/runs/47882519651) pada `8fb8db5`: **HIJAU (completed: success)** — `assets: success`, `pub: success`, `analyze: success`, `test: success` (**`+804 ~229: All tests passed!`** termasuk unit & widget tes `backup_test.dart`, `contrast_test`, `bigtext_test`, `a11y_test`, `screens_test`, `secret_test`), `apk: success` (`120 MiB` / `125.275.468 bytes`, audit **16 KB ELF Google Play ALL PASS**).
+  - CI `flutter.yml` di `main` run `47882519651` (https://github.com/armstrang/XueCi/actions/runs/47882519651) pada `ac81d84`: **HIJAU (completed: success)** — `assets: success`, `pub: success`, `analyze: success`, `test: success` (**`+804 ~229: All tests passed!`** termasuk unit & widget tes `backup_test.dart`, `contrast_test`, `bigtext_test`, `a11y_test`, `screens_test`, `secret_test`), `apk: success` (`120 MiB` / `125.275.468 bytes`, audit **16 KB ELF Google Play ALL PASS**).
   - Pre-release terbit: **`v1.0-alpha-72`** (https://github.com/armstrang/XueCi/releases/tag/v1.0-alpha-72).
 - **Uji perangkat fisik (HP Android Josh):** **BERHASIL / PASS** pada `v1.0-alpha-72` (Google Drive Sync `drive.appdata` & File `.huhulingo` backup/restore/Smart Merge/Undo terverifikasi langsung di perangkat).
 - **Handover untuk semua AI (Claude & ChatGPT):**
-  - **Basis kode terkini (`main`):** `8fb8db5` (Huhulingo v2.0 + PR #10 Sistem Backup Fleksibel & Google Drive Sync + `docs/index.html`).
+  - **Basis kode terkini (`main`):** `ac81d84` (Huhulingo v2.0 + PR #10 Sistem Backup Fleksibel & Google Drive Sync + `docs/index.html`).
   - **Tugas khusus Claude (file milik Claude, sebelum rilis resmi Play Store berikutnya):**
     1. Perbarui `docs/privacy/index.html` (ID & EN, bagian *Cadangan* & *Koneksi internet*): jelaskan format File `.huhulingo` (termasuk riwayat jawaban penuh) dan opsi **Sinkronisasi Google Drive (`drive.appdata`, opsional/opt-in, folder aplikasi tersembunyi milik user sendiri, tanpa server Huhulingo)**.
     2. Perbarui `CHANGELOG.md` & `store/listing.md` (4 bahasa) untuk menyoroti **File `.huhulingo`** (Simpan/Bagikan/Pulihkan + Gabung Progres / Timpa Penuh + Undo 1x) dan **Sinkronisasi Google Drive gratis**.
@@ -419,12 +419,12 @@ Status: di-commit dan di-push ke `main` dengan `[skip ci]` setelah Josh bilang S
 
 
 ## AUTO-CHECKPOINT · 8 Desember 2026 · Dokumen untuk cadangan `.huhulingo` & Google Drive Sync (Claude)
-- Menjalankan "Tugas khusus Claude" dari checkpoint Antigravity 7 Des (PR #10/#11). Commit `7101bb9` (`[skip ci]`, tanpa build).
+- Menjalankan "Tugas khusus Claude" dari checkpoint Antigravity 7 Des (PR #10/#11). Commit `46e9266` (`[skip ci]`, tanpa build).
 - `docs/privacy/index.html` (ID + EN, berlaku 8 Des 2026): bagian baru *File cadangan (`.huhulingo`)* dan *Sinkronisasi Google Drive (opsional)*: scope `drive.appdata`, mati sampai dinyalakan, isi = file cadangan lengkap dengan riwayat jawaban, `huhulingo-sync` + satu salinan sebelumnya, kapan sinkron, langsung HP → Google (HTTPS) tanpa server Huhulingo, yang disimpan di HP (waktu sinkron terakhir; email ditampilkan), cara memutus dan menghapus data tersembunyi di Drive. Juga `pre-restore.huhulingo` (Undo), koneksi internet, izin (akun Google lewat layanan Google Play), hapus data. Sudah tayang di GitHub Pages.
 - `docs/terms/index.html`: cadangan = file `.huhulingo` atau Google Drive (opsional, akun Google pengguna sendiri).
 - `docs/index.html`: kalimat "tidak dikirim ke mana pun" diganti (file cadangan / Drive milik sendiri, tanpa server).
 - `CHANGELOG.md`: bagian `## v2.1` (file `.huhulingo`, Gabung/Timpa + Undo, Google Drive Sync). Belum dirilis.
-- `store/listing.md`: deskripsi & catatan rilis **v2.1** empat bahasa (semua di bawah batas Play), izin dan catatan Data safety. Pasang di Play bersamaan dengan rilis v2.1; selama v2.0 tayang, pakai teks v2.0 di commit `e65a016`.
+- `store/listing.md`: deskripsi & catatan rilis **v2.1** empat bahasa (semua di bawah batas Play), izin dan catatan Data safety. Pasang di Play bersamaan dengan rilis v2.1; selama v2.0 tayang, pakai teks v2.0 di commit `45f8d1e`.
 - `CLAUDE.md`: bagian Backup diperbarui (HUHU2, merge/replace, undo, Drive sync).
 - Belum: Data safety di Play Console (Josh), Brand Verification Google Cloud (Josh), rilis v2.1 (`[release final 2.1]`, hanya atas izin Josh). Kode Drive Sync ditulis Antigravity dan diuji Josh di HP (alpha-72); Claude hanya membaca kodenya untuk dokumen, tidak mengujinya.
 
@@ -437,3 +437,11 @@ Status: di-commit dan di-push ke `main` dengan `[skip ci]` setelah Josh bilang S
 - `ui/icons.dart`: `I.cloud`, `I.cloudOk`, `I.cloudUp`. `app/speaking_i18n.dart`: `bkGroup`, `bkDueAria`, `bkAgo()` (4 bahasa).
 - Tes: `test/bk_cloud_test.dart` (keadaan, label, waktu relatif 4 bahasa, ketuk awan membuka lembar Cadangan, tangkapan layar `test/goldens/bk-*`). `CLAUDE.md` + `CHANGELOG.md` `## v2.1` diperbarui.
 - Lokal: `flutter analyze` bersih, `flutter test --update-goldens` (cara CI) **+816 ~229 semua lulus** (termasuk contrast, a11y, bigtext). Belum diuji di HP Josh; tidak ada alpha (commit `[skip ci]`), jadi perubahan ini masuk alpha berikutnya atau rilis v2.1.
+
+## AUTO-CHECKPOINT · 8 Desember 2026 · README baru + riwayat commit atas nama Josh (Claude)
+- **Riwayat `main` ditulis ulang** atas permintaan Josh (grafik Contributors): semua 261 commit kini author dan committer `Sultan Jorgi <32195239+armstrang@users.noreply.github.com>`; commit yang dulu ditulis Claude diberi `Co-Authored-By: Claude` bila belum ada. Isi file sama persis (tree identik). Kode commit di checkpoint ini dan di `store/listing.md` sudah diganti ke kode baru.
+- Riwayat lama disimpan di branch `backup/before-author-rewrite` (`f3da2ed`); tag rilis (v2.0, alpha, …) masih menunjuk commit lama. Tanda tangan commit lama (Verified) hilang di riwayat baru.
+- **Untuk Antigravity / ChatGPT / sesi lain:** salinan lama harus disinkron ulang: `git fetch origin && git reset --hard origin/main` (simpan dulu pekerjaan sendiri). Jangan push riwayat lama kembali ke `main`.
+- Mulai sekarang commit ke `main` atas nama Josh dengan baris `Co-Authored-By` untuk AI-nya (aturan di `CLAUDE.md` › Rules).
+- `README.md` baru: ikon + tombol Google Play/APK + lencana + 4 screenshot HP (`store/listing/s26-id`), fitur ringkas, paragraf English, struktur repo dilipat, sumber data. Tanpa bagian pembuat (Josh). Kalimat "ditulis oleh Claude" tetap di Sumber data.
+- Commit `[skip ci]` (tanpa alpha).
