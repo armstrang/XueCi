@@ -112,7 +112,7 @@ object Reminder {
         val b = NotificationCompat.Builder(c, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_xueci)
             .setColor(0xFF2F8A4C.toInt())
-            .setContentTitle(p.getString("title", "XueCi Mandarin"))
+            .setContentTitle(p.getString("title", "Huhulingo"))
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setCategory(NotificationCompat.CATEGORY_REMINDER)

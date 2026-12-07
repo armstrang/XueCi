@@ -1,44 +1,59 @@
 <!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}svg{display:block}</style></head>
 <body><div id="r"></div><script>
-// The app icon (Josh, Nov 2026: very simple, only 词): 词 drawn as one round-ended line, a little raised (a soft
-// shadow below, a thin light along the top), on a soft vertical gradient. Red seal by default, night and gold when
-// the phone is dark. Drawn by hand, no font. art/make_icons.py renders it with ?v=&m=&px=.
-// The design's square is 0…1024; the adaptive layer (m=layer, m=mono) is 108 dp of which 72 dp show: -256…1280.
-const G = `
-<path d="M262 236 L318 300"/>
-<path d="M196 430 L300 430 L300 714 L374 650"/>
-<path d="M446 262 L792 262 L792 742 Q792 808 726 790 L690 780"/>
-<path d="M500 384 L690 384"/>
-<rect x="506" y="482" width="182" height="160" rx="14"/>`;
-const V = {
-  red: ['#c33a32', '#7d1a1d', '#fff4ea', '#f4d3c2'],
-  gold: ['#1b1d27', '#0b0c11', '#f6dea6', '#d9a94e'],
-};
+// The app icon (Josh, Dec 2026: Huhulingo, concept H3): Huhu the tiger cub, 王 on its forehead, inside a cream moon
+// with a thin gold ring, on seal red. Flat shapes with an ink line. art/make_icons.py renders it with ?m=&px=.
+// The drawing lives in 108 units (the adaptive icon's 108 dp); the part a launcher shows is 18…90 (72 dp), and
+// everything that matters stays inside the 66 dp circle all launchers keep.
 const q = new URLSearchParams(location.search);
-const [bgA, bgB, stA, stB] = V[q.get('v') || 'red'];
 const m = q.get('m') || 'square', px = +(q.get('px') || 1024);
 const layer = m === 'layer' || m === 'mono';
-const vb = layer ? '-256 -256 1536 1536' : '0 0 1024 1024';
-const glyph = `<g transform="translate(512 518) scale(.8) translate(-494 -522)" fill="none" stroke-linecap="round" stroke-linejoin="round">`;
+const vb = layer ? '0 0 108 108' : '18 18 72 72';
+const ink = '#1f1a1d';
+// the head outline with its cheek tufts (Huhu is drawn in its own 108 units, face centre 54,58)
+const head = 'M54 33C70 33 81 42 81 55C81 59 84 61 85 64C82 64 80 63 79 64C76 74 66 81 54 81C42 81 32 74 29 64C28 63 26 64 23 64C24 61 27 59 27 55C27 42 38 33 54 33Z';
+const wang = 'M49 38.5H59M50 43H58M49 47.5H59M54 38.5V47.5';
+const tiger = `
+  <circle cx="34.5" cy="37" r="9.5" fill="#f39a3d" stroke="${ink}" stroke-width="1.8"/>
+  <circle cx="73.5" cy="37" r="9.5" fill="#f39a3d" stroke="${ink}" stroke-width="1.8"/>
+  <circle cx="35" cy="38" r="5" fill="#fde6c4"/><circle cx="73" cy="38" r="5" fill="#fde6c4"/>
+  <path d="${head}" fill="#f39a3d" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>
+  <g fill="none" stroke="#2a1a14" stroke-linecap="round" stroke-width="2.4">
+    <path d="${wang}"/>
+    <path d="M28.5 51.5Q33 52 35 54.5M28 57.5Q32 58 34 60M30 63.5Q33 63.5 34.5 65.5"/>
+    <path d="M79.5 51.5Q75 52 73 54.5M80 57.5Q76 58 74 60M78 63.5Q75 63.5 73.5 65.5"/>
+    <path d="M41 36.5Q42 39.5 41 41.5M67 36.5Q66 39.5 67 41.5"/>
+  </g>
+  <ellipse cx="54" cy="69" rx="14" ry="9.5" fill="#fff8ee"/>
+  <circle cx="47.5" cy="68" r="7" fill="#fff8ee"/><circle cx="60.5" cy="68" r="7" fill="#fff8ee"/>
+  <ellipse cx="44.5" cy="56" rx="3.8" ry="4.3" fill="${ink}"/><ellipse cx="63.5" cy="56" rx="3.8" ry="4.3" fill="${ink}"/>
+  <circle cx="45.8" cy="54.4" r="1.4" fill="#fff"/><circle cx="64.8" cy="54.4" r="1.4" fill="#fff"/>
+  <circle cx="43.6" cy="57.8" r=".6" fill="#fff"/><circle cx="62.6" cy="57.8" r=".6" fill="#fff"/>
+  <path d="M50.6 63.4Q54 62 57.4 63.4Q56.6 66.4 54 66.8Q51.4 66.4 50.6 63.4Z" fill="#e57d84" stroke="${ink}" stroke-width="1"/>
+  <path d="M54 66.8V68.4M54 68.4Q52 71 49.4 69.6M54 68.4Q56 71 58.6 69.6" fill="none" stroke="${ink}" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="45" cy="70" r=".7" fill="#b98b6a"/><circle cx="42.6" cy="68.6" r=".7" fill="#b98b6a"/><circle cx="63" cy="70" r=".7" fill="#b98b6a"/><circle cx="65.4" cy="68.6" r=".7" fill="#b98b6a"/>
+  <ellipse cx="36.5" cy="65" rx="3.6" ry="2.4" fill="#ff8f8f" opacity=".45"/><ellipse cx="71.5" cy="65" rx="3.6" ry="2.4" fill="#ff8f8f" opacity=".45"/>`;
+// the composition at 0.8, the moon's centre on the icon's centre, so the ears stay inside the safe circle
+const group = c => `<g transform="translate(10.8 7.6) scale(.8)">${c}</g>`;
 let body;
 if (m === 'mono') {
-  // Android 13 themed icon: the shape alone, the launcher colours it
-  body = `${glyph}<g stroke="#fff" stroke-width="66">${G}</g></g>`;
+  // Android 13 themed icon: one shape the launcher colours: Huhu's head and ears, the eyes and 王 cut out
+  body = `<defs><mask id="e"><rect width="108" height="108" fill="#fff"/>${group(`<ellipse cx="44.5" cy="56" rx="4.2" ry="4.7" fill="#000"/><ellipse cx="63.5" cy="56" rx="4.2" ry="4.7" fill="#000"/>
+      <path d="${wang}" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round"/>`)}</mask></defs>
+    <g mask="url(#e)">${group(`<circle cx="34.5" cy="37" r="10.4" fill="#fff"/><circle cx="73.5" cy="37" r="10.4" fill="#fff"/><path d="${head}" fill="#fff" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>`)}</g>`;
 } else {
-  const r = m === 'round' ? 512 : m === 'rounded' ? 230 : 0;
-  const clip = r ? `<clipPath id="c"><rect width="1024" height="1024" rx="${r}"/></clipPath>` : '';
-  const bg = layer ? `<rect x="-256" y="-256" width="1536" height="1536" fill="url(#bg)"/><rect x="-256" y="-256" width="1536" height="1536" fill="url(#sh)"/>`
-                   : `<rect width="1024" height="1024" fill="url(#bg)"/><rect width="1024" height="1024" fill="url(#sh)"/>`;
+  const r = m === 'round' ? 36 : m === 'rounded' ? 16.2 : 0;
+  const clip = r ? `<clipPath id="c"><rect x="18" y="18" width="72" height="72" rx="${r}"/></clipPath>` : '';
   body = `<defs>
-    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1024"><stop offset="0" stop-color="${bgA}"/><stop offset="1" stop-color="${bgB}"/></linearGradient>
-    <linearGradient id="st" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="840"><stop offset="0" stop-color="${stA}"/><stop offset="1" stop-color="${stB}"/></linearGradient>
-    <radialGradient id="sh" gradientUnits="userSpaceOnUse" cx="307" cy="102" r="922"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <filter id="f" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".28"/></filter>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c63a2f"/><stop offset="1" stop-color="#a62822"/></linearGradient>
+    <radialGradient id="moon" cx=".45" cy=".38" r=".7"><stop offset="0" stop-color="#fbf1dd"/><stop offset="1" stop-color="#f2dcb3"/></radialGradient>
+    <radialGradient id="glow"><stop offset=".7" stop-color="#ffd9a0" stop-opacity=".22"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
     ${clip}</defs>
-  <g ${r ? 'clip-path="url(#c)"' : ''}>${bg}
-    ${glyph}<g filter="url(#f)" stroke="url(#st)" stroke-width="66">${G}</g>
-      <g stroke="#fff" stroke-opacity=".2" stroke-width="10" transform="translate(-3 -9)">${G}</g></g>
-    ${r ? `<rect x="3" y="3" width="1018" height="1018" rx="${r - 3}" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="6"/>` : ''}
+  <g ${r ? 'clip-path="url(#c)"' : ''}>
+    <rect width="108" height="108" fill="url(#bg)"/>
+    ${group(`<circle cx="54" cy="58" r="46" fill="url(#glow)"/>
+      <circle cx="54" cy="58" r="35" fill="url(#moon)"/>
+      <circle cx="54" cy="58" r="37.2" fill="none" stroke="#e7c27a" stroke-width="1.2" opacity=".95"/>
+      ${tiger}`)}
   </g>`;
 }
 document.getElementById('r').innerHTML = `<svg width="${px}" height="${px}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;

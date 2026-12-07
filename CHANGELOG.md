@@ -4,6 +4,7 @@ Regular changes to main produce alpha test builds. An explicitly authorized fina
 
 ## v1.16
 
+- XueCi Mandarin is now **Huhulingo**. Its mascot is Huhu, a tiger cub with 王 on its forehead, and the new icon shows Huhu in a cream moon on seal red. The opening now shows the name with a red 学词 seal, and your progress, backups and settings carry on unchanged.
 - HSK simulations now follow the new HSK 3.0 paper at every level, from a written question bank: the real parts, counts and minutes per section, questions grouped by page as printed, two voices in the dialogues, pictures drawn in the app's ink style, and pinyin over the Chinese at HSK 1–2.
 - New question types: hear a sentence and pick its picture, match dialogues and sentences to pictures, word banks, complete a passage with sentences, put sentences in order, build a sentence from pieces, and essays with words to use and a model to compare.
 - At the end, every question is reviewed with the script and its translation.

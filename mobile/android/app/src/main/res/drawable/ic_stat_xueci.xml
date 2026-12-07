@@ -1,20 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Notification icon (white silhouette): 词 as one round-ended line, the app icon's drawing (art/icon.html) -->
+<!-- Notification icon (white silhouette): Huhu's head with round ears and cheek tufts, the eyes and 王 cut out, the
+     app icon's shape (art/icon.html, Huhulingo; drawn in the icon's own 108 units and scaled into 24 dp). The file
+     keeps its old name because Reminder.kt refers to it. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
     <group
-        android:scaleX="0.0317"
-        android:scaleY="0.0317"
-        android:translateX="-3.67"
-        android:translateY="-4.54">
+        android:scaleX="0.355"
+        android:scaleY="0.355"
+        android:translateX="-7.17"
+        android:translateY="-7.26">
         <path
-            android:strokeColor="#FFFFFFFF"
-            android:strokeWidth="66"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round"
-            android:pathData="M262,236 L318,300 M196,430 L300,430 L300,714 L374,650 M446,262 L792,262 L792,742 Q792,808 726,790 L690,780 M500,384 L690,384 M520,482 L674,482 Q688,482 688,496 L688,628 Q688,642 674,642 L520,642 Q506,642 506,628 L506,496 Q506,482 520,482 Z" />
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M24.1,37a10.4,10.4 0 1 0 20.8,0a10.4,10.4 0 1 0 -20.8,0z M63.1,37a10.4,10.4 0 1 0 20.8,0a10.4,10.4 0 1 0 -20.8,0z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M54,33C70,33 81,42 81,55C81,59 84,61 85,64C82,64 80,63 79,64C76,74 66,81 54,81C42,81 32,74 29,64C28,63 26,64 23,64C24,61 27,59 27,55C27,42 38,33 54,33Z M40.3,56a4.2,4.7 0 1 0 8.4,0a4.2,4.7 0 1 0 -8.4,0z M59.3,56a4.2,4.7 0 1 0 8.4,0a4.2,4.7 0 1 0 -8.4,0z M47.5,36L60.5,36L60.5,39L55.5,39L55.5,41L59.5,41L59.5,44L55.5,44L55.5,46L60.5,46L60.5,49L47.5,49L47.5,46L52.5,46L52.5,44L48.5,44L48.5,41L52.5,41L52.5,39L47.5,39Z" />
     </group>
 </vector>

@@ -1,6 +1,8 @@
-# XueCi Mandarin — project notes for Claude
+# Huhulingo (formerly XueCi Mandarin) — project notes for Claude
 
-HSK 1–9 vocabulary app for Android (HSK 7–9 hidden until the gate opens, see *Realms*): word list, flashcards, quiz,
+**Huhulingo** (Josh, Dec 2026: renamed from XueCi Mandarin, briefly Tutulingo; mascot Huhu the tiger cub with 王 on its
+forehead; 学词 stays the Chinese name, as the opening's seal and in About). The repo stays `armstrang/XueCi`, the package `com.armstrang.xueci`, the GitHub Pages URLs,
+the backup prefix `XUECI1:` and Dart names like `XueCiApp`: only what users see changed. HSK 1–9 vocabulary app for Android (HSK 7–9 hidden until the gate opens, see *Realms*): word list, flashcards, quiz,
 per-word mastery, a goal-driven daily plan. By **Armstrang** (GitHub `armstrang`, goes by Josh). Formerly "Merdeka
 Mandarin". Josh writes in Indonesian: **reply in Indonesian**. Goal: a proper **Google Play** release; plan and open
 decisions in `docs/play-store.md`.
@@ -25,7 +27,7 @@ WebView version was removed from this repo (archived in `armstrang/Merdeka-Manda
 | `mobile/tool/` | `make_assets.py` (needs `npm install --prefix mobile/tool acorn@8.15.0`): `assets/data` (core + per-language words, sealed `s0.bin`/`s-<lang>.bin`) and `assets/i18n`, plus `assets/data/speak.json` from `make_speak.py` (pinyin read from the word list: a fewest-words split, names, 一/不, erhua, apostrophes; keywords per band; it lists problems); refuses public text with a secret word. `make_fonts.py` (font subsets; re-run after new characters; sources in `fonts-src/`, not committed). `cloud_sdk.sh` (Flutter SDK for Claude's cloud sessions) |
 | `mobile/android/` | Kotlin: `MainActivity.kt` (method channel `xueci/native`), `Reminder.kt` (+ `ReminderReceiver`), `XueciWidget.kt`; `assets/legacy.html` (progress move) |
 | `mobile/test/` | `engine_trace_test` (replays `fixtures/engine/*.json` call by call; a deliberate engine change = update the fixture with care), `i18n_test`, `store_test`, `backup_test`, `secret_test`, `contrast_test`, `screens_test` (screenshots → `test/goldens/`, not committed: look at them), `perf_probe_test` (`PERF=1`) |
-| `art/` | the icon (Josh, Nov 2026: only 词, a round-ended line, red seal; night + gold in `mipmap-night-*`): `art/icon.html` (drawn by hand, no font), `python3 art/make_icons.py` (Playwright) writes every icon into `mobile/android`, the Play icon and the badge |
+| `art/` | the icon (Josh, Dec 2026, concept H3: Huhu the tiger cub, 王 on its forehead, in a cream moon with a thin gold ring on seal red `#C63A2F`→`#A62822`; no night variant): `art/icon.html` (drawn by hand in 108 units, composition at 0.8 with the moon centred so it stays in the 66 dp circle), `python3 art/make_icons.py` (Playwright) writes the adaptive, legacy and themed icons (head and ears, eyes and 王 cut out) into `mobile/android`, the Play icon, the badge and `art/icon-preview.png` (look at it); the notification icon `drawable/ic_stat_xueci.xml` is Huhu's head with the eyes and 王 cut out |
 | `store/listing.md`, `docs/privacy/` | Play listing text; privacy policy (GitHub Pages) |
 | `store/device/` (not committed) | device screenshots: Galaxy S26 1080×2160, Galaxy Tab 1600×2560, OPPO Pad Mini 1680×2520 (+ landscape), ID/EN: `STORE=1 flutter test --no-pub --update-goldens test/store_device_test.dart`, then `python3 art/make_device_bars.py` (status bar) |
 
@@ -109,8 +111,9 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
       + pinyin + meaning, B: hanzi), good-step chips that light in turn (`TalkDialog.practiceSteps` for practice tasks,
       the client's flags for the full talks), a 好 seal on a good result. Ujian BCT: `_BctHero` in `exam.dart`.
   - `sheet.dart`: spring sheets (drag down, rubber up, `SheetOpen`, `SheetStagger`). `focus.dart`: `FoldTitle` (the
-    large title folds away as its page scrolls) + `FloatTitle`. `splash.dart`: the ink opening (学词 strokes, the dot,
-    ink drops flying into the orb, the page opening from it; short after the first start of the day, `note['spd']`).
+    large title folds away as its page scrolls) + `FloatTitle`. `splash.dart`: the opening (Josh, Dec 2026: "Huhulingo" big,
+    XUECI small under it, a red square seal with 学 over 词 that drops and lands with red drops; the seal's ink flies
+    into the orb, the page opens from it; short after the first start of the day = the seal alone, `note['spd']`).
   - Fonts (`tool/make_v14_fonts.py`): the interface is **Hanken Grotesk** 300–800 (`F.ui = 'Hanken'`, replaced Plus
     Jakarta Sans; no ǖǘǚǜ → Noto Sans SC, the prime ′ → Newsreader), `F.brush` (Ma Shan Zheng subset, realm/rank names
     and seals only: the script lists its characters) and `F.news` (Newsreader 500, greetings).
