@@ -1,0 +1,211 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap">
+<style>html,body{margin:0;background:transparent}svg{display:block}body.sheet{background:#efe9df;font-family:sans-serif}
+.grid{display:grid;grid-template-columns:repeat(6,200px);gap:18px;padding:24px}.c{text-align:center;font:13px sans-serif;color:#333}</style></head>
+<body><div id="r"></div><script>
+// The reward pictures (Josh, Dec 2026: simple static badges like Duolingo's achievements; one mascot in a different
+// costume per badge, like LingoDeer; every picture its own, in the app's ink-and-paper look).
+// art/make_badges.js renders each with ?id=<id>&px=<px> into mobile/assets/badges/<id>.png, and ?sheet=1 is the
+// sheet to look at. Drawn in 120 units: medals are round (Huhu in a costume), titles are hanging scrolls (words, no
+// Huhu), the streak treasures are gold octagons (Huhu with the treasure).
+const INK = '#1f1a1d', OR = '#f39a3d', CREAM = '#fff8ee', EAR = '#fde6c4', GOLD = '#e7c27a';
+// ---------------------------------------------------------------- Huhu: the icon's head + a small body
+const headPath = 'M54 33C70 33 81 42 81 55C81 59 84 61 85 64C82 64 80 63 79 64C76 74 66 81 54 81C42 81 32 74 29 64C28 63 26 64 23 64C24 61 27 59 27 55C27 42 38 33 54 33Z';
+function head(o = {}) {
+  const eyes = o.closed
+    ? `<path d="M41 56.5Q44.5 53 48 56.5M60 56.5Q63.5 53 67 56.5" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`
+    : `<ellipse cx="44.5" cy="56" rx="3.8" ry="4.3" fill="${INK}"/><ellipse cx="63.5" cy="56" rx="3.8" ry="4.3" fill="${INK}"/>
+       <circle cx="45.8" cy="54.4" r="1.4" fill="#fff"/><circle cx="64.8" cy="54.4" r="1.4" fill="#fff"/>`;
+  const mouth = o.open
+    ? `<path d="M50.5 68.2Q54 74 57.5 68.2Z" fill="#c85a64" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/>`
+    : `<path d="M54 66.8V68.4M54 68.4Q52 71 49.4 69.6M54 68.4Q56 71 58.6 69.6" fill="none" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/>`;
+  return `
+  <circle cx="34.5" cy="37" r="9.5" fill="${OR}" stroke="${INK}" stroke-width="1.8"/>
+  <circle cx="73.5" cy="37" r="9.5" fill="${OR}" stroke="${INK}" stroke-width="1.8"/>
+  <circle cx="35" cy="38" r="5" fill="${EAR}"/><circle cx="73" cy="38" r="5" fill="${EAR}"/>
+  <path d="${headPath}" fill="${OR}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>
+  <g fill="none" stroke="#2a1a14" stroke-linecap="round" stroke-width="2.4">
+    ${o.noWang ? '' : '<path d="M49 38.5H59M50 43H58M49 47.5H59M54 38.5V47.5"/>'}
+    <path d="M28.5 51.5Q33 52 35 54.5M28 57.5Q32 58 34 60M30 63.5Q33 63.5 34.5 65.5"/>
+    <path d="M79.5 51.5Q75 52 73 54.5M80 57.5Q76 58 74 60M78 63.5Q75 63.5 73.5 65.5"/>
+  </g>
+  <ellipse cx="54" cy="69" rx="14" ry="9.5" fill="${CREAM}"/>
+  <circle cx="47.5" cy="68" r="7" fill="${CREAM}"/><circle cx="60.5" cy="68" r="7" fill="${CREAM}"/>
+  ${eyes}
+  <path d="M50.6 63.4Q54 62 57.4 63.4Q56.6 66.4 54 66.8Q51.4 66.4 50.6 63.4Z" fill="#e57d84" stroke="${INK}" stroke-width="1"/>
+  ${mouth}
+  <ellipse cx="36.5" cy="65" rx="3.6" ry="2.4" fill="#ff8f8f" opacity=".45"/><ellipse cx="71.5" cy="65" rx="3.6" ry="2.4" fill="#ff8f8f" opacity=".45"/>`;
+}
+// Huhu at (cx, cy = head centre), head scale s; body below; robe colour; paws at given points (badge units)
+function huhu({cx = 60, cy = 50, s = .5, robe = null, paws = [[46, 80], [74, 80]], face = {}, hat = '', under = '', over = ''}) {
+  const hx = cx - 54 * s, hy = cy - 58 * s;
+  const by = cy + 23 * s * 1.25;
+  const body = `<path d="M${cx - 17} ${by + 22}C${cx - 18} ${by + 6} ${cx - 12} ${by - 2} ${cx} ${by - 2}C${cx + 12} ${by - 2} ${cx + 18} ${by + 6} ${cx + 17} ${by + 22}Z" fill="${robe || OR}" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>
+    ${robe ? `<path d="M${cx - 6} ${by - 1}L${cx} ${by + 9}L${cx + 6} ${by - 1}" fill="none" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>` : `<ellipse cx="${cx}" cy="${by + 12}" rx="9" ry="8" fill="${CREAM}"/>`}`;
+  const paw = ([x, y]) => `<g><circle cx="${x}" cy="${y}" r="5.2" fill="${OR}" stroke="${INK}" stroke-width="1.3"/><path d="M${x - 2} ${y + 3.4}V${y + 1.4}M${x + 2} ${y + 3.4}V${y + 1.4}" stroke="${INK}" stroke-width=".9" stroke-linecap="round"/></g>`;
+  return `${under}<g>${body}</g><g transform="translate(${hx} ${hy}) scale(${s})">${head(face)}${hat}</g>${over}${paws.map(paw).join('')}`;
+}
+// ---------------------------------------------------------------- frames
+const clipC = id => `<clipPath id="cc${id}"><circle cx="60" cy="58" r="50"/></clipPath>`;
+function medal(id, bg, bg2, inner, zh) {
+  return `<defs>${clipC(id)}<radialGradient id="g${id}" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="${bg2}"/><stop offset="1" stop-color="${bg}"/></radialGradient></defs>
+  <circle cx="60" cy="58" r="55" fill="${GOLD}" stroke="${INK}" stroke-width="1.6"/>
+  <circle cx="60" cy="58" r="50" fill="url(#g${id})" stroke="${INK}" stroke-width="1.2"/>
+  <g clip-path="url(#cc${id})">${inner}</g>
+  ${banner(zh, bg)}`;
+}
+function banner(zh, col) {
+  const w = 22 + zh.length * 13;
+  return `<g><path d="M${60 - w / 2 - 9} 99l6 -6 -6 -6h9v12z" fill="${shade(col)}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M${60 + w / 2 + 9} 99l-6 -6 6 -6h-9v12z" fill="${shade(col)}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="${60 - w / 2}" y="88" width="${w}" height="17" rx="2" fill="#c8372d" stroke="${INK}" stroke-width="1.3"/>
+  <text x="60" y="101.5" text-anchor="middle" font-family="Ma Shan Zheng" font-size="14" fill="#fbeee6">${zh}</text></g>`;
+}
+function shade(c) { return '#8f2a23'; }
+// ---------------------------------------------------------------- scenery bits
+const hills = (c1, c2) => `<path d="M0 86Q22 70 40 80T80 74T120 82V120H0Z" fill="${c1}"/><path d="M0 96Q30 84 60 92T120 90V120H0Z" fill="${c2}"/>`;
+const sun = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const cloud = (x, y, s, c = '#fff') => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}" opacity=".9"><circle cx="0" cy="0" r="6"/><circle cx="7" cy="-3" r="7"/><circle cx="15" cy="0" r="5.5"/><rect x="0" y="-1" width="15" height="6.5" rx="3"/></g>`;
+const sparks = (pts, c = '#fff3c4') => pts.map(([x, y, r]) => `<path d="M${x} ${y - r}L${x + r * .3} ${y - r * .3}L${x + r} ${y}L${x + r * .3} ${y + r * .3}L${x} ${y + r}L${x - r * .3} ${y + r * .3}L${x - r} ${y}L${x - r * .3} ${y - r * .3}Z" fill="${c}"/>`).join('');
+
+// ---------------------------------------------------------------- the rewards
+const B = {};
+// 启程 setting out: a straw hat, a bundle on a stick over the shoulder, a path into the hills
+B.start = () => medal('start', '#3f6f9e', '#86b3d8', `${sun(88, 30, 9, '#ffd58a')}${hills('#6e9a6a', '#4f7d55')}
+  <path d="M60 120Q64 104 74 96T92 84" fill="none" stroke="#e8d2a6" stroke-width="5" stroke-linecap="round"/>
+  ${huhu({cx: 56, cy: 50, s: .5, robe: '#7b8fb0', paws: [[42, 82], [70, 74]],
+    hat: `<path d="M14 40L54 18L94 40Z" fill="#d9b26a" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><path d="M30 31H78" stroke="${INK}" stroke-width="1.6"/>`,
+    under: `<path d="M68 76L92 44" stroke="#8a5a2b" stroke-width="2.6" stroke-linecap="round"/><path d="M85 40Q97 34 100 46Q98 56 88 53Q80 50 85 40Z" fill="#c8372d" stroke="${INK}" stroke-width="1.3"/><path d="M90 40L94 37L95 43" fill="none" stroke="${INK}" stroke-width="1"/>`})}`, '启程');
+// 磨墨 grinding ink: a scholar's cap, the ink stick on an inkstone
+B.w100 = () => medal('w100', '#2f6e57', '#6fb092', `<rect x="0" y="86" width="120" height="40" fill="#5c8f77"/>
+  ${huhu({cx: 60, cy: 46, s: .5, robe: '#2f4a6b', paws: [[52, 78], [66, 74]],
+    hat: `<path d="M30 34Q54 12 78 34L74 40H34Z" fill="#26313d" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M54 18V10" stroke="#26313d" stroke-width="3" stroke-linecap="round"/>`,
+    over: `<ellipse cx="60" cy="86" rx="20" ry="6.5" fill="#3a3a44" stroke="${INK}" stroke-width="1.3"/><ellipse cx="60" cy="85" rx="13" ry="3.6" fill="#141218"/><rect x="58" y="64" width="7" height="22" rx="1.5" fill="#1f1d24" stroke="${INK}" stroke-width="1" transform="rotate(14 61 75)"/><path d="M60.5 69l2.5 7" stroke="${GOLD}" stroke-width="1" transform="rotate(14 61 75)"/>`})}`, '磨墨');
+// 温故 reviewing the old: reading an open scroll by a little oil lamp
+B.w500 = () => medal('w500', '#284f69', '#5f8fb0', `${sun(30, 28, 7, '#fff1c9')}<rect x="0" y="90" width="120" height="30" fill="#3d5d74"/>
+  ${huhu({cx: 58, cy: 46, s: .5, robe: '#8a5d3b', paws: [[38, 80], [78, 80]], face: {closed: true},
+    over: `<path d="M34 76H82V88H34Z" fill="#f6ecd4" stroke="${INK}" stroke-width="1.3"/><rect x="30" y="73" width="5" height="18" rx="2" fill="#8a5a2b" stroke="${INK}" stroke-width="1"/><rect x="81" y="73" width="5" height="18" rx="2" fill="#8a5a2b" stroke="${INK}" stroke-width="1"/><path d="M42 80h8M42 84h12M58 80h12M58 84h8" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"/>`})}
+  <path d="M92 86h12l-2 6h-8z" fill="#7a5230" stroke="${INK}" stroke-width="1.1"/><path d="M98 85Q94 78 98 72Q102 78 98 85Z" fill="#ffcf5c" stroke="#d9822b" stroke-width=".8"/><circle cx="98" cy="78" r="9" fill="#ffd98a" opacity=".25"/>`, '温故');
+// 九层台 the nine-storey terrace: Huhu in a builder's headband stacks the last block on a tower
+B.w1000 = () => medal('w1000', '#4b6d3c', '#8fb47a', `${cloud(14, 26, .9)}<rect x="0" y="92" width="120" height="30" fill="#6b8b55"/>
+  ${[0,1,2,3,4,5,6,7,8].map(i => `<rect x="${78 + i * .6}" y="${90 - i * 7}" width="${22 - i * 1.2}" height="7" fill="${i % 2 ? '#d7b98a' : '#c49a60'}" stroke="${INK}" stroke-width="1"/>`).join('')}
+  ${huhu({cx: 46, cy: 50, s: .48, robe: '#a04a2c', paws: [[32, 82], [62, 66]],
+    hat: `<path d="M26 40Q54 30 82 40" fill="none" stroke="#c8372d" stroke-width="5" stroke-linecap="round"/><path d="M80 40l8 6M80 40l9 -2" stroke="#c8372d" stroke-width="3" stroke-linecap="round"/>`,
+    over: `<rect x="59" y="56" width="12" height="7" fill="#e3c79a" stroke="${INK}" stroke-width="1" transform="rotate(-8 65 60)"/>`})}`, '九层台');
+// 博学 widely learned: round glasses, a robe, an armful of thread-bound books
+B.w2000 = () => medal('w2000', '#3d3f74', '#7f84c2', `${sparks([[24, 30, 3], [96, 24, 2.5], [102, 44, 2]])}<rect x="0" y="94" width="120" height="30" fill="#4f5290"/>
+  ${huhu({cx: 60, cy: 46, s: .5, robe: '#3b6d6a', paws: [[44, 84], [76, 84]],
+    hat: `<g fill="none" stroke="${INK}" stroke-width="1.8"><circle cx="44.5" cy="56" r="7.5"/><circle cx="63.5" cy="56" r="7.5"/><path d="M52 56h4"/></g>`,
+    over: `${['#c8372d','#2f6e57','#d9a441','#2b3473'].map((c, i) => `<rect x="${40 + (i % 2) * 2}" y="${90 - i * 5.5}" width="40" height="5.5" rx="1" fill="${c}" stroke="${INK}" stroke-width="1"/><path d="M${44 + (i % 2) * 2} ${90 - i * 5.5}v5.5" stroke="#f6ecd4" stroke-width="1"/>`).join('')}`})}`, '博学');
+// 寒梅 winter plum: a red scarf, a sprig of plum in blossom, a little snow
+B.sim1 = () => medal('sim1', '#5a6480', '#a9b6d4', `${[[20,24],[36,16],[92,22],[104,40],[16,48],[100,62]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join('')}<path d="M0 92Q40 84 120 92V120H0Z" fill="#eef2f8"/>
+  ${huhu({cx: 58, cy: 48, s: .5, robe: '#4a5d8a', paws: [[44, 82], [74, 74]],
+    under: `<path d="M74 76Q82 56 96 40M86 56Q94 54 100 58" stroke="#5a3a2a" stroke-width="2.4" fill="none" stroke-linecap="round"/>${[[96,40],[88,50],[100,58],[82,62]].map(([x,y]) => `<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a => `<circle cx="${Math.cos(a*Math.PI/180)*2.6}" cy="${Math.sin(a*Math.PI/180)*2.6}" r="2.2" fill="#f2a0b0"/>`).join('')}<circle r="1.2" fill="#d9a441"/></g>`).join('')}`,
+    over: `<path d="M44 68Q58 74 72 68L74 74Q58 80 42 74Z" fill="#c8372d" stroke="${INK}" stroke-width="1.2"/><path d="M48 74l-3 10 6 -1z" fill="#c8372d" stroke="${INK}" stroke-width="1.1"/>`})}`, '寒梅');
+// 罗盘 the compass: an explorer's cap, a wooden luopan held up
+B.sim10 = () => medal('sim10', '#24496b', '#5b87b0', `${hills('#3a6a8a', '#2c5675')}
+  ${huhu({cx: 60, cy: 44, s: .48, robe: '#6b4a2b', paws: [[46, 82], [74, 82]],
+    hat: `<path d="M24 38Q54 8 84 38Z" fill="#c49a60" stroke="${INK}" stroke-width="2.2"/><path d="M18 38H90" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`,
+    over: `<rect x="44" y="72" width="32" height="20" rx="3" fill="#8a5a2b" stroke="${INK}" stroke-width="1.3"/><circle cx="60" cy="82" r="8.5" fill="#e8d2a6" stroke="${INK}" stroke-width="1.1"/><circle cx="60" cy="82" r="5" fill="none" stroke="${INK}" stroke-width=".7"/><path d="M60 76L62 82L60 88L58 82Z" fill="#c8372d"/><path d="M60 82L62 82L60 88L58 82Z" fill="#2b3473"/>`})}`, '罗盘');
+// 琢玉 carving jade: an apron, a jade disc and a little chisel
+B.sim90 = () => medal('sim90', '#2a6656', '#79b8a0', `${sparks([[88, 34, 4], [100, 50, 2.5], [22, 40, 3]])}
+  ${huhu({cx: 58, cy: 44, s: .5, robe: '#c9b48a', paws: [[46, 76], [76, 66]],
+    over: `<circle cx="60" cy="76" r="11" fill="#8fd1b4" stroke="${INK}" stroke-width="1.4"/><circle cx="60" cy="76" r="3.6" fill="#5a9b80" stroke="${INK}" stroke-width="1"/><path d="M52 72q8 -6 16 0" stroke="#e3f6ec" stroke-width="1.4" fill="none"/><path d="M74 68L82 56" stroke="#6b6b73" stroke-width="2.6" stroke-linecap="round"/><path d="M82 56l3 -5" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/>`})}`, '琢玉');
+// 登高 climbing high: on a peak above the clouds, a walking staff and a pennant
+B.simTop = () => medal('simTop', '#4a3a6e', '#a08ac8', `${sun(28, 26, 8, '#ffd58a')}<path d="M22 120L60 70L98 120Z" fill="#6e6a86" stroke="${INK}" stroke-width="1.2"/><path d="M52 80L60 70L68 80L62 78L58 82Z" fill="#fff"/>${cloud(4, 92, 1.3)}${cloud(84, 96, 1.2)}
+  ${huhu({cx: 58, cy: 40, s: .44, robe: '#2f6e57', paws: [[47, 70], [70, 62]],
+    under: `<path d="M71 74L78 34" stroke="#8a5a2b" stroke-width="2.4" stroke-linecap="round"/><path d="M78 34L94 39L78 45Z" fill="#c8372d" stroke="${INK}" stroke-width="1.1"/>`})}`, '登高');
+// 一鸣 one clear call: ringing a bronze bell with a mallet; the sound rings out
+B.bt1 = () => medal('bt1', '#4f2f63', '#9a74b8', `<path d="M22 22H98" stroke="#6b3e22" stroke-width="5" stroke-linecap="round"/><path d="M86 22V38" stroke="${INK}" stroke-width="1.2"/>
+  <path d="M77 38H95L99 64Q86 70 73 64Z" fill="#b88a3e" stroke="${INK}" stroke-width="1.3"/>${[0,1,2].map(r => `<circle cx="${80 + r * 6}" cy="47" r="1.6" fill="#7a5a26"/><circle cx="${80 + r * 6}" cy="53" r="1.6" fill="#7a5a26"/>`).join('')}
+  <path d="M104 44q6 8 0 16M108 40q9 12 0 24" fill="none" stroke="#fff3c4" stroke-width="1.6" stroke-linecap="round"/>
+  ${huhu({cx: 48, cy: 52, s: .48, robe: '#6a3b2b', face: {open: true}, paws: [[36, 84], [66, 70]],
+    over: `<path d="M66 70L78 58" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/><ellipse cx="79" cy="57" rx="3.4" ry="2.6" fill="#c8372d" stroke="${INK}" stroke-width="1" transform="rotate(-45 79 57)"/>`})}`, '一鸣');
+// 结网 weaving the net: a fisher's hat, a net with a fish in it, water
+B.hk80 = () => medal('hk80', '#235e78', '#5ea6c4', `<path d="M0 90Q15 86 30 90T60 90T90 90T120 90V120H0Z" fill="#2f7c9c"/><path d="M8 100q8 -3 16 0M70 104q8 -3 16 0" stroke="#a9dcef" stroke-width="1.2" fill="none"/>
+  ${huhu({cx: 52, cy: 48, s: .5, robe: '#5a6b3b', paws: [[40, 80], [72, 76]],
+    hat: `<path d="M10 42L54 14L98 42Z" fill="#d9b26a" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>`,
+    over: `<path d="M70 74Q96 66 104 84Q92 98 74 92Z" fill="none" stroke="#e8d2a6" stroke-width="1.4"/><path d="M76 76l22 14M84 72l14 20M74 84l28 -4M80 92l20 -14" stroke="#e8d2a6" stroke-width=".9"/><path d="M84 82q6 -5 12 0q-6 5 -12 0l-3 -3v6z" fill="#f39a3d" stroke="${INK}" stroke-width=".9"/>`})}`, '结网');
+// 纸鹤 paper crane: talking, a folded crane on the paw, the words drifting up
+B.spk50 = () => medal('spk50', '#9c3b2c', '#e0846a', `${[0,1,2].map(i => `<path d="M${82 + i * 7} ${36 - i * 4}q4 3 0 7" fill="none" stroke="#fff3c4" stroke-width="1.6" stroke-linecap="round"/>`).join('')}
+  ${huhu({cx: 54, cy: 48, s: .5, robe: '#3b4f7a', face: {open: true}, paws: [[40, 82], [76, 70]],
+    over: `<g transform="translate(78 62)"><path d="M-14 4L0 -2L14 4L0 8Z" fill="#fff8ee" stroke="${INK}" stroke-width="1"/><path d="M0 -2L-6 -14L-2 3Z" fill="#f6e1c8" stroke="${INK}" stroke-width="1"/><path d="M0 -2L8 -12L3 3Z" fill="#fff8ee" stroke="${INK}" stroke-width="1"/><path d="M14 4L20 -3L17 6Z" fill="#fff8ee" stroke="${INK}" stroke-width="1"/></g>`})}`, '纸鹤');
+// 折扇 folding fan: a scholar's robe, the fan open with a line of brush strokes
+B.gram20 = () => medal('gram20', '#8a5a1f', '#d4a456', `${cloud(16, 28, .8)}
+  ${huhu({cx: 46, cy: 50, s: .48, robe: '#7a2f2f', paws: [[34, 84], [66, 78]],
+    over: `<g transform="translate(68 80)">${[-60,-40,-20,0,20,40,60].map(a => `<path d="M0 0L${Math.sin(a*Math.PI/180)*30} ${-Math.cos(a*Math.PI/180)*30}" stroke="#8a5a2b" stroke-width="1"/>`).join('')}<path d="M-26 -15A30 30 0 0 1 26 -15L8.7 -5A10 10 0 0 0 -8.7 -5Z" transform="rotate(0)" fill="#f6ecd4" stroke="${INK}" stroke-width="1.2"/><path d="M-26 -15A30 30 0 0 1 26 -15" fill="none" stroke="${INK}" stroke-width="1.2"/><text x="0" y="-15" text-anchor="middle" font-family="Ma Shan Zheng" font-size="9" fill="${INK}">学习</text><circle r="1.6" fill="${GOLD}"/></g>`})}`, '折扇');
+// 古琴 the guqin: eyes closed, listening, the qin on the lap, sound in the air
+B.ear20 = () => medal('ear20', '#2a5f6a', '#6aaab4', `${[0,1].map(i => `<path d="M${18 + i * 6} ${40 - i * 6}q-5 6 0 12M${102 - i * 6} ${40 - i * 6}q5 6 0 12" fill="none" stroke="#fff3c4" stroke-width="1.6" stroke-linecap="round"/>`).join('')}
+  ${huhu({cx: 60, cy: 44, s: .5, robe: '#4a3b6b', face: {closed: true}, paws: [[46, 76], [74, 78]],
+    over: `<path d="M20 82Q60 72 104 80L102 88Q60 82 22 90Z" fill="#6b3e22" stroke="${INK}" stroke-width="1.3"/>${[0,1,2,3,4,5,6].map(i => `<path d="M26 ${83.6 - i * .2}Q60 ${76 + i * .9} 100 ${80.8 + i * .7}" stroke="#f2e1b8" stroke-width=".55" fill="none"/>`).join('')}${[0,1,2,3,4,5].map(i => `<circle cx="${34 + i * 12}" cy="${79.5 + Math.abs(i-2.5)*.3}" r=".9" fill="${GOLD}"/>`).join('')}`})}`, '古琴');
+// 云帆 a sail to the clouds: a little junk with a sail as high as the clouds
+B.bct1 = () => medal('bct1', '#1f4f70', '#5c95c0', `${cloud(70, 24, 1.1)}${cloud(10, 36, .8)}<path d="M0 92Q20 88 40 92T80 92T120 92V120H0Z" fill="#2c6a94"/>
+  <path d="M18 88H98L90 100H28Z" fill="#7a4a2a" stroke="${INK}" stroke-width="1.3"/><path d="M66 88V30" stroke="#5a3a1a" stroke-width="2"/><path d="M68 32Q92 46 90 84H68Z" fill="#f6ecd4" stroke="${INK}" stroke-width="1.2"/><path d="M68 46H90M68 60H92M68 74H91" stroke="#c9b48a" stroke-width="1"/>
+  ${huhu({cx: 42, cy: 58, s: .42, robe: '#2b3473', paws: [[32, 86], [54, 86]]})}`, '云帆');
+// 锦囊 the brocade pouch: a red silk pouch tied with a knot, held up proudly
+B.backup1 = () => medal('backup1', '#6b4226', '#b98a5e', `${sparks([[24, 32, 3], [96, 30, 3.5], [100, 52, 2]])}
+  ${huhu({cx: 60, cy: 44, s: .5, robe: '#2f6e57', face: {open: true}, paws: [[46, 74], [74, 74]],
+    over: `<path d="M48 76Q46 96 60 98Q74 96 72 76Q66 72 60 74Q54 72 48 76Z" fill="#c8372d" stroke="${INK}" stroke-width="1.3"/><path d="M52 76Q60 82 68 76" fill="none" stroke="${GOLD}" stroke-width="1.6"/><circle cx="60" cy="80" r="2.4" fill="${GOLD}" stroke="${INK}" stroke-width=".8"/><path d="M58 82l-3 7M62 82l3 7" stroke="${GOLD}" stroke-width="1.2"/><path d="M53 90q7 4 14 0" stroke="#e8a53a" stroke-width="1" fill="none"/>`})}`, '锦囊');
+// 金榜 the golden list: the top scholar's winged hat, a red scroll with the name on it
+B.exam = () => medal('exam', '#7a1f1f', '#c8503e', `${sparks([[20, 30, 3.5], [100, 28, 3], [104, 54, 2.5], [16, 58, 2]], '#ffe39a')}
+  ${huhu({cx: 60, cy: 44, s: .5, robe: '#c8372d', face: {open: true}, paws: [[38, 74], [82, 74]],
+    hat: `<path d="M30 36Q54 16 78 36Z" fill="#1f1d24" stroke="${INK}" stroke-width="2"/><rect x="28" y="33" width="52" height="7" rx="2" fill="#2a2730" stroke="${INK}" stroke-width="1.6"/><path d="M28 36H8M80 36H100" stroke="#1f1d24" stroke-width="3.4" stroke-linecap="round"/><circle cx="54" cy="27" r="3" fill="${GOLD}"/>`,
+    over: `<rect x="40" y="68" width="40" height="13" rx="2" fill="#f6ecd4" stroke="${INK}" stroke-width="1.2"/><rect x="36" y="66" width="5" height="17" rx="2" fill="${GOLD}" stroke="${INK}" stroke-width="1"/><rect x="79" y="66" width="5" height="17" rx="2" fill="${GOLD}" stroke="${INK}" stroke-width="1"/><text x="60" y="78.5" text-anchor="middle" font-family="Ma Shan Zheng" font-size="10" fill="#c8372d">及第</text>`})}`, '金榜');
+
+// ---------------------------------------------------------------- titles: a hanging scroll with the words
+function scroll(id, zh, ink, paper, cord) {
+  const vert = zh.split('');
+  const fs = vert.length >= 4 ? 15 : 18, gap = vert.length >= 4 ? 16.5 : 20;
+  const y0 = 60 - (vert.length - 1) * gap / 2 + fs * .35;
+  return `<path d="M60 4L42 18M60 4L78 18" stroke="${cord}" stroke-width="1.4"/><circle cx="60" cy="4" r="2.6" fill="${GOLD}" stroke="${INK}" stroke-width=".9"/>
+  <rect x="32" y="16" width="56" height="6" rx="3" fill="#6b3e22" stroke="${INK}" stroke-width="1.2"/>
+  <rect x="36" y="20" width="48" height="84" fill="${paper}" stroke="${INK}" stroke-width="1.2"/>
+  <rect x="40" y="25" width="40" height="74" fill="#fbf4e4" stroke="#c9b48a" stroke-width=".8"/>
+  ${vert.map((c, i) => `<text x="60" y="${y0 + i * gap}" text-anchor="middle" font-family="Ma Shan Zheng" font-size="${fs}" fill="${ink}">${c}</text>`).join('')}
+  <rect x="62" y="88" width="9" height="9" rx="1" fill="#c8372d" transform="rotate(-6 66 92)"/>
+  <rect x="30" y="102" width="60" height="7" rx="3.5" fill="#6b3e22" stroke="${INK}" stroke-width="1.2"/><circle cx="29" cy="105.5" r="3" fill="${GOLD}" stroke="${INK}" stroke-width=".8"/><circle cx="91" cy="105.5" r="3" fill="${GOLD}" stroke="${INK}" stroke-width=".8"/>`;
+}
+B.tingfeng = () => scroll('tingfeng', '听风者', '#1f3f5f', '#7fa7c4', '#3f5f7f');
+B.guomu = () => scroll('guomu', '过目不忘', '#1f4a3a', '#7fb49a', '#3a6a55');
+B.jinshi = () => scroll('jinshi', '金石为开', '#5a3a14', '#d9b26a', '#8a6a3a');
+B.bixia = () => scroll('bixia', '笔下生花', '#6a1f2f', '#e09aa8', '#9a4a5a');
+
+// ---------------------------------------------------------------- the streak's treasures: a gold octagon, Huhu with it
+function relic(id, zh, inner) {
+  const oct = (r, cx = 60, cy = 58) => [...Array(8)].map((_, i) => { const a = (22.5 + i * 45) * Math.PI / 180; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
+  return `<defs><clipPath id="co${id}"><polygon points="${oct(48)}"/></clipPath><radialGradient id="go${id}" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#fff0c4"/><stop offset=".6" stop-color="#f0c968"/><stop offset="1" stop-color="#c8913a"/></radialGradient></defs>
+  <polygon points="${oct(56)}" fill="#c8372d" stroke="${INK}" stroke-width="1.6"/>
+  <polygon points="${oct(52)}" fill="${GOLD}" stroke="${INK}" stroke-width="1.1"/>
+  <polygon points="${oct(48)}" fill="url(#go${id})" stroke="${INK}" stroke-width="1.2"/>
+  <g clip-path="url(#co${id})">${sparks([[22, 36, 3], [98, 30, 3.5], [102, 66, 2.5], [18, 74, 2]], '#fffbe8')}${inner}</g>
+  ${banner(zh, '#c8372d')}`;
+}
+// 毛笔 the brush: Huhu with a brush as big as itself
+B.r7 = () => relic('r7', '毛笔', huhu({cx: 52, cy: 50, s: .48, robe: '#2f4a6b', paws: [[64, 66], [70, 80]], face: {open: true},
+  under: `<g transform="rotate(28 76 62)"><rect x="72" y="16" width="8" height="58" rx="3" fill="#c79a56" stroke="${INK}" stroke-width="1.2"/><path d="M72 30H80M72 46H80" stroke="#8b6430" stroke-width="1.3"/><rect x="70.5" y="72" width="11" height="7" rx="2" fill="#7e2418" stroke="${INK}" stroke-width="1"/><path d="M71 79C71 92 76 98 76 102C76 98 81 92 81 79Z" fill="#1f1a1d"/></g>`}));
+// 宫灯 the palace lantern: held up on a pole, glowing
+B.r30 = () => relic('r30', '宫灯', `<circle cx="80" cy="44" r="18" fill="#ffd98a" opacity=".45"/>` + huhu({cx: 44, cy: 54, s: .46, robe: '#7a2f2f', paws: [[56, 74], [62, 62]],
+  under: `<path d="M60 76L74 24" stroke="#6b3e22" stroke-width="2.4" stroke-linecap="round"/><path d="M74 24Q80 20 82 26" fill="none" stroke="#6b3e22" stroke-width="2"/><path d="M82 26V30" stroke="${INK}" stroke-width="1"/><path d="M73 30H91L94 36V54L91 60H73L70 54V36Z" fill="#c8372d" stroke="${INK}" stroke-width="1.3"/><path d="M76 34H88V56H76Z" fill="#ffcf6e" stroke="${INK}" stroke-width=".8"/><text x="82" y="49" text-anchor="middle" font-family="Ma Shan Zheng" font-size="9" fill="#c8372d">勤</text><path d="M78 60v8M82 60v10M86 60v8" stroke="#c8372d" stroke-width="1.2"/>`}));
+// 七巧板 the tangram: Huhu puts the last piece into a horse
+B.r100 = () => relic('r100', '七巧板', huhu({cx: 40, cy: 52, s: .44, robe: '#2f6e57', paws: [[30, 80], [56, 68]],
+  over: `<g transform="translate(64 50)" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"><path d="M0 14L14 0L14 14Z" fill="#c8372d"/><path d="M14 0L28 14H14Z" fill="#2b3473"/><path d="M14 14H28V24H14Z" fill="#d9a441"/><path d="M28 14L34 6L38 14Z" fill="#2f6e57"/><path d="M14 24L18 36H12Z" fill="#7a4a8a"/><path d="M28 24L32 36H26Z" fill="#7a4a8a"/></g><path d="M50 64L60 60L58 70Z" fill="#e57d84" stroke="${INK}" stroke-width="1"/>`}));
+// 青铜剑 the bronze sword: Huhu, a swordsman, raises a bronze sword that has taken ten years
+B.r180 = () => relic('r180', '青铜剑', huhu({cx: 52, cy: 54, s: .46, robe: '#3b3b55', face: {open: true}, paws: [[42, 84], [70, 64]],
+  hat: `<path d="M26 40Q54 30 82 40" fill="none" stroke="#2b3473" stroke-width="5" stroke-linecap="round"/><path d="M26 40l-10 8M26 40l-12 0" stroke="#2b3473" stroke-width="3" stroke-linecap="round"/>`,
+  under: `<g transform="rotate(30 74 50)"><path d="M71 16L74 8L77 16V52H71Z" fill="#b9a36a" stroke="${INK}" stroke-width="1.2"/><path d="M74 12V50" stroke="#e8dcae" stroke-width="1"/><rect x="66" y="52" width="16" height="4" rx="1.5" fill="#8a6a2a" stroke="${INK}" stroke-width="1"/><rect x="72" y="56" width="4" height="10" fill="#6b3e22" stroke="${INK}" stroke-width="1"/></g>`}));
+// 仙鹤 the immortal crane: Huhu rides a crane through the clouds
+B.r365 = () => relic('r365', '仙鹤', `${cloud(6, 74, 1.4)}${cloud(80, 82, 1.2)}${cloud(30, 30, .8)}
+  <g transform="translate(0 4)"><path d="M18 66Q40 52 64 62Q84 58 100 44Q92 66 70 72Q46 80 18 66Z" fill="#fbfbf7" stroke="${INK}" stroke-width="1.3"/><path d="M30 64Q44 44 62 58" fill="#fbfbf7" stroke="${INK}" stroke-width="1.2"/><path d="M98 46Q102 36 96 30" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/><circle cx="96" cy="29" r="3" fill="#c8372d"/><path d="M98 28L106 30L98 31Z" fill="#d9a441"/><path d="M18 66L8 68M20 68L10 74" stroke="${INK}" stroke-width="1.4"/><path d="M40 60L48 52L54 60Z" fill="#1f1a1d"/></g>`
+  + huhu({cx: 58, cy: 40, s: .4, robe: '#c8372d', face: {open: true}, paws: [[48, 66], [70, 64]]}));
+
+const IDS = Object.keys(B);
+const q = new URLSearchParams(location.search);
+if (q.get('sheet')) {
+  document.body.className = 'sheet';
+  document.getElementById('r').innerHTML = `<div class="grid">${IDS.map(id => `<div class="c"><svg viewBox="0 0 120 120" width="200" height="200">${B[id]()}</svg>${id}</div>`).join('')}</div>`;
+} else {
+  const id = q.get('id') || 'start', px = +(q.get('px') || 288);
+  document.getElementById('r').innerHTML = `<svg width="${px}" height="${px}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">${B[id]()}</svg>`;
+}
+window.IDS = IDS;
+</script></body></html>

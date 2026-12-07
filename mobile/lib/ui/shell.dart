@@ -399,7 +399,7 @@ class TabBar2 extends StatelessWidget {
 
   /// the tab a screen belongs to (List, Cards and Quiz live under Study)
   static int tabOf(String s) => switch (s) {
-    'home' || 'list' || 'card' || 'quiz' || 'grammar' || 'bct' => 0,
+    'home' || 'list' || 'card' || 'quiz' || 'grammar' || 'bct' || 'ear' => 0,
     'hskk' || 'talk' || 'shadowing' || 'bctshadow' || 'dailytalk' => 1,
     'exam' || 'paper' => 2,
     _ => -1,

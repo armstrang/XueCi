@@ -24,6 +24,10 @@ import 'share.dart';
 import 'soul.dart';
 import 'tests.dart';
 import 'widget_sky.dart';
+import 'rewards.dart';
+import 'recap.dart';
+import 'ear_screen.dart';
+import 'exam_date.dart';
 
 class StatsScreenHost extends StatelessWidget {
   const StatsScreenHost({super.key});
@@ -49,6 +53,9 @@ class FocusScreenHost extends StatelessWidget {
     'grammar' => const GrammarScreen(),
     'bct' => const BctStudyScreen(),
     'bctstats' => const BctStatsScreen(),
+    'koleksi' => const RewardsScreen(),
+    'recap' => const RecapScreen(),
+    'ear' => const EarScreen(),
     _ => const SizedBox(),
   };
 }
@@ -62,6 +69,7 @@ void wireSheets() {
   app.openSettings = openSettings;
   app.openStreak = openStreak;
   app.openDonate = openDonate;
+  wireRewards();
   app.openInfo = (c, topic) => openInfo(c, topic);
   app.openGoal = (c, first, [focus]) => openGoal(c, first, focus);
   app.onWordmark = () {
@@ -73,6 +81,20 @@ void wireSheets() {
   app.beforeShow.add(watchFrames);
   app.startHooks.add((context) {
     app.syncRest();
+    // Dec 2026: the charm, the rewards earned while away, the weeks to look back on, the real exam's result
+    if (!App.underTest) {
+      app.charmTick();
+      app.rewardsCheck();
+      if (app.rw.pending.isNotEmpty) app.onRewards?.call();
+      Timer(const Duration(seconds: 2), () {
+        app.wraps.keep();
+        app.changed();
+      });
+      Timer(const Duration(milliseconds: 1500), () {
+        final c = navKey.currentContext;
+        if (c != null && c.mounted) askExamResult(c);
+      });
+    }
     // v1.4 the word widget: a tap on its hanzi opens that word in the List (at start, or while the app runs)
     Native.I.openWord = app.openWidgetWord;
     Native.I.takeWord().then((w) {

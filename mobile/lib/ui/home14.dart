@@ -29,6 +29,8 @@ import 'splash.dart';
 import 'theme.dart';
 import 'widgets.dart';
 import 'world_shift.dart';
+import 'exam_date.dart';
+import 'recap.dart' show WrapPill;
 
 class Home14 extends StatefulWidget {
   /// tablets: the column at most this wide (centred), [extra] under the tiles (upright: word mastery opened out),
@@ -280,13 +282,17 @@ class HomeTop14 extends StatelessWidget {
                           style: F.s(14, w: FontWeight.w700, family: F.hz, c: _hiColor(th.p)),
                         ),
                         const SizedBox(width: 10),
+                        // Monday (the 1st, January's first week): the look back waits here in place of the date
                         Flexible(
-                          child: Text(
-                            app.todayLong(),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: F.s(13, c: pk.soft),
-                          ),
+                          child: switch (app.memo('wrapDue', app.wraps.due)) {
+                            final w? => WrapPill(w),
+                            _ => Text(
+                              app.todayLong(),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: F.s(13, c: pk.soft),
+                            ),
+                          },
                         ),
                       ],
                     ),
@@ -937,10 +943,19 @@ class _Today extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Expanded(child: Semantics(header: true, child: title)),
-              pill(
-                t.todoMin(min),
-                onTap: () => app.openGoal?.call(context, false),
-                label: '${t.todoMin(min)} · ${app.goalChip()}',
+              // an exam goal counts down here instead (green on time, red behind: exam_date.dart)
+              Builder(
+                builder: (c) {
+                  final ex = examPill(c);
+                  final s = ex?.text ?? t.todoMin(min);
+                  return pill(
+                    s,
+                    bg: ex?.bg,
+                    ink: ex?.ink,
+                    onTap: () => app.openGoal?.call(context, false),
+                    label: '$s · ${app.goalChip()}',
+                  );
+                },
               ),
             ],
           ),

@@ -198,6 +198,40 @@ class _TuneState extends State<_Tune> {
                 ),
             ],
           ),
+          // Sharp Ear: words that sound alike, a practice of its own (ear_screen.dart)
+          const SizedBox(height: 10),
+          Press(
+            onTap: () {
+              Navigator.of(context).maybePop();
+              app.go('ear');
+            },
+            scale: .97,
+            label: '${t.earTune}, ${t.earTuneSub}',
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
+              decoration: BoxDecoration(
+                color: p.sunk.withValues(alpha: .6),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: p.line),
+              ),
+              child: Row(
+                children: [
+                  Text('耳', style: F.s(24, family: F.brush, c: th.acc)),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(t.earTune, style: F.s(14.5, w: FontWeight.w700, c: p.fg)),
+                        Text(t.earTuneSub, style: F.s(12.5, c: p.soft)),
+                      ],
+                    ),
+                  ),
+                  Icon2(I.chevRight, size: 17, color: p.soft),
+                ],
+              ),
+            ),
+          ),
         ],
         label(t.tuneLv),
         SegPill(

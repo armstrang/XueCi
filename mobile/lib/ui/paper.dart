@@ -222,7 +222,19 @@ class _PaperState extends State<PaperScreen> {
       return null;
     }
 
-    app.lm.mockSaveRaw(r.L, s.total, s.max, [for (final k in LM.mockSections) by(k)], r.used, r.short);
+    // the result per kind of question: what the daily practice works on when one stays weak (app/weak.dart)
+    final kinds = <String, List<int>>{};
+    for (final sec in r.secs) {
+      for (final pg in sec.pages) {
+        for (var i = 0; i < pg.n; i++) {
+          final k = kinds[pg.u.k] ??= [0, 0];
+          if (paperRight(r, pg, pg.qi[i]) == true) k[0]++;
+          k[1]++;
+        }
+      }
+    }
+    app.lm.mockSaveRaw(r.L, s.total, s.max, [for (final k in LM.mockSections) by(k)], r.used, r.short, kinds);
+    app.rewardsCheck();
     app.changed();
   }
 

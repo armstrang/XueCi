@@ -888,7 +888,11 @@ class _TribScreenState extends State<TribScreen> {
     _btTimer?.cancel();
     final lm = app.lm;
     final res = _btRes = lm.btFinish(_bt!);
-    if (!res.pass) Hx.lose();
+    if (!res.pass) {
+      Hx.lose();
+      // 金石为开: a breakthrough passed after one failed (app/rewards.dart)
+      if (!_bt!.makeup) app.rw.noteTribFail(_bt!.r);
+    }
     if (res.pass) {
       bolt(null, gold: true);
       if (!res.gate) {

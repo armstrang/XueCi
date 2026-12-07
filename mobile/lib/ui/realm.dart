@@ -8,6 +8,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../app/app.dart';
+import '../app/weak.dart';
 import '../app/runner.dart';
 import '../engine/learn.dart';
 import '../engine/model.dart';
@@ -618,6 +619,8 @@ bool stabRun() {
     'unstable' => (t.advUnst(x['P']), t.advUnstWhy, t.stabGo),
     'makeup' => (t.advMk, t.advMkWhy, t.advStart),
     'gram' => (t.gramAdv(n(), x['L'] as int >= 7 ? 'HSK ${x['L']}+' : h), '${x['zh']} · ${x['f']}', t.gramGo),
+    'weak' => (t.wkAdv(t.wkName(x['q'] as String)), t.wkWhy(x['sims'], x['asked'], x['pct']), t.advGo),
+    'ear' => (t.earAdv(n()), t.earAdvWhy, t.advGo),
     _ => (t.advDao(x['p']), t.advDaoWhy, ''),
   };
 }
@@ -641,6 +644,12 @@ void advGo(Json x, int L) {
     case 'skill':
       app.runner.pending = Pending('quiz', app.lm.quizRound(app.by(L), roundQ, x['q'] as String));
       app.go('quiz');
+    case 'weak':
+      final lv = (x['L'] as int).clamp(1, 9);
+      app.runner.pending = Pending('quiz', app.lm.quizRound(app.by(lv).where((d) => app.lm.has(d.id)).toList(), roundQ, x['q'] as String));
+      app.go('quiz');
+    case 'ear':
+      app.go('ear');
     case 'conf':
       final a = x['a'], b = x['b'];
       app.runner.pending = Pending('quiz', [Item.q(a, 'm'), Item.q(b, 'm'), Item.q(a, 'f'), Item.q(b, 'f')]);
@@ -677,6 +686,13 @@ class AdviceList extends StatelessWidget {
     // v1.6: the level's grammar points not yet strong (third, after the two most pressing)
     final g = gramAdvice(a.L);
     if (g != null) all.insert(math.min(2, all.length), g);
+    // Dec 2026: a kind weak in the simulations (with its evidence), the sound-alike pairs the learner mixes up
+    final w = app.simWeak;
+    if (w != null && w.level <= 9) {
+      all.insert(math.min(1, all.length), {'k': 'weak', 'q': w.q, 'L': w.level, 'sims': w.sims, 'asked': w.asked, 'pct': w.pct});
+    }
+    final own = app.memo('earOwn', () => app.ear.own().where((x) => !app.ear.isPassed(x.key)).length);
+    if (own >= 2) all.insert(math.min(2, all.length), {'k': 'ear', 'n': own});
     if (all.isEmpty) return Rich(app.t.advNone, style: F.s(13.5, c: p.soft, h: 1.45));
     final items = all.take(max).toList();
     return Column(
