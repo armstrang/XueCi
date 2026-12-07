@@ -417,3 +417,13 @@ Status: di-commit dan di-push ke `main` dengan `[skip ci]` setelah Josh bilang S
   - **Catatan ChatGPT / semua AI:** Jangan ubah kunci `xc_*` atau `xc_schema`; fungsi `makeCode`/`readCode`/`applyCode` tetap utuh untuk kompatibilitas mundur, sementara alur utama memakai `makeBackupBytes` (`HUHU2\n`), `readBackupBytes`, `applyRestore(..., mode: RestoreMode.merge|replace)`, dan `DriveSyncController` (`drive_sync.dart` + `DriveSync.kt`).
 
 
+
+## AUTO-CHECKPOINT · 8 Desember 2026 · Dokumen untuk cadangan `.huhulingo` & Google Drive Sync (Claude)
+- Menjalankan "Tugas khusus Claude" dari checkpoint Antigravity 7 Des (PR #10/#11). Commit `7101bb9` (`[skip ci]`, tanpa build).
+- `docs/privacy/index.html` (ID + EN, berlaku 8 Des 2026): bagian baru *File cadangan (`.huhulingo`)* dan *Sinkronisasi Google Drive (opsional)*: scope `drive.appdata`, mati sampai dinyalakan, isi = file cadangan lengkap dengan riwayat jawaban, `huhulingo-sync` + satu salinan sebelumnya, kapan sinkron, langsung HP → Google (HTTPS) tanpa server Huhulingo, yang disimpan di HP (waktu sinkron terakhir; email ditampilkan), cara memutus dan menghapus data tersembunyi di Drive. Juga `pre-restore.huhulingo` (Undo), koneksi internet, izin (akun Google lewat layanan Google Play), hapus data. Sudah tayang di GitHub Pages.
+- `docs/terms/index.html`: cadangan = file `.huhulingo` atau Google Drive (opsional, akun Google pengguna sendiri).
+- `docs/index.html`: kalimat "tidak dikirim ke mana pun" diganti (file cadangan / Drive milik sendiri, tanpa server).
+- `CHANGELOG.md`: bagian `## v2.1` (file `.huhulingo`, Gabung/Timpa + Undo, Google Drive Sync). Belum dirilis.
+- `store/listing.md`: deskripsi & catatan rilis **v2.1** empat bahasa (semua di bawah batas Play), izin dan catatan Data safety. Pasang di Play bersamaan dengan rilis v2.1; selama v2.0 tayang, pakai teks v2.0 di commit `e65a016`.
+- `CLAUDE.md`: bagian Backup diperbarui (HUHU2, merge/replace, undo, Drive sync).
+- Belum: Data safety di Play Console (Josh), Brand Verification Google Cloud (Josh), rilis v2.1 (`[release final 2.1]`, hanya atas izin Josh). Kode Drive Sync ditulis Antigravity dan diuji Josh di HP (alpha-72); Claude hanya membaca kodenya untuk dokumen, tidak mengujinya.
