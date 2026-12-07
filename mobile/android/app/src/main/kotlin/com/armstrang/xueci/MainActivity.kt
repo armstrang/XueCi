@@ -53,9 +53,28 @@ class MainActivity : FlutterActivity() {
     private var micResult: MethodChannel.Result? = null
     private var talkMicResult: MethodChannel.Result? = null
     private var widgetWord: String? = null
+    private var pendingBackupBytes: ByteArray? = null
     private var listenLimit = Listen.LIMIT_MS
     private var listenConversation = false
     private var listenHotwords: List<String> = emptyList()
+
+    private val backupFile: BackupFile by lazy { BackupFile(this) }
+    private val driveSync: DriveSync by lazy { DriveSync(this) }
+
+    private fun handleBackupViewIntent(intent: Intent?) {
+        if (intent?.action != Intent.ACTION_VIEW) return
+        val uri = intent.data ?: return
+        widgetIo.execute {
+            val bytes = BackupFile.readUri(applicationContext, uri) ?: return@execute
+            main.post {
+                if (::channel.isInitialized && !isDestroyed) {
+                    invokeUi("openBackupFile", bytes)
+                } else {
+                    pendingBackupBytes = bytes
+                }
+            }
+        }
+    }
 
     private val speech: SpeechEngine by lazy {
         SpeechEngine(
@@ -151,6 +170,7 @@ class MainActivity : FlutterActivity() {
         enableHighRefreshRate()
         volumeControlStream = AudioManager.STREAM_MUSIC
         widgetWord = intent?.getStringExtra(XueciWordWidget.EXTRA_WORD)
+        handleBackupViewIntent(intent)
         TalkRecording.cleanupStaleCache(applicationContext)
         listener.recover()
         if (!neuralAsr.isBundled()) listener.probeOnDeviceSupport()
@@ -368,6 +388,39 @@ class MainActivity : FlutterActivity() {
                     }
                     result.success(null)
                 }
+                "saveBackupFile" -> {
+                    val name = call.argument<String>("name") ?: "Huhulingo.huhulingo"
+                    val bytes = call.argument<ByteArray>("bytes")
+                    if (bytes == null) {
+                        result.success(false)
+                    } else {
+                        backupFile.save(name, bytes, REQ_BACKUP_SAVE) { ok -> result.success(ok) }
+                    }
+                }
+                "shareBackupFile" -> {
+                    val name = call.argument<String>("name") ?: "Huhulingo.huhulingo"
+                    val bytes = call.argument<ByteArray>("bytes")
+                    val subject = call.argument<String>("subject") ?: "Huhulingo Backup"
+                    result.success(bytes != null && backupFile.share(name, bytes, subject))
+                }
+                "pickBackupFile" -> backupFile.pick(REQ_BACKUP_PICK) { bytes -> result.success(bytes) }
+                "takeBackupFile" -> {
+                    val b = pendingBackupBytes
+                    pendingBackupBytes = null
+                    result.success(b)
+                }
+                "driveStatus" -> result.success(driveSync.status())
+                "driveSignIn" -> driveSync.signIn(REQ_DRIVE_SIGNIN, REQ_DRIVE_CONSENT) { res -> result.success(res) }
+                "driveSignOut" -> driveSync.signOut { result.success(null) }
+                "driveDownload" -> driveSync.download { res -> result.success(res) }
+                "driveUpload" -> {
+                    val bytes = call.arguments as? ByteArray
+                    if (bytes == null) {
+                        result.success(mapOf("ok" to false, "error" to "error"))
+                    } else {
+                        driveSync.upload(bytes) { res -> result.success(res) }
+                    }
+                }
                 "listen" -> listen(call.arguments as? String ?: "", result)
                 else -> result.notImplemented()
             }
@@ -422,6 +475,8 @@ class MainActivity : FlutterActivity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         @Suppress("DEPRECATION")
         super.onActivityResult(requestCode, resultCode, data)
+        if (backupFile.onActivityResult(requestCode, resultCode, data, REQ_BACKUP_SAVE, REQ_BACKUP_PICK)) return
+        if (driveSync.onActivityResult(requestCode, resultCode, data, REQ_DRIVE_SIGNIN, REQ_DRIVE_CONSENT)) return
         if (requestCode != REQ_LISTEN) return
         val r = listenResult ?: return
         listenResult = null
@@ -588,6 +643,7 @@ class MainActivity : FlutterActivity() {
     // ---------------------------------------------------------------- life cycle
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        handleBackupViewIntent(intent)
         val w = intent.getStringExtra(XueciWordWidget.EXTRA_WORD) ?: return
         if (::channel.isInitialized) invokeUi("openWord", w) else widgetWord = w
     }
@@ -619,6 +675,8 @@ class MainActivity : FlutterActivity() {
     override fun onDestroy() {
         main.removeCallbacksAndMessages(null)
         widgetIo.shutdownNow()
+        backupFile.release()
+        driveSync.release()
         talkRecording.release()
         neuralAsr.release()
         listener.release()
@@ -635,6 +693,10 @@ class MainActivity : FlutterActivity() {
         private const val REQ_LISTEN = 7301
         private const val REQ_MIC = 7302
         private const val REQ_TALK_MIC = 7303
+        private const val REQ_BACKUP_SAVE = 7304
+        private const val REQ_BACKUP_PICK = 7305
+        private const val REQ_DRIVE_SIGNIN = 7306
+        private const val REQ_DRIVE_CONSENT = 7307
         private const val NOTIF_REQUEST = 7
     }
 }

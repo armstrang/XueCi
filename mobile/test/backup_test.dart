@@ -1,14 +1,20 @@
 // Backup codes: this app's codes restore, and codes made by the earlier version (deflate-raw + base64url) read the same.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xueci/app/app.dart';
 import 'package:xueci/app/backup.dart';
 import 'package:xueci/app/native.dart';
+import 'package:xueci/app/speaking_i18n.dart';
 import 'package:xueci/data/store.dart';
 import 'package:xueci/engine/fsrs.dart' as fsrs;
 import 'package:xueci/engine/js.dart';
+import 'package:xueci/engine/model.dart';
+import 'package:xueci/ui/backup_sheet.dart';
+import 'package:xueci/ui/shell.dart';
 
 final clockMin = jsRound((DateTime.utc(2026, 10, 19, 9).millisecondsSinceEpoch - fsrs.epochMs) / 6e4);
 
@@ -111,5 +117,178 @@ void main() {
         }
       }
     }
+  });
+
+  test('HUHU2 binary backup preserves full answer logs and universal reader accepts legacy .txt files', () async {
+    await clearUndoSnapshot();
+    app = await boot({});
+    await applyCode(app, (await readCode(app, jsCode))!);
+    app.lm.restoreLogs([
+      LogE(clockMin - 30, '1:爱', 'm', 3, 24, null, 0),
+      LogE(clockMin - 10, '1:八', 'f', 4, 18, null, 0),
+    ]);
+
+    final bytes = makeBackupBytes(app, includeLogs: true);
+    expect(utf8.decode(bytes.sublist(0, 6)), 'HUHU2\n');
+
+    final fresh = await boot({});
+    app = fresh;
+    final parsed = await readBackupBytes(fresh, bytes);
+    expect(parsed, isNotNull);
+    expect(parsed!.logCount, 2);
+    expect(await applyRestore(fresh, parsed, mode: RestoreMode.replace, saveUndo: false), isTrue);
+    expect(fresh.lm.allLog().length, 2);
+    expect(fresh.lm.allLog().first.id, '1:爱');
+
+    // Universal reader also accepts raw UTF-8 .txt files containing legacy XUECI1 codes
+    final legacyBytes = Uint8List.fromList(utf8.encode('My old backup:\n$jsCode'));
+    final legacyParsed = await readBackupBytes(fresh, legacyBytes);
+    expect(legacyParsed, isNotNull);
+    expect(legacyParsed!.stats.containsKey('1:爱'), isTrue);
+
+    // Rejects random/corrupt binary safely
+    expect(await readBackupBytes(fresh, Uint8List.fromList([1, 2, 3, 4, 5, 6, 7])), isNull);
+  });
+
+  test('Smart Merge combines progress across 2 devices without losing newer reviews or logs', () async {
+    await clearUndoSnapshot();
+    // Device A: studied 1:爱 (earlier t=100) + 1:八 + log A
+    final devA = await boot({});
+    app = devA;
+    devA.lm.stats = {'1:爱': [2, 0, 5], '1:八': [4, 0, 10]};
+    devA.lm.saveStats();
+    devA.lm.replace({
+      '1:爱': Mem(w: [5.0, 4.0, 100.0], i: 90),
+      '1:八': Mem(w: [4.2, 18.0, 120.0], i: 80),
+    });
+    devA.lm.restoreLogs([LogE(100, '1:爱', 'm', 3, 20, null, 0)]);
+
+    // Device B: studied 1:爱 (newer t=250, stronger stability 25.0) + 1:爸爸 + donor seal + log B
+    final devB = await boot({});
+    app = devB;
+    devB.lm.stats = {'1:爱': [6, 1, 14], '1:爸爸': [3, 0, 8]};
+    devB.lm.saveStats();
+    devB.lm.replace({
+      '1:爱': Mem(w: [4.1, 25.0, 250.0], i: 150),
+      '1:爸爸': Mem(w: [5.0, 9.0, 240.0], i: 200),
+    });
+    devB.lm.restoreLogs([
+      LogE(100, '1:爱', 'm', 3, 20, null, 0), // duplicate of A -> should deduplicate
+      LogE(250, '1:爸爸', 'm', 4, 15, null, 0),
+    ]);
+    devB.store.set('xc_dn', {'n': 2, 'r': [1, 2]});
+    final bytesB = makeBackupBytes(devB, includeLogs: true);
+
+    // Merge Device B into Device A
+    app = devA;
+    final snapB = (await readBackupBytes(devA, bytesB))!;
+    expect(await applyRestore(devA, snapB, mode: RestoreMode.merge, saveUndo: true), isTrue);
+
+    // All 3 words exist; 1:爱 picked Device B's newer stability (25.0) while keeping Device A's earlier firstSeen (90)!
+    expect(devA.lm.mem.keys.toSet(), {'1:爱', '1:八', '1:爸爸'});
+    expect(devA.lm.mem['1:爱']!.w[1], 25.0);
+    expect(devA.lm.mem['1:爱']!.i, 90);
+    expect(devA.lm.stats['1:八']!.sublist(0, 2), [4, 0]);
+    expect(devA.lm.stats['1:爸爸']!.sublist(0, 2), [3, 0]);
+    // Logs merged and deduplicated (2 unique entries, not 3)
+    expect(devA.lm.allLog().length, 2);
+    // Donor seal preserved
+    expect((devA.store.get('xc_dn', null) as Map)['n'], 2);
+
+    // Undo Snapshot reverts cleanly back to exact Device A state before merge!
+    expect(await hasUndoSnapshot(), isTrue);
+    expect(await restoreUndoSnapshot(devA), isTrue);
+    expect(devA.lm.mem.keys.toSet(), {'1:爱', '1:八'});
+    expect(devA.lm.mem['1:爱']!.w[1], 4.0);
+    expect(devA.lm.allLog().length, 1);
+    expect(await hasUndoSnapshot(), isFalse);
+  });
+
+  test('DriveSyncController performs 2-way Smart-Merge sync and handles offline errors gracefully', () async {
+    await clearUndoSnapshot();
+    // Prepare cloud snapshot with 1:爸爸
+    final cloudApp = await boot({});
+    app = cloudApp;
+    cloudApp.lm.stats = {'1:爸爸': [3, 0, 8]};
+    cloudApp.lm.saveStats();
+    cloudApp.lm.replace({'1:爸爸': Mem(w: [4.5, 12.0, 200.0], i: 180)});
+    final cloudBytes = makeBackupBytes(cloudApp, includeLogs: true);
+
+    // Local device has 1:八
+    final localApp = await boot({});
+    app = localApp;
+    localApp.lm.stats = {'1:八': [2, 0, 5]};
+    localApp.lm.saveStats();
+    localApp.lm.replace({'1:八': Mem(w: [5.0, 6.0, 150.0], i: 140)});
+
+    Uint8List? uploadedBytes;
+    var offlineMode = false;
+    Native.callTest = (method, arg) async {
+      switch (method) {
+        case 'driveStatus':
+          return {'available': true, 'connected': false, 'email': '', 'lastSyncMs': 0};
+        case 'driveSignIn':
+          return {'ok': true, 'email': 'tester@gmail.com'};
+        case 'driveDownload':
+          if (offlineMode) return {'error': 'offline'};
+          return {'bytes': cloudBytes};
+        case 'driveUpload':
+          if (offlineMode) return {'ok': false, 'error': 'offline'};
+          uploadedBytes = arg as Uint8List;
+          return {'ok': true, 'syncedAt': localApp.nowMs()};
+        case 'driveSignOut':
+          return null;
+      }
+      return null;
+    };
+    addTearDown(() => Native.callTest = null);
+
+    expect(await localApp.driveSync.connect(localApp), isTrue);
+    expect(localApp.driveSync.state.connected, isTrue);
+    expect(localApp.driveSync.state.email, 'tester@gmail.com');
+    // Local now has BOTH 1:八 and cloud's 1:爸爸
+    expect(localApp.lm.mem.keys.toSet(), {'1:八', '1:爸爸'});
+    // Uploaded bytes also contain both merged words
+    expect(uploadedBytes, isNotNull);
+    final checkUp = await readBackupBytes(localApp, uploadedBytes!);
+    expect(checkUp!.mem!.keys.toSet(), {'1:八', '1:爸爸'});
+
+    // Offline sync fails gracefully without disconnecting
+    offlineMode = true;
+    expect(await localApp.driveSync.syncNow(localApp, manual: true), isFalse);
+    expect(localApp.driveSync.state.connected, isTrue);
+    expect(localApp.driveSync.state.errorCode, 'offline');
+  });
+
+  testWidgets('BackupSheet shows clean Google Drive + .huhulingo File UI without XUECI1 text field', (t) async {
+    await clearUndoSnapshot();
+    app = await boot({});
+    await app.setLang('en', silent: true);
+
+    await t.pumpWidget(const XueCiApp());
+    await t.pump(const Duration(milliseconds: 500));
+
+    final ctx = navKey.currentContext!;
+    openBackup(ctx);
+    await t.pumpAndSettle();
+
+    // Clean UI: Google Drive + File actions, zero XUECI1 TextField!
+    expect(find.text('Google Drive Sync'), findsOneWidget);
+    expect(find.text('Save to File'), findsOneWidget);
+    expect(find.text('Restore from File'), findsOneWidget);
+    expect(find.byType(TextField), findsNothing);
+    expect(find.textContaining('XUECI1'), findsNothing);
+
+    // 4-language copy check
+    for (final lang in ['id', 'en', 'th', 'vi']) {
+      final c = SpeakingCopy(lang);
+      expect(c.bkDriveTitle, isNotEmpty);
+      expect(c.bkSaveFile, isNotEmpty);
+      expect(c.bkMergeBtn, isNotEmpty);
+      expect(c.bkUndoTitle, isNotEmpty);
+    }
+
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 6));
   });
 }
