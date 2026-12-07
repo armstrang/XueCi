@@ -1,0 +1,7 @@
+run 126 9d254ee9c27fceb516474d02cfd50ee2d3802074
+assets: success
+pub: success
+analyze: success
+test: success
+apk: success
+apk_size: 120M (125275448 bytes)
