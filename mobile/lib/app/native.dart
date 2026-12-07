@@ -49,6 +49,7 @@ class Native {
       }
       if (c.method == 'ttsDone') ttsDone?.call();
       if (c.method == 'openWord' && c.arguments is String) openWord?.call(c.arguments as String);
+      if (c.method == 'openBackupFile' && c.arguments is Uint8List) openBackupFile?.call(c.arguments as Uint8List);
       if (c.method == 'ttsReady') {
         if (c.arguments is String) _tts = c.arguments as String;
         ttsChanged?.call();
@@ -254,6 +255,21 @@ class Native {
   Future<void> setWords(String data) => _call('setWords', data);
   Future<String?> takeWord() => _call<String>('takeWord');
   void Function(String id)? openWord;
+
+  // ---- file backup (SAF + FileProvider) & Google Drive appDataFolder sync ----
+  Future<bool> saveBackupFile(String filename, Uint8List bytes) async =>
+      (await _call<bool>('saveBackupFile', {'name': filename, 'bytes': bytes})) ?? false;
+  Future<bool> shareBackupFile(String filename, Uint8List bytes, String subject) async =>
+      (await _call<bool>('shareBackupFile', {'name': filename, 'bytes': bytes, 'subject': subject})) ?? false;
+  Future<Uint8List?> pickBackupFile() => _call<Uint8List>('pickBackupFile');
+  Future<Uint8List?> takeBackupFile() => _call<Uint8List>('takeBackupFile');
+  void Function(Uint8List bytes)? openBackupFile;
+
+  Future<Map<Object?, Object?>?> driveStatus() => _call<Map<Object?, Object?>>('driveStatus');
+  Future<Map<Object?, Object?>?> driveSignIn() => _call<Map<Object?, Object?>>('driveSignIn');
+  Future<void> driveSignOut() => _call<void>('driveSignOut');
+  Future<Map<Object?, Object?>?> driveDownload() => _call<Map<Object?, Object?>>('driveDownload');
+  Future<Map<Object?, Object?>?> driveUpload(Uint8List bytes) => _call<Map<Object?, Object?>>('driveUpload', bytes);
 
   // ---- 护法: donations through Google Play Billing (Donate.kt) ----
   Future<({List<({String id, String price})> items, int done})?> donProducts(List<String> ids) async {

@@ -161,4 +161,93 @@ class SpeakingCopy {
     'vi' => const ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
     _ => const ['S', 'S', 'R', 'K', 'J', 'S', 'M'],
   };
+
+  // ---- Flexible Backup (.huhulingo) & Google Drive Sync Copy ----
+  String get bkIntro => _t(
+    'Simpan progres ke Google Drive pribadimu secara otomatis, atau ekspor sebagai file .huhulingo untuk dipindahkan ke perangkat lain.',
+    'Sync your progress automatically to your private Google Drive, or export a .huhulingo file to move between devices.',
+    'ซิงค์ความคืบหน้าอัตโนมัติไปยัง Google Drive ส่วนตัวของคุณ หรือส่งออกเป็นไฟล์ .huhulingo เพื่อย้ายไปอุปกรณ์อื่น',
+    'Đồng bộ tiến độ tự động lên Google Drive cá nhân, hoặc xuất tệp .huhulingo để chuyển sang thiết bị khác.',
+  );
+  String get bkDriveTitle => _t('Sinkronisasi Google Drive', 'Google Drive Sync', 'ซิงค์ Google Drive', 'Đồng bộ Google Drive');
+  String get bkDriveSub => _t(
+    'Gratis & pribadi — tersimpan di folder aplikasi tersembunyi milik akun Google-mu, otomatis menggabung progres antar HP.',
+    'Free & private — saved in your own hidden Google Drive app folder, automatically merging progress across devices.',
+    'ฟรีและเป็นส่วนตัว — เก็บในโฟลเดอร์ลับของแอปใน Google Drive ของคุณ ผสานความคืบหน้าข้ามเครื่องอัตโนมัติ',
+    'Miễn phí & riêng tư — lưu trong thư mục ứng dụng ẩn trên Google Drive của bạn, tự động gộp tiến độ giữa các máy.',
+  );
+  String get bkDriveConnect => _t('Hubungkan Google Drive', 'Connect Google Drive', 'เชื่อมต่อ Google Drive', 'Kết nối Google Drive');
+  String get bkDriveSyncNow => _t('Sinkronkan Sekarang', 'Sync Now', 'ซิงค์ตอนนี้', 'Đồng bộ ngay');
+  String get bkDriveSyncing => _t('Menyinkronkan…', 'Syncing…', 'กำลังซิงค์…', 'Đang đồng bộ…');
+  String get bkDriveDisconnect => _t('Putuskan', 'Disconnect', 'ยกเลิกการเชื่อมต่อ', 'Ngắt kết nối');
+  String get bkDriveSynced => _t('Tersinkron ke Google Drive', 'Synced with Google Drive', 'ซิงค์กับ Google Drive แล้ว', 'Đã đồng bộ Google Drive');
+  String get bkDrivePending => _t('Ada perubahan menunggu koneksi', 'Changes waiting for connection', 'มีการเปลี่ยนแปลงรอการเชื่อมต่อ', 'Có thay đổi đang chờ kết nối');
+  String get bkDriveDisconnected => _t('Sinkronisasi Google Drive diputus.', 'Google Drive sync disconnected.', 'ยกเลิกการเชื่อมต่อ Google Drive แล้ว', 'Đã ngắt đồng bộ Google Drive.');
+  String bkDriveErr(String code) => switch (code) {
+    'no_gms' => _t(
+      'Google Play Services tidak tersedia di perangkat ini. Gunakan cadangan file .huhulingo di bawah.',
+      'Google Play Services is unavailable on this device. Use .huhulingo file backup below.',
+      'อุปกรณ์นี้ไม่มี Google Play Services กรุณาใช้การสำรองไฟล์ .huhulingo ด้านล่าง',
+      'Thiết bị không có Google Play Services. Hãy dùng sao lưu tệp .huhulingo bên dưới.',
+    ),
+    'oauth_unconfigured' => _t(
+      'Sinkronisasi Google Drive belum diaktifkan untuk build ini (OAuth Android belum terdaftar). Gunakan cadangan file .huhulingo.',
+      'Google Drive sync is not yet enabled for this build (Android OAuth client not registered). Use .huhulingo file backup.',
+      'การซิงค์ Google Drive ยังไม่เปิดใช้สำหรับบิลด์นี้ กรุณาใช้การสำรองไฟล์ .huhulingo',
+      'Đồng bộ Google Drive chưa được kích hoạt cho bản dựng này. Hãy dùng sao lưu tệp .huhulingo.',
+    ),
+    'offline' => _t(
+      'Sedang offline — sinkronisasi akan otomatis dilanjutkan saat terhubung ke internet.',
+      'You are offline — sync will resume automatically once back online.',
+      'ออฟไลน์อยู่ — ระบบจะซิงค์ต่ออัตโนมัติเมื่อเชื่อมต่ออินเทอร์เน็ต',
+      'Đang ngoại tuyến — quá trình đồng bộ sẽ tự tiếp tục khi có mạng.',
+    ),
+    'auth_needed' => _t(
+      'Sesi Google berakhir. Hubungkan ulang Google Drive untuk melanjutkan sinkronisasi.',
+      'Google session expired. Reconnect Google Drive to continue syncing.',
+      'เซสชัน Google หมดอายุ กรุณาเชื่อมต่อ Google Drive ใหม่อีกครั้ง',
+      'Phiên Google đã hết hạn. Hãy kết nối lại Google Drive để tiếp tục.',
+    ),
+    _ => _t(
+      'Sinkronisasi gagal sementara. Coba lagi beberapa saat lagi.',
+      'Sync failed temporarily. Please try again in a moment.',
+      'ซิงค์ไม่สำเร็จชั่วคราว กรุณาลองใหม่อีกครั้ง',
+      'Đồng bộ tạm thời thất bại. Vui lòng thử lại sau.',
+    ),
+  };
+
+  String get bkFileSection => _t('File Cadangan (.huhulingo)', 'Backup File (.huhulingo)', 'ไฟล์สำรอง (.huhulingo)', 'Tệp sao lưu (.huhulingo)');
+  String get bkSaveFile => _t('Simpan ke File', 'Save to File', 'บันทึกเป็นไฟล์', 'Lưu thành tệp');
+  String get bkSaveFileSub => _t('Simpan ke Downloads, Drive, atau penyimpanan HP', 'Save to Downloads, Drive, or phone storage', 'บันทึกลง Downloads, Drive หรือที่เก็บในเครื่อง', 'Lưu vào Downloads, Drive hoặc bộ nhớ máy');
+  String get bkShareFile => _t('Bagikan File', 'Share File', 'แชร์ไฟล์', 'Chia sẻ tệp');
+  String get bkShareFileSub => _t('Kirim file .huhulingo utuh lewat WA, Telegram, atau email', 'Send the .huhulingo file via WhatsApp, Telegram, or email', 'ส่งไฟล์ .huhulingo ผ่านแอปแชตหรืออีเมล', 'Gửi tệp .huhulingo qua ứng dụng nhắn tin hoặc email');
+  String get bkRestoreFile => _t('Pulihkan dari File', 'Restore from File', 'กู้คืนจากไฟล์', 'Khôi phục từ tệp');
+  String get bkRestoreFileSub => _t('Pilih file .huhulingo (juga mendukung file .txt kode lama)', 'Pick a .huhulingo file (also reads legacy .txt codes)', 'เลือกไฟล์ .huhulingo (รองรับไฟล์ .txt รหัสเก่าด้วย)', 'Chọn tệp .huhulingo (hỗ trợ cả tệp .txt mã cũ)');
+  String get bkSavedOk => _t('File cadangan berhasil disimpan.', 'Backup file saved.', 'บันทึกไฟล์สำรองเรียบร้อยแล้ว', 'Đã lưu tệp sao lưu.');
+  String get bkSaveFail => _t('Penyimpanan file dibatalkan atau gagal.', 'Could not save backup file.', 'บันทึกไฟล์ไม่สำเร็จหรือถูกยกเลิก', 'Không thể lưu tệp sao lưu.');
+  String get bkBadFile => _t('File ini bukan cadangan Huhulingo yang valid atau sudah rusak.', 'This file is not a valid Huhulingo backup or is damaged.', 'ไฟล์นี้ไม่ใช่ไฟล์สำรอง Huhulingo ที่ถูกต้องหรือไฟล์เสียหาย', 'Tệp này không phải bản sao lưu Huhulingo hợp lệ hoặc đã hỏng.');
+
+  String get bkPreviewTitle => _t('Pratinjau Cadangan', 'Backup Preview', 'ตัวอย่างไฟล์สำรอง', 'Xem trước bản sao lưu');
+  String get bkPreviewLead => _t(
+    'Pilih cara memulihkan cadangan ini. Snapshot pengaman akan otomatis disimpan sehingga kamu bisa membatalkan restore jika perlu.',
+    'Choose how to apply this backup. A safety snapshot is saved automatically so you can undo if needed.',
+    'เลือกวิธีกู้คืนข้อมูล ระบบจะบันทึกจุดย้อนกลับอัตโนมัติเผื่อคุณต้องการยกเลิก',
+    'Chọn cách áp dụng bản sao lưu này. Bản chụp an toàn sẽ tự động lưu để bạn hoàn tác nếu cần.',
+  );
+  String bkPreviewMeta(String words, String logs, String date) => _t(
+    '$words kata · $logs riwayat jawaban · dibuat $date',
+    '$words words · $logs answer logs · saved $date',
+    '$words คำ · บันทึกคำตอบ $logs รายการ · เมื่อ $date',
+    '$words từ · $logs lịch sử trả lời · ngày $date',
+  );
+  String bkCurrentMeta(String words) => _t('Di perangkat ini sekarang: $words kata terlatih.', 'Currently on this device: $words practised words.', 'ในเครื่องนี้ตอนนี้: $words คำที่ฝึกแล้ว', 'Hiện tại trên máy này: $words từ đã luyện.');
+  String get bkMergeBtn => _t('Gabung Progres (Disarankan)', 'Merge Progress (Recommended)', 'ผสานความคืบหน้า (แนะนำ)', 'Gộp tiến độ (Khuyên dùng)');
+  String get bkMergeSub => _t('Menyatukan progres HP ini dan cadangan tanpa menghapus belajar terbaru', 'Combines this phone and the backup without losing recent study', 'รวมความคืบหน้าทั้งสองฝั่งโดยไม่ลบประวัติล่าสุด', 'Kết hợp cả hai bên mà không mất tiến độ gần đây');
+  String get bkReplaceBtn => _t('Timpa Penuh', 'Full Replace', 'แทนที่ทั้งหมด', 'Ghi đè toàn bộ');
+  String get bkReplaceSub => _t('Ganti semua data di HP ini persis seperti isi cadangan', 'Replace all progress on this phone with the backup', 'แทนที่ข้อมูลทั้งหมดในเครื่องด้วยไฟล์สำรอง', 'Thay thế toàn bộ dữ liệu trên máy bằng bản sao lưu');
+  String get bkMergedOk => _t('Progres berhasil digabungkan!', 'Progress merged cleanly!', 'ผสานความคืบหน้าสำเร็จแล้ว!', 'Đã gộp tiến độ thành công!');
+
+  String get bkUndoTitle => _t('Batalkan Restore Terakhir', 'Undo Last Restore', 'ยกเลิกการกู้คืนล่าสุด', 'Hoàn tác lần khôi phục gần nhất');
+  String bkUndoSub(String date) => _t('Kembalikan ke snapshot pengaman sebelum restore ($date)', 'Revert to safety snapshot saved before restore ($date)', 'ย้อนกลับไปยังจุดปลอดภัยก่อนกู้คืน ($date)', 'Quay về bản chụp an toàn trước khi khôi phục ($date)');
+  String get bkUndoDone => _t('Berhasil dikembalikan ke kondisi sebelum restore.', 'Reverted to state before last restore.', 'ย้อนกลับสู่สถานะก่อนกู้คืนแล้ว', 'Đã hoàn tác về trạng thái trước khi khôi phục.');
 }

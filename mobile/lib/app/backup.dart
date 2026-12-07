@@ -1,21 +1,26 @@
-/// Progress backup codes (backup.js): one line of text, "XUECI1:" + base64url(deflate-raw(JSON)) or "XUECI0:" +
-/// base64url(JSON). Backward compatible with v1.x codes; now also preserves donor seal (`xc_dn`), rewards (`xc_rw`),
-/// Sharp Ear (`xc_ear`), the weekly look backs (`xc_wrap`), ambiguous cloze pairs
-/// (`xc_amb`), daily challenges (`xc_game`), full UI preferences, and fitted parameter metadata (`wMeta`), clears
-/// stale local keys on full restore, and caps raw DEFLATE output to prevent decompression bombs.
+/// Progress backup & cross-device smart merge:
+/// - Binary `.huhulingo` file & Google Drive format: `"HUHU2\n"` + deflate-raw(JSON v3 with full answer logs).
+/// - Legacy text codes (backward compatible with v1.x/v2.0): `"XUECI1:"` + base64url(deflate-raw(JSON)) or `"XUECI0:"` +
+///   base64url(JSON). Automatically accepted when importing `.txt` files too.
+/// - Smart Merge (`RestoreMode.merge`) combines progress across two devices without losing recent reviews, streak days,
+///   answer logs, grammar, BCT, HSKK, rewards, Sharp Ear, look backs, or earned realms.
+/// - Local Pre-Restore Undo Snapshot lets the learner revert the last restore with one tap.
 library;
 
 import 'dart:convert';
-import 'dart:io' show ZLibCodec, RawZLibFilter;
+import 'dart:io' show File, RawZLibFilter, ZLibCodec;
+import 'dart:math' as math;
+import 'dart:typed_data';
 
-import '../engine/js.dart';
 import '../data/words.dart' show langs;
+import '../engine/js.dart';
 import '../engine/model.dart';
 import '../i18n/l10.dart' show jsTruthy;
 import 'app.dart';
 import 'grammar.dart' show gramBooks;
 import 'hskk.dart';
 import 'mastery.dart';
+import 'native.dart';
 import 'speech.dart' show spkLevels;
 
 String _b64(List<int> u) => base64Url.encode(u).replaceAll('=', '');
@@ -28,6 +33,7 @@ List<int> _unb64(String t) {
 }
 
 const int _maxDecompressedBytes = 16 * 1024 * 1024; // 16 MB safety cap against zip-bomb payloads
+const List<int> _huhuMagic = [0x48, 0x55, 0x48, 0x55, 0x32, 0x0A]; // "HUHU2\n"
 final _rawEnc = ZLibCodec(raw: true, level: 9);
 
 List<int> _decodeBounded(List<int> compressed) {
@@ -45,20 +51,21 @@ List<int> _decodeBounded(List<int> compressed) {
   return out;
 }
 
-/// the code for this phone's progress
-String makeCode(App a) {
+Map<String, Object?> _buildPayload(App a, {required bool includeLogs}) {
   final lm = a.lm;
   final mem = lm.exportMem();
   final days = lm.studyDays().toList()..sort();
   final dn = a.store.get('xc_dn', null);
   final amb = a.store.get('xc_amb', null);
   final game = a.store.get('xc_game', null);
-  final o = {
+  final logs = includeLogs ? lm.allLog() : const <LogE>[];
+  return {
     'app': 'xueci',
-    'v': 2,
+    'v': includeLogs ? 3 : 2,
     'at': a.nowMs(),
     'stats': lm.stats,
     'mem': {for (final e in mem.entries) e.key: e.value.toJson()},
+    if (includeLogs && logs.isNotEmpty) 'log': [for (final e in logs) e.toJson()],
     'goal': lm.goal,
     'w': lm.params,
     if (lm.wMeta != null) 'wm': lm.wMeta,
@@ -92,15 +99,38 @@ String makeCode(App a) {
     'lang': a.langPref,
     'theme': a.theme,
   };
-  return 'XUECI1:${_b64(_rawEnc.encode(utf8.encode(jsJson(o))))}';
 }
 
-/// a checked code, ready to apply
+/// Legacy single-line text code (kept for backward compatibility & tests).
+String makeCode(App a) => 'XUECI1:${_b64(_rawEnc.encode(utf8.encode(jsJson(_buildPayload(a, includeLogs: false)))))}';
+
+/// Compact compressed binary `.huhulingo` payload (includes full answer logs by default).
+Uint8List makeBackupBytes(App a, {bool includeLogs = true}) {
+  final compressed = _rawEnc.encode(utf8.encode(jsJson(_buildPayload(a, includeLogs: includeLogs))));
+  final out = Uint8List(_huhuMagic.length + compressed.length);
+  out.setRange(0, _huhuMagic.length, _huhuMagic);
+  out.setRange(_huhuMagic.length, out.length, compressed);
+  return out;
+}
+
+/// Suggested default filename for a `.huhulingo` backup file.
+String backupFilename(int ms) {
+  final d = DateTime.fromMillisecondsSinceEpoch(ms);
+  final y = d.year.toString().padLeft(4, '0');
+  final m = d.month.toString().padLeft(2, '0');
+  final day = d.day.toString().padLeft(2, '0');
+  return 'Huhulingo-$y-$m-$day.huhulingo';
+}
+
+enum RestoreMode { merge, replace }
+
+/// A checked backup snapshot, ready to apply via [RestoreMode.merge] or [RestoreMode.replace].
 class Restore {
   final Map<String, List<num>> stats;
   final int at;
   final Object? ui, lang, theme, w, wm, lvl, rest, tests, mock, days, spk, gram, bct, dn, amb, game, rw, ear, wrap;
   final Map<String, Mem>? mem;
+  final List<LogE>? logs;
   final bool hasGoal;
   final Object? goal;
   Restore({
@@ -110,6 +140,7 @@ class Restore {
     this.lang,
     this.theme,
     this.mem,
+    this.logs,
     required this.hasGoal,
     this.goal,
     this.w,
@@ -130,9 +161,107 @@ class Restore {
     this.wrap,
   });
   bool get gate => lvl is Map && jsTruthy((lvl as Map)['gate']);
+  int get logCount => logs?.length ?? 0;
+  int get realm => (lvl is Map && (lvl as Map)['r'] is num) ? ((lvl as Map)['r'] as num).toInt() : 0;
 }
 
-/// finds a code inside any pasted text and checks every entry; null when there is none or it is broken
+bool _hasMagic(Uint8List b) {
+  if (b.length <= _huhuMagic.length) return false;
+  for (var i = 0; i < _huhuMagic.length; i++) {
+    if (b[i] != _huhuMagic[i]) return false;
+  }
+  return true;
+}
+
+Future<Restore?> _parsePayloadMap(App a, Object? o) async {
+  if (o is! Map || o['app'] != 'xueci' || o['stats'] is! Map) return null;
+  var lvl = o['lvl'];
+  if (lvl is Map && jsTruthy(lvl['gate'])) {
+    final h = lvl['hist'] is List ? lvl['hist'] as List : const [];
+    final bt = h.any((e) => e is List && e.length > 2 && e[0] is num && (e[0] as num) >= 7 && e[2] == 'bt');
+    final mm = o['mem'] is Map ? o['mem'] as Map : const {};
+    final six = a.by(6);
+    final solid6 = six.where((d) {
+      final e = mm[d.id];
+      return e is Map && e['w'] is List && (e['w'] as List).length > 1 && e['w'][1] is num && (e['w'][1] as num) >= 10;
+    }).length;
+    if (!bt || solid6 < six.length * .5) {
+      lvl = Map<String, dynamic>.from(lvl)
+        ..remove('gate')
+        ..remove('gs');
+    }
+  }
+  final extra = lvl is Map && jsTruthy(lvl['gate']) && !a.band ? await a.bandIds() : null;
+  bool known(String k) => a.vocab.idx.containsKey(k) || (extra != null && extra.contains(k));
+  final st = <String, List<num>>{};
+  (o['stats'] as Map).forEach((k, e) {
+    if (!known('$k') || e is! List || e.length < 2 || !e.every((x) => x is num && x.isFinite && x >= 0)) return;
+    final r = (e[0] as num).floor(), w = (e[1] as num).floor();
+    st['$k'] = [r, w, ((e.length > 2 ? e[2] as num : r - w).floor()).clamp(0, maxL)];
+  });
+
+  List<LogE>? logs;
+  if (o['log'] is List) {
+    final rawLogs = o['log'] as List;
+    final parsed = <LogE>[];
+    for (final item in rawLogs) {
+      final e = LogE.fromJson(item);
+      if (e != null && known(e.id)) parsed.add(e);
+      if (parsed.length >= 30000) break;
+    }
+    logs = parsed;
+  }
+
+  return Restore(
+    stats: st,
+    at: o['at'] is num && (o['at'] as num) > 0 ? (o['at'] as num).toInt() : a.nowMs(),
+    ui: o['ui'],
+    lang: o['lang'],
+    theme: o['theme'],
+    mem: o['mem'] != null ? a.lm.importMem(o['mem'], extra) : null,
+    logs: logs,
+    hasGoal: o.containsKey('goal'),
+    goal: o['goal'],
+    w: o['w'],
+    wm: o['wm'],
+    lvl: lvl,
+    rest: o['rest'],
+    tests: o['tests'],
+    mock: o['mock'],
+    days: o['days'],
+    spk: o['spk'],
+    gram: o['gram'],
+    bct: o['bct'],
+    dn: o['dn'],
+    amb: o['amb'],
+    game: o['game'],
+    rw: o['rw'],
+    ear: o['ear'],
+    wrap: o['wrap'],
+  );
+}
+
+/// Reads either a binary `.huhulingo` (`HUHU2\n`) file or a text file containing a legacy `XUECI1:`/`XUECI0:` code.
+Future<Restore?> readBackupBytes(App a, Uint8List bytes) async {
+  if (bytes.isEmpty || bytes.length > _maxDecompressedBytes) return null;
+  if (_hasMagic(bytes)) {
+    try {
+      final u = _decodeBounded(bytes.sublist(_huhuMagic.length));
+      final o = json.decode(utf8.decode(u));
+      return await _parsePayloadMap(a, o);
+    } catch (_) {
+      return null;
+    }
+  }
+  try {
+    final txt = utf8.decode(bytes, allowMalformed: true);
+    return await readCode(a, txt);
+  } catch (_) {
+    return null;
+  }
+}
+
+/// Finds a legacy code inside any text and checks every entry; null when there is none or it is broken.
 Future<Restore?> readCode(App a, String text) async {
   final m = RegExp(r'XUECI([01]):([A-Za-z0-9_-]+)').firstMatch(text.replaceAll(RegExp(r'\s+'), ''));
   if (m == null) return null;
@@ -144,64 +273,90 @@ Future<Restore?> readCode(App a, String text) async {
       return null;
     }
     final o = json.decode(utf8.decode(u));
-    if (o is! Map || o['app'] != 'xueci' || o['stats'] is! Map) return null;
-    var lvl = o['lvl'];
-    if (lvl is Map && jsTruthy(lvl['gate'])) {
-      final h = lvl['hist'] is List ? lvl['hist'] as List : const [];
-      final bt = h.any((e) => e is List && e.length > 2 && e[0] is num && (e[0] as num) >= 7 && e[2] == 'bt');
-      final mm = o['mem'] is Map ? o['mem'] as Map : const {};
-      final six = a.by(6);
-      final solid6 = six.where((d) {
-        final e = mm[d.id];
-        return e is Map && e['w'] is List && (e['w'] as List).length > 1 && e['w'][1] is num && (e['w'][1] as num) >= 10;
-      }).length;
-      if (!bt || solid6 < six.length * .5) {
-        lvl = Map<String, dynamic>.from(lvl)
-          ..remove('gate')
-          ..remove('gs');
-      }
-    }
-    final extra = lvl is Map && jsTruthy(lvl['gate']) && !a.band ? await a.bandIds() : null;
-    bool known(String k) => a.vocab.idx.containsKey(k) || (extra != null && extra.contains(k));
-    final st = <String, List<num>>{};
-    (o['stats'] as Map).forEach((k, e) {
-      if (!known('$k') || e is! List || e.length < 2 || !e.every((x) => x is num && x.isFinite && x >= 0)) return;
-      final r = (e[0] as num).floor(), w = (e[1] as num).floor();
-      st['$k'] = [r, w, ((e.length > 2 ? e[2] as num : r - w).floor()).clamp(0, maxL)];
-    });
-    return Restore(
-      stats: st,
-      at: o['at'] is num && (o['at'] as num) > 0 ? (o['at'] as num).toInt() : a.nowMs(),
-      ui: o['ui'],
-      lang: o['lang'],
-      theme: o['theme'],
-      mem: o['mem'] != null ? a.lm.importMem(o['mem'], extra) : null,
-      hasGoal: o.containsKey('goal'),
-      goal: o['goal'],
-      w: o['w'],
-      wm: o['wm'],
-      lvl: lvl,
-      rest: o['rest'],
-      tests: o['tests'],
-      mock: o['mock'],
-      days: o['days'],
-      spk: o['spk'],
-      gram: o['gram'],
-      bct: o['bct'],
-      dn: o['dn'],
-      amb: o['amb'],
-      game: o['game'],
-      rw: o['rw'],
-      ear: o['ear'],
-      wrap: o['wrap'],
-    );
+    return await _parsePayloadMap(a, o);
   } catch (_) {
     return null;
   }
 }
 
-/// applies a checked code in place (no restart): replaces stale progress cleanly
-Future<bool> applyCode(App a, Restore b) async {
+// ---------------------------------------------------------------- Pre-Restore Undo Snapshot
+Uint8List? _memUndoBytes;
+int? _memUndoAt;
+const _undoFileName = 'pre-restore.huhulingo';
+
+Future<File?> _undoFile() async {
+  final dir = await Native.I.filesDir();
+  if (dir == null || dir.isEmpty) return null;
+  return File('$dir/$_undoFileName');
+}
+
+/// Captures a local safety snapshot before applying any restore so the user can revert with one tap.
+Future<void> saveUndoSnapshot(App a) async {
+  final bytes = makeBackupBytes(a, includeLogs: true);
+  final at = a.nowMs();
+  _memUndoBytes = bytes;
+  _memUndoAt = at;
+  try {
+    final f = await _undoFile();
+    if (f != null) {
+      await f.writeAsBytes(bytes, flush: true);
+    }
+  } catch (_) {}
+}
+
+/// Returns the timestamp (ms) of the available pre-restore undo snapshot, or null if none exists.
+Future<int?> undoSnapshotAt() async {
+  if (_memUndoBytes != null && _memUndoAt != null) return _memUndoAt;
+  try {
+    final f = await _undoFile();
+    if (f != null && await f.exists()) {
+      final stat = await f.stat();
+      return stat.modified.millisecondsSinceEpoch;
+    }
+  } catch (_) {}
+  return null;
+}
+
+Future<bool> hasUndoSnapshot() async => (await undoSnapshotAt()) != null;
+
+Future<void> clearUndoSnapshot() async {
+  _memUndoBytes = null;
+  _memUndoAt = null;
+  try {
+    final f = await _undoFile();
+    if (f != null && await f.exists()) await f.delete();
+  } catch (_) {}
+}
+
+/// Reverts the last restore using the saved pre-restore snapshot and clears it.
+Future<bool> restoreUndoSnapshot(App a) async {
+  Uint8List? bytes = _memUndoBytes;
+  if (bytes == null) {
+    try {
+      final f = await _undoFile();
+      if (f != null && await f.exists()) bytes = await f.readAsBytes();
+    } catch (_) {}
+  }
+  if (bytes == null || bytes.isEmpty) return false;
+  final snap = await readBackupBytes(a, bytes);
+  if (snap == null) return false;
+  final ok = await applyRestore(a, snap, mode: RestoreMode.replace, saveUndo: false);
+  if (ok) await clearUndoSnapshot();
+  return ok;
+}
+
+// ---------------------------------------------------------------- Apply (Replace & Smart Merge)
+
+/// Applies a checked backup in place (full replace — preserves legacy `applyCode` contract).
+Future<bool> applyCode(App a, Restore b) => applyRestore(a, b, mode: RestoreMode.replace, saveUndo: false);
+
+/// Applies a checked backup using [mode] (`merge` or `replace`), optionally saving an Undo snapshot first.
+Future<bool> applyRestore(
+  App a,
+  Restore b, {
+  RestoreMode mode = RestoreMode.replace,
+  bool saveUndo = true,
+}) async {
   if (b.gate && !a.band) {
     try {
       await a.openBand();
@@ -210,9 +365,20 @@ Future<bool> applyCode(App a, Restore b) async {
       return false;
     }
   }
+  if (saveUndo) await saveUndoSnapshot(a);
+  if (mode == RestoreMode.merge) {
+    return _applyMerge(a, b);
+  }
+  return _applyReplace(a, b);
+}
+
+Future<bool> _applyReplace(App a, Restore b) async {
   final lm = a.lm;
-  // Clear prior answer logs so old device logs never mix with restored progress.
+  // Clear prior answer logs, then restore logs if this backup carries them (HUHU2).
   lm.clearLogs();
+  if (b.logs != null && b.logs!.isNotEmpty) {
+    lm.restoreLogs(b.logs!);
+  }
   lm.stats = b.stats;
   lm.saveStats();
   if (b.hasGoal) {
@@ -245,6 +411,375 @@ Future<bool> applyCode(App a, Restore b) async {
   a.ear.restore(b.ear);
   a.wraps.restore(b.wrap);
   a.syncRest();
+  await _applyUiPrefs(a, b);
+  a.setLevel(a.level);
+  return true;
+}
+
+double _memLastT(Mem m) => m.w.length >= 3 ? m.w[2] : -1;
+
+Mem _mergeMem(Mem a, Mem b) {
+  final aNewer = _memLastT(a) >= _memLastT(b);
+  final primary = aNewer ? a : b;
+  final other = aNewer ? b : a;
+  List<double>? pickSk(List<double>? sa, List<double>? sb) {
+    if (sa == null) return sb == null ? null : List.of(sb);
+    if (sb == null) return List.of(sa);
+    final ta = sa.length >= 3 ? sa[2] : -1;
+    final tb = sb.length >= 3 ? sb[2] : -1;
+    return List.of(ta >= tb ? sa : sb);
+  }
+
+  final firstSeen = (a.i > 0 && b.i > 0) ? math.min(a.i, b.i) : math.max(a.i, b.i);
+  final firstSolid = (a.k != null && b.k != null) ? math.min(a.k!, b.k!) : (a.k ?? b.k);
+  final legacyL = (a.L != null && b.L != null) ? math.max(a.L!, b.L!) : (a.L ?? b.L);
+  return Mem(
+    w: List.of(primary.w.isNotEmpty ? primary.w : other.w),
+    i: firstSeen,
+    L: legacyL,
+    p: primary.p ?? other.p,
+    k: firstSolid,
+    m: pickSk(a.m, b.m),
+    f: pickSk(a.f, b.f),
+    s: pickSk(a.s, b.s),
+  );
+}
+
+Map<String, List<num>> _mergeFiveTupleMap(Map<String, List<num>> cur, Object? raw) {
+  final out = <String, List<num>>{
+    for (final e in cur.entries) e.key: List<num>.of(e.value),
+  };
+  if (raw is! Map) return out;
+  raw.forEach((k, v) {
+    if (k is! String || v is! List || v.length != 5 || !v.every((x) => x is num && x.isFinite)) return;
+    final d = (v[0] as num).toDouble();
+    final s = (v[1] as num).toDouble();
+    final t = jsRound(v[2] as num);
+    final n = (v[3] as num).toInt();
+    final r = (v[4] as num).toInt();
+    if (d < 1 || d > 10 || s <= 0 || n < 0 || r < 0 || r > n) return;
+    final prev = out[k];
+    if (prev == null || t > prev[2] || (t == prev[2] && n > prev[3])) {
+      out[k] = [d, s, t, n, r];
+    }
+  });
+  return out;
+}
+
+Map<String, dynamic> _mergeSpk(Map<String, dynamic> cur, Object? raw) {
+  final inc = SpkLog.clean(raw);
+  if (inc == null) return Map<String, dynamic>.from(cur);
+  final out = Map<String, dynamic>.from(cur);
+
+  // Merge mock exams deduplicated by (timestamp, level)
+  final mockMap = <String, List>{};
+  for (final src in [cur['m'], inc['m']]) {
+    if (src is List) {
+      for (final x in src) {
+        if (x is List && x.length >= 4) mockMap['${x[0]}:${x[1]}'] = x;
+      }
+    }
+  }
+  if (mockMap.isNotEmpty) {
+    final list = mockMap.values.toList()..sort((a, b) => (a[0] as num).compareTo(b[0] as num));
+    out['m'] = list.length > 50 ? list.sublist(list.length - 50) : list;
+  }
+
+  // Merge counters (take max per key)
+  for (final key in const ['n', 'c']) {
+    final m = <String, int>{};
+    for (final src in [cur[key], inc[key]]) {
+      if (src is Map) {
+        src.forEach((k, v) {
+          if (v is num) {
+            final iv = v.toInt();
+            m['$k'] = math.max(m['$k'] ?? 0, iv);
+          }
+        });
+      }
+    }
+    if (m.isNotEmpty) out[key] = m;
+  }
+
+  // Merge daily speaking stats (keep higher count for same day)
+  final days = <String, List<int>>{};
+  for (final src in [cur['d'], inc['d']]) {
+    if (src is Map) {
+      src.forEach((k, v) {
+        if (v is List && v.length == 2 && v.every((x) => x is num)) {
+          final c = (v[0] as num).toInt(), sum = (v[1] as num).toInt();
+          final prev = days['$k'];
+          if (prev == null || c > prev[0]) days['$k'] = [c, sum];
+        }
+      });
+    }
+  }
+  if (days.isNotEmpty) {
+    final keep = days.keys.map(int.tryParse).whereType<int>().toList()..sort();
+    for (final k in keep.take(math.max(0, keep.length - 30))) {
+      days.remove('$k');
+    }
+    out['d'] = days;
+  }
+  return out;
+}
+
+Map<String, dynamic>? _mergeLvl(Map<String, dynamic>? cur, Object? raw) {
+  if (raw is! Map) return cur;
+  if (cur == null) return Map<String, dynamic>.from(raw);
+  final out = Map<String, dynamic>.from(cur);
+  final curR = cur['r'] is num ? (cur['r'] as num).toInt() : 0;
+  final incR = raw['r'] is num ? (raw['r'] as num).toInt() : 0;
+  if (incR > curR) {
+    out['r'] = incR;
+    if (raw['lv'] is num) out['lv'] = raw['lv'];
+    if (raw['at'] is num) out['at'] = raw['at'];
+    if (raw['src'] is String) out['src'] = raw['src'];
+  }
+  if (jsTruthy(raw['gate']) && !jsTruthy(out['gate'])) out['gate'] = raw['gate'];
+  if (jsTruthy(raw['gs']) && !jsTruthy(out['gs'])) out['gs'] = raw['gs'];
+  final curPt = cur['pt'] is num ? (cur['pt'] as num).toInt() : 0;
+  final incPt = raw['pt'] is num ? (raw['pt'] as num).toInt() : 0;
+  if (incPt > curPt) {
+    out['pt'] = raw['pt'];
+    if (raw['th'] != null) out['th'] = raw['th'];
+    if (raw['per'] != null) out['per'] = raw['per'];
+  }
+  // Merge history entries deduplicated by (level, timestamp, source)
+  final histMap = <String, List>{};
+  for (final src in [cur['hist'], raw['hist']]) {
+    if (src is List) {
+      for (final e in src) {
+        if (e is List && e.length >= 3) histMap['${e[0]}:${e[1]}:${e[2]}'] = e;
+      }
+    }
+  }
+  if (histMap.isNotEmpty) {
+    final hist = histMap.values.toList()..sort((a, b) => (a[1] as num).compareTo(b[1] as num));
+    out['hist'] = hist;
+  }
+  return out;
+}
+
+Map<String, dynamic>? _mergeRewards(Map<String, dynamic>? cur, Object? raw) {
+  if (raw is! Map) return cur;
+  final out = cur == null ? <String, dynamic>{} : Map<String, dynamic>.from(cur);
+  for (final key in const ['g', 'u']) {
+    final m = <String, dynamic>{};
+    for (final src in [out[key], raw[key]]) {
+      if (src is Map) {
+        src.forEach((k, v) {
+          if (v is num) {
+            final prev = m['$k'];
+            // Preserve earliest earned timestamp
+            m['$k'] = (prev is num && prev < v) ? prev : v;
+          }
+        });
+      }
+    }
+    if (m.isNotEmpty) out[key] = m;
+  }
+  if (out['t'] == null && raw['t'] is String) out['t'] = raw['t'];
+  if (raw['c'] is Map) {
+    final curC = out['c'] is Map ? Map<String, dynamic>.from(out['c'] as Map) : <String, dynamic>{};
+    final incC = raw['c'] as Map;
+    final curN = curC['n'] is num ? (curC['n'] as num).toInt() : 0;
+    final incN = incC['n'] is num ? (incC['n'] as num).toInt() : 0;
+    if (incN > curN) curC['n'] = incN;
+    final used = <int>{};
+    for (final src in [curC['u'], incC['u']]) {
+      if (src is List) {
+        for (final x in src) {
+          if (x is num) used.add(x.toInt());
+        }
+      }
+    }
+    if (used.isNotEmpty) curC['u'] = used.toList()..sort();
+    if (curC.isNotEmpty) out['c'] = curC;
+  }
+  return out.isEmpty ? null : out;
+}
+
+Map<String, dynamic> _mergeEar(Map<String, dynamic> cur, Object? raw) {
+  if (raw is! Map) return Map<String, dynamic>.from(cur);
+  final pOut = <String, List<int>>{};
+  for (final src in [cur['p'], raw['p']]) {
+    if (src is Map) {
+      src.forEach((k, v) {
+        if (v is List) {
+          final days = <int>{...(pOut['$k'] ?? const [])};
+          for (final x in v) {
+            if (x is num) days.add(x.toInt());
+          }
+          final sorted = days.toList()..sort();
+          pOut['$k'] = sorted.length > 3 ? sorted.sublist(sorted.length - 3) : sorted;
+        }
+      });
+    }
+  }
+  final wOut = <String, num>{};
+  for (final src in [cur['w'], raw['w']]) {
+    if (src is Map) {
+      src.forEach((k, v) {
+        if (v is num) wOut['$k'] = math.max(wOut['$k'] ?? 0, v);
+      });
+    }
+  }
+  return {'p': pOut, 'w': wOut};
+}
+
+Map<String, dynamic>? _mergeWraps(Map<String, dynamic>? cur, Object? raw) {
+  if (raw is! Map || raw['w'] is! Map) return cur;
+  final w = <String, dynamic>{};
+  if (cur != null && cur['w'] is Map) {
+    (cur['w'] as Map).forEach((k, v) => w['$k'] = v);
+  }
+  (raw['w'] as Map).forEach((k, v) {
+    if (v is! Map) return;
+    final prev = w['$k'];
+    if (prev is! Map || ((v['a'] as num? ?? 0) > (prev['a'] as num? ?? 0))) {
+      w['$k'] = v;
+    }
+  });
+  return w.isEmpty ? null : {'w': w};
+}
+
+Future<bool> _applyMerge(App a, Restore b) async {
+  final lm = a.lm;
+  final wasNewbie = a.isNewbie();
+
+  // 1. Merge FSRS word memory (per word, latest review wins + preserve earliest firstSeen/firstSolid)
+  final mergedMem = <String, Mem>{
+    for (final e in lm.mem.entries) e.key: e.value.clone(),
+  };
+  if (b.mem != null) {
+    b.mem!.forEach((id, inc) {
+      final prev = mergedMem[id];
+      mergedMem[id] = prev == null ? inc.clone() : _mergeMem(prev, inc);
+    });
+  }
+
+  // 2. Merge per-word stats (keep higher practice counts and max level)
+  final mergedStats = <String, List<num>>{
+    for (final e in lm.stats.entries) e.key: List<num>.of(e.value),
+  };
+  b.stats.forEach((id, inc) {
+    final prev = mergedStats[id];
+    if (prev == null) {
+      mergedStats[id] = List<num>.of(inc);
+    } else {
+      final pr = prev[0].toInt(), pw = prev[1].toInt(), pl = prev[2].toInt();
+      final ir = inc[0].toInt(), iw = inc[1].toInt(), il = inc[2].toInt();
+      mergedStats[id] = [math.max(pr, ir), math.max(pw, iw), math.max(pl, il).clamp(0, maxL)];
+    }
+  });
+
+  // 3. Merge answer logs deduplicated by (t, id, q, g, ms)
+  if (b.logs != null && b.logs!.isNotEmpty) {
+    final logMap = <String, LogE>{};
+    for (final e in lm.allLog()) {
+      logMap['${e.t}|${e.id}|${e.q}|${e.g}|${e.ms}'] = e;
+    }
+    for (final e in b.logs!) {
+      logMap['${e.t}|${e.id}|${e.q}|${e.g}|${e.ms}'] = e;
+    }
+    lm.restoreLogs(logMap.values.toList());
+  }
+
+  // 4. Commit merged stats, memory, goal, and FSRS params
+  lm.stats = mergedStats;
+  lm.saveStats();
+  final useGoal = lm.goal ?? (b.hasGoal ? b.goal : null);
+  final useW = lm.wMeta != null ? lm.params : (b.w ?? lm.params);
+  final useWm = lm.wMeta ?? b.wm;
+  lm.replace(mergedMem, goal_: useGoal, w: useW, wm: useWm);
+
+  // 5. Merge level/realm, study days, mocks, tests, rest, amb, game
+  lm.restoreLevel(_mergeLvl(lm.lvInfo, b.lvl));
+
+  final daySet = <int>{...lm.studyDays()};
+  if (b.days is List) {
+    for (final x in b.days as List) {
+      if (x is num) daySet.add(x.toInt());
+    }
+  }
+  final mergedDays = daySet.toList()..sort();
+
+  final testSet = <int>{...lm.tests};
+  if (b.tests is List) {
+    for (final x in b.tests as List) {
+      if (x is num) testSet.add(jsRound(x));
+    }
+  }
+  final mergedTests = testSet.toList()..sort();
+
+  final mockMap = <String, List<dynamic>>{};
+  for (final x in lm.mocks) {
+    if (x.length >= 5) mockMap['${x[0]}:${x[1]}'] = x;
+  }
+  if (b.mock is List) {
+    for (final x in b.mock as List) {
+      if (x is List && x.length >= 5) mockMap['${x[0]}:${x[1]}'] = x;
+    }
+  }
+  final mergedMocks = mockMap.values.toList()..sort((x, y) => (x[0] as num).compareTo(y[0] as num));
+
+  final mergedAmb = <String>{...lm.amb};
+  if (b.amb is List) mergedAmb.addAll((b.amb as List).whereType<String>());
+
+  final mergedGame = Map<String, dynamic>.from(lm.game);
+  if (b.game is Map) {
+    final incG = b.game as Map;
+    final curDone = (mergedGame['done'] as num? ?? 0).toInt();
+    final incDone = (incG['done'] as num? ?? 0).toInt();
+    if (incDone > curDone) mergedGame['done'] = incDone;
+    if (mergedGame['day'] == null && incG['day'] != null) mergedGame['day'] = incG['day'];
+  }
+
+  lm.restoreExtra({
+    'tests': mergedTests,
+    'rest': lm.rest.isNotEmpty ? lm.rest : b.rest,
+    'days': mergedDays,
+    'mock': mergedMocks,
+    'amb': mergedAmb.toList(),
+    'game': mergedGame,
+  });
+
+  // 6. Merge HSKK, Grammar, BCT, Donor seal, Rewards, Sharp Ear, Look Back
+  a.setSpkLog(_mergeSpk(a.spkLog.j, b.spk));
+  a.gprog.restore(_mergeFiveTupleMap(a.gprog.j, b.gram));
+  a.bprog.restore(_mergeFiveTupleMap(a.bprog.j, b.bct));
+
+  if (b.dn is Map) {
+    final curDn = a.store.get('xc_dn', null);
+    final curN = curDn is Map && curDn['n'] is num ? (curDn['n'] as num).toInt() : 0;
+    final curR = curDn is Map && curDn['r'] is List ? {for (final x in curDn['r'] as List) if (x is num) x.toInt()} : <int>{};
+    final dn = b.dn as Map;
+    final incN = dn['n'] is num && (dn['n'] as num) >= 0 ? (dn['n'] as num).toInt() : 0;
+    final incR = dn['r'] is List ? {for (final x in dn['r'] as List) if (x is num) x.toInt()} : <int>{};
+    final maxN = math.max(curN, incN);
+    final unionR = {...curR, ...incR}.toList()..sort();
+    if (maxN > 0 || unionR.isNotEmpty) {
+      a.store.set('xc_dn', {'n': maxN, 'r': unionR});
+    }
+  }
+
+  final mergedRw = _mergeRewards(a.rw.exportJ(), b.rw);
+  if (mergedRw != null) a.rw.restore(mergedRw);
+  a.ear.restore(_mergeEar(a.ear.j, b.ear));
+  final mergedWraps = _mergeWraps(a.wraps.exportJ(), b.wrap);
+  if (mergedWraps != null) a.wraps.restore(mergedWraps);
+
+  a.syncRest();
+  // Only adopt incoming UI prefs if this phone was fresh/empty; otherwise keep local UI prefs!
+  if (wasNewbie) {
+    await _applyUiPrefs(a, b);
+  }
+  a.setLevel(a.level);
+  return true;
+}
+
+Future<void> _applyUiPrefs(App a, Restore b) async {
   final ui = b.ui;
   if (ui is Map) {
     if (ui['level'] is num && a.vocab.levels.contains((ui['level'] as num).toInt())) {
@@ -269,6 +804,4 @@ Future<bool> applyCode(App a, Restore b) async {
     await a.setLang(b.lang as String, silent: true);
   }
   if (themes.contains(b.theme) && b.theme != a.theme) a.setTheme(b.theme as String);
-  a.setLevel(a.level);
-  return true;
 }

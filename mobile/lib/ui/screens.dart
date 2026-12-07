@@ -8,6 +8,7 @@ import '../app/native.dart';
 import '../i18n/l10.dart' show jsTruthy;
 import 'dart:async';
 
+import 'backup_sheet.dart' show openBackupWithBytes;
 import 'bct_stats.dart';
 import 'bct_study.dart';
 import 'donate.dart';
@@ -95,11 +96,22 @@ void wireSheets() {
         // one question a start: the HSK exam's result first, else the BCT exam's
         if (c != null && c.mounted && !askExamResult(c)) askBctExamResult(c);
       });
+      // Opt-in Google Drive Sync: quietly refresh status and sync if connected & due.
+      app.driveSync.refreshStatus().then((_) => app.driveSync.syncIfDue(app));
     }
     // v1.4 the word widget: a tap on its hanzi opens that word in the List (at start, or while the app runs)
     Native.I.openWord = app.openWidgetWord;
     Native.I.takeWord().then((w) {
       if (w != null && w.isNotEmpty) app.openWidgetWord(w);
+    });
+    // Open .huhulingo backup files directly from Files / Downloads / chat apps
+    Native.I.openBackupFile = (bytes) {
+      final c = navKey.currentContext;
+      if (c != null && c.mounted && bytes.isNotEmpty) openBackupWithBytes(c, bytes);
+    };
+    Native.I.takeBackupFile().then((bytes) {
+      final c = navKey.currentContext;
+      if (bytes != null && bytes.isNotEmpty && c != null && c.mounted) openBackupWithBytes(c, bytes);
     });
     // v14: the realm widget's skies, painted by the app once per version of the painting (after the opening)
     if (Native.I.isAndroid) Timer(const Duration(seconds: 4), () => writeWidgetSkies());
