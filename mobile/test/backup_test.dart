@@ -270,7 +270,7 @@ void main() {
 
     final ctx = navKey.currentContext!;
     openBackup(ctx);
-    await t.pumpAndSettle();
+    await t.pump(const Duration(milliseconds: 600));
 
     // Clean UI: Google Drive + File actions, zero XUECI1 TextField!
     expect(find.text('Google Drive Sync'), findsOneWidget);
