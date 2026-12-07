@@ -162,7 +162,7 @@ function scroll(id, zh, ink, paper, cord) {
   <rect x="36" y="20" width="48" height="84" fill="${paper}" stroke="${INK}" stroke-width="1.2"/>
   <rect x="40" y="25" width="40" height="74" fill="#fbf4e4" stroke="#c9b48a" stroke-width=".8"/>
   ${vert.map((c, i) => `<text x="60" y="${y0 + i * gap}" text-anchor="middle" font-family="Ma Shan Zheng" font-size="${fs}" fill="${ink}">${c}</text>`).join('')}
-  <rect x="62" y="88" width="9" height="9" rx="1" fill="#c8372d" transform="rotate(-6 66 92)"/>
+  <rect x="69" y="89" width="8" height="8" rx="1" fill="#c8372d" transform="rotate(-6 73 93)"/>
   <rect x="30" y="102" width="60" height="7" rx="3.5" fill="#6b3e22" stroke="${INK}" stroke-width="1.2"/><circle cx="29" cy="105.5" r="3" fill="${GOLD}" stroke="${INK}" stroke-width=".8"/><circle cx="91" cy="105.5" r="3" fill="${GOLD}" stroke="${INK}" stroke-width=".8"/>`;
 }
 B.tingfeng = () => scroll('tingfeng', '听风者', '#1f3f5f', '#7fa7c4', '#3f5f7f');
@@ -197,6 +197,27 @@ B.r180 = () => relic('r180', '青铜剑', huhu({cx: 52, cy: 54, s: .46, robe: '#
 B.r365 = () => relic('r365', '仙鹤', `${cloud(6, 74, 1.4)}${cloud(80, 82, 1.2)}${cloud(30, 30, .8)}
   <g transform="translate(0 4)"><path d="M18 66Q40 52 64 62Q84 58 100 44Q92 66 70 72Q46 80 18 66Z" fill="#fbfbf7" stroke="${INK}" stroke-width="1.3"/><path d="M30 64Q44 44 62 58" fill="#fbfbf7" stroke="${INK}" stroke-width="1.2"/><path d="M98 46Q102 36 96 30" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/><circle cx="96" cy="29" r="3" fill="#c8372d"/><path d="M98 28L106 30L98 31Z" fill="#d9a441"/><path d="M18 66L8 68M20 68L10 74" stroke="${INK}" stroke-width="1.4"/><path d="M40 60L48 52L54 60Z" fill="#1f1a1d"/></g>`
   + huhu({cx: 58, cy: 40, s: .4, robe: '#c8372d', face: {open: true}, paws: [[48, 66], [70, 64]]}));
+
+// ---------------------------------------------------------------- 护法: the donors' badge (a shield) and titles
+function guard(id, zh, inner) {
+  return `<defs><clipPath id="cg${id}"><path d="M60 6L104 22V58Q104 92 60 112Q16 92 16 58V22Z"/></clipPath><linearGradient id="gg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2f5e"/><stop offset="1" stop-color="#1f1a3a"/></linearGradient></defs>
+  <path d="M60 2L108 19V58Q108 96 60 117Q12 96 12 58V19Z" fill="${GOLD}" stroke="${INK}" stroke-width="1.6"/>
+  <path d="M60 6L104 22V58Q104 92 60 112Q16 92 16 58V22Z" fill="url(#gg${id})" stroke="${INK}" stroke-width="1.1"/>
+  <g clip-path="url(#cg${id})">${sparks([[26, 34, 2.5], [94, 30, 3], [98, 62, 2]], '#fff3c4')}${inner}</g>
+  ${banner(zh, '#c8372d')}`;
+}
+// 护法 the guardian: Huhu in a gold helmet holds a banner with 护
+B.hufa = () => guard('hufa', '护法', huhu({cx: 60, cy: 46, s: .5, robe: '#8a5a1f', paws: [[44, 76], [76, 70]],
+  hat: `<path d="M26 38Q54 10 82 38L78 42H30Z" fill="#c8913a" stroke="${INK}" stroke-width="2"/><path d="M54 14V6" stroke="#c8372d" stroke-width="3" stroke-linecap="round"/>`,
+  under: `<path d="M78 72L82 22" stroke="#6b3e22" stroke-width="2.4" stroke-linecap="round"/><path d="M76 22H88V34H76Z" fill="#c8372d" stroke="${INK}" stroke-width="1"/><text x="82" y="31" text-anchor="middle" font-family="Ma Shan Zheng" font-size="8" fill="#fbeee6">护</text>`}));
+// the donors' titles: hanging scrolls on a gold halo
+const halo = `<circle cx="60" cy="62" r="55" fill="#f6e3b0" stroke="${INK}" stroke-width="1.3"/>${[...Array(16)].map((_, i) => { const a = i * Math.PI / 8, b = a + Math.PI / 16; return `<path d="M60 62L${(60 + 54 * Math.cos(a)).toFixed(1)} ${(62 + 54 * Math.sin(a)).toFixed(1)}L${(60 + 54 * Math.cos(b)).toFixed(1)} ${(62 + 54 * Math.sin(b)).toFixed(1)}Z" fill="${GOLD}"/>`; }).join('')}<circle cx="60" cy="62" r="55" fill="none" stroke="${INK}" stroke-width="1.3"/>`;
+B.pHufa = () => halo + scroll('pHufa', '护法', '#5a2a0a', '#d9a441', '#8a6a3a');
+B.pZongmen = () => halo + scroll('pZongmen', '宗门恩人', '#6a1410', '#c8372d', '#8a2a20');
+B.pJishi = () => halo + scroll('pJishi', '济世', '#123a4a', '#4f9bb0', '#2f6a7a');
+B.pHudao = () => halo + scroll('pHudao', '护道者', '#2a1f4a', '#8a7ac4', '#4a3f7a');
+// a donor's title not opened yet: the scroll's outline alone (drawn as a silhouette)
+B.pLocked = () => scroll('pLocked', '护法', '#5a2a0a', '#d9a441', '#8a6a3a');
 
 const IDS = Object.keys(B);
 const q = new URLSearchParams(location.search);

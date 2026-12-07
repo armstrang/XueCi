@@ -37,9 +37,38 @@ void main() {
     });
     testWidgets('collection, $th', (t) async {
       await t.runAsync(() => bootApp(rich(th), lang: 'id'));
-      await shot(t, 'rw-koleksi-$th', size: const Size(412, 2600), before: () => app.go('koleksi'), act: () => settle(t));
+      await shot(t, 'rw-koleksi-$th', size: const Size(412, 3400), before: () => app.go('koleksi'), act: () => settle(t));
     });
   }
+
+  // 护法: a donor sees the badge and the four titles open; the new-reward sheet after a first donation
+  testWidgets('collection, donor', (t) async {
+    await t.runAsync(
+      () => bootApp({
+        ...rich('dark'),
+        'xc_dn': '{"n":1}',
+        'xc_rw': '{"v":1,"g":{"start":1,"w100":2,"hufa":3,"pHufa":3,"pZongmen":3,"pJishi":3,"pHudao":3},"t":"pZongmen"}',
+      }, lang: 'id'),
+    );
+    await shot(t, 'rw-koleksi-donor', size: const Size(412, 3400), before: () => app.go('koleksi'), act: () => settle(t));
+  });
+  testWidgets('a donor title, locked', (t) async {
+    await t.runAsync(() => bootApp(rich('light'), lang: 'id'));
+    await shot(
+      t,
+      'rw-patron-sheet',
+      before: () => app.go('koleksi'),
+      act: () async {
+        openReward(navKey.currentContext!, 'pZongmen');
+        await t.pump(const Duration(milliseconds: 800));
+        await settle(t);
+      },
+    );
+  });
+  testWidgets('soul sea, new learner', (t) async {
+    await t.runAsync(() => bootApp({'hsk16_theme': '"dark"', 'xc_onb': '1'}, lang: 'id'));
+    await shot(t, 'rw-soul-new', size: const Size(412, 2200), before: () => app.go('soul'), act: () => settle(t));
+  });
 
   testWidgets('a reward sheet', (t) async {
     await t.runAsync(() => bootApp(rich('light'), lang: 'id'));

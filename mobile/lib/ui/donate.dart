@@ -16,7 +16,11 @@ import 'sheet.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
-void openDonate(BuildContext context) => openSheet(context, name: 'donate', (c) => const _Donate());
+Future<void> openDonate(BuildContext context) async {
+  await openSheet(context, name: 'donate', (c) => const _Donate());
+  // a first donation opens the 护法 badge and titles: their sheet comes once this one is closed (on Home)
+  if (app.rw.pending.isNotEmpty) app.onRewards?.call();
+}
 
 class _Donate extends StatefulWidget {
   const _Donate();
@@ -39,7 +43,10 @@ class _DonateState extends State<_Donate> {
   Future<void> _load() async {
     final r = await Native.I.donProducts(App.donIds);
     if (!mounted) return;
-    if (r != null && r.done > 0) app.donAdd(r.done);
+    if (r != null && r.done > 0) {
+      app.donAdd(r.done);
+      app.rewardsCheck();
+    }
     setState(() {
       loading = false;
       prices = r == null ? null : {for (final e in r.items) e.id: e.price};
@@ -54,7 +61,10 @@ class _DonateState extends State<_Donate> {
     });
     final r = await Native.I.donBuy(id);
     if (!mounted) return;
-    if (r == 'ok') app.donAdd(1);
+    if (r == 'ok') {
+      app.donAdd(1);
+      app.rewardsCheck();
+    }
     setState(() {
       busy = false;
       msg = r == 'cancel' ? null : r;

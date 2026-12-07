@@ -365,14 +365,8 @@ class _SoulScreenState extends State<SoulScreen> {
     final cards = <Widget>[
       const Journey(),
       const SizedBox(height: 10),
-      _Card(
-        children: [
-          Shd('修炼之路', 'xiūliàn zhī lù', t.pathM, top: 0),
-          RealmPath(r),
-          StageBox(r),
-          const TestBtns(note: false),
-        ],
-      ),
+      // the word mastery and the path in one card (Josh, Dec 2026)
+      const PathCard(),
       // the collection of rewards and the look backs (Josh, Dec 2026: the guidance, trial, days, rest and history
       // cards went; the guidance stays in the realm sheet, the days in the header's calendar)
       const CollectionRow(),
@@ -429,15 +423,4 @@ class _SoulScreenState extends State<SoulScreen> {
     );
   }
 
-}
-
-class _Card extends StatelessWidget {
-  final List<Widget> children;
-  const _Card({required this.children});
-  @override
-  Widget build(BuildContext context) => Glass(
-    radius: 26,
-    padding: const EdgeInsets.fromLTRB(14, 13, 14, 13),
-    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
-  );
 }

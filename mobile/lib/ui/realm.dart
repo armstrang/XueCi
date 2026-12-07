@@ -15,6 +15,7 @@ import '../engine/model.dart';
 import '../i18n/l10.dart';
 import 'glass.dart';
 import 'icons.dart';
+import 'kit.dart' show Tonal;
 import 'run_view.dart' show tName;
 import 'sheet.dart';
 import 'theme.dart';
@@ -143,7 +144,10 @@ class DashedBox extends StatelessWidget {
 /// Before the gate is open the path simply ends at 飞升: nothing hints that there is more.
 class RealmPath extends StatefulWidget {
   final int r;
-  const RealmPath(this.r, {super.key});
+
+  /// no lines under the path until a realm is tapped (the Soul Sea's card)
+  final bool quiet;
+  const RealmPath(this.r, {super.key, this.quiet = false});
   @override
   State<RealmPath> createState() => _RealmPathState();
 }
@@ -218,7 +222,10 @@ class _RealmPathState extends State<RealmPath> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(padding: const EdgeInsets.symmetric(horizontal: 2), child: Row(children: row)),
-        Semantics(liveRegion: true, child: _info(context, pick ?? r, r, pick == null)),
+        Semantics(
+          liveRegion: true,
+          child: widget.quiet && pick == null ? const SizedBox(height: 6) : _info(context, pick ?? r, r, pick == null),
+        ),
       ],
     );
   }
@@ -401,6 +408,242 @@ class StageBox extends StatelessWidget {
               padding: const EdgeInsets.only(top: 4),
               child: Rich(eta, style: F.s(13.5, c: p.soft, h: 1.45), boldColor: p.fg),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+/// the Soul Sea's card for the way (Josh, Dec 2026: the word mastery and the path of cultivation in one compact card):
+/// the path of the realms, where the realm stands (stage and %), the four stage bars, one line on what comes next,
+/// the level's words (new · growing · solid, solid as the stage counts it) and the tests beside the statistics
+class PathCard extends StatelessWidget {
+  const PathCard({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final p = Th.pal(context);
+    final t = app.t;
+    final lm = app.lm;
+    final r = lm.realm();
+    final L = r < 1 ? lm.baseLevel() : lm.realmLevel(r);
+    final sr = r < 1 ? L : r;
+    final st = app.memo('stageL@$sr', () => lm.stage(sr));
+    final lc = rcol(context, sr);
+    final i = st?.i ?? 0;
+    final pct = st == null ? 0 : ((st.share / .8).clamp(0, 1) * 100).round();
+    final sol = st == null ? 0.0 : st.share - st.testShare;
+    // the level's words: solid (as the stage counts it), growing (met, not solid yet), new
+    final (nNew, nGrow, nSolid) = app.memo('pcWords$L', () {
+      var a = 0, b = 0, c = 0;
+      for (final d in app.by(L)) {
+        final e = lm.mem[d.id];
+        if (lm.solid(e)) {
+          c++;
+        } else if (e != null || app.lvl(d) >= 0) {
+          b++;
+        } else {
+          a++;
+        }
+      }
+      return (a, b, c);
+    });
+    final total = nNew + nGrow + nSolid;
+
+    // what comes next, in one line
+    String note;
+    if (r < 1) {
+      note = t.pcUntested;
+    } else if (lm.isFinal(r)) {
+      note = r >= 10 ? t.stTop : t.stAll;
+    } else if (i == 3) {
+      final c = app.memo('btChance', lm.btChance);
+      note = t.stOpen + (c == null ? '' : ' ${t.btChance(c < 5 ? '<5' : c > 95 ? '>95' : c)}');
+    } else {
+      final fc = app.memo('forecast', lm.forecast);
+      final dn = fc?['dNext'] as num?;
+      note = t.stNext(app.fmt((fc?['next'] as num?) ?? 0), App.sn[i + 1]);
+      if (dn != null && dn != 0) note += ' · ${t.pcEta(app.dateS(lm.dayAfter(dn)))}';
+    }
+
+    double fill(double x, int k) => ((x - StageBox.th4[k]) / (StageBox.th4[k + 1] - StageBox.th4[k])).clamp(0, 1).toDouble();
+    const flex = [25, 25, 30, 20];
+    final head = r < 1
+        ? TextSpan(
+            children: [
+              TextSpan(text: t.pcToward),
+              const TextSpan(text: ' '),
+              TextSpan(text: app.rn[L], style: F.s(17, w: FontWeight.w900, family: F.hz, c: p.fg)),
+              TextSpan(text: ' · HSK $L'),
+            ],
+          )
+        : TextSpan(
+            children: [
+              TextSpan(text: app.rn[r], style: F.s(17, w: FontWeight.w900, family: F.hz, c: lc)),
+              TextSpan(text: ' ${App.sn[i]}', style: F.s(17, w: FontWeight.w900, family: F.hz, c: p.fg)),
+              TextSpan(text: ' · ${app.realmHSK(r)}'),
+            ],
+          );
+
+    final pt = lm.ptOpen();
+    final sb = app.memo('stability', lm.stability);
+    final simple = r < 1 && pt == 'first' && sb.ok && !lm.btOpen();
+    final stats = Tonal(label: t.pcStats, onTap: () => app.openStatsFull());
+
+    Widget dot(Color c) => Container(
+      width: 8,
+      height: 8,
+      margin: const EdgeInsets.only(right: 6),
+      decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+    );
+    Widget key(Color c, String l, int n) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        dot(c),
+        Text.rich(
+          TextSpan(
+            children: [
+              TextSpan(text: '$l ', style: F.s(13, c: p.soft)),
+              TextSpan(text: app.fmt(n), style: F.s(13, w: FontWeight.w800, c: p.fg, feat: F.tab)),
+            ],
+          ),
+        ),
+      ],
+    );
+
+    return Glass(
+      radius: 26,
+      padding: const EdgeInsets.fromLTRB(14, 13, 14, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Shd('修炼之路', 'xiūliàn zhī lù', t.pathM, top: 0),
+          RealmPath(r, quiet: true),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Expanded(
+                child: Text.rich(head, style: F.s(15, w: FontWeight.w800, c: p.fg)),
+              ),
+              Text('$pct%', style: F.s(24, w: FontWeight.w800, c: lc, feat: F.tab)),
+            ],
+          ),
+          Semantics(
+            label: '$pct%, ${App.sn[i]} ${L10.text(t.stageM[i])}',
+            child: Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 5),
+              child: Row(
+                children: [
+                  for (var k = 0; k < 4; k++) ...[
+                    if (k > 0) const SizedBox(width: 3),
+                    Expanded(
+                      flex: flex[k],
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(99),
+                        child: Container(
+                          height: 8,
+                          color: p.sunk,
+                          child: Stack(
+                            children: [
+                              if (st != null && st.testShare > 0)
+                                FractionallySizedBox(
+                                  widthFactor: fill(st.share, k),
+                                  heightFactor: 1,
+                                  child: CustomPaint(painter: _Stripes(lc)),
+                                ),
+                              FractionallySizedBox(
+                                widthFactor: fill(sol, k),
+                                heightFactor: 1,
+                                child: Container(
+                                  decoration: BoxDecoration(color: lc, borderRadius: BorderRadius.circular(99)),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          ExcludeSemantics(
+            child: Row(
+              children: [
+                for (var k = 0; k < 4; k++) ...[
+                  if (k > 0) const SizedBox(width: 3),
+                  Expanded(
+                    flex: flex[k],
+                    child: Text(
+                      App.sn[k],
+                      textAlign: k == 0 ? TextAlign.left : (k == 3 ? TextAlign.right : TextAlign.center),
+                      style: F.s(13, w: FontWeight.w900, family: F.hz, c: k == i && r >= 1 ? lc : p.mute, h: 1.2),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
+          Rich(note, style: F.s(13.5, c: p.soft, h: 1.45)),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Divider(height: 1, color: p.line),
+          ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Expanded(
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(text: 'HSK $L', style: F.s(15, w: FontWeight.w800, c: p.fg)),
+                      TextSpan(text: ' · ${t.pcWords(app.fmt(total))}', style: F.s(14, c: p.soft)),
+                    ],
+                  ),
+                ),
+              ),
+              Text(t.pcSolid(app.fmt(nSolid)), style: F.s(14, c: p.soft, feat: F.tab)),
+            ],
+          ),
+          const SizedBox(height: 9),
+          Semantics(
+            label: '${t.jrNew} ${app.fmt(nNew)}, ${t.pcGrow} ${app.fmt(nGrow)}, ${t.jrSolidL} ${app.fmt(nSolid)}',
+            child: StackBar(
+              total == 0 ? const [] : [(nSolid / total, p.good), (nGrow / total, p.sYellow)],
+              height: 9,
+              track: p.sunk,
+            ),
+          ),
+          const SizedBox(height: 9),
+          ExcludeSemantics(
+            child: Wrap(
+              spacing: 16,
+              runSpacing: 4,
+              children: [
+                key(p.mute, t.jrNew, nNew),
+                key(p.sYellow, t.pcGrow, nGrow),
+                key(p.good, t.jrSolidL, nSolid),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          if (simple)
+            Row(
+              children: [
+                Expanded(
+                  child: MainBtn(t.pcPt, wide: true, fit: true, onTap: () => app.go('placement')),
+                ),
+                const SizedBox(width: 10),
+                Expanded(child: stats),
+              ],
+            )
+          else ...[
+            const TestBtns(note: false),
+            stats,
+          ],
         ],
       ),
     );
