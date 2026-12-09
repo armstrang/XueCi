@@ -1,9 +1,7 @@
-/// XueCi 3D Winding Syllabus Path (Peta Silabus 3D):
-/// - Symmetrical for HSK 1–6 (plus Stage 0 Foundation) & BCT A–B Career Curriculum
-/// - Tactile 1-node-per-row S-curve stepping stones with Huhu (虎虎) mascot, Lacquered Gift Boxes,
-///   classical Pailou phase gates (初期 · 中期 · 后期 · 圆满), and 1 focused cracked Test-Out stone (破)
-/// - Interactive Stage 0 lesson modal, 3-Pillar Chapter sheet (+ optional Root Stroke boost),
-///   interactive Chapter Test-Out quiz (>= 80% unlock), and 14-day Realm Jump valve
+/// XueCi Syllabus Map (Peta Silabus): one level as a hand scroll (`syllabus_scroll.dart`) for Stage 0, HSK 1–6 and
+/// BCT A–B, the chosen chapter's card under it (its three pillars and one main action), the Stage 0 lesson sheet,
+/// the 3-pillar chapter sheet (+ optional root-stroke boost), the chapter test-out (>= 80% unlocks) and the 14-day
+/// level jump.
 library;
 
 import 'package:flutter/material.dart';
@@ -11,10 +9,14 @@ import 'package:flutter/material.dart';
 import '../app/app.dart';
 import '../app/syllabus.dart';
 import '../app/syllabus_i18n.dart';
+import '../app/syllabus_content.dart';
 import 'daily_talk.dart' show dailyStart;
+import 'focus.dart' show Capsule;
 import 'glass.dart';
 import 'huhu_art.dart';
 import 'icons.dart';
+import 'kit.dart';
+import 'syllabus_scroll.dart';
 import 'theme.dart';
 
 /// Shared 1-click direct execution used by Home's Unified Card, Laoshi Huhu, and the Syllabus Path.
@@ -267,9 +269,14 @@ class SyllabusScreen extends StatefulWidget {
   State<SyllabusScreen> createState() => _SyllabusScreenState();
 }
 
+/// what one level shows: its scroll, the card of the chosen chapter and the numbers above them
+typedef _View = ({String tag, int done, int total, Widget scroll, Widget card, List<Widget> top, List<(int, int)> phases});
+
 class _SyllabusScreenState extends State<SyllabusScreen> {
   late int _selectedLv;
   late String _selectedBct;
+  String? _pick; // the chapter the card shows (null = the open one)
+  final _scroll = GlobalKey<HandScrollState>();
 
   @override
   void initState() {
@@ -283,603 +290,499 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
     _selectedBct = app.bctBook == 'b' ? 'b' : 'a';
   }
 
+  void _level(VoidCallback f) => setState(() {
+    f();
+    _pick = null;
+  });
+
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
-    final p = th.p;
+    final p = Th.of(context).p;
     final copy = SyllabusCopy(app.lang);
     final mq = MediaQuery.of(context);
     final isBct = app.bctMode;
+    final v = isBct ? _bctView(context, p, copy) : (_selectedLv == 0 ? _stage0View(context, p, copy) : _hskView(context, p, copy));
+    final hp = (mq.size.width - 640) / 2 > 16 ? (mq.size.width - 640) / 2 : 16.0;
 
-    return ColoredBox(
-      color: p.bg,
+    final chips = isBct
+        ? [
+            for (final bk in const ['a', 'b'])
+              _levelChip(p, label: 'BCT ${bk.toUpperCase()}', active: _selectedBct == bk, onTap: () => _level(() => _selectedBct = bk)),
+          ]
+        : [
+            for (var lv = 0; lv <= 6; lv++)
+              _levelChip(
+                p,
+                label: lv == 0 ? copy.stage0Tab : 'HSK $lv',
+                active: _selectedLv == lv,
+                credited: (lv == 0 && SyllabusEngine.isStage0Done(app)) || (lv > 0 && app.lm.realm() >= 2 && lv < app.lm.baseLevel()),
+                onTap: () => _level(() => _selectedLv = lv),
+              ),
+          ];
+
+    return SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(0, mq.padding.top + 10, 0, mq.padding.bottom + 28),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Top Sticky Header
-          Container(
-            padding: EdgeInsets.fromLTRB(14, mq.padding.top + 8, 14, 10),
-            decoration: BoxDecoration(
-              color: p.cardC,
-              border: Border(bottom: BorderSide(color: p.line)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // compact chrome at large text (as the app's other headers), so the title keeps its words
-                Compact(
-                  max: 1.15,
-                  child: Row(
-                    children: [
-                      Press(
-                        onTap: () => app.go(app.backTarget()),
-                        label: copy.backHome,
-                        child: Container(
-                          constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                          decoration: BoxDecoration(
-                            color: p.surface,
-                            borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: p.line),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon2(I.back, size: 16, color: p.fg),
-                              const SizedBox(width: 4),
-                              Text(copy.backHome, style: F.s(12.5, w: FontWeight.w700, c: p.fg)),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Semantics(
-                          header: true,
-                          child: Text(
-                            isBct ? copy.titleBct : copy.titleHsk,
-                            textAlign: TextAlign.center,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: F.s(15, w: FontWeight.w800, c: p.fg),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Press(
-                        onTap: () => _openRealmJumpSheet(context),
-                        label: copy.realmJumpBtn,
-                        child: Container(
-                          constraints: const BoxConstraints(minHeight: 44),
-                          padding: const EdgeInsets.symmetric(horizontal: 11),
-                          decoration: BoxDecoration(
-                            color: p.sky.pc,
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          alignment: Alignment.center,
-                          child: Text(copy.realmJumpBtn, style: F.s(12, w: FontWeight.w800, c: p.sky.onPc)),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 10),
-                // Level selector strip
-                SizedBox(
-                  height: 40,
-                  child: ListView(
-                    scrollDirection: Axis.horizontal,
-                    children: isBct
-                        ? [
-                            for (final bk in const ['a', 'b']) ...[
-                              if (bk != 'a') const SizedBox(width: 8),
-                              _levelChip(
-                                p,
-                                label: 'BCT ${bk.toUpperCase()}',
-                                active: _selectedBct == bk,
-                                onTap: () => setState(() => _selectedBct = bk),
-                              ),
-                            ],
-                          ]
-                        : [
-                            for (var lv = 0; lv <= 6; lv++) ...[
-                              if (lv > 0) const SizedBox(width: 6),
-                              _levelChip(
-                                p,
-                                label: lv == 0 ? copy.stage0Tab : 'HSK $lv',
-                                active: _selectedLv == lv,
-                                credited: (lv == 0 && SyllabusEngine.isStage0Done(app)) ||
-                                    (lv > 0 && app.lm.realm() >= 2 && lv < app.lm.baseLevel()),
-                                onTap: () => setState(() => _selectedLv = lv),
-                              ),
-                            ],
-                          ],
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: hp),
+            child: Capsule(
+              title: isBct ? copy.titleBct : copy.titleHsk,
+              sub: copy.scrollSub(v.tag, v.done, v.total),
+              trailing: [
+                Press(
+                  onTap: () => _openRealmJumpSheet(context),
+                  label: copy.realmJumpBtn,
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 44),
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    alignment: Alignment.center,
+                    child: Text(copy.realmJumpBtn, style: F.s(13, w: FontWeight.w700, c: p.fg)),
                   ),
                 ),
               ],
+              lead: chips,
             ),
           ),
-
-          // Scrollable 3D Winding Stepping-Stone Path
-          Expanded(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(16, 16, 16, mq.padding.bottom + 36),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 460),
-                  child: isBct
-                      ? _buildBctPath(context, p, copy)
-                      : (_selectedLv == 0 ? _buildStage0Path(context, p, copy) : _buildHskPath(context, p, copy)),
-                ),
-              ),
-            ),
-          ),
+          for (final w in v.top) Padding(padding: EdgeInsets.fromLTRB(hp, 8, hp, 0), child: w),
+          const SizedBox(height: 10),
+          Padding(padding: EdgeInsets.symmetric(horizontal: hp - 8 < 4 ? 4 : hp - 8), child: v.scroll),
+          Padding(padding: EdgeInsets.fromLTRB(hp + 8, 4, hp + 8, 0), child: _phaseMap(p, copy, v.phases, isBct)),
+          const SizedBox(height: 12),
+          Padding(padding: EdgeInsets.symmetric(horizontal: hp), child: v.card),
         ],
       ),
     );
   }
 
-  Widget _levelChip(Pal p, {required String label, required bool active, bool credited = false, required VoidCallback onTap}) =>
-      Press(
-        onTap: onTap,
-        label: label,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 40),
-          padding: const EdgeInsets.symmetric(horizontal: 13),
-          decoration: BoxDecoration(
-            color: active ? p.sky.primary : p.surface,
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: active ? p.sky.primary : p.line),
-          ),
-          alignment: Alignment.center,
-          child: Text(
-            credited ? '$label ✓' : label,
-            style: F.s(12.5, w: FontWeight.w700, c: active ? p.sky.onPrimary : p.fg),
-          ),
-        ),
-      );
+  Widget _levelChip(Pal p, {required String label, required bool active, bool credited = false, required VoidCallback onTap}) {
+    final acc = Th.of(context).acc;
+    return Press(
+      onTap: onTap,
+      label: label,
+      scale: .95,
+      child: active
+          ? Container(
+              height: 44,
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: acc, borderRadius: BorderRadius.circular(999)),
+              child: Text(label, style: F.s(14, w: FontWeight.w800, c: onAccOf(Th.of(context)))),
+            )
+          : Glass(
+              radius: 999,
+              height: 44,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Center(
+                widthFactor: 1,
+                child: Text(credited ? '$label ✓' : label, style: F.s(14, w: FontWeight.w700, c: p.fg)),
+              ),
+            ),
+    );
+  }
 
-  // ---- Stage 0 3D Path ----
-  Widget _buildStage0Path(BuildContext context, Pal p, SyllabusCopy copy) {
-    final flags = SyllabusEngine.stage0Flags(app);
-    final doneN = SyllabusEngine.stage0DoneCount(app);
-    final credited = SyllabusEngine.isStage0Credited(app) || SyllabusEngine.isStage0Skipped(app);
-    const xSwing = [0.0, -0.52, 0.52, -0.25];
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+  /// the four phases as a strip under the scroll; a tap rolls the scroll there
+  Widget _phaseMap(Pal p, SyllabusCopy copy, List<(int, int)> phases, bool bct) {
+    final sp = ScrollPal.of(p);
+    return Row(
       children: [
-        Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: p.cardC,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: p.line),
-          ),
+        Expanded(
           child: Row(
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(copy.stage0Header, style: F.s(14.5, w: FontWeight.w800, c: p.fg)),
-                    const SizedBox(height: 3),
-                    Text(copy.stage0Meta(doneN, SyllabusEngine.stage0Total), style: F.s(12, c: p.soft)),
-                  ],
-                ),
-              ),
-              if (!credited) ...[
-                const SizedBox(width: 8),
-                Press(
-                  onTap: () {
-                    SyllabusEngine.skipStage0(app);
-                    app.toast(copy.stage0SkippedToast);
-                    setState(() => _selectedLv = 1);
-                  },
-                  label: copy.stage0Skip,
-                  child: Container(
-                    constraints: const BoxConstraints(minHeight: 44),
-                    padding: const EdgeInsets.symmetric(horizontal: 11),
-                    decoration: BoxDecoration(
-                      color: p.surface,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: p.line),
+              for (var i = 0; i < phases.length; i++)
+                if (phases[i].$1 > 0)
+                  Expanded(
+                    flex: phases[i].$1,
+                    child: Press(
+                      onTap: () => _scroll.currentState?.showPhase(i),
+                      label: copy.phaseJump(bct ? copy.bctPhaseName(i) : (phases.length == 1 ? copy.stage0Tab : copy.phaseName(i))),
+                      child: SizedBox(
+                        height: 32,
+                        child: Center(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 2),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(3),
+                              child: SizedBox(
+                                height: 6,
+                                width: double.infinity,
+                                child: Stack(
+                                  children: [
+                                    Positioned.fill(child: ColoredBox(color: p.soft.withValues(alpha: .22))),
+                                    FractionallySizedBox(
+                                      widthFactor: phases[i].$2 / phases[i].$1,
+                                      child: ColoredBox(color: phases[i].$2 == phases[i].$1 ? sp.seal : sp.gold),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
-                    alignment: Alignment.center,
-                    child: Text(copy.stage0Skip, style: F.s(12, w: FontWeight.w700, c: p.fg)),
                   ),
-                ),
-              ],
             ],
           ),
         ),
-        const SizedBox(height: 20),
-        MedallionTrail(
-          color: p.gold.withValues(alpha: 0.30),
-          child: Column(
-            children: [
-              for (var i = 0; i < SyllabusEngine.stage0Total; i++) ...[
-                _stage0Row(context, p, copy, i, xSwing[i], credited || flags[i], !credited && !flags[i] && (i == 0 || flags[i - 1])),
-                const SizedBox(height: 16),
-              ],
-              PailouGate(zhLabel: 'HSK 1', subLabel: copy.phaseName(0)),
-            ],
-          ),
+        const SizedBox(width: 10),
+        Compact(
+          max: 1.15,
+          child: Text(copy.scrollHint, style: F.s(12, c: p.soft)),
         ),
       ],
     );
   }
 
-  Widget _stage0Row(BuildContext context, Pal p, SyllabusCopy copy, int i, double xFrac, bool done, bool active) {
-    final lesson = copy.stage0Lesson(i);
-    return _singleNodeRow(
-      xFrac: xFrac,
-      companion: i == 1 ? const HuhuMascot(pose: HuhuPose.study, size: 74) : null,
-      companionOnRight: xFrac <= 0,
-      node: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (active) _floatingStartTag(copy.startBadge, bct: false),
-          Medallion3D(
-            tone: done ? MedallionTone.jade : (active ? MedallionTone.gold : MedallionTone.locked),
-            activeAura: active,
-            semanticLabel: '0.${i + 1} ${lesson.$1}',
-            onTap: (done || active) ? () => openStage0LessonSheet(context, i) : () => app.toast(copy.lockedLabel),
-            child: done ? const _Glyph(I.check, 28) : (active ? Text('0.${i + 1}') : const _Glyph(I.lock, 22)),
-          ),
-          if (active) ...[
-            const SizedBox(height: 4),
-            _activeTitlePill(p, '0.${i + 1} · ${lesson.$1}'),
-          ],
-        ],
-      ),
-    );
+  List<(int, int)> _phaseCounts(Iterable<(int, bool)> items) {
+    final out = List.generate(4, (_) => (0, 0));
+    for (final (ph, done) in items) {
+      final i = ph.clamp(0, 3);
+      out[i] = (out[i].$1 + 1, out[i].$2 + (done ? 1 : 0));
+    }
+    return out;
   }
 
-  // ---- HSK 1–6 Spacious 1-Node-Per-Row 3D Path ----
-  Widget _buildHskPath(BuildContext context, Pal p, SyllabusCopy copy) {
-    final list = SyllabusEngine.progressFor(app, _selectedLv);
-    final creditedLv = app.lm.realm() >= 2 && _selectedLv < app.lm.baseLevel();
-    const phaseZh = ['初期', '中期', '后期', '圆满'];
-    const swing = [0.0, -0.52, -0.20, 0.52, 0.20, -0.48, 0.0, 0.48];
-    final xFractions = [for (var i = 0; i < list.length; i++) swing[i % swing.length]];
+  String _stateWord(SyllabusCopy copy, ChapterState s) => switch (s) {
+    ChapterState.done || ChapterState.credited => copy.stateSealed(),
+    ChapterState.active => copy.stateActive(),
+    ChapterState.testOut => copy.stateTestOut(),
+    ChapterState.locked => copy.stateLocked(),
+  };
 
-    final rows = <Widget>[];
-    if (creditedLv) {
-      rows.add(
+  /// the chapter to show first: the open one, else one that can be tested out, else the first unfinished, else the last
+  int _openIndex(List<ChapterState> states) {
+    var i = states.indexOf(ChapterState.active);
+    if (i < 0) i = states.indexOf(ChapterState.testOut);
+    if (i < 0) i = states.indexWhere((s) => s == ChapterState.locked);
+    if (i < 0) i = states.length - 1;
+    return i;
+  }
+
+  // ---- HSK 1–6 ----
+  _View _hskView(BuildContext context, Pal p, SyllabusCopy copy) {
+    final lv = _selectedLv;
+    final list = SyllabusEngine.progressFor(app, lv);
+    final states = [for (final cp in list) cp.state];
+    final open = _openIndex(states);
+    final picked = _pick == null ? -1 : list.indexWhere((cp) => cp.ch.id == _pick);
+    final sel = picked >= 0 ? picked : open;
+    final notes = <int, ScrollNote>{};
+    for (var ph = 0; ph < 4; ph++) {
+      final inPh = list.where((cp) => cp.ch.phase == ph).toList();
+      if (inPh.isEmpty) continue;
+      final key = 'h$lv-$ph';
+      final done = inPh.every((cp) => cp.mastered);
+      notes[ph] = ScrollNote(
+        open: done,
+        read: SyllabusEngine.isChestOpened(app, key),
+        title: done ? copy.cultureGift(lv, ph).$1 : '${copy.noteLabel}\n${copy.noteLocked}',
+        onTap: done ? () => _openCultureChest(context, key, lv, ph, bct: false) : () => app.toast(copy.chestLockedToast),
+      );
+    }
+    final btReady = app.lm.btOpen() && app.lm.canTest() && lv == app.lm.baseLevel();
+    final scroll = HandScroll(
+      key: _scroll,
+      id: 'h$lv',
+      label: copy.scrollLabel('HSK $lv'),
+      focus: open,
+      phaseZh: const ['初期', '中期', '后期', '圆满'],
+      phaseNames: [for (var i = 0; i < 4; i++) copy.phaseName(i)],
+      gateZh: '劫',
+      gateLabel: copy.realmExamGateHsk,
+      gateReady: btReady,
+      onGate: () => _openRealmExamPopover(context, btReady, bct: false),
+      notes: notes,
+      stations: [
+        for (var i = 0; i < list.length; i++)
+          () {
+            final cp = list[i];
+            final ch = cp.ch;
+            final title = ch.titleOf(app.lang);
+            final scene = sceneFor(ch.zhTag);
+            return ScrollStation(
+              zh: hanNum(ch.index),
+              label: '${ch.index}. $title',
+              aria: '${copy.chapterN(ch.index)}, $title, ${_stateWord(copy, cp.state)}, ${copy.placeAt(sceneName(scene, app.lang))}',
+              state: cp.state,
+              phase: ch.phase,
+              scene: scene,
+              selected: i == sel,
+              onTap: () {
+                if (i == sel) {
+                  _onTapHskNode(context, cp, i > 0 ? list[i - 1].ch : null);
+                } else {
+                  setState(() => _pick = ch.id);
+                }
+              },
+            );
+          }(),
+      ],
+    );
+    final top = <Widget>[
+      if (app.lm.realm() >= 2 && lv < app.lm.baseLevel())
         Container(
-          margin: const EdgeInsets.only(bottom: 16),
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             color: p.good.withValues(alpha: 0.14),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: p.good.withValues(alpha: 0.5)),
           ),
-          child: Text(copy.creditedBanner(_selectedLv), style: F.s(12.5, w: FontWeight.w700, c: p.fg), textAlign: TextAlign.center),
+          child: Text(copy.creditedBanner(lv), style: F.s(12.5, w: FontWeight.w700, c: p.fg), textAlign: TextAlign.center),
         ),
-      );
-    }
-
-    int lastPhase = -1;
-    final dueN = app.memo('plan', () => app.lm.plan()).revToday;
-    var showedHuhuStudy = false;
-    var showedHuhuGate = false;
-
-    for (var i = 0; i < list.length; i++) {
-      final cp = list[i];
-      final ch = cp.ch;
-
-      // Classical Pailou gate at every phase boundary (中期 · 后期 · 圆满)
-      if (ch.phase != lastPhase) {
-        if (lastPhase >= 0) {
-          rows.add(const SizedBox(height: 6));
-          rows.add(
-            Center(
-              child: PailouGate(
-                zhLabel: phaseZh[ch.phase.clamp(0, 3)],
-                subLabel: copy.phaseName(ch.phase),
-              ),
-            ),
-          );
-          rows.add(const SizedBox(height: 10));
-        }
-        lastPhase = ch.phase;
-      }
-
-      // Optional FSRS-6 Memory Forge review node right before the active chapter when reviews are due
-      if (cp.state == ChapterState.active && dueN > 0) {
-        rows.add(
-          _singleNodeRow(
-            xFrac: -xFractions[i] * 0.65,
-            node: Medallion3D(
-              tone: MedallionTone.review,
-              semanticLabel: copy.reviewNodeTitle,
-              onTap: () => _openReviewPopover(context, dueN),
-              child: const _Glyph(I.flame, 26),
-            ),
-            companion: !showedHuhuStudy
-                ? _huhuSideTap(
-                    context,
-                    HuhuPose.study,
-                    false,
-                    copy.huhuStudyQuote(ch.titleOf(app.lang), (3 - cp.pillarsDone).clamp(0, 3)),
-                  )
-                : null,
-            companionOnRight: xFractions[i] <= 0,
-          ),
-        );
-        showedHuhuStudy = true;
-        rows.add(const SizedBox(height: 14));
-      }
-
-      // Companion placement in empty opposite space (Fix #4: never crowds horizontally!)
-      Widget? sideWidget;
-      final sideRight = xFractions[i] <= 0;
-      if (cp.state == ChapterState.active) {
-        final chestKey = 'h${ch.level}-${ch.phase}';
-        final opened = SyllabusEngine.isChestOpened(app, chestKey);
-        sideWidget = Press(
-          onTap: () => _openCultureChest(context, chestKey, ch.level, ch.phase, bct: false),
-          label: copy.chestBadge,
-          child: Padding(
-            padding: const EdgeInsets.all(6),
-            child: LacqueredChest(opened: opened),
-          ),
-        );
-      } else if (cp.state == ChapterState.testOut && !showedHuhuGate) {
-        showedHuhuGate = true;
-        sideWidget = _huhuSideTap(context, HuhuPose.gate, false, copy.huhuGateQuote);
-      } else if (i == 0 && !showedHuhuStudy) {
-        showedHuhuStudy = true;
-        sideWidget = _huhuSideTap(context, HuhuPose.study, false, copy.huhuStudyQuote(ch.titleOf(app.lang), 3));
-      }
-
-      rows.add(
-        _singleNodeRow(
-          xFrac: xFractions[i],
-          companion: sideWidget,
-          companionOnRight: sideRight,
-          node: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (cp.state == ChapterState.active) _floatingStartTag(copy.startBadge, bct: false),
-              Medallion3D(
-                tone: _toneFor(cp.state, bct: false),
-                activeAura: cp.state == ChapterState.active,
-                semanticLabel: '${ch.index}. ${ch.titleOf(app.lang)}',
-                onTap: () => _onTapHskNode(context, cp, i > 0 ? list[i - 1].ch : null),
-                child: _iconFor(cp.state, ch.index),
-              ),
-              if (cp.state == ChapterState.active) ...[
-                const SizedBox(height: 5),
-                _activeTitlePill(p, '${ch.index}. ${ch.titleOf(app.lang)}'),
-              ] else if (cp.state == ChapterState.testOut) ...[
-                const SizedBox(height: 4),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                  decoration: BoxDecoration(color: p.sky.pc, borderRadius: BorderRadius.circular(999)),
-                  child: Text(copy.crackLabel, style: F.s(11.5, w: FontWeight.w800, c: p.sky.onPc)),
-                ),
-              ],
-            ],
-          ),
-        ),
-      );
-      rows.add(const SizedBox(height: 14));
-    }
-
-    // Realm Exam Gate at the summit of 圆满
-    final btReady = app.lm.btOpen() && app.lm.canTest() && _selectedLv == app.lm.baseLevel();
-    rows.add(const SizedBox(height: 8));
-    rows.add(
-      Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Medallion3D(
-              tone: btReady ? MedallionTone.gold : MedallionTone.stacked,
-              activeAura: btReady,
-              semanticLabel: copy.realmExamGateHsk,
-              onTap: () => _openRealmExamPopover(context, btReady, bct: false),
-              child: const Text('劫'),
-            ),
-            const SizedBox(height: 6),
-            _activeTitlePill(p, copy.realmExamGateHsk),
-          ],
-        ),
-      ),
-    );
-
-    return MedallionTrail(
-      color: p.gold.withValues(alpha: 0.24),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows),
+    ];
+    final cp = list[sel];
+    final next = sel + 1 < list.length ? list[sel + 1] : null;
+    return (
+      tag: 'HSK $lv',
+      done: list.where((cp) => cp.mastered).length,
+      total: list.length,
+      scroll: scroll,
+      top: top,
+      phases: _phaseCounts([for (final cp in list) (cp.ch.phase, cp.mastered)]),
+      card: _hskCard(context, p, copy, cp, sel > 0 ? list[sel - 1].ch : null, next),
     );
   }
 
-  // ---- BCT A & B Symmetrical 3D Path ----
-  Widget _buildBctPath(BuildContext context, Pal p, SyllabusCopy copy) {
-    final list = SyllabusEngine.bctProgressFor(app, _selectedBct);
-    const phaseZh = ['初期', '中期', '后期', '圆满'];
-    const swing = [0.0, -0.50, 0.50, -0.35, 0.35, -0.50, 0.45, 0.0];
-    final xFractions = [for (var i = 0; i < list.length; i++) swing[i % swing.length]];
-    final rows = <Widget>[];
-    int lastPhase = -1;
-
-    for (var i = 0; i < list.length; i++) {
-      final mp = list[i];
-      final mod = mp.mod;
-      if (mod.phase != lastPhase) {
-        if (lastPhase >= 0) {
-          rows.add(const SizedBox(height: 6));
-          rows.add(Center(child: PailouGate(zhLabel: phaseZh[mod.phase.clamp(0, 3)], subLabel: copy.bctPhaseName(mod.phase), bct: true)));
-          rows.add(const SizedBox(height: 10));
-        }
-        lastPhase = mod.phase;
-      }
-
-      Widget? side;
-      final sideRight = xFractions[i] <= 0;
-      if (mp.state == ChapterState.active) {
-        final key = 'b${mod.book}-${mod.phase}';
-        side = Press(
-          onTap: () => _openCultureChest(context, key, 1, mod.phase, bct: true),
-          label: copy.chestBadge,
-          child: Padding(padding: const EdgeInsets.all(6), child: LacqueredChest(opened: SyllabusEngine.isChestOpened(app, key))),
-        );
-      } else if (mp.state == ChapterState.testOut) {
-        side = _huhuSideTap(context, HuhuPose.gate, true, copy.huhuGateQuote);
-      } else if (i == 0) {
-        side = _huhuSideTap(context, HuhuPose.study, true, copy.huhuStudyQuote(mod.titleOf(app.lang), (3 - mp.pillarsDone).clamp(0, 3)));
-      }
-
-      rows.add(
-        _singleNodeRow(
-          xFrac: xFractions[i],
-          companion: side,
-          companionOnRight: sideRight,
-          node: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (mp.state == ChapterState.active) _floatingStartTag(copy.startBadge, bct: true),
-              Medallion3D(
-                tone: _toneFor(mp.state, bct: true),
-                activeAura: mp.state == ChapterState.active,
-                semanticLabel: 'M${mod.index} ${mod.titleOf(app.lang)}',
-                onTap: () => _onTapBctNode(context, mp, i > 0 ? list[i - 1].mod : null),
-                child: _iconFor(mp.state, mod.index),
-              ),
-              if (mp.state == ChapterState.active) ...[
-                const SizedBox(height: 5),
-                _activeTitlePill(p, 'M${mod.index} · ${mod.titleOf(app.lang)}'),
-              ] else if (mp.state == ChapterState.testOut) ...[
-                const SizedBox(height: 4),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                  decoration: BoxDecoration(color: p.sky.pc, borderRadius: BorderRadius.circular(999)),
-                  child: Text(copy.crackLabel, style: F.s(11.5, w: FontWeight.w800, c: p.sky.onPc)),
-                ),
-              ],
-            ],
-          ),
-        ),
-      );
-      rows.add(const SizedBox(height: 14));
-    }
-
-    final examReady = app.bctInfo.waitExam;
-    rows.add(const SizedBox(height: 8));
-    rows.add(
-      Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Medallion3D(
-              tone: examReady ? MedallionTone.gold : MedallionTone.stacked,
-              activeAura: examReady,
-              semanticLabel: copy.realmExamGateBct,
-              onTap: () => _openRealmExamPopover(context, examReady, bct: true),
-              child: const Text('考'),
-            ),
-            const SizedBox(height: 6),
-            _activeTitlePill(p, copy.realmExamGateBct),
-          ],
-        ),
-      ),
-    );
-
-    return MedallionTrail(
-      color: p.gold.withValues(alpha: 0.24),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows),
-    );
-  }
-
-  /// Fix #4: Strictly 1 main node per row; optional companion (Huhu or Chest) rests in opposite empty space.
-  Widget _singleNodeRow({
-    required double xFrac,
-    required Widget node,
-    Widget? companion,
-    bool companionOnRight = true,
-  }) =>
-      ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 92),
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            if (companion != null)
-              Align(
-                alignment: Alignment(companionOnRight ? 0.80 : -0.80, 0),
-                child: companion,
-              ),
-            Align(
-              alignment: Alignment(xFrac, 0),
-              child: node,
-            ),
-          ],
-        ),
-      );
-
-  Widget _huhuSideTap(BuildContext context, HuhuPose pose, bool bct, String quote) => Press(
-    onTap: () => _openSimplePopover(
-      context,
-      badge: 'Laoshi Huhu · 虎虎',
-      title: '虎虎',
-      body: quote,
-      cta: 'Laoshi Huhu',
-      onCta: () {
-        Navigator.of(context).pop();
-        app.go('laoshi');
+  Widget _hskCard(BuildContext context, Pal p, SyllabusCopy copy, ChapterProgress cp, SyllabusChapter? prev, ChapterProgress? next) {
+    final ch = cp.ch;
+    final scene = sceneFor(ch.zhTag);
+    final dueN = cp.state == ChapterState.active ? app.memo('plan', () => app.lm.plan()).revToday : 0;
+    final strong = cp.wordsSeen;
+    return _ChapterCard(
+      seal: hanNum(ch.index),
+      state: cp.state,
+      over: '${copy.chapterN(ch.index)} · ${ch.zhTag}',
+      place: '${sceneZh[scene]} · ${sceneName(scene, app.lang)}',
+      title: ch.titleOf(app.lang),
+      lockedText: cp.state == ChapterState.locked ? copy.lockedDesc(prev?.titleOf(app.lang) ?? '') : null,
+      pillars: [
+        ('词', copy.pillWords(strong, cp.wordsTotal), cp.wordsDone, () => _hskWords(ch)),
+        ('语', copy.pillGrammar(ch.grammar.length, cp.grammarDone), cp.grammarDone, () => _hskGrammar(ch)),
+        ('话', copy.pillMission(cp.missionDone), cp.missionDone, () => _hskMission(ch)),
+      ],
+      go: switch (cp.state) {
+        ChapterState.testOut => (copy.testOutGo, () => _openChapterTestOut(context, ch)),
+        ChapterState.locked => null,
+        _ when cp.mastered => (copy.againWords, () => _hskWords(ch)),
+        _ when !cp.wordsDone => (copy.nextWords, () => _hskWords(ch)),
+        _ when !cp.grammarDone => (copy.nextGrammar, () => _hskGrammar(ch)),
+        _ => (copy.nextMission, () => _hskMission(ch)),
       },
-    ),
-    label: 'Huhu',
-    child: HuhuMascot(pose: pose, bct: bct, size: 74),
-  );
+      review: dueN > 0 ? (copy.reviewLine(dueN), () => _openReviewPopover(context, dueN)) : null,
+      detail: cp.state == ChapterState.locked || cp.state == ChapterState.testOut
+          ? null
+          : (copy.openDetailAction, () => _openHskChapterSheet(context, cp)),
+      jump: next != null && next.state == ChapterState.testOut
+          ? (copy.testOutNext(next.ch.index), () => _openChapterTestOut(context, next.ch))
+          : null,
+      huhu: () => _huhuPopover(context, copy.huhuStudyQuote(ch.titleOf(app.lang), (3 - cp.pillarsDone).clamp(0, 3)), false),
+    );
+  }
 
-  Widget _floatingStartTag(String label, {required bool bct}) => Container(
-    margin: const EdgeInsets.only(bottom: 4),
-    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-    decoration: BoxDecoration(
-      gradient: LinearGradient(
-        colors: bct
-            ? const [Color(0xFF246DA8), Color(0xFF164770)]
-            : const [Pal.sealRedA, Pal.sealRedB],
+  // ---- Stage 0 ----
+  _View _stage0View(BuildContext context, Pal p, SyllabusCopy copy) {
+    final flags = SyllabusEngine.stage0Flags(app);
+    final doneN = SyllabusEngine.stage0DoneCount(app);
+    final credited = SyllabusEngine.isStage0Credited(app) || SyllabusEngine.isStage0Skipped(app);
+    const n = SyllabusEngine.stage0Total;
+    ChapterState st(int i) => credited || flags[i]
+        ? ChapterState.done
+        : ((i == 0 || flags[i - 1]) ? ChapterState.active : ChapterState.locked);
+    final states = [for (var i = 0; i < n; i++) st(i)];
+    final open = _openIndex(states);
+    final picked = _pick == null ? -1 : int.tryParse(_pick!.replaceFirst('s0-', '')) ?? -1;
+    final sel = picked >= 0 && picked < n ? picked : open;
+    final ready = credited || doneN >= n;
+    final lesson = copy.stage0Lesson(sel);
+    final scroll = HandScroll(
+      key: _scroll,
+      id: 's0',
+      label: copy.scrollLabel(copy.stage0Tab),
+      focus: open,
+      phaseZh: const ['初期'],
+      phaseNames: [copy.stage0Header],
+      gateZh: 'HSK 1',
+      gateLabel: copy.gateHsk1,
+      gateReady: ready,
+      onGate: ready ? () => _level(() => _selectedLv = 1) : () => app.toast(copy.lockedLabel),
+      stations: [
+        for (var i = 0; i < n; i++)
+          ScrollStation(
+            zh: hanNum(i + 1),
+            label: '0.${i + 1} ${copy.stage0Lesson(i).$1}',
+            aria: '${copy.lessonN(i + 1)}, ${copy.stage0Lesson(i).$1}, ${_stateWord(copy, states[i])}',
+            state: states[i],
+            phase: 0,
+            scene: stage0Scenes[i],
+            selected: i == sel,
+            onTap: () {
+              if (i == sel && states[i] != ChapterState.locked) {
+                openStage0LessonSheet(context, i);
+              } else {
+                setState(() => _pick = 's0-$i');
+              }
+            },
+          ),
+      ],
+    );
+    final top = <Widget>[
+      if (!credited)
+        Row(
+          children: [
+            Expanded(child: Text(copy.stage0Header, style: F.s(14, w: FontWeight.w700, c: p.fg))),
+            const SizedBox(width: 10),
+            Tonal(
+              label: copy.stage0Skip,
+              height: 44,
+              onTap: () {
+                SyllabusEngine.skipStage0(app);
+                app.toast(copy.stage0SkippedToast);
+                _level(() => _selectedLv = 1);
+              },
+            ),
+          ],
+        ),
+    ];
+    return (
+      tag: copy.stage0Tab,
+      done: credited ? n : doneN,
+      total: n,
+      scroll: scroll,
+      top: top,
+      phases: [(n, credited ? n : doneN)],
+      card: _ChapterCard(
+        seal: hanNum(sel + 1),
+        state: states[sel],
+        over: copy.lessonN(sel + 1),
+        place: '${sceneZh[stage0Scenes[sel]]} · ${sceneName(stage0Scenes[sel], app.lang)}',
+        title: lesson.$1,
+        body: lesson.$2,
+        lockedText: states[sel] == ChapterState.locked ? copy.lockedDesc(copy.stage0Lesson(sel - 1).$1) : null,
+        pillars: const [],
+        go: states[sel] == ChapterState.locked ? null : (copy.openLesson, () => openStage0LessonSheet(context, sel)),
+        huhu: () => _huhuPopover(context, copy.huhuStudyQuote(lesson.$1, states[sel] == ChapterState.done ? 0 : 1), false),
       ),
-      borderRadius: BorderRadius.circular(10),
-      boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 6, offset: Offset(0, 2))],
-    ),
-    child: Text(label, style: F.s(11.5, w: FontWeight.w800, c: Pal.sealInk, ls: 0.6)),
-  );
+    );
+  }
 
-  Widget _activeTitlePill(Pal p, String text) => ConstrainedBox(
-    constraints: const BoxConstraints(maxWidth: 210),
-    child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-      decoration: BoxDecoration(
-        color: p.cardC,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: p.line),
+  // ---- BCT A & B ----
+  _View _bctView(BuildContext context, Pal p, SyllabusCopy copy) {
+    final book = _selectedBct;
+    final list = SyllabusEngine.bctProgressFor(app, book);
+    final states = [for (final mp in list) mp.state];
+    final open = _openIndex(states);
+    final picked = _pick == null ? -1 : list.indexWhere((mp) => mp.mod.id == _pick);
+    final sel = picked >= 0 ? picked : open;
+    final notes = <int, ScrollNote>{};
+    for (var ph = 0; ph < 4; ph++) {
+      final inPh = list.where((mp) => mp.mod.phase == ph).toList();
+      if (inPh.isEmpty) continue;
+      final key = 'b$book-$ph';
+      final done = inPh.every((mp) => mp.mastered);
+      final lvl = book == 'b' ? 2 : 1;
+      notes[ph] = ScrollNote(
+        open: done,
+        read: SyllabusEngine.isChestOpened(app, key),
+        title: done ? copy.cultureGift(lvl, ph, bct: true).$1 : '${copy.noteLabel}\n${copy.noteLocked}',
+        onTap: done ? () => _openCultureChest(context, key, lvl, ph, bct: true) : () => app.toast(copy.chestLockedToast),
+      );
+    }
+    final examReady = app.bctInfo.waitExam;
+    final tag = 'BCT ${book.toUpperCase()}';
+    final scroll = HandScroll(
+      key: _scroll,
+      id: 'b$book',
+      label: copy.scrollLabel(tag),
+      focus: open,
+      phaseZh: const ['初期', '中期', '后期', '圆满'],
+      phaseNames: [for (var i = 0; i < 4; i++) copy.bctPhaseName(i)],
+      gateZh: '考',
+      gateLabel: copy.realmExamGateBct,
+      gateReady: examReady,
+      onGate: () => _openRealmExamPopover(context, examReady, bct: true),
+      notes: notes,
+      stations: [
+        for (var i = 0; i < list.length; i++)
+          () {
+            final mp = list[i];
+            final mod = mp.mod;
+            final title = mod.titleOf(app.lang);
+            final scene = sceneFor(mod.sealZh);
+            return ScrollStation(
+              zh: hanNum(mod.index),
+              label: '${mod.index}. $title',
+              aria: '${copy.moduleN(mod.index)}, $title, ${_stateWord(copy, mp.state)}, ${copy.placeAt(sceneName(scene, app.lang))}',
+              state: mp.state,
+              phase: mod.phase,
+              scene: scene,
+              selected: i == sel,
+              onTap: () {
+                if (i == sel) {
+                  _onTapBctNode(context, mp, i > 0 ? list[i - 1].mod : null);
+                } else {
+                  setState(() => _pick = mod.id);
+                }
+              },
+            );
+          }(),
+      ],
+    );
+    final mp = list[sel];
+    final mod = mp.mod;
+    final next = sel + 1 < list.length ? list[sel + 1] : null;
+    final scene = sceneFor(mod.sealZh);
+    return (
+      tag: tag,
+      done: list.where((mp) => mp.mastered).length,
+      total: list.length,
+      scroll: scroll,
+      top: const [],
+      phases: _phaseCounts([for (final mp in list) (mp.mod.phase, mp.mastered)]),
+      card: _ChapterCard(
+        seal: hanNum(mod.index),
+        state: mp.state,
+        over: '${copy.moduleN(mod.index)} · ${mod.sealZh}',
+        place: '${sceneZh[scene]} · ${sceneName(scene, app.lang)}',
+        title: mod.titleOf(app.lang),
+        lockedText: mp.state == ChapterState.locked ? copy.lockedDesc(sel > 0 ? list[sel - 1].mod.titleOf(app.lang) : '') : null,
+        pillars: [
+          ('词', copy.pillWords(mp.wordsHeld, mp.wordsTotal), mp.wordsDone, () => _bctWords(mod)),
+          ('语', copy.pillGrammar(0, mp.grammarDone), mp.grammarDone, () => _bctGrammar(mod)),
+          ('话', copy.pillMission(mp.missionDone), mp.missionDone, () => _bctMission(mod)),
+        ],
+        go: switch (mp.state) {
+          ChapterState.testOut => (copy.testOutGo, () => _openBctTestOut(context, mod)),
+          ChapterState.locked => null,
+          _ when mp.mastered => (copy.againWords, () => _bctWords(mod)),
+          _ when !mp.wordsDone => (copy.nextWords, () => _bctWords(mod)),
+          _ when !mp.grammarDone => (copy.nextGrammar, () => _bctGrammar(mod)),
+          _ => (copy.nextMission, () => _bctMission(mod)),
+        },
+        detail: mp.state == ChapterState.locked || mp.state == ChapterState.testOut
+            ? null
+            : (copy.openDetailAction, () => _openBctModuleSheet(context, mp)),
+        jump: next != null && next.state == ChapterState.testOut
+            ? (copy.testOutNext(next.mod.index), () => _openBctTestOut(context, next.mod))
+            : null,
+        bct: true,
+        huhu: () => _huhuPopover(context, copy.huhuStudyQuote(mod.titleOf(app.lang), (3 - mp.pillarsDone).clamp(0, 3)), true),
       ),
-      child: Text(
-        text,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        textAlign: TextAlign.center,
-        style: F.s(11.5, w: FontWeight.w800, c: p.fg),
-      ),
-    ),
+    );
+  }
+
+  void _huhuPopover(BuildContext context, String quote, bool bct) => _openSimplePopover(
+    context,
+    badge: 'Laoshi Huhu · 虎虎',
+    title: '虎虎',
+    body: quote,
+    cta: SyllabusCopy(app.lang).huhuAsk,
+    onCta: () {
+      Navigator.of(context).pop();
+      app.go('laoshi');
+    },
   );
-
-  MedallionTone _toneFor(ChapterState st, {required bool bct}) => switch (st) {
-    ChapterState.done || ChapterState.credited => bct ? MedallionTone.bctDone : MedallionTone.jade,
-    ChapterState.active => MedallionTone.gold,
-    ChapterState.testOut => MedallionTone.crack,
-    ChapterState.locked => MedallionTone.locked,
-  };
-
-  Widget _iconFor(ChapterState st, int index) => switch (st) {
-    ChapterState.done || ChapterState.credited => const _Glyph(I.check, 28),
-    ChapterState.active => const _Glyph(I.star, 28),
-    ChapterState.testOut => const Text('破'),
-    ChapterState.locked => const _Glyph(I.lock, 22),
-  };
 
   // ---- Interactive Popovers & Sheets ----
   void _onTapHskNode(BuildContext context, ChapterProgress cp, SyllabusChapter? prev) {
@@ -982,8 +885,7 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
                   doneLabel: copy.doneChip,
                   onTap: () {
                     Navigator.of(ctx).pop();
-                    app.bctBook = mod.book;
-                    app.go('home');
+                    _bctWords(mod);
                   },
                 ),
                 const SizedBox(height: 8),
@@ -995,10 +897,7 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
                   doneLabel: copy.doneChip,
                   onTap: () {
                     Navigator.of(ctx).pop();
-                    app.gramBook = 'bct';
-                    app.gramLevel = mod.book == 'b' ? 2 : 1;
-                    SyllabusEngine.markGrammarDone(app, mod.id);
-                    app.go('grammar');
+                    _bctGrammar(mod);
                   },
                 ),
                 const SizedBox(height: 8),
@@ -1010,8 +909,7 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
                   doneLabel: copy.doneChip,
                   onTap: () {
                     Navigator.of(ctx).pop();
-                    SyllabusEngine.markMissionDone(app, mod.id);
-                    app.go('talk');
+                    _bctMission(mod);
                   },
                 ),
               ],
@@ -1286,8 +1184,7 @@ class _HskChapterDetailSheetState extends State<_HskChapterDetailSheet> {
                 doneLabel: copy.doneChip,
                 onTap: () {
                   Navigator.of(context).pop();
-                  final unlearned = [for (final w in ch.words) if (!app.lm.mem.containsKey(w.id)) w];
-                  app.startTargetedCards((unlearned.isNotEmpty ? unlearned : ch.words).take(12).toList());
+                  _hskWords(ch);
                 },
               ),
               const SizedBox(height: 8),
@@ -1299,11 +1196,7 @@ class _HskChapterDetailSheetState extends State<_HskChapterDetailSheet> {
                 doneLabel: copy.doneChip,
                 onTap: () {
                   Navigator.of(context).pop();
-                  app.gramBook = 'h3';
-                  app.gramLevel = ch.level;
-                  if (ch.grammar.isNotEmpty) app.gramPoint = ch.grammar.first.id;
-                  SyllabusEngine.markGrammarDone(app, ch.id);
-                  app.go('grammar');
+                  _hskGrammar(ch);
                 },
               ),
               const SizedBox(height: 8),
@@ -1313,12 +1206,9 @@ class _HskChapterDetailSheetState extends State<_HskChapterDetailSheet> {
                 done: live.missionDone,
                 cta: copy.goAction,
                 doneLabel: copy.doneChip,
-                onTap: () async {
+                onTap: () {
                   Navigator.of(context).pop();
-                  dailyStart = ch.dailyId;
-                  await app.ensureDailyTalk();
-                  SyllabusEngine.markMissionDone(app, ch.id);
-                  app.go('dailytalk');
+                  _hskMission(ch);
                 },
               ),
               // Optional Root Stroke Boost (BNU 认写分流 — never blocks speaking learners)
@@ -1670,12 +1560,237 @@ class SyllabusSoulCard extends StatelessWidget {
   }
 }
 
-/// one of the app's own line icons in the colour the medallion gives its content
-class _Glyph extends StatelessWidget {
-  final Ic icon;
-  final double size;
-  const _Glyph(this.icon, this.size);
+// ---- the pillars' actions, shared by the chapter card and the chapter sheet ----
+void _hskWords(SyllabusChapter ch) {
+  final core = ch.pillarWords;
+  final unlearned = [for (final w in core) if (!app.lm.mem.containsKey(w.id)) w];
+  app.startTargetedCards((unlearned.isNotEmpty ? unlearned : core).take(12).toList());
+}
+
+void _hskGrammar(SyllabusChapter ch) {
+  app.gramBook = 'h3';
+  app.gramLevel = ch.level;
+  if (ch.grammar.isNotEmpty) app.gramPoint = ch.grammar.first.id;
+  SyllabusEngine.markGrammarDone(app, ch.id);
+  app.go('grammar');
+}
+
+Future<void> _hskMission(SyllabusChapter ch) async {
+  dailyStart = ch.dailyId;
+  await app.ensureDailyTalk();
+  SyllabusEngine.markMissionDone(app, ch.id);
+  app.go('dailytalk');
+}
+
+void _bctWords(BctModule mod) {
+  app.bctBook = mod.book;
+  app.go('home');
+}
+
+void _bctGrammar(BctModule mod) {
+  app.gramBook = 'bct';
+  app.gramLevel = mod.book == 'b' ? 2 : 1;
+  SyllabusEngine.markGrammarDone(app, mod.id);
+  app.go('grammar');
+}
+
+void _bctMission(BctModule mod) {
+  SyllabusEngine.markMissionDone(app, mod.id);
+  app.go('talk');
+}
+
+/// the chosen chapter under the scroll: its seal, name and place, the three pillars, one main action
+class _ChapterCard extends StatelessWidget {
+  final String seal, over, title;
+  final String? body, lockedText, place; // place: where it stands in the painting
+  final ChapterState state;
+  final List<(String, String, bool, VoidCallback)> pillars; // hanzi, line, done, action
+  final (String, VoidCallback)? go, review, detail, jump;
+  final VoidCallback huhu;
+  final bool bct;
+  const _ChapterCard({
+    required this.seal,
+    required this.state,
+    required this.over,
+    required this.title,
+    this.body,
+    this.lockedText,
+    this.place,
+    required this.pillars,
+    required this.go,
+    this.review,
+    this.detail,
+    this.jump,
+    required this.huhu,
+    this.bct = false,
+  });
+
   @override
-  Widget build(BuildContext context) =>
-      Icon2(icon, size: size, color: IconTheme.of(context).color ?? DefaultTextStyle.of(context).style.color!);
+  Widget build(BuildContext context) {
+    final th = Th.of(context);
+    final p = th.p;
+    final s = p.sky;
+    final done = state == ChapterState.done || state == ChapterState.credited;
+    final tones = [(s.pea, s.peaInk), (s.lav, s.lavInk), (s.skyt, s.skytInk)];
+    Widget link((String, VoidCallback) l) => Press(
+      onTap: l.$2,
+      label: l.$1,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 44),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          widthFactor: 1,
+          child: Text(l.$1, style: F.s(13.5, w: FontWeight.w700, c: s.primary)),
+        ),
+      ),
+    );
+    return Paper(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 46,
+                height: 46,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: done ? Pal.sealRedB : null,
+                  border: done ? null : Border.all(color: state == ChapterState.locked ? p.soft : p.fg, width: 2),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  state == ChapterState.testOut ? '破' : seal,
+                  style: TextStyle(
+                    fontFamily: F.hz,
+                    fontWeight: FontWeight.w900,
+                    fontSize: seal.runes.length > 1 ? 16 : 23,
+                    height: 1.05,
+                    color: done ? Pal.sealInk : (state == ChapterState.testOut ? ScrollPal.of(p).sealText : p.fg),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(over, maxLines: 2, overflow: TextOverflow.ellipsis, style: F.s(12.5, w: FontWeight.w600, c: p.soft)),
+                    const SizedBox(height: 2),
+                    Semantics(
+                      header: true,
+                      child: Text(title, style: F.s(21, family: F.news, w: FontWeight.w500, c: p.fg, h: 1.18)),
+                    ),
+                    if (place != null) ...[
+                      const SizedBox(height: 3),
+                      Text(place!, maxLines: 1, overflow: TextOverflow.ellipsis, style: F.s(12.5, c: p.soft)),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(width: 6),
+              Press(
+                onTap: huhu,
+                label: SyllabusCopy(app.lang).huhuAsk,
+                child: SizedBox(width: 48, height: 48, child: Center(child: HuhuMascot(pose: HuhuPose.study, bct: bct, size: 44))),
+              ),
+            ],
+          ),
+          if (body != null) ...[
+            const SizedBox(height: 8),
+            Text(body!, style: F.s(14, c: p.soft, h: 1.45)),
+          ],
+          if (lockedText != null) ...[
+            const SizedBox(height: 10),
+            Text(lockedText!, style: F.s(14, c: p.soft, h: 1.45)),
+          ],
+          if (pillars.isNotEmpty && lockedText == null && state != ChapterState.testOut) ...[
+            const SizedBox(height: 14),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (var i = 0; i < pillars.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 8),
+                  Expanded(
+                    child: Press(
+                      onTap: pillars[i].$4,
+                      label: pillars[i].$2,
+                      scale: .96,
+                      child: Container(
+                        constraints: const BoxConstraints(minHeight: 72),
+                        padding: const EdgeInsets.fromLTRB(6, 9, 6, 9),
+                        decoration: BoxDecoration(
+                          color: tones[i % 3].$1,
+                          borderRadius: BorderRadius.circular(14),
+                          border: pillars[i].$3 ? Border.all(color: tones[i % 3].$2.withValues(alpha: .5), width: 1.5) : null,
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              pillars[i].$1,
+                              style: TextStyle(
+                                fontFamily: F.hz,
+                                fontWeight: FontWeight.w900,
+                                fontSize: 18,
+                                height: 1.2,
+                                color: tones[i % 3].$2,
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
+                              pillars[i].$2,
+                              textAlign: TextAlign.center,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: F.s(12, w: FontWeight.w700, c: tones[i % 3].$2, h: 1.25),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ],
+          if (go != null) ...[
+            const SizedBox(height: 14),
+            GoBtn(label: go!.$1, onTap: go!.$2, wide: true),
+          ],
+          if (review != null) ...[
+            const SizedBox(height: 10),
+            Press(
+              onTap: review!.$2,
+              label: review!.$1,
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 44),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                decoration: BoxDecoration(color: s.pc, borderRadius: BorderRadius.circular(14)),
+                child: Row(
+                  children: [
+                    Icon2(I.flame, size: 18, color: s.onPc),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(review!.$1, style: F.s(13.5, w: FontWeight.w700, c: s.onPc))),
+                    Icon2(I.chevRight, size: 14, color: s.onPc),
+                  ],
+                ),
+              ),
+            ),
+          ],
+          if (detail != null || jump != null) ...[
+            const SizedBox(height: 4),
+            Wrap(
+              spacing: 18,
+              children: [
+                if (detail != null) link(detail!),
+                if (jump != null) link(jump!),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
 }

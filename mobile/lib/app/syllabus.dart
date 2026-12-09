@@ -147,6 +147,7 @@ class BctModuleProgress {
   });
 
   int get pillarsDone => (wordsDone ? 1 : 0) + (grammarDone ? 1 : 0) + (missionDone ? 1 : 0);
+  bool get mastered => state == ChapterState.done || state == ChapterState.credited;
 }
 
 /// One Test-Out question (8–10 per chapter test-out; >= 80% unlocks the chapter).

@@ -2,6 +2,8 @@
 /// Keeps all learner-facing language warm, clear, and free of academic jargon or forbidden labels.
 library;
 
+import 'syllabus_content.dart';
+
 class SyllabusCopy {
   final String lang;
   const SyllabusCopy(this.lang);
@@ -129,10 +131,10 @@ class SyllabusCopy {
     2 => (
       _t('Urutan Goresan & Cara Kerja Aksara', 'Stroke Order & How Characters Work', 'ลำดับขีดและโครงสร้างอักษรจีน', 'Thứ tự nét & cấu tạo chữ Hán'),
       _t('Arah tulis: kiri→kanan, atas→bawah + radikal petunjuk arti 木 · 水 · 口 · 人', 'Stroke order: left→right, top→bottom + meaning roots 木 · 水 · 口 · 人', 'ลำดับขีด ซ้าย→ขวา บน→ล่าง + หมวดความหมาย 木 · 水 · 口 · 人', 'Thứ tự nét trái→phải, trên→dưới + bộ thủ gợi nghĩa 木 · 水 · 口 · 人'),
-      _t('Tulis dari atas ke bawah dan dari kiri ke kanan; garis mendatar dulu, baru garis tegak (十: 一 lalu 丨). Aksara Mandarin bukan gambar acak — sebagian besar tersusun dari komponen makna (radikal) + petunjuk bunyi. Misalnya radikal 氵(air) muncul di 河 (sungai), 洗 (cuci), 海 (laut); radikal 口 (mulut) di 吃 (makan), 喝 (minum).',
-         'Write top to bottom and left to right; the flat stroke before the upright one (十: 一 then 丨). Chinese characters are not random drawings — most combine a meaning component (radical) + sound clue. For example 氵(water) appears in 河 (river), 洗 (wash), 海 (sea); 口 (mouth) appears in 吃 (eat), 喝 (drink).',
-         'เขียนจากบนลงล่างและจากซ้ายไปขวา ขีดแนวนอนก่อนขีดแนวตั้ง (十: 一 แล้ว 丨) อักษรจีนไม่ใช่ภาพวาดสุ่ม ส่วนใหญ่ประกอบด้วยส่วนความหมาย + ส่วนบอกเสียง เช่น 氵(น้ำ) อยู่ใน 河 (แม่น้ำ) 洗 (ล้าง) 海 (ทะเล) และ 口 (ปาก) อยู่ใน 吃 (กิน) 喝 (ดื่ม)',
-         'Viết từ trên xuống dưới, từ trái sang phải; nét ngang trước nét sổ (十: 一 rồi 丨). Chữ Hán không phải nét vẽ ngẫu nhiên — đa số ghép từ bộ gợi nghĩa + phần gợi âm. Ví dụ 氵(nước) có trong 河 (sông), 洗 (rửa), 海 (biển); 口 (miệng) trong 吃 (ăn), 喝 (uống).'),
+      _t('Tulis dari atas ke bawah dan dari kiri ke kanan; garis mendatar dulu, baru garis tegak (十: garis mendatar 一 dulu, lalu garis tegak). Aksara Mandarin bukan gambar acak — sebagian besar tersusun dari komponen makna (radikal) + petunjuk bunyi. Misalnya radikal air (水, ditulis tiga titik di sisi kiri) muncul di 河 (sungai), 洗 (cuci), 海 (laut); radikal 口 (mulut) di 吃 (makan), 喝 (minum).',
+         'Write top to bottom and left to right; the flat stroke before the upright one (十: the flat 一 first, then the upright stroke). Chinese characters are not random drawings — most combine a meaning component (radical) + sound clue. For example water (水, written as three dots on the left) appears in 河 (river), 洗 (wash), 海 (sea); 口 (mouth) appears in 吃 (eat), 喝 (drink).',
+         'เขียนจากบนลงล่างและจากซ้ายไปขวา ขีดแนวนอนก่อนขีดแนวตั้ง (十: ขีดนอน 一 ก่อน แล้วจึงขีดตั้ง) อักษรจีนไม่ใช่ภาพวาดสุ่ม ส่วนใหญ่ประกอบด้วยส่วนความหมาย + ส่วนบอกเสียง เช่น หมวดน้ำ (水 เขียนเป็นสามจุดทางซ้าย) อยู่ใน 河 (แม่น้ำ) 洗 (ล้าง) 海 (ทะเล) และ 口 (ปาก) อยู่ใน 吃 (กิน) 喝 (ดื่ม)',
+         'Viết từ trên xuống dưới, từ trái sang phải; nét ngang trước nét sổ (十: nét ngang 一 trước, rồi nét sổ). Chữ Hán không phải nét vẽ ngẫu nhiên — đa số ghép từ bộ gợi nghĩa + phần gợi âm. Ví dụ bộ nước (水, viết thành ba chấm bên trái) có trong 河 (sông), 洗 (rửa), 海 (biển); 口 (miệng) trong 吃 (ăn), 喝 (uống).'),
       _t('Radikal 口 (mulut) biasanya memberi petunjuk arti pada kata apa?', 'The radical 口 (mouth) commonly appears in which pair?', 'หมวด 口 (ปาก) มักพบในคำคู่ใด?', 'Bộ 口 (miệng) thường xuất hiện trong cặp từ nào?'),
       [_t('吃 (makan) & 喝 (minum)', '吃 (eat) & 喝 (drink)', '吃 (กิน) และ 喝 (ดื่ม)', '吃 (ăn) & 喝 (uống)'), _t('海 (laut) & 洗 (cuci)', '海 (sea) & 洗 (wash)', '海 (ทะเล) และ 洗 (ล้าง)', '海 (biển) & 洗 (rửa)'), _t('木 (kayu) & 林 (hutan)', '木 (wood) & 林 (forest)', '木 (ไม้) และ 林 (ป่า)', '木 (gỗ) & 林 (rừng)')],
       0,
@@ -157,22 +159,22 @@ class SyllabusCopy {
     'ผ่าน HSK $lv จากการวัดระดับแล้ว — เปิดทบทวนบทใดก็ได้ทุกเมื่อ',
     'HSK $lv đã được công nhận qua xếp lớp — mở ôn bất kỳ bài nào lúc nào cũng được.',
   );
-  String get reviewNodeTitle => _t('Tungku Ingatan · Ulasan FSRS-6', 'Memory Forge · FSRS-6 Review', 'เตาหลอมความจำ · ทบทวน FSRS-6', 'Lò rèn trí nhớ · Ôn FSRS-6');
-  String reviewNodeSub(int n) => _t('$n kata jatuh tempo · jaga retensi tetap kuat', '$n words due · keep retention steady', 'ครบกำหนด $n คำ · รักษาความจำให้มั่นคง', '$n từ đến hạn · giữ trí nhớ vững');
+  String get reviewNodeTitle => _t('Ulangan hari ini', 'Today\'s review', 'ทบทวนวันนี้', 'Ôn tập hôm nay');
+  String reviewNodeSub(int n) => _t('$n kata menunggu diulang hari ini. Ulang dulu supaya tidak lupa.', '$n words are waiting for review today. Review them first so they stay.', 'วันนี้มี $n คำรอทบทวน ทบทวนก่อนจะได้ไม่ลืม', 'Hôm nay có $n từ chờ ôn. Ôn trước để không quên.');
   String get reviewNodeCta => _t('Mulai Ulasan Singkat', 'Start Quick Review', 'เริ่มทบทวนสั้นๆ', 'Bắt đầu ôn nhanh');
 
-  String get chestBadge => _t('Kotak Pernis Giok · Hadiah Fase', 'Lacquered Jade Box · Phase Gift', 'กล่องหยกเคลือบเงา · ของขวัญช่วง', 'Hộp ngọc sơn mài · Quà giai đoạn');
+  String get chestBadge => _t('Catatan budaya · Hadiah fase', 'Culture note · Phase gift', 'เกร็ดวัฒนธรรม · ของขวัญประจำช่วง', 'Ghi chú văn hóa · Quà giai đoạn');
   String get chestSaveCta => _t('Simpan Catatan Budaya', 'Keep Culture Note', 'เก็บเกร็ดวัฒนธรรม', 'Lưu ghi chú văn hóa');
   String get chestSavedToast => _t('Catatan budaya tersimpan!', 'Culture note saved!', 'บันทึกเกร็ดวัฒนธรรมแล้ว!', 'Đã lưu ghi chú văn hóa!');
-  String get chestLockedToast => _t('Tuntaskan bab fase ini untuk membuka kotak pernis.', 'Finish this phase\'s chapters to open the jade box.', 'เรียนจบบทในช่วงนี้เพื่อเปิดกล่องหยก', 'Hoàn thành các bài giai đoạn này để mở hộp ngọc.');
+  String get chestLockedToast => _t('Tuntaskan semua bab fase ini untuk membuka catatannya.', 'Finish this phase\'s chapters to open its note.', 'เรียนจบทุกบทในช่วงนี้เพื่อเปิดเกร็ดวัฒนธรรม', 'Hoàn thành các bài giai đoạn này để mở ghi chú.');
 
   String get crackLabel => _t('破 Uji Loncat', '破 Test-Out', '破 สอบข้ามบท', '破 Thi nhảy bài');
   String get crackUnlockedLabel => _t('Terbuka ✓', 'Unlocked ✓', 'ปลดล็อกแล้ว ✓', 'Đã mở ✓');
   String get lockedLabel => _t('Terkunci Ketat', 'Locked', 'ล็อกอยู่', 'Đang khóa');
   String lockedDesc(String prevTitle) => _t(
-    'Tuntaskan 3 pilar di "$prevTitle" terlebih dahulu — atau pecahkan batu Uji Loncat jika kamu sudah menguasai materi ini.',
-    'Complete the 3 pillars in "$prevTitle" first — or take the Test-Out stone if you already know this material.',
-    'ทำครบ 3 แกนหลักใน "$prevTitle" ก่อน — หรือกดหินสอบข้ามบทหากคุณรู้เนื้อหานี้แล้ว',
+    'Tuntaskan 3 pilar di "$prevTitle" dulu. Kalau kamu sudah menguasai materinya, ambil uji loncat 破 di bab yang terbuka.',
+    'Finish the 3 pillars in "$prevTitle" first. If you already know this, take the 破 test-out on the open chapter.',
+    'ทำครบ 3 แกนหลักใน "$prevTitle" ก่อน ถ้ารู้เนื้อหานี้แล้ว ให้สอบข้ามบท 破 ที่บทที่เปิดอยู่',
     'Hoàn thành 3 trụ cột ở "$prevTitle" trước — hoặc thi nhảy bài nếu bạn đã vững phần này.',
   );
 
@@ -202,7 +204,7 @@ class SyllabusCopy {
   String get testOutNeed => _t('Syarat lulus ≥ 80% untuk membuka bab ini.', 'Score ≥ 80% to unlock this chapter.', 'ต้องได้ ≥ 80% เพื่อปลดล็อกบทนี้', 'Đạt ≥ 80% để mở khóa bài này.');
   String testOutPass(int pct) => _t('Segel Terpecahkan! Lulus $pct%', 'Seal Broken! Passed $pct%', 'ทำลายผนึกสำเร็จ! ผ่าน $pct%', 'Phá ấn thành công! Đạt $pct%');
   String testOutFail(int pct) => _t('Belum Mencapai 80% ($pct%)', 'Under 80% ($pct%)', 'ยังไม่ถึง 80% ($pct%)', 'Chưa đạt 80% ($pct%)');
-  String get testOutPassDesc => _t('Bab ini resmi terbuka dan kata intinya siap diulas di FSRS-6.', 'This chapter is now unlocked and seeded into FSRS-6.', 'ปลดล็อกบทนี้แล้ว และเพิ่มคำหลักเข้า FSRS-6 เรียบร้อย', 'Bài này đã mở khóa và sẵn sàng ôn trong FSRS-6.');
+  String get testOutPassDesc => _t('Bab ini sekarang terbuka, dan kata intinya masuk ke ulangan harianmu.', 'This chapter is open now, and its core words join your daily review.', 'ปลดล็อกบทนี้แล้ว และคำหลักของบทจะอยู่ในการทบทวนประจำวัน', 'Bài này đã mở, và từ cốt lõi của bài sẽ vào phần ôn hằng ngày.');
   String get testOutFailDesc => _t('Bab tetap terkunci agar fondasimu kuat. Pelajari bab sebelumnya dulu ya.', 'Stays locked to keep your base solid. Finish the current chapter first.', 'ยังคงล็อกไว้เพื่อให้พื้นฐานแน่น เรียนบทก่อนหน้าให้มั่นคงก่อนนะ', 'Vẫn khóa để giữ nền vững. Hãy hoàn thành bài hiện tại trước.');
   String get testOutPromptMeaning => _t('Pilih arti yang tepat:', 'Pick the right meaning:', 'เลือกความหมายที่ถูกต้อง:', 'Chọn nghĩa đúng:');
   String get testOutPromptPinyin => _t('Pilih bacaan Pinyin yang tepat:', 'Pick the right Pinyin:', 'เลือกพินอินที่ถูกต้อง:', 'Chọn Pinyin đúng:');
@@ -219,10 +221,10 @@ class SyllabusCopy {
   String get realmExamGateHsk => _t('Ujian Ranah · 圆满', 'Realm Exam · 圆满', 'สอบเลื่อนขั้น · 圆满', 'Thi lên cấp · 圆满');
   String get realmExamGateBct => _t('Ujian Pangkat BCT', 'BCT Rank Exam', 'สอบเลื่อนตำแหน่ง BCT', 'Thi thăng bậc BCT');
   String get realmExamWaitDesc => _t(
-    'Terbuka otomatis saat fase 圆满 tercapai dan stabilitas FSRS-6 matang.',
-    'Opens automatically once you reach 圆满 with steady FSRS-6 stability.',
-    'เปิดอัตโนมัติเมื่อถึงช่วง 圆满 และความจำ FSRS-6 มั่นคง',
-    'Tự động mở khi đạt 圆满 và độ ổn định FSRS-6 vững.',
+    'Terbuka sendiri saat kamu sampai di 圆满 dan kata-katamu sudah kuat.',
+    'Opens by itself once you reach 圆满 and your words hold.',
+    'เปิดเองเมื่อคุณถึงช่วง 圆满 และจำคำได้แม่นแล้ว',
+    'Tự mở khi bạn đạt 圆满 và các từ đã nhớ chắc.',
   );
   String get realmExamReadyDesc => _t(
     'Fondasi ranahmu sudah matang! Ikuti Ujian Ranah untuk resmi membuka silabus tingkat berikutnya.',
@@ -262,8 +264,56 @@ class SyllabusCopy {
     _ => _t('Tata Bahasa · 语', 'Grammar · 语', 'ไวยากรณ์ · 语', 'Ngữ pháp · 语'),
   };
 
+
+  // The hand scroll (Dec 2026)
+  String chapterN(int n) => _t('Bab $n', 'Chapter $n', 'บทที่ $n', 'Bài $n');
+  String moduleN(int n) => _t('Modul $n', 'Module $n', 'โมดูล $n', 'Mô-đun $n');
+  String lessonN(int n) => _t('Pelajaran 0.$n', 'Lesson 0.$n', 'บทเรียน 0.$n', 'Bài 0.$n');
+  String scrollSub(String lvTag, int done, int total) => _t(
+    '$lvTag · $done/$total bab tercap',
+    '$lvTag · $done/$total sealed',
+    '$lvTag · ประทับตรา $done/$total บท',
+    '$lvTag · Đóng dấu $done/$total bài',
+  );
+  String get scrollHint => _t('Geser gulungan', 'Swipe the scroll', 'เลื่อนม้วนภาพ', 'Vuốt cuộn tranh');
+  String scrollLabel(String lvTag) => _t(
+    'Gulungan $lvTag. Geser ke kiri atau kanan untuk melihat semua bab.',
+    '$lvTag scroll. Swipe left or right to see every chapter.',
+    'ม้วนภาพ $lvTag เลื่อนซ้ายหรือขวาเพื่อดูทุกบท',
+    'Cuộn tranh $lvTag. Vuốt trái hoặc phải để xem mọi bài.',
+  );
+  String phaseJump(String name) => _t('Ke $name', 'Go to $name', 'ไปที่ $name', 'Đến $name');
+  String stateSealed() => _t('tercap', 'sealed', 'ประทับตราแล้ว', 'đã đóng dấu');
+  String stateActive() => _t('sedang dipelajari', 'in progress', 'กำลังเรียน', 'đang học');
+  String stateTestOut() => _t('bisa diuji loncat', 'can be tested out', 'สอบข้ามได้', 'có thể thi nhảy');
+  String stateLocked() => _t('terkunci', 'locked', 'ล็อกอยู่', 'đang khóa');
+  String pillWords(int a, int b) => _t('Kata $a/$b kuat', 'Words $a/$b strong', 'คำ $a/$b แม่น', 'Từ $a/$b vững');
+  String pillGrammar(int n, bool done) => done
+      ? _t('Pola ✓', 'Patterns ✓', 'ไวยากรณ์ ✓', 'Mẫu câu ✓')
+      : n > 0
+      ? _t('Pola · $n', 'Patterns · $n', 'ไวยากรณ์ · $n', 'Mẫu câu · $n')
+      : _t('Pola kalimat', 'Sentence patterns', 'โครงสร้างประโยค', 'Mẫu câu');
+  String pillMission(bool done) => done ? _t('Misi ✓', 'Mission ✓', 'ภารกิจ ✓', 'Nhiệm vụ ✓') : _t('Misi belum', 'Mission to do', 'ยังไม่ทำภารกิจ', 'Chưa làm nhiệm vụ');
+  String get nextWords => _t('Lanjut: kata bab ini', 'Next: this chapter\'s words', 'ต่อไป: คำศัพท์บทนี้', 'Tiếp: từ của bài này');
+  String get nextGrammar => _t('Lanjut: pola kalimatnya', 'Next: its sentence patterns', 'ต่อไป: โครงสร้างประโยค', 'Tiếp: mẫu câu của bài');
+  String get nextMission => _t('Lanjut: misi bicara', 'Next: the speaking mission', 'ต่อไป: ภารกิจพูด', 'Tiếp: nhiệm vụ nói');
+  String get againWords => _t('Ulangi kata bab ini', 'Practise these words again', 'ฝึกคำบทนี้อีกครั้ง', 'Ôn lại từ bài này');
+  String get openLesson => _t('Buka pelajaran', 'Open the lesson', 'เปิดบทเรียน', 'Mở bài học');
+  String get testOutGo => _t('Mulai uji loncat', 'Start the test-out', 'เริ่มสอบข้ามบท', 'Bắt đầu thi nhảy');
+  String testOutNext(int n) => _t('Sudah bisa? Uji loncat bab $n', 'Know it already? Test out of chapter $n', 'รู้แล้ว? สอบข้ามบทที่ $n', 'Đã biết? Thi nhảy bài $n');
+  String reviewLine(int n) => _t('$n kata menunggu diulang hari ini', '$n words waiting for review today', 'วันนี้มี $n คำรอทบทวน', 'Hôm nay $n từ chờ ôn');
+  String get noteLabel => _t('Catatan budaya', 'Culture note', 'เกร็ดวัฒนธรรม', 'Ghi chú văn hóa');
+  String get noteLocked => _t('Terbuka setelah fase ini tuntas', 'Opens when this phase is done', 'เปิดเมื่อจบช่วงนี้', 'Mở khi xong giai đoạn này');
+  String get noteNew => _t('Siap dibaca', 'Ready to read', 'พร้อมอ่าน', 'Sẵn sàng đọc');
+  String get gateHsk1 => _t('Gerbang HSK 1', 'Gate to HSK 1', 'ประตูสู่ HSK 1', 'Cổng vào HSK 1');
+  String get huhuAsk => _t('Tanya Laoshi Huhu', 'Ask Laoshi Huhu', 'ถาม Laoshi Huhu', 'Hỏi Laoshi Huhu');
+  String placeAt(String place) => _t('di $place', 'at the $place', 'ที่$place', 'ở $place');
+
   // Cultural gift notes per phase (0..3)
   (String title, String body) cultureGift(int level, int phase, {bool bct = false}) {
+    final p = phase.clamp(0, 3);
+    final extra = bct ? (level >= 2 ? bctBCulture : null) : hskCulture[level];
+    if (extra != null) return (pickLang(extra[p].title, lang), pickLang(extra[p].body, lang));
     if (bct) {
       return switch (phase) {
         0 => (
@@ -298,7 +348,7 @@ class SyllabusCopy {
     }
     return switch (phase) {
       0 => (
-        _t('Isyarat Terima Kasih Teh (叩手礼)', 'Tea Thank-You Tap (叩手礼)', 'เคาะโต๊ะขอบคุณเมื่อรินชา (叩手礼)', 'Gõ bàn cảm ơn khi rót trà (叩手礼)'),
+        _t('Isyarat Terima Kasih Teh (手指敲桌)', 'Tea Thank-You Tap (手指敲桌)', 'เคาะโต๊ะขอบคุณเมื่อรินชา (手指敲桌)', 'Gõ bàn cảm ơn khi rót trà (手指敲桌)'),
         _t('Saat orang lain menuangkan teh untukmu, ketuk meja dua kali dengan jari telunjuk & tengah sebagai ungkapan terima kasih yang sopan.',
            'When someone pours tea for you, gently tap two fingers on the table twice as a traditional thank-you gesture.',
            'เมื่อมีคนรินชาให้ ให้ใช้นิ้วชี้กับนิ้วกลางเคาะโต๊ะเบาๆ สองครั้งแทนคำขอบคุณอย่างสุภาพ',

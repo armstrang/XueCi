@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -6,7 +8,9 @@ import 'package:xueci/app/syllabus.dart';
 import 'package:xueci/app/syllabus_core.g.dart';
 import 'package:xueci/app/syllabus_i18n.dart';
 import 'package:xueci/engine/learn.dart';
+import 'package:xueci/app/syllabus_content.dart';
 import 'package:xueci/ui/huhu_art.dart';
+import 'package:xueci/ui/syllabus_scroll.dart';
 import 'package:xueci/ui/qi.dart' show qiOn;
 import 'package:xueci/ui/shell.dart';
 
@@ -184,7 +188,18 @@ void main() {
         for (var i = 0; i < 4; i++) c.phaseName(i),
         for (var i = 0; i < 4; i++) c.bctPhaseName(i),
         for (var i = 0; i < 4; i++) ...[c.stage0Lesson(i).$1, c.stage0Lesson(i).$2, c.stage0Lesson(i).$3],
-        for (var i = 0; i < 4; i++) ...[c.cultureGift(1, i).$1, c.cultureGift(1, i).$2],
+        for (var lv = 1; lv <= 6; lv++)
+          for (var i = 0; i < 4; i++) ...[c.cultureGift(lv, i).$1, c.cultureGift(lv, i).$2],
+        for (var b = 1; b <= 2; b++)
+          for (var i = 0; i < 4; i++) ...[c.cultureGift(b, i, bct: true).$1, c.cultureGift(b, i, bct: true).$2],
+        c.reviewNodeTitle,
+        c.reviewNodeSub(3),
+        c.testOutPassDesc,
+        c.realmExamWaitDesc,
+        c.chestBadge,
+        c.scrollLabel('HSK 2'),
+        c.noteLocked,
+        for (final s in Scene.values) sceneName(s, lang),
       ];
       for (final s in texts) {
         expect(badRe.hasMatch(s), isFalse, reason: 'Forbidden/jargon match in ($lang): $s');
@@ -192,7 +207,64 @@ void main() {
     }
   });
 
-  testWidgets('Unified Home card opens 3D Syllabus Path with Huhu mascot and Medallion3D widgets', (tester) async {
+  test('every chapter stands at a place that fits it, and each level paints a varied scroll', () async {
+    final a = await bootFresh(withProgress: true);
+    await a.ensureBct();
+    expect(sceneFor('衣服·尺码'), Scene.market);
+    expect(sceneFor('银行·通信'), Scene.bank);
+    expect(sceneFor('点菜·喝茶'), Scene.teahouse);
+    expect(sceneFor('出行·交通'), Scene.boat);
+    for (var lv = 1; lv <= 6; lv++) {
+      final scenes = {for (final ch in SyllabusEngine.chaptersFor(a, lv)) sceneFor(ch.zhTag)};
+      expect(scenes.length, greaterThanOrEqualTo(4), reason: 'HSK $lv paints only $scenes');
+    }
+    for (final b in const ['a', 'b']) {
+      final scenes = {for (final m in SyllabusEngine.bctModulesFor(a, b)) sceneFor(m.sealZh)};
+      expect(scenes.length, greaterThanOrEqualTo(4), reason: 'BCT $b paints only $scenes');
+    }
+    expect(stage0Scenes.length, SyllabusEngine.stage0Total);
+    expect(hanNum(4), '四');
+    expect(hanNum(10), '十');
+    expect(hanNum(14), '十四');
+    expect(hanNum(20), '二十');
+  });
+
+  test('each level has its own culture notes, written in the fonts the app ships', () {
+    final cs = File('assets/fonts/charset.txt').readAsStringSync().runes.toSet();
+    final han = RegExp(r'[\u4e00-\u9fff]');
+    for (final lang in const ['id', 'en', 'th', 'vi']) {
+      final c = SyllabusCopy(lang);
+      final seen = <String>{};
+      for (var lv = 1; lv <= 6; lv++) {
+        for (var ph = 0; ph < 4; ph++) {
+          final (title, body) = c.cultureGift(lv, ph);
+          expect(title.trim(), isNotEmpty);
+          expect(body.trim(), isNotEmpty);
+          expect(seen.add(title), isTrue, reason: 'note repeated: $title');
+          for (final m in han.allMatches(title + body)) {
+            expect(cs.contains(m.group(0)!.runes.first), isTrue, reason: '${m.group(0)} is not in the font subset ($title)');
+          }
+        }
+      }
+      for (var i = 0; i < 4; i++) {
+        final l = c.stage0Lesson(i);
+        for (final m in han.allMatches([l.$1, l.$2, l.$3, l.$4, ...l.$5].join())) {
+          expect(cs.contains(m.group(0)!.runes.first), isTrue, reason: '${m.group(0)} is not in the font subset (0.${i + 1})');
+        }
+      }
+      for (var b = 1; b <= 2; b++) {
+        for (var ph = 0; ph < 4; ph++) {
+          final (title, body) = c.cultureGift(b, ph, bct: true);
+          expect(seen.add(title), isTrue, reason: 'note repeated: $title');
+          for (final m in han.allMatches(title + body)) {
+            expect(cs.contains(m.group(0)!.runes.first), isTrue, reason: '${m.group(0)} is not in the font subset ($title)');
+          }
+        }
+      }
+    }
+  });
+
+  testWidgets('Unified Home card opens the syllabus scroll with its chapter card', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
@@ -215,9 +287,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 350));
 
     expect(app.screen, 'syllabus');
-    expect(find.byType(Medallion3D), findsWidgets);
-    expect(find.byType(HuhuMascot), findsWidgets);
-    expect(find.byType(PailouGate), findsWidgets);
+    expect(find.byType(HandScroll), findsOneWidget);
+    expect(find.byType(HuhuMascot), findsOneWidget); // on the chapter card, never beside the chapters
+    expect(find.text('初期'), findsOneWidget);
     expect(tester.takeException(), isNull);
 
     // let the shell's start-up work (the 6 s model fit) and any toast run out before the test ends
