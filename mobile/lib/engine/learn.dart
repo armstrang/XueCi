@@ -1,7 +1,7 @@
 /// The learning engine: memory model, storage, plan and question choice (checked by test/engine_trace_test.dart).
 /// Everything runs on the phone; nothing is sent anywhere.
 ///
-/// Memory model: FSRS-5 (fsrs.dart). Every word has one state for the word (drives scheduling and the 0–20 level)
+/// Memory model: FSRS-6 (fsrs.dart). Every word has one state for the word (drives scheduling and the 0–20 level)
 /// plus one per skill: m = meaning, f = form (meaning → hanzi, sentence gap, typed pinyin), s = sound (tones,
 /// listening). Level 0–20 = 20·ln(1+S)/ln(121); green also needs a passed form and sound answer.
 ///
@@ -313,6 +313,7 @@ class LM {
   // ---------------------------------------------------------------- storage
   List<double> W = List.of(fsrs.w0);
   double get _decay => fsrs.decayOf(W);
+  double get decay => _decay;
   Json? wMeta;
   Map<String, Mem> mem = {};
   Json? goal;

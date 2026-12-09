@@ -9,14 +9,20 @@ import 'js.dart';
 
 const int paramCount = 21;
 
-/// Default FSRS-6 parameters: w[0..18] match calibrated FSRS-5 weights, w[19] is same-day stability damping,
-/// and w[20] is the trainable power-law forgetting decay (0.5 = FSRS-5's -0.5).
-const List<double> w0 = [
+/// Legacy 19-parameter FSRS-5 defaults (with w19=0.0, w20=0.5) kept solely for migrating saved 19-param vectors.
+const List<double> w0Legacy = [
   0.40255, 1.18385, 3.173, 15.69105, 7.1949, 0.5345, 1.4604, 0.0046, 1.54575, 0.1192, 1.01925, 1.9395, 0.11, 0.29605, //
   2.2698, 0.2315, 2.9898, 0.51655, 0.6621, 0.0, 0.5,
 ];
+
+/// Official FSRS-6 (v6) default 21 parameters, including w[19] (same-day stability damping = 0.0658) and
+/// w[20] (trainable flat power-law forgetting decay exponent = 0.1542).
+const List<double> w0 = [
+  0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796, 1.4835, 0.0614, 0.2629, //
+  1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542,
+];
 const List<double> lb = [
-  0.01, 0.01, 0.01, 0.01, 1, 0.001, 0.001, 0.001, 0, 0, 0.001, 0.001, 0.001, 0.001, 0, 0, 1, 0, 0, 0, 0.1,
+  0.01, 0.01, 0.01, 0.01, 1, 0.001, 0.001, 0, 0, 0, 0.001, 0.001, 0.001, 0.001, 0, 0, 1, 0, 0, 0, 0.1,
 ];
 const List<double> ub = [
   100, 100, 100, 100, 10, 4, 4, 0.75, 4.5, 0.8, 3.5, 5, 0.25, 0.9, 4, 1, 6, 2, 2, 0.8, 0.8,
@@ -27,9 +33,15 @@ const double factor = 19 / 81;
 /// minutes since 1 Jan 2026 00:00 UTC
 final int epochMs = DateTime.utc(2026, 1, 1).millisecondsSinceEpoch;
 
-/// Pads legacy 19-parameter FSRS-5 arrays with FSRS-6 defaults [w19=0.0, w20=0.5].
+/// Normalizes [w] to 21 FSRS-6 parameters clamped to [lb, ub]. Legacy 19-param FSRS-5 vectors keep [0.0, 0.5].
 List<double> normalizeW(List<double> w) {
-  if (w.length >= paramCount) return w.length == paramCount ? List<double>.of(w) : w.sublist(0, paramCount);
+  if (w.length == 19) {
+    final out = List<double>.of(w0Legacy);
+    for (var i = 0; i < 19; i++) {
+      out[i] = cl(w[i], lb[i], ub[i]);
+    }
+    return out;
+  }
   final out = List<double>.of(w0);
   for (var i = 0; i < w.length && i < paramCount; i++) {
     out[i] = cl(w[i], lb[i], ub[i]);
@@ -163,7 +175,7 @@ final double _ln09 = math.log(0.9);
 }) {
   final ww = w.length == paramCount ? w : normalizeW(w);
   final grad = List<double>.filled(paramCount, 0.0);
-  final dec = ww[20];
+  final dec = cl(ww[20], lb[20], ub[20]);
   final fac = factorOf(dec);
   final dfacDdec = (fac + 1.0) * _ln09 / (dec * dec);
 
@@ -418,7 +430,7 @@ final double _ln09 = math.log(0.9);
 /// Empirical prior scales matching each FSRS-6 parameter's sensitivity so L2 regularization towards defaults
 /// behaves uniformly across initial stabilities, difficulty weights, and decay exponent.
 const List<double> _priorSc = [
-  0.5, 0.8, 1.5, 5.0, 1.2, 0.35, 0.5, 0.2, 0.5, 0.2, 0.5, 0.8, 0.08, 0.2, 0.8, 0.25, 1.0, 0.35, 0.4, 0.25, 0.15,
+  0.35, 0.8, 1.5, 3.5, 1.2, 0.35, 0.5, 0.2, 0.5, 0.2, 0.5, 0.8, 0.08, 0.2, 0.8, 0.25, 1.0, 0.35, 0.4, 0.25, 0.12,
 ];
 
 /// Fit the 21 FSRS-6 parameters to a learner's own spaced reviews using exact analytic BPTT + Adam with cosine LR

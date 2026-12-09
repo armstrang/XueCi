@@ -3,6 +3,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xueci/app/app.dart';
+import 'package:xueci/app/laoshi_i18n.dart';
 import 'package:xueci/app/native.dart';
 import 'package:xueci/ui/flight.dart';
 import 'package:xueci/ui/glass.dart';
@@ -160,10 +161,10 @@ void main() {
       await t.pump(const Duration(seconds: 8));
     });
 
-    testWidgets('the Home orb flies into the Soul Sea and lands on its orb', (t) async {
+    testWidgets('the Home orb flies into Laoshi Huhu and lands on its orb', (t) async {
       await boot(t);
       expect(Flight.t.value, isNull);
-      await t.tap(find.bySemanticsLabel(RegExp('^${app.t.tabSoul}, ')).first);
+      await t.tap(find.bySemanticsLabel(RegExp('^${RegExp.escape(LaoshiCopy(app.lang).brand)}, ')).first);
       var shots = 0;
       var mid = false;
       for (var i = 0; i < 30; i++) {
@@ -176,8 +177,11 @@ void main() {
       }
       expect(mid, isTrue);
       await settle(t);
-      expect(app.screen, 'soul');
+      expect(app.screen, 'laoshi');
       expect(Flight.t.value, isNull);
+      await t.tap(find.byType(SoulOrbButton));
+      await settle(t);
+      expect(app.screen, 'soul');
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(seconds: 8));
     });

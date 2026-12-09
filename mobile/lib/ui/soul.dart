@@ -323,6 +323,12 @@ class _SoulScreenState extends State<SoulScreen> {
       );
     }
 
+    final pendingEl = app.soulPendingEl;
+    if (pendingEl != null) {
+      app.soulPendingEl = null;
+      final idx = elWheel.indexWhere((e) => e.$3 == pendingEl);
+      if (idx >= 0) _sel = idx;
+    }
     final sel = _sel ?? defaultEl(s);
     final dial = Column(
       children: [

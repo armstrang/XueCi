@@ -24,6 +24,7 @@ import 'bct_words.dart';
 import 'glass.dart';
 import 'icons.dart';
 import 'kit.dart';
+import 'laoshi.dart';
 import 'motion.dart' show lerpD, calmOf, inkSwap;
 import 'theme.dart';
 import 'tune.dart';
@@ -2423,7 +2424,9 @@ class _SummaryState extends State<_Summary> {
             const SizedBox(height: 8),
             Wrap(spacing: 6, runSpacing: 6, children: [for (final d in wrong.take(12)) WordChip(w: d, short: true)]),
           ],
-          const SizedBox(height: 18),
+          const SizedBox(height: 14),
+          LaoshiClosingStrip(ok: ok, total: n, bct: false),
+          const SizedBox(height: 14),
           if (quizLike && wrong.isNotEmpty) ...[
             GoBtn(label: t.sumAgainN(wrong.length), wide: true, icon: I.chevRight, onTap: again),
             const SizedBox(height: 10),

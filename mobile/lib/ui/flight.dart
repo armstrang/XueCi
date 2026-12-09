@@ -19,7 +19,10 @@ class Flight {
   /// on the Soul Sea orb's box (the landing place)
   static final soulOrb = GlobalKey(debugLabel: 'soulOrb');
 
-  /// 0 → 1 while a flight is under way (null: none); the Soul Sea orb shows `ss(.62, .9, t)` of itself, Home's orb
+  /// on the Laoshi Huhu pavilion orb's box (the landing place)
+  static final laoshiOrb = GlobalKey(debugLabel: 'laoshiOrb');
+
+  /// 0 → 1 while a flight is under way (null: none); the landing orb shows `ss(.62, .9, t)` of itself, Home's orb
   /// hides while its copy flies
   static final t = ValueNotifier<double?>(null);
 
@@ -34,11 +37,24 @@ class Flight {
   /// the destination's opacity for the current flight
   static double arriveOf(double? v) => v == null ? 1 : ss(.62, .9, v);
 
-  static void orbToSoul(BuildContext context, {required int realm, required int stage, required int count}) {
+  static void orbToSoul(BuildContext context, {required int realm, required int stage, required int count}) =>
+      _fly(context, route: 'soul', targetKey: soulOrb, realm: realm, stage: stage, count: count);
+
+  static void orbToLaoshi(BuildContext context, {required int realm, required int stage, required int count}) =>
+      _fly(context, route: 'laoshi', targetKey: laoshiOrb, realm: realm, stage: stage, count: count);
+
+  static void _fly(
+    BuildContext context, {
+    required String route,
+    required GlobalKey targetKey,
+    required int realm,
+    required int stage,
+    required int count,
+  }) {
     final box = context.findRenderObject() as RenderBox?;
     final ov = Overlay.maybeOf(context, rootOverlay: true);
     if (calmOf(context) || box == null || !box.hasSize || ov == null) {
-      app.go('soul');
+      app.go(route);
       return;
     }
     final from = box.localToGlobal(Offset.zero) & box.size;
@@ -48,11 +64,11 @@ class Flight {
     _entry = OverlayEntry(
       builder: (_) => DefaultTextStyle(
         style: _noLine,
-        child: _Shuttle(from: from, realm: realm, stage: stage, count: count),
+        child: _Shuttle(from: from, targetKey: targetKey, realm: realm, stage: stage, count: count),
       ),
     );
     ov.insert(_entry!);
-    app.go('soul');
+    app.go(route);
     _s.to(1, const Spr(.62, .84), done: _end, eps: .002);
   }
 
@@ -65,8 +81,9 @@ class Flight {
 
 class _Shuttle extends StatefulWidget {
   final Rect from;
+  final GlobalKey targetKey;
   final int realm, stage, count;
-  const _Shuttle({required this.from, required this.realm, required this.stage, required this.count});
+  const _Shuttle({required this.from, required this.targetKey, required this.realm, required this.stage, required this.count});
   @override
   State<_Shuttle> createState() => _ShuttleState();
 }
@@ -76,7 +93,7 @@ class _ShuttleState extends State<_Shuttle> {
 
   /// the landing box now, in global coordinates (the page may still be sliding)
   Rect _to(Size screen) {
-    final b = Flight.soulOrb.currentContext?.findRenderObject() as RenderBox?;
+    final b = widget.targetKey.currentContext?.findRenderObject() as RenderBox?;
     if (b != null && b.attached && b.hasSize) {
       return _last = b.localToGlobal(Offset.zero) & b.size;
     }

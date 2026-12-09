@@ -193,6 +193,7 @@ void main() {
       ('card', () => app.go('card')),
       ('stats', () => app.go('stats')),
       ('soul', () => app.go('soul')),
+      ('laoshi', () => app.go('laoshi')),
       ('hskk', () => app.go('hskk')),
       ('exam', () => app.go('exam')),
       ('settings', () {}),

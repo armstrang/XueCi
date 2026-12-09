@@ -46,7 +46,7 @@ class SkyCtl {
   /// the mode a screen asks for
   static double modeOf(String screen) => switch (screen) {
     'home' => 0,
-    'soul' || 'stats' || 'bctstats' => .62,
+    'soul' || 'stats' || 'bctstats' || 'laoshi' => .62,
     _ => 1,
   };
 

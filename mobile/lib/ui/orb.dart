@@ -49,6 +49,7 @@ class WordOrb extends StatefulWidget {
 
   /// v14: which words feed an element (with [focus]: they take its colour, the rest step back)
   final bool Function(Word d, String el)? feeds;
+  final String? semanticsLabel;
   const WordOrb({
     super.key,
     this.count = 150,
@@ -62,6 +63,7 @@ class WordOrb extends StatefulWidget {
     this.core,
     this.labels = false,
     this.feeds,
+    this.semanticsLabel,
   });
 
   /// the Home orb on screen (the opening flies its dots to it)
@@ -133,7 +135,7 @@ class WordOrbState extends State<WordOrb> with SingleTickerProviderStateMixin {
       final e = lm.mem[d.id];
       if (e == null) continue;
       final w = e.w;
-      list.add((d, fsrs.rt((t - w[2]) / 1440, w[1]), math.min(1.0, math.log(1 + w[1]) / math.log(121))));
+      list.add((d, fsrs.rt((t - w[2]) / 1440, w[1], lm.decay), math.min(1.0, math.log(1 + w[1]) / math.log(121))));
     }
     list.sort((a, b) => b.$3.compareTo(a.$3));
     final keep = list.take(widget.count).toList()..sort((a, b) => a.$1.l != b.$1.l ? a.$1.l - b.$1.l : a.$1.n - b.$1.n);
@@ -480,9 +482,10 @@ class WordOrbState extends State<WordOrb> with SingleTickerProviderStateMixin {
           },
           child: Semantics(
             button: widget.home,
-            label: widget.home
-                ? '${t.tabSoul}, ${t.orbL(app.fmt(lights.where((l) => l.d != null).length))}'
-                : t.orbL(app.fmt(lights.length)),
+            label: widget.semanticsLabel ??
+                (widget.home
+                    ? '${t.tabSoul}, ${t.orbL(app.fmt(lights.where((l) => l.d != null).length))}'
+                    : t.orbL(app.fmt(lights.length))),
             child: Stack(
               clipBehavior: Clip.none,
               children: [

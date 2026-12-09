@@ -24,6 +24,7 @@ import 'glass.dart';
 import 'hskk.dart';
 import 'home.dart';
 import 'kit.dart';
+import 'laoshi.dart';
 import 'lens.dart';
 import 'qi.dart';
 import 'screens.dart';
@@ -368,6 +369,7 @@ class _ShellState extends State<Shell> {
 
 Widget screenFor(String s) => switch (s) {
   'home' => app.bctMode ? const BctStudyScreen() : const HomeScreen(),
+  'laoshi' => const LaoshiScreen(),
   'stats' => const SoulScreenHost(),
   'soul' => const SoulScreenHost(),
   'hskk' => const HskkScreen(),
