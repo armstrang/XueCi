@@ -177,5 +177,9 @@ void main() {
     expect(find.byType(HuhuMascot), findsWidgets);
     expect(find.byType(PailouGate), findsWidgets);
     expect(tester.takeException(), isNull);
+
+    // let the shell's start-up work (the 6 s model fit) and any toast run out before the test ends
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 8));
   });
 }

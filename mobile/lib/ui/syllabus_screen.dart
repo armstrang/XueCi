@@ -298,58 +298,62 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  children: [
-                    Press(
-                      onTap: () => app.go(app.backTarget()),
-                      label: copy.backHome,
-                      child: Container(
-                        constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        decoration: BoxDecoration(
-                          color: p.surface,
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: p.line),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon2(I.back, size: 16, color: p.fg),
-                            const SizedBox(width: 4),
-                            Text(copy.backHome, style: F.s(12.5, w: FontWeight.w700, c: p.fg)),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Semantics(
-                        header: true,
-                        child: Text(
-                          isBct ? copy.titleBct : copy.titleHsk,
-                          textAlign: TextAlign.center,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: F.s(15, w: FontWeight.w800, c: p.fg),
+                // compact chrome at large text (as the app's other headers), so the title keeps its words
+                Compact(
+                  max: 1.15,
+                  child: Row(
+                    children: [
+                      Press(
+                        onTap: () => app.go(app.backTarget()),
+                        label: copy.backHome,
+                        child: Container(
+                          constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          decoration: BoxDecoration(
+                            color: p.surface,
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(color: p.line),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon2(I.back, size: 16, color: p.fg),
+                              const SizedBox(width: 4),
+                              Text(copy.backHome, style: F.s(12.5, w: FontWeight.w700, c: p.fg)),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 8),
-                    Press(
-                      onTap: () => _openRealmJumpSheet(context),
-                      label: copy.realmJumpBtn,
-                      child: Container(
-                        constraints: const BoxConstraints(minHeight: 44),
-                        padding: const EdgeInsets.symmetric(horizontal: 11),
-                        decoration: BoxDecoration(
-                          color: p.sky.pc,
-                          borderRadius: BorderRadius.circular(14),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Semantics(
+                          header: true,
+                          child: Text(
+                            isBct ? copy.titleBct : copy.titleHsk,
+                            textAlign: TextAlign.center,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: F.s(15, w: FontWeight.w800, c: p.fg),
+                          ),
                         ),
-                        alignment: Alignment.center,
-                        child: Text(copy.realmJumpBtn, style: F.s(12, w: FontWeight.w800, c: p.sky.onPc)),
                       ),
-                    ),
-                  ],
+                      const SizedBox(width: 8),
+                      Press(
+                        onTap: () => _openRealmJumpSheet(context),
+                        label: copy.realmJumpBtn,
+                        child: Container(
+                          constraints: const BoxConstraints(minHeight: 44),
+                          padding: const EdgeInsets.symmetric(horizontal: 11),
+                          decoration: BoxDecoration(
+                            color: p.sky.pc,
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(copy.realmJumpBtn, style: F.s(12, w: FontWeight.w800, c: p.sky.onPc)),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 10),
                 // Level selector strip
@@ -482,23 +486,17 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
           ),
         ),
         const SizedBox(height: 20),
-        Stack(
-          children: [
-            Positioned.fill(
-              child: CustomPaint(
-                painter: PathTrailPainter(color: p.gold.withValues(alpha: 0.30), xFractions: xSwing, rowPitch: 112),
-              ),
-            ),
-            Column(
-              children: [
-                for (var i = 0; i < SyllabusEngine.stage0Total; i++) ...[
-                  _stage0Row(context, p, copy, i, xSwing[i], credited || flags[i], !credited && !flags[i] && (i == 0 || flags[i - 1])),
-                  const SizedBox(height: 16),
-                ],
-                PailouGate(zhLabel: 'HSK 1', subLabel: copy.phaseName(0)),
+        MedallionTrail(
+          color: p.gold.withValues(alpha: 0.30),
+          child: Column(
+            children: [
+              for (var i = 0; i < SyllabusEngine.stage0Total; i++) ...[
+                _stage0Row(context, p, copy, i, xSwing[i], credited || flags[i], !credited && !flags[i] && (i == 0 || flags[i - 1])),
+                const SizedBox(height: 16),
               ],
-            ),
-          ],
+              PailouGate(zhLabel: 'HSK 1', subLabel: copy.phaseName(0)),
+            ],
+          ),
         ),
       ],
     );
@@ -506,40 +504,25 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
 
   Widget _stage0Row(BuildContext context, Pal p, SyllabusCopy copy, int i, double xFrac, bool done, bool active) {
     final lesson = copy.stage0Lesson(i);
-    return SizedBox(
-      height: 100,
-      child: Stack(
-        alignment: Alignment.center,
+    return _singleNodeRow(
+      xFrac: xFrac,
+      companion: i == 1 ? const HuhuMascot(pose: HuhuPose.study, size: 74) : null,
+      companionOnRight: xFrac <= 0,
+      node: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          if (i == 1)
-            Align(
-              alignment: const Alignment(0.75, 0),
-              child: const HuhuMascot(pose: HuhuPose.study, size: 74),
-            ),
-          Align(
-            alignment: Alignment(xFrac, 0),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (active) _floatingStartTag(copy.startBadge, bct: false),
-                Medallion3D(
-                  tone: done ? MedallionTone.jade : (active ? MedallionTone.gold : MedallionTone.locked),
-                  activeAura: active,
-                  semanticLabel: '0.${i + 1} ${lesson.$1}',
-                  onTap: (done || active)
-                      ? () => openStage0LessonSheet(context, i)
-                      : () => app.toast(copy.lockedLabel),
-                  child: done
-                      ? const Icon(Icons.check_rounded, size: 28)
-                      : (active ? Text('0.${i + 1}') : const Icon(Icons.lock_rounded, size: 22)),
-                ),
-                if (active) ...[
-                  const SizedBox(height: 4),
-                  _activeTitlePill(p, '0.${i + 1} · ${lesson.$1}'),
-                ],
-              ],
-            ),
+          if (active) _floatingStartTag(copy.startBadge, bct: false),
+          Medallion3D(
+            tone: done ? MedallionTone.jade : (active ? MedallionTone.gold : MedallionTone.locked),
+            activeAura: active,
+            semanticLabel: '0.${i + 1} ${lesson.$1}',
+            onTap: (done || active) ? () => openStage0LessonSheet(context, i) : () => app.toast(copy.lockedLabel),
+            child: done ? const _Glyph(I.check, 28) : (active ? Text('0.${i + 1}') : const _Glyph(I.lock, 22)),
           ),
+          if (active) ...[
+            const SizedBox(height: 4),
+            _activeTitlePill(p, '0.${i + 1} · ${lesson.$1}'),
+          ],
         ],
       ),
     );
@@ -604,7 +587,7 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
               tone: MedallionTone.review,
               semanticLabel: copy.reviewNodeTitle,
               onTap: () => _openReviewPopover(context, dueN),
-              child: const Icon(Icons.local_fire_department_rounded, size: 26),
+              child: const _Glyph(I.flame, 26),
             ),
             companion: !showedHuhuStudy
                 ? _huhuSideTap(
@@ -699,19 +682,9 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
       ),
     );
 
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: CustomPaint(
-            painter: PathTrailPainter(
-              color: p.gold.withValues(alpha: 0.24),
-              xFractions: xFractions,
-              rowPitch: 106,
-            ),
-          ),
-        ),
-        Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows),
-      ],
+    return MedallionTrail(
+      color: p.gold.withValues(alpha: 0.24),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows),
     );
   }
 
@@ -806,15 +779,9 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
       ),
     );
 
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: CustomPaint(
-            painter: PathTrailPainter(color: p.gold.withValues(alpha: 0.24), xFractions: xFractions, rowPitch: 106),
-          ),
-        ),
-        Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows),
-      ],
+    return MedallionTrail(
+      color: p.gold.withValues(alpha: 0.24),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows),
     );
   }
 
@@ -901,10 +868,10 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
   };
 
   Widget _iconFor(ChapterState st, int index) => switch (st) {
-    ChapterState.done || ChapterState.credited => const Icon(Icons.check_rounded, size: 28),
-    ChapterState.active => const Icon(Icons.star_rounded, size: 28),
-    ChapterState.testOut => const Icon(Icons.bolt_rounded, size: 26),
-    ChapterState.locked => const Icon(Icons.lock_rounded, size: 22),
+    ChapterState.done || ChapterState.credited => const _Glyph(I.check, 28),
+    ChapterState.active => const _Glyph(I.star, 28),
+    ChapterState.testOut => const Text('破'),
+    ChapterState.locked => const _Glyph(I.lock, 22),
   };
 
   // ---- Interactive Popovers & Sheets ----
@@ -1694,4 +1661,14 @@ class SyllabusSoulCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// one of the app's own line icons in the colour the medallion gives its content
+class _Glyph extends StatelessWidget {
+  final Ic icon;
+  final double size;
+  const _Glyph(this.icon, this.size);
+  @override
+  Widget build(BuildContext context) =>
+      Icon2(icon, size: size, color: IconTheme.of(context).color ?? DefaultTextStyle.of(context).style.color!);
 }

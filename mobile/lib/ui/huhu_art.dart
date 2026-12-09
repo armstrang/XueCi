@@ -398,7 +398,13 @@ class _PailouPainter extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
         text: zhLabel,
-        style: const TextStyle(color: Color(0xFFFFF6E6), fontSize: 12, fontWeight: FontWeight.w800),
+        style: const TextStyle(
+          color: Color(0xFFFFF6E6),
+          fontSize: 12,
+          fontWeight: FontWeight.w800,
+          fontFamily: F.ui,
+          fontFamilyFallback: [F.zh, F.hz],
+        ),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
@@ -471,7 +477,7 @@ class _Medallion3DState extends State<Medallion3D> {
         topA = dark ? const Color(0xFF39445C) : const Color(0xFFE7E4DC);
         topB = dark ? const Color(0xFF293245) : const Color(0xFFD4CFC4);
         rim = dark ? const Color(0xFF1A202E) : const Color(0xFFB5B0A4);
-        ink = dark ? const Color(0xFF9AA8C2) : const Color(0xFF5D6574);
+        ink = dark ? const Color(0xFF9AA8C2) : const Color(0xFF4C5361);
     }
 
     final dy = _down ? 4.5 : 0.0;
@@ -576,20 +582,81 @@ class _Medallion3DState extends State<Medallion3D> {
 }
 
 /// Paints the gentle atmospheric S-curve stepping trail behind the syllabus nodes.
-class PathTrailPainter extends CustomPainter {
+/// The dashed trail through every [Medallion3D] in [child], measured after layout, so it meets each
+/// node whatever the rows' heights (start tags, title pills, phase gates, banners).
+class MedallionTrail extends StatefulWidget {
   final Color color;
-  final List<double> xFractions; // -1.0 .. +1.0 for each row
-  final double rowPitch;
-  const PathTrailPainter({required this.color, required this.xFractions, required this.rowPitch});
+  final Widget child;
+  const MedallionTrail({super.key, required this.color, required this.child});
+  @override
+  State<MedallionTrail> createState() => _MedallionTrailState();
+}
+
+class _MedallionTrailState extends State<MedallionTrail> {
+  final _pts = ValueNotifier<List<Offset>>(const []);
+
+  @override
+  void dispose() {
+    _pts.dispose();
+    super.dispose();
+  }
+
+  void _measure(Duration _) {
+    if (!mounted) return;
+    final root = context.findRenderObject();
+    if (root is! RenderBox || !root.hasSize) return;
+    final pts = <Offset>[];
+    void visit(Element e) {
+      if (e.widget is Medallion3D) {
+        final r = e.findRenderObject();
+        if (r is RenderBox && r.attached && r.hasSize) {
+          pts.add(r.localToGlobal(r.size.center(Offset.zero), ancestor: root));
+        }
+        return;
+      }
+      e.visitChildElements(visit);
+    }
+
+    context.visitChildElements(visit);
+    if (!_samePts(pts, _pts.value)) _pts.value = pts;
+  }
+
+  static bool _samePts(List<Offset> a, List<Offset> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if ((a[i] - b[i]).distanceSquared > .25) return false;
+    }
+    return true;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback(_measure);
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: IgnorePointer(
+            child: RepaintBoundary(child: CustomPaint(painter: _TrailPainter(_pts, widget.color))),
+          ),
+        ),
+        widget.child,
+      ],
+    );
+  }
+}
+
+class _TrailPainter extends CustomPainter {
+  final ValueNotifier<List<Offset>> pts;
+  final Color color;
+  _TrailPainter(this.pts, this.color) : super(repaint: pts);
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (xFractions.length < 2) return;
-    final path = Path();
-    Offset pt(int i) => Offset(size.width * (0.5 + xFractions[i] * 0.26), i * rowPitch + rowPitch * 0.45);
-    path.moveTo(pt(0).dx, pt(0).dy);
-    for (var i = 0; i < xFractions.length - 1; i++) {
-      final a = pt(i), b = pt(i + 1);
+    final p = pts.value;
+    if (p.length < 2) return;
+    final path = Path()..moveTo(p[0].dx, p[0].dy);
+    for (var i = 0; i < p.length - 1; i++) {
+      final a = p[i], b = p[i + 1];
       final midY = (a.dy + b.dy) / 2;
       path.cubicTo(a.dx, midY, b.dx, midY, b.dx, b.dy);
     }
@@ -598,7 +665,6 @@ class PathTrailPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 5.0
       ..strokeCap = StrokeCap.round;
-
     for (final metric in path.computeMetrics()) {
       for (var d = 0.0; d < metric.length; d += 18) {
         canvas.drawPath(metric.extractPath(d, math.min(d + 9.5, metric.length)), paint);
@@ -607,5 +673,5 @@ class PathTrailPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(PathTrailPainter o) => o.color != color || o.rowPitch != rowPitch || o.xFractions.length != xFractions.length;
+  bool shouldRepaint(_TrailPainter o) => o.color != color || o.pts != pts;
 }

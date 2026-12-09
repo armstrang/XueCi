@@ -589,19 +589,27 @@ class _HomeOrb extends StatelessWidget {
           if (showHint)
             Positioned(
               bottom: -24,
+              left: -12,
+              right: -12,
+              // as wide as the orb at most and compact chrome at large text, so it never runs off the screen
               child: IgnorePointer(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: sp.pc,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: sp.primary, width: 1),
-                  ),
-                  child: Text(
-                    copy.homeHint,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: F.s(11, w: FontWeight.w700, c: sp.onPc, h: 1),
+                child: Center(
+                  child: Compact(
+                    max: 1.15,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: sp.pc,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: sp.primary, width: 1),
+                      ),
+                      child: Text(
+                        copy.homeHint,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: F.s(11, w: FontWeight.w700, c: sp.onPc, h: 1),
+                      ),
+                    ),
                   ),
                 ),
               ),
