@@ -450,6 +450,12 @@ class LaoshiCopy {
   String recallBadge(int pct) => _t('Ingat $pct%', 'Recall $pct%', 'จำได้ $pct%', 'Nhớ $pct%');
   String confusedTwinBadge(String twin) => _t('Mirip: $twin', 'Often: $twin', 'มักสลับ: $twin', 'Dễ nhầm: $twin');
   String get starterBadge => _t('Kartu Akrab', 'Starter', 'คำเริ่มต้น', 'Từ mở đầu');
+  String morphemeFamilyLabel(String ch) => _t(
+    'Keluarga huruf $ch',
+    'Word family of $ch',
+    'กลุ่มคำจากตัว $ch',
+    'Họ chữ $ch',
+  );
   String get writeGridBtn => _t('Tulis 田字格', 'Write 田字格', 'เขียนอักษร 田字格', 'Viết chữ 田字格');
   String get slowDrillBtn => _t('Latih Pelan', 'Gentle Drill', 'ฝึกช้าๆ', 'Luyện chậm');
   String tipConfusedTwin(String twin) => _t(

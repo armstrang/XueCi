@@ -677,8 +677,8 @@ class LaoshiCounsel {
             'Kiểu âm nào hay làm bạn nhầm nhất?',
           ),
           options: [
-            CounselOption(id: 't23', label: t('Nada 2 (naik) dan Nada 3 (rendah/cekung) sering tertukar', 'Tone 2 (rising) vs Tone 3 (low dipping) blur together', 'เสียง 2 กับเสียง 3 ฟังคล้ายกันมาก', 'Thanh 2 và thanh 3 hay bị lẫn nhau')),
-            CounselOption(id: 'initials', label: t('Konsonan mirip seperti z/c/s vs zh/ch/sh atau j/q/x', 'Similar initials like z/c/s vs zh/ch/sh or j/q/x', 'พยัญชนะคล้ายกัน เช่น z/c/s กับ zh/ch/sh หรือ j/q/x', 'Âm đầu gần giống như z/c/s với zh/ch/sh hay j/q/x')),
+            CounselOption(id: 't23', label: t('Nada 2/3 tertukar atau bingung perubahan nada (seperti 你好, 不是, 一个)', 'Tone 2/3 blur or confused by tone changes (like 你好, 不是, 一个)', 'เสียง 2/3 คล้ายกัน หรือสับสนการเปลี่ยนเสียง (เช่น 你好, 不是, 一个)', 'Nhầm thanh 2/3 hoặc biến điệu (như 你好, 不是, 一个)')),
+            CounselOption(id: 'initials', label: t('Konsonan mirip (z/c/s vs zh/ch/sh) atau bunyi hembusan p/t/k vs b/d/g', 'Close initials (z/c/s vs zh/ch/sh) or aspirated p/t/k vs b/d/g', 'พยัญชนะคล้าย (z/c/s กับ zh/ch/sh) หรือเสียงพ่นลม p/t/k กับ b/d/g', 'Âm đầu gần giống (z/c/s với zh/ch/sh) hoặc bật hơi p/t/k với b/d/g')),
             CounselOption(id: 'speed', label: t('Saat jadi kalimat panjang, bunyinya terasa menyatu', 'In full sentences, the words blur together', 'พอเป็นประโยคยาว เสียงเชื่อมกันจนจับไม่ทัน', 'Vào câu dài âm dính liền khó bắt kịp')),
           ],
         ),
@@ -686,12 +686,17 @@ class LaoshiCounsel {
           topicId: topicId,
           title: t('Hanzi mirip & bentuk huruf', 'Similar Hanzi & visual memory', 'ตัวอักษรจีนที่คล้ายกัน', 'Chữ Hán gần giống & mặt chữ'),
           dataMirror: topLeech != null
-              ? t(
-                  'Salah satu kata yang sedang butuh jangkar visual di catatanmu adalah ${topLeech.hanzi} (${topLeech.pinyin})${topLeech.confusedWith != null ? ' — sempat tertukar dengan ${topLeech.confusedWith}' : ''}.',
-                  'One word needing a visual anchor in your log is ${topLeech.hanzi} (${topLeech.pinyin})${topLeech.confusedWith != null ? ' — mixed with ${topLeech.confusedWith}' : ''}.',
-                  'หนึ่งในคำที่ควรย้ำภาพจำตอนนี้คือ ${topLeech.hanzi} (${topLeech.pinyin})${topLeech.confusedWith != null ? ' — เคยสับสนกับ ${topLeech.confusedWith}' : ''}',
-                  'Một từ cần neo hình ảnh trong hồ sơ của bạn là ${topLeech.hanzi} (${topLeech.pinyin})${topLeech.confusedWith != null ? ' — từng nhầm với ${topLeech.confusedWith}' : ''}.',
-                )
+              ? () {
+                  final famStr = topLeech.morphemeAnchor != null && topLeech.morphemeSiblings.isNotEmpty
+                      ? topLeech.morphemeSiblings.map((s) => s.hanzi).join(' · ')
+                      : null;
+                  return t(
+                    'Salah satu kata yang butuh jangkar di catatanmu adalah ${topLeech.hanzi} (${topLeech.pinyin})${topLeech.confusedWith != null ? ' — sempat tertukar dengan ${topLeech.confusedWith}' : ''}${famStr != null ? '. Huruf ${topLeech.morphemeAnchor} juga membuka keluarga kata: $famStr.' : '.'}',
+                    'One word needing a visual anchor in your log is ${topLeech.hanzi} (${topLeech.pinyin})${topLeech.confusedWith != null ? ' — mixed with ${topLeech.confusedWith}' : ''}${famStr != null ? '. The character ${topLeech.morphemeAnchor} also unlocks a word family: $famStr.' : '.'}',
+                    'หนึ่งในคำที่ควรย้ำภาพจำตอนนี้คือ ${topLeech.hanzi} (${topLeech.pinyin})${topLeech.confusedWith != null ? ' — เคยสับสนกับ ${topLeech.confusedWith}' : ''}${famStr != null ? ' โดยตัว ${topLeech.morphemeAnchor} ยังเชื่อมกลุ่มคำ: $famStr' : ''}',
+                    'Một từ cần neo hình ảnh trong hồ sơ là ${topLeech.hanzi} (${topLeech.pinyin})${topLeech.confusedWith != null ? ' — từng nhầm với ${topLeech.confusedWith}' : ''}${famStr != null ? '. Chữ ${topLeech.morphemeAnchor} còn mở ra họ từ: $famStr.' : '.'}',
+                  );
+                }()
               : t(
                   'Otak mengingat Hanzi jauh lebih kuat saat bentuk radikal, makna, dan gerak tangan disambungkan bersama.',
                   'Memory locks Hanzi much better when radical meaning, sound, and hand-stroke motion work together.',
@@ -714,10 +719,10 @@ class LaoshiCounsel {
           topicId: topicId,
           title: t('Pola kalimat & tata bahasa', 'Grammar & sentence flow', 'ไวยากรณ์และโครงสร้างประโยค', 'Ngữ pháp & cách ghép câu'),
           dataMirror: t(
-            'Pilar tata bahasamu saat ini di ${snap.pillars.length > 4 ? snap.pillars[4].score : weak.score}%. Struktur kalimat Mandarin punya logika urutan waktu-tempat-aksi yang sangat rapi begitu polanya terlihat.',
-            'Your language structure pillar is currently at ${snap.pillars.length > 4 ? snap.pillars[4].score : weak.score}%. Chinese sentence order follows a crisp Time-Place-Action logic once the frame clicks.',
-            'ด้านโครงสร้างภาษาตอนนี้อยู่ที่ ${snap.pillars.length > 4 ? snap.pillars[4].score : weak.score}% ประโยคจีนมีลำดับ เวลา-สถานที่-การกระทำ ที่เป็นระบบมากเมื่อจับโครงได้',
-            'Trụ cột cấu trúc ngôn ngữ hiện ở mức ${snap.pillars.length > 4 ? snap.pillars[4].score : weak.score}%. Trật tự câu tiếng Trung theo mạch Thời gian–Địa điểm–Hành động rất rõ ràng khi nắm khung.',
+            'Pilar tata bahasamu saat ini di ${snap.pillars.length > 4 ? snap.pillars[4].score : weak.score}%. Kesalahan tata bahasa Mandarin paling sering muncul karena kebiasaan urutan bahasa Indonesia terbawa langsung.',
+            'Your language structure pillar is currently at ${snap.pillars.length > 4 ? snap.pillars[4].score : weak.score}%. Most Chinese grammar slips come from carrying English sentence order straight over.',
+            'ด้านโครงสร้างภาษาตอนนี้อยู่ที่ ${snap.pillars.length > 4 ? snap.pillars[4].score : weak.score}% ข้อผิดพลาดส่วนใหญ่เกิดจากการนำลำดับคำภาษาไทยไปวางตรงๆ ในประโยคจีน',
+            'Trụ cột cấu trúc ngôn ngữ hiện ở mức ${snap.pillars.length > 4 ? snap.pillars[4].score : weak.score}%. Lỗi ngữ pháp tiếng Trung thường đến từ thói quen đặt trật tự từ theo tiếng Việt.',
           ),
           question: t(
             'Bagian merangkai kalimat mana yang paling sering bikin berhenti berpikir?',
@@ -726,9 +731,17 @@ class LaoshiCounsel {
             'Khâu nào khi ghép câu hay khiến bạn khựng lại nhất?',
           ),
           options: [
-            CounselOption(id: 'order', label: t('Urutan waktu, tempat, dan kata kerja sering terbalik', 'Time, place, and verb order get flipped', 'สลับลำดับเวลา สถานที่ และกริยาบ่อย', 'Hay đảo nhầm thứ tự thời gian, địa điểm và động từ')),
+            CounselOption(
+              id: 'order',
+              label: t(
+                'Urutan kata & jebakan bahasa Indonesia (mis. 不 vs 没 atau penjelas terbalik)',
+                'Word order & English habits (e.g. putting 是 before adjectives or time at the end)',
+                'ลำดับคำและนิสัยภาษาไทย (เช่น การวางคำขยายสลับหน้า-หลัง หรือเวลาไว้ท้าย)',
+                'Trật tự từ & thói quen tiếng Việt (như đặt tính từ sau danh từ hay thời gian cuối câu)',
+              ),
+            ),
             CounselOption(id: 'particles', label: t('Bingung kapan pakai partikel seperti 了, 着, 过, atau 把', 'Unsure when to use particles like 了, 着, 过, or 把', 'ไม่แน่ใจว่าเมื่อไรควรใช้ 了, 着, 过 หรือ 把', 'Lúng túng khi nào dùng 了, 着, 过 hay 把')),
-            CounselOption(id: 'combine', label: t('Tahu kosakatanya tapi bingung menyambung jadi kalimat utuh', 'Know the words but freeze when chaining a sentence', 'รู้คำศัพท์แต่ไม่รู้จะเชื่อมเป็นประโยคเต็มยังไง', 'Biết từ vựng nhưng khó nối thành câu hoàn chỉnh')),
+            CounselOption(id: 'collocation', label: t('Bingung kata penggolong (个/本/张/条) & pasangan kata kerja (开/打/做)', 'Unsure about measure words (个/本/张/条) & verb pairings (开/打/做)', 'สับสนลักษณนาม (个/本/张/条) และคำกริยาที่จับคู่กัน (开/打/做)', 'Nhầm lượng từ (个/本/张/条) và cụm động từ cố định (开/打/做)')),
           ],
         ),
       'speak_block' => CounselClarify(
@@ -996,30 +1009,30 @@ class LaoshiCounsel {
         final isInit = optionId == 'initials';
         return build(
           empathy: t(
-            'Telinga kita sejak kecil terbiasa menyaring bunyi bahasa ibu — jadi wajar sekali kalau nada dan gesekan konsonan Mandarin awalnya terasa saling menyerupai.',
-            'Our ears grew up tuned to our native language — so it is completely normal for Mandarin tones and close consonants to sound alike at first.',
-            'หูของเราคุ้นชินกับเสียงภาษาแม่มาตั้งแต่เด็ก จึงเป็นเรื่องธรรมดามากที่วรรณยุกต์และพยัญชนะบางคู่ของภาษาจีนจะฟังดูคล้ายกันในช่วงแรก',
-            'Tai chúng ta vốn quen hệ âm tiếng mẹ đẻ — nên ban đầu thấy thanh điệu và một số phụ âm tiếng Trung giống nhau là điều hoàn toàn bình thường.',
+            'Bahasa Indonesia tidak memakai nada pembeda arti dan bunyi b/d/g kita bersuara penuh — jadi wajar sekali kalau awalnya telinga merasa nada Mandarin dan bunyi hembusan saling menyerupai.',
+            'English uses pitch for sentence emotion rather than word meaning — so it is completely natural for Mandarin tones and subtle tongue-curl initials to blur together at first.',
+            'ภาษาไทยมี 5 เสียงวรรณยุกต์ที่รูปคลื่นต่างจาก 4 เสียงของจีน — จึงเป็นเรื่องปกติมากที่ช่วงแรกจะเผลอเทียบเสียง 1 และเสียง 3 ของจีนกับเสียงสามัญหรือเสียงเอกของไทย',
+            'Tiếng Việt có 6 thanh điệu với đường nét khác 4 thanh của tiếng Trung — nên ban đầu dễ so nhầm thanh 3 hoặc thanh 4 của tiếng Trung với thanh hỏi, ngã hay nặng.',
           ),
           diagnosis: isT23
               ? t(
-                  'Kunci membedakan Nada 2 vs Nada 3 bukan pada "naiknya", melainkan titik awalnya: Nada 3 jatuh sangat rendah di tenggorokan, sedangkan Nada 2 langsung meluncur naik ringan seperti bertanya "hah?".',
-                  'The real cue separating Tone 2 from Tone 3 is not the rise, but the low floor: Tone 3 drops deep and creaky, while Tone 2 glides smoothly upward like asking "huh?".',
-                  'เคล็ดลับแยกเสียง 2 กับเสียง 3 ไม่ใช่ตรงปลายที่ขึ้น แต่คือระดับต่ำสุด: เสียง 3 จะกดลงต่ำลึกในคอ ส่วนเสียง 2 จะไต่ขึ้นลื่นๆ เหมือนถามว่า "หือ?"',
-                  'Điểm phân biệt thanh 2 và thanh 3 không nằm ở đoạn lên, mà ở đáy âm: thanh 3 hạ trầm sâu trong cổ, còn thanh 2 trượt nhẹ lên như câu hỏi ngắn.',
+                  'Bedakan Nada 2 vs 3 dari lantai suaranya (Nada 3 turun sangat rendah, Nada 2 langsung naik ringan). Plus hafalkan 3 hukum perubahan nada wajib: Nada 3+3 berubah jadi 2+3 (你好 dibaca ní hǎo), 不 di depan Nada 4 jadi bú (不是 bú shì), dan 一 di depan Nada 4 jadi yí (一个 yí gè) atau yì di depan Nada 1–3 (一天 yì tiān).',
+                  'Separate Tone 2 from Tone 3 by pitch floor (Tone 3 drops low, Tone 2 glides smoothly up). Also lock in the 3 mandatory tone changes: Tone 3+3 shifts to 2+3 (你好 → ní hǎo), 不 before Tone 4 becomes bú (不是 → bú shì), and 一 before Tone 4 becomes yí (一个 → yí gè) or yì before Tones 1–3 (一天 → yì tiān).',
+                  'แยกเสียง 2 กับ 3 จากระดับต่ำสุด (เสียง 3 กดต่ำลึก เสียง 2 ไต่ขึ้นลื่น) และจำกฎเปลี่ยนเสียง 3 ข้อสำคัญ: เสียง 3+3 อ่านเป็น 2+3 (你好 → ní hǎo), 不 หน้าเสียง 4 อ่าน bú (不是 → bú shì), และ 一 หน้าเสียง 4 อ่าน yí (一个 → yí gè) หน้าเสียง 1–3 อ่าน yì (一天 → yì tiān)',
+                  'Phân biệt thanh 2 và 3 bằng đáy âm (thanh 3 hạ trầm sâu, thanh 2 lướt lên nhẹ). Nhớ thêm 3 quy tắc biến điệu bắt buộc: hai thanh 3 đi liền đọc thành 2+3 (你好 → ní hǎo), 不 trước thanh 4 đọc bú (不是 → bú shì), và 一 trước thanh 4 đọc yí (一个 → yí gè), trước thanh 1–3 đọc yì (一天 → yì tiān).',
                 )
               : isInit
                   ? t(
-                      'Untuk membedakan z/c/s vs zh/ch/sh, perhatikan posisi ujung lidah: kelompok z/c/s lidah datar di belakang gigi depan, sedangkan zh/ch/sh lidah sedikit melengkung ke langit-langit.',
-                      'For z/c/s vs zh/ch/sh, feel your tongue tip: z/c/s rests flat behind the front teeth, while zh/ch/sh curls slightly back toward the roof of the mouth.',
-                      'การแยก z/c/s กับ zh/ch/sh ให้สังเกตปลายลิ้น: กลุ่ม z/c/s วางลิ้นราบหลังฟันหน้า ส่วน zh/ch/sh ม้วนปลายลิ้นแตะเพดานปากเล็กน้อย',
-                      'Để phân biệt z/c/s và zh/ch/sh, hãy chú ý đầu lưỡi: nhóm z/c/s đặt phẳng sau răng cửa, còn nhóm zh/ch/sh hơi cong nhẹ lên vòm miệng.',
+                      'Dua teknik cepat kelas fonetik Tiongkok: (1) taruh telapak tangan di depan mulut untuk bedakan p/t/k/ch/q (hembusan angin kencang terasa di tangan) vs b/d/g/zh/j (nyaris tanpa hembusan); (2) untuk z/c/s lidah datar di belakang gigi depan, sedangkan zh/ch/sh ujung lidah melengkung ke langit-langit.',
+                      'Two classic Mandarin phonetics checks: (1) hold your palm before your lips — p/t/k/ch/q push a strong puff of air, while b/d/g/zh/j stay soft with almost no puff; (2) keep the tongue flat behind front teeth for z/c/s and curl it gently back for zh/ch/sh.',
+                      'สองเทคนิคฝึกออกเสียงแบบจีน: (1) ยกฝ่ามือไว้หน้าปากเพื่อแยกเสียงพ่นลม p/t/k/ch/q (ลมปะทะมือชัด) กับ b/d/g/zh/j (แทบไม่มีลม); (2) กลุ่ม z/c/s วางลิ้นราบหลังฟันหน้า ส่วน zh/ch/sh ม้วนปลายลิ้นแตะเพดานปากเล็กน้อย',
+                      'Hai mẹo luyện âm chuẩn: (1) đặt lòng bàn tay trước miệng để tách nhóm bật hơi mạnh p/t/k/ch/q khỏi nhóm không bật hơi b/d/g/zh/j; (2) nhóm z/c/s đặt lưỡi phẳng sau răng cửa còn zh/ch/sh uốn nhẹ đầu lưỡi lên vòm miệng.',
                     )
                   : t(
-                      'Saat bunyi terasa menyatu di kalimat panjang, latih telinga menangkap "kelompok makna" (subjek · waktu · kata kerja) lewat latihan dengar singkat & menirukan irama kalimat.',
-                      'When full sentences blur together, train your ear to catch meaning chunks (who · when · action) through focused listening and sentence shadowing.',
-                      'เมื่อประโยคยาวฟังดูติดกัน ให้ฝึกหูจับเป็นช่วงความหมาย (ใคร · เมื่อไร · ทำอะไร) ผ่านการฟังสั้นๆ และการพูดตามจังหวะประโยค',
-                      'Khi câu dài nghe dính liền, hãy luyện tai bắt theo cụm nghĩa (ai · lúc nào · làm gì) qua bài nghe ngắn kết hợp shadowing.',
+                      'Saat kalimat panjang terasa menyatu, pakai alur 3 langkah: dengar sekali hanya untuk tangkap inti makna, lalu tirukan irama kalimat persis mengikuti audio, lalu coba ucapkan ulang 1 kalimat pendek dengan kata-katamu sendiri.',
+                      'When full sentences blur together, follow the 3-step ear ladder: listen once purely for core meaning, echo the sentence melody right behind the audio, then retell one short sentence in your own words.',
+                      'เมื่อประโยคยาวฟังดูติดกัน ให้ฝึก 3 ขั้น: ฟังรอบแรกเพื่อจับใจความหลักก่อน รอบสองพูดตามจังหวะเสียงให้เหมือนต้นฉบับ แล้วลองสรุปสั้นๆ ด้วยประโยคของตัวเอง',
+                      'Khi câu dài nghe dính liền, hãy đi theo 3 bước: nghe lượt đầu để bắt ý chính, lượt hai lặp lại đúng nhịp điệu theo giọng đọc, rồi thử tóm gọn lại thành 1 câu ngắn theo cách của mình.',
                     ),
           tip: t(
             'Rahasia penutur asli: dalam percakapan sehari-hari, Nada 3 di depan nada lain hampir tidak pernah naik penuh — cukup dibaca rendah dan tenang (nada ketiga separuh). Itu sebabnya ucapan asli terdengar jauh lebih mengalir.',
@@ -1039,6 +1052,9 @@ class LaoshiCounsel {
         );
 
       case 'hanzi_twins':
+        final famPreview = topLeech != null && topLeech.morphemeAnchor != null && topLeech.morphemeSiblings.isNotEmpty
+            ? '${topLeech.morphemeAnchor} → ${topLeech.morphemeSiblings.map((s) => '${s.hanzi} (${s.meaning})').join(', ')}'
+            : null;
         return build(
           empathy: t(
             'Hanzi memang tidak bisa dihafal seperti alfabet Latin — merasa huruf mirip saling bertukar adalah tanda otakmu sedang berpindah dari membaca pinyin ke membaca bentuk utuh.',
@@ -1048,22 +1064,22 @@ class LaoshiCounsel {
           ),
           diagnosis: topLeech != null
               ? t(
-                  'Coba bedah 1 huruf dulu (${topLeech.hanzi} · ${topLeech.pinyin}): cari bagian radikal maknanya, lalu tulis perlahan 1–2 kali di kotak 田字格. Gerak tangan mengunci jalur memori yang tidak tersentuh saat cuma menatap layar.',
-                  'Dissect one character first (${topLeech.hanzi} · ${topLeech.pinyin}): spot its meaning radical, then trace it slowly 1–2 times in the 田字格 grid. Hand motion locks visual details that passive staring misses.',
-                  'ลองเจาะทีละตัว (${topLeech.hanzi} · ${topLeech.pinyin}): มองหาหมวดนำความหมายแล้วลากเส้นช้าๆ 1–2 รอบในช่อง 田字格 การขยับมือช่วยล็อกรายละเอียดที่การมองผ่านๆ จับไม่ได้',
-                  'Hãy mổ xẻ từng chữ một (${topLeech.hanzi} · ${topLeech.pinyin}): nhận ra bộ thủ mang nghĩa rồi viết chậm 1–2 lượt trong ô 田字格. Chuyển động tay khóa chi tiết mà nhìn lướt khó giữ.',
+                  'Coba bedah ${topLeech.hanzi} (${topLeech.pinyin}) dengan dua kunci: (1) tulis 1–2 kali di kotak 田字格 sambil mengenali radikal maknanya; (2) kaitkan lewat keluarga hurufnya${famPreview != null ? ' ($famPreview)' : ''} — satu huruf inti langsung mengunci banyak kata sekaligus.',
+                  'Dissect ${topLeech.hanzi} (${topLeech.pinyin}) with two anchors: (1) trace it 1–2 times in the 田字格 grid while noticing its meaning radical; (2) link it to its character family${famPreview != null ? ' ($famPreview)' : ''} — one root character unlocks multiple compounds together.',
+                  'ลองเจาะคำว่า ${topLeech.hanzi} (${topLeech.pinyin}) ด้วย 2 หลัก: (1) เขียนช้าๆ 1–2 รอบในช่อง 田字格 พร้อมสังเกตหมวดนำความหมาย; (2) เชื่อมโยงผ่านกลุ่มคำที่ใช้ตัวเดียวกัน${famPreview != null ? ' ($famPreview)' : ''} — จำตัวหลัก 1 ตัวช่วยเปิดคำผสมได้อีกหลายคำ',
+                  'Hãy mổ xẻ ${topLeech.hanzi} (${topLeech.pinyin}) bằng 2 neo: (1) viết chậm 1–2 lượt trong ô 田字格 kết hợp nhận diện bộ thủ mang nghĩa; (2) nối với họ từ cùng chữ gốc${famPreview != null ? ' ($famPreview)' : ''} — hiểu 1 chữ gốc sẽ mở khóa cả chuỗi từ ghép.',
                 )
               : t(
-                  'Jangan hafalkan guratan satu-satu secara acak: pecah huruf jadi 2 bagian — sisi petunjuk makna dan sisi petunjuk bunyi — lalu tulis 1 kali di kotak 田字格.',
-                  'Never memorize strokes blindly: split each character into its meaning clue and sound clue, then trace it once in the 田字格 grid.',
-                  'อย่าจำขีดแบบสะเปะสะปะ ให้แบ่งตัวอักษรเป็นส่วนบอกความหมายกับส่วนบอกเสียง แล้วลองเขียน 1 รอบในช่อง 田字格',
-                  'Đừng học thuộc từng nét rời rạc: tách chữ thành phần gợi nghĩa và phần gợi âm, rồi viết chậm 1 lần trong ô 田字格.',
+                  'Jangan hafalkan guratan satu-satu secara acak: pecah huruf jadi sisi petunjuk makna dan sisi petunjuk bunyi, lihat keluarga kata yang memakai huruf inti sama (seperti 电 → 电脑, 电话, 电影), lalu tulis 1 kali di kotak 田字格.',
+                  'Never memorize strokes blindly: split each character into its meaning clue and sound clue, notice word families sharing the same root (like 电 → 电脑, 电话, 电影), then trace it once in the 田字格 grid.',
+                  'อย่าจำขีดแบบสะเปะสะปะ ให้แยกส่วนบอกความหมายกับส่วนบอกเสียง ดูกลุ่มคำที่ใช้ตัวหลักร่วมกัน (เช่น 电 → 电脑, 电话, 电影) แล้วลองเขียน 1 รอบในช่อง 田字格',
+                  'Đừng học thuộc nét rời rạc: tách phần gợi nghĩa và phần gợi âm, liên kết họ từ chung chữ gốc (như 电 → 电脑, 电话, 电影), rồi viết chậm 1 lần trong ô 田字格.',
                 ),
           tip: t(
-            'Lebih dari 80% Hanzi modern punya logika komponen (mis. 氵 selalu berhubungan dengan air/cairan, 讠 dengan kata/bahasa, 亻 dengan manusia). Begitu kamu mengenali 20 komponen utama, huruf baru tak lagi terlihat asing.',
-            'Over 80% of modern Hanzi share component logic (e.g. 氵 relates to water, 讠 to speech, 亻 to people). Once you spot the core 20 radicals, new characters stop looking like random drawings.',
-            'อักษรจีนสมัยใหม่กว่า 80% มีตรรกะของหมวดนำ (เช่น 氵 เกี่ยวกับน้ำ, 讠 เกี่ยวกับคำพูด, 亻 เกี่ยวกับคน) เมื่อคุ้นกับหมวดหลัก 20 ตัว คำใหม่จะไม่ดูเป็นภาพวาดสุ่มอีกต่อไป',
-            'Hơn 80% chữ Hán hiện đại có logic bộ thủ rõ ràng (như 氵 liên quan đến nước, 讠 đến lời nói, 亻 đến con người). Nắm 20 bộ lõi là chữ mới hết xa lạ.',
+            'Lebih dari 80% Hanzi modern punya logika komponen (氵 air, 讠 bahasa, 亻 manusia, 心 perasaan) dan kosakata Mandarin dibentuk dari gabungan huruf bermakna — kamu juga bisa melihat keluarga huruf otomatis di tab 字 Ingatan.',
+            'Over 80% of modern Hanzi follow component logic (氵 water, 讠 speech, 亻 people, 心 heart) and build compounds from reusable roots — you can inspect each word’s live character family right in the 字 Memory tab.',
+            'อักษรจีนสมัยใหม่กว่า 80% มีตรรกะของหมวดนำ (氵 น้ำ, 讠 คำพูด, 亻 คน, 心 ใจ) และสร้างคำผสมจากอักษรหลักชุดเดิม — คุณสามารถดูกลุ่มคำจากตัวหลักได้ทันทีในแท็บ 字 ความจำ',
+            'Hơn 80% chữ Hán hiện đại theo logic bộ thủ (氵 nước, 讠 lời nói, 亻 người, 心 tâm trí) và ghép từ từ các chữ gốc tái sử dụng — bạn có thể xem họ chữ trực tiếp ở thẻ 字 Ghi nhớ.',
           ),
           pactKind: CounselPactKind.hanziWrite,
           actionLabel: t('Tulis di Kotak 田字格 Sekarang', 'Practice in 田字格 Grid Now', 'ฝึกเขียนในช่อง 田字格 ตอนนี้', 'Viết trong ô 田字格 ngay'),
@@ -1071,31 +1087,40 @@ class LaoshiCounsel {
         );
 
       case 'grammar_flow':
+        final isParticles = optionId == 'particles';
+        final isColloc = optionId == 'collocation';
         return build(
           empathy: t(
-            'Tahu arti tiap kata tapi bingung menyambungnya itu fase paling wajar — karena bahasa Mandarin memotret kejadian dari latar besar dulu baru masuk ke tindakannya, berbeda dari kebiasaan urutan bahasa kita.',
-            'Knowing every word yet freezing when building a sentence is completely natural — Mandarin frames the big backdrop first before the action, unlike everyday word order in many other languages.',
-            'รู้ความหมายทุกคำแต่เชื่อมประโยคไม่ถูกเป็นช่วงที่เจอกันทุกคน เพราะภาษาจีนวางฉากใหญ่ก่อนแล้วค่อยเข้าสู่การกระทำ ซึ่งต่างจากลำดับคำที่คุ้นเคย',
-            'Biết nghĩa từng từ nhưng lúng túng khi ghép câu là điều ai cũng gặp — tiếng Trung đặt bối cảnh lớn trước rồi mới tới hành động, khác thói quen trật tự câu quen thuộc.',
+            'Tahu arti tiap kata tapi bingung menyambungnya itu sangat wajar — banyak jebakan muncul justru karena kebiasaan bahasa Indonesia (seperti "tidak" yang satu kata, atau penjelas di belakang) berbeda dengan cara Mandarin menyusun kalimat.',
+            'Knowing every word yet freezing when building sentences is completely natural — most snags come from English habits (like adding "is" before adjectives or putting time/place at the end).',
+            'รู้ความหมายทุกคำแต่เชื่อมประโยคไม่ถูกเป็นเรื่องปกติมาก อุปสรรคส่วนใหญ่มักเกิดจากการเผลอเรียงคำขยายไว้ข้างหลังตามความเคยชินของภาษาไทย',
+            'Biết nghĩa từng từ nhưng lúng túng khi ghép câu là điều ai cũng gặp — vướng mắc chủ yếu đến từ thói quen đặt tính từ sau danh từ và thời gian cuối câu của tiếng Việt.',
           ),
-          diagnosis: optionId == 'particles'
+          diagnosis: isParticles
               ? t(
-                  'Kunci cepat partikel: 了 menandai perubahan keadaan atau aksi selesai dalam bingkai waktu; 着 menandai keadaan yang sedang bertahan (mis. pintu terbuka); 过 menandai pengalaman pernah terjadi. Latih lewat 3 contoh kalimat pendek, bukan definisi panjang.',
-                  'Quick particle compass: 了 marks a change of state or completed event; 着 marks a lasting state (e.g. a door staying open); 过 marks past life experience. Anchor each with 3 short example sentences.',
-                  'หลักจำคำเสริมแบบสั้น: 了 บอกการเปลี่ยนแปลงหรือเหตุการณ์ที่จบลง; 着 บอกสภาพที่คงอยู่ (เช่น ประตูเปิดค้างไว้); 过 บอกประสบการณ์ที่เคยผ่านมา จำผ่านประโยคตัวอย่างสั้นๆ 3 ประโยคจะแม่นกว่าจำนิยามยาว',
-                  'Mẹo nhanh cho trợ từ: 了 đánh dấu thay đổi trạng thái hoặc hành động hoàn tất; 着 chỉ trạng thái đang duy trì; 过 chỉ trải nghiệm từng có. Neo bằng 3 câu ngắn sẽ nhớ bền hơn định nghĩa dài.',
+                  'Kunci cepat partikel: 了 menandai perubahan keadaan atau aksi selesai; 着 menandai keadaan yang bertahan (pintu terbuka); 过 menandai pengalaman pernah terjadi; 把 menonjolkan objek yang diperlakukan (把书放好 = taruh bukunya rapi). Latih lewat 3 contoh kalimat pendek.',
+                  'Quick particle compass: 了 marks state change or completion; 着 marks an ongoing state (door staying open); 过 marks past life experience; 把 highlights how an object is handled (把书放好 = put the book away neatly). Anchor each with 3 short examples.',
+                  'หลักจำคำเสริมแบบสั้น: 了 บอกการเปลี่ยนแปลงหรือจบลง; 着 บอกสภาพที่คงอยู่; 过 บอกประสบการณ์ที่เคยทำ; 把 เน้นการจัดการกับกรรม (把书放好 = วางหนังสือให้เรียบร้อย) จำผ่านประโยคสั้นๆ 3 ประโยคจะแม่นที่สุด',
+                  'Mẹo nhanh cho trợ từ: 了 đánh dấu thay đổi hoặc hoàn tất; 着 chỉ trạng thái duy trì; 过 chỉ trải nghiệm từng có; 把 nhấn mạnh cách xử lý tân ngữ (把书放好 = đặt sách ngay ngắn). Neo bằng 3 câu ngắn là nhớ chắc nhất.',
                 )
-              : t(
-                  'Gunakan bingkai emas kalimat Mandarin: [Siapa] + [Kapan] + [Di mana] + [Melakukan apa]. Begitu tempat dan waktu ditaruh sebelum kata kerja, 80% kalimat HSK 1–6 langsung terasa alami.',
-                  'Use Mandarin’s golden frame: [Who] + [When] + [Where] + [Does what]. Once time and place sit before the verb, 80% of HSK 1–6 sentences immediately click into place.',
-                  'ใช้โครงทองของประโยคจีน: [ใคร] + [เมื่อไร] + [ที่ไหน] + [ทำอะไร] แค่วางเวลาและสถานที่ไว้หน้ากริยา ประโยค HSK 1–6 กว่า 80% จะเป็นธรรมชาติทันที',
-                  'Dùng khung vàng của câu tiếng Trung: [Ai] + [Khi nào] + [Ở đâu] + [Làm gì]. Chỉ cần đặt thời gian và địa điểm trước động từ là 80% câu HSK 1–6 tự nhiên ngay.',
-                ),
+              : isColloc
+                  ? t(
+                      'Dua rahasia agar kalimatmu langsung terdengar asli: (1) hafal kata penggolong menurut bentuk benda — 张 untuk benda datar (meja/kertas/tiket), 条 untuk benda panjang (jalan/sungai/ikan), 本 untuk buku/dokumen; (2) hafal pasangan kata kerja tetap sekaligus: 打电话 (menelepon), 开会 (rapat), 做饭 (memasak), 签合同 (teken kontrak).',
+                      'Two keys that make Mandarin sound instantly natural: (1) group measure words by physical shape — 张 for flat things (paper/table/ticket), 条 for long narrow things (road/river/fish), 本 for bound books/contracts; (2) learn verb-object pairs as one chunk: 打电话 (call), 开会 (hold a meeting), 做饭 (cook), 签合同 (sign a contract).',
+                      'สองเคล็ดลับที่ทำให้ภาษาจีนฟังดูเป็นธรรมชาติทันที: (1) จำลักษณนามตามรูปร่าง — 张 ของแบน (กระดาษ/โต๊ะ/ตั๋ว), 条 ของยาว (ถนน/แม่น้ำ/ปลา), 本 หนังสือ/เอกสาร; (2) จำคำกริยาเป็นคู่สำเร็จรูป เช่น 打电话 (โทร), 开会 (ประชุม), 做饭 (ทำอาหาร), 签合同 (เซ็นสัญญา)',
+                      'Hai chìa khóa giúp tiếng Trung tự nhiên ngay: (1) nhớ lượng từ theo hình dáng — 张 cho vật phẳng (giấy/bàn/vé), 条 cho vật dài (đường/sông/cá), 本 cho sách/hợp đồng; (2) học trọn cụm động–tân cố định: 打电话 (gọi điện), 开会 (họp), 做饭 (nấu ăn), 签合同 (ký hợp đồng).',
+                    )
+                  : t(
+                      'Tiga aturan emas agar lepas dari jebakan bahasa Indonesia: (1) penjelas selalu di DEPAN benda — bukan "teman baik saya" (朋友好我的), tapi 我的好朋友; (2) bedakan 不 (pilihan/kebiasaan/sifat: 我不去) vs 没 (belum/tidak terjadi di masa lalu atau tidak punya: 我没去); (3) susun bingkai [Siapa] + [Kapan] + [Di mana] + [Aksi].',
+                      'Three golden fixes for English habits: (1) drop 是 before adjectives — say 我很高 (never 我是很高), because 是 links nouns; (2) place Time and Place BEFORE the verb — 我明天在北京开会, not at the end; (3) always place a measure word between number and noun (一个人, 一本书).',
+                      'สามหลักสำคัญเพื่อไม่เผลอวางตามภาษาไทย: (1) คำขยายต้องอยู่หน้าคำนามเสมอ — "เพื่อนที่ดี" ต้องเป็น 好朋友 ไม่ใช่ 朋友好; (2) วาง เวลา และ สถานที่ ไว้หน้าคำกริยาเสมอ — 我明天在公司开会; (3) แยก 不 (ไม่ทำเป็นปกติ/เลือกไม่ทำ) กับ 没 (ยังไม่ได้เกิดในอดีต/ไม่มี)',
+                      'Ba nguyên tắc vàng để tránh quen tay theo tiếng Việt: (1) phần bổ nghĩa luôn đứng TRƯỚC danh từ — "sách mới" là 新书 (không phải 书新); (2) đặt Thời gian và Địa điểm TRƯỚC động từ — 我明天在公司开会; (3) phân biệt 不 (thói quen/chủ ý) và 没 (chưa xảy ra/không có).',
+                    ),
           tip: t(
-            'Cara pikir budaya Mandarin adalah "bingkai besar -> rincian kecil": dari tahun -> bulan -> hari, dari negara -> kota -> jalan, dan dari latar waktu/tempat -> aksi inti.',
-            'Chinese cultural framing always zooms from big to small: year -> month -> day, country -> city -> street, and time/place backdrop -> core action.',
-            'วิธีคิดของภาษาและวัฒนธรรมจีนเรียงจาก "กรอบใหญ่ -> รายละเอียดเล็ก" เสมอ เช่น ปี -> เดือน -> วัน, ประเทศ -> เมือง -> ถนน และฉากเวลา/สถานที่ -> การกระทำหลัก',
-            'Tư duy ngôn ngữ – văn hóa Trung Hoa luôn đi từ "khung lớn -> chi tiết nhỏ": năm -> tháng -> ngày, quốc gia -> thành phố -> đường, và bối cảnh -> hành động chính.',
+            'Cara pikir kalimat Mandarin selalu bergerak dari "bingkai besar → rincian kecil": tahun → bulan → hari, negara → kota → jalan, dan latar waktu/tempat → tindakan inti.',
+            'Chinese sentence framing always zooms from big to small: year → month → day, country → city → street, and time/place backdrop → core action.',
+            'วิธีคิดของประโยคจีนเรียงจาก "กรอบใหญ่ → รายละเอียดเล็ก" เสมอ: ปี → เดือน → วัน, ประเทศ → เมือง → ถนน และฉากเวลา/สถานที่ → การกระทำหลัก',
+            'Tư duy câu tiếng Trung luôn đi từ "khung lớn → chi tiết nhỏ": năm → tháng → ngày, quốc gia → thành phố → đường, và bối cảnh → hành động chính.',
           ),
           pactKind: CounselPactKind.grammar,
           actionLabel: t('Buka Buku Pola Tata Bahasa', 'Open Grammar Pattern Book', 'เปิดคู่มือโครงสร้างไวยากรณ์', 'Mở Sổ Mẫu Câu Ngữ Pháp'),
@@ -1105,26 +1130,26 @@ class LaoshiCounsel {
       case 'speak_block':
         return build(
           empathy: t(
-            'Takut salah nada saat bersuara adalah hambatan nomor satu pembelajar Mandarin di seluruh dunia — padahal lidah baru bisa lentur justru setelah berani meniru suara pelan-pelan.',
-            'Fearing wrong tones is the #1 speaking block worldwide — yet pronunciation only loosens up once you gently echo real rhythm out loud.',
-            'ความกลัวออกเสียงผิดคืออุปสรรคอันดับหนึ่งของคนเรียนจีนทั่วโลก แต่ลิ้นจะคล่องขึ้นได้ก็ต่อเมื่อเริ่มเลียนแบบจังหวะเสียงเบาๆ ออกมาจริง',
-            'Sợ sai thanh điệu là rào cản số 1 khi nói tiếng Trung — nhưng miệng chỉ linh hoạt khi bạn mạnh dạn bắt chước theo nhịp câu thật thật chậm rãi.',
+            'Takut salah nada saat bersuara adalah hambatan nomor satu pembelajar Mandarin di seluruh dunia — padahal lidah baru bisa lentur justru setelah berani meniru irama kalimat pelan-pelan.',
+            'Fearing wrong tones is the #1 speaking block worldwide — yet pronunciation only loosens up once you gently echo real sentence rhythm out loud.',
+            'ความกลัวออกเสียงผิดคืออุปสรรคอันดับหนึ่งของคนเรียนจีนทั่วโลก แต่ลิ้นจะคล่องขึ้นได้ก็ต่อเมื่อเริ่มเลียนแบบจังหวะประโยคเบาๆ ออกมาจริง',
+            'Sợ sai thanh điệu là rào cản số 1 khi nói tiếng Trung — nhưng miệng chỉ linh hoạt khi bạn mạnh dạn bắt chước theo nhịp câu thật chậm rãi.',
           ),
           diagnosis: optionId == 'spontaneous'
               ? t(
-                  'Untuk mematahkan "blank saat balas spontan", jangan menyusun kalimat dari nol di kepala — simpan 3–4 frasa pembuka siap pakai di latihan percakapan harian agar mulutmu sempat mengambil napas.',
-                  'To break freezing in live replies, stop building sentences from scratch — keep 3–4 ready opening phrases via daily dialogue drills so your mind gets breathing room.',
-                  'เพื่อแก้อาการคิดคำตอบไม่ทัน อย่าแต่งประโยคใหม่ตั้งแต่ศูนย์ ให้สะสมวลีเปิดประโยคที่ใช้บ่อยผ่านการฝึกสนทนาจริง',
-                  'Để hết bị đơ khi phản xạ, đừng ghép câu từ số 0 trong đầu — hãy tập sẵn 3–4 mẫu mở lời qua hội thoại thực tế để có nhịp thở.',
+                  'Untuk mematahkan "blank saat balas spontan", terapkan tangga 3 tahap kelas lisan Tiongkok: (1) dengar dulu tangkap maksud lawan bicara, (2) tiru 1 pola balasan siap pakai, lalu (3) ubah 1 kata di dalamnya agar sesuai kondisimu sendiri.',
+                  'To break freezing in live replies, use the 3-step oral ladder: (1) listen for the core intent first, (2) borrow one ready reply pattern, then (3) swap just one word to express your own answer.',
+                  'เพื่อแก้อาการคิดคำตอบไม่ทัน ให้ใช้บันไดฝึกพูด 3 ขั้น: (1) ฟังจับเจตนาหลักก่อน (2) ยืมโครงประโยคตอบรับที่ใช้บ่อย (3) เปลี่ยนแค่คำสำคัญ 1 คำให้ตรงกับสถานการณ์ของคุณ',
+                  'Để hết bị đơ khi phản xạ, dùng bậc thang luyện nói 3 bước: (1) nghe nắm ý chính trước, (2) mượn 1 khung câu đáp quen thuộc, rồi (3) thay đúng 1 từ khóa cho phù hợp ý mình.',
                 )
               : t(
-                  'Jembatan terbaik dari baca ke bicara adalah meniru kalimat utuh 1 langkah di belakang audio (shadowing) dengan suara sedang — fokus pada alunan kalimat dulu, baru rapikan satu per satu.',
-                  'The smoothest bridge from reading to speaking is shadowing whole sentences right behind the audio — ride the sentence melody first, then polish details.',
-                  'สะพานเชื่อมจากการอ่านไปสู่การพูดที่ดีที่สุดคือการพูดตามทั้งประโยค (Shadowing) โฟกัสที่ทำนองและจังหวะประโยคก่อนแล้วค่อยเก็บรายละเอียด',
-                  'Cây cầu êm nhất từ đọc sang nói là shadowing trọn câu ngay sau giọng đọc — bắt lấy giai điệu câu trước rồi mới tinh chỉnh từng âm.',
+                  'Jembatan terbaik dari baca ke bicara adalah melepas pinyin bertahap sambil meniru kalimat utuh 1 ketukan di belakang audio (shadowing) — ikuti dulu naik-turun irama kalimatnya, baru rapikan satu per satu.',
+                  'The smoothest bridge from reading to speaking is weaning off pinyin gradually while shadowing whole sentences right behind the audio — ride the sentence melody first, then polish individual syllables.',
+                  'สะพานเชื่อมจากการอ่านไปสู่การพูดที่ดีที่สุดคือค่อยๆ ลดการพึ่งพินอินพร้อมพูดตามทั้งประโยค (Shadowing) โฟกัสที่ทำนองประโยคก่อนแล้วค่อยเก็บรายละเอียดทีละพยางค์',
+                  'Cây cầu êm nhất từ đọc sang nói là giảm dần phiên âm kết hợp shadowing trọn câu ngay sau giọng đọc — bắt lấy giai điệu cả câu trước rồi mới chỉnh từng âm tiết.',
                 ),
           tip: t(
-            'Dalam percakapan Mandarin nyata, penutur asli sangat memaklumi aksen orang asing selama ritme jeda dan konteks kalimatmu jelas — keberanian menyambung kalimat jauh lebih dihargai daripada kesempurnaan buku teks.',
+            'Dalam percakapan Mandarin nyata, penutur asli sangat memaklumi aksen pelajar selama ritme jeda dan konteks kalimatmu jelas — keberanian menyambung kalimat jauh lebih dihargai daripada kesempurnaan buku teks.',
             'In real Chinese conversations, native speakers warmly understand learners as long as your phrasing rhythm and context are clear — willing communication always earns more goodwill than textbook perfection.',
             'ในการสนทนาจริง เจ้าของภาษาเข้าใจและเอ็นดูผู้เรียนต่างชาติมาก ตราบใดที่จังหวะและบริบทสื่อความได้ ความกล้าสื่อสารสำคัญกว่าความเป๊ะตามตำราเสมอ',
             'Trong giao tiếp thực tế, người bản xứ rất thông cảm với người học miễn là nhịp ngắt câu và ngữ cảnh rõ ràng — sự chủ động luôn được trân trọng hơn sự hoàn hảo sách vở.',

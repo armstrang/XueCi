@@ -116,6 +116,8 @@ class LaoshiLeech {
   final String? confusedWith;
   final String tip;
   final bool isStarter;
+  final String? morphemeAnchor;
+  final List<({String hanzi, String meaning})> morphemeSiblings;
 
   const LaoshiLeech({
     this.word,
@@ -128,6 +130,8 @@ class LaoshiLeech {
     this.confusedWith,
     required this.tip,
     this.isStarter = false,
+    this.morphemeAnchor,
+    this.morphemeSiblings = const [],
   });
 }
 
@@ -1406,38 +1410,101 @@ class LaoshiEngine {
       scored.add((sc, d, wrong, retPct, twin));
     });
 
+    const stopChars = '的了吗呢啊吧着过不一个子儿们是在有很也都';
+
+    List<String> contentRunes(String h) {
+      final all = <String>[];
+      final core = <String>[];
+      for (final r in h.runes) {
+        if (r < 0x4E00 || r > 0x9FFF) continue;
+        final ch = String.fromCharCode(r);
+        if (!all.contains(ch)) all.add(ch);
+        if (!stopChars.contains(ch) && !core.contains(ch)) core.add(ch);
+      }
+      return core.isNotEmpty ? core : all;
+    }
+
+    ({String? anchor, List<({String hanzi, String meaning})> siblings}) hskFamily(String hanzi, int maxLv) {
+      final chars = contentRunes(hanzi);
+      if (chars.isEmpty) return (anchor: null, siblings: const []);
+      String? bestCh;
+      List<Word> bestList = const [];
+      final ceiling = a.band ? 9 : 6;
+      final nearLv = math.min(ceiling, math.max(3, maxLv + 1));
+      for (final ch in chars) {
+        final near = <Word>[];
+        final rest = <Word>[];
+        for (final w in a.vocab.data) {
+          if (w.l > ceiling || w.h == hanzi || w.h.length < 2) continue;
+          if (!w.h.contains(ch)) continue;
+          if (w.l <= nearLv) {
+            near.add(w);
+          } else {
+            rest.add(w);
+          }
+        }
+        near.sort((x, y) {
+          final lCmp = x.l.compareTo(y.l);
+          return lCmp != 0 ? lCmp : x.h.length.compareTo(y.h.length);
+        });
+        rest.sort((x, y) => x.l.compareTo(y.l));
+        final merged = [...near, ...rest];
+        if (merged.length > bestList.length) {
+          bestCh = ch;
+          bestList = merged;
+        }
+      }
+      if (bestCh == null || bestList.isEmpty) return (anchor: null, siblings: const []);
+      return (
+        anchor: bestCh,
+        siblings: [
+          for (final w in bestList.take(3)) (hanzi: w.h, meaning: a.m1(w)),
+        ],
+      );
+    }
+
     scored.sort((x, y) => y.$1.compareTo(x.$1));
     if (scored.isEmpty) {
       final starter = a.by(lv.clamp(1, 6)).take(4).toList();
       return [
         for (final d in starter)
-          LaoshiLeech(
-            word: d,
-            hanzi: d.h,
-            pinyin: d.p,
-            meaning: a.m1(d),
-            recallPct: 100,
-            wrongCount: 0,
-            tip: copy.tipStarter,
-            isStarter: true,
-          ),
+          () {
+            final fam = hskFamily(d.h, lv);
+            return LaoshiLeech(
+              word: d,
+              hanzi: d.h,
+              pinyin: d.p,
+              meaning: a.m1(d),
+              recallPct: 100,
+              wrongCount: 0,
+              tip: copy.tipStarter,
+              isStarter: true,
+              morphemeAnchor: fam.anchor,
+              morphemeSiblings: fam.siblings,
+            );
+          }(),
       ];
     }
 
     return [
       for (final x in scored.take(4))
-        LaoshiLeech(
-          word: x.$2,
-          hanzi: x.$2.h,
-          pinyin: x.$2.p,
-          meaning: a.m1(x.$2),
-          recallPct: x.$4,
-          wrongCount: x.$3,
-          confusedWith: x.$5,
-          tip: x.$5 != null
-              ? copy.tipConfusedTwin(x.$5!)
-              : (x.$3 >= 4 ? copy.tipHighLapse : copy.tipTonePair),
-        ),
+        () {
+          final fam = hskFamily(x.$2.h, lv);
+          return LaoshiLeech(
+            word: x.$2,
+            hanzi: x.$2.h,
+            pinyin: x.$2.p,
+            meaning: a.m1(x.$2),
+            recallPct: x.$4,
+            wrongCount: x.$3,
+            confusedWith: x.$5,
+            tip: x.$5 != null
+                ? copy.tipConfusedTwin(x.$5!)
+                : (x.$3 >= 4 ? copy.tipHighLapse : copy.tipTonePair),
+            morphemeAnchor: fam.anchor,
+            morphemeSiblings: fam.siblings,
+          );
+        }(),
     ];
   }
 
@@ -1448,6 +1515,43 @@ class LaoshiEngine {
     BctBank? bank,
   ) {
     final bp = a.bprog;
+    final bctPool = <BctW>[
+      if (bank != null) ...bank.wordsOf(a.bctBook),
+      if (bank != null) ...bank.wordsOf(a.bctBook == 'a' ? 'b' : 'a'),
+    ];
+    const stopChars = '的了吗呢啊吧着过不一个子儿们是在有很也都';
+
+    ({String? anchor, List<({String hanzi, String meaning})> siblings}) bctFamily(String hanzi) {
+      final chars = <String>[];
+      for (final r in hanzi.runes) {
+        if (r < 0x4E00 || r > 0x9FFF) continue;
+        final ch = String.fromCharCode(r);
+        if (!stopChars.contains(ch) && !chars.contains(ch)) chars.add(ch);
+      }
+      if (chars.isEmpty) return (anchor: null, siblings: const []);
+      String? bestCh;
+      List<BctW> bestList = const [];
+      for (final ch in chars) {
+        final matches = <BctW>[];
+        for (final w in bctPool) {
+          if (w.h == hanzi || w.h.length < 2 || !w.h.contains(ch)) continue;
+          matches.add(w);
+          if (matches.length >= 6) break;
+        }
+        if (matches.length > bestList.length) {
+          bestCh = ch;
+          bestList = matches;
+        }
+      }
+      if (bestCh == null || bestList.isEmpty) return (anchor: null, siblings: const []);
+      return (
+        anchor: bestCh,
+        siblings: [
+          for (final w in bestList.take(3)) (hanzi: w.h, meaning: BctEngine.meaningOf(w, a.lang)),
+        ],
+      );
+    }
+
     if (seenWords.isNotEmpty) {
       return [
         for (final item in seenWords.take(4))
@@ -1457,6 +1561,7 @@ class LaoshiEngine {
             final right = (bp.j[w.h]?[4] ?? 0).toInt();
             final wrong = math.max(0, n - right);
             final rPct = (bp.recall(w.h) * 100).round().clamp(0, 100);
+            final fam = bctFamily(w.h);
             return LaoshiLeech(
               bctWord: w,
               hanzi: w.h,
@@ -1465,6 +1570,8 @@ class LaoshiEngine {
               recallPct: rPct,
               wrongCount: wrong,
               tip: wrong >= 3 ? copy.tipHighLapse : copy.tipTonePair,
+              morphemeAnchor: fam.anchor,
+              morphemeSiblings: fam.siblings,
             );
           }(),
       ];
@@ -1472,16 +1579,21 @@ class LaoshiEngine {
     final starter = (bank?.wordsOf(a.bctBook) ?? const <BctW>[]).take(4).toList();
     return [
       for (final w in starter)
-        LaoshiLeech(
-          bctWord: w,
-          hanzi: w.h,
-          pinyin: w.p,
-          meaning: BctEngine.meaningOf(w, a.lang),
-          recallPct: 100,
-          wrongCount: 0,
-          tip: copy.tipStarter,
-          isStarter: true,
-        ),
+        () {
+          final fam = bctFamily(w.h);
+          return LaoshiLeech(
+            bctWord: w,
+            hanzi: w.h,
+            pinyin: w.p,
+            meaning: BctEngine.meaningOf(w, a.lang),
+            recallPct: 100,
+            wrongCount: 0,
+            tip: copy.tipStarter,
+            isStarter: true,
+            morphemeAnchor: fam.anchor,
+            morphemeSiblings: fam.siblings,
+          );
+        }(),
     ];
   }
 

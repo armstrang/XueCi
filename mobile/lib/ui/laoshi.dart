@@ -1682,7 +1682,72 @@ class _MemoryStage extends StatelessWidget {
               cur.tip,
               style: F.s(12.5, c: p.fg, h: 1.38),
             ),
-            const SizedBox(height: 12),
+            if (cur.morphemeAnchor != null && cur.morphemeSiblings.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Container(
+                padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+                decoration: BoxDecoration(
+                  color: p.cardC,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: p.line, width: 1),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 20,
+                          height: 20,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: sp.skyt,
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(
+                            '构',
+                            textScaler: TextScaler.noScaling,
+                            style: F.s(11, family: F.hz, w: FontWeight.w700, c: sp.skytInk, h: 1),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            copy.morphemeFamilyLabel(cur.morphemeAnchor!),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: F.s(11.5, w: FontWeight.w700, c: p.soft, h: 1.2),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 5,
+                      children: [
+                        for (final sib in cur.morphemeSiblings)
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: p.sunk,
+                              borderRadius: BorderRadius.circular(9),
+                              border: Border.all(color: p.line, width: 1),
+                            ),
+                            child: Text(
+                              '${sib.hanzi} · ${sib.meaning}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: F.s(11.5, w: FontWeight.w600, c: p.fg, h: 1.15),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            const SizedBox(height: 10),
             Row(
               children: [
                 Expanded(

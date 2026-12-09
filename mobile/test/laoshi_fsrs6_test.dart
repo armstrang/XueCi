@@ -250,6 +250,16 @@ void main() {
       }
       app.lang = 'id';
 
+      // Verify Zi-Benwei morpheme families populate on leeches & remain band-safe (l <= 6 when !band)
+      final idSnap = LaoshiEngine.compute(app);
+      expect(idSnap.leeches.any((l) => l.morphemeAnchor != null && l.morphemeSiblings.isNotEmpty), isTrue);
+      final idGram = LaoshiCounsel.prescribe(app, idSnap, 'grammar_flow', 'order').diagnosis;
+      app.lang = 'en';
+      final enGram = LaoshiCounsel.prescribe(app, LaoshiEngine.compute(app), 'grammar_flow', 'order').diagnosis;
+      expect(idGram.contains('不') && idGram.contains('没'), isTrue);
+      expect(enGram.contains('我很高'), isTrue);
+      app.lang = 'id';
+
       // Pact persistence & Racikan recovery de-escalation
       LaoshiCounsel.setPact(app, CounselPactKind.recovery, 'overwhelmed');
       expect(utf8.encode(jsonEncode(app.note['lh'])).length, lessThan(1024));
@@ -288,7 +298,7 @@ void main() {
       }
       expect(find.text(cc.dataHeading), findsOneWidget);
 
-      await t.tap(find.text('Nada 2 (naik) dan Nada 3 (rendah/cekung) sering tertukar'));
+      await t.tap(find.text('Nada 2/3 tertukar atau bingung perubahan nada (seperti 你好, 不是, 一个)'));
       for (var i = 0; i < 8; i++) {
         await t.pump(const Duration(milliseconds: 40));
       }
