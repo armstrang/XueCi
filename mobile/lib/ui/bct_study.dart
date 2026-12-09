@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 
 import '../app/app.dart';
 import '../app/bct_engine.dart';
+import '../app/laoshi.dart';
+import '../app/laoshi_i18n.dart';
 import '../app/speech.dart' show SpeakResult;
 import '../data/bct.dart';
 import '../data/pinyin.dart';
@@ -19,6 +21,7 @@ import 'bct_words.dart';
 import 'focus.dart';
 import 'glass.dart';
 import 'kit.dart';
+import 'laoshi.dart';
 import 'motion.dart' show inkSwap;
 import 'home14.dart' show HomeTop14;
 import 'icons.dart';
@@ -577,8 +580,52 @@ class _BctStudyState extends State<BctStudyScreen> {
                 if (mode == 'home') ...[
                   const HomeTop14(short: false),
                   const SizedBox(height: 22),
-                  // v14: the rank tower stands where the orb stands in the HSK world
-                  const Rise(1, child: BctTowerMark()),
+                  // v14: the rank tower stands where the orb stands in the HSK world, with a calm Laoshi Orb beside it
+                  Rise(
+                    1,
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      alignment: Alignment.center,
+                      children: [
+                        const BctTowerMark(),
+                        Positioned(
+                          right: 12,
+                          top: 4,
+                          child: Builder(
+                            builder: (ctx) {
+                              final p = Th.of(ctx).p;
+                              final sp = p.sky;
+                              final copy = LaoshiCopy(app.lang);
+                              return LaoshiOrbAura(
+                                mood: LaoshiEngine.moodOf(app),
+                                pad: 4,
+                                child: Press(
+                                  onTap: () => app.go('laoshi'),
+                                  scale: 0.93,
+                                  label: copy.orbSemantics,
+                                  child: Container(
+                                    width: 44,
+                                    height: 44,
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: sp.pc,
+                                      border: Border.all(color: sp.primary, width: 1.5),
+                                    ),
+                                    child: Text(
+                                      copy.sealZh,
+                                      textScaler: TextScaler.noScaling,
+                                      style: F.s(15, family: F.hz, w: FontWeight.w700, c: sp.onPc, h: 1),
+                                    ),
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                   const SizedBox(height: 4),
                 ] else
                   Capsule(
@@ -1290,7 +1337,9 @@ class _BctStudyState extends State<BctStudyScreen> {
             align: TextAlign.center,
             style: F.s(16, c: p.soft, feat: F.tab),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
+          LaoshiClosingStrip(ok: right, total: total, bct: true),
+          const SizedBox(height: 16),
           MainBtn(
             kind == 'review' ? t.back : t.bsAgain,
             wide: true,

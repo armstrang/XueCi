@@ -22,6 +22,7 @@ import '../data/words.dart';
 import '../engine/fsrs.dart' as fsrs;
 import '../engine/js.dart';
 import '../engine/learn.dart';
+import '../engine/model.dart' show Item;
 import '../i18n/l10.dart';
 import 'bct_prog.dart';
 import 'bct_rank.dart';
@@ -1108,6 +1109,11 @@ class App extends ChangeNotifier {
   /// Active segmented tab inside SoulScreen: 0 = Lautan Jiwa (Soul Sea), 1 = Statistik.
   int soulTab = 0;
 
+  /// One-shot navigation focus between Soul Sea and Laoshi Huhu (not persisted).
+  String? soulPendingEl;
+  String? laoshiFocusEl;
+  int? laoshiInitTab;
+
   /// the Soul Sea's full statistics (from Perjalananmu)
   void openStatsFull() {
     soulTab = 1;
@@ -1336,6 +1342,56 @@ class App extends ChangeNotifier {
     final r = runner.run;
     if (r != null && r.mode == 'session' && r.quick != sessionQuick) runner.reset();
     go('session');
+  }
+
+  /// Opens a targeted flashcard drill on specific words (e.g. Tantangan Ingatan leeches) without altering saved round size.
+  void startTargetedCards(List<Word> words) {
+    final clean = [for (final d in words) if (band || d.l <= 6) d];
+    if (clean.isEmpty) {
+      go('card');
+      return;
+    }
+    runner.pending = Pending('card', [for (final d in lm.spread(clean)) Item.card(d)]);
+    go('card');
+  }
+
+  /// Opens a targeted quiz drill on specific words (defaults to each word's weakest skill or gentle meaning check).
+  void startTargetedQuiz(List<Word> words, {String? type}) {
+    final clean = [for (final d in words) if (band || d.l <= 6) d];
+    if (clean.isEmpty) {
+      go('quiz');
+      return;
+    }
+    runner.pending = Pending('quiz', [
+      for (final d in lm.spread(clean)) Item.q(d, type ?? lm.pickType(d)),
+    ]);
+    go('quiz');
+  }
+
+  /// Pre-empts an upcoming Review Cliff by pulling the soonest due/tomorrow words into a calm micro-review quiz.
+  void startPreemptReview({int count = 10}) {
+    final t = lm.now();
+    final cands = <(double, Word)>[];
+    lm.mem.forEach((id, e) {
+      final d = lm.idx[id];
+      if (d == null || (!band && d.l > 6)) return;
+      final due = lm.nextDue(id);
+      if (due != null && due <= 4.0) {
+        cands.add((due, d));
+      } else if (lm.rEff(id, e, t) < lm.dr()) {
+        cands.add((-1.0, d));
+      }
+    });
+    cands.sort((a, b) => a.$1.compareTo(b.$1));
+    final picked = [for (final x in cands.take(count)) x.$2];
+    if (picked.isEmpty) {
+      startSession(false, quick: true);
+      return;
+    }
+    runner.pending = Pending('quiz', [
+      for (final d in lm.spread(picked)) Item.q(d, lm.pickType(d)),
+    ]);
+    go('quiz');
   }
 
   // ---------------------------------------------------------------- backup timing & Google Drive sync

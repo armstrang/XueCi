@@ -16,12 +16,15 @@ import 'backup_sheet.dart' show BkCloud, bkCloudLabel;
 
 import '../app/app.dart';
 import '../app/haptics.dart';
+import '../app/laoshi.dart';
+import '../app/laoshi_i18n.dart';
 import '../i18n/l10.dart';
 import 'flight.dart';
 import 'glass.dart';
 import 'home.dart' show TaiJi;
 import 'icons.dart';
 import 'kit.dart';
+import 'laoshi.dart';
 import 'motion.dart';
 import 'orb.dart';
 import 'qi.dart';
@@ -549,23 +552,61 @@ class _HomeOrb extends StatelessWidget {
     final r = app.lm.realm();
     final st = app.realmStage(r);
     final n = r == 0 ? 16 : 150, stage = st?.i ?? 0;
+    final t = app.t;
+    final copy = LaoshiCopy(app.lang);
+    final sp = Th.of(context).p.sky;
+    final showHint = !LaoshiEngine.hintSeen(app);
     return NoPager(
-      child: SizedBox.square(
-        dimension: size,
-        // the orb flies into the Soul Sea (Flight); it is hidden here while its copy is on the way
-        child: ValueListenableBuilder<double?>(
-          valueListenable: Flight.t,
-          builder: (c, v, child) => Opacity(opacity: v == null ? 1 : 0, child: child),
-          child: Builder(
-            builder: (c) => WordOrb(
-              count: n,
-              home: true,
-              realm: r,
-              stage: stage,
-              onTap: () => Flight.orbToSoul(c, realm: r, stage: stage, count: n),
+      child: Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.center,
+        children: [
+          SizedBox.square(
+            dimension: size,
+            // the orb flies into Laoshi Huhu (Flight); it is hidden here while its copy is on the way
+            child: ValueListenableBuilder<double?>(
+              valueListenable: Flight.t,
+              builder: (c, v, child) => Opacity(opacity: v == null ? 1 : 0, child: child),
+              child: LaoshiOrbAura(
+                mood: LaoshiEngine.moodOf(app),
+                pad: 4,
+                child: Builder(
+                  builder: (c) => WordOrb(
+                    count: n,
+                    home: true,
+                    realm: r,
+                    stage: stage,
+                    semanticsLabel: '${copy.brand}, ${t.orbL(app.fmt(n))}',
+                    onTap: () {
+                      LaoshiEngine.markHintSeen(app);
+                      Flight.orbToLaoshi(c, realm: r, stage: stage, count: n);
+                    },
+                  ),
+                ),
+              ),
             ),
           ),
-        ),
+          if (showHint)
+            Positioned(
+              bottom: -24,
+              child: IgnorePointer(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: sp.pc,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: sp.primary, width: 1),
+                  ),
+                  child: Text(
+                    copy.homeHint,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: F.s(11, w: FontWeight.w700, c: sp.onPc, h: 1),
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

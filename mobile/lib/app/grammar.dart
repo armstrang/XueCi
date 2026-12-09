@@ -331,7 +331,7 @@ class GProg {
   double recall(String id) {
     final v = j[id];
     if (v == null || v[1] <= 0) return 0;
-    return fsrs.rt((now() - v[2]) / 1440, v[1].toDouble());
+    return fsrs.rt((now() - v[2]) / 1440, v[1].toDouble(), lm.decay);
   }
 
   int level(String id) {

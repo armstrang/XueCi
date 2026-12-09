@@ -56,7 +56,7 @@ class BProg {
   double recall(String id) {
     final v = j[id];
     if (v == null || v[1] <= 0) return 0;
-    return fsrs.rt((lm.now() - v[2]) / 1440, v[1].toDouble());
+    return fsrs.rt((lm.now() - v[2]) / 1440, v[1].toDouble(), lm.decay);
   }
 
   bool held(String id) => n(id) >= 3 && stab(id) >= 10;
@@ -66,7 +66,7 @@ class BProg {
   double? reviewAt(String id) {
     final state = j[id];
     if (state == null || state[1] <= 0) return null;
-    final minute = state[2] + fsrs.ivl(state[1].toDouble(), .85) * 1440;
+    final minute = state[2] + fsrs.ivl(state[1].toDouble(), .85, lm.decay) * 1440;
     return minute.isFinite ? minute : null;
   }
 

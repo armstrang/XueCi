@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 
 import '../app/app.dart';
 import '../app/haptics.dart';
+import '../app/laoshi_i18n.dart';
 import '../data/words.dart';
 import '../engine/learn.dart';
 import '../i18n/l10.dart';
@@ -503,15 +504,25 @@ class ElPanel extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               Text(L10.text(t.attrD[a]), style: F.s(14, c: p.soft, h: 1.5)),
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               FillBar(value: (v ?? 0) / 100, color: ec, height: 6),
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               Text(L10.text(t.attrTip[a]), style: F.s(14, c: p.fg, h: 1.5)),
-              const SizedBox(height: 14),
+              const SizedBox(height: 10),
               GoBtn(label: t.elGo(e.$2, name), onTap: () => _go(a), wide: true, icon: I.chevRight, color: ec),
-              const SizedBox(height: 12),
+              const SizedBox(height: 6),
+              Tonal(
+                height: 44,
+                label: LaoshiCopy(app.lang).askLaoshiFromSoul,
+                onTap: () {
+                  app.laoshiFocusEl = a;
+                  app.laoshiInitTab = 0;
+                  app.go('laoshi');
+                },
+              ),
+              const SizedBox(height: 8),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
