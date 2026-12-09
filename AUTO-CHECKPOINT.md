@@ -449,3 +449,23 @@ Status: di-commit dan di-push ke `main` dengan `[skip ci]` setelah Josh bilang S
 ## AUTO-CHECKPOINT · 8 Desember 2026 · Semua rilis alpha dihapus (Claude)
 - Atas permintaan Josh: 68 rilis pre-release `v1.0-alpha…v1.0-alpha-72` dan 72 tag alpha dihapus permanen lewat workflow sekali pakai di branch `cleanup/delete-alpha` (branch itu menghapus dirinya sendiri). Rilis resmi v1.0–v2.0 dan `dev-flutter-sdk` tetap.
 - `flutter.yml`: nomor alpha berikutnya = tertinggi + 1, minimal **73** (nomor lama tidak dipakai ulang). `CLAUDE.md` › CI ikut diperbarui.
+
+## AUTO-CHECKPOINT · 10 Desember 2026 · PR #14 silabus: perbaikan tampilan + isi (Claude)
+Branch `antigravity/syllabus-roadmap-3d`, PR #14 (draft, belum di-merge). **Lanjutkan dari commit terbaru branch ini, bukan dari `4108486`.**
+
+**Commit `1f464e3` (tampilan + tes):**
+- `MedallionTrail` (huhu_art.dart) menggantikan `PathTrailPainter`: jalur putus-putus diukur setelah layout lewat setiap `Medallion3D`, jadi selalu menyambung ke bab (jarak tetap 106/112 px meleset di gerbang, pil, banner).
+- Baris Tahap 0 memakai `_singleNodeRow` (baris tetap 100 px meluap 43 px).
+- Ikon aplikasi sendiri (`I.lock/check/star/flame`, `_Glyph`) dan 破 di batu Uji Loncat; tinta medali terkunci tema terang `#4C5361` (kontras 5,0).
+- Papan gerbang Pailou memakai font aplikasi (hanzi tampil kotak sebelumnya).
+- Header silabus dan pil "Ketuk Orb · Laoshi Huhu" di Beranda: `Compact(max: 1.15)` untuk teks besar.
+- `syllabus_test` menunggu timer start-up; `orb_peek_test` membuka peek dari chip di halaman polos (Beranda tidak lagi punya chip kata hari ini).
+
+**Commit isi (setelah `1f464e3`):**
+- **Kata per bab dari dialog bab sendiri.** `mobile/tool/make_syllabus_core.py` → `mobile/lib/app/syllabus_core.g.dart` (`syllabusDialogCore`: dailyId → hanzi). Sumber 1: kata level itu yang diucapkan di skenario `content/speak/daily_talk.json` bab tersebut (potong greedy longest-match atas seluruh daftar kata; kata yang muncul di ≥50 % dialog level dilewati). Sumber 2: arti Inggris (`em`) cocok dengan kata kunci topik `TOPICS` per bab. **Jalankan ulang tool setelah mengubah dialog, daftar kata, atau dailyId bab**; `syllabus_test` gagal bila ada bab tanpa daftar.
+- `_buildHskLevel`: inti (daftar di atas; HSK 1–2 ditambah seed karakter) di depan, lalu kata umum level ("pelengkap") dibagi ke bab terkecil. Pass morfem lama dihapus (penyebab 之/与 di bab "Retur Barang"). `SyllabusChapter.core` = jumlah kata inti; `pillarWords` = inti, minimal 12 kata pertama. Tetap lossless (tes partisi lama lulus).
+- Cakupan inti: HSK 1 77 %, HSK 2 44 %, HSK 3 40 %, HSK 4 33 %, HSK 5 25 %, HSK 6 20 % — dialog hanya 4 giliran, jadi sisanya kata pelengkap. **Pekerjaan konten berikutnya: dialog lebih panjang atau beberapa dialog per bab untuk HSK 3–6.**
+- Pilar 1: 70 % `pillarWords` **kuat** (`levelOf ≥ 7`, `SyllabusEngine.strongLevel`), bukan sekadar pernah dilihat. Pilar 2: **semua** poin tata bahasa bab pernah dilatih. Migrasi misi tetap memakai rasio "pernah dilihat" ≥ 80 %.
+- Tahap 0: urutan jawaban diputar per pelajaran (jawaban benar tidak selalu di atas); 0.3 jadi "Urutan Goresan & Cara Kerja Aksara" + kalimat urutan goresan (十: 一 lalu 丨) di 4 bahasa; teks Thai 0.3 dirapikan.
+- Belum: modul BCT masih pembagian lama (tanpa dialog bisnis); pola tata bahasa masih dibagi menurut urutan buku (belum menurut dialog bab); bonus tulis masih "Tandai Selesai"; lembar silabus memakai `showModalBottomSheet` (belum `openSheet`) dan ketukan medali belum memakai `Hx`.
+- Keputusan Josh yang ditunggu: chip kata hari ini (peek) hilang dari Beranda karena kartu kurikulum — kembalikan atau tidak.

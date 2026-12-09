@@ -108,6 +108,13 @@ class _Stage0LessonSheet extends StatefulWidget {
 
 class _Stage0LessonSheetState extends State<_Stage0LessonSheet> {
   int? _picked;
+  // the answers turned round by the lesson's number, so the right one (written first in the copy) is not
+  // always on top: lesson 1 last, 2 in the middle, 3 first, 4 last
+  late final List<int> _order = () {
+    final n = widget.lesson.$5.length;
+    final r = (widget.index + 1) % n;
+    return [for (var i = 0; i < n; i++) (i + r) % n];
+  }();
 
   @override
   Widget build(BuildContext context) {
@@ -168,7 +175,7 @@ class _Stage0LessonSheetState extends State<_Stage0LessonSheet> {
               const SizedBox(height: 14),
               Text(qPrompt, style: F.s(13, w: FontWeight.w700, c: p.fg)),
               const SizedBox(height: 8),
-              for (var i = 0; i < opts.length; i++) ...[
+              for (final i in _order) ...[
                 if (i > 0) const SizedBox(height: 8),
                 Press(
                   onTap: () => setState(() => _picked = i),

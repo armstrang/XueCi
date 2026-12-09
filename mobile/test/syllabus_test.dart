@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:xueci/app/app.dart';
 import 'package:xueci/app/syllabus.dart';
+import 'package:xueci/app/syllabus_core.g.dart';
 import 'package:xueci/app/syllabus_i18n.dart';
 import 'package:xueci/engine/learn.dart';
 import 'package:xueci/ui/huhu_art.dart';
@@ -112,6 +113,47 @@ void main() {
     SyllabusEngine.recordRealmJump(a);
     expect(SyllabusEngine.canRealmJump(a), isFalse);
     expect(SyllabusEngine.realmJumpDaysLeft(a), 14);
+  });
+
+  test('a chapter teaches what its dialogue says; its pillars ask for strong words and every grammar point', () async {
+    final a = await bootFresh();
+    // the generated core lists sit at the front of their chapters, for every chapter of HSK 1–6
+    for (var lv = 1; lv <= 6; lv++) {
+      for (final ch in SyllabusEngine.chaptersFor(a, lv)) {
+        final listed = syllabusDialogCore[ch.dailyId];
+        expect(listed, isNotNull, reason: '${ch.dailyId} missing from syllabus_core.g.dart: run tool/make_syllabus_core.py');
+        final core = {for (final w in ch.words.take(ch.core)) w.h};
+        for (final h in listed!) {
+          expect(core, contains(h), reason: '$h should lead ${ch.id}');
+        }
+        expect(ch.pillarWords.length, greaterThanOrEqualTo(ch.core));
+      }
+    }
+    // the titles and the words match: ordering food says 吃/喝/茶, renting says 房东
+    final h1 = SyllabusEngine.chaptersFor(a, 1);
+    expect(h1[1].words.take(h1[1].core).map((w) => w.h), containsAll(['吃', '喝', '茶']));
+    final h4 = SyllabusEngine.chaptersFor(a, 4);
+    expect(h4[2].words.take(h4[2].core).map((w) => w.h), contains('房东'));
+
+    // meeting the words once is not enough for the word pillar; strong words are
+    final ch = h1[0];
+    for (final w in ch.pillarWords) {
+      a.lm.answer(w, Ans('m', true, ms: 1500));
+    }
+    expect(SyllabusEngine.progressFor(a, 1)[0].wordsDone, isFalse);
+    for (final w in ch.pillarWords) {
+      a.lm.mem[w.id]!.w[1] = 12; // remembered for about twelve days: level 10
+    }
+    expect(SyllabusEngine.progressFor(a, 1)[0].wordsDone, isTrue);
+
+    // the grammar pillar wants every point of the chapter, not just one
+    expect(ch.grammar.length, greaterThanOrEqualTo(2));
+    a.gprog.j[ch.grammar.first.id] = [1, 1, a.lm.now(), 1, 1];
+    expect(SyllabusEngine.progressFor(a, 1)[0].grammarDone, isFalse);
+    for (final gp in ch.grammar) {
+      a.gprog.j[gp.id] = [1, 1, a.lm.now(), 1, 1];
+    }
+    expect(SyllabusEngine.progressFor(a, 1)[0].grammarDone, isTrue);
   });
 
   test('BCT A & B curriculum modules and 5-skill telemetry compute cleanly with zero jargon or forbidden words', () async {

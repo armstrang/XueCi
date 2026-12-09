@@ -127,12 +127,12 @@ class SyllabusCopy {
       0,
     ),
     2 => (
-      _t('8 Goresan Dasar & Cara Kerja Aksara', '8 Core Strokes & How Characters Work', '8 ขีดพื้นฐานและโครงสร้างอักษรจีน', '8 nét cơ bản & cấu tạo chữ Hán'),
+      _t('Urutan Goresan & Cara Kerja Aksara', 'Stroke Order & How Characters Work', 'ลำดับขีดและโครงสร้างอักษรจีน', 'Thứ tự nét & cấu tạo chữ Hán'),
       _t('Arah tulis: kiri→kanan, atas→bawah + radikal petunjuk arti 木 · 水 · 口 · 人', 'Stroke order: left→right, top→bottom + meaning roots 木 · 水 · 口 · 人', 'ลำดับขีด ซ้าย→ขวา บน→ล่าง + หมวดความหมาย 木 · 水 · 口 · 人', 'Thứ tự nét trái→phải, trên→dưới + bộ thủ gợi nghĩa 木 · 水 · 口 · 人'),
-      _t('Aksara Mandarin bukan gambar acak — sebagian besar tersusun dari komponen makna (radikal) + petunjuk bunyi. Misalnya radikal 氵(air) muncul di 河 (sungai), 洗 (cuci), 海 (laut); radikal 口 (mulut) di 吃 (makan), 喝 (minum).',
-         'Chinese characters are not random drawings — most combine a meaning component (radical) + sound clue. For example 氵(water) appears in 河 (river), 洗 (wash), 海 (sea); 口 (mouth) appears in 吃 (eat), 喝 (drink).',
-         'อักษรจีนไม่ใช่ภาพวาดสุ่ม ส่วนใหญ่ประกอบด้วยส่วนความหมาย + ส่วนบอกเสียง เช่น 氵(น้ำ) อยู่ใน 河 ล้าง 洗 ทะเล 海 และ 口 (ปาก) อยู่ใน 吃 กิน 喝 ดื่ม',
-         'Chữ Hán không phải nét vẽ ngẫu nhiên — đa số ghép từ bộ gợi nghĩa + phần gợi âm. Ví dụ 氵(nước) có trong 河 (sông), 洗 (rửa), 海 (biển); 口 (miệng) trong 吃 (ăn), 喝 (uống).'),
+      _t('Tulis dari atas ke bawah dan dari kiri ke kanan; garis mendatar dulu, baru garis tegak (十: 一 lalu 丨). Aksara Mandarin bukan gambar acak — sebagian besar tersusun dari komponen makna (radikal) + petunjuk bunyi. Misalnya radikal 氵(air) muncul di 河 (sungai), 洗 (cuci), 海 (laut); radikal 口 (mulut) di 吃 (makan), 喝 (minum).',
+         'Write top to bottom and left to right; the flat stroke before the upright one (十: 一 then 丨). Chinese characters are not random drawings — most combine a meaning component (radical) + sound clue. For example 氵(water) appears in 河 (river), 洗 (wash), 海 (sea); 口 (mouth) appears in 吃 (eat), 喝 (drink).',
+         'เขียนจากบนลงล่างและจากซ้ายไปขวา ขีดแนวนอนก่อนขีดแนวตั้ง (十: 一 แล้ว 丨) อักษรจีนไม่ใช่ภาพวาดสุ่ม ส่วนใหญ่ประกอบด้วยส่วนความหมาย + ส่วนบอกเสียง เช่น 氵(น้ำ) อยู่ใน 河 (แม่น้ำ) 洗 (ล้าง) 海 (ทะเล) และ 口 (ปาก) อยู่ใน 吃 (กิน) 喝 (ดื่ม)',
+         'Viết từ trên xuống dưới, từ trái sang phải; nét ngang trước nét sổ (十: 一 rồi 丨). Chữ Hán không phải nét vẽ ngẫu nhiên — đa số ghép từ bộ gợi nghĩa + phần gợi âm. Ví dụ 氵(nước) có trong 河 (sông), 洗 (rửa), 海 (biển); 口 (miệng) trong 吃 (ăn), 喝 (uống).'),
       _t('Radikal 口 (mulut) biasanya memberi petunjuk arti pada kata apa?', 'The radical 口 (mouth) commonly appears in which pair?', 'หมวด 口 (ปาก) มักพบในคำคู่ใด?', 'Bộ 口 (miệng) thường xuất hiện trong cặp từ nào?'),
       [_t('吃 (makan) & 喝 (minum)', '吃 (eat) & 喝 (drink)', '吃 (กิน) และ 喝 (ดื่ม)', '吃 (ăn) & 喝 (uống)'), _t('海 (laut) & 洗 (cuci)', '海 (sea) & 洗 (wash)', '海 (ทะเล) และ 洗 (ล้าง)', '海 (biển) & 洗 (rửa)'), _t('木 (kayu) & 林 (hutan)', '木 (wood) & 林 (forest)', '木 (ไม้) และ 林 (ป่า)', '木 (gỗ) & 林 (rừng)')],
       0,
@@ -178,7 +178,7 @@ class SyllabusCopy {
 
   // 3-Pillar Chapter Detail
   String pillarProgress(int done) => _t('Syarat buka bab berikutnya: $done/3 pilar wajib', 'Next chapter unlock: $done/3 core pillars', 'เงื่อนไขเปิดบทถัดไป: $done/3 แกนหลัก', 'Điều kiện mở bài sau: $done/3 trụ cột');
-  String get pillar1Title => _t('1. Kosakata Inti Bab (≥70%)', '1. Chapter Core Words (≥70%)', '1. คำศัพท์หลักของบท (≥70%)', '1. Từ vựng cốt lõi (≥70%)');
+  String get pillar1Title => _t('1. Kosakata inti bab, 70% kuat', '1. Chapter core words, 70% strong', '1. คำศัพท์หลักของบท จำแม่น 70%', '1. Từ vựng cốt lõi, 70% đã vững');
   String get pillar2Title => _t('2. Pola Tata Bahasa Bab', '2. Chapter Grammar Patterns', '2. โครงสร้างไวยากรณ์ประจำบท', '2. Mẫu ngữ pháp trong bài');
   String get pillar3Title => _t('3. Misi Dialog Nyata', '3. Real Dialogue Mission', '3. ภารกิจบทสนทนาจริง', '3. Nhiệm vụ hội thoại thực tế');
   String get bonusStrokeTitle => _t('Bonus Penguat Tulis · Aksara Akar (Opsional)', 'Writing Boost · Root Characters (Optional)', 'เสริมการเขียน · อักษรรากสำคัญ (ไม่บังคับ)', 'Bổ trợ viết · Chữ gốc (Tùy chọn)');

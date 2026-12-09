@@ -13,6 +13,7 @@ import '../data/words.dart';
 import '../engine/learn.dart';
 import 'app.dart';
 import 'grammar.dart';
+import 'syllabus_core.g.dart';
 import 'syllabus_i18n.dart';
 
 /// Current unlock/mastery status of a syllabus chapter or BCT module.
@@ -43,7 +44,8 @@ class SyllabusChapter {
   final String zhTag;     // 2–5 char Chinese thematic tag
   final Map<String, String> title; // id/en/th/vi
   final String dailyId;   // matching daily_talk.bin scenario ID
-  final List<Word> words; // thematic + morpheme-clustered words from core.json
+  final List<Word> words; // the chapter's words from core.json: its [core] first, then the level's general words
+  final int core; // how many of [words] its dialogue says or its topic covers (the word pillar asks for these)
   final List<GPoint> grammar; // spiral grammar points from grammar.bin
   final List<String> rootChars; // 4–6 high-yield root characters for optional stroke boost
   final Map<String, String> l1Tip; // L1 contrastive pitfall note (id/en/th/vi)
@@ -57,10 +59,14 @@ class SyllabusChapter {
     required this.title,
     required this.dailyId,
     required this.words,
+    this.core = 0,
     required this.grammar,
     required this.rootChars,
     required this.l1Tip,
   });
+
+  /// the words the word pillar asks for: the core, at least the first 12 words of the chapter
+  List<Word> get pillarWords => words.take(math.max(core, math.min(12, words.length))).toList();
 
   String titleOf(String lang) => title[lang] ?? title['id'] ?? id;
   String tipOf(String lang) => l1Tip[lang] ?? l1Tip['id'] ?? '';
@@ -392,6 +398,9 @@ class SyllabusEngine {
     _saveSy(a, sy);
   }
 
+  /// a word counts for the word pillar from this mastery level (0–20; 7 = out of the red band)
+  static const strongLevel = 7;
+
   // ---- Thematic HSK 1–6 Chapter Partitioning (100% lossless, zero dropped words) ----
   static List<SyllabusChapter> chaptersFor(App a, int level) {
     final lv = level.clamp(1, 6);
@@ -409,81 +418,61 @@ class SyllabusEngine {
     final count = specs.length;
     if (count == 0) return const [];
 
-    // 1. Assign words using curated thematic seed chars first, then morpheme-family affinity,
-    //    then balanced capacity fill so EVERY word in core.json appears in EXACTLY one chapter.
-    final buckets = List.generate(count, (_) => <Word>[]);
+    // 1. Words to chapters (each word of the level in exactly one chapter, nothing dropped):
+    //    core = the words the chapter's own dialogue says or whose meaning fits its topic
+    //    (syllabus_core.g.dart, made by tool/make_syllabus_core.py), then for HSK 1–2 the curated seed
+    //    characters; extra = the level's general words, spread so the chapters stay even. The core comes
+    //    first in a chapter and is what its word pillar asks for (Josh, Dec 2026: titles and words must match).
+    final core = List.generate(count, (_) => <Word>[]);
+    final extra = List.generate(count, (_) => <Word>[]);
     final assigned = <String>{};
     final targetCap = (allWords.length / count).ceil();
-
-    // Pass A: Exact seed hanzi / morpheme hits
-    for (var i = 0; i < count; i++) {
-      final seeds = specs[i].seeds;
-      if (seeds.isEmpty) continue;
-      for (final w in allWords) {
-        if (assigned.contains(w.id)) continue;
-        if (buckets[i].length >= targetCap + 4) break;
-        if (_matchesSeed(w.h, seeds)) {
-          buckets[i].add(w);
-          assigned.add(w.id);
-        }
-      }
-    }
-
-    // Pass B: Morpheme-family clustering (PKU 构词法 — words sharing a character with words already in a chapter)
-    final charToBucket = <String, int>{};
-    for (var i = 0; i < count; i++) {
-      for (final w in buckets[i]) {
-        for (final r in w.h.runes) {
-          final ch = String.fromCharCode(r);
-          charToBucket.putIfAbsent(ch, () => i);
-        }
-      }
-    }
+    final byHan = <String, List<Word>>{};
     for (final w in allWords) {
-      if (assigned.contains(w.id)) continue;
-      int? best;
-      for (final r in w.h.runes) {
-        final idx = charToBucket[String.fromCharCode(r)];
-        if (idx != null && buckets[idx].length < targetCap + 3) {
-          best = idx;
-          break;
+      byHan.putIfAbsent(w.h, () => []).add(w);
+    }
+
+    // Pass A: the chapter's dialogue and topic
+    for (var i = 0; i < count; i++) {
+      for (final h in syllabusDialogCore[specs[i].dailyId] ?? const <String>[]) {
+        for (final w in byHan[h] ?? const <Word>[]) {
+          if (assigned.add(w.id)) core[i].add(w);
         }
-      }
-      if (best != null) {
-        buckets[best].add(w);
-        assigned.add(w.id);
       }
     }
 
-    // Pass C: Deterministic round-robin fill of remaining words (keeps frequency/level balance smooth)
+    // Pass B (HSK 1–2): curated seed characters, for short beginner words the dialogues did not say
+    if (lv <= 2) {
+      for (var i = 0; i < count; i++) {
+        final seeds = specs[i].seeds;
+        if (seeds.isEmpty) continue;
+        for (final w in allWords) {
+          if (core[i].length >= targetCap) break;
+          if (!assigned.contains(w.id) && _matchesSeed(w.h, seeds)) {
+            core[i].add(w);
+            assigned.add(w.id);
+          }
+        }
+      }
+    }
+
+    // Pass C: the general words of the level, most frequent first, each to the smallest chapter
     final remaining = [for (final w in allWords) if (!assigned.contains(w.id)) w];
-    remaining.sort((x, y) => (y.f ?? 0).compareTo(x.f ?? 0)); // high-frequency words earlier in the syllabus!
-    var cursor = 0;
+    remaining.sort((x, y) => (y.f ?? 0).compareTo(x.f ?? 0));
     for (final w in remaining) {
-      // Find earliest bucket under targetCap, or smallest bucket overall
-      var pick = -1;
-      for (var tries = 0; tries < count; tries++) {
-        final idx = (cursor + tries) % count;
-        if (buckets[idx].length < targetCap) {
-          pick = idx;
-          cursor = (idx + 1) % count;
-          break;
-        }
+      var pick = 0;
+      for (var i = 1; i < count; i++) {
+        if (core[i].length + extra[i].length < core[pick].length + extra[pick].length) pick = i;
       }
-      if (pick < 0) {
-        pick = 0;
-        for (var i = 1; i < count; i++) {
-          if (buckets[i].length < buckets[pick].length) pick = i;
-        }
-      }
-      buckets[pick].add(w);
+      extra[pick].add(w);
       assigned.add(w.id);
     }
 
-    // Sort words inside each chapter by frequency descending (most useful words first)
-    for (final b in buckets) {
-      b.sort((x, y) => (y.f ?? 0).compareTo(x.f ?? 0));
-    }
+    // Most useful first inside each part; the core leads
+    int byFreq(Word x, Word y) => (y.f ?? 0).compareTo(x.f ?? 0);
+    final buckets = [
+      for (var i = 0; i < count; i++) [...(core[i]..sort(byFreq)), ...(extra[i]..sort(byFreq))],
+    ];
 
     // 2. Distribute spiral grammar points (already ordered by learning tier in GBook.inBook)
     final gPts = a.gram?.inBook('h3', lv) ?? const <GPoint>[];
@@ -507,8 +496,9 @@ class SyllabusEngine {
           title: specs[i].title,
           dailyId: specs[i].dailyId,
           words: List.unmodifiable(buckets[i]),
+          core: core[i].length,
           grammar: List.unmodifiable(gBuckets[i]),
-          rootChars: _pickRootChars(buckets[i]),
+          rootChars: _pickRootChars(buckets[i].take(math.max(core[i].length, math.min(12, buckets[i].length))).toList()),
           l1Tip: specs[i].l1Tip,
         ),
     ];
@@ -575,25 +565,32 @@ class SyllabusEngine {
     })>[];
 
     for (final ch in chapters) {
-      var seen = 0;
+      // the word pillar: 70 % of the chapter's core words strong (out of the red band, level ≥ 7:
+      // answered right over several days), not just met once
+      final pw = ch.pillarWords;
+      var seen = 0, strong = 0;
       for (final w in ch.words) {
         if (a.lm.mem.containsKey(w.id)) seen++;
       }
-      final total = ch.words.length;
-      final ratio = total > 0 ? seen / total : 1.0;
+      for (final w in pw) {
+        if (a.lm.levelOf(a.lm.mem[w.id]) >= strongLevel) strong++;
+      }
+      final total = pw.length;
+      final ratio = total > 0 ? strong / total : 1.0;
+      final seenRatio = ch.words.isEmpty ? 1.0 : seen / ch.words.length;
       final passedTo = toSet.contains(ch.id);
       final wDone = passedTo || ratio >= 0.70;
-      // Grammar pillar done if explicitly marked OR >= 1 grammar point of chapter has progress in gprog OR chapter has no grammar points
-      final gPracticed = ch.grammar.isEmpty || ch.grammar.any((gp) => a.gprog.j.containsKey(gp.id));
+      // the grammar pillar: every grammar point of the chapter practised at least once (or marked)
+      final gPracticed = ch.grammar.every((gp) => a.gprog.j.containsKey(gp.id));
       final gDone = passedTo || gSet.contains(ch.id) || gPracticed;
       // Seamless migration: if learner already knew >= 80% of chapter words from before syllabus launch, don't trap them on mission!
-      final migrated = ratio >= 0.80 && a.lm.mem.length >= 40;
+      final migrated = seenRatio >= 0.80 && a.lm.mem.length >= 40;
       final mDone = passedTo || mSet.contains(ch.id) || migrated;
       final stDone = stSet.contains(ch.id);
       final rawDone = passedTo || (wDone && gDone && mDone);
       raw.add((
         ch: ch,
-        seen: seen,
+        seen: strong,
         total: total,
         ratio: ratio,
         wDone: wDone,
