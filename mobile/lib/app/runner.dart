@@ -15,6 +15,7 @@ import 'app.dart';
 import 'grammar.dart';
 import 'haptics.dart';
 import 'speech.dart';
+import 'syllabus.dart';
 import 'weak.dart';
 import 'native.dart';
 
@@ -120,7 +121,8 @@ class Runner {
     } else if (mode == 'card') {
       items = [for (final d in lm.cardDeck(a.runPool(), a.cN)) Item.card(d)];
     } else if (mode == 'session') {
-      items = lm.session(a.sessionExtra);
+      final pref = SyllabusEngine.activeChapterNewWords(a);
+      items = lm.session(a.sessionExtra, preferredNew: pref.isEmpty ? null : pref);
       items = a.sessionQuick ? quickOf(items) : _withWeak(items);
     } else if (a.mockMode) {
       exam = true;

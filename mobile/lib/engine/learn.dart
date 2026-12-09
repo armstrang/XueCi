@@ -3323,7 +3323,7 @@ class LM {
 
   /// Today's session: due reviews (salvage-first descending R during backlog, ascending R otherwise, leech-capped),
   /// up to three old green words to confirm, spread to separate look-alikes, with new cards proportionally interleaved.
-  List<Item> session(bool extra) {
+  List<Item> session(bool extra, {List<Word>? preferredNew}) {
     final p = plan(), t = now(), r = dr();
     final lo = curLevel();
     final g = goal;
@@ -3378,7 +3378,15 @@ class LM {
       jsSort(cf, (a, b) => levelOf(b.$3) - levelOf(a.$3));
       conf = cf.take(3).map((x) => x.$2).toList();
     }
-    final fresh = pickNew(extra ? 5 : p.newToday, src);
+    final wantNew = extra ? 5 : p.newToday;
+    final fresh = <Word>[];
+    if (preferredNew != null && preferredNew.isNotEmpty && wantNew > 0) {
+      fresh.addAll(pickNew(wantNew, preferredNew));
+    }
+    if (fresh.length < wantNew) {
+      final usedIds = fresh.map((d) => d.id).toSet();
+      fresh.addAll(pickNew(wantNew - fresh.length, [for (final d in src) if (!usedIds.contains(d.id)) d]));
+    }
     final q = <Item>[for (final d in rev) Item.q(d, pickType(d))];
     for (final d in conf) {
       final e = mem[d.id]!;

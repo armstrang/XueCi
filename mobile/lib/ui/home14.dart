@@ -18,6 +18,8 @@ import '../app/app.dart';
 import '../app/haptics.dart';
 import '../app/laoshi.dart';
 import '../app/laoshi_i18n.dart';
+import '../app/syllabus.dart';
+import '../app/syllabus_i18n.dart';
 import '../i18n/l10.dart';
 import 'flight.dart';
 import 'glass.dart';
@@ -31,8 +33,8 @@ import 'qi.dart';
 import 'sky.dart';
 import 'stage.dart';
 import 'splash.dart';
+import 'syllabus_screen.dart' show launchSyllabusNextStep;
 import 'theme.dart';
-import 'widgets.dart';
 import 'world_shift.dart';
 import 'exam_date.dart';
 import 'recap.dart' show WrapPill;
@@ -121,12 +123,10 @@ class _Home14State extends State<Home14> {
           key: _realmKey,
           child: Rise(1, child: _RealmMark(short: short)),
         ),
-        SizedBox(height: short ? 12 : 20),
-        Rise(2, child: _Band(short: short)),
-        SizedBox(height: short ? 10 : 16),
-        Rise(3, child: _Today(short: short)),
+        SizedBox(height: short ? 12 : 18),
+        Rise(2, child: _Today(short: short)),
         SizedBox(height: short ? 8 : 10),
-        Rise(4, child: _Tiles(short: short)),
+        Rise(3, child: _Tiles(short: short)),
         // a fixed height: the column measures itself (IntrinsicHeight) and the HSK lens inside cannot be asked to
         // (only where there is room: an upright tablet ≥ 900 tall)
         if (widget.extra != null && mq.size.height >= 900) ...[
@@ -731,84 +731,87 @@ class StageSeal extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------- the stage band (mist glass)
-class _Band extends StatelessWidget {
+// ---------------------------------------------------------------- integrated stage + 3D path strip (inside Today card)
+class _StageStrip extends StatelessWidget {
+  final ActivePathSnapshot snap;
   final bool short;
-  const _Band({required this.short});
+  const _StageStrip({required this.snap, required this.short});
+
   @override
   Widget build(BuildContext context) {
-    final th = Th.of(context);
-    final p = th.p;
-    final pk = p.skyInk();
-    final t = app.t;
+    final p = Th.of(context).p;
+    final copy = SyllabusCopy(app.lang);
     final r = app.lm.realm();
     final st = app.realmStage(r);
-    final pct = app.realmPct(r);
     final share = st?.share ?? 0;
     const seg = [(0.0, .25), (.25, .5), (.5, .8), (.8, .8001)];
     const zh = ['初', '中', '后', '圆'];
-    const nextZh = ['中期', '后期', '圆满', ''];
-    final i = st?.i ?? 0;
-    final line = r == 0 ? t.bandNew : t.bandLine(L10.text(t.stageM[i]).toLowerCase(), pct, nextZh[i]);
-    final lv = r == 0 ? app.level : app.lm.baseLevel();
-    return SkyZone(
-      mist: true,
-      child: Press(
-        onTap: () => app.openRealm?.call(context),
-        scale: .975,
-        label: 'HSK $lv. $line',
-        child: Glass(
-          radius: 22,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: short ? 38 : 44),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'HSK $lv',
-                        style: F.s(14, w: FontWeight.w800, c: pk.fg),
-                      ),
-                      Text(
-                        line,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: F.s(12, c: pk.fg),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                for (var k = 0; k < 4; k++) ...[
-                  if (k > 0) const SizedBox(width: 6),
-                  Opacity(
-                    opacity: k <= i || r == 0 ? 1 : .55,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        _SegBar(
-                          value: r == 0 ? 0 : ((share - seg[k].$1) / (seg[k].$2 - seg[k].$1)).clamp(0.0, 1.0),
-                          track: pk.fg.withValues(alpha: .16),
-                          fill: p.sky.goldBar,
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          zh[k],
-                          textScaler: TextScaler.noScaling,
-                          style: F.s(12, family: F.hz, w: FontWeight.w700, c: pk.fg),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ],
+    final cur = st?.i ?? 0;
+
+    return Padding(
+      padding: EdgeInsets.only(bottom: short ? 8 : 10),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(colors: [Pal.sealRedA, Pal.sealRedB]),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Text(
+              snap.levelTag,
+              style: F.s(11.5, w: FontWeight.w800, c: Pal.sealInk),
             ),
           ),
-        ),
+          const SizedBox(width: 8),
+          for (var k = 0; k < 4; k++) ...[
+            if (k > 0) const SizedBox(width: 5),
+            Opacity(
+              opacity: k <= cur || r == 0 ? 1 : .48,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _SegBar(
+                    width: 18,
+                    value: r == 0
+                        ? (k == 0 ? (snap.stage0Done / SyllabusEngine.stage0Total).clamp(0.0, 1.0) : 0)
+                        : ((share - seg[k].$1) / (seg[k].$2 - seg[k].$1)).clamp(0.0, 1.0),
+                    track: p.line,
+                    fill: p.gold,
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    zh[k],
+                    textScaler: TextScaler.noScaling,
+                    style: F.s(11, family: F.hz, w: FontWeight.w700, c: p.fg),
+                  ),
+                ],
+              ),
+            ),
+          ],
+          const Spacer(),
+          Press(
+            onTap: () => app.go('syllabus'),
+            scale: .95,
+            label: '${copy.titleHsk} · ${snap.levelTag}',
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 38),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(
+                color: p.sky.pc,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(copy.mapBtn, style: F.s(12, w: FontWeight.w800, c: p.sky.onPc)),
+                  const SizedBox(width: 2),
+                  Icon2(I.chevRight, size: 13, color: p.sky.onPc),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -817,13 +820,14 @@ class _Band extends StatelessWidget {
 /// a stage segment that fills on a spring the first time it is seen (transform only)
 class _SegBar extends StatelessWidget {
   final double value;
+  final double width;
   final Color track, fill;
-  const _SegBar({required this.value, required this.track, required this.fill});
+  const _SegBar({required this.value, required this.track, required this.fill, this.width = 28});
   @override
   Widget build(BuildContext context) => ClipRRect(
     borderRadius: BorderRadius.circular(2),
     child: SizedBox(
-      width: 28,
+      width: width,
       height: 4,
       child: Stack(
         children: [
@@ -844,7 +848,7 @@ class _SegBar extends StatelessWidget {
   );
 }
 
-// ---------------------------------------------------------------- today's practice (paper)
+// ---------------------------------------------------------------- unified curriculum & today's practice (paper)
 class _Today extends StatelessWidget {
   final bool short;
   const _Today({required this.short});
@@ -855,32 +859,45 @@ class _Today extends StatelessWidget {
     final t = app.t;
     final lm = app.lm;
     final part = app.dayPart();
+    final copy = SyllabusCopy(app.lang);
+    final snap = SyllabusEngine.activeSnapshot(app);
+
     Widget card(Widget child) =>
-        Glass(radius: 24, padding: EdgeInsets.fromLTRB(18, short ? 12 : 16, 16, short ? 12 : 14), child: child);
+        Glass(radius: 24, padding: EdgeInsets.fromLTRB(16, short ? 10 : 14, 14, short ? 12 : 14), child: child);
     final title = Text(
       L10.text(t.sessP[part]),
-      style: F.s(short ? 21 : 23, family: F.news, w: FontWeight.w500, c: p.fg, ls: -.2, h: 1.15),
+      style: F.s(short ? 19 : 21, family: F.news, w: FontWeight.w500, c: p.fg, ls: -.2, h: 1.15),
     );
+
     if (app.isNewbie()) {
       return card(
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            _StageStrip(snap: snap, short: short),
+            Divider(height: 1, color: p.line),
+            SizedBox(height: short ? 8 : 10),
             Semantics(
               header: true,
               child: Text(
                 t.nbT,
-                style: F.s(short ? 21 : 23, family: F.news, w: FontWeight.w500, c: p.fg),
+                style: F.s(short ? 19 : 21, family: F.news, w: FontWeight.w500, c: p.fg),
               ),
             ),
-            const SizedBox(height: 10),
-            _Way(pri: true, title: t.nbZero, sub: t.nbZeroS, onTap: () => app.startSession(false)),
+            const SizedBox(height: 8),
+            _Way(
+              pri: true,
+              title: snap.inStage0 ? copy.ctaStage0(snap.stage0Done + 1) : t.nbZero,
+              sub: snap.inStage0 ? copy.stage0Meta(snap.stage0Done, SyllabusEngine.stage0Total) : t.nbZeroS,
+              onTap: () => launchSyllabusNextStep(context),
+            ),
             const SizedBox(height: 8),
             _Way(pri: false, title: t.nbTest, sub: t.nbTestS, onTap: () => app.go('placement')),
           ],
         ),
       );
     }
+
     final P = app.memo('plan', () => lm.plan());
     final todo = !P.rest && P.newToday + P.revToday > 0;
     final min = math.max(1, ((P.revToday * P.sp.rev + P.newToday * P.sp.neu) / 60).round());
@@ -916,6 +933,9 @@ class _Today extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            _StageStrip(snap: snap, short: short),
+            Divider(height: 1, color: p.line),
+            const SizedBox(height: 8),
             Row(
               children: [
                 Expanded(
@@ -924,27 +944,27 @@ class _Today extends StatelessWidget {
                       children: [
                         TextSpan(
                           text: '闭关 ',
-                          style: F.s(21, family: F.brush, c: p.elWater),
+                          style: F.s(20, family: F.brush, c: p.elWater),
                         ),
                         TextSpan(text: t.planRestT),
                       ],
                     ),
-                    style: F.s(short ? 19 : 21, family: F.news, w: FontWeight.w500, c: p.fg),
+                    style: F.s(short ? 18 : 20, family: F.news, w: FontWeight.w500, c: p.fg),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
             Row(
               children: [
-                const _Breath(size: 64),
-                const SizedBox(width: 14),
+                const _Breath(size: 56),
+                const SizedBox(width: 12),
                 Expanded(
-                  child: Text(t.restLine, style: F.s(13.5, c: p.soft, h: 1.35)),
+                  child: Text(t.restLine, style: F.s(13, c: p.soft, h: 1.35)),
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             Tonal(label: t.restLight, onTap: () => app.startSession(false, quick: true)),
           ],
         ),
@@ -956,33 +976,57 @@ class _Today extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            _StageStrip(snap: snap, short: short),
+            Divider(height: 1, color: p.line),
+            const SizedBox(height: 8),
             Row(
               children: [
                 Expanded(child: title),
                 pill('✓ ${t.doneT}', bg: p.sky.okBg, ink: p.good),
               ],
             ),
-            const SizedBox(height: 8),
-            Text(t.doneSub(tm), style: F.s(13.5, c: p.soft, h: 1.35)),
-            const SizedBox(height: 12),
+            const SizedBox(height: 6),
+            Text(t.doneSub(tm), style: F.s(13, c: p.soft, h: 1.35)),
+            const SizedBox(height: 10),
             Tonal(label: t.doneAdd, onTap: () => app.startSession(true)),
           ],
         ),
       );
     }
-    final n = P.revToday + P.newToday;
-    final words = app.dueWords(4);
-    final more = n - words.length;
+
     final quick = min >= 4;
+    final ctaLabel = switch (snap.nextKind) {
+      NextPillarKind.stage0 => copy.ctaStage0(snap.stage0Done + 1),
+      NextPillarKind.words => copy.ctaWords(snap.chapterTag, P.newToday, P.revToday),
+      NextPillarKind.grammar => copy.ctaGrammar(snap.chapterTag),
+      NextPillarKind.mission => copy.ctaMission(snap.chapterTag),
+      NextPillarKind.realmExam => copy.ctaRealmExam,
+      NextPillarKind.nextChapter => copy.ctaNextChapter(snap.chapterTag),
+    };
+
     return card(
       Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          _StageStrip(snap: snap, short: short),
+          Divider(height: 1, color: p.line),
+          SizedBox(height: short ? 7 : 9),
+          // Active chapter title + exam/time goal pill
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Expanded(child: Semantics(header: true, child: title)),
-              // an exam goal counts down here instead (green on time, red behind: exam_date.dart)
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    '${snap.chapterTag} · ${snap.chapterTitle}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: F.s(short ? 15.5 : 16.5, w: FontWeight.w800, c: p.fg, h: 1.2),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
               Builder(
                 builder: (c) {
                   final ex = examPill(c);
@@ -998,41 +1042,37 @@ class _Today extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: short ? 4 : 8),
+          const SizedBox(height: 6),
+          // Slim 3-segment pillar mastery bar (safe at 360px & 1.6x text scale)
           Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.baseline,
-                        textBaseline: TextBaseline.alphabetic,
-                        children: [
-                          RollNum(
-                            n,
-                            format: app.fmt,
-                            style: F.s(short ? 40 : 46, w: FontWeight.w300, c: p.fg, feat: F.tab, h: 1, ls: -1),
-                          ),
-                          const SizedBox(width: 6),
-                          Text(t.todoWords, style: F.s(14, c: p.soft)),
-                        ],
-                      ),
+              for (var k = 0; k < snap.pillarsTotal; k++) ...[
+                if (k > 0) const SizedBox(width: 6),
+                Expanded(
+                  child: Container(
+                    height: 6,
+                    decoration: BoxDecoration(
+                      color: k < snap.pillarsDone
+                          ? p.good
+                          : (k == snap.pillarsDone ? p.gold : p.line),
+                      borderRadius: BorderRadius.circular(999),
                     ),
-                    const SizedBox(height: 4),
-                    Rich(
-                      t.todoSub(P.revToday, P.newToday),
-                      style: F.s(12.5, c: p.soft),
-                      boldColor: p.good,
-                    ),
-                  ],
+                  ),
                 ),
-              ),
+              ],
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            copy.chapterMeta(snap.pillarsDone, P.newToday, P.revToday, min),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: F.s(12, c: p.soft),
+          ),
+          SizedBox(height: short ? 8 : 11),
+          // 1-Click Direct Execution CTA + 2-minute quick option
+          Row(
+            children: [
               if (quick) ...[
                 Press(
                   onTap: () => app.startSession(false, quick: true),
@@ -1051,42 +1091,39 @@ class _Today extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
               ],
-              GoBtn(
-                label: P.ansT > 0 ? t.planContS : t.todoGo,
-                semantics: P.ansT > 0 ? t.planCont : t.planGo,
-                short: short,
-                onTap: () => app.startSession(false),
-              ),
-            ],
-          ),
-          if (words.isNotEmpty) ...[
-            SizedBox(height: short ? 10 : 14),
-            // the due words in one line; what does not fit is cut at the card's edge (no scroll view: Home measures
-            // its own height)
-            SizedBox(
-              height: short ? 30 : 32,
-              child: ClipRect(
-                child: OverflowBox(
-                  alignment: Alignment.centerLeft,
-                  maxWidth: double.infinity,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      for (final w in words) ...[WordChip(w: w, short: short), const SizedBox(width: 6)],
-                      if (more > 0)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 6),
+              Expanded(
+                child: Press(
+                  onTap: () => launchSyllabusNextStep(context),
+                  scale: .97,
+                  label: ctaLabel,
+                  child: Container(
+                    height: short ? 44 : 48,
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    decoration: BoxDecoration(
+                      color: p.sky.primary,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    alignment: Alignment.center,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Flexible(
                           child: Text(
-                            t.todoMore(more),
-                            style: F.s(12.5, w: FontWeight.w600, c: p.soft),
+                            ctaLabel,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: F.s(13, w: FontWeight.w800, c: p.sky.onPrimary),
                           ),
                         ),
-                    ],
+                        const SizedBox(width: 6),
+                        Icon2(I.chevRight, size: 15, color: p.sky.onPrimary),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ],
       ),
     );
@@ -1222,10 +1259,25 @@ class _Tiles extends StatelessWidget {
   const _Tiles({required this.short});
   @override
   Widget build(BuildContext context) {
+    final p = Th.of(context).p;
+    final copy = SyllabusCopy(app.lang);
     final t = app.t;
     final subs = [for (final x in t.tileSub) L10.text(x)];
     final live = app.memo('tileLive', app.tileLive);
-    return TileGrid(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 2, 4, 6),
+          child: Text(
+            copy.freePracticeHead,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: F.s(11.5, w: FontWeight.w700, c: p.soft),
+          ),
+        ),
+        TileGrid(
       short: short,
       label: t.studyL,
       tiles: [
@@ -1261,6 +1313,8 @@ class _Tiles extends StatelessWidget {
           short: short,
           onTap: () => app.go('list'),
         ),
+      ],
+    ),
       ],
     );
   }

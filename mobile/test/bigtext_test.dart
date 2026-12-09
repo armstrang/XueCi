@@ -21,6 +21,7 @@ void main() {
     'stats': () => app.go('stats'),
     'soul': () => app.go('soul'),
     'laoshi': () => app.go('laoshi'),
+    'syllabus': () => app.go('syllabus'),
     'hskk': () => app.go('hskk'),
     'exam': () => app.go('exam'),
     'grammar': () {

@@ -1,0 +1,181 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:xueci/app/app.dart';
+import 'package:xueci/app/syllabus.dart';
+import 'package:xueci/app/syllabus_i18n.dart';
+import 'package:xueci/engine/learn.dart';
+import 'package:xueci/ui/huhu_art.dart';
+import 'package:xueci/ui/qi.dart' show qiOn;
+import 'package:xueci/ui/shell.dart';
+
+import 'screens_test.dart' show bootApp, loadFonts;
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  Future<App> bootFresh({bool withProgress = false}) async {
+    SyllabusEngine.clearCache();
+    await bootApp({});
+    final a = app;
+    a.note['nav14'] = 1;
+    a.note['back'] = a.lm.today();
+    a.saveNote();
+    if (withProgress) {
+      // Seed 10 words from HSK 1 so app is out of newbie mode
+      for (final w in a.by(1).take(10)) {
+        a.lm.answer(w, Ans('m', true, ms: 1500));
+      }
+      SyllabusEngine.skipStage0(a);
+    }
+    return a;
+  }
+
+  test('HSK 1–6 thematic partition is 100% lossless with zero duplicates and valid phases', () async {
+    final a = await bootFresh();
+    final expectedCounts = {1: 10, 2: 10, 3: 16, 4: 20, 5: 20, 6: 20};
+    for (var lv = 1; lv <= 6; lv++) {
+      final chs = SyllabusEngine.chaptersFor(a, lv);
+      expect(chs.length, expectedCounts[lv], reason: 'HSK $lv chapter count');
+      final seenIds = <String>{};
+      for (final ch in chs) {
+        expect(ch.level, lv);
+        expect(ch.phase, inInclusiveRange(0, 3));
+        expect(ch.words, isNotEmpty, reason: '${ch.id} should have words');
+        expect(ch.dailyId.startsWith('h$lv-'), isTrue);
+        for (final w in ch.words) {
+          expect(seenIds.add(w.id), isTrue, reason: 'Duplicate word ${w.id} in HSK $lv');
+        }
+      }
+      final allLv = a.by(lv);
+      expect(seenIds.length, allLv.length, reason: 'HSK $lv lossless partition');
+    }
+  });
+
+  test('Stage 0 foundation progresses, skips cleanly, and auto-credits after placement', () async {
+    final a = await bootFresh();
+    expect(SyllabusEngine.isStage0Done(a), isFalse);
+    expect(SyllabusEngine.activeSnapshot(a).inStage0, isTrue);
+
+    SyllabusEngine.completeStage0Lesson(a, 0);
+    expect(SyllabusEngine.stage0DoneCount(a), 1);
+    expect(SyllabusEngine.isStage0Done(a), isFalse);
+
+    SyllabusEngine.skipStage0(a);
+    expect(SyllabusEngine.isStage0Done(a), isTrue);
+    expect(SyllabusEngine.activeSnapshot(a).inStage0, isFalse);
+    expect(SyllabusEngine.activeSnapshot(a).level, 1);
+
+    // Placement to HSK 3 auto-credits Stage 0 + HSK 1 & HSK 2
+    final b = await bootFresh();
+    b.lm.setRealm(3, 'test', {'m': 2});
+    expect(SyllabusEngine.isStage0Credited(b), isTrue);
+    expect(SyllabusEngine.isStage0Done(b), isTrue);
+    final h1 = SyllabusEngine.progressFor(b, 1);
+    final h2 = SyllabusEngine.progressFor(b, 2);
+    final h3 = SyllabusEngine.progressFor(b, 3);
+    expect(h1.every((c) => c.state == ChapterState.credited), isTrue);
+    expect(h2.every((c) => c.state == ChapterState.credited), isTrue);
+    expect(h3.first.state, ChapterState.active);
+    expect(h3[1].state, ChapterState.testOut);
+    expect(h3[2].state, ChapterState.locked);
+  });
+
+  test('Strict lock 3-pillar unlock, Chapter Test-Out, 14-day Realm Jump cooldown, and preferredNew FSRS-6 sync', () async {
+    final a = await bootFresh(withProgress: true);
+    final p0 = SyllabusEngine.progressFor(a, 1);
+    expect(p0[0].state, ChapterState.active);
+    expect(p0[1].state, ChapterState.testOut);
+    expect(p0[2].state, ChapterState.locked);
+
+    // Active chapter new words are prioritized in LM.session
+    final pref = SyllabusEngine.activeChapterNewWords(a);
+    expect(pref, isNotEmpty);
+    final sess = a.lm.session(true, preferredNew: pref);
+    expect(sess, isNotEmpty);
+
+    // Chapter Test-Out generator builds 8 valid 3-option questions
+    final qs = SyllabusEngine.buildChapterTestOut(a, p0[1].ch, count: 8);
+    expect(qs.length, 8);
+    for (final q in qs) {
+      expect(q.options.length, 3);
+      expect(q.answerIndex, inInclusiveRange(0, 2));
+    }
+
+    // Passing Chapter Test-Out unlocks the chapter
+    SyllabusEngine.passChapterTestOut(a, p0[1].ch);
+    final p1 = SyllabusEngine.progressFor(a, 1);
+    expect(p1[1].state, ChapterState.done);
+
+    // 14-day Realm Jump cooldown
+    expect(SyllabusEngine.canRealmJump(a), isTrue);
+    SyllabusEngine.recordRealmJump(a);
+    expect(SyllabusEngine.canRealmJump(a), isFalse);
+    expect(SyllabusEngine.realmJumpDaysLeft(a), 14);
+  });
+
+  test('BCT A & B curriculum modules and 5-skill telemetry compute cleanly with zero jargon or forbidden words', () async {
+    final a = await bootFresh(withProgress: true);
+    await a.ensureBct();
+    final modA = SyllabusEngine.bctModulesFor(a, 'a');
+    final modB = SyllabusEngine.bctModulesFor(a, 'b');
+    expect(modA.length, 8);
+    expect(modB.length, 8);
+
+    final skills = SyllabusEngine.computeFiveSkills(a);
+    for (final v in skills.asList) {
+      expect(v, inInclusiveRange(0, 100));
+    }
+
+    // Hygiene: zero academic institution names, zero AI branding, zero secret leaks across all 4 languages
+    final badRe = RegExp(r'\b(BLCU|CLEC|BNU|PKU|BFSU|AI)\b|真仙|玄仙|大罗|仙门|HSK\s*7|xiānmén|zhēnxiān|xuánxiān|dàluó');
+    for (final lang in const ['id', 'en', 'th', 'vi']) {
+      final c = SyllabusCopy(lang);
+      final texts = <String>[
+        c.titleHsk,
+        c.titleBct,
+        c.mapBtn,
+        c.freePracticeHead,
+        c.stage0Header,
+        c.realmJumpDesc,
+        c.soulCardTitle,
+        for (var i = 0; i < 4; i++) c.phaseName(i),
+        for (var i = 0; i < 4; i++) c.bctPhaseName(i),
+        for (var i = 0; i < 4; i++) ...[c.stage0Lesson(i).$1, c.stage0Lesson(i).$2, c.stage0Lesson(i).$3],
+        for (var i = 0; i < 4; i++) ...[c.cultureGift(1, i).$1, c.cultureGift(1, i).$2],
+      ];
+      for (final s in texts) {
+        expect(badRe.hasMatch(s), isFalse, reason: 'Forbidden/jargon match in ($lang): $s');
+      }
+    }
+  });
+
+  testWidgets('Unified Home card opens 3D Syllabus Path with Huhu mascot and Medallion3D widgets', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    qiOn = false;
+    addTearDown(() => qiOn = true);
+    await tester.runAsync(() async {
+      await loadFonts();
+      await bootFresh(withProgress: true);
+    });
+    await tester.pumpWidget(const XueCiApp());
+    await tester.pump(const Duration(milliseconds: 250));
+
+    // Unified Home card shows Peta 3D button
+    final copy = SyllabusCopy(app.lang);
+    expect(find.text(copy.mapBtn), findsOneWidget);
+
+    // Tap Peta 3D to enter the 3D Syllabus Path
+    await tester.tap(find.text(copy.mapBtn));
+    await tester.pump(const Duration(milliseconds: 350));
+
+    expect(app.screen, 'syllabus');
+    expect(find.byType(Medallion3D), findsWidgets);
+    expect(find.byType(HuhuMascot), findsWidgets);
+    expect(find.byType(PailouGate), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+}

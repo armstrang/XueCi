@@ -15,6 +15,7 @@ import '../app/app.dart';
 import '../app/daily_talk.dart';
 import '../app/native.dart';
 import '../app/speaking_i18n.dart';
+import '../app/syllabus.dart';
 import '../app/talk/nlu.dart' show TalkNlu;
 import 'glass.dart';
 import 'icons.dart';
@@ -360,7 +361,10 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
       app.spkLog.spoke(app.lm.today(), sc * 10);
       app.saveSpk();
     });
-    if (s.over) app.playSfx('done');
+    if (s.over) {
+      app.playSfx('done');
+      SyllabusEngine.markMissionDoneByDailyId(app, s.scenario.id);
+    }
     _scrollDown();
   }
 
