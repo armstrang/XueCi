@@ -14,6 +14,7 @@ import '../engine/learn.dart';
 import 'app.dart';
 import 'bct_engine.dart';
 import 'bct_rank.dart';
+import 'laoshi_counsel.dart';
 import 'laoshi_i18n.dart';
 import 'stats_analytics.dart';
 
@@ -182,6 +183,8 @@ class LaoshiSnapshot {
   final List<LaoshiScroll> scrolls;
   final int discoveredCount;
   final String? weakestBctTopic;
+  final CounselPact? activePact;
+  final int activePactDay;
 
   const LaoshiSnapshot({
     required this.bct,
@@ -211,6 +214,8 @@ class LaoshiSnapshot {
     required this.scrolls,
     required this.discoveredCount,
     this.weakestBctTopic,
+    this.activePact,
+    this.activePactDay = 0,
   });
 }
 
@@ -536,14 +541,21 @@ class LaoshiEngine {
       }
     }
 
-    // Budget defaults conditioned on psychological state
-    final budgetOptions = (isTired || comebackGap >= 2 || dropPct != null) ? const [3, 5, 10] : const [5, 10, 20];
+    // Active 3-day counseling pact (if any)
+    final pact = LaoshiCounsel.activePact(a);
+    final pactDay = pact != null ? LaoshiCounsel.pactDayNumber(a, pact) : 0;
+    final pactRecovery = pact?.kind == CounselPactKind.recovery;
+
+    // Budget defaults conditioned on psychological state & counseling pact
+    final budgetOptions = (isTired || comebackGap >= 2 || dropPct != null || pactRecovery)
+        ? const [3, 5, 10]
+        : const [5, 10, 20];
     final effectiveBudget = budgetMin != null && budgetOptions.contains(budgetMin)
         ? budgetMin
         : budgetOptions.first;
 
     // Moody tone + Hide milestone pressure during de-escalation
-    final hideMilestone = isTired || comebackGap >= 2 || dropPct != null || newbie;
+    final hideMilestone = isTired || comebackGap >= 2 || dropPct != null || newbie || pactRecovery;
     LaoshiMood mood = LaoshiMood.warm;
     String verdict;
     if (newbie) {
@@ -552,6 +564,10 @@ class LaoshiEngine {
     } else if (isTired) {
       mood = LaoshiMood.gentle;
       verdict = copy.verdictTired();
+    } else if (pact != null && pactDay >= 2) {
+      final cc = CounselCopy(a.lang);
+      mood = pactRecovery ? LaoshiMood.calm : LaoshiMood.warm;
+      verdict = cc.followUpHero(pactDay, cc.pactName(pact.kind));
     } else if (dropPct != null) {
       mood = LaoshiMood.gentle;
       verdict = copy.verdictFrustrated(dropPct);
@@ -593,7 +609,7 @@ class LaoshiEngine {
       energy: energy,
       budget: effectiveBudget,
       newbie: newbie,
-      deescalate: isTired || comebackGap >= 2 || dropPct != null,
+      deescalate: isTired || comebackGap >= 2 || dropPct != null || pactRecovery,
       btReady: btReady,
       dueCount: targetDueN,
       cliffDay: cliffDay,
@@ -606,6 +622,7 @@ class LaoshiEngine {
       hasGrammar: gPts.isNotEmpty,
       spkTodayDone: a.spkLog.days(today, n: 1).first.$1 > 0,
       hasDailyTalk: a.dailyTalk != null,
+      activePact: pact,
     );
 
     final realmMean = L10TextFallback.realmMeaning(a, r);
@@ -653,6 +670,8 @@ class LaoshiEngine {
       leeches: leeches,
       scrolls: scrolls,
       discoveredCount: discoveredCount,
+      activePact: pact,
+      activePactDay: pactDay,
     );
   }
 
@@ -676,6 +695,7 @@ class LaoshiEngine {
     required bool hasGrammar,
     required bool spkTodayDone,
     required bool hasDailyTalk,
+    CounselPact? activePact,
   }) {
     if (newbie) {
       return [
@@ -789,7 +809,7 @@ class LaoshiEngine {
 
     if (leechWords.isNotEmpty) {
       candidates.add((
-        88.0 + (weakPillarKey == 'recall' ? 8 : 0),
+        88.0 + (weakPillarKey == 'recall' ? 8 : 0) + (activePact?.kind == CounselPactKind.hanziWrite ? 20 : 0),
         LaoshiStep(
           id: 'hsk_leech',
           title: copy.stepLeechTitle(leechWords.length),
@@ -800,11 +820,27 @@ class LaoshiEngine {
           targetWords: leechWords,
         ),
       ));
+    } else if (activePact?.kind == CounselPactKind.hanziWrite) {
+      candidates.add((
+        104.0,
+        LaoshiStep(
+          id: 'hsk_write_pact',
+          title: copy.scrollTitle('write'),
+          detail: copy.scrollWhy('write'),
+          minutes: 3,
+          done: false,
+          action: LaoshiAction.writeSheet,
+        ),
+      ));
     }
 
     final hasListenAdvice = advice.items.any((x) => x['k'] == 's' || x['q'] == 'l' || x['q'] == 's');
     candidates.add((
-      76.0 + (weakPillarKey == 'listen' ? 16 : 0) + (earOwnCount > 0 ? 10 : 0) + (hasListenAdvice ? 6 : 0),
+      76.0 +
+          (weakPillarKey == 'listen' ? 16 : 0) +
+          (earOwnCount > 0 ? 10 : 0) +
+          (hasListenAdvice ? 6 : 0) +
+          (activePact?.kind == CounselPactKind.toneEar ? 30 : 0),
       LaoshiStep(
         id: 'hsk_ear',
         title: copy.stepEarTitle,
@@ -817,7 +853,7 @@ class LaoshiEngine {
 
     if (hasGrammar) {
       candidates.add((
-        70.0 + (weakPillarKey == 'grammar' ? 18 : 0),
+        70.0 + (weakPillarKey == 'grammar' ? 18 : 0) + (activePact?.kind == CounselPactKind.grammar ? 36 : 0),
         LaoshiStep(
           id: 'hsk_gram',
           title: copy.stepGrammarTitle(lv),
@@ -830,7 +866,7 @@ class LaoshiEngine {
     }
 
     candidates.add((
-      66.0 + (weakPillarKey == 'active' ? 18 : 0),
+      66.0 + (weakPillarKey == 'active' ? 18 : 0) + (activePact?.kind == CounselPactKind.speakCulture ? 40 : 0),
       LaoshiStep(
         id: 'hsk_talk',
         title: hasDailyTalk ? copy.stepDailyTalkTitle : copy.stepShadowHskTitle,
@@ -841,6 +877,20 @@ class LaoshiEngine {
         isNew: true,
       ),
     ));
+
+    if (activePact?.kind == CounselPactKind.examSprint) {
+      candidates.add((
+        104.0,
+        LaoshiStep(
+          id: 'hsk_exam_pact',
+          title: copy.scrollTitle('sim'),
+          detail: copy.scrollWhy('sim'),
+          minutes: math.min(5, budget),
+          done: false,
+          action: LaoshiAction.exam,
+        ),
+      ));
+    }
 
     candidates.sort((x, y) => y.$1.compareTo(x.$1));
 
@@ -948,7 +998,12 @@ class LaoshiEngine {
       }
     }
 
-    final budgetOptions = isTired ? const [3, 5, 10] : const [5, 10, 20];
+    final pact = LaoshiCounsel.activePact(a);
+    final pactDay = pact != null ? LaoshiCounsel.pactDayNumber(a, pact) : 0;
+    final pactRecovery = pact?.kind == CounselPactKind.recovery;
+    final calmBct = isTired || pactRecovery;
+
+    final budgetOptions = calmBct ? const [3, 5, 10] : const [5, 10, 20];
     final effectiveBudget = budgetMin != null && budgetOptions.contains(budgetMin)
         ? budgetMin
         : budgetOptions.first;
@@ -958,7 +1013,7 @@ class LaoshiEngine {
     final nextRank = rankIdx + 1 < BctRank.names.length ? BctRank.names[rankIdx + 1] : rankName;
     final subTag = 'BCT ${a.bctBook.toUpperCase()} · $rankName · ${copy.bctSubTag}';
 
-    final hideMilestone = isTired || newbie;
+    final hideMilestone = calmBct || newbie;
     LaoshiMood mood = LaoshiMood.warm;
     String verdict;
     if (newbie) {
@@ -967,6 +1022,10 @@ class LaoshiEngine {
     } else if (isTired) {
       mood = LaoshiMood.gentle;
       verdict = copy.verdictTired();
+    } else if (pact != null && pactDay >= 2) {
+      final cc = CounselCopy(a.lang);
+      mood = pactRecovery ? LaoshiMood.calm : LaoshiMood.warm;
+      verdict = cc.followUpHero(pactDay, cc.pactName(pact.kind));
     } else if (info.waitExam) {
       mood = LaoshiMood.triumph;
       verdict = copy.verdictBctWaitExam(info.examBook.toUpperCase());
@@ -981,17 +1040,47 @@ class LaoshiEngine {
     }
 
     final topicPretty = weakestTopic != null ? bctTopicName(weakestTopic!, a.lang) : copy.bctAxisLogistics;
-    final steps = <LaoshiStep>[
+    final rawSteps = <LaoshiStep>[
+      if (!calmBct && pact?.kind == CounselPactKind.speakCulture)
+        LaoshiStep(
+          id: 'bct_pact_talk',
+          title: copy.stepBctTalkTitle,
+          detail: copy.stepBctTalkSub,
+          minutes: 4,
+          done: spk7 > 0,
+          action: LaoshiAction.bctTalk,
+          isNew: true,
+        ),
+      if (!calmBct && pact?.kind == CounselPactKind.toneEar)
+        LaoshiStep(
+          id: 'bct_pact_shadow',
+          title: copy.stepShadowBctTitle,
+          detail: copy.stepShadowBctSub,
+          minutes: 4,
+          done: spk7 > 0,
+          action: LaoshiAction.shadowBct,
+          isNew: true,
+        ),
+      if (!calmBct && pact?.kind == CounselPactKind.examSprint)
+        LaoshiStep(
+          id: 'bct_pact_mock',
+          title: copy.stepBctMockTitle(a.bctBook.toUpperCase()),
+          detail: copy.stepBctMockSub,
+          minutes: 5,
+          done: false,
+          action: LaoshiAction.bctMock,
+          payload: a.bctBook,
+        ),
       if (info.due > 0 || newbie)
         LaoshiStep(
           id: 'bct_rev',
           title: copy.stepBctReviewTitle(math.max(6, math.min(15, info.due > 0 ? info.due : 8)), a.bctBook.toUpperCase()),
           detail: copy.stepBctReviewSub,
-          minutes: isTired ? 2 : 4,
+          minutes: calmBct ? 2 : 4,
           done: false,
           action: newbie ? LaoshiAction.bctNew : LaoshiAction.bctReview,
         ),
-      if (info.waitExam && !isTired)
+      if (info.waitExam && !calmBct && pact?.kind != CounselPactKind.examSprint)
         LaoshiStep(
           id: 'bct_mock',
           title: copy.stepBctMockTitle(info.examBook.toUpperCase()),
@@ -1001,7 +1090,7 @@ class LaoshiEngine {
           action: LaoshiAction.bctMock,
           payload: info.examBook,
         ),
-      if (!isTired && weakestTopic != null)
+      if (!calmBct && weakestTopic != null)
         LaoshiStep(
           id: 'bct_topic',
           title: copy.stepBctTopicTitle(topicPretty),
@@ -1011,7 +1100,7 @@ class LaoshiEngine {
           action: LaoshiAction.bctTopic,
           payload: weakestTopic,
         ),
-      if (!isTired && effectiveBudget >= 5)
+      if (!calmBct && effectiveBudget >= 5 && pact?.kind != CounselPactKind.speakCulture)
         LaoshiStep(
           id: 'bct_talk',
           title: effectiveBudget >= 20 ? copy.stepShadowBctTitle : copy.stepBctTalkTitle,
@@ -1021,7 +1110,8 @@ class LaoshiEngine {
           action: effectiveBudget >= 20 ? LaoshiAction.shadowBct : LaoshiAction.bctTalk,
           isNew: true,
         ),
-    ].take(isTired ? 2 : 3).toList();
+    ];
+    final steps = rawSteps.take(calmBct ? 2 : 3).toList();
     if (steps.isEmpty) {
       steps.add(
         LaoshiStep(
@@ -1071,6 +1161,8 @@ class LaoshiEngine {
       scrolls: scrolls,
       discoveredCount: discoveredCount,
       weakestBctTopic: weakestTopic,
+      activePact: pact,
+      activePactDay: pactDay,
     );
   }
 

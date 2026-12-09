@@ -10,6 +10,7 @@ import 'package:xueci/app/app.dart';
 import 'package:xueci/app/bct_prog.dart';
 import 'package:xueci/app/grammar.dart';
 import 'package:xueci/app/laoshi.dart';
+import 'package:xueci/app/laoshi_counsel.dart';
 import 'package:xueci/app/laoshi_i18n.dart';
 import 'package:xueci/data/store.dart';
 import 'package:xueci/data/words.dart';
@@ -197,6 +198,111 @@ void main() {
       await t.tap(find.text(copy.openSoulStats));
       await t.pump(const Duration(milliseconds: 400));
       expect(app.screen, 'soul');
+
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 8));
+    });
+
+    testWidgets('LaoshiCounsel 3-tap flow, 4-lang hygiene, 3-day pact persistence & Racikan steering', (t) async {
+      await t.runAsync(() => bootApp({...sample(), 'xc_onb': '1'}, lang: 'id'));
+      t.view.physicalSize = const Size(412, 892) * 2;
+      t.view.devicePixelRatio = 2;
+      app.deviceCores = 8;
+
+      const banned = [
+        '真仙', '玄仙', '大罗', '仙门', 'HSK 7', 'HSK 8', 'HSK 9', '7–9', '7-9',
+        'xiānmén', 'zhēnxiān', 'xuánxiān', 'dàluó', 'Sweller', 'Perfetti', 'Krashen', 'Bjork', 'Dweck',
+      ];
+      for (final lang in const ['id', 'en', 'th', 'vi']) {
+        app.lang = lang;
+        final snap = LaoshiEngine.compute(app);
+        final cc = CounselCopy(lang);
+        final topics = LaoshiCounsel.topics(app, snap, bct: false);
+        expect(topics.length, 10);
+        for (final topic in topics) {
+          final cl = LaoshiCounsel.clarify(app, snap, topic.id);
+          expect(cl.options.length, 3);
+          for (final opt in cl.options) {
+            final rx = LaoshiCounsel.prescribe(app, snap, topic.id, opt.id);
+            for (final txt in [
+              cc.heroBtnTitle,
+              topic.title,
+              topic.subtitle,
+              cl.dataMirror,
+              cl.question,
+              opt.label,
+              rx.empathy,
+              rx.diagnosis,
+              rx.langCultureTip,
+              rx.pactTitle,
+              rx.pactEffect,
+              rx.actionLabel,
+            ]) {
+              expect(txt.trim(), isNotEmpty);
+              expect(txt.contains('*'), isFalse, reason: 'lang=$lang markdown leaked: $txt');
+              expect(RegExp(r'\bAI\b').hasMatch(txt), isFalse, reason: 'lang=$lang AI leaked: $txt');
+              for (final b in banned) {
+                expect(txt.contains(b), isFalse, reason: 'lang=$lang leaked $b');
+              }
+            }
+          }
+        }
+      }
+      app.lang = 'id';
+
+      // Pact persistence & Racikan recovery de-escalation
+      LaoshiCounsel.setPact(app, CounselPactKind.recovery, 'overwhelmed');
+      expect(utf8.encode(jsonEncode(app.note['lh'])).length, lessThan(1024));
+      final recSnap = LaoshiEngine.compute(app, energyOverride: LaoshiEnergy.normal);
+      expect(recSnap.activePact?.kind, CounselPactKind.recovery);
+      expect(recSnap.activePactDay, 1);
+      expect(recSnap.budgetOptions, const [3, 5, 10]);
+      expect(recSnap.hideMilestone, isTrue);
+
+      LaoshiCounsel.clearPact(app);
+      expect(LaoshiCounsel.activePact(app), isNull);
+
+      // Exercise 3-tap UI flow inside LaoshiCounselSheet
+      app.note['nav14'] = 1;
+      app.note['back'] = app.lm.today();
+      app.go('laoshi');
+      await t.pumpWidget(const XueCiApp());
+      await t.pump(const Duration(milliseconds: 500));
+      app.toastV.value = null;
+      await t.pump(const Duration(milliseconds: 300));
+
+      final cc = CounselCopy('id');
+      await t.tap(find.text(cc.heroBtnTitle));
+      for (var i = 0; i < 12; i++) {
+        await t.pump(const Duration(milliseconds: 40));
+      }
+      expect(find.text(cc.sheetTitle), findsOneWidget);
+
+      await t.tap(find.text(cc.trackLesson));
+      for (var i = 0; i < 8; i++) {
+        await t.pump(const Duration(milliseconds: 40));
+      }
+      await t.tap(find.text('Bingung nada & bunyi Mandarin'));
+      for (var i = 0; i < 8; i++) {
+        await t.pump(const Duration(milliseconds: 40));
+      }
+      expect(find.text(cc.dataHeading), findsOneWidget);
+
+      await t.tap(find.text('Nada 2 (naik) dan Nada 3 (rendah/cekung) sering tertukar'));
+      for (var i = 0; i < 8; i++) {
+        await t.pump(const Duration(milliseconds: 40));
+      }
+      expect(find.text(cc.langCultureHeading), findsOneWidget);
+
+      await t.ensureVisible(find.text(cc.savePactOnly));
+      await t.pump(const Duration(milliseconds: 100));
+      await t.tap(find.text(cc.savePactOnly));
+      for (var i = 0; i < 12; i++) {
+        await t.pump(const Duration(milliseconds: 40));
+      }
+
+      expect(LaoshiCounsel.activePact(app)?.kind, CounselPactKind.toneEar);
+      expect(find.text(cc.heroPactLine(1, cc.pactName(CounselPactKind.toneEar))), findsOneWidget);
 
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(seconds: 8));

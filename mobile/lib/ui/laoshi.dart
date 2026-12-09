@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 
 import '../app/app.dart';
 import '../app/laoshi.dart';
+import '../app/laoshi_counsel.dart';
 import '../app/laoshi_i18n.dart';
 import '../data/words.dart' show Word;
 import 'backup_sheet.dart';
@@ -18,6 +19,7 @@ import 'flight.dart';
 import 'glass.dart';
 import 'icons.dart';
 import 'kit.dart';
+import 'laoshi_counsel_sheet.dart';
 import 'motion.dart';
 import 'orb.dart';
 import 'qi.dart';
@@ -435,6 +437,16 @@ class _LaoshiScreenState extends State<LaoshiScreen> {
             LaoshiEngine.setEnergy(app, e);
             setState(() {});
           },
+          onOpenCounsel: () {
+            openLaoshiCounseling(
+              context,
+              snap: snap,
+              onRun: _runAction,
+              onChanged: () {
+                if (mounted) setState(() {});
+              },
+            );
+          },
         );
 
         final seals = _FourSeals(
@@ -612,12 +624,14 @@ class _HeroBanner extends StatelessWidget {
   final LaoshiCopy copy;
   final double orbSize;
   final ValueChanged<LaoshiEnergy> onEnergyTap;
+  final VoidCallback onOpenCounsel;
 
   const _HeroBanner({
     required this.snap,
     required this.copy,
     required this.orbSize,
     required this.onEnergyTap,
+    required this.onOpenCounsel,
   });
 
   @override
@@ -792,6 +806,76 @@ class _HeroBanner extends StatelessWidget {
                 ],
               ),
             ],
+            const SizedBox(height: 8),
+            Builder(
+              builder: (context) {
+                final cc = CounselCopy(app.lang);
+                final pact = snap.activePact;
+                final hasPact = pact != null;
+                final title = hasPact
+                    ? cc.heroPactLine(snap.activePactDay, cc.pactName(pact.kind))
+                    : cc.heroBtnTitle;
+                return Press(
+                  onTap: onOpenCounsel,
+                  scale: 0.975,
+                  label: title,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 44),
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(10, 7, 10, 7),
+                      decoration: BoxDecoration(
+                        color: hasPact ? sp.mint : p.cardC,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: hasPact ? sp.mintInk.withValues(alpha: 0.35) : p.line,
+                          width: 1,
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 28,
+                            height: 28,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: hasPact ? p.cardC : sp.pc,
+                              borderRadius: BorderRadius.circular(9),
+                            ),
+                            child: Text(
+                              cc.sealZh,
+                              textScaler: TextScaler.noScaling,
+                              style: F.s(
+                                13.5,
+                                family: F.hz,
+                                w: FontWeight.w700,
+                                c: hasPact ? sp.mintInk : sp.onPc,
+                                h: 1,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 9),
+                          Expanded(
+                            child: Text(
+                              title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: F.s(
+                                12.5,
+                                w: FontWeight.w700,
+                                c: hasPact ? sp.mintInk : p.fg,
+                                h: 1.2,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Icon2(I.chevRight, size: 15, color: hasPact ? sp.mintInk : p.soft),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
           ],
         ),
       ),
