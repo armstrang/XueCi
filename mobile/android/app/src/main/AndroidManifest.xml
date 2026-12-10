@@ -70,7 +70,7 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_word_info" />
         </receiver>
-        <!-- Duolingo-style Study Streak home-screen widget (2x2 & 4x2 responsive, 7-day strip, midnight rollover) -->
+        <!-- Study streak home-screen widget (2x2 & 4x2 responsive, 7-day strip, midnight rollover) -->
         <receiver
             android:name=".XueciStreakWidget"
             android:exported="false"

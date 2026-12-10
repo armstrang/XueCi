@@ -1542,7 +1542,7 @@ class App extends ChangeNotifier {
       'lit': k.today,
       'c': cardColour(r),
       'go': t.todoGo, // v14: the widget's Start (opens today's practice)
-      // Duolingo-style Streak Widget payload
+      // Study streak widget payload
       'streak': adv.currentStreak,
       'best': adv.bestStreak,
       'litDay': adv.todayEpochDay,

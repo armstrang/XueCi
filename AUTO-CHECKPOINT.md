@@ -260,7 +260,7 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
 - Langkah berikutnya:
   1. Menunggu konfirmasi `"Simpan"` dari Josh untuk menggabungkan PR `antigravity/asr-speaking-suite` → `main` (yang akan otomatis memicu `flutter.yml` di `main` untuk menerbitkan `v1.0-alpha-53`). *(Selesai — PR #7 digabung di `e5b960d`, `v1.0-alpha-53` terbit dan diuji Josh di HP.)*
 
-## AUTO-CHECKPOINT · 2 Desember 2026 · Speaking v2 (120 Percakapan HSK + AI Lokal + Tanpa Pinyin HSK 4–6 + Pisah BCT Shadowing), Statistik Lanjutan di Lautan Jiwa, & Widget Streak ala Duolingo (Antigravity)
+## AUTO-CHECKPOINT · 2 Desember 2026 · Speaking v2 (120 Percakapan HSK + AI Lokal + Tanpa Pinyin HSK 4–6 + Pisah BCT Shadowing), Statistik Lanjutan di Lautan Jiwa, & Widget Streak (Antigravity)
 - Sedang dikerjakan oleh: *(kosong — selesai & CI hijau, menunggu persetujuan `"Simpan"` dari Josh sebelum merge PR ke `main`)*
 - Tujuan: menindaklanjuti 5 masukan uji perangkat Josh pada `v1.0-alpha-53`:
   1. **Tingkat kesulitan bertahap HSK 1–6 & BCT A/B (`daily_talk.dart`, `ui/daily_talk.dart`, `ui/shadowing.dart`)**:
@@ -276,11 +276,11 @@ Baca file ini dan CLAUDE.md terlebih dahulu. Periksa branch, HEAD, perubahan bel
   4. **Statistik Lanjutan langsung di dalam Lautan Jiwa (`soul.dart`, `stats.dart`, `stats_analytics.dart`, `stats_adv.dart`)**:
      - Segmen tab atas di **Lautan Jiwa**: **`Lautan Jiwa | Statistik`** (4 bahasa, kontras WCAG lulus tema terang/gelap/hitam).
      - Menambahkan 4 kartu **Analitik Lanjutan** berbasis data lokal (nol ubah `xc_schema`): Peta Aktivitas 12 Minggu (84 hari + Streak aktif, Rekor terbaik, Hari aktif, Jam fokus utama), Tren 14 Hari (volume + akurasi + kecepatan median), Stabilitas Memori FSRS (5 kategori) + Proyeksi Beban Ulang 7 Hari, serta Peta Penguasaan Lintas Mode (HSK 1–6, Tata Bahasa 451 poin, BCT 4.579 kata, HSKK).
-  5. **Widget Streak Android ala Duolingo (`XueciStreakWidget.kt`, `widget_streak_{compact,wide}.xml`, `widget_streak_info.xml`, `AndroidManifest.xml`, `MainActivity.kt`, `app.dart`)**:
+  5. **Widget Streak Android (`XueciStreakWidget.kt`, `widget_streak_{compact,wide}.xml`, `widget_streak_info.xml`, `AndroidManifest.xml`, `MainActivity.kt`, `app.dart`)**:
      - Responsif **`2×2`** (kompak) hingga **`4×2`** (lebar dengan strip lingkaran 7 hari terakhir `S S R K J S M` + rekor terbaik + target hari ini).
      - Tema ekspresif otomatis berubah antara **Menyala / Lit** (gradien hangat api oranye-emas) dan **Pengingat / At Risk** (latar indigo tenang dengan bingkai amber), lengkap dengan deteksi pergantian hari tengah malam lokal (`litDay`) secara otomatis walau aplikasi belum dibuka.
 - Cabang & commit: cabang `antigravity/speaking-v2-stats-streak` (berbasis `origin/main` `e5b960d`):
-  - `01d72e9` — `[Antigravity] Speaking v2 (120 HSK Daily Talk + Local AI + no-pinyin HSK 4-6 + BCT Shadowing split), Soul Sea Advanced Stats, & Duolingo-style Streak Widget`
+  - `01d72e9` — [Antigravity] Speaking v2 (120 HSK Daily Talk + Local AI + no-pinyin HSK 4-6 + BCT Shadowing split), Soul Sea Advanced Stats & the study streak widget
   - `9de3f45` — `[Antigravity] Fix WCAG contrast on Soul/Stats, remove fixed-height bigtext overflow in AdvStats, and update BCT A finder`
   - `e8c1c50` — `[Antigravity] Balance Speak BCT picker top padding on small phones`
   - `737467c` — `[Antigravity] Center Speak BCT cards cleanly on small phones (top padding 84)`
@@ -504,3 +504,9 @@ Branch `antigravity/syllabus-roadmap-3d`, PR #14 (draft, **belum di-merge**; mer
 - Tes: `backup_test` "Drive sync merges a grammar-only learner, never uploads over a backup it cannot read, and notes every practice". Kegagalan `applyRestore` (gerbang tak bisa dibuka) hanya dicek lewat kode, tidak ada tesnya.
 - Push `[skip ci]`, tanpa alpha (alpha terakhir tetap alpha-74). Belum diuji di HP.
 
+
+## AUTO-CHECKPOINT · 10 Desember 2026 · Nama aplikasi lain keluar dari repo (Claude)
+- Josh memutuskan nama Huhulingo tetap (tidak diganti). Jaga-jaga murah: nama aplikasi bahasa lain dihapus dari komentar kode dan catatan, karena repo ini publik ("…-style" bisa dibaca sebagai niat meniru).
+- Diubah (hanya komentar/catatan, perilaku aplikasi sama): `XueciStreakWidget.kt`, `AndroidManifest.xml`, `app.dart`, `stats_analytics.dart`, `speaking_i18n.dart`, `reward_data.dart`, `art/badges.html`, dan tiga baris lama di file ini.
+- Aturan tetap baru di `CLAUDE.md` › Rules, "Our own look, never another app's": jangan sebut aplikasi bahasa lain di kode, catatan, pesan commit, listing, kata kunci atau iklan; jangan tambah ciri khasnya (burung hantu, XP, hati/nyawa, liga, hijau terang sebagai warna merek). Tema giok tetap boleh.
+- Pesan commit lama masih menyebutnya di riwayat Git; riwayat tidak ditulis ulang. Push `[skip ci]`, tanpa alpha.

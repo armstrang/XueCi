@@ -149,7 +149,7 @@ class SpeakingCopy {
     return '${dt.day} ${advMonths[dt.month - 1]}';
   }
 
-  // ---- Duolingo-style Android Streak Widget Copy ----
+  // ---- Android Streak Widget Copy ----
   String get wStreakUnit => _t('HARI BERTURUT', 'DAY STREAK', 'วันต่อเนื่อง', 'NGÀY LIÊN TIẾP');
   String get wStreakLit => _t('Api menyala hari ini!', 'Streak kept alive!', 'ไฟติดแล้ววันนี้!', 'Đã giữ lửa hôm nay!');
   String get wStreakRisk => _t('Nyalakan apimu hari ini!', 'Keep your streak alive!', 'อย่าปล่อยให้ไฟดับวันนี้!', 'Đừng để tắt chuỗi hôm nay!');

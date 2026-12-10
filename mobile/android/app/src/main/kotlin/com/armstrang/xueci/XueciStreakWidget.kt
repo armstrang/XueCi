@@ -14,7 +14,7 @@ import org.json.JSONObject
 import java.util.TimeZone
 
 /**
- * Duolingo-style Streak home-screen widget:
+ * Study streak home-screen widget:
  * - Responsive 2x2 (compact) and 4x2 (wide with 7-day circle strip) layouts via [onAppWidgetOptionsChanged].
  * - Visual state switches dynamically between "Lit" (warm fiery amber-gold when practiced today) and
  *   "At Risk" (twilight indigo reminder with glowing amber rim when today's flame isn't lit yet).

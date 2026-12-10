@@ -54,6 +54,11 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   hanzi + `'|'` + file name; each file starts with a short readable header and a zero byte). `secret_test` enforces it.
 - **App text sounds human** (Josh, Oct 2026: "masih sangat AI"): short sentences, "kamu", concrete words; no stacked
   colons, no "model memori/klaim/ulangan berjarak" jargon; say what to do, not how the algorithm works. Indonesian first.
+- **Our own look, never another app's** (Josh, Dec 2026, so "Huhulingo" stays clear of Duolingo): never name Duolingo
+  or another language-learning app in code, comments, notes, commit messages, the listing, keywords or ads (no
+  "X-style", no "an X alternative"); never add Duolingo's signatures: an owl, XP, hearts/lives, leagues, or bright green
+  as the brand colour (the icon, store graphics, the main accent). The jade themes `giok`/`giokm` are fine: one theme
+  among seven, not the brand.
 - Package **`com.armstrang.xueci`** never changes. `versionCode`: release 2000 + run, test builds 1000 + run (the earlier
   version used 100 + run). Signing: `keystore/xueci.jks` (alias `merdeka`, same certificate as the earlier version so
   updates install over it; public, so test builds only). The Play bundle uses the upload key from the secrets

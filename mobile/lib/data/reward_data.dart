@@ -1,5 +1,5 @@
-/// The rewards (Josh, Dec 2026: "rewards for motivation", simple static badges like Duolingo's achievements, one
-/// mascot in a different costume per badge like LingoDeer; every reward its own picture, never a variant of another):
+/// The rewards (Josh, Dec 2026: "rewards for motivation", simple static badges, one
+/// mascot in a different costume per badge; every reward its own picture, never a variant of another):
 /// medals 勋章 with Huhu in a costume, titles 称号 (words to wear), the five streak treasures 灵宝 and the unit seals 印;
 /// apart from them, the donors' 护法 badge and titles (rwPatron).
 /// Each carries a classical line (the audited list "Kutipan 36 pusaka", Dec 2026) in Chinese with its meaning.

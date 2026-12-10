@@ -1,4 +1,4 @@
-/// Pure, unit-testable Advanced Learning Analytics & Duolingo-style Streak computation.
+/// Pure, unit-testable Advanced Learning Analytics & study streak computation.
 /// Reads existing local logs & FSRS memory states (`LM`, `GProg`, `BProg`, `SpkLog`) without mutating schema keys.
 library;
 
@@ -206,7 +206,7 @@ class AdvStats {
       }
     });
 
-    // 7-day rolling strip (oldest -> today) for both UI & Duolingo-style Android Streak Widget
+    // 7-day rolling strip (oldest -> today) for both UI & the Android streak widget
     final weekStrip = <WeekDayStatus>[
       for (var i = 6; i >= 0; i--)
         () {
