@@ -206,6 +206,12 @@ class SpeakingCopy {
       'การซิงค์ Google Drive ยังไม่เปิดใช้สำหรับบิลด์นี้ กรุณาใช้การสำรองไฟล์ .huhulingo',
       'Đồng bộ Google Drive chưa được kích hoạt cho bản dựng này. Hãy dùng sao lưu tệp .huhulingo.',
     ),
+    'cloud_unreadable' => _t(
+      'Cadangan di Google Drive tidak bisa dibaca versi ini. Perbarui Huhulingo lalu sinkronkan lagi. Cadangan di Drive tidak diubah, dan progres di HP ini tetap aman.',
+      'This version cannot read the backup in Google Drive. Update Huhulingo, then sync again. The backup in Drive was not changed, and the progress on this phone is safe.',
+      'เวอร์ชันนี้อ่านข้อมูลสำรองใน Google Drive ไม่ได้ อัปเดต Huhulingo แล้วซิงค์อีกครั้ง ข้อมูลสำรองใน Drive ไม่ถูกแก้ไข และความคืบหน้าในเครื่องนี้ยังปลอดภัย',
+      'Phiên bản này không đọc được bản sao lưu trên Google Drive. Hãy cập nhật Huhulingo rồi đồng bộ lại. Bản sao lưu trên Drive không bị thay đổi, tiến độ trên điện thoại này vẫn an toàn.',
+    ),
     'offline' => _t(
       'Sedang offline — sinkronisasi akan otomatis dilanjutkan saat terhubung ke internet.',
       'You are offline — sync will resume automatically once back online.',

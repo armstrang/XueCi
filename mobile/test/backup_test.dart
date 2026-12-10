@@ -344,6 +344,86 @@ void main() {
     expect(localApp.driveSync.state.errorCode, 'offline');
   });
 
+  test('Drive sync merges a grammar-only learner, never uploads over a backup it cannot read, and notes every practice', () async {
+    await clearUndoSnapshot();
+    // the backup in Drive: another phone's words
+    final cloudApp = await boot({});
+    app = cloudApp;
+    cloudApp.lm.stats = {'1:爸爸': [3, 0, 8]};
+    cloudApp.lm.saveStats();
+    cloudApp.lm.replace({'1:爸爸': Mem(w: [4.5, 12.0, 200.0], i: 180)});
+    final cloudBytes = makeBackupBytes(cloudApp, includeLogs: true);
+
+    // this phone: grammar and Stage 0 only, no word yet (Home still calls it new), but something to keep
+    final local = await boot({});
+    app = local;
+    const gid = '1-001';
+    local.gprog.answer(gid, true);
+    local.note['sy'] = {
+      's0': ['0', '1'],
+    };
+    local.saveNote();
+    expect(local.isNewbie(), isTrue);
+    expect(local.hasAnyProgress(), isTrue);
+
+    Object? cloud = cloudBytes;
+    var uploads = 0;
+    void Function()? duringUpload;
+    Native.callTest = (method, arg) async {
+      switch (method) {
+        case 'driveStatus':
+          return {'available': true, 'connected': false, 'email': '', 'lastSyncMs': 0};
+        case 'driveSignIn':
+          return {'ok': true, 'email': 'tester@gmail.com'};
+        case 'driveDownload':
+          return {'bytes': cloud};
+        case 'driveUpload':
+          uploads++;
+          duringUpload?.call();
+          return {'ok': true, 'syncedAt': local.nowMs()};
+        case 'driveSignOut':
+          return null;
+      }
+      return null;
+    };
+    addTearDown(() => Native.callTest = null);
+
+    // the first sync merges: Drive's words come in, the grammar and Stage 0 stay, and the restore can be undone
+    expect(await local.driveSync.connect(local), isTrue);
+    expect(local.lm.mem.keys, contains('1:爸爸'));
+    expect(local.gprog.j.containsKey(gid), isTrue);
+    expect((local.note['sy'] as Map)['s0'], ['0', '1']);
+    expect(await hasUndoSnapshot(), isTrue);
+    expect(local.driveSync.state.pendingUpload, isFalse);
+    expect(uploads, 1);
+
+    // practising the same grammar point again marks the phone as waiting for Drive
+    local.gprog.answer(gid, true);
+    local.noteDriveDirty();
+    expect(local.driveSync.state.pendingUpload, isTrue);
+
+    // progress made while an upload travels is not in it: the phone keeps waiting, and the next sync clears it
+    duringUpload = () {
+      local.gprog.answer(gid, false);
+      local.noteDriveDirty();
+    };
+    expect(await local.driveSync.syncNow(local), isTrue);
+    expect(local.driveSync.state.pendingUpload, isTrue);
+    duringUpload = null;
+    expect(await local.driveSync.syncNow(local), isTrue);
+    expect(local.driveSync.state.pendingUpload, isFalse);
+
+    // a Drive backup this version cannot read is never replaced by this phone's
+    final before = uploads;
+    cloud = Uint8List.fromList([...utf8.encode('HUHU2\n'), 1, 2, 3, 4, 5]);
+    expect(await local.driveSync.syncNow(local, manual: true), isFalse);
+    expect(uploads, before);
+    expect(local.driveSync.state.errorCode, 'cloud_unreadable');
+    expect(local.driveSync.state.pendingUpload, isTrue);
+    expect(local.gprog.j.containsKey(gid), isTrue);
+    await local.driveSync.disconnect();
+  });
+
   testWidgets('BackupSheet shows clean Google Drive + .huhulingo File UI without XUECI1 text field', (t) async {
     t.view.physicalSize = const Size(412, 892);
     t.view.devicePixelRatio = 1.0;

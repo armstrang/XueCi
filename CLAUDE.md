@@ -444,7 +444,10 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   without `sy`, made before Dec 2026, leaves this phone's marks alone); one undo from `pre-restore.huhulingo`. **Google Drive
   sync** (opt-in, `drive_sync.dart` `DriveSyncController` + `DriveSync.kt`, `play-services-auth`, scope `drive.appdata`,
   no server): `huhulingo-sync.huhulingo` + one previous copy, synced on open/resume (>15 min), after study/background
-  when dirty, and "Sync Now"; merges other phones. The privacy policy, terms, listing (v2.1 text) and CHANGELOG `## v2.1`
+  when dirty, and "Sync Now"; merges other phones. Drive sync always merges (never replace; an undo snapshot whenever
+  the phone has any progress, `App.hasAnyProgress`: words, grammar, BCT, HSKK, Syllabus Map, rewards, Sharp Ear); a
+  Drive backup this version cannot read or apply is never uploaded over (`cloud_unreadable`); dirty = `App.driveSig()`
+  (`store.progressVer` + the `sy` marks), and progress made while an upload travels stays pending (`_gen`). The privacy policy, terms, listing (v2.1 text) and CHANGELOG `## v2.1`
   describe it. UI `ui/backup_sheet.dart` (texts in `app/speaking_i18n.dart`). **Within reach** (Josh, Dec 2026): a cloud in
   Home's capsule between 护 and Settings (`BkCloud`, `bkCloudLabel` in backup_sheet.dart; plain, + check = synced to
   Drive, + arrow = syncing; tap = `app.openBackupSheet`) and *Backup & Sync* as the first group of Settings

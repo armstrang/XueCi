@@ -1293,6 +1293,21 @@ class App extends ChangeNotifier {
     return lm.realm() == 0 && lm.stats.isEmpty && !(pt is List && pt.isNotEmpty);
   }
 
+  /// any progress at all on this phone, not only words: grammar, BCT, HSKK, the Syllabus Map, rewards, Sharp Ear,
+  /// answers. A learner who only did grammar or Stage 0 is not a [isNewbie] for Home, but has something to keep.
+  bool hasAnyProgress() {
+    bool some(Object? v) => v is Map ? v.values.any(some) : (v is List ? v.isNotEmpty : v != null);
+    return !isNewbie() ||
+        lm.mem.isNotEmpty ||
+        lm.allLog().isNotEmpty ||
+        gprog.j.isNotEmpty ||
+        bprog.j.isNotEmpty ||
+        some(spkLog.j) ||
+        some(ear.j) ||
+        some(rw.exportJ()) ||
+        some(note['sy']);
+  }
+
   /// the goal in a few words (plan card chip, Settings)
   /// v14 Home tiles: words waiting today, the quiz accuracy of the last 7 days (-1: too few answers), grammar points
   /// held at the level, the level's words
@@ -1401,15 +1416,23 @@ class App extends ChangeNotifier {
   final DriveSyncController driveSync = DriveSyncController();
   int _lastDirtySig = -1;
 
-  /// Marks Google Drive sync dirty when local progress counts change (no-op when disconnected).
+  /// What Google Drive sync compares: every write of a progress key (`store.progressVer`, so practising a grammar
+  /// point or BCT word again counts too; keys that only hold looks or settings do not) and the Syllabus Map's marks,
+  /// which live in `xc_note` beside settings.
+  int driveSig() => Object.hash(store.progressVer, jsJson(note['sy'] ?? const <String, dynamic>{}));
+
+  /// Marks Google Drive sync dirty when local progress changed (no-op when disconnected).
   void noteDriveDirty() {
     if (!driveSync.state.connected) return;
-    final sig = lm.stats.length * 31 + lm.logA.length + lm.logR.length + gprog.j.length + bprog.j.length;
+    final sig = driveSig();
     if (sig != _lastDirtySig) {
       _lastDirtySig = sig;
       driveSync.markDirty(this);
     }
   }
+
+  /// the progress [sig] that just reached Google Drive (what the sync itself merged in is not new progress)
+  void driveSynced(int sig) => _lastDirtySig = sig;
 
   int nowMs() => lm.now() * 60000 + fsrs.epochMs;
   int practisedN([Map<String, List<num>>? st]) =>
