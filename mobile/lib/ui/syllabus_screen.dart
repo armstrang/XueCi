@@ -7,6 +7,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../app/app.dart';
+import '../app/grammar.dart' show GPoint;
 import '../app/syllabus.dart';
 import '../app/syllabus_i18n.dart';
 import '../app/syllabus_content.dart';
@@ -16,6 +17,7 @@ import 'glass.dart';
 import 'huhu_art.dart';
 import 'icons.dart';
 import 'kit.dart';
+import 'sheet.dart' show openSheet;
 import 'syllabus_scroll.dart';
 import 'theme.dart';
 import 'write_sheet.dart' show openWriteSheet;
@@ -43,12 +45,19 @@ Future<void> launchSyllabusNextStep(BuildContext context) async {
       case NextPillarKind.realmExam:
         app.go('exam');
       case NextPillarKind.words:
-        app.go('home'); // BCT study screen hosts cards/quiz directly
+        if (mod != null) {
+          _bctWords(mod);
+        } else {
+          app.go('home'); // BCT study screen hosts cards/quiz directly
+        }
       case NextPillarKind.grammar:
-        app.gramBook = 'bct';
-        app.gramLevel = snap.level;
-        if (mod != null) SyllabusEngine.markGrammarDone(app, mod.id);
-        app.go('grammar');
+        if (mod != null) {
+          _bctGrammar(mod);
+        } else {
+          app.gramBook = 'bct';
+          app.gramLevel = snap.level;
+          app.go('grammar');
+        }
       case NextPillarKind.mission:
         if (mod != null) {
           await _bctMission(mod);
@@ -66,21 +75,20 @@ Future<void> launchSyllabusNextStep(BuildContext context) async {
     case NextPillarKind.realmExam:
       app.go('bt');
     case NextPillarKind.words:
-      app.startSession(false);
+      if (ch != null) {
+        _hskWords(ch);
+      } else {
+        app.startSession(false);
+      }
     case NextPillarKind.grammar:
       if (ch != null) {
-        app.gramBook = 'h3';
-        app.gramLevel = ch.level;
-        if (ch.grammar.isNotEmpty) app.gramPoint = ch.grammar.first.id;
-        SyllabusEngine.markGrammarDone(app, ch.id);
+        _hskGrammar(ch);
+      } else {
+        app.go('grammar');
       }
-      app.go('grammar');
     case NextPillarKind.mission:
       if (ch != null) {
-        dailyStart = ch.dailyId;
-        await app.ensureDailyTalk();
-        SyllabusEngine.markMissionDone(app, ch.id);
-        app.go('dailytalk');
+        await _hskMission(ch);
       } else {
         app.go('hskk');
       }
@@ -96,11 +104,10 @@ Future<void> launchSyllabusNextStep(BuildContext context) async {
 void openStage0LessonSheet(BuildContext context, int index) {
   final copy = SyllabusCopy(app.lang);
   final lesson = copy.stage0Lesson(index);
-  showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
-    builder: (ctx) => _Stage0LessonSheet(index: index, lesson: lesson),
+  openSheet<void>(
+    context,
+    name: 'syllabus',
+    (ctx) => _Stage0LessonSheet(index: index, lesson: lesson),
   );
 }
 
@@ -131,14 +138,9 @@ class _Stage0LessonSheetState extends State<_Stage0LessonSheet> {
 
     return SafeArea(
       top: false,
-      child: Container(
-        margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-        padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
-        decoration: BoxDecoration(
-          color: p.cardC,
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: p.line),
-        ),
+      child: Padding(
+        // the spring sheet (sheet.dart) is the paper; a little room for its grab handle
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 18) + const EdgeInsets.only(top: 12),
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -753,7 +755,7 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
         lockedText: mp.state == ChapterState.locked ? copy.lockedDesc(sel > 0 ? list[sel - 1].mod.titleOf(app.lang) : '') : null,
         pillars: [
           ('词', copy.pillWords(mp.wordsHeld, mp.wordsTotal), mp.wordsDone, () => _bctWords(mod)),
-          ('语', copy.pillGrammar(0, mp.grammarDone), mp.grammarDone, () => _bctGrammar(mod)),
+          ('语', copy.pillGrammar(mod.grammar.length, mp.grammarDone), mp.grammarDone, () => _bctGrammar(mod)),
           ('话', copy.pillMission(mp.missionDone), mp.missionDone, () => _bctMission(mod)),
         ],
         go: switch (mp.state) {
@@ -826,11 +828,10 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
   }
 
   void _openHskChapterSheet(BuildContext context, ChapterProgress cp) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) => _HskChapterDetailSheet(
+    openSheet<void>(
+      context,
+      name: 'syllabus',
+      (ctx) => _HskChapterDetailSheet(
         cp: cp,
         onRefresh: () {
           if (mounted) setState(() {});
@@ -842,22 +843,16 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
   void _openBctModuleSheet(BuildContext context, BctModuleProgress mp) {
     final copy = SyllabusCopy(app.lang);
     final mod = mp.mod;
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) {
+    openSheet<void>(
+      context,
+      name: 'syllabus',
+      (ctx) {
         final p = Th.of(ctx).p;
         return SafeArea(
           top: false,
-          child: Container(
-            margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              color: p.cardC,
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: p.line),
-            ),
+          child: Padding(
+            // the spring sheet (sheet.dart) is the paper; a little room for its grab handle
+            padding: const EdgeInsets.all(18) + const EdgeInsets.only(top: 12),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -931,11 +926,10 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
       setState(() {});
       return;
     }
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) => _TestOutSheet(
+    openSheet<void>(
+      context,
+      name: 'syllabus',
+      (ctx) => _TestOutSheet(
         questions: qs,
         onPass: () {
           SyllabusEngine.passChapterTestOut(app, ch);
@@ -952,11 +946,10 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
       setState(() {});
       return;
     }
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) => _TestOutSheet(
+    openSheet<void>(
+      context,
+      name: 'syllabus',
+      (ctx) => _TestOutSheet(
         questions: qs,
         onPass: () {
           SyllabusEngine.passBctModuleTestOut(app, mod);
@@ -1047,21 +1040,16 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
     VoidCallback? onCta,
   }) {
     final copy = SyllabusCopy(app.lang);
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) {
+    openSheet<void>(
+      context,
+      name: 'syllabus',
+      (ctx) {
         final p = Th.of(ctx).p;
         return SafeArea(
           top: false,
-          child: Container(
-            margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              color: p.cardC,
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: p.line),
-            ),
+          child: Padding(
+            // the spring sheet (sheet.dart) is the paper; a little room for its grab handle
+            padding: const EdgeInsets.all(18) + const EdgeInsets.only(top: 12),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1127,14 +1115,9 @@ class _HskChapterDetailSheetState extends State<_HskChapterDetailSheet> {
 
     return SafeArea(
       top: false,
-      child: Container(
-        margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-        padding: const EdgeInsets.fromLTRB(18, 14, 18, 18),
-        decoration: BoxDecoration(
-          color: p.cardC,
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: p.line),
-        ),
+      child: Padding(
+        // the spring sheet (sheet.dart) is the paper; a little room for its grab handle
+        padding: const EdgeInsets.fromLTRB(18, 14, 18, 18) + const EdgeInsets.only(top: 12),
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -1357,14 +1340,9 @@ class _TestOutSheetState extends State<_TestOutSheet> {
 
     return SafeArea(
       top: false,
-      child: Container(
-        margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-        padding: const EdgeInsets.all(18),
-        decoration: BoxDecoration(
-          color: p.cardC,
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: p.line),
-        ),
+      child: Padding(
+        // the spring sheet (sheet.dart) is the paper; a little room for its grab handle
+        padding: const EdgeInsets.all(18) + const EdgeInsets.only(top: 12),
         child: _finished
             ? _buildResult(p, copy, total)
             : _buildQuestion(p, copy, total, widget.questions[_idx]),
@@ -1577,41 +1555,52 @@ void _hskWords(SyllabusChapter ch) {
   app.startTargetedCards((unlearned.isNotEmpty ? unlearned : core).take(12).toList());
 }
 
+/// the grammar book at the first point of the chapter not practised yet; the pillar fills itself as the points are
+/// practised (only a chapter with nothing to practise is marked on opening)
 void _hskGrammar(SyllabusChapter ch) {
   app.gramBook = 'h3';
   app.gramLevel = ch.level;
-  if (ch.grammar.isNotEmpty) app.gramPoint = ch.grammar.first.id;
-  SyllabusEngine.markGrammarDone(app, ch.id);
+  _openGrammarAt(ch.grammar, ch.id);
+}
+
+void _openGrammarAt(List<GPoint> pts, String id) {
+  final todo = pts.where((p) => p.practisable && !app.gprog.j.containsKey(p.id));
+  final first = todo.isNotEmpty ? todo.first : (pts.isNotEmpty ? pts.first : null);
+  if (first != null) app.gramPoint = first.id;
+  if (!pts.any((p) => p.practisable)) SyllabusEngine.markGrammarDone(app, id);
   app.go('grammar');
 }
 
+/// the chapter's dialogue; the mission pillar fills when it is played to the end (daily_talk.dart)
 Future<void> _hskMission(SyllabusChapter ch) async {
   dailyStart = ch.dailyId;
   await app.ensureDailyTalk();
-  SyllabusEngine.markMissionDone(app, ch.id);
   app.go('dailytalk');
 }
 
+/// cards on the module's core words not strong yet (the BCT study screen opens them)
 void _bctWords(BctModule mod) {
   app.bctBook = mod.book;
+  final todo = [for (final w in mod.core) if (app.bprog.level(w.h) < SyllabusEngine.strongLevel) w.h];
+  app.bctPendingWords = (todo.isNotEmpty ? todo : [for (final w in mod.core) w.h]).take(12).toList();
   app.go('home');
 }
 
 void _bctGrammar(BctModule mod) {
   app.gramBook = 'bct';
   app.gramLevel = mod.book == 'b' ? 2 : 1;
-  SyllabusEngine.markGrammarDone(app, mod.id);
-  app.go('grammar');
+  _openGrammarAt(mod.grammar, mod.id);
 }
 
-/// the module's own business dialogue (content/speak/bct_missions.py), played like a daily conversation
+/// the module's own business dialogue (content/speak/bct_missions.py), played like a daily conversation; it fills the
+/// mission pillar when played to the end
 Future<void> _bctMission(BctModule mod) async {
   final bank = await app.ensureDailyTalk();
-  SyllabusEngine.markMissionDone(app, mod.id);
   if (bank?.all.any((s) => s.id == mod.id) ?? false) {
     dailyStart = mod.id;
     app.go('dailytalk');
   } else {
+    SyllabusEngine.markMissionDone(app, mod.id);
     app.go('talk');
   }
 }

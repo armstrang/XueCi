@@ -528,6 +528,18 @@ class _BctStudyState extends State<BctStudyScreen> {
         });
       }
     }
+    // the syllabus asked for one module's core words
+    final pick = app.bctPendingWords;
+    if (pick != null) {
+      app.bctPendingWords = null;
+      final want = pick.toSet();
+      final words = _words.where((w) => want.contains(w.h)).toList();
+      if (words.isNotEmpty) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _openCards(BctEngine.pickDeck(words, app.bprog, _rnd, count: 12), 'cards');
+        });
+      }
+    }
     // the trade abacus asked for one kind of practice
     final act = app.bctPendingAct;
     if (act != null) {

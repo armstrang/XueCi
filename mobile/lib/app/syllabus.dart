@@ -114,6 +114,13 @@ class BctModule {
   final List<String> topics;
   final List<BctW> words;
 
+  /// the words the word pillar asks for: those its business dialogue says (syllabusBctCore), then the module's own
+  /// words in the book's order, at least 12
+  final List<BctW> core;
+
+  /// the BCT grammar book's points this module teaches (the book's order, spread over the 8 modules)
+  final List<GPoint> grammar;
+
   const BctModule({
     required this.id,
     required this.book,
@@ -123,6 +130,8 @@ class BctModule {
     required this.title,
     required this.topics,
     required this.words,
+    this.core = const [],
+    this.grammar = const [],
   });
 
   String titleOf(String lang) => title[lang] ?? title['id'] ?? id;
@@ -317,7 +326,18 @@ class SyllabusEngine {
     _saveSy(a, sy);
   }
 
+  /// every practisable point practised at least once (a list with nothing to practise never fills the pillar by
+  /// itself: the chapter's mark does)
+  static bool grammarPractised(App a, List<GPoint> pts) {
+    final practisable = [for (final p in pts) if (p.practisable) p];
+    return practisable.isNotEmpty && practisable.every((p) => a.gprog.j.containsKey(p.id));
+  }
+
   static void markMissionDoneByDailyId(App a, String dailyId) {
+    if (dailyId.startsWith('ba-') || dailyId.startsWith('bb-')) {
+      markMissionDone(a, dailyId); // a BCT module's id is its dialogue's id
+      return;
+    }
     for (var lv = 1; lv <= 6; lv++) {
       for (final ch in chaptersFor(a, lv)) {
         if (ch.dailyId == dailyId) {
@@ -592,9 +612,10 @@ class SyllabusEngine {
       final seenRatio = ch.words.isEmpty ? 1.0 : seen / ch.words.length;
       final passedTo = toSet.contains(ch.id);
       final wDone = passedTo || ratio >= 0.70;
-      // the grammar pillar: every grammar point of the chapter practised at least once (or marked)
-      final gPracticed = ch.grammar.every((gp) => a.gprog.j.containsKey(gp.id));
-      final gDone = passedTo || gSet.contains(ch.id) || gPracticed;
+      // the grammar pillar: every practisable grammar point of the chapter practised at least once. A mark (`g`)
+      // counts where the chapter has nothing to practise (read-only points), and for marks made before Dec 2026,
+      // when opening the grammar book still marked the pillar
+      final gDone = passedTo || gSet.contains(ch.id) || grammarPractised(a, ch.grammar);
       // Seamless migration: if learner already knew >= 80% of chapter words from before syllabus launch, don't trap them on mission!
       final migrated = seenRatio >= 0.80 && a.lm.mem.length >= 40;
       final mDone = passedTo || mSet.contains(ch.id) || migrated;
@@ -661,10 +682,10 @@ class SyllabusEngine {
       _bctCacheSig = sig;
       _bctCache.clear();
     }
-    return _bctCache.putIfAbsent(bk, () => _buildBctBook(bank, bk));
+    return _bctCache.putIfAbsent(bk, () => _buildBctBook(bank, bk, a.gram?.inBook('bct', bk == 'b' ? 2 : 1) ?? const []));
   }
 
-  static List<BctModule> _buildBctBook(BctBank? bank, String bk) {
+  static List<BctModule> _buildBctBook(BctBank? bank, String bk, List<GPoint> gPts) {
     final specs = bk == 'a' ? _bctASpecs : _bctBSpecs;
     final words = bank?.words.where((w) => w.b == bk).toList() ?? const <BctW>[];
     final topics = <String>{for (final w in words) if (w.s.isNotEmpty) w.s}.toList()..sort();
@@ -689,6 +710,33 @@ class SyllabusEngine {
       cur++;
     }
 
+    final byHan = {for (final w in words) w.h: w};
+    final modWords = [
+      for (var i = 0; i < count; i++)
+        [
+          for (final w in words)
+            if (tBuckets[i].contains(w.s) || (tBuckets[i].isEmpty && w.s.isEmpty)) w,
+        ],
+    ];
+    final cores = <List<BctW>>[];
+    for (var i = 0; i < count; i++) {
+      final id = 'b$bk-${(i + 1).toString().padLeft(2, '0')}';
+      final c = <BctW>[
+        for (final h in syllabusBctCore[id] ?? const <String>[])
+          if (byHan[h] != null) byHan[h]!,
+      ];
+      final have = {for (final w in c) w.h};
+      for (final w in modWords[i]) {
+        if (c.length >= 12) break;
+        if (have.add(w.h)) c.add(w);
+      }
+      cores.add(c);
+    }
+    final gBuckets = List.generate(count, (_) => <GPoint>[]);
+    for (var k = 0; k < gPts.length; k++) {
+      gBuckets[(k * count ~/ gPts.length).clamp(0, count - 1)].add(gPts[k]);
+    }
+
     return [
       for (var i = 0; i < count; i++)
         BctModule(
@@ -699,10 +747,9 @@ class SyllabusEngine {
           sealZh: specs[i].sealZh,
           title: specs[i].title,
           topics: List.unmodifiable(tBuckets[i]),
-          words: List.unmodifiable([
-            for (final w in words)
-              if (tBuckets[i].contains(w.s) || (tBuckets[i].isEmpty && w.s.isEmpty)) w,
-          ]),
+          words: List.unmodifiable(modWords[i]),
+          core: List.unmodifiable(cores[i]),
+          grammar: List.unmodifiable(gBuckets[i]),
         ),
     ];
   }
@@ -719,16 +766,23 @@ class SyllabusEngine {
     var foundTestOut = false;
 
     for (final mod in mods) {
-      var seen = 0;
+      // like an HSK chapter: 70 % of the module's core words strong (level ≥ 7), every practisable grammar point
+      // practised, the business dialogue played to the end. A module 80 % of whose words were met before Dec 2026
+      // (when meeting words filled every pillar) stays finished.
+      var seen = 0, strong = 0;
       for (final w in mod.words) {
         if (a.bprog.seen(w.h)) seen++;
       }
-      final total = mod.words.length;
-      final ratio = total > 0 ? seen / total : 1.0;
+      for (final w in mod.core) {
+        if (a.bprog.level(w.h) >= strongLevel) strong++;
+      }
+      final total = mod.core.length;
+      final ratio = total > 0 ? strong / total : 0.0;
+      final legacy = mod.words.isNotEmpty && seen / mod.words.length >= 0.80;
       final passedTo = toSet.contains(mod.id);
-      final wDone = passedTo || (total == 0 ? false : ratio >= 0.65);
-      final gDone = passedTo || gSet.contains(mod.id) || ratio >= 0.75;
-      final mDone = passedTo || mSet.contains(mod.id) || ratio >= 0.80;
+      final wDone = passedTo || legacy || (total > 0 && ratio >= 0.70);
+      final gDone = passedTo || legacy || gSet.contains(mod.id) || grammarPractised(a, mod.grammar);
+      final mDone = passedTo || legacy || mSet.contains(mod.id);
       final rawDone = passedTo || (wDone && gDone && mDone);
 
       ChapterState st;
@@ -747,7 +801,7 @@ class SyllabusEngine {
       out.add(BctModuleProgress(
         mod: mod,
         state: st,
-        wordsHeld: seen,
+        wordsHeld: strong,
         wordsTotal: total,
         wordsDone: wDone,
         grammarDone: gDone,

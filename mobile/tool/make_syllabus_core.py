@@ -10,7 +10,9 @@ How: every scenario text (turns, sample answers, keywords, the closing line, the
 with a greedy longest match over the whole word list (levels 1-9, so a long word is never read as its
 pieces); a level-N word is counted in each level-N scenario that says it. It goes to the chapter whose
 dialogue says it most (ties: the earlier chapter). Words said in half or more of the level's dialogues
-(是, 的, 我 …) are left to the engine's other passes: they belong to no one topic.
+(是, 的, 我 …) are left to the engine's other passes: they belong to no one topic. A one-hanzi word does not
+count where jieba reads it inside one of `PIECES`: 熊 in 熊猫 or 海 in 上海 is a piece of a word the list lacks, not
+the word itself, while 张 in 一张 or 尝 in 尝尝 still counts (needs jieba, MIT: pip install jieba).
 
 The dialogues are short (four turns), so a second source follows: a word not said in any dialogue of its
 level goes to the chapter whose topic words (`TOPICS`, English stems) its English meaning (`em`) uses most
@@ -26,7 +28,14 @@ import json
 import os
 import re
 import sys
+import logging
 from collections import Counter, defaultdict
+
+try:
+    import jieba
+except ImportError:
+    sys.exit('needs jieba (pip install jieba)')
+jieba.setLogLevel(logging.WARNING)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 VOCAB = os.path.join(ROOT, 'content', 'vocab.json')
@@ -145,12 +154,12 @@ TOPICS = {
 
 # Chapters whose dialogue and topic stems gave fewer than the word pillar's 12 words get a hand-picked handful of
 # the level's words that fit their topic (Claude, Dec 2026). Each must be a word of that level that no dialogue
-# placed; the tool stops when one is not.
+# placed; the tool stops when one is not of that level, and skips one a dialogue already placed.
 HAND = {
  'h2-03': '机场 飞 出国 外国',
  'h2-04': '饭馆 红茶 绿茶 奶茶 咖啡 肉 鱼 介绍 准备',
  'h2-06': '白色 红色 绿色 条 手表',
- 'h2-12': '万 完 快 告诉 让 事情 花 希望 名',
+ 'h2-12': '万 完 快 告诉 让 事情 花 希望 名 帮忙',
  'h2-09': '楼 门口 送 坏 快要 一会儿 下来 上来',
  'h2-10': '踢 打',
  'h2-15': '本子 书包 笔 词 意思 有意思 没意思 笑',
@@ -161,17 +170,28 @@ HAND = {
  'h3-06': '关机 相机 网站 简单 旧 奇怪 突然 发现',
  'h3-07': '出生 可爱 照相 做客 客人 热情',
  'h3-13': '冰箱 沙发 洗澡 脏 邻居 小区',
- 'h3-14': '起飞 出发 外地 地点',
+ 'h3-02': '住院 牙 放心',
+ 'h3-04': '公斤 安全 一般 信 重要 邮箱',
+ 'h3-09': '不见',
+ 'h3-18': '衬衫 短裤 裙子 上衣 短 胖 瘦 双',
+ 'h3-14': '起飞 出发 外地 地点 晚点',
  'h4-01': '合格 后悔 完全 复杂 修理 老是',
- 'h4-03': '厨房 厕所 目前',
+ 'h4-03': '厨房 厕所 目前 窗户',
  'h4-08': '健身房 卫生 活动 生命',
- 'h4-09': '假日 节假日 职业 管理 时间表',
- 'h4-20': '数量 数字 尤其',
+ 'h4-07': '味道 辣 盒子',
+ 'h4-09': '假日 节假日 职业 管理 时间表 家庭 日子 打扰',
+ 'h4-13': '互联网 队',
+ 'h4-20': '数量 数字 尤其 速度 购买 轻 区别 加快',
  'h5-01': '程序 环节',
  'h5-04': '操作 高科技 工程师 制作',
  'h5-05': '轻重 事先 先后 充分',
- 'h6-04': '多媒体 隐藏 议论 争论 谈论',
- 'h6-10': '身心 灰心 心灵',
+ 'h5-12': '老板 领导',
+ 'h5-19': '措施 执行',
+ 'h5-20': '幼儿园 发音 好奇 词汇',
+ 'h6-05': '打造 潜力 收益',
+ 'h6-09': '景观 古迹 观光',
+ 'h6-04': '多媒体 隐藏 议论 争论 谈论 定位',
+ 'h6-10': '身心 灰心 心灵 疲劳 减压',
  'h6-17': '争议 热议 民间 事务',
 }
 
@@ -234,6 +254,73 @@ def cut(s, lex, maxlen):
     return toks
 
 
+# jieba words in which a one-hanzi word of the list is only a piece (names, compounds the list lacks); checked by
+# hand against every dialogue, Dec 2026. A host left out (一张, 尝尝, 交给, 退货, 关掉 …) keeps the word as said.
+PIECES = set('''
+一言为定 北京 越南 双人房 朝向 会议室 室友 楼层 差价 打包带 收件人 上海 云海 掉电 纸质 草莓 早睡早起 宫保鸡
+云南 主修 反光 采光 全职 全额 周全 内胆 取证 台词 派上用场 绑定 舒心 省心 提神 六位数 整句 完好无损 一步到位 熊猫
+实习生 居留 破损 明细 两者 转运 轻薄 重逢 事假 病假 登机牌 下期
+盈亏 亲子 远亲不如近邻 替代 保底 一刀切 初稿 凝聚力 判断力 有创造力 可视化 差异化 书单 背单词 原价 不谋而合 团购
+安顿 宽带 弯路 分批 投影 架构 浅层 硬性 优先级 降级 联调 贴心 配对 闲钱 无需 静音
+豁免 公交 加密 局外人 人满为患 商户 折中 纹样 专款专用 心率 有理有据 复盘 盘点 云端 上线 离线 负罪感 中肯 误以为
+银发 古镇 限流
+'''.split())
+
+
+def topic_re(stem, ems):
+    """a topic stem as a pattern: a whole English word (car, cars; not care, card) when the meanings use it as one,
+    else the start of a word (compar → compare, comparison; responsib → responsible)"""
+    if re.search(r'(?<![a-z])' + re.escape(stem) + r'(?![a-z])', ems):
+        return re.compile(r'(?<![a-z])' + re.escape(stem) + r'(?:s|es)?(?![a-z])')
+    return re.compile(r'(?<![a-z])' + re.escape(stem))
+
+
+# words whose English meaning shares a topic word only by chance (茶叶 "tea leaves" is no leave from work); checked
+# by hand against every chapter's list, Dec 2026. They stay general words of their level.
+NOT_TOPIC = set('''
+看病 中学 上学 睡 起床 已经 最 比 过去 上网
+检票 遍 受到 休假 请假 离开 当然 开机 根据
+感受 报考 换乘 牌 网友 零花钱 入住 查看 收拾 网址 顺序 寒假 暑假 留 留下 茶叶 法 举 抬头 提出 期末 售票员
+出现 大约 样子 约 约会 对方 剩 考虑 院长 性格 演出 观众 表现 专门
+发表 门诊 时差 海关 久远 朝 面临 中期 存放 病情 状况 状态 事件 保质期 制订 命 强调 促销 促进 增进 推广 提倡
+住址 处 邮局 古代 近代 现代 长久 首次 救 青 出席 在场 当前 赠 论文 试卷
+电源 余额 动听 定位 方位 部位 农产品 制品 发育 竞赛 赛事 公 公安 定制 出场 场地 田 田径 人事 太空 实惠 救命 改编
+'''.split())
+
+
+# one-hanzi words a dialogue says only inside a newer word that jieba does not know either (宽基 index funds, 手冲
+# coffee, 破局, 织染, 端侧, 服众, 内卷, 网红): dailyId -> those words, not counted for that dialogue
+NOT_SAID = {
+ 'h5-14': '宽', 'h5-18': '冲', 'h6-08': '局', 'h6-11': '染', 'h6-14': '侧 端', 'h6-15': '服', 'h6-16': '网',
+ 'h6-18': '卷',
+}
+
+# words the longest match finds across jieba's boundaries that are still said (jieba cuts 将|近三成, 真实感|人)
+SAID_ANYWAY = {'将近', '感人', '拍照'}
+
+
+def cut_said(s, lex, maxlen):
+    """the longest-match cut of [cut] without what the dialogue does not say: a one-hanzi word that jieba reads
+    inside one of `PIECES`, and a longer word that straddles jieba's words (有时 in 有时间, 天上 in 天天上)"""
+    host, ends, i = {}, {0}, 0
+    for w in jieba.cut(s, HMM=False):
+        for k in range(len(w)):
+            host[i + k] = w
+        i += len(w)
+        ends.add(i)
+    out, i = [], 0
+    for t in cut(s, lex, maxlen):
+        j = i + len(t)
+        if len(t) == 1:
+            keep = host.get(i) not in PIECES
+        else:
+            keep = t in SAID_ANYWAY or not (any(k in ends for k in range(i + 1, j)) and (i not in ends or j not in ends))
+        if keep:
+            out.append(t)
+        i = j
+    return out
+
+
 def sentences(sc):
     """the dialogue's whole sentences (turns, sample answers, the closing line)"""
     out = []
@@ -241,6 +328,15 @@ def sentences(sc):
         out += [t.get('zh', ''), t.get('ex', '')]
     out.append((sc.get('close') or {}).get('zh', ''))
     return [x for x in out if x]
+
+
+def example_text(p):
+    """a grammar point's own example sentences as plain text (slot tags and the @ markers taken out)"""
+    parts = [o[0] for o in p.get('own', [])]
+    for e in p.get('e', []):
+        line = e[0] if isinstance(e, (list, tuple)) else e
+        parts.append(re.sub(r'@\w+|\[\d+\s*|\]|\s+', '', line.split('|')[0]))
+    return ''.join(parts)
 
 
 def grammar_places(lv, ids, daily, core, full):
@@ -269,7 +365,7 @@ def grammar_places(lv, ids, daily, core, full):
     cap = -(-n // count) + 2
     reach = max(2, round(count / 3))
     out = [[] for _ in ids]
-    by_use = 0
+    by_use = by_theme = 0
     used = set()
     for k, p in enumerate(pts):
         pos = min(count - 1, k * count // n)
@@ -281,10 +377,21 @@ def grammar_places(lv, ids, daily, core, full):
                 best = i
                 break
         if best is None:
-            best = pos
+            # the second source: the point's own example sentences use the chapter's topic words (two hanzi or more),
+            # so practising it there shows sentences about the chapter's scene
+            ex = example_text(p)
+            theme = [(sum(1 for h in core[i] if len(h) > 1 and h in ex), i) for i in range(count)]
+            for hits, i in sorted(theme, key=lambda t: (-t[0], abs(t[1] - pos), t[1])):
+                if hits and abs(i - pos) <= reach and len(out[i]) < cap:
+                    best = i
+                    by_theme += 1
+                    used.add(p['id'])
+                    break
         else:
             by_use += 1
             used.add(p['id'])
+        if best is None:
+            best = pos
         out[best].append(p['id'])
     # no chapter without a pattern to practise: an empty one takes a book-order point from its nearest neighbour
     for i in range(count):
@@ -295,8 +402,36 @@ def grammar_places(lv, ids, daily, core, full):
             x = free[0] if j > i else free[-1]
             out[j].remove(x)
             out[i].append(x)
-    return {did: out[i] for i, did in enumerate(ids)}, by_use, n
+    return {did: out[i] for i, did in enumerate(ids)}, (by_use, by_theme), n
 
+
+
+def bct_core(daily, lex, maxlen):
+    """Each BCT module's mission dialogue (ba-01 … bb-08), cut by longest match over the HSK and BCT words, keeps the
+    words of its own book it says (two hanzi or more: 很, 在, 吧 teach nothing about a module), each in the first module
+    that says it; words said in half the book's dialogues or more (谢谢, 可以 …) are left out too."""
+    with open(os.path.join(ROOT, 'content', 'bct', 'words.json'), encoding='utf8') as fh:
+        bw = json.load(fh)
+    out = {}
+    for book in 'ab':
+        mine = {w['h'] for w in bw if w['b'] == book}
+        vocab = lex | mine
+        ml = max(maxlen, max(len(h) for h in mine))
+        ids = sorted(i for i, sc in daily.items() if sc.get('bct') and i[1] == book)
+        said = {}
+        for i in ids:
+            ws = []
+            for line in texts(daily[i]):
+                for t in cut(line, vocab, ml):
+                    if t in mine and len(t) > 1 and t not in ws:
+                        ws.append(t)
+            said[i] = ws
+        common = Counter(h for ws in said.values() for h in ws)
+        taken = set()
+        for i in ids:
+            out[i] = [h for h in said[i] if common[h] < len(ids) / 2 and h not in taken]
+            taken.update(out[i])
+    return out
 
 
 def main():
@@ -307,6 +442,7 @@ def main():
     for l, h, _ in words:
         level_of[h].add(l)
     daily = {sc['id']: sc for sc in json.load(open(DAILY, encoding='utf8'))}
+    ems = ' '.join(em for _, _, em in words)
     with open(VOCAB, encoding='utf8') as fh:
         full = [json.loads(x.strip().rstrip(',')) for x in fh if x.strip().startswith('{')]
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -321,9 +457,10 @@ def main():
         counts = []  # per chapter: Counter of level-lv words said
         for did in ids:
             c = Counter()
+            skip = set(NOT_SAID.get(did, '').split())
             for line in texts(daily[did]):
-                for t in cut(line, lex, maxlen):
-                    if lv in level_of.get(t, ()):
+                for t in cut_said(line, lex, maxlen):
+                    if lv in level_of.get(t, ()) and t not in skip:
                         c[t] += 1
             counts.append(c)
         seen_in = Counter()
@@ -344,15 +481,15 @@ def main():
                 if lv not in level_of.get(h, ()):
                     sys.exit('HAND %s: %s is not an HSK %d word' % (did, h, lv))
                 if h in placed:
-                    sys.exit('HAND %s: %s already has a chapter' % (did, h))
+                    continue  # a dialogue already placed it (in this chapter or another)
                 core[i].append(h)
                 placed.add(h)
                 by_hand += 1
         # the third source: the word's English meaning against each chapter's topic stems
-        pats = [[re.compile(r'(?<![a-z])' + re.escape(t)) for t in TOPICS[did].split()] for did in ids]
+        pats = [[topic_re(t, ems) for t in TOPICS[did].split()] for did in ids]
         by_topic = 0
         for l, h, em in words:
-            if l != lv or h in placed:
+            if l != lv or h in placed or h in NOT_TOPIC:
                 continue
             em = re.sub(r'\(.*?\)', ' ', em)
             scores = [sum(1 for p in ps if p.search(em)) for ps in pats]
@@ -369,10 +506,13 @@ def main():
                       % (lv, got, total, said, by_hand, by_topic, round(100 * got / total), [len(x) for x in core]))
         for did, ws in zip(ids, core):
             result[did] = sorted(ws)
-        places, by_use, npts = grammar_places(lv, ids, daily, core, full)
+        places, (by_use, by_theme), npts = grammar_places(lv, ids, daily, core, full)
         gram.update(places)
-        report.append('       grammar: %d of %d points placed by the chapter\'s own sentences; per chapter %s'
-                      % (by_use, npts, [len(places[d]) for d in ids]))
+        report.append('       grammar: %d of %d points placed by the chapter\'s own sentences, %d more by examples about its '
+                      'topic; per chapter %s' % (by_use, npts, by_theme, [len(places[d]) for d in ids]))
+    bct = bct_core(daily, lex, maxlen)
+    report.append('BCT: words of the book its business dialogue says, per module %s'
+                  % ', '.join('%s %d' % (m, len(bct[m])) for m in sorted(bct)))
     lines = [
         '// GENERATED by mobile/tool/make_syllabus_core.py from content/speak/daily_talk.json and content/vocab.json.',
         '// Do not edit by hand: change the dialogues or the chapters, then run the tool again.',
@@ -389,6 +529,13 @@ def main():
     lines.append('const syllabusGrammar = <String, List<String>>{')
     for did in sorted(gram):
         lines.append("  '%s': [%s]," % (did, ', '.join("'%s'" % g for g in gram[did])))
+    lines.append('};')
+    lines.append('')
+    lines.append('/// BCT module id -> the words of its book that the module\'s business dialogue says (the word pillar asks for')
+    lines.append('/// these first; content/speak/bct_missions.py)')
+    lines.append('const syllabusBctCore = <String, List<String>>{')
+    for mid in sorted(bct):
+        lines.append("  '%s': [%s]," % (mid, ', '.join("'%s'" % h for h in bct[mid])))
     lines.append('};')
     lines.append('')
     with open(OUT, 'w', encoding='utf8') as fh:

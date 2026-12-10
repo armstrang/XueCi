@@ -930,23 +930,33 @@ void drawScene(Canvas canvas, Scene s, Offset b, ScrollPal sp, {bool faint = fal
       }
       canvas.drawLine(const Offset(-10, 4), const Offset(10, 4), ink);
     case Scene.boat:
+      // a covered ferry: a full hull, a woven hood, the ferryman's pole, a lantern, ripples
       final hull = Path()
-        ..moveTo(-30, -12)
-        ..quadraticBezierTo(0, 2, 30, -14)
-        ..lineTo(24, -10)
-        ..quadraticBezierTo(0, -2, -24, -9)
+        ..moveTo(-32, -16)
+        ..quadraticBezierTo(-22, -2, 0, -1)
+        ..quadraticBezierTo(22, -2, 32, -18)
+        ..lineTo(26, -14)
+        ..quadraticBezierTo(0, -8, -26, -13)
         ..close();
       canvas.drawPath(hull, fill);
       final hood = Path()
-        ..moveTo(-10, -9)
-        ..quadraticBezierTo(2, -28, 14, -10)
+        ..moveTo(-14, -12)
+        ..quadraticBezierTo(-12, -32, 2, -33)
+        ..quadraticBezierTo(16, -32, 16, -11)
         ..close();
       canvas.drawPath(hood, wash);
       canvas.drawPath(hood, ink);
-      canvas.drawLine(const Offset(22, -12), const Offset(34, -40), ink);
-      canvas.drawCircle(const Offset(-18, -14), 3, red);
-      canvas.drawLine(const Offset(-30, 2), const Offset(-12, 2), ink);
-      canvas.drawLine(const Offset(10, 3), const Offset(28, 3), ink);
+      for (final x in const [-8.0, -2.0, 4.0, 10.0]) {
+        canvas.drawLine(Offset(x, -12), Offset(x * .9 + .5, -30), ink..strokeWidth = .9);
+      }
+      ink.strokeWidth = 1.5;
+      canvas.drawLine(const Offset(22, -14), const Offset(36, -46), ink..strokeWidth = 2);
+      ink.strokeWidth = 1.5;
+      canvas.drawLine(const Offset(-24, -14), const Offset(-24, -24), ink);
+      canvas.drawOval(const Rect.fromLTWH(-28, -31, 8, 8), red);
+      for (final (x0, y) in const [(-34.0, 4.0), (-6.0, 6.0), (18.0, 4.0)]) {
+        canvas.drawLine(Offset(x0, y), Offset(x0 + 16, y), ink);
+      }
     case Scene.house:
       canvas.drawLine(const Offset(-34, 0), const Offset(34, 0), ink);
       box(const Rect.fromLTWH(-18, -22, 36, 22));

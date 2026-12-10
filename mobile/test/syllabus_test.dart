@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -267,6 +268,71 @@ void main() {
         for (final id in syllabusGrammar[ch.dailyId] ?? const <String>[]) {
           if (book.contains(id)) expect(mine.contains(id), isTrue, reason: '$id should be in ${ch.id}');
         }
+      }
+    }
+  });
+
+  test('a BCT module is learnt like a chapter: its dialogue\'s words, its own patterns, the dialogue played through', () async {
+    final a = await bootFresh(withProgress: true);
+    await a.ensureBct();
+    for (final b in const ['a', 'b']) {
+      final mods = SyllabusEngine.bctModulesFor(a, b);
+      expect(mods.length, 8);
+      // the module's core leads with words its business dialogue says, and holds at least 12
+      for (final m in mods) {
+        expect(m.core.length, greaterThanOrEqualTo(12), reason: '${m.id} core');
+        final said = syllabusBctCore[m.id] ?? const <String>[];
+        expect(said, isNotEmpty, reason: '${m.id} dialogue words');
+        expect(m.core.first.h, said.first, reason: '${m.id} core starts with its dialogue');
+        expect(m.grammar, isNotEmpty, reason: '${m.id} patterns');
+      }
+      // every point of the BCT grammar book is taught once
+      final ids = [for (final m in mods) ...m.grammar.map((g) => g.id)];
+      expect(ids.toSet().length, ids.length);
+      expect(ids.length, a.gram!.inBook('bct', b == 'b' ? 2 : 1).length);
+    }
+    // meeting the core words once is not enough; strong ones are
+    final m = SyllabusEngine.bctModulesFor(a, 'a').first;
+    for (final w in m.core) {
+      a.bprog.answer(w.h, true);
+    }
+    var mp = SyllabusEngine.bctProgressFor(a, 'a').first;
+    expect(mp.wordsDone, isFalse);
+    expect(mp.grammarDone, isFalse);
+    expect(mp.missionDone, isFalse);
+    for (final w in m.core) {
+      a.bprog.j[w.h] = [5, 12, a.lm.now(), 4, 0];
+    }
+    mp = SyllabusEngine.bctProgressFor(a, 'a').first;
+    expect(mp.wordsDone, isTrue);
+    expect(mp.wordsHeld, m.core.length);
+    // the pillar fills as the patterns are practised, and when the dialogue is played to the end
+    for (final g in m.grammar) {
+      a.gprog.j[g.id] = [1, 1, a.lm.now(), 1, 1];
+    }
+    SyllabusEngine.markMissionDoneByDailyId(a, m.id);
+    mp = SyllabusEngine.bctProgressFor(a, 'a').first;
+    expect(mp.grammarDone, isTrue);
+    expect(mp.missionDone, isTrue);
+  });
+
+  test('every dialogue ends on its own question, in the fonts the app ships', () async {
+    final raw = jsonDecode(File('../content/speak/daily_talk.json').readAsStringSync()) as List;
+    final cs = File('assets/fonts/charset.txt').readAsStringSync().runes.toSet();
+    final han = RegExp(r'[\u4e00-\u9fff]');
+    final last = <String, String>{};
+    for (final sc in raw.cast<Map>()) {
+      final turns = (sc['turns'] as List).cast<Map>();
+      final zh = turns.last['zh'] as String;
+      expect(last[zh], isNull, reason: '${sc['id']} ends like ${last[zh]}: $zh');
+      last[zh] = sc['id'] as String;
+      // what the learner sees (the answer patterns are never shown)
+      final shown = jsonEncode([
+        for (final t in turns) {for (final e in t.entries) if (e.key != 're') e.key: e.value},
+        {for (final e in sc.entries) if (e.key != 'turns') e.key: e.value},
+      ]);
+      for (final mm in han.allMatches(shown)) {
+        expect(cs.contains(mm.group(0)!.runes.first), isTrue, reason: '${mm.group(0)} in ${sc['id']} is not in the fonts');
       }
     }
   });
