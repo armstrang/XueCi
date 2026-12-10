@@ -987,6 +987,10 @@ I18N.vi = {
   spkDenied: 'Huhu Chinese cần micro để nghe bạn nói. Hãy cho phép trong cài đặt điện thoại.',
   spkAsk: 'Chạm micro. Điện thoại chỉ hỏi quyền một lần.',
   spkListening: 'Đang nghe… nói đi',
+  spkPrep: 'Đang chuẩn bị giọng nói…',
+  spkPrepDl: n => `Đang tải giọng nói ngoại tuyến… ${n}%`,
+  spkPrepWifi: 'Bản tải giọng nói đang chờ Wi-Fi hoặc sự cho phép của bạn.',
+  spkPrepFail: 'Chưa tải xong giọng nói ngoại tuyến. Hãy thử lại khi có mạng.',
   spkLvT: 'Độ khắt khe khi nói',
   spkLv: ['Dễ', 'Thường', 'Khó'],
   spkLvD: [

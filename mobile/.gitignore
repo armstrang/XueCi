@@ -59,5 +59,6 @@ test/cdump/
 # Embedded offline speech runtime & models (fetched at build time by mobile/tool/fetch_sherpa.py)
 /android/app/libs/*.aar
 /android/app/src/main/assets/sherpa/
+/android/asr_pack/src/main/assets/
 /test/film/
 /test/preview/

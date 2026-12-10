@@ -1007,6 +1007,10 @@ I18N.en = {
   spkDenied: 'Huhu Chinese needs the microphone to hear you. Allow it in your phone’s settings.',
   spkAsk: 'Tap the mic. Your phone asks for permission once.',
   spkListening: 'Listening… speak now',
+  spkPrep: 'Getting the voice ready…',
+  spkPrepDl: n => `Downloading offline speech… ${n}%`,
+  spkPrepWifi: 'The speech download is waiting for Wi-Fi or your OK.',
+  spkPrepFail: 'The offline speech download didn’t finish. Try again when you’re online.',
   spkLvT: 'Speaking strictness',
   spkLv: ['Easy', 'Normal', 'Hard'],
   spkLvD: [

@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""Fetch sherpa-onnx Android AAR + offline Mandarin ASR model at build time,
-and pack the model as a deterministic .tar.xz archive for one-time in-app extraction.
+"""Fetch the sherpa-onnx Android AAR and the offline Mandarin ASR model at build time.
 
 Usage:
     python3 mobile/tool/fetch_sherpa.py [--force]
 
-Outputs (gitignored; bundled into APK/AAB so runtime is 100% offline):
+Outputs (gitignored):
 - mobile/android/app/libs/sherpa-onnx.aar
-- mobile/android/app/src/main/assets/sherpa/asr.tar.xz + asr.sha256
+- mobile/android/asr_pack/src/main/assets/sherpa/asr/ (encoder, decoder, joiner, tokens.txt: plain files)
+
+The model folder is used two ways (mobile/android/app/build.gradle.kts):
+- Play bundle (XC_PLAY=1): it is the on-demand asset pack `asr_pack`. Play downloads it the first time a
+  speaking screen opens, and the app reads the files straight from where Play put them.
+- The APK shared outside Play: the same folder is added to the app's own assets, so the APK stays one file
+  that works offline. The app reads the model from the APK itself, with no copy on disk.
 """
 
 import argparse
-import hashlib
-import lzma
 import os
 import shutil
 import sys
@@ -32,9 +35,10 @@ ASR_URL = (
 MOBILE = Path(__file__).resolve().parent.parent
 LIBS_DIR = MOBILE / "android" / "app" / "libs"
 AAR_PATH = LIBS_DIR / "sherpa-onnx.aar"
-ASSETS_SHERPA = MOBILE / "android" / "app" / "src" / "main" / "assets" / "sherpa"
-ASR_PACK = ASSETS_SHERPA / "asr.tar.xz"
-ASR_STAMP = ASSETS_SHERPA / "asr.sha256"
+# where builds before v2.0.6 put the model (a .tar.xz the app unpacked on the phone): cleaned up below
+OLD_ASSETS_SHERPA = MOBILE / "android" / "app" / "src" / "main" / "assets" / "sherpa"
+ASR_DIR = MOBILE / "android" / "asr_pack" / "src" / "main" / "assets" / "sherpa" / "asr"
+ROLES = ("encoder", "decoder", "joiner", "tokens")
 
 
 def download(url: str, dest: Path, retries: int = 3) -> None:
@@ -56,47 +60,6 @@ def download(url: str, dest: Path, retries: int = 3) -> None:
             if attempt == retries:
                 raise RuntimeError(f"Failed to download {url}: {exc}") from exc
             time.sleep(3 * attempt)
-
-
-def pack_dir_to_tar_xz(src_dir: Path, out_pack: Path, out_stamp: Path) -> None:
-    """Packs flat files from src_dir into a deterministic USTAR .tar.xz + .sha256 stamp."""
-    out_pack.parent.mkdir(parents=True, exist_ok=True)
-    files = sorted(p for p in src_dir.iterdir() if p.is_file())
-    if not files:
-        raise RuntimeError(f"No files to pack in {src_dir}")
-
-    raw_bytes = sum(p.stat().st_size for p in files)
-    detail = ", ".join(f"{p.name} {p.stat().st_size / (1024 * 1024):.1f}M" for p in files)
-    print(f"  Packing {out_pack.name} from {raw_bytes / (1024 * 1024):.1f} MB ({detail})")
-
-    tmp_pack = out_pack.with_suffix(".xz.part")
-    try:
-        with lzma.open(tmp_pack, mode="wb", format=lzma.FORMAT_XZ, preset=6) as xz:
-            with tarfile.open(fileobj=xz, mode="w|", format=tarfile.USTAR_FORMAT) as tf:
-                for p in files:
-                    info = tarfile.TarInfo(name=p.name)
-                    info.size = p.stat().st_size
-                    info.mode = 0o644
-                    info.mtime = 0
-                    info.uid = 0
-                    info.gid = 0
-                    info.uname = ""
-                    info.gname = ""
-                    with open(p, "rb") as fh:
-                        tf.addfile(info, fh)
-        os.replace(tmp_pack, out_pack)
-    except Exception:
-        tmp_pack.unlink(missing_ok=True)
-        raise
-
-    h = hashlib.sha256()
-    with open(out_pack, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1024 * 256), b""):
-            h.update(chunk)
-    stamp = h.hexdigest()[:24]
-    out_stamp.write_text(stamp + "\n", encoding="utf-8")
-    packed_mb = out_pack.stat().st_size / (1024 * 1024)
-    print(f"  -> {out_pack.name}: {packed_mb:.1f} MB (sha256:{stamp})")
 
 
 def stage_asr(archive: Path, out_dir: Path) -> None:
@@ -127,41 +90,58 @@ def stage_asr(archive: Path, out_dir: Path) -> None:
 
 
 def cleanup_legacy_assets() -> None:
-    """Remove any legacy uncompressed assets/sherpa/{tts,asr} dirs and retired TTS packs."""
-    for sub in ("tts", "asr"):
-        d = ASSETS_SHERPA / sub
-        if d.is_dir():
-            shutil.rmtree(d)
-    for stale in ("tts.tar.xz", "tts.sha256"):
-        p = ASSETS_SHERPA / stale
-        if p.is_file():
-            p.unlink(missing_ok=True)
+    """Remove what older builds put in the app's own assets (the .tar.xz pack, retired TTS packs)."""
+    if OLD_ASSETS_SHERPA.is_dir():
+        shutil.rmtree(OLD_ASSETS_SHERPA)
+
+
+def model_files() -> dict[str, Path]:
+    """The four model files in ASR_DIR by role (int8 preferred), or fewer when some are missing."""
+    found: dict[str, Path] = {}
+    if not ASR_DIR.is_dir():
+        return found
+    for p in sorted(ASR_DIR.iterdir()):
+        if not p.is_file() or p.stat().st_size == 0:
+            continue
+        if p.name == "tokens.txt":
+            found["tokens"] = p
+            continue
+        for role in ROLES[:3]:
+            if p.name.startswith(role) and p.name.endswith(".onnx"):
+                prev = found.get(role)
+                if prev is None or (p.name.endswith(".int8.onnx") and not prev.name.endswith(".int8.onnx")):
+                    found[role] = p
+    return found
 
 
 def is_ready() -> bool:
+    files = model_files()
     return (
         AAR_PATH.is_file()
         and AAR_PATH.stat().st_size > 100_000
-        and ASR_PACK.is_file()
-        and ASR_PACK.stat().st_size > 100_000
-        and ASR_STAMP.is_file()
-        and not (ASSETS_SHERPA / "tts").exists()
-        and not (ASSETS_SHERPA / "asr").exists()
-        and not (ASSETS_SHERPA / "tts.tar.xz").exists()
+        and all(k in files for k in ROLES)
+        and files["encoder"].stat().st_size > 1_000_000
+        and not OLD_ASSETS_SHERPA.exists()
     )
 
 
+def describe() -> str:
+    files = model_files()
+    total = sum(p.stat().st_size for p in files.values()) / (1024 * 1024)
+    return ", ".join(f"{p.name} {p.stat().st_size / (1024 * 1024):.1f}M" for p in files.values()) + f" = {total:.1f} MB"
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Fetch sherpa-onnx Android AAR and pack Mandarin ASR model.")
-    parser.add_argument("--force", action="store_true", help="Re-download and re-pack even if assets already exist.")
+    parser = argparse.ArgumentParser(description="Fetch the sherpa-onnx Android AAR and the Mandarin ASR model.")
+    parser.add_argument("--force", action="store_true", help="Download again even if the files are already there.")
     args = parser.parse_args()
 
     cleanup_legacy_assets()
 
     if not args.force and is_ready():
-        print("sherpa-onnx AAR + packed Mandarin ASR archive already present:")
+        print("sherpa-onnx AAR + Mandarin ASR model already present:")
         print(f"  AAR: {AAR_PATH.stat().st_size / (1024 * 1024):.1f} MB")
-        print(f"  ASR pack: {ASR_PACK.stat().st_size / (1024 * 1024):.1f} MB ({ASR_STAMP.read_text().strip()})")
+        print(f"  ASR: {describe()}")
         return 0
 
     with tempfile.TemporaryDirectory(prefix="xueci-sherpa-") as tmp_str:
@@ -169,22 +149,24 @@ def main() -> int:
         if args.force or not AAR_PATH.is_file():
             download(AAR_URL, AAR_PATH)
 
-        if args.force or not (ASR_PACK.is_file() and ASR_STAMP.is_file()):
+        if args.force or not all(k in model_files() for k in ROLES):
             asr_arc = tmp / "sherpa-onnx-streaming-zipformer-multi-zh-hans-int8.tar.bz2"
             download(ASR_URL, asr_arc)
-            asr_stage = tmp / "asr_stage"
-            stage_asr(asr_arc, asr_stage)
-            pack_dir_to_tar_xz(asr_stage, ASR_PACK, ASR_STAMP)
+            stage = tmp / "asr_stage"
+            stage_asr(asr_arc, stage)
+            if ASR_DIR.exists():
+                shutil.rmtree(ASR_DIR)
+            ASR_DIR.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(stage), str(ASR_DIR))
 
     if not is_ready():
-        raise RuntimeError("Verification failed after fetching & packing sherpa-onnx assets.")
+        raise RuntimeError("Verification failed after fetching the sherpa-onnx AAR and ASR model.")
 
     print("Ready:")
     print(f"  AAR: {AAR_PATH.stat().st_size / (1024 * 1024):.1f} MB")
-    print(f"  ASR pack: {ASR_PACK.stat().st_size / (1024 * 1024):.1f} MB ({ASR_STAMP.read_text().strip()})")
+    print(f"  ASR: {describe()}")
     return 0
 
 
 if __name__ == "__main__":
     sys.exit(main())
-

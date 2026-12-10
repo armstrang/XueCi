@@ -2,6 +2,7 @@
 /// sentence with the word marked, its pinyin, its translation; speaker buttons.
 library;
 
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
@@ -822,6 +823,13 @@ class _SpeakAreaState extends State<SpeakArea> {
   bool busy = false, nothing = false;
   final level = ValueNotifier<double>(0);
   String partial = '', err = '';
+
+  @override
+  void initState() {
+    super.initState();
+    // the offline speech model: downloaded from Play the first time, then loaded (not at app start)
+    unawaited(app.prepareSpeech());
+  }
 
   @override
   void dispose() {

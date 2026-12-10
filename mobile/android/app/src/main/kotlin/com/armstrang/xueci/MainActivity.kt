@@ -85,8 +85,10 @@ class MainActivity : FlutterActivity() {
         )
     }
 
+    private val asrPack: AsrPack by lazy { AsrPack(applicationContext) }
+
     private val neuralAsr: NeuralAsr by lazy {
-        NeuralAsr(applicationContext) { ev -> invokeUi("listenEv", ev) }
+        NeuralAsr(applicationContext, asrPack) { ev -> invokeUi("listenEv", ev) }
     }
 
     private val uiSound: UiSound by lazy {
@@ -198,16 +200,9 @@ class MainActivity : FlutterActivity() {
                     ready = true
                     uiSound.warmUp()
                     if (speech.state != "init") invokeUi("ttsReady", speech.state)
-                    if (neuralAsr.isBundled()) {
-                        neuralAsr.extractPackOnly()
-                    }
-                    // Clean up legacy extracted TTS pack from earlier alpha installs to reclaim ~31 MB.
-                    widgetIo.execute {
-                        runCatching {
-                            val oldTts = File(applicationContext.noBackupFilesDir, "sherpa/tts")
-                            if (oldTts.exists()) oldTts.deleteRecursively()
-                        }
-                    }
+                    // The speech model loads only when a speaking screen opens ("asrPrepare"), never here.
+                    // v2.0.6: delete the copy older versions unpacked (~73 MB) and the retired TTS pack (~31 MB).
+                    widgetIo.execute { AsrPack.cleanOldCopy(applicationContext) }
                     result.success(null)
                 }
                 "ttsStatus" -> {
@@ -312,7 +307,15 @@ class MainActivity : FlutterActivity() {
                     don().products((0 until a.length()).map { a.getString(it) }) { main.post { result.success(it) } }
                 }
                 "donBuy" -> don().buy(call.arguments as String) { main.post { result.success(it) } }
-                "canListen" -> result.success(neuralAsr.isBundled() || canListen() || listener.available())
+                "canListen" -> {
+                    if (neuralAsr.isBundled() || canListen() || listener.available()) {
+                        result.success(true)
+                    } else {
+                        // a Play install before its first speaking screen: the model is a download away
+                        asrPack.available { ok -> result.success(ok) }
+                    }
+                }
+                "asrPrepare" -> neuralAsr.prepare(this, { ev -> invokeUi("asrEv", ev) }) { r -> result.success(r) }
                 "micGranted" -> result.success(micGranted())
                 "listenStart" -> {
                     val args = call.arguments as? Map<*, *>
@@ -335,7 +338,10 @@ class MainActivity : FlutterActivity() {
                     if (neuralAsr.isBundled()) {
                         result.success(true)
                     } else {
-                        listener.probeOnDeviceSupport { ok -> result.success(ok) }
+                        asrPack.available { here ->
+                            if (here) result.success(true)
+                            else listener.probeOnDeviceSupport { ok -> result.success(ok) }
+                        }
                     }
                 }
                 "talkDownloadOnDevice" -> result.success(listener.triggerOnDeviceDownload())

@@ -36,6 +36,11 @@ class Native {
           listenEv?.call(json.decode(c.arguments as String) as Map);
         } catch (_) {}
       }
+      if (c.method == 'asrEv' && c.arguments is String) {
+        try {
+          asrEv?.call(json.decode(c.arguments as String) as Map);
+        } catch (_) {}
+      }
       if (c.method == 'talkRecEv' && c.arguments is String) {
         try {
           talkRecEv?.call(json.decode(c.arguments as String) as Map);
@@ -70,6 +75,9 @@ class Native {
 
   /// while the app listens: {t: ready|begin|rms|partial|end|err, v}
   void Function(Map ev)? listenEv;
+
+  /// while the offline speech model is readied ([asrPrepare]): {t: dl, v: percent} | {t: wifi} | {t: load}
+  void Function(Map ev)? asrEv;
 
   /// while BCT audio is being recorded: {t: rms, v, ms}
   void Function(Map ev)? talkRecEv;
@@ -176,6 +184,22 @@ class Native {
   // ---- speaking practice ----
   Future<bool> canListen() async => (await _call<bool>('canListen')) ?? false;
 
+  /// readies the offline speech model for a speaking screen (Google Play downloads it the first time, then it is
+  /// loaded): 'ready', 'none' (no model for this install: the phone's own recognizer listens) or 'fail'
+  Future<String> asrPrepare() async => await _call<String>('asrPrepare') ?? 'none';
+
+  Completer<void>? _stopWait;
+
+  /// [f], or null as soon as [listenStop] is called (the learner stopped while the model was being readied)
+  Future<T?> untilListenStop<T>(Future<T> f) async {
+    final stop = _stopWait = Completer<void>();
+    try {
+      return await Future.any<T?>([f, stop.future.then((_) => null)]);
+    } finally {
+      if (identical(_stopWait, stop)) _stopWait = null;
+    }
+  }
+
   Future<List<String>?> listen(String prompt) async {
     final s = await _call<String>('listen', prompt);
     if (s == null) return null;
@@ -226,7 +250,12 @@ class Native {
     return [for (final text in json.decode(result) as List) '$text'];
   }
 
-  Future<void> listenStop() => _call('listenStop');
+  Future<void> listenStop() {
+    final w = _stopWait;
+    _stopWait = null;
+    if (w != null && !w.isCompleted) w.complete();
+    return _call('listenStop');
+  }
 
   Future<bool> micGranted() async => (await _call<bool>('micGranted')) ?? false;
   Future<void> openAppSettings() => _call('openAppSettings');

@@ -1001,6 +1001,10 @@ mixin L10Keys {
   String get spkMic => s('spkMic');
   String get spkNone => s('spkNone');
   String get spkNothing => s('spkNothing');
+  String get spkPrep => s('spkPrep');
+  String spkPrepDl(Object? a0) => f('spkPrepDl', [a0]);
+  String get spkPrepFail => s('spkPrepFail');
+  String get spkPrepWifi => s('spkPrepWifi');
   String get spkPrompt => s('spkPrompt');
   String get spkRight => s('spkRight');
   String get spkSay => s('spkSay');

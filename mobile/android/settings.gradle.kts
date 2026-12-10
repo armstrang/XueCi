@@ -24,3 +24,9 @@ plugins {
 }
 
 include(":app")
+
+// Play bundles only (XC_PLAY=1): the offline speech model rides in its own on-demand asset pack (asr_pack/).
+// Every other build leaves the module out, and the APK keeps the model inside (app/build.gradle.kts).
+if (providers.environmentVariable("XC_PLAY").orNull == "1") {
+    include(":asr_pack")
+}

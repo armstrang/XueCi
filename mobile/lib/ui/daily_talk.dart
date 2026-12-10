@@ -60,6 +60,8 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
     Native.I.talkRecEv = _onRecEv;
     Native.I.talkAudioDone = _onAudioDone;
     WidgetsBinding.instance.addObserver(this);
+    // the offline speech model: downloaded from Play the first time, then loaded (not at app start)
+    unawaited(app.prepareSpeech());
     Native.I.talkAudioSupported().then((ok) {
       if (mounted) setState(() => _audioReview = ok);
     });
@@ -268,6 +270,8 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
         return;
       }
       setState(() => _sending = true);
+      await app.prepareSpeech(); // the model may still be downloading or loading
+      if (!mounted || _runSeq != seq) return;
       final heard = await Native.I.talkAudioSend(
         recordedMs: _recordedMs,
         hotwords: _session?.currentHotwords() ?? const [],

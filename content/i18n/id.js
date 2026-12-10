@@ -1006,6 +1006,10 @@ I18N.id = {
   spkDenied: 'Huhu Chinese perlu izin mikrofon untuk mendengar ucapanmu. Izinkan di pengaturan HP.',
   spkAsk: 'Ketuk mikrofon. HP akan minta izin sekali saja.',
   spkListening: 'Mendengarkan… bicara sekarang',
+  spkPrep: 'Menyiapkan suara…',
+  spkPrepDl: n => `Mengunduh suara offline… ${n}%`,
+  spkPrepWifi: 'Unduhan suara menunggu Wi-Fi atau izinmu.',
+  spkPrepFail: 'Unduhan suara offline belum selesai. Coba lagi saat ada internet.',
   spkLvT: 'Ketelitian bicara',
   spkLv: ['Mudah', 'Normal', 'Sulit'],
   spkLvD: [

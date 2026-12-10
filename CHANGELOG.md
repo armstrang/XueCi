@@ -2,6 +2,13 @@
 
 Regular changes to main produce alpha test builds. An explicitly authorized final release publishes the signed APK to GitHub and prepares a Play-signed bundle.
 
+## v2.0.6
+
+- A lighter install from Google Play: the offline speech model is no longer part of the app download. Google Play fetches it once, the first time you open a speaking screen, and shows how far it is. Until then, and if it can't be fetched, the phone's own recognizer listens.
+- The model is now read straight from where it is kept, so it no longer takes a second copy on your phone. The copy older versions unpacked (about 73 MB) is removed after the update.
+- Fewer crashes around speaking practice: the speech model now loads only when a speaking screen opens, not when the app starts, and it is never freed while it is still listening or checking a recording.
+- The APK shared outside Google Play stays one file with the speech model inside, so it still works fully offline.
+
 ## v2.0.5
 
 - A new name: Huhulingo is now **Huhu Chinese**. Huhu the tiger cub and the icon stay, and your progress, backups and settings carry over as they are. Backup files keep the `.huhulingo` ending, so older backups still open.

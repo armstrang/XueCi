@@ -73,8 +73,13 @@ android {
         }
     }
 
-    androidResources {
-        noCompress += "xz"
+    // The offline speech model (mobile/tool/fetch_sherpa.py puts it in asr_pack/src/main/assets/sherpa/asr/).
+    if (System.getenv("XC_PLAY") == "1") {
+        // Google Play: an on-demand asset pack, downloaded the first time a speaking screen opens (AsrPack.kt)
+        assetPacks.add(":asr_pack")
+    } else {
+        // the APK shared outside Play: one file that works offline, the model inside the app's own assets
+        sourceSets.getByName("main").assets.srcDir("../asr_pack/src/main/assets")
     }
 
     packaging {
@@ -112,7 +117,7 @@ dependencies {
     implementation("androidx.core:core-splashscreen:1.0.1")
     implementation("com.android.billingclient:billing:8.0.0")
     implementation("com.google.android.gms:play-services-auth:21.3.0")
-    implementation("org.tukaani:xz:1.10")
+    implementation("com.google.android.play:asset-delivery:2.3.0")
     // Fetched during CI (or locally via `python3 mobile/tool/fetch_sherpa.py`).
     val sherpaAar = file("libs/sherpa-onnx.aar")
     if (sherpaAar.exists()) {
