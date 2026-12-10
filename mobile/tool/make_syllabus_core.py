@@ -17,7 +17,9 @@ level goes to the chapter whose topic words (`TOPICS`, English stems) its Englis
 (ties: the earlier chapter). What neither source places is a general word of the level: the engine
 appends it to a chapter as an extra word that the chapter's pillar does not ask for.
 
-Writes `lib/app/syllabus_core.g.dart` (hanzi only, levels 1-6). Run after editing the dialogues, the
+Also places each grammar point of the level in the chapter whose sentences use it (`grammar_places`).
+
+Writes `lib/app/syllabus_core.g.dart` (hanzi and grammar point ids, levels 1-6). Run after editing the dialogues, the
 word list or the chapters' dailyIds:  python3 mobile/tool/make_syllabus_core.py
 """
 import json
@@ -141,6 +143,39 @@ TOPICS = {
 }
 
 
+# Chapters whose dialogue and topic stems gave fewer than the word pillar's 12 words get a hand-picked handful of
+# the level's words that fit their topic (Claude, Dec 2026). Each must be a word of that level that no dialogue
+# placed; the tool stops when one is not.
+HAND = {
+ 'h2-03': '机场 飞 出国 外国',
+ 'h2-04': '饭馆 红茶 绿茶 奶茶 咖啡 肉 鱼 介绍 准备',
+ 'h2-06': '白色 红色 绿色 条 手表',
+ 'h2-12': '万 完 快 告诉 让 事情 花 希望 名',
+ 'h2-09': '楼 门口 送 坏 快要 一会儿 下来 上来',
+ 'h2-10': '踢 打',
+ 'h2-15': '本子 书包 笔 词 意思 有意思 没意思 笑',
+ 'h2-17': '从小 小时候 个子 那么 这么 那样 这样 经常',
+ 'h2-18': '眼睛 手 洗手间',
+ 'h3-03': '迟到 工作日 见面 决定 同意 刻',
+ 'h3-05': '经理 关系 完成 回答 明白 清楚 怎么办',
+ 'h3-06': '关机 相机 网站 简单 旧 奇怪 突然 发现',
+ 'h3-07': '出生 可爱 照相 做客 客人 热情',
+ 'h3-13': '冰箱 沙发 洗澡 脏 邻居 小区',
+ 'h3-14': '起飞 出发 外地 地点',
+ 'h4-01': '合格 后悔 完全 复杂 修理 老是',
+ 'h4-03': '厨房 厕所 目前',
+ 'h4-08': '健身房 卫生 活动 生命',
+ 'h4-09': '假日 节假日 职业 管理 时间表',
+ 'h4-20': '数量 数字 尤其',
+ 'h5-01': '程序 环节',
+ 'h5-04': '操作 高科技 工程师 制作',
+ 'h5-05': '轻重 事先 先后 充分',
+ 'h6-04': '多媒体 隐藏 议论 争论 谈论',
+ 'h6-10': '身心 灰心 心灵',
+ 'h6-17': '争议 热议 民间 事务',
+}
+
+
 def load_vocab():
     words = []
     with open(VOCAB, encoding='utf8') as fh:
@@ -199,6 +234,71 @@ def cut(s, lex, maxlen):
     return toks
 
 
+def sentences(sc):
+    """the dialogue's whole sentences (turns, sample answers, the closing line)"""
+    out = []
+    for t in sc.get('turns', []):
+        out += [t.get('zh', ''), t.get('ex', '')]
+    out.append((sc.get('close') or {}).get('zh', ''))
+    return [x for x in out if x]
+
+
+def grammar_places(lv, ids, daily, core, full):
+    """Each grammar point of the level goes to the chapter whose dialogue or whose words' example sentences use it, nearest to where the book's order would put it (never more than a third of the level away), so a
+    chapter teaches the patterns its own sentences show; a point no chapter uses keeps its place in the book's order.
+    Returns dailyId -> point ids, and how many points a chapter's sentences placed."""
+    import make_grammar as mg
+    pts = mg.parse(os.path.join(mg.DIR, '%d.txt' % lv), lv)
+    order = sorted(range(len(pts)), key=lambda i: (pts[i]['t'], i))
+    pts = [pts[i] for i in order]
+    hz_words = {d['h'] for d in full if len(d['h']) > 1}
+    zs = {d['h']: d.get('z', '') for d in full if d['l'] == lv}
+    # the chapter's other words as the engine spreads them (from HSK 3: most frequent first, each to the smallest
+    # chapter), so their example sentences, which the chapter's cards show, count too
+    words = [list(c) for c in core]
+    if lv >= 3:
+        taken = {h for c in core for h in c}
+        rest = sorted((d for d in full if d['l'] == lv and d['h'] not in taken), key=lambda d: -(d.get('f') or 0))
+        for d in rest:
+            i = min(range(count := len(ids)), key=lambda i: (len(words[i]), i))
+            words[i].append(d['h'])
+    sents = []
+    for i, did in enumerate(ids):
+        sents.append(sentences(daily[did]) + [zs[h] for h in words[i] if zs.get(h)])
+    n, count = len(pts), len(ids)
+    cap = -(-n // count) + 2
+    reach = max(2, round(count / 3))
+    out = [[] for _ in ids]
+    by_use = 0
+    used = set()
+    for k, p in enumerate(pts):
+        pos = min(count - 1, k * count // n)
+        longer = mg.inside(p, hz_words)
+        uses = [i for i in range(count) if any(mg.fits(p, z, longer) for z in sents[i])]
+        best = None
+        for i in sorted(uses, key=lambda i: (abs(i - pos), i)):
+            if abs(i - pos) <= reach and len(out[i]) < cap:
+                best = i
+                break
+        if best is None:
+            best = pos
+        else:
+            by_use += 1
+            used.add(p['id'])
+        out[best].append(p['id'])
+    # no chapter without a pattern to practise: an empty one takes a book-order point from its nearest neighbour
+    for i in range(count):
+        while not out[i]:
+            donors = sorted((j for j in range(count) if len(out[j]) > 1), key=lambda j: (abs(j - i), -len(out[j])))
+            j = donors[0]
+            free = [x for x in out[j] if x not in used] or out[j]
+            x = free[0] if j > i else free[-1]
+            out[j].remove(x)
+            out[i].append(x)
+    return {did: out[i] for i, did in enumerate(ids)}, by_use, n
+
+
+
 def main():
     words = load_vocab()
     lex = {h for _, h, _ in words}
@@ -207,6 +307,10 @@ def main():
     for l, h, _ in words:
         level_of[h].add(l)
     daily = {sc['id']: sc for sc in json.load(open(DAILY, encoding='utf8'))}
+    with open(VOCAB, encoding='utf8') as fh:
+        full = [json.loads(x.strip().rstrip(',')) for x in fh if x.strip().startswith('{')]
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    gram = {}
     chapters = chapter_ids()
     result = {}
     report = []
@@ -233,8 +337,18 @@ def main():
             best = max(range(len(ids)), key=lambda i: (counts[i][h], -i))
             core[best].append(h)
         said = sum(len(x) for x in core)
-        # the second source: the word's English meaning against each chapter's topic stems
         placed = {h for x in core for h in x}
+        by_hand = 0
+        for i, did in enumerate(ids):
+            for h in HAND.get(did, '').split():
+                if lv not in level_of.get(h, ()):
+                    sys.exit('HAND %s: %s is not an HSK %d word' % (did, h, lv))
+                if h in placed:
+                    sys.exit('HAND %s: %s already has a chapter' % (did, h))
+                core[i].append(h)
+                placed.add(h)
+                by_hand += 1
+        # the third source: the word's English meaning against each chapter's topic stems
         pats = [[re.compile(r'(?<![a-z])' + re.escape(t)) for t in TOPICS[did].split()] for did in ids]
         by_topic = 0
         for l, h, em in words:
@@ -250,11 +364,15 @@ def main():
             placed.add(h)
             by_topic += 1
         total = sum(1 for l, _, _ in words if l == lv)
-        got = said + by_topic
-        report.append('HSK %d: %d of %d words have a chapter (dialogue %d, meaning %d) = %d%%; per chapter %s'
-                      % (lv, got, total, said, by_topic, round(100 * got / total), [len(x) for x in core]))
+        got = said + by_hand + by_topic
+        report.append('HSK %d: %d of %d words have a chapter (dialogue %d, by hand %d, meaning %d) = %d%%; per chapter %s'
+                      % (lv, got, total, said, by_hand, by_topic, round(100 * got / total), [len(x) for x in core]))
         for did, ws in zip(ids, core):
             result[did] = sorted(ws)
+        places, by_use, npts = grammar_places(lv, ids, daily, core, full)
+        gram.update(places)
+        report.append('       grammar: %d of %d points placed by the chapter\'s own sentences; per chapter %s'
+                      % (by_use, npts, [len(places[d]) for d in ids]))
     lines = [
         '// GENERATED by mobile/tool/make_syllabus_core.py from content/speak/daily_talk.json and content/vocab.json.',
         '// Do not edit by hand: change the dialogues or the chapters, then run the tool again.',
@@ -265,6 +383,12 @@ def main():
     for did in sorted(result):
         ws = ', '.join("'%s'" % h for h in result[did])
         lines.append("  '%s': [%s]," % (did, ws))
+    lines.append('};')
+    lines.append('')
+    lines.append('/// dailyId -> the grammar points (ids) its chapter teaches: the ones its dialogue and core words use first')
+    lines.append('const syllabusGrammar = <String, List<String>>{')
+    for did in sorted(gram):
+        lines.append("  '%s': [%s]," % (did, ', '.join("'%s'" % g for g in gram[did])))
     lines.append('};')
     lines.append('')
     with open(OUT, 'w', encoding='utf8') as fh:

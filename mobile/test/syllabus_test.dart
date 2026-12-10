@@ -229,6 +229,48 @@ void main() {
     expect(hanNum(20), '二十');
   });
 
+  test('every chapter has a full core of topic words, its own patterns and its own language note', () async {
+    final a = await bootFresh(withProgress: true);
+    final cs = File('assets/fonts/charset.txt').readAsStringSync().runes.toSet();
+    final han = RegExp(r'[\u4e00-\u9fff]');
+    for (var lv = 1; lv <= 6; lv++) {
+      final chs = SyllabusEngine.chaptersFor(a, lv);
+      // the word pillar asks for core words only: every chapter has at least 12 that fit it
+      for (final ch in chs) {
+        expect(ch.core, greaterThanOrEqualTo(lv == 1 ? 6 : 12), reason: '${ch.id} core ${ch.core}');
+        expect(ch.grammar, isNotEmpty, reason: '${ch.id} has no pattern');
+      }
+      // every grammar point of the level is taught exactly once
+      final ids = [for (final ch in chs) ...ch.grammar.map((g) => g.id)];
+      expect(ids.toSet().length, ids.length, reason: 'HSK $lv repeats a point');
+      expect(ids.length, a.gram!.inBook('h3', lv).length, reason: 'HSK $lv lost a point');
+      // HSK 4-6: one language note per chapter, never the same twice
+      if (lv >= 4) {
+        final tips = [for (final ch in chs) ch.l1Tip['id']!];
+        expect(tips.toSet().length, chs.length, reason: 'HSK $lv repeats a language note');
+        for (final ch in chs) {
+          for (final lang in const ['id', 'en', 'th', 'vi']) {
+            final tip = ch.l1Tip[lang]!;
+            expect(tip.trim(), isNotEmpty);
+            for (final m in han.allMatches(tip)) {
+              expect(cs.contains(m.group(0)!.runes.first), isTrue, reason: '${m.group(0)} not in the fonts (${ch.id})');
+            }
+          }
+        }
+      }
+    }
+    // the patterns land where tool/make_syllabus_core.py placed them (by the chapter's own sentences)
+    for (var lv = 1; lv <= 6; lv++) {
+      final book = {for (final g in a.gram!.inBook('h3', lv)) g.id};
+      for (final ch in SyllabusEngine.chaptersFor(a, lv)) {
+        final mine = {for (final g in ch.grammar) g.id};
+        for (final id in syllabusGrammar[ch.dailyId] ?? const <String>[]) {
+          if (book.contains(id)) expect(mine.contains(id), isTrue, reason: '$id should be in ${ch.id}');
+        }
+      }
+    }
+  });
+
   test('each level has its own culture notes, written in the fonts the app ships', () {
     final cs = File('assets/fonts/charset.txt').readAsStringSync().runes.toSet();
     final han = RegExp(r'[\u4e00-\u9fff]');

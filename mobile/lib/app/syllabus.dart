@@ -14,6 +14,7 @@ import '../engine/learn.dart';
 import 'app.dart';
 import 'grammar.dart';
 import 'syllabus_core.g.dart';
+import 'syllabus_tips.dart';
 import 'syllabus_i18n.dart';
 
 /// Current unlock/mastery status of a syllabus chapter or BCT module.
@@ -475,14 +476,24 @@ class SyllabusEngine {
       for (var i = 0; i < count; i++) [...(core[i]..sort(byFreq)), ...(extra[i]..sort(byFreq))],
     ];
 
-    // 2. Distribute spiral grammar points (already ordered by learning tier in GBook.inBook)
+    // 2. Grammar points: each where the chapter's own dialogue and word sentences use it (syllabusGrammar, made by
+    //    tool/make_syllabus_core.py), else at its place in the book's order (GBook.inBook is ordered by stage)
     final gPts = a.gram?.inBook('h3', lv) ?? const <GPoint>[];
     final gBuckets = List.generate(count, (_) => <GPoint>[]);
-    if (gPts.isNotEmpty) {
-      for (var i = 0; i < gPts.length; i++) {
-        final target = (i * count ~/ gPts.length).clamp(0, count - 1);
-        gBuckets[target].add(gPts[i]);
+    final byId = {for (final g in gPts) g.id: g};
+    final placedG = <String>{};
+    for (var i = 0; i < count; i++) {
+      for (final id in syllabusGrammar[specs[i].dailyId] ?? const <String>[]) {
+        final g = byId[id];
+        if (g != null && placedG.add(id)) gBuckets[i].add(g);
       }
+    }
+    for (var i = 0; i < gPts.length; i++) {
+      if (placedG.contains(gPts[i].id)) continue;
+      gBuckets[(i * count ~/ gPts.length).clamp(0, count - 1)].add(gPts[i]);
+    }
+    for (final b in gBuckets) {
+      b.sort((x, y) => gPts.indexOf(x).compareTo(gPts.indexOf(y)));
     }
 
     // 3. Build SyllabusChapter instances with 4–6 high-yield root characters per chapter (认写分流)
@@ -1139,7 +1150,10 @@ List<_HskSpec> _makeLevelSpecs(int lv, List<(String zh, String daily, String id,
       rows[i].$2,
       {'id': rows[i].$3, 'en': rows[i].$4, 'th': rows[i].$5, 'vi': rows[i].$6},
       rows[i].$7.split('').where((c) => c.trim().isNotEmpty).toSet(),
-      i % 3 == 0 ? _tipBaBei : (i % 3 == 1 ? _tipLeAspect : _tipModifierDe),
+      switch (syllabusTips[rows[i].$2]) {
+        final t? => {'id': t[0], 'en': t[1], 'th': t[2], 'vi': t[3]},
+        _ => i % 3 == 0 ? _tipBaBei : (i % 3 == 1 ? _tipLeAspect : _tipModifierDe),
+      },
     ),
 ];
 

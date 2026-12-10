@@ -18,6 +18,7 @@ import 'icons.dart';
 import 'kit.dart';
 import 'syllabus_scroll.dart';
 import 'theme.dart';
+import 'write_sheet.dart' show openWriteSheet;
 
 /// Shared 1-click direct execution used by Home's Unified Card, Laoshi Huhu, and the Syllabus Path.
 /// Launches the learner straight into the next uncompleted pillar without extra intermediate screens.
@@ -49,8 +50,11 @@ Future<void> launchSyllabusNextStep(BuildContext context) async {
         if (mod != null) SyllabusEngine.markGrammarDone(app, mod.id);
         app.go('grammar');
       case NextPillarKind.mission:
-        if (mod != null) SyllabusEngine.markMissionDone(app, mod.id);
-        app.go('talk');
+        if (mod != null) {
+          await _bctMission(mod);
+        } else {
+          app.go('talk');
+        }
       case NextPillarKind.nextChapter || NextPillarKind.stage0:
         app.go('syllabus');
     }
@@ -1235,11 +1239,17 @@ class _HskChapterDetailSheetState extends State<_HskChapterDetailSheet> {
                       ),
                       const SizedBox(width: 8),
                       Press(
-                        onTap: () {
+                        onTap: () async {
+                          // the 田字格 writing sheet with the chapter's root characters; done once it closes
+                          final chars = ch.rootChars.join();
+                          final py = [
+                            for (final c in ch.rootChars)
+                              ch.words.where((w) => w.h == c).firstOrNull?.p ?? '',
+                          ].where((x) => x.isNotEmpty).join(' · ');
+                          await openWriteSheet(context, hanzi: chars, pinyin: py);
                           SyllabusEngine.markStrokeBonusDone(app, ch.id);
-                          setState(() {});
+                          if (mounted) setState(() {});
                           widget.onRefresh();
-                          app.toast('${ch.rootChars.join(' · ')} ${copy.doneChip}');
                         },
                         label: live.strokeBonusDone ? copy.doneChip : copy.goAction,
                         child: Container(
@@ -1594,9 +1604,16 @@ void _bctGrammar(BctModule mod) {
   app.go('grammar');
 }
 
-void _bctMission(BctModule mod) {
+/// the module's own business dialogue (content/speak/bct_missions.py), played like a daily conversation
+Future<void> _bctMission(BctModule mod) async {
+  final bank = await app.ensureDailyTalk();
   SyllabusEngine.markMissionDone(app, mod.id);
-  app.go('talk');
+  if (bank?.all.any((s) => s.id == mod.id) ?? false) {
+    dailyStart = mod.id;
+    app.go('dailytalk');
+  } else {
+    app.go('talk');
+  }
 }
 
 /// the chosen chapter under the scroll: its seal, name and place, the three pillars, one main action
