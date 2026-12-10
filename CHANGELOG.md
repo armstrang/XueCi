@@ -8,6 +8,11 @@ Regular changes to main produce alpha test builds. An explicitly authorized fina
 - Restore without losing anything: Merge Progress combines this phone with the backup (the newest review of each word wins, study days and rewards add up, a realm never goes down), or Full Replace swaps everything. One tap undoes the last restore. Older backup codes still work.
 - Free Google Drive sync, off until you turn it on: your backup goes to a hidden app folder in your own Google Drive, never to a Huhulingo server. It syncs when you open the app, after you study, or when you tap Sync Now, and merges progress from your other phones.
 - Backup is one tap away: a cloud at the top of Home shows whether you are synced and opens Backup, and Backup & Sync is now the first section of Settings.
+- A path to follow: the Syllabus Map leads from Stage 0 through HSK 1–6 in chapters, and through BCT A and B in modules. Each level is drawn as a hand scroll that unrolls one landscape through the four seasons. Each chapter stands at a place that fits its topic, a finished chapter gets a red seal, and a culture note closes each season.
+- Every chapter teaches what its own conversation says: its core words, the grammar patterns its sentences use, a short note on a mistake speakers of your language often make, and the conversation itself as the chapter's mission. A chapter is sealed when most of its core words are strong, every pattern has been practised and the conversation has been played to the end.
+- BCT modules work the same way, each with a business conversation of its own, from a first day at work to closing a deal.
+- Home's Today card is now the chapter card: the chapter you are on, its three pillars, and one Start for its words and today's reviews. The full map is one tap away.
+- Know a chapter already? A short test lets you skip it, and the progress you already have counts toward the chapters.
 
 ## v2.0
 
