@@ -339,38 +339,23 @@ def example_text(p):
     return ''.join(parts)
 
 
-def grammar_places(lv, ids, daily, core, full):
-    """Each grammar point of the level goes to the chapter whose dialogue or whose words' example sentences use it, nearest to where the book's order would put it (never more than a third of the level away), so a
-    chapter teaches the patterns its own sentences show; a point no chapter uses keeps its place in the book's order.
-    Returns dailyId -> point ids, and how many points a chapter's sentences placed."""
+def place(pts, sents, core, inside, hz_words):
+    """Puts each point (in the book's learning order) in the chapter whose sentences use it, nearest to where the order
+    would put it (never more than a third of the chapters away, at most an even share + 2 each); else in the chapter
+    whose core words its own examples use; else where the order puts it. Every chapter gets at least one.
+    Returns the point ids per chapter and how many were placed by use and by topic."""
     import make_grammar as mg
-    pts = mg.parse(os.path.join(mg.DIR, '%d.txt' % lv), lv)
-    order = sorted(range(len(pts)), key=lambda i: (pts[i]['t'], i))
-    pts = [pts[i] for i in order]
-    hz_words = {d['h'] for d in full if len(d['h']) > 1}
-    zs = {d['h']: d.get('z', '') for d in full if d['l'] == lv}
-    # the chapter's other words as the engine spreads them (from HSK 3: most frequent first, each to the smallest
-    # chapter), so their example sentences, which the chapter's cards show, count too
-    words = [list(c) for c in core]
-    if lv >= 3:
-        taken = {h for c in core for h in c}
-        rest = sorted((d for d in full if d['l'] == lv and d['h'] not in taken), key=lambda d: -(d.get('f') or 0))
-        for d in rest:
-            i = min(range(count := len(ids)), key=lambda i: (len(words[i]), i))
-            words[i].append(d['h'])
-    sents = []
-    for i, did in enumerate(ids):
-        sents.append(sentences(daily[did]) + [zs[h] for h in words[i] if zs.get(h)])
-    n, count = len(pts), len(ids)
+    fits = mg.fits
+    n, count = len(pts), len(sents)
     cap = -(-n // count) + 2
     reach = max(2, round(count / 3))
-    out = [[] for _ in ids]
+    out = [[] for _ in range(count)]
     by_use = by_theme = 0
     used = set()
     for k, p in enumerate(pts):
         pos = min(count - 1, k * count // n)
-        longer = mg.inside(p, hz_words)
-        uses = [i for i in range(count) if any(mg.fits(p, z, longer) for z in sents[i])]
+        longer = inside(p, hz_words)
+        uses = [i for i in range(count) if any(fits(p, z, longer) for z in sents[i])]
         best = None
         for i in sorted(uses, key=lambda i: (abs(i - pos), i)):
             if abs(i - pos) <= reach and len(out[i]) < cap:
@@ -402,8 +387,33 @@ def grammar_places(lv, ids, daily, core, full):
             x = free[0] if j > i else free[-1]
             out[j].remove(x)
             out[i].append(x)
-    return {did: out[i] for i, did in enumerate(ids)}, (by_use, by_theme), n
+    return out, by_use, by_theme
 
+
+def grammar_places(lv, ids, daily, core, full):
+    """Each grammar point of the level goes to the chapter whose dialogue or whose words' example sentences use it, nearest to where the book's order would put it (never more than a third of the level away), so a
+    chapter teaches the patterns its own sentences show; a point no chapter uses keeps its place in the book's order.
+    Returns dailyId -> point ids, and how many points a chapter's sentences placed."""
+    import make_grammar as mg
+    pts = mg.parse(os.path.join(mg.DIR, '%d.txt' % lv), lv)
+    order = sorted(range(len(pts)), key=lambda i: (pts[i]['t'], i))
+    pts = [pts[i] for i in order]
+    hz_words = {d['h'] for d in full if len(d['h']) > 1}
+    zs = {d['h']: d.get('z', '') for d in full if d['l'] == lv}
+    # the chapter's other words as the engine spreads them (from HSK 3: most frequent first, each to the smallest
+    # chapter), so their example sentences, which the chapter's cards show, count too
+    words = [list(c) for c in core]
+    if lv >= 3:
+        taken = {h for c in core for h in c}
+        rest = sorted((d for d in full if d['l'] == lv and d['h'] not in taken), key=lambda d: -(d.get('f') or 0))
+        for d in rest:
+            i = min(range(count := len(ids)), key=lambda i: (len(words[i]), i))
+            words[i].append(d['h'])
+    sents = []
+    for i, did in enumerate(ids):
+        sents.append(sentences(daily[did]) + [zs[h] for h in words[i] if zs.get(h)])
+    out, by_use, by_theme = place(pts, sents, core, mg.inside, hz_words)
+    return {did: out[i] for i, did in enumerate(ids)}, (by_use, by_theme), len(pts)
 
 
 def bct_core(daily, lex, maxlen):
@@ -432,6 +442,34 @@ def bct_core(daily, lex, maxlen):
             out[i] = [h for h in said[i] if common[h] < len(ids) / 2 and h not in taken]
             taken.update(out[i])
     return out
+
+
+def bct_grammar(daily, bct, full):
+    """The BCT book's points (BCT A = the grammar files' `v: bct A`, B = `bct B`), in the app's learning order (stage,
+    then file order 1-6, x), each placed in the module whose business dialogue or core words' example sentences use it,
+    with the same rules as the HSK chapters ([place]). Returns module id -> point ids, and the counts per book."""
+    import make_grammar as mg
+    with open(os.path.join(ROOT, 'content', 'bct', 'words.json'), encoding='utf8') as fh:
+        bw = json.load(fh)
+    zs = {w['h']: w.get('z', '') for w in bw}
+    hz_words = {d['h'] for d in full if len(d['h']) > 1} | {w['h'] for w in bw if len(w['h']) > 1}
+    allp = []
+    for level in [*range(1, 7), 0]:
+        path = os.path.join(mg.DIR, f'{level}.txt' if level else 'x.txt')
+        if os.path.exists(path):
+            allp += mg.parse(path, level)
+    out, counts = {}, {}
+    for book, lv in (('a', 1), ('b', 2)):
+        pts = [p for p in allp if (p.get('v') or {}).get('bct') == lv]
+        order = sorted(range(len(pts)), key=lambda i: (pts[i]['t'], i))
+        pts = [pts[i] for i in order]
+        ids = sorted(i for i, sc in daily.items() if sc.get('bct') and i[1] == book)
+        core = [bct[i] for i in ids]
+        sents = [sentences(daily[i]) + [zs[h] for h in bct[i] if zs.get(h)] for i in ids]
+        got, by_use, by_theme = place(pts, sents, core, mg.inside, hz_words)
+        out.update({i: got[k] for k, i in enumerate(ids)})
+        counts[book] = (by_use, by_theme, len(pts), [len(x) for x in got])
+    return out, counts
 
 
 def main():
@@ -513,6 +551,10 @@ def main():
     bct = bct_core(daily, lex, maxlen)
     report.append('BCT: words of the book its business dialogue says, per module %s'
                   % ', '.join('%s %d' % (m, len(bct[m])) for m in sorted(bct)))
+    bgram, bcounts = bct_grammar(daily, bct, full)
+    for book, (by_use, by_theme, npts, per) in bcounts.items():
+        report.append('BCT %s grammar: %d of %d points placed by the module\'s own sentences, %d more by examples '
+                      'about its words; per module %s' % (book.upper(), by_use, npts, by_theme, per))
     lines = [
         '// GENERATED by mobile/tool/make_syllabus_core.py from content/speak/daily_talk.json and content/vocab.json.',
         '// Do not edit by hand: change the dialogues or the chapters, then run the tool again.',
@@ -536,6 +578,12 @@ def main():
     lines.append('const syllabusBctCore = <String, List<String>>{')
     for mid in sorted(bct):
         lines.append("  '%s': [%s]," % (mid, ', '.join("'%s'" % h for h in bct[mid])))
+    lines.append('};')
+    lines.append('')
+    lines.append('/// BCT module id -> the BCT grammar points (ids) it teaches: the ones its dialogue and core words use first')
+    lines.append('const syllabusBctGrammar = <String, List<String>>{')
+    for mid in sorted(bgram):
+        lines.append("  '%s': [%s]," % (mid, ', '.join("'%s'" % g for g in bgram[mid])))
     lines.append('};')
     lines.append('')
     with open(OUT, 'w', encoding='utf8') as fh:

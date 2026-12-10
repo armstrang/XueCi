@@ -890,7 +890,7 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
                 const SizedBox(height: 8),
                 _pillarTile(
                   p,
-                  title: copy.pillar2Title,
+                  title: '${copy.pillar2Title} (${mod.grammar.length})',
                   done: mp.grammarDone,
                   cta: copy.goAction,
                   doneLabel: copy.doneChip,

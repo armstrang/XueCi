@@ -531,7 +531,10 @@ class SyllabusEngine {
           core: core[i].length,
           grammar: List.unmodifiable(gBuckets[i]),
           rootChars: _pickRootChars(buckets[i].take(math.max(core[i].length, math.min(12, buckets[i].length))).toList()),
-          l1Tip: specs[i].l1Tip,
+          l1Tip: switch (syllabusTips[specs[i].dailyId]) {
+            final t? => {'id': t[0], 'en': t[1], 'th': t[2], 'vi': t[3]},
+            _ => specs[i].l1Tip,
+          },
         ),
     ];
   }
@@ -732,9 +735,22 @@ class SyllabusEngine {
       }
       cores.add(c);
     }
+    // the book's points: first where the module's dialogue and core words use them (syllabusBctGrammar,
+    // make_syllabus_core.py), any point it does not list where the book's order puts it; each module in learning order
     final gBuckets = List.generate(count, (_) => <GPoint>[]);
+    final rank = {for (var k = 0; k < gPts.length; k++) gPts[k].id: k};
+    final placed = <String>{};
+    for (var i = 0; i < count; i++) {
+      for (final id in syllabusBctGrammar['b$bk-${(i + 1).toString().padLeft(2, '0')}'] ?? const <String>[]) {
+        final k = rank[id];
+        if (k != null && placed.add(id)) gBuckets[i].add(gPts[k]);
+      }
+    }
     for (var k = 0; k < gPts.length; k++) {
-      gBuckets[(k * count ~/ gPts.length).clamp(0, count - 1)].add(gPts[k]);
+      if (!placed.contains(gPts[k].id)) gBuckets[(k * count ~/ gPts.length).clamp(0, count - 1)].add(gPts[k]);
+    }
+    for (final b in gBuckets) {
+      b.sort((x, y) => rank[x.id]! - rank[y.id]!);
     }
 
     return [

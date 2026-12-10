@@ -1,9 +1,229 @@
-/// The language note (Catatan Bahasa Ibu) of each HSK 4–6 chapter (Claude, Dec 2026): one point where Indonesian,
+/// The language note (Catatan Bahasa Ibu) of each HSK 1–6 chapter (Claude, Dec 2026): one point where Indonesian,
 /// English, Thai or Vietnamese speakers tend to slip, tied to the chapter's own topic, with a sentence from it.
-/// HSK 1–3 keep theirs in `syllabus.dart`. id, en, th, vi; every hanzi must be in the font subset (syllabus_test).
+/// id, en, th, vi; every hanzi must be in the font subset (syllabus_test). A chapter missing here falls back to the
+/// general notes in `syllabus.dart`.
 library;
 
 const syllabusTips = <String, List<String>>{
+  // HSK 1
+  'h1-01': [
+    'Kata tanya tetap di tempat jawabannya: 你叫什么名字？ → 我叫小王. Tidak dipindah ke depan.',
+    'The question word stays where the answer goes: 你叫什么名字？ → 我叫小王. It does not move to the front.',
+    'คำถามวางตรงที่คำตอบจะอยู่ เหมือนภาษาไทย: 你叫什么名字？ → 我叫小王',
+    'Từ để hỏi đứng đúng chỗ của câu trả lời: 你叫什么名字？ → 我叫小王.',
+  ],
+  'h1-02': [
+    '的 di belakang kata sifat berarti "yang …": 辣的 (yang pedas), 不辣的 (yang tidak pedas). Bendanya tidak perlu diulang.',
+    '的 after an adjective means "the … one": 辣的 (the spicy one), 不辣的. No need to repeat the noun.',
+    '的 หลังคำคุณศัพท์แปลว่า "แบบ…": 辣的 (แบบเผ็ด) 不辣的 (แบบไม่เผ็ด) ไม่ต้องพูดคำนามซ้ำ',
+    '的 sau tính từ nghĩa là "loại …": 辣的 (loại cay), 不辣的 (loại không cay). Không cần nhắc lại danh từ.',
+  ],
+  'h1-03': [
+    'Sebelum kata satuan pakai 两, bukan 二: 两斤苹果, 两块钱. 二 untuk menghitung angka: 十二.',
+    'Before a measure word use 两, not 二: 两斤苹果, 两块钱. 二 is for counting numbers: 十二.',
+    'หน้าลักษณนามใช้ 两 ไม่ใช่ 二: 两斤苹果 两块钱 ส่วน 二 ใช้นับเลข: 十二',
+    'Trước lượng từ dùng 两, không dùng 二: 两斤苹果, 两块钱. 二 dùng khi đếm số: 十二.',
+  ],
+  'h1-04': [
+    'Waktu disebut dari yang besar ke yang kecil, lalu baru kata kerjanya: 我们明天下午三点看电影.',
+    'Say the time from big to small, before the verb: 我们明天下午三点看电影.',
+    'บอกเวลาจากหน่วยใหญ่ไปเล็ก และวางก่อนกริยา: 我们明天下午三点看电影',
+    'Nói thời gian từ lớn đến nhỏ, đặt trước động từ: 我们明天下午三点看电影.',
+  ],
+  'h1-05': [
+    '几 untuk jumlah kecil dan selalu butuh kata satuan: 你家有几口人？ Anggota keluarga dihitung dengan 口.',
+    '几 asks about small numbers and needs a measure word: 你家有几口人？ Family members are counted with 口.',
+    '几 ใช้ถามจำนวนน้อยและต้องมีลักษณนาม: 你家有几口人？ สมาชิกครอบครัวใช้ลักษณนาม 口',
+    '几 hỏi số lượng nhỏ và cần lượng từ: 你家有几口人？ Người trong gia đình đếm bằng 口.',
+  ],
+  'h1-18': [
+    'Kata letak ditaruh SETELAH bendanya: 银行旁边 (di samping bank), 桌子上 (di atas meja). Kebalikan dari bahasa Indonesia.',
+    'The position word comes AFTER the thing: 银行旁边 (next to the bank), 桌子上 (on the table).',
+    'คำบอกตำแหน่งวางหลังสิ่งของ: 银行旁边 (ข้างธนาคาร) 桌子上 (บนโต๊ะ) กลับกันกับภาษาไทย',
+    'Từ chỉ vị trí đứng SAU sự vật: 银行旁边 (bên cạnh ngân hàng), 桌子上 (trên bàn). Ngược với tiếng Việt.',
+  ],
+  'h1-19': [
+    'Naik kendaraan pakai 坐: 坐地铁, 坐出租车, 坐飞机. Sepeda dan motor pakai 骑.',
+    'Taking a vehicle is 坐: 坐地铁, 坐出租车, 坐飞机. Bikes and motorbikes use 骑.',
+    'ขึ้นยานพาหนะใช้ 坐: 坐地铁 坐出租车 坐飞机 ส่วนจักรยานและมอเตอร์ไซค์ใช้ 骑',
+    'Đi tàu, xe dùng 坐: 坐地铁, 坐出租车, 坐飞机. Xe đạp, xe máy dùng 骑.',
+  ],
+  'h1-07': [
+    '会 juga berarti "akan (kemungkinan)": 下午会下雨吗？ Bukan hanya "bisa".',
+    '会 also means "will (probably)": 下午会下雨吗？ Not only "can".',
+    '会 แปลว่า "น่าจะ…" ได้ด้วย: 下午会下雨吗？ (บ่ายนี้ฝนจะตกไหม) ไม่ได้แปลว่า "ทำเป็น" อย่างเดียว',
+    '会 còn có nghĩa "sẽ (có thể)": 下午会下雨吗？ không chỉ là "biết".',
+  ],
+  'h1-15': [
+    '喜欢 langsung diikuti kata kerja: 我喜欢看书, 我喜欢游泳. Tidak perlu kata tambahan.',
+    '喜欢 takes a verb directly: 我喜欢看书 (I like reading). No "to" or "-ing".',
+    '喜欢 ตามด้วยกริยาได้เลย: 我喜欢看书 我喜欢游泳',
+    '喜欢 đi thẳng với động từ: 我喜欢看书, 我喜欢游泳.',
+  ],
+  'h1-09': [
+    '吧 di akhir kalimat membuat ajakan, seperti "yuk": 我们一起吃晚饭吧.',
+    '吧 at the end turns it into a suggestion, like "let\'s": 我们一起吃晚饭吧.',
+    '吧 ท้ายประโยคใช้ชวน เหมือน "…กันเถอะ": 我们一起吃晚饭吧',
+    '吧 cuối câu dùng để rủ, giống "… nhé": 我们一起吃晚饭吧.',
+  ],
+  // HSK 2
+  'h2-01': [
+    'Arah pakai 往 sebelum kata kerja: 往前走, 往左转.',
+    'Directions take 往 before the verb: 往前走, 往左转.',
+    'บอกทิศทางด้วย 往 หน้ากริยา: 往前走 (เดินตรงไป) 往左转 (เลี้ยวซ้าย)',
+    'Chỉ hướng dùng 往 trước động từ: 往前走, 往左转.',
+  ],
+  'h2-03': [
+    'Pertanyaan pilihan pakai 还是: 靠窗还是靠过道？ Kalimat biasa pakai 或者: 上午或者下午都可以.',
+    'Either-or questions use 还是: 靠窗还是靠过道？ Statements use 或者: 上午或者下午都可以.',
+    'คำถามให้เลือกใช้ 还是: 靠窗还是靠过道？ ประโยคบอกเล่าใช้ 或者: 上午或者下午都可以',
+    'Câu hỏi lựa chọn dùng 还是: 靠窗还是靠过道？ Câu kể dùng 或者: 上午或者下午都可以.',
+  ],
+  'h2-04': [
+    'Tanya nama keluarga dengan sopan: 您贵姓？ Jawabnya 我姓王, tanpa 贵. 贵 hanya untuk lawan bicara.',
+    'Ask a surname politely: 您贵姓？ Answer 我姓王, without 贵: it is only for the other person.',
+    'ถามนามสกุลอย่างสุภาพ: 您贵姓？ ตอบว่า 我姓王 ไม่ใส่ 贵 เพราะ 贵 ใช้กับอีกฝ่ายเท่านั้น',
+    'Hỏi họ lịch sự: 您贵姓？ Trả lời 我姓王, không có 贵, vì 贵 chỉ dùng cho người đối diện.',
+  ],
+  'h2-06': [
+    'Minta yang "sedikit lebih …": kata sifat + 一点: 有大一点的吗？ Bukan 一点大.',
+    'For "a bit more …": adjective + 一点: 有大一点的吗？ Not 一点大.',
+    'ขอ "…กว่านี้หน่อย": คำคุณศัพท์ + 一点: 有大一点的吗？ ไม่ใช่ 一点大',
+    'Muốn "… hơn một chút": tính từ + 一点: 有大一点的吗？ Không nói 一点大.',
+  ],
+  'h2-12': [
+    'Kata kerja + 一下 membuat permintaan lebih halus: 请数一下, 请出示一下护照.',
+    'Verb + 一下 makes a request softer: 请数一下, 请出示一下护照.',
+    'กริยา + 一下 ทำให้คำขอนุ่มนวลขึ้น: 请数一下 请出示一下护照',
+    'Động từ + 一下 làm lời nhờ nhẹ nhàng hơn: 请数一下, 请出示一下护照.',
+  ],
+  'h2-18': [
+    'Berapa kali ditaruh setelah kata kerja: 一天吃三次 (sehari tiga kali). Bukan 一天三次吃.',
+    'How many times goes after the verb: 一天吃三次 (three times a day), not 一天三次吃.',
+    'จำนวนครั้งวางหลังกริยา: 一天吃三次 (วันละสามครั้ง) ไม่ใช่ 一天三次吃',
+    'Số lần đặt sau động từ: 一天吃三次 (ngày ba lần), không nói 一天三次吃.',
+  ],
+  'h2-09': [
+    'Hasilnya ditaruh tepat setelah kata kerja: 剪短一点 (potong lebih pendek), 剪好了 (sudah selesai dipotong).',
+    'The result sits right after the verb: 剪短一点 (cut it a bit shorter), 剪好了 (the cut is done).',
+    'ผลของการกระทำวางติดหลังกริยา: 剪短一点 (ตัดให้สั้นลงหน่อย) 剪好了 (ตัดเสร็จแล้ว)',
+    'Kết quả đứng ngay sau động từ: 剪短一点 (cắt ngắn thêm chút), 剪好了 (cắt xong rồi).',
+  ],
+  'h2-10': [
+    '会 untuk kemampuan yang dipelajari: 我会游泳. 能 untuk sanggup saat itu: 今天我不能去.',
+    '会 is a learned skill: 我会游泳. 能 is being able right now: 今天我不能去.',
+    '会 คือทำเป็นเพราะเรียนมา: 我会游泳 ส่วน 能 คือทำได้ในตอนนั้น: 今天我不能去',
+    '会 là biết làm nhờ học: 我会游泳. 能 là làm được lúc đó: 今天我不能去.',
+  ],
+  'h2-15': [
+    'Bentuk A不A sudah jadi pertanyaan: 要不要去？ 好不好？ Jangan tambah 吗 lagi.',
+    'A-not-A is a question by itself: 要不要去？ 好不好？ Do not add 吗.',
+    'รูป A不A เป็นคำถามได้เอง: 要不要去？ 好不好？ ไม่ต้องเติม 吗',
+    'Dạng A不A tự thành câu hỏi: 要不要去？ 好不好？ Đừng thêm 吗.',
+  ],
+  'h2-17': [
+    'Membandingkan: A 比 B + kata sifat: 这个比那个大. Jangan tambah 很: bukan 比那个很大.',
+    'Compare with A 比 B + adjective: 这个比那个大. No 很: not 比那个很大.',
+    'เปรียบเทียบด้วย A 比 B + คำคุณศัพท์: 这个比那个大 ห้ามใส่ 很: ไม่ใช่ 比那个很大',
+    'So sánh: A 比 B + tính từ: 这个比那个大. Không thêm 很: không nói 比那个很大.',
+  ],
+  // HSK 3
+  'h3-01': [
+    'Tanya "sudah …?" dengan 了吗: 您预订房间了吗？ Jawab 订了, atau 还没订 (tanpa 了).',
+    'Ask "have you …?" with 了吗: 您预订房间了吗？ Answer 订了, or 还没订 (no 了).',
+    'ถาม "…แล้วหรือยัง" ด้วย 了吗: 您预订房间了吗？ ตอบ 订了 หรือ 还没订 (ไม่มี 了)',
+    'Hỏi "đã … chưa" bằng 了吗: 您预订房间了吗？ Trả lời 订了, hoặc 还没订 (không có 了).',
+  ],
+  'h3-02': [
+    'Sudah berapa lama ditaruh di akhir dengan 了: 我感冒三天了 (sudah tiga hari pilek).',
+    'How long it has lasted goes at the end with 了: 我感冒三天了 (I have had a cold for three days).',
+    'เป็นมานานเท่าไรวางท้ายประโยคพร้อม 了: 我感冒三天了 (เป็นหวัดมาสามวันแล้ว)',
+    'Đã bao lâu thì đặt cuối câu với 了: 我感冒三天了 (bị cảm ba ngày rồi).',
+  ],
+  'h3-03': [
+    'Memindah waktu: 改到 + waktu baru: 我们改到星期五吧. Waktunya di belakang 到.',
+    'Moving a time: 改到 + the new time: 我们改到星期五吧.',
+    'เลื่อนเวลา: 改到 + เวลาใหม่: 我们改到星期五吧',
+    'Dời lịch: 改到 + thời gian mới: 我们改到星期五吧.',
+  ],
+  'h3-04': [
+    'Tanya ada atau tidak dengan 有没有: 里面有没有电池？ Jawab 有 atau 没有, bukan 不有.',
+    'Ask whether there is something with 有没有: 里面有没有电池？ Answer 有 or 没有, never 不有.',
+    'ถามว่ามีหรือไม่ด้วย 有没有: 里面有没有电池？ ตอบ 有 หรือ 没有 ไม่ใช่ 不有',
+    'Hỏi có hay không bằng 有没有: 里面有没有电池？ Trả lời 有 hoặc 没有, không nói 不有.',
+  ],
+  'h3-05': [
+    'Minta tolong: 帮 + orang + kata kerja: 你能帮我看一下吗？ Orangnya di antara 帮 dan kata kerja.',
+    'Asking for help: 帮 + person + verb: 你能帮我看一下吗？',
+    'ขอให้ช่วย: 帮 + คน + กริยา: 你能帮我看一下吗？ (ช่วยดูให้หน่อยได้ไหม)',
+    'Nhờ giúp: 帮 + người + động từ: 你能帮我看一下吗？',
+  ],
+  'h3-06': [
+    'Dengan 把, kata kerjanya butuh hasil: 我把电池换好了. 我把电池换 saja belum lengkap.',
+    'With 把 the verb needs a result: 我把电池换好了. 我把电池换 alone is not complete.',
+    'เมื่อใช้ 把 กริยาต้องมีผลตามหลัง: 我把电池换好了 ถ้าพูดแค่ 我把电池换 ยังไม่ครบ',
+    'Với 把, động từ cần có kết quả: 我把电池换好了. Chỉ nói 我把电池换 là chưa đủ.',
+  ],
+  'h3-07': [
+    '送 + orang + barang, tanpa kata "untuk": 我想送他一盒茶.',
+    '送 takes the person, then the gift: 我想送他一盒茶. No word for "to" is needed.',
+    '送 + คน + ของ: 我想送他一盒茶 ไม่ต้องมีคำว่า "ให้"',
+    '送 + người + quà: 我想送他一盒茶, không cần chữ "cho".',
+  ],
+  'h3-08': [
+    '过 untuk pengalaman: 你看过这部电影吗？ Menyangkalnya 没看过, bukan 不看过.',
+    '过 marks experience: 你看过这部电影吗？ The negative is 没看过, never 不看过.',
+    '过 บอกประสบการณ์: 你看过这部电影吗？ ปฏิเสธว่า 没看过 ไม่ใช่ 不看过',
+    '过 chỉ trải nghiệm: 你看过这部电影吗？ Phủ định là 没看过, không phải 不看过.',
+  ],
+  'h3-09': [
+    'Ciri benda ditaruh sebelum bendanya dengan 的: 一个黑色的背包. Urutannya kebalikan dari "tas hitam".',
+    'Describe a thing before it, with 的: 一个黑色的背包 (a black backpack).',
+    'ลักษณะของสิ่งของวางหน้าคำนามพร้อม 的: 一个黑色的背包 กลับกันกับ "กระเป๋าสีดำ"',
+    'Đặc điểm đứng trước sự vật, kèm 的: 一个黑色的背包, ngược với "ba lô màu đen".',
+  ],
+  'h3-10': [
+    'Pelajaran dihitung dengan 节: 一节课, 试听一节课. Kelas sebagai kelompok dihitung dengan 个: 一个班.',
+    'Lessons are counted with 节: 一节课, 试听一节课. A class as a group takes 个: 一个班.',
+    'คาบเรียนใช้ลักษณนาม 节: 一节课 试听一节课 ส่วนห้องเรียนที่เป็นกลุ่มใช้ 个: 一个班',
+    'Tiết học đếm bằng 节: 一节课, 试听一节课. Lớp (nhóm học) đếm bằng 个: 一个班.',
+  ],
+  'h3-13': [
+    '如果…，就…: 如果你满意，你就可以搬进来. 就 ada setelah subjek bagian kedua.',
+    '如果…，就…: 如果你满意，你就可以搬进来. 就 comes after the subject of the second part.',
+    '如果…，就…: 如果你满意，你就可以搬进来 คำว่า 就 วางหลังประธานของประโยคหลัง',
+    '如果…，就…: 如果你满意，你就可以搬进来. 就 đứng sau chủ ngữ của vế sau.',
+  ],
+  'h3-14': [
+    '已经 + kata kerja + 了: 已经改好了. Tanpa 了 kalimatnya terasa belum selesai.',
+    '已经 + verb + 了: 已经改好了. Without 了 it sounds unfinished.',
+    '已经 + กริยา + 了: 已经改好了 ถ้าไม่มี 了 จะฟังเหมือนยังพูดไม่จบ',
+    '已经 + động từ + 了: 已经改好了. Thiếu 了 nghe như câu chưa xong.',
+  ],
+  'h3-16': [
+    'Untuk angka 1–9, "lebih" (多) ada setelah kata satuan: 两个多小时 (dua jam lebih). Untuk puluhan dan ratusan, sebelumnya: 一百多块.',
+    'With 1–9, "over" (多) follows the measure word: 两个多小时 (over two hours). With tens and hundreds it comes before: 一百多块.',
+    'ตัวเลข 1–9 วาง 多 (กว่า) หลังลักษณนาม: 两个多小时 (สองชั่วโมงกว่า) ถ้าเป็นหลักสิบหรือร้อยวางก่อน: 一百多块',
+    'Với số 1–9, 多 (hơn) đứng sau lượng từ: 两个多小时 (hơn hai tiếng). Với số chục, trăm thì đứng trước: 一百多块.',
+  ],
+  'h3-17': [
+    '坏了 berarti "rusak": 空调坏了. 了 menandakan keadaannya sudah berubah, jadi jangan dibuang.',
+    '坏了 means "broken": 空调坏了. The 了 shows the state has changed, so keep it.',
+    '坏了 แปลว่า "เสียแล้ว": 空调坏了 คำว่า 了 บอกว่าสภาพเปลี่ยนไปแล้ว จึงตัดทิ้งไม่ได้',
+    '坏了 nghĩa là "hỏng rồi": 空调坏了. 了 cho biết tình trạng đã thay đổi, nên đừng bỏ.',
+  ],
+  'h3-18': [
+    'Mengeluh pakai 有点 + kata sifat: 这件有点小. Meminta pakai kata sifat + 一点: 有大一点的吗？',
+    'Complain with 有点 + adjective: 这件有点小. Ask with adjective + 一点: 有大一点的吗？',
+    'บ่นใช้ 有点 + คำคุณศัพท์: 这件有点小 ขอใช้คำคุณศัพท์ + 一点: 有大一点的吗？',
+    'Phàn nàn dùng 有点 + tính từ: 这件有点小. Yêu cầu dùng tính từ + 一点: 有大一点的吗？',
+  ],
+  'h3-20': [
+    'Cara orang melakukan sesuatu: kata kerja + 得 + keterangan: 你睡得很早, 他吃得很少.',
+    'How someone does something: verb + 得 + description: 你睡得很早, 他吃得很少.',
+    'บอกว่าทำอย่างไร: กริยา + 得 + คำอธิบาย: 你睡得很早 他吃得很少',
+    'Nói ai làm việc gì ra sao: động từ + 得 + mô tả: 你睡得很早, 他吃得很少.',
+  ],
   // HSK 4
   'h4-01': [
     'Mengembalikan barang itu 退 (退货, 退钱), bukan 回. 回 untuk orang yang pulang: 我想退这件衣服.',

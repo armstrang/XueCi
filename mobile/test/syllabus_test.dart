@@ -8,6 +8,7 @@ import 'package:xueci/app/app.dart';
 import 'package:xueci/app/syllabus.dart';
 import 'package:xueci/app/syllabus_core.g.dart';
 import 'package:xueci/app/syllabus_i18n.dart';
+import 'package:xueci/app/syllabus_tips.dart';
 import 'package:xueci/engine/learn.dart';
 import 'package:xueci/app/syllabus_content.dart';
 import 'package:xueci/ui/huhu_art.dart';
@@ -245,8 +246,11 @@ void main() {
       final ids = [for (final ch in chs) ...ch.grammar.map((g) => g.id)];
       expect(ids.toSet().length, ids.length, reason: 'HSK $lv repeats a point');
       expect(ids.length, a.gram!.inBook('h3', lv).length, reason: 'HSK $lv lost a point');
-      // HSK 4-6: one language note per chapter, never the same twice
-      if (lv >= 4) {
+      // one language note per chapter, written for it (syllabus_tips.dart), never the same twice
+      for (final ch in chs) {
+        expect(syllabusTips[ch.dailyId], isNotNull, reason: '${ch.id} has no note of its own');
+      }
+      {
         final tips = [for (final ch in chs) ch.l1Tip['id']!];
         expect(tips.toSet().length, chs.length, reason: 'HSK $lv repeats a language note');
         for (final ch in chs) {
@@ -286,10 +290,16 @@ void main() {
         expect(m.core.first.h, said.first, reason: '${m.id} core starts with its dialogue');
         expect(m.grammar, isNotEmpty, reason: '${m.id} patterns');
       }
-      // every point of the BCT grammar book is taught once
+      // every point of the BCT grammar book is taught once, in the module whose dialogue uses it first
       final ids = [for (final m in mods) ...m.grammar.map((g) => g.id)];
       expect(ids.toSet().length, ids.length);
       expect(ids.length, a.gram!.inBook('bct', b == 'b' ? 2 : 1).length);
+      for (final m in mods) {
+        final mine = {for (final g in m.grammar) g.id};
+        for (final id in syllabusBctGrammar[m.id] ?? const <String>[]) {
+          expect(mine.contains(id), isTrue, reason: '$id should be in ${m.id}');
+        }
+      }
     }
     // meeting the core words once is not enough; strong ones are
     final m = SyllabusEngine.bctModulesFor(a, 'a').first;

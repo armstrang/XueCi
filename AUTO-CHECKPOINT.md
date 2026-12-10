@@ -481,4 +481,8 @@ Branch `antigravity/syllabus-roadmap-3d`, PR #14 (draft, **belum di-merge**; mer
   - Pilar tata bahasa (HSK dan BCT) selesai hanya bila semua poin yang bisa dilatih sudah dilatih (membuka tidak lagi menandai); misi HSK selesai hanya setelah dialog selesai.
   - Lembar silabus memakai `openSheet` (pegas, pegangan, getar `Hx.sheet`), tanpa kartu di dalam lembar. Motif 渡船 digambar ulang (lambung penuh, atap anyaman, galah, lentera, riak).
 - Cakupan kata inti: HSK 1 75 %, 2 70 %, 3 46 %, 4 30 %, 5 21 %, 6 18 % (dialog hanya 4 giliran); kata lain level itu tetap punya bab sebagai kata pelengkap yang tidak diminta pilar. Tata bahasa: tiap bab ≥1 poin, tiap poin di satu bab.
-- Belum: merge PR #14 (→ alpha berikutnya), `CHANGELOG` sesudah merge, keputusan Josh soal chip kata hari ini di Beranda, uji di HP.
+- Lanjutan (commit sesudah `9739d51`):
+  - **Catatan Bahasa Ibu HSK 1–3**: 36 bab kini punya catatan sendiri (id/en/th/vi) di `app/syllabus_tips.dart`, terkait topik dan kalimat dialognya (mis. 往前走 di Tanya Arah, 两 vs 二 di Belanja, 没看过 di Film). Enam catatan umum lama hanya cadangan. Tes: tiap bab HSK 1–6 punya catatan sendiri, tidak ada yang kembar per level, semua hanzi ada di font.
+  - **Tata bahasa BCT per dialog**: `make_syllabus_core.py` → `syllabusBctGrammar` (poin buku BCT A/B dari `v: bct A/B`, urutan belajar aplikasi, ditempatkan dengan aturan yang sama seperti bab HSK: fungsi `place()`). BCT A 66/131 poin lewat kalimat modul sendiri + 42 lewat contoh kata intinya; BCT B 13/94 + 46. Sisanya urutan buku. `syllabus.dart` memakainya, tetap tiap poin satu modul.
+  - Label bab/modul di gulungan sampai 4 baris (judul BCT tidak terpotong, juga dengan teks 160 %); lembar 3 Pilar BCT menampilkan jumlah pola.
+- Belum: merge PR #14 (→ alpha berikutnya), `CHANGELOG` sesudah merge, keputusan Josh soal chip kata hari ini di Beranda, uji di HP. Opsional: dialog lebih panjang / kedua per bab untuk menaikkan cakupan kata inti HSK 3–6.

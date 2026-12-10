@@ -372,7 +372,9 @@ class HandScrollState extends State<HandScroll> {
               ),
               child: Text(
                 s.label,
-                maxLines: 2,
+                // up to four lines: a module title like "Dasar Perusahaan & Perkenalan" is read whole, also with
+                // the phone's large text, not cut short
+                maxLines: 4,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
                 style: F.s(
