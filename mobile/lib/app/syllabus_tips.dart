@@ -122,10 +122,10 @@ const syllabusTips = <String, List<String>>{
     'Dạng A不A tự thành câu hỏi: 要不要去？ 好不好？ Đừng thêm 吗.',
   ],
   'h2-17': [
-    'Membandingkan: A 比 B + kata sifat: 这个比那个大. Jangan tambah 很: bukan 比那个很大.',
-    'Compare with A 比 B + adjective: 这个比那个大. No 很: not 比那个很大.',
-    'เปรียบเทียบด้วย A 比 B + คำคุณศัพท์: 这个比那个大 ห้ามใส่ 很: ไม่ใช่ 比那个很大',
-    'So sánh: A 比 B + tính từ: 这个比那个大. Không thêm 很: không nói 比那个很大.',
+    'Tempat benda berada setelah kata kerja: kata kerja + 在 + tempat: 你刚才坐在哪里？ 包放在桌子上.',
+    'Where something ends up: verb + 在 + place: 你刚才坐在哪里？ 包放在桌子上.',
+    'บอกตำแหน่งหลังการกระทำ: กริยา + 在 + สถานที่: 你刚才坐在哪里？ 包放在桌子上',
+    'Vị trí sau hành động: động từ + 在 + nơi chốn: 你刚才坐在哪里？ 包放在桌子上.',
   ],
   // HSK 3
   'h3-01': [

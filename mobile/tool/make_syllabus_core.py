@@ -48,7 +48,7 @@ UBIQUITOUS = 0.5  # said in this share of a level's dialogues or more: no topic 
 # English stems per chapter (dailyId): a word whose English meaning starts a word with one of them belongs to the topic
 TOPICS = {
  # HSK 1
- 'h1-01': 'name hello goodbye friend meet introduc thank sorry country nationality polite',
+ 'h1-01': 'name hello goodbye friend meet introduc thank sorry country nationality polite student teacher school chinese study learn',
  'h1-02': 'eat drink food meal rice noodle tea water coffee milk dish restaurant cup bowl hungry thirsty fruit apple egg dumpling bun',
  'h1-03': 'buy sell money price cheap expensive yuan shop store thing how much number one two three four five six seven eight nine ten hundred thousand',
  'h1-04': 'time day week month year today tomorrow yesterday morning afternoon evening night hour minute clock o\'clock now date monday',
@@ -56,19 +56,19 @@ TOPICS = {
  'h1-18': 'place where here there left right front back behind near far inside outside next above below middle side toilet exit',
  'h1-19': 'car bus taxi train plane airport station drive ride go come return walk road ticket',
  'h1-07': 'weather rain snow sun cold hot warm wind cloud sleep wake get up wash clothes wear daily',
- 'h1-15': 'study learn book read write word character school class lesson homework hobby like music movie sing play film watch listen',
+ 'h1-15': 'hobby like music movie sing dance play film watch listen sport ball swim run park weekend read book draw',
  'h1-09': 'phone call number message contact plan meet wait together invite free busy',
  # HSK 2
  'h2-01': 'road street direction left right straight turn cross light corner taxi driver stop map lost',
  'h2-03': 'train ticket travel trip journey seat luggage suitcase passport tour visit leave depart arriv',
  'h2-04': 'reserv book guest host invite dinner banquet table seat menu dish order serve toast',
  'h2-06': 'cloth shirt pants skirt dress shoe hat size color bargain discount price fit try',
- 'h2-12': 'bank money cash card exchange account pay save phone data internet network sim',
+ 'h2-12': 'bank money cash exchange rate foreign currency count sign passport thousand hundred spend',
  'h2-18': 'health sick ill doctor hospital medicine pharmacy pain hurt fever cough cold body head stomach',
- 'h2-09': 'service deliver package send mail haircut barber repair clean wash fix',
+ 'h2-09': 'haircut hair barber cut short long wash mirror member card wait',
  'h2-10': 'sport gym exercis run swim ball football basketball game match win lose weekend tired relax',
- 'h2-15': 'library book borrow return movie film cinema show perform dance song story newspaper magazine',
- 'h2-17': 'compare than more most experience before already ever once past remember forget change',
+ 'h2-15': 'movie film cinema ticket seat show watch evening dinner funny laugh interesting dance',
+ 'h2-17': 'lose lost find forget bag phone wallet colour color black table seat cafe coffee',
  # HSK 3
  'h3-01': 'hotel room check key reception floor elevator lift clean quiet breakfast stay',
  'h3-02': 'doctor hospital medicine pharmacy symptom ill sick pain injection check examin fever treat',
@@ -156,14 +156,15 @@ TOPICS = {
 # the level's words that fit their topic (Claude, Dec 2026). Each must be a word of that level that no dialogue
 # placed; the tool stops when one is not of that level, and skips one a dialogue already placed.
 HAND = {
- 'h2-03': '机场 飞 出国 外国',
+ 'h2-01': '告诉',
+ 'h2-03': '机场 飞 出国',
  'h2-04': '饭馆 红茶 绿茶 奶茶 咖啡 肉 鱼 介绍 准备',
  'h2-06': '白色 红色 绿色 条 手表',
- 'h2-12': '万 完 快 告诉 让 事情 花 希望 名 帮忙',
- 'h2-09': '楼 门口 送 坏 快要 一会儿 下来 上来',
- 'h2-10': '踢 打',
- 'h2-15': '本子 书包 笔 词 意思 有意思 没意思 笑',
- 'h2-17': '从小 小时候 个子 那么 这么 那样 这样 经常',
+ 'h2-12': '万 花 完 从 外国 帮忙 离 近 最 快',
+ 'h2-09': '一会儿 快要 动 比 过去 让 正 着',
+ 'h2-10': '踢 打 经常',
+ 'h2-15': '意思 有意思 没意思 笑 门口',
+ 'h2-17': '别 可能 已经 自己 回来 出来 下面 外面',
  'h2-18': '眼睛 手 洗手间',
  'h3-03': '迟到 工作日 见面 决定 同意 刻',
  'h3-05': '经理 关系 完成 回答 明白 清楚 怎么办',
