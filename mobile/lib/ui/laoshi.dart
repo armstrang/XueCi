@@ -13,6 +13,8 @@ import '../app/app.dart';
 import '../app/laoshi.dart';
 import '../app/laoshi_counsel.dart';
 import '../app/laoshi_i18n.dart';
+import '../app/syllabus.dart';
+import '../app/syllabus_i18n.dart';
 import '../data/words.dart' show Word;
 import 'backup_sheet.dart';
 import 'flight.dart';
@@ -869,6 +871,60 @@ class _HeroBanner extends StatelessWidget {
                           ),
                           const SizedBox(width: 6),
                           Icon2(I.chevRight, size: 15, color: hasPact ? sp.mintInk : p.soft),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: 6),
+            Builder(
+              builder: (context) {
+                final sc = SyllabusCopy(app.lang);
+                final active = SyllabusEngine.activeSnapshot(app);
+                return Press(
+                  onTap: () => app.go('syllabus'),
+                  scale: 0.975,
+                  label: '${sc.mapBtn} · ${active.chapterTag} ${active.chapterTitle}',
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 44),
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(10, 7, 10, 7),
+                      decoration: BoxDecoration(
+                        color: p.cardC,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: p.line, width: 1),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                            decoration: BoxDecoration(
+                              color: sp.pc,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              active.levelTag,
+                              style: F.s(11.5, w: FontWeight.w800, c: sp.onPc, h: 1.1),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              '${active.chapterTag} · ${active.chapterTitle}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: F.s(12.5, w: FontWeight.w700, c: p.fg, h: 1.2),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            sc.mapBtn,
+                            style: F.s(12, w: FontWeight.w800, c: p.soft, h: 1.1),
+                          ),
+                          const SizedBox(width: 2),
+                          Icon2(I.chevRight, size: 14, color: p.soft),
                         ],
                       ),
                     ),

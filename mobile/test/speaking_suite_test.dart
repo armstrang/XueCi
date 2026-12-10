@@ -27,7 +27,7 @@ void main() {
       await bootApp({'xc_onb': '1'}, lang: 'id');
       final bank = await app.ensureDailyTalk();
       expect(bank, isNotNull);
-      expect(bank!.all.length, 120);
+      expect(bank!.all.where((s) => !s.bct).length, 120);
 
       for (var lv = 1; lv <= 6; lv++) {
         final list = bank.byLevel(lv);
@@ -70,6 +70,40 @@ void main() {
           expect(ses.totalScore, greaterThanOrEqualTo(75));
           expect(ses.avgRelevance, greaterThanOrEqualTo(80));
         }
+      }
+    });
+
+    test('the 16 BCT module missions play like the daily dialogues and stay out of the HSK lists', () async {
+      await bootApp({'xc_onb': '1'}, lang: 'id');
+      final bank = await app.ensureDailyTalk();
+      final bct = bank!.all.where((s) => s.bct).toList();
+      expect([for (final s in bct) s.id], [
+        for (final b in const ['a', 'b'])
+          for (var i = 1; i <= 8; i++) 'b$b-0$i',
+      ]);
+      for (var lv = 1; lv <= 6; lv++) {
+        expect(bank.byLevel(lv).any((s) => s.bct), isFalse);
+      }
+      for (final sc in bct) {
+        expect(sc.turns.length, 4, reason: sc.id);
+        expect(sc.variants.length, greaterThanOrEqualTo(2), reason: sc.id);
+        for (final lang in const ['en', 'th', 'vi']) {
+          expect(sc.titleIn(lang), isNot(equals(sc.titleIn('id'))), reason: '${sc.id} title $lang');
+          expect(sc.closeTrIn(lang), isNot(equals(sc.closeTrIn('id'))), reason: '${sc.id} close $lang');
+        }
+        final ses = DailySession(sc, lang: 'en', seed: 1);
+        if (sc.level <= 3) expect(ses.messages.first.py, isNotEmpty, reason: '${sc.id} shows pinyin');
+        for (final turn in sc.turns) {
+          for (final lang in const ['en', 'th', 'vi']) {
+            expect(turn.trIn(lang), isNot(equals(turn.trIn('id'))), reason: '${sc.id} tr $lang');
+            expect(turn.hintIn(lang), isNot(equals(turn.hintIn('id'))), reason: '${sc.id} hint $lang');
+          }
+          expect(DailySession.scoreTurn(turn, '石头木头。', level: sc.level), lessThan(5), reason: '${sc.id} nonsense');
+          final sample = ses.fillZh(turn.sampleZh);
+          expect(ses.submit(sample, allowClarify: false), greaterThanOrEqualTo(7), reason: '${sc.id} "$sample"');
+        }
+        expect(ses.over, isTrue);
+        expect(ses.totalScore, greaterThanOrEqualTo(75), reason: sc.id);
       }
     });
 

@@ -127,6 +127,9 @@ class DailyScenario {
   final Map<String, String> closeTr;
   final List<Map<String, DailyVariantVal>> variants;
 
+  /// a BCT module's speaking mission (ba-01 … bb-08): opened from the syllabus, not listed with the HSK levels
+  final bool bct;
+
   const DailyScenario({
     required this.id,
     required this.level,
@@ -137,6 +140,7 @@ class DailyScenario {
     required this.closePy,
     required this.closeTr,
     required this.variants,
+    this.bct = false,
   });
 
   factory DailyScenario.fromJson(Map<String, dynamic> j) {
@@ -159,6 +163,7 @@ class DailyScenario {
       closePy: (cl['py'] as String?) ?? '',
       closeTr: (cl['tr'] as Map).cast<String, String>(),
       variants: vars,
+      bct: j['bct'] == true,
     );
   }
 
@@ -176,6 +181,7 @@ class DailyBank {
   static Map<int, List<DailyScenario>> _index(List<DailyScenario> items) {
     final m = <int, List<DailyScenario>>{};
     for (final s in items) {
+      if (s.bct) continue;
       m.putIfAbsent(s.level, () => []).add(s);
     }
     return m;

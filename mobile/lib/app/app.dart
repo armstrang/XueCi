@@ -955,6 +955,9 @@ class App extends ChangeNotifier {
 
   /// the trade abacus asked for a practice: 'new' (cards), 'review' (words waiting), 'quiz'
   String? bctPendingAct;
+
+  /// the syllabus asked for cards on one module's words (hanzi); the BCT study screen takes it on its next build
+  List<String>? bctPendingWords;
   late GPractice gpr;
 
   Future<void> _initGram({bool lazy = false}) async {

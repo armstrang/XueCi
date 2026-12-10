@@ -67,8 +67,18 @@ void main() {
       expect(moved, greaterThan(.05), reason: 'the orb did not turn');
       await t.pump(const Duration(seconds: 2));
 
-      // the word peek (hold a word chip)
+      // the word peek (tap a word chip). Home's curriculum card shows no word chips any more (PR #14), so
+      // one chip stands on a plain page over the app: the peek card still opens in the app's own overlay
       app.toastV.value = null;
+      navKey.currentState!.push(
+        PageRouteBuilder<void>(
+          pageBuilder: (c, a, b) => DefaultTextStyle(
+            style: const TextStyle(fontFamily: 'Hanken', fontSize: 14, color: Color(0xFF222222)),
+            child: Center(child: WordChip(w: app.by(1).first)),
+          ),
+        ),
+      );
+      await t.pump(const Duration(milliseconds: 300));
       await t.pump(const Duration(milliseconds: 300));
       await t.tap(find.byType(WordChip).first);
       await t.pump(const Duration(milliseconds: 300));

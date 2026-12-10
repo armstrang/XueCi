@@ -10,6 +10,7 @@ import 'focus.dart';
 import 'glass.dart';
 import 'kit.dart';
 import 'splash.dart' show Rise;
+import 'syllabus_screen.dart' show SyllabusSoulCard;
 import 'theme.dart';
 import 'widgets.dart';
 import 'niaga.dart';
@@ -275,6 +276,8 @@ class _BctStatsState extends State<BctStatsScreen> {
                   ],
                 ),
               ),
+              const SizedBox(height: 14),
+              const SyllabusSoulCard(),
               head(t.bstMocks),
               Paper(
                 radius: 26,

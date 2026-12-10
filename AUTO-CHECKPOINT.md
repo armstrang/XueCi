@@ -449,3 +449,44 @@ Status: di-commit dan di-push ke `main` dengan `[skip ci]` setelah Josh bilang S
 ## AUTO-CHECKPOINT · 8 Desember 2026 · Semua rilis alpha dihapus (Claude)
 - Atas permintaan Josh: 68 rilis pre-release `v1.0-alpha…v1.0-alpha-72` dan 72 tag alpha dihapus permanen lewat workflow sekali pakai di branch `cleanup/delete-alpha` (branch itu menghapus dirinya sendiri). Rilis resmi v1.0–v2.0 dan `dev-flutter-sdk` tetap.
 - `flutter.yml`: nomor alpha berikutnya = tertinggi + 1, minimal **73** (nomor lama tidak dipakai ulang). `CLAUDE.md` › CI ikut diperbarui.
+
+## AUTO-CHECKPOINT · 10 Desember 2026 · PR #14 silabus: perbaikan tampilan + isi (Claude)
+Branch `antigravity/syllabus-roadmap-3d`, PR #14 (draft, belum di-merge). **Lanjutkan dari commit terbaru branch ini, bukan dari `4108486`.**
+
+**Commit `1f464e3` (tampilan + tes):**
+- `MedallionTrail` (huhu_art.dart) menggantikan `PathTrailPainter`: jalur putus-putus diukur setelah layout lewat setiap `Medallion3D`, jadi selalu menyambung ke bab (jarak tetap 106/112 px meleset di gerbang, pil, banner).
+- Baris Tahap 0 memakai `_singleNodeRow` (baris tetap 100 px meluap 43 px).
+- Ikon aplikasi sendiri (`I.lock/check/star/flame`, `_Glyph`) dan 破 di batu Uji Loncat; tinta medali terkunci tema terang `#4C5361` (kontras 5,0).
+- Papan gerbang Pailou memakai font aplikasi (hanzi tampil kotak sebelumnya).
+- Header silabus dan pil "Ketuk Orb · Laoshi Huhu" di Beranda: `Compact(max: 1.15)` untuk teks besar.
+- `syllabus_test` menunggu timer start-up; `orb_peek_test` membuka peek dari chip di halaman polos (Beranda tidak lagi punya chip kata hari ini).
+
+**Commit isi (setelah `1f464e3`):**
+- **Kata per bab dari dialog bab sendiri.** `mobile/tool/make_syllabus_core.py` → `mobile/lib/app/syllabus_core.g.dart` (`syllabusDialogCore`: dailyId → hanzi). Sumber 1: kata level itu yang diucapkan di skenario `content/speak/daily_talk.json` bab tersebut (potong greedy longest-match atas seluruh daftar kata; kata yang muncul di ≥50 % dialog level dilewati). Sumber 2: arti Inggris (`em`) cocok dengan kata kunci topik `TOPICS` per bab. **Jalankan ulang tool setelah mengubah dialog, daftar kata, atau dailyId bab**; `syllabus_test` gagal bila ada bab tanpa daftar.
+- `_buildHskLevel`: inti (daftar di atas; HSK 1–2 ditambah seed karakter) di depan, lalu kata umum level ("pelengkap") dibagi ke bab terkecil. Pass morfem lama dihapus (penyebab 之/与 di bab "Retur Barang"). `SyllabusChapter.core` = jumlah kata inti; `pillarWords` = inti, minimal 12 kata pertama. Tetap lossless (tes partisi lama lulus).
+- Cakupan inti: HSK 1 77 %, HSK 2 44 %, HSK 3 40 %, HSK 4 33 %, HSK 5 25 %, HSK 6 20 % — dialog hanya 4 giliran, jadi sisanya kata pelengkap. **Pekerjaan konten berikutnya: dialog lebih panjang atau beberapa dialog per bab untuk HSK 3–6.**
+- Pilar 1: 70 % `pillarWords` **kuat** (`levelOf ≥ 7`, `SyllabusEngine.strongLevel`), bukan sekadar pernah dilihat. Pilar 2: **semua** poin tata bahasa bab pernah dilatih. Migrasi misi tetap memakai rasio "pernah dilihat" ≥ 80 %.
+- Tahap 0: urutan jawaban diputar per pelajaran (jawaban benar tidak selalu di atas); 0.3 jadi "Urutan Goresan & Cara Kerja Aksara" + kalimat urutan goresan (十: 一 lalu 丨) di 4 bahasa; teks Thai 0.3 dirapikan.
+- Belum: modul BCT masih pembagian lama (tanpa dialog bisnis); pola tata bahasa masih dibagi menurut urutan buku (belum menurut dialog bab); bonus tulis masih "Tandai Selesai"; lembar silabus memakai `showModalBottomSheet` (belum `openSheet`) dan ketukan medali belum memakai `Hx`.
+- Keputusan Josh yang ditunggu: chip kata hari ini (peek) hilang dari Beranda karena kartu kurikulum — kembalikan atau tidak.
+
+## AUTO-CHECKPOINT · 10 Desember 2026 · PR #14 silabus: isi bab dan BCT selesai (Claude)
+Branch `antigravity/syllabus-roadmap-3d`, PR #14 (draft, **belum di-merge**; merge hanya atas izin Josh). Commit sesudah `3b13873`:
+- `4d9cd39` **Gulungan Lukisan** (pilihan Josh): peta jadi gulungan tangan (`ui/syllabus_scroll.dart`, `app/syllabus_content.dart`). Satu level = satu lukisan, empat fase = empat musim, tiap bab berdiri di tempat yang cocok dengan topiknya (13 tempat), bab selesai = segel merah, catatan budaya per fase, gerbang di ujung. `Medallion3D`, `MedallionTrail`, `LacqueredChest`, `PailouGate` dihapus.
+- `e4b91a7` **isi bab**: tata bahasa per bab menurut kalimat dialog dan contohnya (`syllabusGrammar`), kata inti tambahan `HAND` (≥12 per bab HSK 2–6), 60 catatan bahasa HSK 4–6 (`app/syllabus_tips.dart`), 16 dialog misi BCT (`content/speak/bct_missions.py`), bonus tulis membuka lembar 田字格.
+- Commit berikutnya (ini):
+  - **Penutup dialog**: 60 dialog (h1…h6, nomor 01–10) yang berakhir dengan salah satu dari 8 pertanyaan penutup umum kini berakhir dengan pertanyaan yang cocok dengan adegannya (`content/speak/closing_turns.py`; jalankan pada `daily_talk.json` yang bersih dari git). Sekalian 12 hanzi di luar subset font diganti kata lain (刘海, 双刃剑, 噱头, 推诿, 沦为, 愧疚, 草莓, 氟 …; yang hanya ada di regex `re` boleh). Tes: kalimat terakhir unik, semua teks yang tampil ada di font.
+  - **Kata inti lebih bersih** (`mobile/tool/make_syllabus_core.py`, sekarang perlu jieba): satu-hanzi yang hanya potongan kata lain tidak dihitung (`PIECES`: 熊 di 熊猫, 海 di 上海; `NOT_SAID` untuk kata baru yang jieba pun tidak kenal: 内卷, 网红, 端侧 …), juga kata yang melintasi batas kata jieba (有时 di 有时间, 天上 di 天天上; kecuali `SAID_ANYWAY`). Kata topik dari arti Inggris dicocokkan sebagai kata utuh (car ≠ care/card) dan `NOT_TOPIC` membuang yang kebetulan mirip (茶叶 "tea leaves" bukan cuti, 演出 bukan performa laptop). Bab yang jadi <12 ditambah `HAND` (mis. tukar ukuran baju: 衬衫 短裤 裙子 上衣 短 胖 瘦 双).
+  - **BCT seperti bab HSK**: kata inti modul dari dialog bisnisnya (`syllabusBctCore`, dilengkapi kata modul sampai ≥12), poin tata bahasa BCT dibagi per modul, misi selesai saat dialog diputar sampai habis. Pilar kata = 70 % kata inti kuat (level ≥7); progres lama tetap dihargai bila ≥80 % kata modul pernah dilihat. Tombol kata membuka kartu kata inti yang belum kuat (`app.bctPendingWords`).
+  - Pilar tata bahasa (HSK dan BCT) selesai hanya bila semua poin yang bisa dilatih sudah dilatih (membuka tidak lagi menandai); misi HSK selesai hanya setelah dialog selesai.
+  - Lembar silabus memakai `openSheet` (pegas, pegangan, getar `Hx.sheet`), tanpa kartu di dalam lembar. Motif 渡船 digambar ulang (lambung penuh, atap anyaman, galah, lentera, riak).
+- Cakupan kata inti: HSK 1 75 %, 2 70 %, 3 46 %, 4 30 %, 5 21 %, 6 18 % (dialog hanya 4 giliran); kata lain level itu tetap punya bab sebagai kata pelengkap yang tidak diminta pilar. Tata bahasa: tiap bab ≥1 poin, tiap poin di satu bab.
+- Lanjutan (commit sesudah `9739d51`):
+  - **Catatan Bahasa Ibu HSK 1–3**: 36 bab kini punya catatan sendiri (id/en/th/vi) di `app/syllabus_tips.dart`, terkait topik dan kalimat dialognya (mis. 往前走 di Tanya Arah, 两 vs 二 di Belanja, 没看过 di Film). Enam catatan umum lama hanya cadangan. Tes: tiap bab HSK 1–6 punya catatan sendiri, tidak ada yang kembar per level, semua hanzi ada di font.
+  - **Tata bahasa BCT per dialog**: `make_syllabus_core.py` → `syllabusBctGrammar` (poin buku BCT A/B dari `v: bct A/B`, urutan belajar aplikasi, ditempatkan dengan aturan yang sama seperti bab HSK: fungsi `place()`). BCT A 66/131 poin lewat kalimat modul sendiri + 42 lewat contoh kata intinya; BCT B 13/94 + 46. Sisanya urutan buku. `syllabus.dart` memakainya, tetap tiap poin satu modul.
+  - Label bab/modul di gulungan sampai 4 baris (judul BCT tidak terpotong, juga dengan teks 160 %); lembar 3 Pilar BCT menampilkan jumlah pola.
+- Perbaikan temuan (commit sesudah `7b9f1a5`):
+  - **Judul bab disamakan dengan dialognya**: HSK 1 `h1-15` → "Hobi & Rencana Akhir Pekan" (兴趣·周末), HSK 2 `h2-09` → "Potong Rambut di Salon", `h2-12` → "Tukar Uang di Bank" (银行·换钱), `h2-15` → "Ajak Nonton Film" (电影·邀约), `h2-17` → "Barang Hilang di Kafe" (失物·咖啡; 咖啡 masuk tempat kedai teh). Empat bahasa, karakter benih (seed), `TOPICS` dan catatan `h2-17` (kata kerja + 在 + tempat) ikut diganti. Kata belajar/sekolah HSK 1 pindah ke bab perkenalan (dialognya bicara belajar 汉语 di sekolah).
+  - **Kata inti HSK 2**: `HAND` dipilih ulang sesuai adegan (bank: 万 花 从 外国 离 近; salon: 一会儿 别动/动 比 过去; kafe: 别 可能 自己 回来 下面 外面; film: 有意思 笑 门口); kata umum lama (告诉 → Tanya Arah, 经常 → Gym, sisanya kata pelengkap). Benih yang menarik kata aneh dibuang (考试 di bab baju, 看病 di hobi, 高中 di film).
+  - **Dialog BCT A lebih kaya**: jawaban contoh 5 modul pendek ditulis ulang dengan kata modulnya (预约 讨论 有空 会议 通知; 现货 仓库 空运 海运 公斤 交货; 会计 现金 总共; 着急 简单 重要 高兴; 我明白了 当然 一定 应该 辛苦了 请多关照), `re` ikut menerima kata itu. Kata dialog per modul BCT A sekarang ≥8 (dulu terendah 4).
+- Belum: merge PR #14 (→ alpha berikutnya), `CHANGELOG` sesudah merge, keputusan Josh soal chip kata hari ini di Beranda, uji di HP. Opsional: dialog lebih panjang / kedua per bab untuk menaikkan cakupan kata inti HSK 3–6.

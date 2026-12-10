@@ -1,0 +1,417 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:xueci/app/app.dart';
+import 'package:xueci/app/syllabus.dart';
+import 'package:xueci/app/syllabus_core.g.dart';
+import 'package:xueci/app/syllabus_i18n.dart';
+import 'package:xueci/app/syllabus_tips.dart';
+import 'package:xueci/engine/learn.dart';
+import 'package:xueci/app/syllabus_content.dart';
+import 'package:xueci/ui/huhu_art.dart';
+import 'package:xueci/ui/syllabus_scroll.dart';
+import 'package:xueci/ui/qi.dart' show qiOn;
+import 'package:xueci/ui/shell.dart';
+
+import 'screens_test.dart' show bootApp, loadFonts;
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  Future<App> bootFresh({bool withProgress = false}) async {
+    SyllabusEngine.clearCache();
+    await bootApp({});
+    final a = app;
+    a.note['nav14'] = 1;
+    a.note['back'] = a.lm.today();
+    a.saveNote();
+    if (withProgress) {
+      // Seed 10 words from HSK 1 so app is out of newbie mode
+      for (final w in a.by(1).take(10)) {
+        a.lm.answer(w, Ans('m', true, ms: 1500));
+      }
+      SyllabusEngine.skipStage0(a);
+    }
+    return a;
+  }
+
+  test('HSK 1–6 thematic partition is 100% lossless with zero duplicates and valid phases', () async {
+    final a = await bootFresh();
+    final expectedCounts = {1: 10, 2: 10, 3: 16, 4: 20, 5: 20, 6: 20};
+    for (var lv = 1; lv <= 6; lv++) {
+      final chs = SyllabusEngine.chaptersFor(a, lv);
+      expect(chs.length, expectedCounts[lv], reason: 'HSK $lv chapter count');
+      final seenIds = <String>{};
+      for (final ch in chs) {
+        expect(ch.level, lv);
+        expect(ch.phase, inInclusiveRange(0, 3));
+        expect(ch.words, isNotEmpty, reason: '${ch.id} should have words');
+        expect(ch.dailyId.startsWith('h$lv-'), isTrue);
+        for (final w in ch.words) {
+          expect(seenIds.add(w.id), isTrue, reason: 'Duplicate word ${w.id} in HSK $lv');
+        }
+      }
+      final allLv = a.by(lv);
+      expect(seenIds.length, allLv.length, reason: 'HSK $lv lossless partition');
+    }
+  });
+
+  test('Stage 0 foundation progresses, skips cleanly, and auto-credits after placement', () async {
+    final a = await bootFresh();
+    expect(SyllabusEngine.isStage0Done(a), isFalse);
+    expect(SyllabusEngine.activeSnapshot(a).inStage0, isTrue);
+
+    SyllabusEngine.completeStage0Lesson(a, 0);
+    expect(SyllabusEngine.stage0DoneCount(a), 1);
+    expect(SyllabusEngine.isStage0Done(a), isFalse);
+
+    SyllabusEngine.skipStage0(a);
+    expect(SyllabusEngine.isStage0Done(a), isTrue);
+    expect(SyllabusEngine.activeSnapshot(a).inStage0, isFalse);
+    expect(SyllabusEngine.activeSnapshot(a).level, 1);
+
+    // Placement to HSK 3 auto-credits Stage 0 + HSK 1 & HSK 2
+    final b = await bootFresh();
+    b.lm.setRealm(3, 'test', {'m': 2});
+    expect(SyllabusEngine.isStage0Credited(b), isTrue);
+    expect(SyllabusEngine.isStage0Done(b), isTrue);
+    final h1 = SyllabusEngine.progressFor(b, 1);
+    final h2 = SyllabusEngine.progressFor(b, 2);
+    final h3 = SyllabusEngine.progressFor(b, 3);
+    expect(h1.every((c) => c.state == ChapterState.credited), isTrue);
+    expect(h2.every((c) => c.state == ChapterState.credited), isTrue);
+    expect(h3.first.state, ChapterState.active);
+    expect(h3[1].state, ChapterState.testOut);
+    expect(h3[2].state, ChapterState.locked);
+  });
+
+  test('Strict lock 3-pillar unlock, Chapter Test-Out, 14-day Realm Jump cooldown, and preferredNew FSRS-6 sync', () async {
+    final a = await bootFresh(withProgress: true);
+    final p0 = SyllabusEngine.progressFor(a, 1);
+    expect(p0[0].state, ChapterState.active);
+    expect(p0[1].state, ChapterState.testOut);
+    expect(p0[2].state, ChapterState.locked);
+
+    // Active chapter new words are prioritized in LM.session
+    final pref = SyllabusEngine.activeChapterNewWords(a);
+    expect(pref, isNotEmpty);
+    final sess = a.lm.session(true, preferredNew: pref);
+    expect(sess, isNotEmpty);
+
+    // Chapter Test-Out generator builds 8 valid 3-option questions
+    final qs = SyllabusEngine.buildChapterTestOut(a, p0[1].ch, count: 8);
+    expect(qs.length, 8);
+    for (final q in qs) {
+      expect(q.options.length, 3);
+      expect(q.answerIndex, inInclusiveRange(0, 2));
+    }
+
+    // Passing Chapter Test-Out unlocks the chapter
+    SyllabusEngine.passChapterTestOut(a, p0[1].ch);
+    final p1 = SyllabusEngine.progressFor(a, 1);
+    expect(p1[1].state, ChapterState.done);
+
+    // 14-day Realm Jump cooldown
+    expect(SyllabusEngine.canRealmJump(a), isTrue);
+    SyllabusEngine.recordRealmJump(a);
+    expect(SyllabusEngine.canRealmJump(a), isFalse);
+    expect(SyllabusEngine.realmJumpDaysLeft(a), 14);
+  });
+
+  test('a chapter teaches what its dialogue says; its pillars ask for strong words and every grammar point', () async {
+    final a = await bootFresh();
+    // the generated core lists sit at the front of their chapters, for every chapter of HSK 1–6
+    for (var lv = 1; lv <= 6; lv++) {
+      for (final ch in SyllabusEngine.chaptersFor(a, lv)) {
+        final listed = syllabusDialogCore[ch.dailyId];
+        expect(listed, isNotNull, reason: '${ch.dailyId} missing from syllabus_core.g.dart: run tool/make_syllabus_core.py');
+        final core = {for (final w in ch.words.take(ch.core)) w.h};
+        for (final h in listed!) {
+          expect(core, contains(h), reason: '$h should lead ${ch.id}');
+        }
+        expect(ch.pillarWords.length, greaterThanOrEqualTo(ch.core));
+      }
+    }
+    // the titles and the words match: ordering food says 吃/喝/茶, renting says 房东
+    final h1 = SyllabusEngine.chaptersFor(a, 1);
+    expect(h1[1].words.take(h1[1].core).map((w) => w.h), containsAll(['吃', '喝', '茶']));
+    final h4 = SyllabusEngine.chaptersFor(a, 4);
+    expect(h4[2].words.take(h4[2].core).map((w) => w.h), contains('房东'));
+
+    // meeting the words once is not enough for the word pillar; strong words are
+    final ch = h1[0];
+    for (final w in ch.pillarWords) {
+      a.lm.answer(w, Ans('m', true, ms: 1500));
+    }
+    expect(SyllabusEngine.progressFor(a, 1)[0].wordsDone, isFalse);
+    for (final w in ch.pillarWords) {
+      a.lm.mem[w.id]!.w[1] = 12; // remembered for about twelve days: level 10
+    }
+    expect(SyllabusEngine.progressFor(a, 1)[0].wordsDone, isTrue);
+
+    // the grammar pillar wants every point of the chapter, not just one
+    expect(ch.grammar.length, greaterThanOrEqualTo(2));
+    a.gprog.j[ch.grammar.first.id] = [1, 1, a.lm.now(), 1, 1];
+    expect(SyllabusEngine.progressFor(a, 1)[0].grammarDone, isFalse);
+    for (final gp in ch.grammar) {
+      a.gprog.j[gp.id] = [1, 1, a.lm.now(), 1, 1];
+    }
+    expect(SyllabusEngine.progressFor(a, 1)[0].grammarDone, isTrue);
+  });
+
+  test('BCT A & B curriculum modules and 5-skill telemetry compute cleanly with zero jargon or forbidden words', () async {
+    final a = await bootFresh(withProgress: true);
+    await a.ensureBct();
+    final modA = SyllabusEngine.bctModulesFor(a, 'a');
+    final modB = SyllabusEngine.bctModulesFor(a, 'b');
+    expect(modA.length, 8);
+    expect(modB.length, 8);
+
+    final skills = SyllabusEngine.computeFiveSkills(a);
+    for (final v in skills.asList) {
+      expect(v, inInclusiveRange(0, 100));
+    }
+
+    // Hygiene: zero academic institution names, zero AI branding, zero secret leaks across all 4 languages
+    final badRe = RegExp(r'\b(BLCU|CLEC|BNU|PKU|BFSU|AI)\b|真仙|玄仙|大罗|仙门|HSK\s*7|xiānmén|zhēnxiān|xuánxiān|dàluó');
+    for (final lang in const ['id', 'en', 'th', 'vi']) {
+      final c = SyllabusCopy(lang);
+      final texts = <String>[
+        c.titleHsk,
+        c.titleBct,
+        c.mapBtn,
+        c.freePracticeHead,
+        c.stage0Header,
+        c.realmJumpDesc,
+        c.soulCardTitle,
+        for (var i = 0; i < 4; i++) c.phaseName(i),
+        for (var i = 0; i < 4; i++) c.bctPhaseName(i),
+        for (var i = 0; i < 4; i++) ...[c.stage0Lesson(i).$1, c.stage0Lesson(i).$2, c.stage0Lesson(i).$3],
+        for (var lv = 1; lv <= 6; lv++)
+          for (var i = 0; i < 4; i++) ...[c.cultureGift(lv, i).$1, c.cultureGift(lv, i).$2],
+        for (var b = 1; b <= 2; b++)
+          for (var i = 0; i < 4; i++) ...[c.cultureGift(b, i, bct: true).$1, c.cultureGift(b, i, bct: true).$2],
+        c.reviewNodeTitle,
+        c.reviewNodeSub(3),
+        c.testOutPassDesc,
+        c.realmExamWaitDesc,
+        c.chestBadge,
+        c.scrollLabel('HSK 2'),
+        c.noteLocked,
+        for (final s in Scene.values) sceneName(s, lang),
+      ];
+      for (final s in texts) {
+        expect(badRe.hasMatch(s), isFalse, reason: 'Forbidden/jargon match in ($lang): $s');
+      }
+    }
+  });
+
+  test('every chapter stands at a place that fits it, and each level paints a varied scroll', () async {
+    final a = await bootFresh(withProgress: true);
+    await a.ensureBct();
+    expect(sceneFor('衣服·尺码'), Scene.market);
+    expect(sceneFor('银行·通信'), Scene.bank);
+    expect(sceneFor('点菜·喝茶'), Scene.teahouse);
+    expect(sceneFor('出行·交通'), Scene.boat);
+    for (var lv = 1; lv <= 6; lv++) {
+      final scenes = {for (final ch in SyllabusEngine.chaptersFor(a, lv)) sceneFor(ch.zhTag)};
+      expect(scenes.length, greaterThanOrEqualTo(4), reason: 'HSK $lv paints only $scenes');
+    }
+    for (final b in const ['a', 'b']) {
+      final scenes = {for (final m in SyllabusEngine.bctModulesFor(a, b)) sceneFor(m.sealZh)};
+      expect(scenes.length, greaterThanOrEqualTo(4), reason: 'BCT $b paints only $scenes');
+    }
+    expect(stage0Scenes.length, SyllabusEngine.stage0Total);
+    expect(hanNum(4), '四');
+    expect(hanNum(10), '十');
+    expect(hanNum(14), '十四');
+    expect(hanNum(20), '二十');
+  });
+
+  test('every chapter has a full core of topic words, its own patterns and its own language note', () async {
+    final a = await bootFresh(withProgress: true);
+    final cs = File('assets/fonts/charset.txt').readAsStringSync().runes.toSet();
+    final han = RegExp(r'[\u4e00-\u9fff]');
+    for (var lv = 1; lv <= 6; lv++) {
+      final chs = SyllabusEngine.chaptersFor(a, lv);
+      // the word pillar asks for core words only: every chapter has at least 12 that fit it
+      for (final ch in chs) {
+        expect(ch.core, greaterThanOrEqualTo(lv == 1 ? 6 : 12), reason: '${ch.id} core ${ch.core}');
+        expect(ch.grammar, isNotEmpty, reason: '${ch.id} has no pattern');
+      }
+      // every grammar point of the level is taught exactly once
+      final ids = [for (final ch in chs) ...ch.grammar.map((g) => g.id)];
+      expect(ids.toSet().length, ids.length, reason: 'HSK $lv repeats a point');
+      expect(ids.length, a.gram!.inBook('h3', lv).length, reason: 'HSK $lv lost a point');
+      // one language note per chapter, written for it (syllabus_tips.dart), never the same twice
+      for (final ch in chs) {
+        expect(syllabusTips[ch.dailyId], isNotNull, reason: '${ch.id} has no note of its own');
+      }
+      {
+        final tips = [for (final ch in chs) ch.l1Tip['id']!];
+        expect(tips.toSet().length, chs.length, reason: 'HSK $lv repeats a language note');
+        for (final ch in chs) {
+          for (final lang in const ['id', 'en', 'th', 'vi']) {
+            final tip = ch.l1Tip[lang]!;
+            expect(tip.trim(), isNotEmpty);
+            for (final m in han.allMatches(tip)) {
+              expect(cs.contains(m.group(0)!.runes.first), isTrue, reason: '${m.group(0)} not in the fonts (${ch.id})');
+            }
+          }
+        }
+      }
+    }
+    // the patterns land where tool/make_syllabus_core.py placed them (by the chapter's own sentences)
+    for (var lv = 1; lv <= 6; lv++) {
+      final book = {for (final g in a.gram!.inBook('h3', lv)) g.id};
+      for (final ch in SyllabusEngine.chaptersFor(a, lv)) {
+        final mine = {for (final g in ch.grammar) g.id};
+        for (final id in syllabusGrammar[ch.dailyId] ?? const <String>[]) {
+          if (book.contains(id)) expect(mine.contains(id), isTrue, reason: '$id should be in ${ch.id}');
+        }
+      }
+    }
+  });
+
+  test('a BCT module is learnt like a chapter: its dialogue\'s words, its own patterns, the dialogue played through', () async {
+    final a = await bootFresh(withProgress: true);
+    await a.ensureBct();
+    for (final b in const ['a', 'b']) {
+      final mods = SyllabusEngine.bctModulesFor(a, b);
+      expect(mods.length, 8);
+      // the module's core leads with words its business dialogue says, and holds at least 12
+      for (final m in mods) {
+        expect(m.core.length, greaterThanOrEqualTo(12), reason: '${m.id} core');
+        final said = syllabusBctCore[m.id] ?? const <String>[];
+        expect(said, isNotEmpty, reason: '${m.id} dialogue words');
+        expect(m.core.first.h, said.first, reason: '${m.id} core starts with its dialogue');
+        expect(m.grammar, isNotEmpty, reason: '${m.id} patterns');
+      }
+      // every point of the BCT grammar book is taught once, in the module whose dialogue uses it first
+      final ids = [for (final m in mods) ...m.grammar.map((g) => g.id)];
+      expect(ids.toSet().length, ids.length);
+      expect(ids.length, a.gram!.inBook('bct', b == 'b' ? 2 : 1).length);
+      for (final m in mods) {
+        final mine = {for (final g in m.grammar) g.id};
+        for (final id in syllabusBctGrammar[m.id] ?? const <String>[]) {
+          expect(mine.contains(id), isTrue, reason: '$id should be in ${m.id}');
+        }
+      }
+    }
+    // meeting the core words once is not enough; strong ones are
+    final m = SyllabusEngine.bctModulesFor(a, 'a').first;
+    for (final w in m.core) {
+      a.bprog.answer(w.h, true);
+    }
+    var mp = SyllabusEngine.bctProgressFor(a, 'a').first;
+    expect(mp.wordsDone, isFalse);
+    expect(mp.grammarDone, isFalse);
+    expect(mp.missionDone, isFalse);
+    for (final w in m.core) {
+      a.bprog.j[w.h] = [5, 12, a.lm.now(), 4, 0];
+    }
+    mp = SyllabusEngine.bctProgressFor(a, 'a').first;
+    expect(mp.wordsDone, isTrue);
+    expect(mp.wordsHeld, m.core.length);
+    // the pillar fills as the patterns are practised, and when the dialogue is played to the end
+    for (final g in m.grammar) {
+      a.gprog.j[g.id] = [1, 1, a.lm.now(), 1, 1];
+    }
+    SyllabusEngine.markMissionDoneByDailyId(a, m.id);
+    mp = SyllabusEngine.bctProgressFor(a, 'a').first;
+    expect(mp.grammarDone, isTrue);
+    expect(mp.missionDone, isTrue);
+  });
+
+  test('every dialogue ends on its own question, in the fonts the app ships', () async {
+    final raw = jsonDecode(File('../content/speak/daily_talk.json').readAsStringSync()) as List;
+    final cs = File('assets/fonts/charset.txt').readAsStringSync().runes.toSet();
+    final han = RegExp(r'[\u4e00-\u9fff]');
+    final last = <String, String>{};
+    for (final sc in raw.cast<Map>()) {
+      final turns = (sc['turns'] as List).cast<Map>();
+      final zh = turns.last['zh'] as String;
+      expect(last[zh], isNull, reason: '${sc['id']} ends like ${last[zh]}: $zh');
+      last[zh] = sc['id'] as String;
+      // what the learner sees (the answer patterns are never shown)
+      final shown = jsonEncode([
+        for (final t in turns) {for (final e in t.entries) if (e.key != 're') e.key: e.value},
+        {for (final e in sc.entries) if (e.key != 'turns') e.key: e.value},
+      ]);
+      for (final mm in han.allMatches(shown)) {
+        expect(cs.contains(mm.group(0)!.runes.first), isTrue, reason: '${mm.group(0)} in ${sc['id']} is not in the fonts');
+      }
+    }
+  });
+
+  test('each level has its own culture notes, written in the fonts the app ships', () {
+    final cs = File('assets/fonts/charset.txt').readAsStringSync().runes.toSet();
+    final han = RegExp(r'[\u4e00-\u9fff]');
+    for (final lang in const ['id', 'en', 'th', 'vi']) {
+      final c = SyllabusCopy(lang);
+      final seen = <String>{};
+      for (var lv = 1; lv <= 6; lv++) {
+        for (var ph = 0; ph < 4; ph++) {
+          final (title, body) = c.cultureGift(lv, ph);
+          expect(title.trim(), isNotEmpty);
+          expect(body.trim(), isNotEmpty);
+          expect(seen.add(title), isTrue, reason: 'note repeated: $title');
+          for (final m in han.allMatches(title + body)) {
+            expect(cs.contains(m.group(0)!.runes.first), isTrue, reason: '${m.group(0)} is not in the font subset ($title)');
+          }
+        }
+      }
+      for (var i = 0; i < 4; i++) {
+        final l = c.stage0Lesson(i);
+        for (final m in han.allMatches([l.$1, l.$2, l.$3, l.$4, ...l.$5].join())) {
+          expect(cs.contains(m.group(0)!.runes.first), isTrue, reason: '${m.group(0)} is not in the font subset (0.${i + 1})');
+        }
+      }
+      for (var b = 1; b <= 2; b++) {
+        for (var ph = 0; ph < 4; ph++) {
+          final (title, body) = c.cultureGift(b, ph, bct: true);
+          expect(seen.add(title), isTrue, reason: 'note repeated: $title');
+          for (final m in han.allMatches(title + body)) {
+            expect(cs.contains(m.group(0)!.runes.first), isTrue, reason: '${m.group(0)} is not in the font subset ($title)');
+          }
+        }
+      }
+    }
+  });
+
+  testWidgets('Unified Home card opens the syllabus scroll with its chapter card', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    qiOn = false;
+    addTearDown(() => qiOn = true);
+    await tester.runAsync(() async {
+      await loadFonts();
+      await bootFresh(withProgress: true);
+    });
+    await tester.pumpWidget(const XueCiApp());
+    await tester.pump(const Duration(milliseconds: 250));
+
+    // Unified Home card shows Peta 3D button
+    final copy = SyllabusCopy(app.lang);
+    expect(find.text(copy.mapBtn), findsOneWidget);
+
+    // Tap Peta 3D to enter the 3D Syllabus Path
+    await tester.tap(find.text(copy.mapBtn));
+    await tester.pump(const Duration(milliseconds: 350));
+
+    expect(app.screen, 'syllabus');
+    expect(find.byType(HandScroll), findsOneWidget);
+    expect(find.byType(HuhuMascot), findsOneWidget); // on the chapter card, never beside the chapters
+    expect(find.text('初期'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    // let the shell's start-up work (the 6 s model fit) and any toast run out before the test ends
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 8));
+  });
+}

@@ -20,6 +20,8 @@ import 'package:flutter/material.dart';
 import '../app/app.dart';
 import '../app/haptics.dart';
 import '../app/bct_rank.dart';
+import '../app/syllabus.dart';
+import '../app/syllabus_i18n.dart';
 import 'bct_stats.dart' show RankSeal, rankMeaning, stageName;
 import 'glass.dart';
 import 'icons.dart';
@@ -51,7 +53,7 @@ class BctTowerMark extends StatefulWidget {
 class _BctTowerMarkState extends State<BctTowerMark> with TickerProviderStateMixin {
   late final AnimationController _g = AnimationController.unbounded(vsync: this, value: 1);
   late final AnimationController _chip = AnimationController(vsync: this, duration: const Duration(milliseconds: 2600));
-  int _from = 0, _gain = 0;
+  int _gain = 0;
   double _p0 = 0;
   final _towerKey = GlobalKey();
   Timer? _later;
@@ -72,7 +74,6 @@ class _BctTowerMarkState extends State<BctTowerMark> with TickerProviderStateMix
     final p0 = BctGain.prog ?? i.prog;
     BctGain.solid = null;
     if (i.solid <= s0) return;
-    _from = s0;
     _gain = i.solid - s0;
     _p0 = sameRank ? p0 : 0;
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -121,12 +122,6 @@ class _BctTowerMarkState extends State<BctTowerMark> with TickerProviderStateMix
     }
 
     final label = '${t.brTitle}: ${rankMeaning(i.rank)}, ${stageName(i.stage)}. ${line(i.solid)}';
-    final next = i.rank + 1 < BctRank.names.length ? BctRank.names[i.rank + 1] : '';
-    String band(int solid) {
-      if (i.top) return t.brTop;
-      if (i.waitExam) return t.brExam(i.examBook.toUpperCase());
-      return t.brToward(app.fmt(solid), app.fmt(BctRank.thr[i.rank + 1]), next);
-    }
 
     const zh = ['初', '中', '后', '圆'];
     const seg = [(0.0, .25), (.25, .5), (.5, .8), (.8, 1.0)];
@@ -136,7 +131,6 @@ class _BctTowerMarkState extends State<BctTowerMark> with TickerProviderStateMix
         final g = _g.value;
         final growing = _g.value < 1 || _g.isAnimating;
         final prog = growing ? lerpD(_p0, i.prog, g.clamp(0.0, 1.1)) : i.prog;
-        final shown = growing ? (_from + (_gain * g.clamp(0.0, 1.0)).round()) : i.solid;
         final ch = _chip.value;
         final chipOp = _chip.isAnimating ? ss(0, .12, ch) * (1 - ss(.78, 1, ch)) : 0.0;
         return Column(
@@ -255,44 +249,58 @@ class _BctTowerMarkState extends State<BctTowerMark> with TickerProviderStateMix
               ],
             ),
             const SizedBox(height: 18),
-            // the band: the book, what the next rank needs, the four stage bars (as the HSK band)
+            // the band: opens the 3D Business Syllabus Path (no duplicate openRankPath door)
             SkyZone(
               mist: true,
-              child: Press(
-                onTap: () => openRankPath(context),
-                scale: .975,
-                label: '${t.jnT}. $label',
-                child: Glass(
-                  radius: 22,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 44),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                t.bsBook(app.bctBook.toUpperCase()),
-                                style: F.s(14, w: FontWeight.w800, c: pk.fg),
+              child: Builder(
+                builder: (ctx) {
+                  final copy = SyllabusCopy(app.lang);
+                  final snap = SyllabusEngine.activeSnapshot(app);
+                  return Press(
+                    onTap: () => app.go('syllabus'),
+                    scale: .975,
+                    label: '${copy.titleBct}. ${snap.chapterTag} ${snap.chapterTitle}',
+                    child: Glass(
+                      radius: 22,
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 44),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Flexible(
+                                        child: Text(
+                                          '${t.bsBook(app.bctBook.toUpperCase())} · ${snap.chapterTag}',
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: F.s(13.5, w: FontWeight.w800, c: pk.fg),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Text('· ${copy.mapBtn} ›', style: F.s(11.5, w: FontWeight.w700, c: pk.fg)),
+                                    ],
+                                  ),
+                                  Text(
+                                    snap.chapterTitle,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: F.s(12, c: pk.fg),
+                                  ),
+                                ],
                               ),
-                              Text(
-                                band(shown),
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: F.s(12, c: pk.fg, feat: F.tab),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        for (var k = 0; k < 4; k++) ...[
-                          if (k > 0) const SizedBox(width: 6),
-                          Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
+                            ),
+                            const SizedBox(width: 8),
+                            for (var k = 0; k < 4; k++) ...[
+                              if (k > 0) const SizedBox(width: 6),
+                              Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
                               SizedBox(
                                 width: 28,
                                 child: StackBar([
@@ -312,6 +320,8 @@ class _BctTowerMarkState extends State<BctTowerMark> with TickerProviderStateMix
                     ),
                   ),
                 ),
+              );
+                },
               ),
             ),
           ],
