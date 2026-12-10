@@ -14,6 +14,8 @@ import '../engine/learn.dart';
 import 'app.dart';
 import 'grammar.dart';
 import 'syllabus_core.g.dart';
+import 'syllabus_core_v1.g.dart';
+import 'syllabus_talk2.g.dart';
 import 'syllabus_tips.dart';
 import 'syllabus_i18n.dart';
 
@@ -45,6 +47,9 @@ class SyllabusChapter {
   final String zhTag;     // 2–5 char Chinese thematic tag
   final Map<String, String> title; // id/en/th/vi
   final String dailyId;   // matching daily_talk.bin scenario ID
+  /// the chapter's second dialogue (HSK 3–6, syllabus_talk2.g.dart by content/speak/talk2.py): another person and
+  /// moment of the same topic; the mission pillar wants both played to the end
+  final String? talk2;
   final List<Word> words; // the chapter's words from core.json: its [core] first, then the level's general words
   final int core; // how many of [words] its dialogue says or its topic covers (the word pillar asks for these)
   final List<GPoint> grammar; // spiral grammar points from grammar.bin
@@ -59,6 +64,7 @@ class SyllabusChapter {
     required this.zhTag,
     required this.title,
     required this.dailyId,
+    this.talk2,
     required this.words,
     this.core = 0,
     required this.grammar,
@@ -68,6 +74,9 @@ class SyllabusChapter {
 
   /// the words the word pillar asks for: the core, at least the first 12 words of the chapter
   List<Word> get pillarWords => words.take(math.max(core, math.min(12, words.length))).toList();
+
+  /// the chapter's dialogues in the order they are played
+  List<String> get talks => [dailyId, ?talk2];
 
   String titleOf(String lang) => title[lang] ?? title['id'] ?? id;
   String tipOf(String lang) => l1Tip[lang] ?? l1Tip['id'] ?? '';
@@ -86,6 +95,10 @@ class ChapterProgress {
   final bool strokeBonusDone;
   final bool passedTestOut;
 
+  /// the chapter's dialogues played to the end, of [talksTotal] (one, or two from HSK 3)
+  final int talksDone;
+  final int talksTotal;
+
   const ChapterProgress({
     required this.ch,
     required this.state,
@@ -97,6 +110,8 @@ class ChapterProgress {
     required this.missionDone,
     required this.strokeBonusDone,
     required this.passedTestOut,
+    this.talksDone = 0,
+    this.talksTotal = 1,
   });
 
   int get pillarsDone => (wordsDone ? 1 : 0) + (grammarDone ? 1 : 0) + (missionDone ? 1 : 0);
@@ -320,6 +335,7 @@ class SyllabusEngine {
   }
 
   static void markMissionDone(App a, String chapterId) {
+    _keepOldSeals(a); // before a new mark, so it is not read as one made before the second dialogues
     final sy = _sy(a);
     final set = _strSet(sy, 'm')..add(chapterId);
     sy['m'] = set.toList()..sort();
@@ -344,8 +360,24 @@ class SyllabusEngine {
           markMissionDone(a, ch.id);
           return;
         }
+        if (ch.talk2 == dailyId) {
+          markMissionDone(a, talk2Mark(ch.id));
+          return;
+        }
       }
     }
+  }
+
+  /// the mission mark of a chapter's second dialogue (a chapter id and a dialogue id can be the same text, h3-12)
+  static String talk2Mark(String chapterId) => 't2:$chapterId';
+
+  /// the dialogue the chapter's mission opens next: the first one not played to the end, else the first
+  static String nextTalk(App a, SyllabusChapter ch) {
+    final m = _strSet(_sy(a), 'm');
+    if (!m.contains(ch.id)) return ch.dailyId;
+    final t2 = ch.talk2;
+    if (t2 != null && !m.contains(talk2Mark(ch.id))) return t2;
+    return ch.dailyId;
   }
 
   static void markStrokeBonusDone(App a, String chapterId) {
@@ -373,6 +405,7 @@ class SyllabusEngine {
     final g = _strSet(sy, 'g')..add(ch.id);
     sy['g'] = g.toList()..sort();
     final m = _strSet(sy, 'm')..add(ch.id);
+    if (ch.talk2 != null) m.add(talk2Mark(ch.id));
     sy['m'] = m.toList()..sort();
     // Seed up to 12 unseen chapter words with a light 'ok' answer so FSRS-6 tracks them cleanly.
     var seeded = 0;
@@ -434,7 +467,11 @@ class SyllabusEngine {
     return _hskCache.putIfAbsent(lv, () => _buildHskLevel(a, lv));
   }
 
-  static List<SyllabusChapter> _buildHskLevel(App a, int lv) {
+  /// [legacy]: the chapters as they were before HSK 3–6 got a second dialogue (syllabus_core_v1.g.dart), only to find
+  /// the chapters sealed under those rules once ([_keepOldSeals])
+  static List<SyllabusChapter> _buildHskLevel(App a, int lv, {bool legacy = false}) {
+    final coreOf = legacy ? syllabusDialogCoreV1 : syllabusDialogCore;
+    final gramOf = legacy ? syllabusGrammarV1 : syllabusGrammar;
     final specs = _hskSpecs(lv);
     final allWords = a.by(lv);
     final count = specs.length;
@@ -456,7 +493,7 @@ class SyllabusEngine {
 
     // Pass A: the chapter's dialogue and topic
     for (var i = 0; i < count; i++) {
-      for (final h in syllabusDialogCore[specs[i].dailyId] ?? const <String>[]) {
+      for (final h in coreOf[specs[i].dailyId] ?? const <String>[]) {
         for (final w in byHan[h] ?? const <Word>[]) {
           if (assigned.add(w.id)) core[i].add(w);
         }
@@ -503,7 +540,7 @@ class SyllabusEngine {
     final byId = {for (final g in gPts) g.id: g};
     final placedG = <String>{};
     for (var i = 0; i < count; i++) {
-      for (final id in syllabusGrammar[specs[i].dailyId] ?? const <String>[]) {
+      for (final id in gramOf[specs[i].dailyId] ?? const <String>[]) {
         final g = byId[id];
         if (g != null && placedG.add(id)) gBuckets[i].add(g);
       }
@@ -527,6 +564,7 @@ class SyllabusEngine {
           zhTag: specs[i].zhTag,
           title: specs[i].title,
           dailyId: specs[i].dailyId,
+          talk2: legacy ? null : syllabusTalk2[specs[i].dailyId],
           words: List.unmodifiable(buckets[i]),
           core: core[i].length,
           grammar: List.unmodifiable(gBuckets[i]),
@@ -573,12 +611,14 @@ class SyllabusEngine {
   // ---- Progress Computation (Strict Lock + Migration + 3-Pillar Gate) ----
   static List<ChapterProgress> progressFor(App a, int level) {
     final lv = level.clamp(1, 6);
+    _keepOldSeals(a);
     final chapters = chaptersFor(a, lv);
     final sy = _sy(a);
     final toSet = _strSet(sy, 'to');
     final gSet = _strSet(sy, 'g');
     final mSet = _strSet(sy, 'm');
     final stSet = _strSet(sy, 'st');
+    final dnSet = _strSet(sy, 'dn');
 
     final curRealm = a.lm.realm();
     final baseLv = curRealm >= 1 ? a.lm.baseLevel() : 1;
@@ -586,57 +626,7 @@ class SyllabusEngine {
     final levelLocked = lv > baseLv;
 
     // First compute raw pillar status per chapter (with seamless existing-user migration!)
-    final raw = <({
-      SyllabusChapter ch,
-      int seen,
-      int total,
-      double ratio,
-      bool wDone,
-      bool gDone,
-      bool mDone,
-      bool stDone,
-      bool passedTo,
-      bool rawDone,
-    })>[];
-
-    for (final ch in chapters) {
-      // the word pillar: 70 % of the chapter's core words strong (out of the red band, level ≥ 7:
-      // answered right over several days), not just met once
-      final pw = ch.pillarWords;
-      var seen = 0, strong = 0;
-      for (final w in ch.words) {
-        if (a.lm.mem.containsKey(w.id)) seen++;
-      }
-      for (final w in pw) {
-        if (a.lm.levelOf(a.lm.mem[w.id]) >= strongLevel) strong++;
-      }
-      final total = pw.length;
-      final ratio = total > 0 ? strong / total : 1.0;
-      final seenRatio = ch.words.isEmpty ? 1.0 : seen / ch.words.length;
-      final passedTo = toSet.contains(ch.id);
-      final wDone = passedTo || ratio >= 0.70;
-      // the grammar pillar: every practisable grammar point of the chapter practised at least once. A mark (`g`)
-      // counts where the chapter has nothing to practise (read-only points), and for marks made before Dec 2026,
-      // when opening the grammar book still marked the pillar
-      final gDone = passedTo || gSet.contains(ch.id) || grammarPractised(a, ch.grammar);
-      // Seamless migration: if learner already knew >= 80% of chapter words from before syllabus launch, don't trap them on mission!
-      final migrated = seenRatio >= 0.80 && a.lm.mem.length >= 40;
-      final mDone = passedTo || mSet.contains(ch.id) || migrated;
-      final stDone = stSet.contains(ch.id);
-      final rawDone = passedTo || (wDone && gDone && mDone);
-      raw.add((
-        ch: ch,
-        seen: strong,
-        total: total,
-        ratio: ratio,
-        wDone: wDone,
-        gDone: gDone,
-        mDone: mDone,
-        stDone: stDone,
-        passedTo: passedTo,
-        rawDone: rawDone,
-      ));
-    }
+    final raw = [for (final ch in chapters) _pillars(a, ch, toSet, gSet, mSet, dnSet, stSet)];
 
     // Apply Strict Lock sequentially within the level
     final out = <ChapterProgress>[];
@@ -660,20 +650,118 @@ class SyllabusEngine {
       } else {
         st = ChapterState.locked;
       }
+      final all = levelCredited || r.sealed;
       out.add(ChapterProgress(
         ch: r.ch,
         state: st,
         wordsSeen: r.seen,
         wordsTotal: r.total,
         wordRatio: r.ratio,
-        wordsDone: levelCredited || r.wDone,
-        grammarDone: levelCredited || r.gDone,
-        missionDone: levelCredited || r.mDone,
+        wordsDone: all || r.wDone,
+        grammarDone: all || r.gDone,
+        missionDone: all || r.mDone,
         strokeBonusDone: r.stDone,
         passedTestOut: r.passedTo,
+        talksDone: all || r.mDone ? r.ch.talks.length : r.talks,
+        talksTotal: r.ch.talks.length,
       ));
     }
     return out;
+  }
+
+  /// One chapter's pillars. [legacy] reads them as they were before the second dialogues: one dialogue, no kept seals.
+  static ({
+    SyllabusChapter ch,
+    int seen,
+    int total,
+    double ratio,
+    bool wDone,
+    bool gDone,
+    bool mDone,
+    int talks,
+    bool stDone,
+    bool passedTo,
+    bool sealed,
+    bool rawDone,
+  }) _pillars(App a, SyllabusChapter ch, Set<String> toSet, Set<String> gSet, Set<String> mSet, Set<String> dnSet,
+      Set<String> stSet) {
+    // the word pillar: 70 % of the chapter's core words strong (out of the red band, level ≥ 7:
+    // answered right over several days), not just met once
+    final pw = ch.pillarWords;
+    var seen = 0, strong = 0;
+    for (final w in ch.words) {
+      if (a.lm.mem.containsKey(w.id)) seen++;
+    }
+    for (final w in pw) {
+      if (a.lm.levelOf(a.lm.mem[w.id]) >= strongLevel) strong++;
+    }
+    final total = pw.length;
+    final ratio = total > 0 ? strong / total : 1.0;
+    final seenRatio = ch.words.isEmpty ? 1.0 : seen / ch.words.length;
+    final passedTo = toSet.contains(ch.id);
+    final wDone = passedTo || ratio >= 0.70;
+    // the grammar pillar: every practisable grammar point of the chapter practised at least once. A mark (`g`)
+    // counts where the chapter has nothing to practise (read-only points), and for marks made before Dec 2026,
+    // when opening the grammar book still marked the pillar
+    final gDone = passedTo || gSet.contains(ch.id) || grammarPractised(a, ch.grammar);
+    // Seamless migration: if learner already knew >= 80% of chapter words from before syllabus launch, don't trap them on mission!
+    final migrated = seenRatio >= 0.80 && a.lm.mem.length >= 40;
+    // the mission pillar: every dialogue of the chapter played to the end (from HSK 3: two)
+    final t2 = ch.talk2;
+    final talks = (mSet.contains(ch.id) ? 1 : 0) + (t2 != null && mSet.contains(talk2Mark(ch.id)) ? 1 : 0);
+    final mDone = passedTo || talks >= ch.talks.length || migrated;
+    final stDone = stSet.contains(ch.id);
+    // a chapter sealed before the second dialogues came stays sealed ([_keepOldSeals])
+    final sealed = dnSet.contains(ch.id);
+    final rawDone = passedTo || sealed || (wDone && gDone && mDone);
+    return (
+      ch: ch,
+      seen: strong,
+      total: total,
+      ratio: ratio,
+      wDone: wDone,
+      gDone: gDone,
+      mDone: mDone,
+      talks: talks,
+      stDone: stDone,
+      passedTo: passedTo,
+      sealed: sealed,
+      rawDone: rawDone,
+    );
+  }
+
+  /// Once, on the first start after HSK 3–6 got a second dialogue per chapter (Dec 2026): the chapters sealed under the
+  /// old rules (one dialogue, the core words of syllabus_core_v1.g.dart) are written into `sy.dn` and stay sealed, and
+  /// a first dialogue already played counts for the second too, so nobody loses a seal or must play a mission again.
+  /// Marked done in `note['sy2']` (this phone only: a backup carries `dn` and the `t2:` marks themselves).
+  static void _keepOldSeals(App a) {
+    if (a.note['sy2'] == 1) return;
+    final sy = _sy(a);
+    final mSet = _strSet(sy, 'm');
+    final dn = _strSet(sy, 'dn');
+    final before = mSet.length + dn.length;
+    // nothing can have been sealed without a mission mark, unless the learner knew most words already
+    if (mSet.isNotEmpty || a.lm.mem.length >= 40) {
+      final toSet = _strSet(sy, 'to');
+      final gSet = _strSet(sy, 'g');
+      final stSet = _strSet(sy, 'st');
+      for (var lv = 3; lv <= 6; lv++) {
+        for (final ch in _buildHskLevel(a, lv, legacy: true)) {
+          final r = _pillars(a, ch, toSet, gSet, mSet, const {}, stSet);
+          if (r.rawDone && !r.passedTo) dn.add(ch.id);
+        }
+        for (final ch in chaptersFor(a, lv)) {
+          if (ch.talk2 != null && mSet.contains(ch.id)) mSet.add(talk2Mark(ch.id));
+        }
+      }
+    }
+    if (mSet.length + dn.length != before) {
+      sy['m'] = mSet.toList()..sort();
+      if (dn.isNotEmpty) sy['dn'] = dn.toList()..sort();
+      a.note['sy'] = sy;
+    }
+    a.note['sy2'] = 1;
+    a.saveNote(); // no changed(): this runs while a screen is being built
   }
 
   // ---- BCT A & B Career Curriculum (8 progressive modules per book) ----

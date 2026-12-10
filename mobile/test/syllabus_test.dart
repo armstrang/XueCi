@@ -7,6 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:xueci/app/app.dart';
 import 'package:xueci/app/syllabus.dart';
 import 'package:xueci/app/syllabus_core.g.dart';
+import 'package:xueci/app/syllabus_core_v1.g.dart';
+import 'package:xueci/app/syllabus_talk2.g.dart';
 import 'package:xueci/app/syllabus_i18n.dart';
 import 'package:xueci/app/syllabus_tips.dart';
 import 'package:xueci/engine/learn.dart';
@@ -160,6 +162,93 @@ void main() {
       a.gprog.j[gp.id] = [1, 1, a.lm.now(), 1, 1];
     }
     expect(SyllabusEngine.progressFor(a, 1)[0].grammarDone, isTrue);
+  });
+
+  test('from HSK 3 a chapter has a second dialogue: its words are the chapter\'s, the mission wants both', () async {
+    final a = await bootFresh();
+    final bank = await a.ensureDailyTalk();
+    final seconds = <String>{};
+    for (var lv = 1; lv <= 6; lv++) {
+      for (final ch in SyllabusEngine.chaptersFor(a, lv)) {
+        if (lv <= 2) {
+          expect(ch.talk2, isNull, reason: '${ch.id}: HSK 1–2 chapters keep one dialogue');
+          continue;
+        }
+        // TODO(talk2): HSK 4–6 are being written level by level; a level has all its second dialogues or none
+        if (lv >= 4 && !syllabusTalk2.keys.any((k) => k.startsWith('h$lv-'))) continue;
+        final t2 = ch.talk2;
+        // every chapter's own: another scenario of its level, used by no other chapter
+        expect(t2, isNotNull, reason: '${ch.id} has no second dialogue');
+        expect(seconds.add(t2!), isTrue, reason: '$t2 is the second dialogue of two chapters');
+        expect(t2, isNot(ch.dailyId));
+        final sc = bank!.all.firstWhere((s) => s.id == t2);
+        expect(sc.level, lv);
+        expect(sc.bct, isFalse);
+        expect(ch.talks, [ch.dailyId, t2]);
+      }
+    }
+    // the second dialogue's words lead its chapter: the front desk call says 牙刷, 地图, 附近
+    final h3 = SyllabusEngine.chaptersFor(a, 3);
+    expect(h3[0].words.take(h3[0].core).map((w) => w.h), containsAll(['牙刷', '地图', '附近']));
+
+    // the mission pillar fills once both dialogues were played to the end, in either order
+    final ch = h3[0];
+    expect(SyllabusEngine.nextTalk(a, ch), ch.dailyId);
+    SyllabusEngine.markMissionDoneByDailyId(a, ch.dailyId);
+    var cp = SyllabusEngine.progressFor(a, 3)[0];
+    expect((cp.talksDone, cp.talksTotal, cp.missionDone), (1, 2, false));
+    expect(SyllabusEngine.nextTalk(a, ch), ch.talk2);
+    SyllabusEngine.markMissionDoneByDailyId(a, ch.talk2!);
+    cp = SyllabusEngine.progressFor(a, 3)[0];
+    expect((cp.talksDone, cp.missionDone), (2, true));
+
+    // h3-12 is chapter 12's id and chapter 6's second dialogue: playing that dialogue marks chapter 6, not chapter 12
+    final ch6 = h3[5];
+    expect(ch6.talk2, 'h3-12');
+    SyllabusEngine.markMissionDoneByDailyId(a, 'h3-12');
+    final list = SyllabusEngine.progressFor(a, 3);
+    expect(list[5].talksDone, 1);
+    expect(list[11].ch.id, 'h3-12');
+    expect(list[11].talksDone, 0);
+  });
+
+  test('a chapter sealed before the second dialogues stays sealed, and a first dialogue played counts for both', () async {
+    final a = await bootFresh();
+    a.note.remove('sy2');
+    // chapter 1 of HSK 3 sealed under the one-dialogue rules: its old core words strong, its old patterns practised,
+    // its dialogue played; chapter 2 only had its dialogue played
+    final byH = {for (final w in a.by(3)) w.h: w};
+    for (final h in syllabusDialogCoreV1['h3-01']!) {
+      final w = byH[h]!;
+      a.lm.answer(w, Ans('m', true, ms: 1500));
+      a.lm.mem[w.id]!.w[1] = 12;
+    }
+    for (final id in syllabusGrammarV1['h3-01']!) {
+      a.gprog.j[id] = [1, 1, a.lm.now(), 1, 1];
+    }
+    a.note['sy'] = {
+      'm': ['h3-01', 'h3-02'],
+    };
+    SyllabusEngine.clearCache();
+    final list = SyllabusEngine.progressFor(a, 3);
+    final sy = a.note['sy'] as Map;
+    expect(sy['dn'], ['h3-01']);
+    expect(a.note['sy2'], 1);
+    // its new words are not strong and its second dialogue was never played, yet it stays sealed
+    expect(list[0].wordRatio, lessThan(0.7));
+    expect((list[0].wordsDone, list[0].grammarDone, list[0].missionDone), (true, true, true));
+    expect(list[0].talksDone, 2);
+    // chapter 2 keeps its mission (its second dialogue counts as played), not a seal
+    expect(list[1].missionDone, isTrue);
+    expect(list[1].wordsDone, isFalse);
+    expect(sy['m'], containsAll(['t2:h3-01', 't2:h3-02']));
+    expect(syllabusTalk2['h3-02'], isNotNull);
+    // once only: a later start finds the flag and changes nothing
+    a.note['sy'] = {
+      'm': ['h3-03'],
+    };
+    SyllabusEngine.progressFor(a, 3);
+    expect((a.note['sy'] as Map)['m'], ['h3-03']);
   });
 
   test('BCT A & B curriculum modules and 5-skill telemetry compute cleanly with zero jargon or forbidden words', () async {

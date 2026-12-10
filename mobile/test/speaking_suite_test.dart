@@ -1,5 +1,6 @@
 // Automated tests for the Offline ASR Speaking Suite v2, Advanced Soul Sea Statistics, and Streak Analytics:
-// - 120 HSK 1-6 Daily Conversation scenarios (20/level x 4 turns x >=2 randomized variants, 4 langs, 0 ID leakage)
+// - HSK 1-6 Daily Conversation scenarios (20 per level, plus the second dialogue of each HSK 3-6 chapter; 4 turns,
+//   >=2 randomized variants, 4 langs, 0 ID leakage)
 // - Graduated difficulty (HSK 1-3 pinyin vs HSK 4-6 Hanzi-only) & Local AI branching/coaching engine
 // - Separated HSK Shadowing (in HSKK) vs BCT Shadowing (in Speak BCT)
 // - AdvStats (84-day heatmap, 14-day trend, best streak, FSRS stability, 7-day forecast, 7-day strip)
@@ -13,6 +14,7 @@ import 'package:xueci/app/bct_engine.dart';
 import 'package:xueci/app/daily_talk.dart';
 import 'package:xueci/app/speaking_i18n.dart';
 import 'package:xueci/app/stats_analytics.dart';
+import 'package:xueci/app/syllabus_talk2.g.dart';
 import 'package:xueci/data/bct.dart';
 import 'package:xueci/ui/kit.dart' show SegPill;
 import 'package:xueci/ui/shell.dart';
@@ -22,16 +24,22 @@ import 'screens_test.dart' show bootApp, sample;
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  group('HSK 1-6 Daily Conversation bank v2 & Local AI engine (120 topics)', () {
-    test('loads daily_talk.bin with 20 scenarios/level, 4 turns, >=2 variants, graduated pinyin, and Local AI scoring', () async {
+  group('HSK 1-6 Daily Conversation bank v2 & Local AI engine', () {
+    test('loads daily_talk.bin with 20 scenarios/level plus the chapters\' second dialogues, 4 turns, >=2 variants, graduated pinyin, and Local AI scoring', () async {
       await bootApp({'xc_onb': '1'}, lang: 'id');
       final bank = await app.ensureDailyTalk();
       expect(bank, isNotNull);
-      expect(bank!.all.where((s) => !s.bct).length, 120);
+      // the first twenty of each level, and from HSK 3 the second dialogues written for the chapters (four HSK 3
+      // chapters took a dialogue the bank had: h3-11, h3-12, h3-15, h3-19)
+      int extra(int lv) => syllabusTalk2.values.where((d) => d.startsWith('h$lv-') && int.parse(d.substring(3)) > 20).length;
+      expect(bank!.all.where((s) => !s.bct).length, 120 + [for (var lv = 1; lv <= 6; lv++) extra(lv)].fold(0, (x, y) => x + y));
+      for (final e in syllabusTalk2.entries) {
+        expect(bank.all.any((s) => s.id == e.value && s.level == int.parse(e.key[1])), isTrue, reason: '${e.value} missing');
+      }
 
       for (var lv = 1; lv <= 6; lv++) {
         final list = bank.byLevel(lv);
-        expect(list.length, 20, reason: 'HSK $lv should have exactly 20 topics');
+        expect(list.length, 20 + extra(lv), reason: 'HSK $lv topics');
         final diff = DailyDifficulty.forLevel(lv);
         expect(diff.showPinyin, lv <= 3);
         expect(diff.showTransByDefault, lv <= 2);

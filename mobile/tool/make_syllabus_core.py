@@ -2,8 +2,9 @@
 """The core words of each syllabus chapter, taken from the chapter's own dialogue.
 
 Every HSK chapter in `lib/app/syllabus.dart` is tied to one scenario of `content/speak/daily_talk.json`
-(its `dailyId`). A word of the chapter's level that is actually said in that scenario belongs to that
-chapter first, so "Sewa Apartemen" teaches the words its renting dialogue uses (Josh, Dec 2026: the
+(its `dailyId`), and from HSK 3 to a second one too (`lib/app/syllabus_talk2.g.dart`, written by
+content/speak/talk2.py). A word of the chapter's level that is actually said in its dialogues belongs to that
+chapter first, so "Sewa Apartemen" teaches the words its renting dialogues use (Josh, Dec 2026: the
 titles and the words must match).
 
 How: every scenario text (turns, sample answers, keywords, the closing line, the slot values) is cut
@@ -21,8 +22,8 @@ appends it to a chapter as an extra word that the chapter's pillar does not ask 
 
 Also places each grammar point of the level in the chapter whose sentences use it (`grammar_places`).
 
-Writes `lib/app/syllabus_core.g.dart` (hanzi and grammar point ids, levels 1-6). Run after editing the dialogues, the
-word list or the chapters' dailyIds:  python3 mobile/tool/make_syllabus_core.py
+Writes `lib/app/syllabus_core.g.dart` (hanzi and grammar point ids, levels 1-6, keyed by the chapter's first dailyId).
+Run after editing the dialogues, the word list or the chapters' dailyIds:  python3 mobile/tool/make_syllabus_core.py
 """
 import json
 import os
@@ -41,6 +42,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 VOCAB = os.path.join(ROOT, 'content', 'vocab.json')
 DAILY = os.path.join(ROOT, 'content', 'speak', 'daily_talk.json')
 SYLLABUS = os.path.join(ROOT, 'mobile', 'lib', 'app', 'syllabus.dart')
+TALK2 = os.path.join(ROOT, 'mobile', 'lib', 'app', 'syllabus_talk2.g.dart')
 OUT = os.path.join(ROOT, 'mobile', 'lib', 'app', 'syllabus_core.g.dart')
 HAN = re.compile(r'[㐀-鿿]+')
 UBIQUITOUS = 0.5  # said in this share of a level's dialogues or more: no topic of its own
@@ -180,7 +182,7 @@ HAND = {
  'h4-03': '厨房 厕所 目前 窗户',
  'h4-08': '健身房 卫生 活动 生命',
  'h4-07': '味道 辣 盒子',
- 'h4-09': '假日 节假日 职业 管理 时间表 家庭 日子 打扰',
+ 'h4-09': '假日 节假日 职业 管理 时间表 家庭 日子 打扰 解释 道歉 暂时',
  'h4-13': '互联网 队',
  'h4-20': '数量 数字 尤其 速度 购买 轻 区别 加快',
  'h5-01': '程序 环节',
@@ -220,6 +222,18 @@ def chapter_ids():
             sys.exit('no _hsk%dSpecs in syllabus.dart' % lv)
         out[lv] = re.findall(r"\(\s*'[^']*',\s*'(h\d-\d\d)'", m.group(1))
     return out
+
+
+def talk2():
+    """a chapter's first dailyId -> its second dialogue (HSK 3-6), read from syllabus_talk2.g.dart"""
+    if not os.path.exists(TALK2):
+        return {}
+    return dict(re.findall(r"'(h\d-\d\d)': '(h\d-\d\d)'", open(TALK2, encoding='utf8').read()))
+
+
+def dialogues(daily, did, second):
+    """the chapter's scenarios: its own, then its second dialogue when it has one"""
+    return [daily[did]] + ([daily[second[did]]] if did in second else [])
 
 
 def texts(sc):
@@ -391,7 +405,7 @@ def place(pts, sents, core, inside, hz_words):
     return out, by_use, by_theme
 
 
-def grammar_places(lv, ids, daily, core, full):
+def grammar_places(lv, ids, daily, core, full, second):
     """Each grammar point of the level goes to the chapter whose dialogue or whose words' example sentences use it, nearest to where the book's order would put it (never more than a third of the level away), so a
     chapter teaches the patterns its own sentences show; a point no chapter uses keeps its place in the book's order.
     Returns dailyId -> point ids, and how many points a chapter's sentences placed."""
@@ -412,7 +426,7 @@ def grammar_places(lv, ids, daily, core, full):
             words[i].append(d['h'])
     sents = []
     for i, did in enumerate(ids):
-        sents.append(sentences(daily[did]) + [zs[h] for h in words[i] if zs.get(h)])
+        sents.append([z for sc in dialogues(daily, did, second) for z in sentences(sc)] + [zs[h] for h in words[i] if zs.get(h)])
     out, by_use, by_theme = place(pts, sents, core, mg.inside, hz_words)
     return {did: out[i] for i, did in enumerate(ids)}, (by_use, by_theme), len(pts)
 
@@ -487,17 +501,18 @@ def main():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     gram = {}
     chapters = chapter_ids()
+    second = talk2()
     result = {}
     report = []
     for lv, ids in chapters.items():
-        missing = [i for i in ids if i not in daily]
+        missing = [i for i in ids if i not in daily] + [second[i] for i in ids if i in second and second[i] not in daily]
         if missing:
             sys.exit('dailyIds with no scenario: %s' % missing)
         counts = []  # per chapter: Counter of level-lv words said
         for did in ids:
             c = Counter()
             skip = set(NOT_SAID.get(did, '').split())
-            for line in texts(daily[did]):
+            for line in (x for sc in dialogues(daily, did, second) for x in texts(sc)):
                 for t in cut_said(line, lex, maxlen):
                     if lv in level_of.get(t, ()) and t not in skip:
                         c[t] += 1
@@ -545,7 +560,7 @@ def main():
                       % (lv, got, total, said, by_hand, by_topic, round(100 * got / total), [len(x) for x in core]))
         for did, ws in zip(ids, core):
             result[did] = sorted(ws)
-        places, (by_use, by_theme), npts = grammar_places(lv, ids, daily, core, full)
+        places, (by_use, by_theme), npts = grammar_places(lv, ids, daily, core, full, second)
         gram.update(places)
         report.append('       grammar: %d of %d points placed by the chapter\'s own sentences, %d more by examples about its '
                       'topic; per chapter %s' % (by_use, npts, by_theme, [len(places[d]) for d in ids]))

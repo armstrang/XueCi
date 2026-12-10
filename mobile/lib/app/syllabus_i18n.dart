@@ -294,6 +294,8 @@ class SyllabusCopy {
       ? _t('Pola · $n', 'Patterns · $n', 'ไวยากรณ์ · $n', 'Mẫu câu · $n')
       : _t('Pola kalimat', 'Sentence patterns', 'โครงสร้างประโยค', 'Mẫu câu');
   String pillMission(bool done) => done ? _t('Misi ✓', 'Mission ✓', 'ภารกิจ ✓', 'Nhiệm vụ ✓') : _t('Misi belum', 'Mission to do', 'ยังไม่ทำภารกิจ', 'Chưa làm nhiệm vụ');
+  /// a chapter with two dialogues, not both played yet
+  String pillTalks(int n, int total) => _t('Misi $n/$total', 'Mission $n/$total', 'ภารกิจ $n/$total', 'Nhiệm vụ $n/$total');
   String get nextWords => _t('Lanjut: kata bab ini', 'Next: this chapter\'s words', 'ต่อไป: คำศัพท์บทนี้', 'Tiếp: từ của bài này');
   String get nextGrammar => _t('Lanjut: pola kalimatnya', 'Next: its sentence patterns', 'ต่อไป: โครงสร้างประโยค', 'Tiếp: mẫu câu của bài');
   String get nextMission => _t('Lanjut: misi bicara', 'Next: the speaking mission', 'ต่อไป: ภารกิจพูด', 'Tiếp: nhiệm vụ nói');

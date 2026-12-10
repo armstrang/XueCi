@@ -566,7 +566,12 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
       pillars: [
         ('词', copy.pillWords(strong, cp.wordsTotal), cp.wordsDone, () => _hskWords(ch)),
         ('语', copy.pillGrammar(ch.grammar.length, cp.grammarDone), cp.grammarDone, () => _hskGrammar(ch)),
-        ('话', copy.pillMission(cp.missionDone), cp.missionDone, () => _hskMission(ch)),
+        (
+          '话',
+          cp.talksTotal > 1 && !cp.missionDone ? copy.pillTalks(cp.talksDone, cp.talksTotal) : copy.pillMission(cp.missionDone),
+          cp.missionDone,
+          () => _hskMission(ch),
+        ),
       ],
       go: switch (cp.state) {
         ChapterState.testOut => (copy.testOutGo, () => _openChapterTestOut(context, ch)),
@@ -1189,7 +1194,7 @@ class _HskChapterDetailSheetState extends State<_HskChapterDetailSheet> {
               const SizedBox(height: 8),
               _pillarTile(
                 p,
-                title: copy.pillar3Title,
+                title: live.talksTotal > 1 ? '${copy.pillar3Title} (${live.talksDone}/${live.talksTotal})' : copy.pillar3Title,
                 done: live.missionDone,
                 cta: copy.goAction,
                 doneLabel: copy.doneChip,
@@ -1571,9 +1576,10 @@ void _openGrammarAt(List<GPoint> pts, String id) {
   app.go('grammar');
 }
 
-/// the chapter's dialogue; the mission pillar fills when it is played to the end (daily_talk.dart)
+/// the chapter's next dialogue not played yet (from HSK 3 a chapter has two); the mission pillar fills when every one
+/// was played to the end (daily_talk.dart)
 Future<void> _hskMission(SyllabusChapter ch) async {
-  dailyStart = ch.dailyId;
+  dailyStart = SyllabusEngine.nextTalk(app, ch);
   await app.ensureDailyTalk();
   app.go('dailytalk');
 }

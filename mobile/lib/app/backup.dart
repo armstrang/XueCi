@@ -251,9 +251,10 @@ Future<Restore?> _parsePayloadMap(App a, Object? o) async {
 
 // ---------------------------------------------------------------- Syllabus marks (app.note['sy'])
 
-/// the mark lists of the Syllabus Map: finished Stage 0 lessons, grammar marks, missions, writing bonuses, culture
-/// notes opened, test-outs (lib/app/syllabus.dart)
-const syllabusMarkLists = ['s0', 'g', 'm', 'st', 'ch', 'to'];
+/// the mark lists of the Syllabus Map: finished Stage 0 lessons, grammar marks, missions (`t2:<chapter>` = its second
+/// dialogue), writing bonuses, culture notes opened, test-outs, chapters kept sealed from before the second dialogues
+/// (lib/app/syllabus.dart)
+const syllabusMarkLists = ['s0', 'g', 'm', 'st', 'ch', 'to', 'dn'];
 final _syId = RegExp(r'^[A-Za-z0-9:._-]{1,40}$');
 
 /// Only the known marks, each list of short ids, sorted and without repeats; `s0s` (Stage 0 skipped) and `rj` (last
