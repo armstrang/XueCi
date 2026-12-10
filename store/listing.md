@@ -2,7 +2,7 @@
 
 Salin teks di bawah ke **Play Console → Grow → Store presence → Main store listing**.
 Bahasa utama: **Indonesia**; tambahkan **English**, **ไทย** dan **Tiếng Việt** sebagai terjemahan.
-Diperbarui 8 Des 2026 untuk **v2.1**: file cadangan `.huhulingo` (simpan, bagikan, buka langsung; Gabung Progres atau Timpa Penuh; Undo) dan sinkronisasi Google Drive opsional. **Pasang teks ini bersamaan dengan rilis v2.1.** Selama v2.0 yang tayang di Play, pakai teks v2.0 di commit `45f8d1e` (tanpa Google Drive). Josh ingin deskripsi dan catatan rilis bahasa Inggris dipakai di Play.
+Diperbarui 8 Des 2026 untuk **v2.0.5**: file cadangan `.huhulingo` (simpan, bagikan, buka langsung; Gabung Progres atau Timpa Penuh; Undo) dan sinkronisasi Google Drive opsional. **Pasang teks ini bersamaan dengan rilis v2.0.5.** Selama v2.0 yang tayang di Play, pakai teks v2.0 di commit `45f8d1e` (tanpa Google Drive). Josh ingin deskripsi dan catatan rilis bahasa Inggris dipakai di Play.
 
 | Bagian | File / isi |
 |---|---|
@@ -73,7 +73,7 @@ Tanpa iklan, tanpa akun. Belajar dan latihan jalan tanpa internet. Kalau mau, ka
 Daftar kata dan pinyin berdasarkan data terbuka hsk30. Huhulingo adalah aplikasi independen dan tidak berafiliasi dengan penyelenggara ujian HSK atau BCT. Soal simulasi ditulis untuk Huhulingo, bukan soal resmi.
 
 **Catatan rilis** (maks. 500):
-v2.1: Cadangan kini berupa file .huhulingo yang bisa disimpan, dibagikan, dan dibuka langsung, lengkap dengan riwayat jawaban. Pulihkan dengan Gabung Progres atau Timpa Penuh, dan batalkan dengan satu ketukan. Baru: sinkronisasi Google Drive gratis ke Drive-mu sendiri, mati sampai kamu menyalakannya.
+v2.0.5: Cadangan kini berupa file .huhulingo yang bisa disimpan, dibagikan, dan dibuka langsung, lengkap dengan riwayat jawaban. Pulihkan dengan Gabung Progres atau Timpa Penuh, dan batalkan dengan satu ketukan. Baru: sinkronisasi Google Drive gratis ke Drive-mu sendiri, mati sampai kamu menyalakannya.
 
 ---
 
@@ -136,7 +136,7 @@ No ads, no account. Learning and practice work without internet. You can donate 
 Word list and pinyin based on the open hsk30 data. Huhulingo is an independent app and is not affiliated with the organisers of the HSK or BCT exams. Mock exam questions are written for Huhulingo and are not official exam material.
 
 **Release notes** (max 500):
-v2.1: Backups are now .huhulingo files you can save, share and open directly, with your full answer history. Restore with Merge Progress or Full Replace, and undo with one tap. New: free Google Drive sync to your own Drive, off until you turn it on.
+v2.0.5: Backups are now .huhulingo files you can save, share and open directly, with your full answer history. Restore with Merge Progress or Full Replace, and undo with one tap. New: free Google Drive sync to your own Drive, off until you turn it on.
 
 ---
 
@@ -199,7 +199,7 @@ Huhulingo (学词 แปลว่า "เรียนคำศัพท์") ช
 รายการคำและพินอินอิงจากข้อมูลเปิด hsk30 Huhulingo เป็นแอปอิสระ ไม่เกี่ยวข้องกับผู้จัดสอบ HSK หรือ BCT ข้อสอบจำลองเขียนขึ้นสำหรับ Huhulingo ไม่ใช่ข้อสอบจริง
 
 **บันทึกการอัปเดต** (สูงสุด 500):
-v2.1: การสำรองข้อมูลเป็นไฟล์ .huhulingo ที่บันทึก แชร์ และเปิดได้โดยตรง พร้อมประวัติคำตอบครบ กู้คืนแบบผสานหรือแทนที่ทั้งหมด และย้อนกลับได้ในแตะเดียว ใหม่: ซิงค์ Google Drive ฟรีไปยังไดรฟ์ของคุณเอง ปิดอยู่จนกว่าคุณจะเปิด
+v2.0.5: การสำรองข้อมูลเป็นไฟล์ .huhulingo ที่บันทึก แชร์ และเปิดได้โดยตรง พร้อมประวัติคำตอบครบ กู้คืนแบบผสานหรือแทนที่ทั้งหมด และย้อนกลับได้ในแตะเดียว ใหม่: ซิงค์ Google Drive ฟรีไปยังไดรฟ์ของคุณเอง ปิดอยู่จนกว่าคุณจะเปิด
 
 ---
 
@@ -262,7 +262,7 @@ Không quảng cáo, không cần tài khoản. Học và luyện không cần i
 Danh sách từ và pinyin dựa trên dữ liệu mở hsk30. Huhulingo là ứng dụng độc lập, không liên kết với đơn vị tổ chức kỳ thi HSK hay BCT. Đề thi thử được viết cho Huhulingo, không phải đề chính thức.
 
 **Ghi chú phát hành** (tối đa 500):
-v2.1: Sao lưu giờ là tệp .huhulingo có thể lưu, chia sẻ và mở trực tiếp, kèm toàn bộ lịch sử trả lời. Khôi phục bằng Gộp tiến độ hoặc Ghi đè toàn bộ, và hoàn tác chỉ một chạm. Mới: đồng bộ Google Drive miễn phí vào Drive của bạn, tắt cho đến khi bạn bật.
+v2.0.5: Sao lưu giờ là tệp .huhulingo có thể lưu, chia sẻ và mở trực tiếp, kèm toàn bộ lịch sử trả lời. Khôi phục bằng Gộp tiến độ hoặc Ghi đè toàn bộ, và hoàn tác chỉ một chạm. Mới: đồng bộ Google Drive miễn phí vào Drive của bạn, tắt cho đến khi bạn bật.
 
 ---
 ## Isian lain di Play Console
@@ -274,7 +274,7 @@ v2.1: Sao lưu giờ là tệp .huhulingo có thể lưu, chia sẻ và mở tr�
 - **Akses aplikasi:** semua fitur bisa dipakai tanpa login.
 - **Iklan:** tidak ada.
 - **Pembelian dalam aplikasi:** ya, hanya donasi sukarela 护法 (tiga produk sekali bayar yang bisa dibeli berulang: `dukung_teh` Rp15.000, `dukung_makan` Rp39.000, `dukung_traktir` Rp99.000). Tidak membuka fitur apa pun; donatur hanya mendapat penghargaan tampilan 护法 (satu lencana dan empat gelar) di Koleksi.
-- **Izin aplikasi:** notifikasi (pengingat harian), mulai saat HP dinyalakan (memasang ulang pengingat), getar, mikrofon (latihan bicara dan Bicara BCT, diminta saat pertama dipakai), ubah pengaturan audio (menurunkan suara saat mengenali ucapan), internet dan penagihan Google Play (halaman donasi, dan sejak v2.1 sinkronisasi Google Drive bila dinyalakan). Masuk akun Google lewat layanan Google Play hanya untuk sinkronisasi Google Drive (scope `drive.appdata`).
-- **Data safety:** tidak mengumpulkan data, tidak membagikan data. Sejak v2.1: sinkronisasi Google Drive opsional mengirim file cadangan langsung dari HP ke folder aplikasi tersembunyi (`drive.appdata`) di Google Drive milik pengguna sendiri, tanpa server Huhulingo; menurut panduan Data safety, unggahan ke penyimpanan milik pengguna sendiri (Google Drive) yang diatur oleh ketentuan penyedianya tidak perlu dinyatakan sebagai pengumpulan. File `.huhulingo` dibagikan hanya atas tindakan pengguna (pengecualian berbagi atas inisiatif pengguna). Selain itu, tidak ada data yang keluar dari perangkat. Ucapan diubah jadi teks di perangkat oleh pengenal suara di dalam aplikasi (tanpa internet); kalau gagal, oleh pengenal suara HP. Percakapan harian dan pelatih "AI Lokal" dinilai dengan aturan di HP, tanpa internet. Teks dan skor tidak disimpan. Suara baca memakai TTS HP, yang bisa memakai layanan online penyedianya kalau suara offline belum terpasang. Satu rekaman Bicara BCT (maks. 30 detik) hanya sementara di perangkat dan dihapus setelah dikirim, saat merekam lagi, atau saat keluar; tidak masuk cadangan. Pengenal suara HP bisa memakai layanan penyedianya kalau paket bahasa offline belum terpasang, seperti tertulis di kebijakan privasi. Kalau Play Console menanyakan, jawab sesuai kebijakan privasi, jangan lebih longgar.
+- **Izin aplikasi:** notifikasi (pengingat harian), mulai saat HP dinyalakan (memasang ulang pengingat), getar, mikrofon (latihan bicara dan Bicara BCT, diminta saat pertama dipakai), ubah pengaturan audio (menurunkan suara saat mengenali ucapan), internet dan penagihan Google Play (halaman donasi, dan sejak v2.0.5 sinkronisasi Google Drive bila dinyalakan). Masuk akun Google lewat layanan Google Play hanya untuk sinkronisasi Google Drive (scope `drive.appdata`).
+- **Data safety:** tidak mengumpulkan data, tidak membagikan data. Sejak v2.0.5: sinkronisasi Google Drive opsional mengirim file cadangan langsung dari HP ke folder aplikasi tersembunyi (`drive.appdata`) di Google Drive milik pengguna sendiri, tanpa server Huhulingo; menurut panduan Data safety, unggahan ke penyimpanan milik pengguna sendiri (Google Drive) yang diatur oleh ketentuan penyedianya tidak perlu dinyatakan sebagai pengumpulan. File `.huhulingo` dibagikan hanya atas tindakan pengguna (pengecualian berbagi atas inisiatif pengguna). Selain itu, tidak ada data yang keluar dari perangkat. Ucapan diubah jadi teks di perangkat oleh pengenal suara di dalam aplikasi (tanpa internet); kalau gagal, oleh pengenal suara HP. Percakapan harian dan pelatih "AI Lokal" dinilai dengan aturan di HP, tanpa internet. Teks dan skor tidak disimpan. Suara baca memakai TTS HP, yang bisa memakai layanan online penyedianya kalau suara offline belum terpasang. Satu rekaman Bicara BCT (maks. 30 detik) hanya sementara di perangkat dan dihapus setelah dikirim, saat merekam lagi, atau saat keluar; tidak masuk cadangan. Pengenal suara HP bisa memakai layanan penyedianya kalau paket bahasa offline belum terpasang, seperti tertulis di kebijakan privasi. Kalau Play Console menanyakan, jawab sesuai kebijakan privasi, jangan lebih longgar.
 - **Rating konten (IARC):** kuesioner dijawab "tidak" untuk kekerasan, konten seksual, bahasa kasar, obat-obatan, judi, interaksi pengguna. Hasilnya biasanya rating untuk semua umur.
 - **Target usia:** 13 tahun ke atas.

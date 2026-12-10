@@ -75,7 +75,7 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   of `main` was rewritten this way (`git filter-repo`, files unchanged); the old commits are on branch
   `backup/before-author-rewrite` and the release tags still point at them. Any other clone must re-sync:
   `git fetch origin && git reset --hard origin/main` (after saving its own work).
-- CHANGELOG is in English; the `## vX.Y` section is the release text. v2.0 (Dec 2026, Josh: "perubahan total") is the first Huhulingo release; later ones are 2.N.
+- CHANGELOG is in English; the `## vX.Y` section is the release text. v2.0 (Dec 2026, Josh: "perubahan total") is the first Huhulingo release; the next is 2.0.5 (Josh, Dec 2026: not 2.1).
 
 ## Look and motion (Josh notices)
 
@@ -469,7 +469,7 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   when dirty, and "Sync Now"; merges other phones. Drive sync always merges (never replace; an undo snapshot whenever
   the phone has any progress, `App.hasAnyProgress`: words, grammar, BCT, HSKK, Syllabus Map, rewards, Sharp Ear); a
   Drive backup this version cannot read or apply is never uploaded over (`cloud_unreadable`); dirty = `App.driveSig()`
-  (`store.progressVer` + the `sy` marks), and progress made while an upload travels stays pending (`_gen`). The privacy policy, terms, listing (v2.1 text) and CHANGELOG `## v2.1`
+  (`store.progressVer` + the `sy` marks), and progress made while an upload travels stays pending (`_gen`). The privacy policy, terms, listing (v2.0.5 text) and CHANGELOG `## v2.0.5`
   describe it. UI `ui/backup_sheet.dart` (texts in `app/speaking_i18n.dart`). **Within reach** (Josh, Dec 2026): a cloud in
   Home's capsule between 护 and Settings (`BkCloud`, `bkCloudLabel` in backup_sheet.dart; plain, + check = synced to
   Drive, + arrow = syncing; tap = `app.openBackupSheet`) and *Backup & Sync* as the first group of Settings

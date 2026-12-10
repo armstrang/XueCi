@@ -2,7 +2,7 @@
 
 Regular changes to main produce alpha test builds. An explicitly authorized final release publishes the signed APK to GitHub and prepares a Play-signed bundle.
 
-## v2.1
+## v2.0.5
 
 - Back up to a file: save your progress as a `.huhulingo` file, share it, or open one straight from Files or a chat app. The file now carries your full answer history and your place on the Syllabus Map, so your charts, look backs, finished chapters and the memory model move with you.
 - Restore without losing anything: Merge Progress combines this phone with the backup (the newest review of each word wins, study days and rewards add up, a realm never goes down), or Full Replace swaps everything. One tap undoes the last restore. Older backup codes still work.
