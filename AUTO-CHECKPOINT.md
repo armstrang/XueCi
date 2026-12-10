@@ -530,3 +530,9 @@ Branch `antigravity/syllabus-roadmap-3d`, PR #14 (draft, **belum di-merge**; mer
 - Kunci transport AAB baru (`.github/aab-public.pem`); kunci privatnya hanya di scratchpad sesi ini. Commit `[release final 2.0.5]` menjalankan `build-apk.yml` (APK + AAB bertanda tangan upload key, AAB terenkripsi ke `aab-out`, rilis GitHub v2.0.5 berisi APK saja) dan `flutter.yml` (alpha berikutnya).
 - Isi rilis ini belum diuji di HP sejak alpha-74 (tanda silabus di cadangan, pengaman sinkron Drive, dua percakapan per bab, audit).
 - Hasil: run `Build APK` 48622585535 sukses; rilis GitHub **v2.0.5** (APK, latest); AAB **versionCode 2068**, ditandatangani upload key (CN=Armstrang, SHA-256 0F:1E:F3:75…EB:3C), SHA-256 file cocok dengan `aab-out`, dikirim ke Josh di chat sebagai `Huhulingo-v2.0.5.aab` (155,6 MB, arm64-v8a + armeabi-v7a). Workflow alpha dilewati untuk commit rilis (tidak ada alpha baru).
+
+## AUTO-CHECKPOINT · 11 Desember 2026 · Nama baru Huhu Chinese, v2.0.5 dibangun ulang (Claude)
+
+- Josh: Huhulingo diganti nama menjadi **Huhu Chinese** (nama final). Paket `com.armstrang.xueci` tetap, repo tetap. Ekstensi cadangan `.huhulingo` dan nama file Drive tetap supaya cadangan lama tetap terbuka. Splash: baris kecil di bawah nama sekarang MANDARIN (bukan XUECI). Commit `e94c828`.
+- Rilis v2.0.5 dibangun ulang di tempat (run `Build APK` 48627951389, `replace`): tag v2.0.5 pindah ke `e94c828`, APK diganti, AAB **versionCode 2069** (yang lama 2068 belum diunggah ke Play), ditandatangani upload key (CN=Armstrang, SHA-256 0F:1E:F3:75…EB:3C), SHA-256 file cocok dengan `aab-out`. Kunci transport AAB baru (publik di `.github/aab-public.pem`).
+- Belum: feature graphic Play (`store/feature-*.png`) masih bertuliskan Huhulingo (perlu Playwright + screenshot perangkat); judul di Play Console diganti Josh sendiri.
