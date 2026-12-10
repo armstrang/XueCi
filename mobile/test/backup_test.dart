@@ -9,6 +9,7 @@ import 'package:xueci/app/app.dart';
 import 'package:xueci/app/backup.dart';
 import 'package:xueci/app/native.dart';
 import 'package:xueci/app/speaking_i18n.dart';
+import 'package:xueci/app/syllabus.dart' show SyllabusEngine;
 import 'package:xueci/data/store.dart';
 import 'package:xueci/engine/fsrs.dart' as fsrs;
 import 'package:xueci/engine/js.dart';
@@ -202,6 +203,89 @@ void main() {
     expect(devA.lm.mem['1:爱']!.w[1], 4.0);
     expect(devA.lm.allLog().length, 1);
     expect(await hasUndoSnapshot(), isFalse);
+  });
+
+  test('the Syllabus Map\'s marks travel with the backup: replace sets them, merge joins them, old backups keep them', () async {
+    await clearUndoSnapshot();
+    // Phone A finished Stage 0 lessons, a mission, a test-out, opened a culture note and jumped a realm
+    final devA = await boot({});
+    app = devA;
+    devA.note['sy'] = {
+      's0': ['0', '1'],
+      'm': ['h1-01'],
+      'to': ['h1-02'],
+      'ch': ['h1-0'],
+      'rj': 5000,
+    };
+    devA.saveNote();
+    final bytesA = makeBackupBytes(devA, includeLogs: true);
+
+    // A new phone: a full replace brings every mark over
+    final fresh = await boot({});
+    app = fresh;
+    final snapA = (await readBackupBytes(fresh, bytesA))!;
+    expect(snapA.sy, isNotNull);
+    expect(await applyRestore(fresh, snapA, mode: RestoreMode.replace, saveUndo: false), isTrue);
+    expect(fresh.note['sy'], {
+      's0': ['0', '1'],
+      'm': ['h1-01'],
+      'to': ['h1-02'],
+      'ch': ['h1-0'],
+      'rj': 5000,
+    });
+    expect(SyllabusEngine.stage0Flags(fresh).take(3), [true, true, false]);
+
+    // Phone C has marks of its own: a merge joins both, keeps the skip and the later realm jump
+    final devC = await boot({});
+    app = devC;
+    devC.note['sy'] = {
+      'm': ['h1-03'],
+      'g': ['h1-05'],
+      's0s': true,
+      'rj': 9000,
+    };
+    devC.saveNote();
+    final snapA2 = (await readBackupBytes(devC, bytesA))!;
+    expect(await applyRestore(devC, snapA2, mode: RestoreMode.merge, saveUndo: true), isTrue);
+    expect(devC.note['sy'], {
+      's0': ['0', '1'],
+      'g': ['h1-05'],
+      'm': ['h1-01', 'h1-03'],
+      'ch': ['h1-0'],
+      'to': ['h1-02'],
+      's0s': true,
+      'rj': 9000,
+    });
+    // ... and the undo puts phone C's own marks back exactly
+    expect(await restoreUndoSnapshot(devC), isTrue);
+    expect(devC.note['sy'], {
+      'g': ['h1-05'],
+      'm': ['h1-03'],
+      's0s': true,
+      'rj': 9000,
+    });
+
+    // A backup made before the marks were backed up (no `sy`) leaves this phone's marks alone, also on a full replace
+    app = devC;
+    final old = (await readCode(devC, jsCode))!;
+    expect(old.sy, isNull);
+    expect(await applyRestore(devC, old, mode: RestoreMode.replace, saveUndo: false), isTrue);
+    expect((devC.note['sy'] as Map)['m'], ['h1-03']);
+
+    // Only the known marks with short ids survive a checked backup
+    expect(
+      cleanSyllabusMarks({
+        'm': ['h1-01', 'h1-01', 7, '<script>', ''],
+        'to': 'h1-02',
+        'zz': [1],
+        's0s': 'yes',
+        'rj': -3,
+      }),
+      {
+        'm': ['7', 'h1-01'],
+      },
+    );
+    expect(cleanSyllabusMarks({'g': []}), isNull);
   });
 
   test('DriveSyncController performs 2-way Smart-Merge sync and handles offline errors gracefully', () async {

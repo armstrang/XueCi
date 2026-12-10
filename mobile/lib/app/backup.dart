@@ -3,7 +3,7 @@
 /// - Legacy text codes (backward compatible with v1.x/v2.0): `"XUECI1:"` + base64url(deflate-raw(JSON)) or `"XUECI0:"` +
 ///   base64url(JSON). Automatically accepted when importing `.txt` files too.
 /// - Smart Merge (`RestoreMode.merge`) combines progress across two devices without losing recent reviews, streak days,
-///   answer logs, grammar, BCT, HSKK, rewards, Sharp Ear, look backs, or earned realms.
+///   answer logs, grammar, BCT, HSKK, rewards, Sharp Ear, look backs, Syllabus Map marks, or earned realms.
 /// - Local Pre-Restore Undo Snapshot lets the learner revert the last restore with one tap.
 library;
 
@@ -82,6 +82,9 @@ Map<String, Object?> _buildPayload(App a, {required bool includeLogs}) {
     'rw': ?a.rw.exportJ(),
     if (a.ear.j.isNotEmpty) 'ear': a.ear.j,
     'wrap': ?a.wraps.exportJ(),
+    // the Syllabus Map's marks (app.note['sy']): Stage 0, missions, test-outs, notes opened; always written, even empty,
+    // so a full replace (and the undo snapshot) sets them exactly
+    'sy': cleanSyllabusMarks(a.note['sy']) ?? <String, dynamic>{},
     'days': days.length > 730 ? days.sublist(days.length - 730) : days,
     'ui': {
       'level': a.level,
@@ -129,6 +132,9 @@ class Restore {
   final Map<String, List<num>> stats;
   final int at;
   final Object? ui, lang, theme, w, wm, lvl, rest, tests, mock, days, spk, gram, bct, dn, amb, game, rw, ear, wrap;
+
+  /// the Syllabus Map's marks, checked; null = the backup was made before they were backed up (keep this phone's)
+  final Map<String, dynamic>? sy;
   final Map<String, Mem>? mem;
   final List<LogE>? logs;
   final bool hasGoal;
@@ -159,6 +165,7 @@ class Restore {
     this.rw,
     this.ear,
     this.wrap,
+    this.sy,
   });
   bool get gate => lvl is Map && jsTruthy((lvl as Map)['gate']);
   int get logCount => logs?.length ?? 0;
@@ -238,7 +245,62 @@ Future<Restore?> _parsePayloadMap(App a, Object? o) async {
     rw: o['rw'],
     ear: o['ear'],
     wrap: o['wrap'],
+    sy: o.containsKey('sy') ? (cleanSyllabusMarks(o['sy']) ?? <String, dynamic>{}) : null,
   );
+}
+
+// ---------------------------------------------------------------- Syllabus marks (app.note['sy'])
+
+/// the mark lists of the Syllabus Map: finished Stage 0 lessons, grammar marks, missions, writing bonuses, culture
+/// notes opened, test-outs (lib/app/syllabus.dart)
+const syllabusMarkLists = ['s0', 'g', 'm', 'st', 'ch', 'to'];
+final _syId = RegExp(r'^[A-Za-z0-9:._-]{1,40}$');
+
+/// Only the known marks, each list of short ids, sorted and without repeats; `s0s` (Stage 0 skipped) and `rj` (last
+/// realm jump, minutes) as they are. Null when there is nothing to keep or [raw] is not a map.
+Map<String, dynamic>? cleanSyllabusMarks(Object? raw) {
+  if (raw is! Map) return null;
+  final out = <String, dynamic>{};
+  for (final k in syllabusMarkLists) {
+    final v = raw[k];
+    if (v is! List) continue;
+    final ids = <String>{
+      for (final x in v)
+        if ((x is String || x is int) && _syId.hasMatch('$x')) '$x',
+    }.toList()
+      ..sort();
+    if (ids.isNotEmpty) out[k] = ids.length > 600 ? ids.sublist(0, 600) : ids;
+  }
+  if (raw['s0s'] == true) out['s0s'] = true;
+  final rj = raw['rj'];
+  if (rj is num && rj.isFinite && rj > 0) out['rj'] = rj;
+  return out.isEmpty ? null : out;
+}
+
+/// Two phones' marks together: every list joined, Stage 0 skipped on either, the later realm jump.
+Map<String, dynamic>? mergeSyllabusMarks(Object? cur, Object? inc) {
+  final a = cleanSyllabusMarks(cur), b = cleanSyllabusMarks(inc);
+  if (a == null) return b;
+  if (b == null) return a;
+  final out = <String, dynamic>{};
+  for (final k in syllabusMarkLists) {
+    final ids = <String>{...?(a[k] as List?)?.cast<String>(), ...?(b[k] as List?)?.cast<String>()}.toList()..sort();
+    if (ids.isNotEmpty) out[k] = ids;
+  }
+  if (a['s0s'] == true || b['s0s'] == true) out['s0s'] = true;
+  final rj = math.max((a['rj'] as num?) ?? 0, (b['rj'] as num?) ?? 0);
+  if (rj > 0) out['rj'] = rj;
+  return cleanSyllabusMarks(out);
+}
+
+void _setSyllabusMarks(App a, Map<String, dynamic>? sy) {
+  if (sy == null || sy.isEmpty) {
+    if (!a.note.containsKey('sy')) return;
+    a.note.remove('sy');
+  } else {
+    a.note['sy'] = sy;
+  }
+  a.saveNote();
 }
 
 /// Reads either a binary `.huhulingo` (`HUHU2\n`) file or a text file containing a legacy `XUECI1:`/`XUECI0:` code.
@@ -410,6 +472,8 @@ Future<bool> _applyReplace(App a, Restore b) async {
   a.rw.restore(b.rw);
   a.ear.restore(b.ear);
   a.wraps.restore(b.wrap);
+  // a backup from before the syllabus marks were backed up says nothing about them: this phone's stay
+  if (b.sy != null) _setSyllabusMarks(a, b.sy);
   a.syncRest();
   await _applyUiPrefs(a, b);
   a.setLevel(a.level);
@@ -769,6 +833,7 @@ Future<bool> _applyMerge(App a, Restore b) async {
   a.ear.restore(_mergeEar(a.ear.j, b.ear));
   final mergedWraps = _mergeWraps(a.wraps.exportJ(), b.wrap);
   if (mergedWraps != null) a.wraps.restore(mergedWraps);
+  if (b.sy != null) _setSyllabusMarks(a, mergeSyllabusMarks(a.note['sy'], b.sy));
 
   a.syncRest();
   // Only adopt incoming UI prefs if this phone was fresh/empty; otherwise keep local UI prefs!

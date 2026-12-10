@@ -491,3 +491,9 @@ Branch `antigravity/syllabus-roadmap-3d`, PR #14 (draft, **belum di-merge**; mer
   - **Dialog BCT A lebih kaya**: jawaban contoh 5 modul pendek ditulis ulang dengan kata modulnya (预约 讨论 有空 会议 通知; 现货 仓库 空运 海运 公斤 交货; 会计 现金 总共; 着急 简单 重要 高兴; 我明白了 当然 一定 应该 辛苦了 请多关照), `re` ikut menerima kata itu. Kata dialog per modul BCT A sekarang ≥8 (dulu terendah 4).
 - **Digabung ke `main`** (izin Josh, 10 Des 2026): merge commit `01d4b51`, lalu `CHANGELOG.md` `## v2.1` ditambah bagian silabus (Peta Silabus, bab dari percakapannya sendiri, modul BCT, kartu bab di Beranda, uji loncat). Push ini membuat alpha berikutnya (≥73).
 - Belum: keputusan Josh soal chip kata hari ini di Beranda (diganti kartu kurikulum; tangkapan layar sebelum/sesudah sudah dikirim), uji di HP. Opsional: percakapan kedua per bab untuk HSK 3–6 (cakupan kata inti 46/30/21/18 %).
+
+## AUTO-CHECKPOINT · 10 Desember 2026 · Progres Peta Silabus ikut cadangan (Claude)
+- Temuan Josh (dari kode, belum diuji di HP): tanda silabus di `app.note['sy']` (`s0` pelajaran Tahap 0, `s0s` lewati, `g` tanda pola, `m` misi, `st` bonus tulis, `ch` catatan budaya, `to` uji loncat, `rj` Loncat Ranah terakhir) tidak ikut file `.huhulingo` maupun sinkron Drive, jadi di HP baru misi dan uji loncat bisa ditagih lagi.
+- Perbaikan (`app/backup.dart`): payload selalu memuat `sy` (kosong pun ditulis, supaya Timpa Penuh dan Undo tepat); `cleanSyllabusMarks()` hanya menerima kunci yang dikenal dan id pendek; Gabung = semua daftar disatukan, `s0s` salah satu, `rj` yang terbaru (`mergeSyllabusMarks()`); Timpa = isi backup; backup lama tanpa `sy` tidak mengubah tanda di HP ini. Format tetap HUHU2, kunci progres tidak berubah.
+- Tes: `backup_test` "the Syllabus Map's marks travel with the backup" (timpa, gabung, undo, backup lama, pembersihan). Kebijakan privasi (ID + EN, berlaku 10 Des 2026) menyebut progres Peta Silabus di data perangkat dan isi cadangan; CHANGELOG `## v2.1` dan `CLAUDE.md` (Backup) ikut.
+

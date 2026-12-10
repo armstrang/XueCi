@@ -440,7 +440,8 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   deflate-raw(JSON) with everything incl. the full answer log (`makeBackupBytes`/`readBackupBytes` in `app/backup.dart`;
   the old `XUECI1:`/`XUECI0:` codes still restore, `makeCode`/`readCode`/`applyCode` kept). Save/share/open-with
   through SAF (`BackupFile.kt`), restore as `RestoreMode.merge` (newest FSRS review per word, logs deduplicated, days
-  and rewards united, realm/gate never lowered) or `replace`; one undo from `pre-restore.huhulingo`. **Google Drive
+  and rewards united, realm/gate never lowered, Syllabus Map marks `sy` = `note['sy']` joined) or `replace` (a backup
+  without `sy`, made before Dec 2026, leaves this phone's marks alone); one undo from `pre-restore.huhulingo`. **Google Drive
   sync** (opt-in, `drive_sync.dart` `DriveSyncController` + `DriveSync.kt`, `play-services-auth`, scope `drive.appdata`,
   no server): `huhulingo-sync.huhulingo` + one previous copy, synced on open/resume (>15 min), after study/background
   when dirty, and "Sync Now"; merges other phones. The privacy policy, terms, listing (v2.1 text) and CHANGELOG `## v2.1`
