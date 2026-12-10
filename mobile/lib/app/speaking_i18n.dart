@@ -207,10 +207,10 @@ class SpeakingCopy {
       'Đồng bộ Google Drive chưa được kích hoạt cho bản dựng này. Hãy dùng sao lưu tệp .huhulingo.',
     ),
     'cloud_unreadable' => _t(
-      'Cadangan di Google Drive tidak bisa dibaca versi ini. Perbarui Huhulingo lalu sinkronkan lagi. Cadangan di Drive tidak diubah, dan progres di HP ini tetap aman.',
-      'This version cannot read the backup in Google Drive. Update Huhulingo, then sync again. The backup in Drive was not changed, and the progress on this phone is safe.',
-      'เวอร์ชันนี้อ่านข้อมูลสำรองใน Google Drive ไม่ได้ อัปเดต Huhulingo แล้วซิงค์อีกครั้ง ข้อมูลสำรองใน Drive ไม่ถูกแก้ไข และความคืบหน้าในเครื่องนี้ยังปลอดภัย',
-      'Phiên bản này không đọc được bản sao lưu trên Google Drive. Hãy cập nhật Huhulingo rồi đồng bộ lại. Bản sao lưu trên Drive không bị thay đổi, tiến độ trên điện thoại này vẫn an toàn.',
+      'Cadangan di Google Drive tidak bisa dibaca versi ini. Perbarui Huhu Chinese lalu sinkronkan lagi. Cadangan di Drive tidak diubah, dan progres di HP ini tetap aman.',
+      'This version cannot read the backup in Google Drive. Update Huhu Chinese, then sync again. The backup in Drive was not changed, and the progress on this phone is safe.',
+      'เวอร์ชันนี้อ่านข้อมูลสำรองใน Google Drive ไม่ได้ อัปเดต Huhu Chinese แล้วซิงค์อีกครั้ง ข้อมูลสำรองใน Drive ไม่ถูกแก้ไข และความคืบหน้าในเครื่องนี้ยังปลอดภัย',
+      'Phiên bản này không đọc được bản sao lưu trên Google Drive. Hãy cập nhật Huhu Chinese rồi đồng bộ lại. Bản sao lưu trên Drive không bị thay đổi, tiến độ trên điện thoại này vẫn an toàn.',
     ),
     'offline' => _t(
       'Sedang offline — sinkronisasi akan otomatis dilanjutkan saat terhubung ke internet.',
@@ -241,7 +241,7 @@ class SpeakingCopy {
   String get bkRestoreFileSub => _t('Pilih file .huhulingo (juga mendukung file .txt kode lama)', 'Pick a .huhulingo file (also reads legacy .txt codes)', 'เลือกไฟล์ .huhulingo (รองรับไฟล์ .txt รหัสเก่าด้วย)', 'Chọn tệp .huhulingo (hỗ trợ cả tệp .txt mã cũ)');
   String get bkSavedOk => _t('File cadangan berhasil disimpan.', 'Backup file saved.', 'บันทึกไฟล์สำรองเรียบร้อยแล้ว', 'Đã lưu tệp sao lưu.');
   String get bkSaveFail => _t('Penyimpanan file dibatalkan atau gagal.', 'Could not save backup file.', 'บันทึกไฟล์ไม่สำเร็จหรือถูกยกเลิก', 'Không thể lưu tệp sao lưu.');
-  String get bkBadFile => _t('File ini bukan cadangan Huhulingo yang valid atau sudah rusak.', 'This file is not a valid Huhulingo backup or is damaged.', 'ไฟล์นี้ไม่ใช่ไฟล์สำรอง Huhulingo ที่ถูกต้องหรือไฟล์เสียหาย', 'Tệp này không phải bản sao lưu Huhulingo hợp lệ hoặc đã hỏng.');
+  String get bkBadFile => _t('File ini bukan cadangan Huhu Chinese yang valid atau sudah rusak.', 'This file is not a valid Huhu Chinese backup or is damaged.', 'ไฟล์นี้ไม่ใช่ไฟล์สำรอง Huhu Chinese ที่ถูกต้องหรือไฟล์เสียหาย', 'Tệp này không phải bản sao lưu Huhu Chinese hợp lệ hoặc đã hỏng.');
 
   String get bkPreviewTitle => _t('Pratinjau Cadangan', 'Backup Preview', 'ตัวอย่างไฟล์สำรอง', 'Xem trước bản sao lưu');
   String get bkPreviewLead => _t(

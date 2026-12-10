@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Notification icon (white silhouette): Huhu's head with round ears and cheek tufts, the eyes and 王 cut out, the
-     app icon's shape (art/icon.html, Huhulingo; drawn in the icon's own 108 units and scaled into 24 dp). The file
+     app icon's shape (art/icon.html, Huhu Chinese; drawn in the icon's own 108 units and scaled into 24 dp). The file
      keeps its old name because Reminder.kt refers to it. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"

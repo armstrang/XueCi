@@ -2,7 +2,7 @@ name: Build APK
 
 # The app in mobile/. Official release: assets from content/ (word data, interface text, the sealed part) → analyzer →
 # tests (engine against its recorded runs, screens, contrast, backup, the secret) → a signed APK and the Play bundle →
-# GitHub release vX.Y (v2.0 = the first Huhulingo). Only when Josh says a version is ready; test builds come from flutter.yml as v1.0-alpha-N.
+# GitHub release vX.Y (v2.0 = the first Huhulingo, v2.0.5 = the first Huhu Chinese). Only when Josh says a version is ready; test builds come from flutter.yml as v1.0-alpha-N.
 # Run by hand or with an explicitly authorized [release final X.Y] commit on main.
 on:
   push:
@@ -195,7 +195,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.VER }}
-          name: Huhulingo v${{ env.VER }}
+          name: Huhu Chinese v${{ env.VER }}
           body_path: notes.md
           files: |
             XueCiMandarin.apk

@@ -389,7 +389,7 @@ class MainActivity : FlutterActivity() {
                     result.success(null)
                 }
                 "saveBackupFile" -> {
-                    val name = call.argument<String>("name") ?: "Huhulingo.huhulingo"
+                    val name = call.argument<String>("name") ?: "Huhu-Chinese.huhulingo"
                     val bytes = call.argument<ByteArray>("bytes")
                     if (bytes == null) {
                         result.success(false)
@@ -398,9 +398,9 @@ class MainActivity : FlutterActivity() {
                     }
                 }
                 "shareBackupFile" -> {
-                    val name = call.argument<String>("name") ?: "Huhulingo.huhulingo"
+                    val name = call.argument<String>("name") ?: "Huhu-Chinese.huhulingo"
                     val bytes = call.argument<ByteArray>("bytes")
-                    val subject = call.argument<String>("subject") ?: "Huhulingo Backup"
+                    val subject = call.argument<String>("subject") ?: "Huhu Chinese Backup"
                     result.success(bytes != null && backupFile.share(name, bytes, subject))
                 }
                 "pickBackupFile" -> backupFile.pick(REQ_BACKUP_PICK) { bytes -> result.success(bytes) }

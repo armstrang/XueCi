@@ -207,7 +207,7 @@ class HomeHeader extends StatelessWidget {
           Press(
             onTap: app.onWordmark,
             scale: 1.04,
-            label: 'Huhulingo',
+            label: 'Huhu Chinese',
             child: MarkSlot(
               child: Padding(
                 padding: const EdgeInsets.only(left: 4),
@@ -219,8 +219,8 @@ class HomeHeader extends StatelessWidget {
                       key: markKey,
                       TextSpan(
                         children: [
-                          const TextSpan(text: 'Huhu'),
-                          TextSpan(text: 'lingo', style: TextStyle(color: th.acc)),
+                          const TextSpan(text: 'Huhu '),
+                          TextSpan(text: 'Chinese', style: TextStyle(color: th.acc)),
                         ],
                       ),
                       style: F.s(22, w: FontWeight.w800, c: p.fg, ls: -.9, h: 1),

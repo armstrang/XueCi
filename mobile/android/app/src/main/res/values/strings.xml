@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Huhulingo</string>
+    <string name="app_name">Huhu Chinese</string>
     <string name="widget_desc">Your realm, today\'s plan and cultivation days</string>
     <string name="widget_empty">Open the app to begin</string>
     <string name="widget_words_name">HSK words</string>

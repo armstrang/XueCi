@@ -89,7 +89,7 @@ class BkCloud extends StatelessWidget {
   }
 }
 
-/// Opens the Backup sheet directly on the Restore Preview for an incoming `.huhulingo` file (e.g. "Open with Huhulingo").
+/// Opens the Backup sheet directly on the Restore Preview for an incoming `.huhulingo` file (e.g. "Open with Huhu Chinese").
 void openBackupWithBytes(BuildContext context, Uint8List bytes) {
   openSheet(context, name: 'backup', (c) => _Backup(initialBytes: bytes));
 }

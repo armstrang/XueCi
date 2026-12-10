@@ -1,6 +1,6 @@
-# Huhulingo (formerly XueCi Mandarin) — project notes for Claude
+# Huhu Chinese (formerly Huhulingo, XueCi Mandarin) — project notes for Claude
 
-**Huhulingo** (Josh, Dec 2026: renamed from XueCi Mandarin, briefly Tutulingo; mascot Huhu the tiger cub with 王 on its
+**Huhu Chinese** (Josh, 10 Dec 2026 with v2.0.5: renamed from Huhulingo, before that XueCi Mandarin, briefly Tutulingo; the `.huhulingo` backup extension and Drive file names stay so older backups open; mascot Huhu the tiger cub with 王 on its
 forehead; 学词 stays the Chinese name, as the opening's seal and in About). The repo stays `armstrang/XueCi`, the package `com.armstrang.xueci`, the GitHub Pages URLs,
 the backup prefix `XUECI1:` and Dart names like `XueCiApp`: only what users see changed. HSK 1–9 vocabulary app for Android (HSK 7–9 hidden until the gate opens, see *Realms*): word list, flashcards, quiz,
 per-word mastery, a goal-driven daily plan. By **Armstrang** (GitHub `armstrang`, goes by Josh). Formerly "Merdeka
@@ -54,7 +54,7 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   hanzi + `'|'` + file name; each file starts with a short readable header and a zero byte). `secret_test` enforces it.
 - **App text sounds human** (Josh, Oct 2026: "masih sangat AI"): short sentences, "kamu", concrete words; no stacked
   colons, no "model memori/klaim/ulangan berjarak" jargon; say what to do, not how the algorithm works. Indonesian first.
-- **Our own look, never another app's** (Josh, Dec 2026, so "Huhulingo" stays clearly distinct): never name
+- **Our own look, never another app's** (Josh, Dec 2026, so "Huhu Chinese" stays clearly distinct): never name
   another language-learning app in code, comments, notes, commit messages, the listing, keywords or ads (no
   "X-style", no "an X alternative"); never add their signatures: an owl, XP, hearts/lives, leagues, or bright green
   as the brand colour (the icon, store graphics, the main accent). The jade themes `giok`/`giokm` are fine: one theme
@@ -75,7 +75,7 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   of `main` was rewritten this way (`git filter-repo`, files unchanged); the old commits are on branch
   `backup/before-author-rewrite` and the release tags still point at them. Any other clone must re-sync:
   `git fetch origin && git reset --hard origin/main` (after saving its own work).
-- CHANGELOG is in English; the `## vX.Y` section is the release text. v2.0 (Dec 2026, Josh: "perubahan total") is the first Huhulingo release; the next is 2.0.5 (Josh, Dec 2026: not 2.1).
+- CHANGELOG is in English; the `## vX.Y` section is the release text. v2.0 (Dec 2026, Josh: "perubahan total") is the first Huhulingo release; the next is 2.0.5 (Josh, Dec 2026: not 2.1), the first named Huhu Chinese.
 
 ## Look and motion (Josh notices)
 
@@ -122,8 +122,8 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
       + pinyin + meaning, B: hanzi), good-step chips that light in turn (`TalkDialog.practiceSteps` for practice tasks,
       the client's flags for the full talks), a 好 seal on a good result. Ujian BCT: `_BctHero` in `exam.dart`.
   - `sheet.dart`: spring sheets (drag down, rubber up, `SheetOpen`, `SheetStagger`). `focus.dart`: `FoldTitle` (the
-    large title folds away as its page scrolls) + `FloatTitle`. `splash.dart`: the opening (Josh, Dec 2026: "Huhulingo" big,
-    XUECI small under it, a red square seal with 学 over 词 that drops and lands with red drops; the seal's ink flies
+    large title folds away as its page scrolls) + `FloatTitle`. `splash.dart`: the opening (Josh, Dec 2026: "Huhu Chinese" big,
+    MANDARIN small under it, a red square seal with 学 over 词 that drops and lands with red drops; the seal's ink flies
     into the orb, the page opens from it; short after the first start of the day = the seal alone, `note['spd']`).
   - Fonts (`tool/make_v14_fonts.py`): the interface is **Hanken Grotesk** 300–800 (`F.ui = 'Hanken'`, replaced Plus
     Jakarta Sans; no ǖǘǚǜ → Noto Sans SC, the prime ′ → Newsreader), `F.brush` (Ma Shan Zheng subset, realm/rank names

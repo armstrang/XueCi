@@ -94,7 +94,7 @@ Future<Uint8List> drawCard() async {
 
   // the wordmark and the date
   final xw = text('Huhu', tx(54, FontWeight.w800, _ink), 80, 120, align: -1);
-  text('lingo', tx(54, FontWeight.w800, const Color(0xFF6DBBEA)), 80 + xw, 120, align: -1);
+  text('Chinese', tx(54, FontWeight.w800, const Color(0xFF6DBBEA)), 80 + xw + 15, 120, align: -1);
   text('MANDARIN', tx(20, FontWeight.w800, _gold, ls: 7), 82, 154, align: -1);
   final today = lm.dayDate(lm.today());
   text(DateFormat.yMMMd(app.intlLoc).format(today), tx(26, FontWeight.w500, _ink.withValues(alpha: .62)), w - 80, 120, align: 1);
@@ -182,7 +182,7 @@ Future<Uint8List> drawCard() async {
     );
     text(h2, hz(26, c), x, y + 9);
   }
-  text('Huhulingo', tx(22, FontWeight.w500, _ink.withValues(alpha: .45)), cx, 1318);
+  text('Huhu Chinese', tx(22, FontWeight.w500, _ink.withValues(alpha: .45)), cx, 1318);
 
   final img = await rec.endRecording().toImage(w.toInt(), h.toInt());
   final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
@@ -290,7 +290,7 @@ Future<Uint8List> drawRecap(Recap w, String period) async {
 
   // the wordmark, the kind of look back
   final xw = text('Huhu', tx(46, FontWeight.w800, _ink), 80, 112);
-  text('lingo', tx(46, FontWeight.w800, const Color(0xFF6DBBEA)), 80 + xw, 112);
+  text('Chinese', tx(46, FontWeight.w800, const Color(0xFF6DBBEA)), 80 + xw + 13, 112);
   final kind = switch (w.kind) {
     'year' => t.wrYear,
     'month' => t.wrMonth,

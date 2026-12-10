@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="docs/privacy/icon.png" width="112" alt="Ikon Huhulingo: Huhu si anak harimau">
+<img src="docs/privacy/icon.png" width="112" alt="Ikon Huhu Chinese: Huhu si anak harimau">
 
-# Huhulingo
+# Huhu Chinese
 
 **学词 · Mandarin & HSK**
 
 Hafal semua kosakata HSK 1–6 bersama Huhu, anak harimau dengan 王 di dahinya.<br>
 Tanpa iklan, tanpa akun, semua latihan berjalan di HP.
 
-<a href="https://play.google.com/store/apps/details?id=com.armstrang.xueci"><img src="https://img.shields.io/badge/Google_Play-Huhulingo-C63A2F?style=for-the-badge&logo=googleplay&logoColor=white" alt="Unduh di Google Play"></a>
+<a href="https://play.google.com/store/apps/details?id=com.armstrang.xueci"><img src="https://img.shields.io/badge/Google_Play-Huhu Chinese-C63A2F?style=for-the-badge&logo=googleplay&logoColor=white" alt="Unduh di Google Play"></a>
 <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/armstrang/XueCi?style=for-the-badge&label=APK&color=2F6F5E" alt="APK terbaru"></a>
 
 <img src="https://img.shields.io/badge/Android-7%2B-3DDC84?logo=android&logoColor=white" alt="Android">
@@ -32,7 +32,7 @@ Tanpa iklan, tanpa akun, semua latihan berjalan di HP.
 
 ## Bahasa Indonesia
 
-Huhulingo (sebelumnya XueCi Mandarin) adalah aplikasi Android untuk belajar Mandarin HSK 1–6 sesuai silabus HSK 3.0 (November 2025). Setiap kata punya pinyin, arti, dan contoh kalimat dalam empat bahasa.
+Huhu Chinese (sebelumnya Huhulingo) adalah aplikasi Android untuk belajar Mandarin HSK 1–6 sesuai silabus HSK 3.0 (November 2025). Setiap kata punya pinyin, arti, dan contoh kalimat dalam empat bahasa.
 
 - **Latihan harian.** Rencana dari targetmu: level dan tanggal, tanggal ujian, atau santai. Model memori [FSRS](https://github.com/open-spaced-repetition) mengulang kata tepat sebelum kamu lupa.
 - **Kosakata.** Daftar per unit, kartu hafalan dengan cek kilat, dan kuis: arti, bentuk, nada, dengar, kalimat, ketik pinyin, terjemahan. Pemahaman tiap kata 0–20, dari merah ke hijau.
@@ -54,7 +54,7 @@ Perubahan tiap versi ada di [CHANGELOG.md](CHANGELOG.md). Masukan dan laporan bu
 
 ## English
 
-Huhulingo is an Android app to learn every HSK 1–6 word (HSK 3.0 syllabus) with Huhu the tiger cub: a daily plan driven by FSRS, cards and quizzes, a grammar book, HSK 3.0 and BCT mock exams, HSKK speaking practice with on-device speech recognition, and cultivation realms from 凡人 to 飞升. No ads, no account; your progress stays on your phone. Available in Indonesian, English, Thai and Vietnamese. Get it on [Google Play](https://play.google.com/store/apps/details?id=com.armstrang.xueci) or as an APK from [Releases](../../releases/latest).
+Huhu Chinese is an Android app to learn every HSK 1–6 word (HSK 3.0 syllabus) with Huhu the tiger cub: a daily plan driven by FSRS, cards and quizzes, a grammar book, HSK 3.0 and BCT mock exams, HSKK speaking practice with on-device speech recognition, and cultivation realms from 凡人 to 飞升. No ads, no account; your progress stays on your phone. Available in Indonesian, English, Thai and Vietnamese. Get it on [Google Play](https://play.google.com/store/apps/details?id=com.armstrang.xueci) or as an APK from [Releases](../../releases/latest).
 
 <details>
 <summary><b>Untuk pengembang: struktur repo</b></summary>
@@ -83,4 +83,4 @@ Setiap push menjalankan analisis dan semua uji di GitHub Actions; build yang lul
 
 Semua teks lisensi juga ada di aplikasi: Bantuan → Tentang → Lisensi. [Kebijakan privasi](https://armstrang.github.io/XueCi/privacy/) · [Ketentuan layanan](https://armstrang.github.io/XueCi/terms/).
 
-<div align="center"><sub>Huhulingo adalah aplikasi independen dan tidak berafiliasi dengan penyelenggara ujian HSK atau BCT.</sub></div>
+<div align="center"><sub>Huhu Chinese adalah aplikasi independen dan tidak berafiliasi dengan penyelenggara ujian HSK atau BCT.</sub></div>

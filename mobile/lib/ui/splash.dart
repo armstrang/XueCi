@@ -1,5 +1,5 @@
-/// The opening (v14, Josh: shorter, and it should flow into the orb; Dec 2026 Huhulingo: the name big, XUECI small
-/// under it, a red square seal under that). On paper the name rises in, XUECI follows, and a red seal with 学 over 词
+/// The opening (v14, Josh: shorter, and it should flow into the orb; Dec 2026 Huhu Chinese: the name big, MANDARIN small
+/// under it, a red square seal under that). On paper the name rises in, MANDARIN follows, and a red seal with 学 over 词
 /// drops onto the paper and lands with a few drops of red. Then the seal's ink lets go of the paper as the lights of
 /// your word orb: every point flies along its own curve to its light on Home's orb, which takes over the moment they
 /// land; meanwhile the paper opens from the orb outwards, the mountains rise and Home comes in. About 1.8 s the first
@@ -158,8 +158,8 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
     _built = true;
     _size = size;
     final W = size.width, H = size.height;
-    // the name, XUECI under it and the seal under that, as one block round 42 % of the height
-    _name = math.min(46.0, W * .115).roundToDouble();
+    // the name, MANDARIN under it and the seal under that, as one block round 42 % of the height
+    _name = math.min(44.0, W * .1).roundToDouble();
     _seal = math.min(64.0, W * .16).roundToDouble();
     final below = _name * 1.2 + 12 + 16 + 26;
     _top = (H * .42 - (below + _seal) / 2).roundToDouble();
@@ -247,7 +247,7 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
       behavior: HitTestBehavior.opaque,
       onTap: _skip,
       child: Semantics(
-        label: 'Huhulingo',
+        label: 'Huhu Chinese',
         child: LayoutBuilder(
           builder: (c, bc) {
             final size = Size(bc.maxWidth, bc.maxHeight);
@@ -305,7 +305,7 @@ class _OpeningPainter extends CustomPainter {
         );
       }
     }
-    // the name, XUECI and the seal; they let go of the paper as it opens
+    // the name, MANDARIN and the seal; they let go of the paper as it opens
     final fo = _seg(pt, .06, .34);
     if (!s._calm) {
       final cx = W / 2;
@@ -313,7 +313,7 @@ class _OpeningPainter extends CustomPainter {
       if (nA > 0) {
         _en ??= TextPainter(
           text: TextSpan(
-            text: 'Huhulingo',
+            text: 'Huhu Chinese',
             style: F.s(s._name, w: FontWeight.w800, c: ink, ls: -.4),
           ),
           textDirection: TextDirection.ltr,
@@ -328,7 +328,7 @@ class _OpeningPainter extends CustomPainter {
       if (bA > 0) {
         _by ??= TextPainter(
           text: TextSpan(
-            text: 'XUECI',
+            text: 'MANDARIN',
             style: F.s(13, w: FontWeight.w700, c: dark ? ink.withValues(alpha: .78) : p.soft, ls: 3),
           ),
           textDirection: TextDirection.ltr,

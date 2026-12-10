@@ -4,6 +4,7 @@ Regular changes to main produce alpha test builds. An explicitly authorized fina
 
 ## v2.0.5
 
+- A new name: Huhulingo is now **Huhu Chinese**. Huhu the tiger cub and the icon stay, and your progress, backups and settings carry over as they are. Backup files keep the `.huhulingo` ending, so older backups still open.
 - Back up to a file: save your progress as a `.huhulingo` file, share it, or open one straight from Files or a chat app. The file now carries your full answer history and your place on the Syllabus Map, so your charts, look backs, finished chapters and the memory model move with you.
 - Restore without losing anything: Merge Progress combines this phone with the backup (the newest review of each word wins, study days and rewards add up, a realm never goes down), or Full Replace swaps everything. One tap undoes the last restore. Older backup codes still work.
 - Free Google Drive sync, off until you turn it on: your backup goes to a hidden app folder in your own Google Drive, never to a Huhulingo server. It syncs when you open the app, after you study, or when you tap Sync Now, and merges progress from your other phones.

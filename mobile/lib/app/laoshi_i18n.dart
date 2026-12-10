@@ -1,4 +1,4 @@
-/// 4-language (id, en, th, vi) copy for Laoshi Huhu (老师), Huhulingo's offline cognitive & pedagogical guide.
+/// 4-language (id, en, th, vi) copy for Laoshi Huhu (老师), Huhu Chinese's offline cognitive & pedagogical guide.
 /// Warm, plain, everyday teacher language grounded in educational psychology — never mentions AI.
 library;
 

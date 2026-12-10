@@ -136,7 +136,7 @@ void main() {
     await shot(t, 'home-small-black', size: const Size(360, 680));
   });
 
-  // the opening (v14, Huhulingo): the name, XUECI, the 学词 seal lands, its ink flies into the orb, Home
+  // the opening (v14, Huhu Chinese): the name, MANDARIN, the 学词 seal lands, its ink flies into the orb, Home
   for (final (th, bct) in [('dark', false), ('light', false), ('dark', true)]) {
     final name = bct ? '$th-bct' : th;
     testWidgets('splash, $name', (t) async {

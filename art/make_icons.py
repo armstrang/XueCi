@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make every app icon from art/icon.html (Josh, Dec 2026: Huhulingo, concept H3: Huhu the tiger cub in a cream
+"""Make every app icon from art/icon.html (Josh, Dec 2026: Huhu Chinese, concept H3: Huhu the tiger cub in a cream
 moon with a gold ring, on seal red). Renders the drawing with Playwright (Chromium), then:
 
     python3 art/make_icons.py

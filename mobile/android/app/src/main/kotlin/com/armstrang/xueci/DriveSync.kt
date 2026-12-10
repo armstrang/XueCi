@@ -351,7 +351,7 @@ class DriveSync(private val activity: Activity) {
             connectTimeout = 15000
             readTimeout = 25000
             setRequestProperty("Authorization", "Bearer $token")
-            setRequestProperty("User-Agent", "Huhulingo-Android/2.0")
+            setRequestProperty("User-Agent", "HuhuChinese-Android/2.0")
         }
 
     fun release() {

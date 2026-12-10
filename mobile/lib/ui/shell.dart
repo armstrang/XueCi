@@ -129,7 +129,7 @@ class _XueCiAppState extends State<XueCiApp> with WidgetsBindingObserver {
         return MaterialApp(
           navigatorKey: navKey,
           debugShowCheckedModeBanner: false,
-          title: 'Huhulingo',
+          title: 'Huhu Chinese',
           locale: Locale(app.lang),
           supportedLocales: const [Locale('id'), Locale('en'), Locale('th'), Locale('vi')],
           localizationsDelegates: const [

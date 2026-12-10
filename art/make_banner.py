@@ -97,7 +97,7 @@ h1{{font-family:N;font-weight:500;font-size:56px;letter-spacing:-.5px;line-heigh
 <div class="phone p1"><img src="{soul}"></div>
 <div class="phone p2"><img src="{home}"></div>
 <div class="left">
-  <div class="brand"><img src="{icon}"><div><h1>Huhulingo</h1><div class="cn">学词 · MANDARIN &amp; HSK</div></div></div>
+  <div class="brand"><img src="{icon}"><div><h1>Huhu Chinese</h1><div class="cn">学词 · MANDARIN &amp; HSK</div></div></div>
   <div class="tag">{t['tag']}</div>
   <div class="chips">{chips}</div>
 </div>

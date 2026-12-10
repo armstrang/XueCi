@@ -19,7 +19,7 @@ import java.util.TimeZone
  * - Visual state switches dynamically between "Lit" (warm fiery amber-gold when practiced today) and
  *   "At Risk" (twilight indigo reminder with glowing amber rim when today's flame isn't lit yet).
  * - Automatically detects local midnight rollover against `litDay` even before the user opens the app.
- * Tap anywhere on the widget to open Huhulingo directly.
+ * Tap anywhere on the widget to open Huhu Chinese directly.
  */
 class XueciStreakWidget : AppWidgetProvider() {
     override fun onUpdate(c: Context, m: AppWidgetManager, ids: IntArray) {

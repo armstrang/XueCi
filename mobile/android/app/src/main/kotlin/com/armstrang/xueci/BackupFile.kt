@@ -18,7 +18,7 @@ import java.util.concurrent.Executors
  *   a `.huhulingo` file anywhere (Downloads, Google Drive, OneDrive, SD card) with zero storage permissions.
  * - [pick]: opens Android's system file picker (`ACTION_OPEN_DOCUMENT`) accepting `.huhulingo`, `.xueci`, `.txt`, `.json`.
  * - [share]: writes a temporary file into `cache/share/` (already exposed by `file_paths.xml`) and opens the share sheet.
- * - [readUri]: safely reads up to 16 MB from any `content://` or `file://` URI (also supports "Open with Huhulingo").
+ * - [readUri]: safely reads up to 16 MB from any `content://` or `file://` URI (also supports "Open with Huhu Chinese").
  */
 class BackupFile(private val activity: Activity) {
     private val main = Handler(Looper.getMainLooper())
