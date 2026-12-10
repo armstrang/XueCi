@@ -174,8 +174,6 @@ void main() {
           expect(ch.talk2, isNull, reason: '${ch.id}: HSK 1–2 chapters keep one dialogue');
           continue;
         }
-        // TODO(talk2): HSK 4–6 are being written level by level; a level has all its second dialogues or none
-        if (lv >= 4 && !syllabusTalk2.keys.any((k) => k.startsWith('h$lv-'))) continue;
         final t2 = ch.talk2;
         // every chapter's own: another scenario of its level, used by no other chapter
         expect(t2, isNotNull, reason: '${ch.id} has no second dialogue');

@@ -15,7 +15,7 @@ WebView version was removed from this repo (archived in `armstrang/Merdeka-Manda
 | Path | What |
 |---|---|
 | `content/vocab.json` | the words (one per line), canonical: edit here |
-| `content/speak/` | the HSKK bank, edited by hand: `1-dasar.txt`, `2-menengah.txt`, `3-lanjutan.txt` (sections `#R` repeat, `#S` retell, `#T` read aloud, `#Q` question \| keywords, `#R-latihan` extra repeats from word sentences) and `questions.tsv` (question → id/en/th/vi). Each level uses its own band's words (Dasar HSK 3, Menengah 4, Lanjutan 5–6) and nothing past `TOP`; every hanzi must be in the font subset (`hskk_test`) |
+| `content/speak/` | `daily_talk.json` (the daily conversations; HSK 3–6 second dialogues come from `talk2.py`, see *Syllabus Map*) and the HSKK bank, edited by hand: `1-dasar.txt`, `2-menengah.txt`, `3-lanjutan.txt` (sections `#R` repeat, `#S` retell, `#T` read aloud, `#Q` question \| keywords, `#R-latihan` extra repeats from word sentences) and `questions.tsv` (question → id/en/th/vi). Each level uses its own band's words (Dasar HSK 3, Menengah 4, Lanjutan 5–6) and nothing past `TOP`; every hanzi must be in the font subset (`hskk_test`) |
 | `content/i18n/` | interface text: `base.js` (`I18N`, helper `r`), `id.js`, `en.js`, `th.js`, `vi.js` — **each key defined once per language**; strings, or arrow functions for text with numbers. Text past the gate sits between `/*<seal>*/ … /*</seal>*/` at the end of each file |
 | `content/grammar/` | the grammar book, edited by hand: `1.txt`…`6.txt` (HSK 3.0 syllabus) and `7.txt` (the advanced band, **sealed**). Block `= cat \| 中文名 \| formula`, `k:` words that show the point (they find example sentences and are the practice gap; empty = read only), optional `m:` regex, `id:/en:/th:/vi:` one short human line each, optional `ex:` own examples `汉字 \| pinyin \| id \| en \| th \| vi`; since v1.7 also `i:` frozen id, `n:` pinyin \| id \| en \| th \| vi (the name), `fs:` formula parts split by `+`/`，` with optional `part{id|en|th|vi}`, `w:` warning in 4 languages, `e:` ≥3 examples with `[slot word]` tags (words glossed from `content/grammar/terms.txt`, then the word list; `word{id|en|th|vi}` overrides). Categories W V P N A R C U S F K E. `mobile/tool/make_grammar.py` (run by make_assets) → `assets/data/grammar.json` (ids `l-nnn`, `ex` ≤3 and `pool` ≤40 word ids from levels ≤ l+1); level 7 goes into `s0.bin` (`x.gram`). Every hanzi must be in the font subset. v1.8: `t:` learning stage 1–10 (the list's order, names `gramStage`), `v: h2 n, yct n, bct A/B` the point's level in the other books; `x.txt` = points of the other books only (`i: x-nnn`, `l:` base level, never in the HSK 3.0 book or the tests); a sentence shows a point only where its word stands alone (`inside()`: 及 in 涉及 does not count) |
 | `content/tools/` | `sentence_pinyin.py` (field `zp`), `word_freq.py` (fields `f`, `g`) |
@@ -335,6 +335,19 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   category, point page, practice with feedback at once, end). Home `StudyRow` has a 4th tile 语法 (icon = 语). Mock
   advice names the points behind missed sentences (`bk:'gram'`); realm guidance adds `gramAdvice` (third). Advanced
   points show as one level 7 only after the gate (label built at runtime, never written in sources).
+- **Syllabus Map** (`app/syllabus.dart`, `ui/syllabus_screen.dart`; marks in `note['sy']`, in backups): chapters built
+  from `syllabus_core.g.dart` (`mobile/tool/make_syllabus_core.py`, needs jieba: core words = level words the chapter's
+  dialogues say + `HAND` + topic stems; grammar placed by the same sentences). **Second dialogues** (Josh, Dec 2026:
+  "percakapan kedua per bab"): every HSK 3–6 chapter has two (`SyllabusChapter.talks`); 4 HSK 3 chapters reuse a bank
+  dialogue (`REUSE` in `content/speak/talk2.py`), the other 72 are written in `talk2_h3.py`…`talk2_h6.py` (h3-21…h3-32,
+  h4/h5/h6-21…40: 4 turns + close, 4 languages, 2 slot values, words within the level: HSK 5–6 have none above it).
+  `python3 content/speak/talk2.py` checks fonts, secret words, model answer vs `re`, nonsense, keywords, unique last
+  lines, lists words above the level, then writes `daily_talk.json` + `syllabus_talk2.g.dart`; then run
+  `make_syllabus_core.py` and `make_assets.py`. The mission pillar wants both (`m` gets `t2:<chapter>` for the second:
+  chapter and dialogue ids can collide, e.g. h3-12); chapters sealed under the one-dialogue rule stay sealed: a one-time
+  step (`note['sy2']`) computes them with the frozen maps in `syllabus_core_v1.g.dart` (never regenerate) into the mark
+  list `dn`. Core-word coverage per level: HSK 3 60 %, 4 37 %, 5 28 %, 6 22 %.
+  Home's word-of-the-day chip stays removed (Josh, Dec 2026: "clean look"); the Today card is the chapter card.
 - **Realms** (Josh's cultivator idea): 凡人 (0, untested), 炼气 筑基 金丹 元婴 化神 渡劫 (1–6 = HSK 1–6), 飞升 (7). Only
   tests change the realm. Stages 初期/中期/后期/圆满 = progress <25/25–50/50–80/≥80 %, progress = (solid words + ½ × the
   placement estimate for the rest) ÷ the level's words. One test a week (placement or breakthrough); leaving after 10

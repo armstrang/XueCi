@@ -14,7 +14,7 @@ sc('h3-21', 'h3-01',
    ['Telepon resepsionis dari kamar', 'Calling the front desk', 'โทรหาแผนกต้อนรับจากห้องพัก', 'Gọi lễ tân từ phòng'],
    ['Resepsionis hotel', 'Front desk clerk', 'พนักงานต้อนรับโรงแรม', 'Nhân viên lễ tân'],
    [
-       (['您好，这里是前台。请问您有什么需要？', 'Halo, ini resepsionis. Ada yang bisa kami bantu?', 'Hello, this is the front desk. What can I do for you?', 'สวัสดีครับ ที่นี่แผนกต้อนรับ ต้องการอะไรไหมครับ', 'Xin chào, đây là quầy lễ tân. Quý khách cần gì ạ?'],
+       (['您好，这里是服务台。请问您有什么需要？', 'Halo, ini resepsionis. Ada yang bisa kami bantu?', 'Hello, this is the front desk. What can I do for you?', 'สวัสดีครับ ที่นี่แผนกต้อนรับ ต้องการอะไรไหมครับ', 'Xin chào, đây là quầy lễ tân. Quý khách cần gì ạ?'],
         [('牙刷', 'sikat gigi', 'toothbrush', 'แปรงสีฟัน', 'bàn chải đánh răng'), ('矿泉水', 'air mineral', 'mineral water', 'น้ำแร่', 'nước khoáng')],
         '牙刷|矿泉水|水|毛巾|送|房间|没有',
         ['你好，我的房间里没有牙刷，能再送两瓶矿泉水吗？', 'Halo, di kamar saya tidak ada sikat gigi. Bisa sekalian antar dua botol air mineral?', 'Hi, there is no toothbrush in my room. Could you also bring two bottles of mineral water?', 'สวัสดีครับ ในห้องผมไม่มีแปรงสีฟัน ช่วยเอาน้ำแร่มาเพิ่มสองขวดได้ไหมครับ', 'Xin chào, phòng tôi không có bàn chải đánh răng, có thể mang thêm hai chai nước khoáng không?']),
