@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:xueci/app/app.dart';
+import 'package:xueci/app/backup.dart';
 import 'package:xueci/app/syllabus.dart';
 import 'package:xueci/app/syllabus_core.g.dart';
 import 'package:xueci/app/syllabus_core_v1.g.dart';
@@ -247,6 +248,68 @@ void main() {
     };
     SyllabusEngine.progressFor(a, 3);
     expect((a.note['sy'] as Map)['m'], ['h3-03']);
+  });
+
+  test('a backup made before the second dialogues is converted when restored; a newer one is taken as it is', () async {
+    // phone A, an app from before the change: HSK 3 chapter 1 sealed under the old rules, chapter 2's dialogue played
+    final a = await bootFresh();
+    a.note['sy2'] = 1; // its marks stay as an older app wrote them
+    final byH = {for (final w in a.by(3)) w.h: w};
+    for (final h in syllabusDialogCoreV1['h3-01']!) {
+      final w = byH[h]!;
+      a.lm.answer(w, Ans('m', true, ms: 1500));
+      a.lm.mem[w.id]!.w[1] = 12;
+    }
+    for (final id in syllabusGrammarV1['h3-01']!) {
+      a.gprog.j[id] = [1, 1, a.lm.now(), 1, 1];
+    }
+    a.note['sy'] = {
+      'm': ['h3-01', 'h3-02'],
+    };
+    a.saveNote();
+    final s = (await readBackupBytes(a, makeBackupBytes(a, includeLogs: true)))!;
+    expect(s.syNew, isTrue);
+    // the same backup as an older app made it: no `syv`
+    final old = Restore(
+      stats: s.stats,
+      at: s.at,
+      mem: s.mem,
+      logs: s.logs,
+      hasGoal: s.hasGoal,
+      goal: s.goal,
+      gram: s.gram,
+      sy: s.sy,
+    );
+
+    // phone B already follows the new rules; a full replace with the old backup keeps its seal and both missions
+    final b = await bootFresh();
+    SyllabusEngine.progressFor(b, 3);
+    expect(b.note['sy2'], 1);
+    expect(await applyRestore(b, old, mode: RestoreMode.replace, saveUndo: false), isTrue);
+    final sy = b.note['sy'] as Map;
+    expect(sy['dn'], ['h3-01']);
+    expect(sy['m'], containsAll(['h3-01', 'h3-02', 't2:h3-01', 't2:h3-02']));
+    SyllabusEngine.clearCache();
+    final list = SyllabusEngine.progressFor(b, 3);
+    expect((list[0].wordsDone, list[0].grammarDone, list[0].missionDone), (true, true, true));
+    expect((list[1].missionDone, list[1].talksDone), (true, 2));
+
+    // phone C from a newer app played only chapter 2's first dialogue; phone D, fresh, restores it before anything
+    // else ran: the first dialogue must not count for the second
+    final c = await bootFresh();
+    SyllabusEngine.progressFor(c, 3);
+    c.note['sy'] = {
+      'm': ['h3-02'],
+    };
+    c.saveNote();
+    final sc = (await readBackupBytes(c, makeBackupBytes(c, includeLogs: true)))!;
+    final d = await bootFresh();
+    d.note.remove('sy2');
+    expect(await applyRestore(d, sc, mode: RestoreMode.replace, saveUndo: false), isTrue);
+    SyllabusEngine.clearCache();
+    final dl = SyllabusEngine.progressFor(d, 3);
+    expect((d.note['sy'] as Map)['m'], ['h3-02']);
+    expect((dl[1].missionDone, dl[1].talksDone), (false, 1));
   });
 
   test('BCT A & B curriculum modules and 5-skill telemetry compute cleanly with zero jargon or forbidden words', () async {

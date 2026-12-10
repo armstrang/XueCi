@@ -733,25 +733,50 @@ class SyllabusEngine {
   /// Once, on the first start after HSK 3–6 got a second dialogue per chapter (Dec 2026): the chapters sealed under the
   /// old rules (one dialogue, the core words of syllabus_core_v1.g.dart) are written into `sy.dn` and stay sealed, and
   /// a first dialogue already played counts for the second too, so nobody loses a seal or must play a mission again.
-  /// Marked done in `note['sy2']` (this phone only: a backup carries `dn` and the `t2:` marks themselves).
+  /// Marked done in `note['sy2']` (this phone only: a backup carries `dn` and the `t2:` marks themselves, and says with
+  /// `syv` that its marks follow these rules; see [adoptOldMarks]).
   static void _keepOldSeals(App a) {
     if (a.note['sy2'] == 1) return;
+    _convertOld(a, null);
+    a.note['sy2'] = 1;
+    a.saveNote(); // no changed(): this runs while a screen is being built
+  }
+
+  /// Before a backup's marks are applied: this phone's own marks are turned to the two-dialogue rules first, so the
+  /// one-time step never runs later over marks that already follow them (a free second dialogue for every first one).
+  static void beforeRestore(App a) => _keepOldSeals(a);
+
+  /// The marks of a backup made before the second dialogues ([old], applied already): its missions count for both
+  /// dialogues and its chapters sealed under the old rules stay sealed, as [_keepOldSeals] did on its phone. Only the
+  /// chapters whose mission mark came from [old] are read, so nothing played here under the new rules gains.
+  static void adoptOldMarks(App a, Map<String, dynamic> old) {
+    final only = _strSet(old, 'm');
+    if (only.isEmpty) return;
+    _convertOld(a, only);
+    a.saveNote();
+  }
+
+  /// Old-rule seals into `dn` and second-dialogue marks for played first dialogues: every chapter ([only] null) or
+  /// the chapters whose mission mark is in [only].
+  static void _convertOld(App a, Set<String>? only) {
     final sy = _sy(a);
     final mSet = _strSet(sy, 'm');
     final dn = _strSet(sy, 'dn');
     final before = mSet.length + dn.length;
     // nothing can have been sealed without a mission mark, unless the learner knew most words already
-    if (mSet.isNotEmpty || a.lm.mem.length >= 40) {
+    if (only != null || mSet.isNotEmpty || a.lm.mem.length >= 40) {
       final toSet = _strSet(sy, 'to');
       final gSet = _strSet(sy, 'g');
       final stSet = _strSet(sy, 'st');
+      final played = only ?? Set<String>.of(mSet);
       for (var lv = 3; lv <= 6; lv++) {
         for (final ch in _buildHskLevel(a, lv, legacy: true)) {
+          if (only != null && !only.contains(ch.id)) continue;
           final r = _pillars(a, ch, toSet, gSet, mSet, const {}, stSet);
           if (r.rawDone && !r.passedTo) dn.add(ch.id);
         }
         for (final ch in chaptersFor(a, lv)) {
-          if (ch.talk2 != null && mSet.contains(ch.id)) mSet.add(talk2Mark(ch.id));
+          if (ch.talk2 != null && played.contains(ch.id)) mSet.add(talk2Mark(ch.id));
         }
       }
     }
@@ -760,8 +785,6 @@ class SyllabusEngine {
       if (dn.isNotEmpty) sy['dn'] = dn.toList()..sort();
       a.note['sy'] = sy;
     }
-    a.note['sy2'] = 1;
-    a.saveNote(); // no changed(): this runs while a screen is being built
   }
 
   // ---- BCT A & B Career Curriculum (8 progressive modules per book) ----

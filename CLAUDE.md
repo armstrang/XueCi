@@ -346,7 +346,11 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   `make_syllabus_core.py` and `make_assets.py`. The mission pillar wants both (`m` gets `t2:<chapter>` for the second:
   chapter and dialogue ids can collide, e.g. h3-12); chapters sealed under the one-dialogue rule stay sealed: a one-time
   step (`note['sy2']`) computes them with the frozen maps in `syllabus_core_v1.g.dart` (never regenerate) into the mark
-  list `dn`. Core-word coverage per level: HSK 3 60 %, 4 37 %, 5 28 %, 6 22 %.
+  list `dn`. Backups say `syv: 2` (marks already follow these rules): `applyRestore` turns this phone's own marks
+  first (`beforeRestore`), and a backup without `syv` (made by an older app, also another phone's Drive copy) has only
+  its own missions converted (`adoptOldMarks`). `talk2.py` keeps the learner's voice the bank's: Thai ผม/ครับ (เรา
+  among friends), one pronoun per speaker in Vietnamese and Indonesian. Core-word coverage per level: HSK 3 60 %,
+  4 37 %, 5 28 %, 6 22 %.
   Home's word-of-the-day chip stays removed (Josh, Dec 2026: "clean look"); the Today card is the chapter card.
 - **Realms** (Josh's cultivator idea): 凡人 (0, untested), 炼气 筑基 金丹 元婴 化神 渡劫 (1–6 = HSK 1–6), 飞升 (7). Only
   tests change the realm. Stages 初期/中期/后期/圆满 = progress <25/25–50/50–80/≥80 %, progress = (solid words + ½ × the

@@ -51,6 +51,15 @@ def data():
     return out
 
 
+# readings the cut gets wrong in these lines: a name, the ordinal 一 of a floor
+bm.FIX.update({'xiǎolín': 'Xiǎo Lín', 'yì lóu': 'yī lóu'})
+
+
+def py(s, cap=True):
+    """bct_missions' reader, without the space it leaves between a {slot} and the punctuation after it"""
+    return re.sub(r'\{slot\} ([,.?!])', r'{slot}\1', bm.py(s, cap=cap))
+
+
 def build(items):
     out = []
     for sid, ch, title, role, turns, close, slots in items:
@@ -64,7 +73,7 @@ def build(items):
                 'zh': say[0],
                 'tr': bm.tr(say[1:]),
                 'hint': {lang: ' | '.join(
-                    f'{k[0]} · {bm.py(k[0], cap=False)} · {k[1 + j]}' if lv <= 3 else f'{k[0]} · {k[1 + j]}' for k in kws)
+                    f'{k[0]} · {py(k[0], cap=False)} · {k[1 + j]}' if lv <= 3 else f'{k[0]} · {k[1 + j]}' for k in kws)
                     for j, lang in enumerate(L)},
                 're': accept,
                 'ex': ex[0],
@@ -72,16 +81,16 @@ def build(items):
                 'kw': [k[0] for k in kws],
             }
             if lv <= 3:
-                t['py'] = bm.py(say[0])
+                t['py'] = py(say[0])
             ts.append(t)
         cl = {'zh': close[0], 'tr': bm.tr(close[1:])}
         if lv <= 3:
-            cl['py'] = bm.py(close[0])
+            cl['py'] = py(close[0])
         sl = []
         for s in slots:
             v = {'zh': s[0], 'tr': bm.tr(s[1:])}
             if lv <= 3:
-                v['py'] = bm.py(s[0], cap=False)
+                v['py'] = py(s[0], cap=False)
             sl.append({'slot': v})
         out.append({'id': sid, 'lv': lv, 'title': bm.tr(title), 'role': bm.tr(role), 'turns': ts, 'close': cl,
                     'vars': sl})

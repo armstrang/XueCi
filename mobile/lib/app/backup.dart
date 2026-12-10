@@ -22,6 +22,7 @@ import 'hskk.dart';
 import 'mastery.dart';
 import 'native.dart';
 import 'speech.dart' show spkLevels;
+import 'syllabus.dart' show SyllabusEngine;
 
 String _b64(List<int> u) => base64Url.encode(u).replaceAll('=', '');
 List<int> _unb64(String t) {
@@ -85,6 +86,8 @@ Map<String, Object?> _buildPayload(App a, {required bool includeLogs}) {
     // the Syllabus Map's marks (app.note['sy']): Stage 0, missions, test-outs, notes opened; always written, even empty,
     // so a full replace (and the undo snapshot) sets them exactly
     'sy': cleanSyllabusMarks(a.note['sy']) ?? <String, dynamic>{},
+    // the marks follow the rules of two dialogues per HSK 3–6 chapter (Dec 2026); a backup without it is converted
+    'syv': 2,
     'days': days.length > 730 ? days.sublist(days.length - 730) : days,
     'ui': {
       'level': a.level,
@@ -135,6 +138,9 @@ class Restore {
 
   /// the Syllabus Map's marks, checked; null = the backup was made before they were backed up (keep this phone's)
   final Map<String, dynamic>? sy;
+
+  /// [sy] already follows the two-dialogue rules (`syv` 2); false = made before them, converted when applied
+  final bool syNew;
   final Map<String, Mem>? mem;
   final List<LogE>? logs;
   final bool hasGoal;
@@ -166,6 +172,7 @@ class Restore {
     this.ear,
     this.wrap,
     this.sy,
+    this.syNew = false,
   });
   bool get gate => lvl is Map && jsTruthy((lvl as Map)['gate']);
   int get logCount => logs?.length ?? 0;
@@ -246,6 +253,7 @@ Future<Restore?> _parsePayloadMap(App a, Object? o) async {
     ear: o['ear'],
     wrap: o['wrap'],
     sy: o.containsKey('sy') ? (cleanSyllabusMarks(o['sy']) ?? <String, dynamic>{}) : null,
+    syNew: o['syv'] == 2,
   );
 }
 
@@ -292,6 +300,13 @@ Map<String, dynamic>? mergeSyllabusMarks(Object? cur, Object? inc) {
   final rj = math.max((a['rj'] as num?) ?? 0, (b['rj'] as num?) ?? 0);
   if (rj > 0) out['rj'] = rj;
   return cleanSyllabusMarks(out);
+}
+
+/// Sets the marks a restore brings ([sy]: the backup's, or both phones' joined; this phone's own were turned to the
+/// two-dialogue rules in [applyRestore]). A backup made before those rules has its missions and old seals converted.
+void _applySyllabusMarks(App a, Restore b, Map<String, dynamic>? sy) {
+  _setSyllabusMarks(a, sy);
+  if (!b.syNew && b.sy != null) SyllabusEngine.adoptOldMarks(a, b.sy!);
 }
 
 void _setSyllabusMarks(App a, Map<String, dynamic>? sy) {
@@ -428,6 +443,8 @@ Future<bool> applyRestore(
       return false;
     }
   }
+  // this phone's own Syllabus marks follow the two-dialogue rules before anything of the backup arrives
+  if (b.sy != null) SyllabusEngine.beforeRestore(a);
   if (saveUndo) await saveUndoSnapshot(a);
   if (mode == RestoreMode.merge) {
     return _applyMerge(a, b);
@@ -474,7 +491,7 @@ Future<bool> _applyReplace(App a, Restore b) async {
   a.ear.restore(b.ear);
   a.wraps.restore(b.wrap);
   // a backup from before the syllabus marks were backed up says nothing about them: this phone's stay
-  if (b.sy != null) _setSyllabusMarks(a, b.sy);
+  if (b.sy != null) _applySyllabusMarks(a, b, b.sy);
   a.syncRest();
   await _applyUiPrefs(a, b);
   a.setLevel(a.level);
@@ -834,7 +851,7 @@ Future<bool> _applyMerge(App a, Restore b) async {
   a.ear.restore(_mergeEar(a.ear.j, b.ear));
   final mergedWraps = _mergeWraps(a.wraps.exportJ(), b.wrap);
   if (mergedWraps != null) a.wraps.restore(mergedWraps);
-  if (b.sy != null) _setSyllabusMarks(a, mergeSyllabusMarks(a.note['sy'], b.sy));
+  if (b.sy != null) _applySyllabusMarks(a, b, mergeSyllabusMarks(a.note['sy'], b.sy));
 
   a.syncRest();
   // Only adopt incoming UI prefs if this phone was fresh/empty; otherwise keep local UI prefs!
