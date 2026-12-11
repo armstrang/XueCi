@@ -76,7 +76,7 @@ class _ReplyBodyState extends State<ReplyBody> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Bubble(
-          who: widget.who ?? l.other,
+          who: widget.who ?? widget.task.who ?? l.other,
           zh: task.prompt.zh,
           py: task.prompt.py,
           tr: task.prompt.trIn(app.lang),

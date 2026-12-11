@@ -100,7 +100,10 @@ class OpenTask {
   final LLine model;
   final List<String> kw;
   final RegExp? accept;
-  const OpenTask(this.prompt, this.model, this.kw, {this.accept});
+
+  /// who says [prompt] (a cast id or an unnamed `role:` speaker); null = the lesson's other person
+  final String? who;
+  const OpenTask(this.prompt, this.model, this.kw, {this.accept, this.who});
 
   /// the keywords found in [text] (a hit counts also when the recognizer wrote another character of the same sound
   /// is not checked here: speaking goes through the recognizer's own text)
@@ -376,6 +379,8 @@ class LessonBuilder {
     // 你 first, then the block's people (or the place's default other person)
     final others = [for (final c in blk.cast) if (c != 'ni' && c != 'huhu') c];
     final cast = ['ni', ...(others.isNotEmpty ? others : defaultCast(ch.level, place).skip(1))];
+    // who speaks the other part of dialogue [tid]: the same rule as [Lesson.talkWhoFor]
+    String whoIn(String tid) => blk.talks[tid] ?? blk.talk ?? cast.firstWhere((c) => c != 'ni', orElse: () => 'wangdan');
     final d1 = _lines(s1, lang, lex);
     final d2 = s2 == null ? const <DLine>[] : _lines(s2, lang, lex);
     final core = ch.pillarWords;
@@ -397,17 +402,17 @@ class LessonBuilder {
     OpenTask fromTurn(DLine q) {
       final ans = src.firstWhere((l) => l.learner && l.turn == q.turn && l.talkId == q.talkId);
       return OpenTask(LLine(q.zh, q.py, {lang: q.tr}), LLine(ans.zh, ans.py, {lang: ans.tr}), ans.kw,
-          accept: ans.accept);
+          accept: ans.accept, who: whoIn(q.talkId));
     }
 
     final replyQ = npcs[math.min(1, npcs.length - 1)];
     final reply = blk.msg != null && blk.reply != null
-        ? OpenTask(blk.msg!, blk.reply!, blk.rkw)
+        ? OpenTask(blk.msg!, blk.reply!, blk.rkw, who: blk.msg!.who)
         : fromTurn(replyQ);
     // step 6: another moment at the place: the block's new line, or a later question of the same dialogue
     final sitQ = npcs[math.min(npcs.length - 1, d2.isNotEmpty ? 2 : 3)];
     final situation = blk.newLine != null
-        ? OpenTask(blk.newLine!, LLine('', '', const {}), blk.nkw)
+        ? OpenTask(blk.newLine!, LLine('', '', const {}), blk.nkw, who: blk.newLine!.who)
         : fromTurn(sitQ);
 
     final newWords = revisit ? const <Word>[] : newFor(a, core, blk, d1);

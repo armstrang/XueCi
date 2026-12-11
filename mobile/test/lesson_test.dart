@@ -114,6 +114,23 @@ void main() {
     expect(roleName('wangdan'), isNull);
   });
 
+  test("a friend's message is shown from the friend, in step 5 and in the quiz, never from the place's stranger", () async {
+    final a = await bootLesson();
+    final real = LessonBook(LessonBook.parseBlocks(json.decode(File('assets/data/lesson.json').readAsStringSync())), const {});
+    final wrong = <String>[];
+    for (var lv = 1; lv <= 6; lv++) {
+      for (final ch in SyllabusEngine.chaptersFor(a, lv)) {
+        final l = LessonBuilder.build(a, ch, book: real);
+        if (l == null || l.block.msg == null) continue;
+        final who = l.reply.who ?? l.other;
+        if (who != l.msgWho) wrong.add('${ch.id} $who');
+      }
+    }
+    expect(wrong, isEmpty);
+    final l = LessonBuilder.build(a, chapter(a, 'h1-02'), book: real)!;
+    expect(l.reply.who, isNot(startsWith('role:')));
+  });
+
   test("role-play choices: the dialogue's answer and the block's picks, each with its own answer back", () async {
     final a = await bootLesson();
     final l = LessonBuilder.build(a, chapter(a, 'h1-01'), book: fixtureBook())!;

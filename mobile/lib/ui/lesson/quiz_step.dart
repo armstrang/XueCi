@@ -130,7 +130,7 @@ class _QuizStepState extends State<QuizStep> {
                   ),
                 )
               else if (q.kind == QKind.reply)
-                Bubble(who: l.talkWhoFor(l.ch.dailyId), zh: q.ask, tr: q.sub, showPy: false)
+                Bubble(who: q.task?.who ?? l.other, zh: q.ask, tr: q.sub, showPy: false)
               else if (q.ask.isNotEmpty)
                 Text(
                   q.ask,
