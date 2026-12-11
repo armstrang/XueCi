@@ -6,6 +6,7 @@ import 'package:xueci/app/app.dart';
 import 'package:xueci/app/dikte.dart';
 import 'package:xueci/app/native.dart';
 import 'package:xueci/engine/js.dart';
+import 'package:xueci/ui/dikte_view.dart' show dikteSeed;
 import 'package:xueci/ui/ear_screen.dart' show earMode;
 import 'package:xueci/ui/glass.dart';
 import 'package:xueci/ui/qi.dart';
@@ -106,6 +107,8 @@ Future<void> dkAnswer(WidgetTester t, {required bool order, bool checkIt = true}
 void main() {
   setUpAll(() async {
     noBlur = true;
+    // the dictation pieces always stand in the same order, so a screenshot is the same on every run
+    dikteSeed = 3;
     await loadFonts();
   });
   tearDownAll(() => Native.I.ttsTest = 'missing');

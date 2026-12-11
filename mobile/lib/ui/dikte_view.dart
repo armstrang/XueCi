@@ -4,6 +4,7 @@
 library;
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
@@ -21,6 +22,9 @@ import 'practice_kit.dart';
 import 'theme.dart';
 import 'widgets.dart' show GhostBtn, Tile;
 import 'word_ui.dart' show speak;
+
+/// the seed of the pieces' order; a screenshot test pins it so the pieces always stand in the same order
+int? dikteSeed;
 
 /// the mode picked last (kept while the app runs, not stored)
 DkMode _lastMode = DkMode.pinyin;
@@ -100,7 +104,7 @@ class _DikteState extends State<DikteView> {
     _placed = null;
     final line = run![i];
     _pieces = mode == DkMode.order ? line.pieces(app.lm) : null;
-    _shuffled = _pieces == null ? null : ([..._pieces!]..shuffle());
+    _shuffled = _pieces == null ? null : ([..._pieces!]..shuffle(dikteSeed == null ? null : math.Random(dikteSeed)));
     // a shuffle that left the order as it was asks nothing
     if (_shuffled != null && _shuffled!.join() == _pieces!.join()) _shuffled = [..._pieces!.skip(1), _pieces!.first];
     unawaited(_say());

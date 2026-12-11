@@ -2007,13 +2007,15 @@ class LM {
   static int ptNeed(int l) => l >= 5 ? 10 : (l == 4 ? 6 : 5);
   static int _ptNeedAt(int l, double geL) => l <= 3 && geL >= 0.99 ? 2 : ptNeed(l);
 
-  /// a level still short of questions: below its need, or (near the estimate) in the grey zone, 55–90 % right,
-  /// and below the most it may get, so a lucky streak doesn't decide it
+  /// a level still short of questions: below its need, below the estimate and not yet passed, or (near the estimate) in
+  /// the grey zone, 55–90 % right, and below the most it may get, so a lucky streak doesn't decide it
   static bool ptShort(PtState st, int l, double mean, [double geL = 0]) {
     final its = st.items.where((x) => x.l == l).toList();
     if (its.length < _ptNeedAt(l, geL)) return true;
-    if (l < mean.floor()) return false;
     final r = its.where((x) => x.r == 'ok').length / its.length;
+    // below the estimate: a level is done once it is passed; a slip there (1 of 2 wrong) gets more questions, or one
+    // slip on an easy level would keep a strong learner at the start
+    if (l < mean.floor()) return r < (l >= 5 ? 0.8 : 0.75) && its.length < (l >= 5 ? 16 : 12);
     return r > 0.55 && r < 0.9 && its.length < (l >= 5 ? 16 : 12);
   }
 
