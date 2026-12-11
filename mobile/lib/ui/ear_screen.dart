@@ -1,5 +1,7 @@
 /// Telinga tajam / Sharp Ear (app/ear.dart): pairs of words that sound alike. An intro with how far the level's pairs
 /// are, then a round of ten: hear, pick; the answer shows at once with both words and their pinyin to hear again.
+/// Phase 3 (Bab Hidup): the screen is the place for listening practice, with two more modes picked under the title:
+/// Tone Pairs (tone_pairs_view.dart) and Dictation (dikte_view.dart).
 library;
 
 import 'dart:async';
@@ -14,9 +16,15 @@ import 'focus.dart';
 import 'glass.dart';
 import 'icons.dart';
 import 'kit.dart';
+import 'dikte_view.dart';
 import 'motion.dart' show inkSwap;
+import 'practice_kit.dart';
 import 'theme.dart';
+import 'tone_pairs_view.dart';
 import 'word_ui.dart' show speak, Spk;
+
+/// the mode shown: 0 sound-alike words, 1 Tone Pairs, 2 Dictation (kept while the app runs, not stored)
+int earMode = 0;
 
 class EarScreen extends StatefulWidget {
   const EarScreen({super.key});
@@ -29,6 +37,7 @@ class _EarState extends State<EarScreen> {
   int i = 0, right = 0;
   int? picked; // 0/1 the hanzi picked (forms 1 and 3), or 0 same / 1 different (form 2)
   int t0 = 0;
+  PracticeHead? _head; // what the Tone Pairs or Dictation mode shows in the capsule
   final _scroll = ScrollController();
 
   int get upTo => math.max(1, math.min(6, app.lm.realm() >= 1 ? app.lm.baseLevel() : app.level));
@@ -104,7 +113,13 @@ class _EarState extends State<EarScreen> {
     final hp = math.max(16.0, (MediaQuery.sizeOf(context).width - 680) / 2);
     final String key;
     final Widget body;
-    if (run == null) {
+    if (earMode == 1) {
+      key = 'tp';
+      body = TonePairsView(upTo: upTo, onHead: (h) => setState(() => _head = h));
+    } else if (earMode == 2) {
+      key = 'dk';
+      body = DikteView(upTo: upTo, onHead: (h) => setState(() => _head = h));
+    } else if (run == null) {
       key = 'intro';
       body = _intro(context);
     } else if (i >= run!.length) {
@@ -124,9 +139,27 @@ class _EarState extends State<EarScreen> {
             children: [
               Capsule(
                 title: t.earT,
-                sub: run != null && i < run!.length ? '${i + 1} / ${run!.length}' : t.earSub,
-                onBack: run != null && i < run!.length ? () => setState(() => run = null) : null,
+                sub: earMode != 0
+                    ? _head?.sub
+                    : (run != null && i < run!.length ? '${i + 1} / ${run!.length}' : t.earSub),
+                onBack: earMode != 0
+                    ? _head?.onBack
+                    : (run != null && i < run!.length ? () => setState(() => run = null) : null),
               ),
+              // the three listening practices; hidden while one of them runs
+              if (earMode == 0 ? run == null : _head?.onBack == null) ...[
+                SegPill(
+                  items: [t.earModeEar, t.earModeTone, t.earModeDk],
+                  selected: earMode,
+                  onSky: true,
+                  onSelect: (k) => setState(() {
+                    app.stopSpeaking();
+                    earMode = k;
+                    _head = null;
+                  }),
+                ),
+                const SizedBox(height: 14),
+              ],
               AnimatedSwitcher(
                 duration: motion(context, 180),
                 reverseDuration: Duration.zero,
@@ -147,12 +180,7 @@ class _EarState extends State<EarScreen> {
     final p = th.p;
     final t = app.t;
     final ear = app.ear;
-    if (ear.loading) {
-      return const Padding(
-        padding: EdgeInsets.all(40),
-        child: Center(child: CircularProgressIndicator(strokeWidth: 2.5)),
-      );
-    }
+    if (ear.loading) return const PracticeSkeleton();
     final total = ear.total(upTo), done = ear.passedUpTo(upTo);
     final own = ear.own().where((x) => !ear.isPassed(x.key)).length;
     final due = ear.due(upTo);

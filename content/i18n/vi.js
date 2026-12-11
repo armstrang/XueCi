@@ -1750,6 +1750,49 @@ Object.assign(I18N.vi, {
   lsNowFit: 'Câu hợp bây giờ:',
 });
 
+// --- bab-hidup: practice ---
+Object.assign(I18N.vi, {
+  earModeEar: 'Âm gần giống',
+  earModeTone: 'Cặp thanh',
+  earModeDk: 'Chính tả',
+  pkLoading: 'Đang chuẩn bị',
+  tpT: 'Cặp thanh',
+  tpSub: 'Hai âm tiết, hai thanh',
+  tpIntro: 'Nghe một từ, chọn thanh điệu của nó, rồi thử nói theo.',
+  tpRows: 'Hàng là thanh đầu. Cột là thanh sau.',
+  tpWeakN: n => (n === 0 ? 'Chưa có cặp nào yếu.' : `Còn ${n} cặp hay nhầm. Chúng sẽ ra trước.`),
+  tpLegend: 'Đỏ là hay sai. Xanh là đã vững.',
+  tpQ: 'Bạn nghe thấy thanh nào?',
+  tpNeu: 'nhẹ',
+  tpPair: (a, b) => `Thanh ${a} + ${b}`,
+  tp33: 'Khi hai thanh 3 đi liền nhau, thanh đầu đọc lên giọng (2 + 3).',
+  tpWrong: 'Chưa đúng',
+  tpSay: 'Giờ hãy nói',
+  tpWeakNow: 'Luyện lại các cặp này',
+  tpNoWords: 'Chưa có từ hai âm tiết ở trình độ của bạn.',
+  dkT: 'Chính tả',
+  dkSub: 'Nghe câu trong bài, rồi viết lại',
+  dkIntro: 'Nghe một câu trong hội thoại của bài, rồi gõ pinyin hoặc xếp chữ Hán cho đúng thứ tự.',
+  dkModePy: 'Gõ pinyin',
+  dkModeHz: 'Xếp chữ Hán',
+  dkHowPy: 'Có thể gõ thanh bằng số, ví dụ ni3 hao3. Viết ü thành v. Không cần dấu cách.',
+  dkHowHz: 'Chạm các mảnh chữ Hán theo thứ tự bạn nghe.',
+  dkGo: n => `Bắt đầu ${n} câu`,
+  dkQPy: 'Gõ pinyin bạn nghe được',
+  dkQHz: 'Xếp chữ Hán theo thứ tự bạn nghe',
+  dkSlow: 'Chậm hơn',
+  dkHint: 'Pinyin…',
+  dkCheck: 'Kiểm tra',
+  dkSylN: (r, n) => `Đúng ${r}/${n} âm tiết`,
+  dkPieceN: (r, n) => `${r}/${n} mảnh đúng chỗ`,
+  dkKRight: 'đúng',
+  dkKTone: 'sai thanh',
+  dkKWrong: 'chưa đúng',
+  dkFrom: t => `Từ bài “${t}”`,
+  dkDone: (r, n) => `Đúng ${r}/${n} câu`,
+  dkNone: 'Chưa có câu cho trình độ của bạn.',
+});
+
 /*<seal>*/
 Object.assign(I18N.vi, {
   realmM: [

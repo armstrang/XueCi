@@ -17,6 +17,7 @@ import 'lesson/marks.dart' show LessonMarks;
 import 'syllabus_core.g.dart';
 import 'syllabus_core_v1.g.dart';
 import 'syllabus_core_v2.g.dart';
+import 'syllabus_story.g.dart';
 import 'syllabus_talk2.g.dart';
 import 'syllabus_tips.dart';
 import 'syllabus_i18n.dart';
@@ -54,6 +55,9 @@ class SyllabusChapter {
   final String? talk2;
   final List<Word> words; // the chapter's words from core.json: its [core] first, then the level's general words
   final int core; // how many of [words] its dialogue says or its topic covers (the word pillar asks for these)
+  /// HSK 4–6: the level's words its graded reading brings (syllabus_story.g.dart, tool/make_story.py); kept apart
+  /// from [words] so the word pillar asks finished chapters for nothing new
+  final List<Word> storyWords;
   final List<GPoint> grammar; // spiral grammar points from grammar.bin
   final List<String> rootChars; // 4–6 high-yield root characters for optional stroke boost
   final Map<String, String> l1Tip; // L1 contrastive pitfall note (id/en/th/vi)
@@ -69,6 +73,7 @@ class SyllabusChapter {
     this.talk2,
     required this.words,
     this.core = 0,
+    this.storyWords = const [],
     required this.grammar,
     required this.rootChars,
     required this.l1Tip,
@@ -572,6 +577,11 @@ class SyllabusEngine {
           talk2: legacy ? null : syllabusTalk2[specs[i].dailyId],
           words: List.unmodifiable(buckets[i]),
           core: core[i].length,
+          storyWords: legacy
+              ? const []
+              : List.unmodifiable([
+                  for (final h in syllabusStoryWords[specs[i].dailyId] ?? const <String>[]) ...?byHan[h]?.take(1),
+                ]),
           grammar: List.unmodifiable(gBuckets[i]),
           rootChars: _pickRootChars(buckets[i].take(math.max(core[i].length, math.min(12, buckets[i].length))).toList()),
           l1Tip: switch (syllabusTips[specs[i].dailyId]) {

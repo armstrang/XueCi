@@ -40,7 +40,7 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
 - **Progress keys never change** (users' data): `mm_stats`, `mm_lang`, `hsk16_ui`, `hsk16_theme`, `hsk16_known`, `xc_mem`,
   `xc_log`, `xc_logA`, `xc_goal`, `xc_w`, `xc_fit`, `xc_onb`, `xc_lvl` (+ `th`, `pt`, `gate`, `gs`, `stab`, `hist`),
   `xc_rem`, `xc_tests`, `xc_rest`, `xc_game`, `xc_amb`, `xc_note`, `xc_schema`, `xc_days`, `xc_bk`, `xc_res`, `xc_fx`,
-  `xc_fxd`, `xc_mock`, `xc_legacy`, `xc_dn`, `xc_spk` (v1.4: HSKK — `n` where each list's walk stands, `c` counts, `m` mocks), `xc_gram` (v1.6: grammar point id → [d, s, t, n, right], FSRS with the learner's parameters; in backup codes as `gram`); `xc_rw` (Dec 2026 rewards: `g` earned, `u` unit seals, `t` title worn, `p` waiting for the sheet, `c` charms, `f` failed breakthroughs; backup `rw`), `xc_ear` (Sharp Ear: `p` pair → days right, `w` own confusions; backup `ear`), `xc_wrap` (weekly look-back rows by Monday's day, `seen`; backup `wrap`); Android SharedPreferences `reminder`, `widget`. Schema `xc_schema` = 3; a data format
+  `xc_fxd`, `xc_mock`, `xc_legacy`, `xc_dn`, `xc_spk` (v1.4: HSKK — `n` where each list's walk stands, `c` counts, `m` mocks), `xc_gram` (v1.6: grammar point id → [d, s, t, n, right], FSRS with the learner's parameters; in backup codes as `gram`); `xc_rw` (Dec 2026 rewards: `g` earned, `u` unit seals, `t` title worn, `p` waiting for the sheet, `c` charms, `f` failed breakthroughs; backup `rw`), `xc_ear` (Sharp Ear: `p` pair → days right, `w` own confusions; backup `ear`), `note['tp']` (Tone Pairs tally; backup `tp`), `xc_wrap` (weekly look-back rows by Monday's day, `seen`; backup `wrap`); Android SharedPreferences `reminder`, `widget`. Schema `xc_schema` = 3; a data format
   change = a new migration + schema + a test in `store_test`; migrations never delete keys.
 - **Moving progress from the earlier version** (first start): `App.boot` asks `Native.legacy()` when the store has no
   `xc_schema`; `MainActivity` opens a hidden WebView on the old origin `https://appassets.androidplatform.net`
@@ -351,6 +351,15 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   its own missions converted (`adoptOldMarks`). `talk2.py` keeps the learner's voice the bank's: Thai ผม/ครับ (เรา
   among friends), one pronoun per speaker in Vietnamese and Indonesian. Core-word coverage per level: HSK 3 60 %,
   4 37 %, 5 28 %, 6 22 %.
+  **Graded readings** (Bab Hidup 2.1, plan 5.7): one reading per HSK 4–6 chapter in `content/story/h4.txt`…`h6.txt`
+  (format in `docs/bab-hidup.md`: cast, zh 120–250 hanzi, py, id/en/th/vi, `new:` 15–25 level words no chapter
+  dialogue says (HSK 5 up to 28, PENDING-JOSH), 3 questions A/B/C). `python3 mobile/tool/make_story.py [--report]`
+  checks fonts, secret words, every word within the level (cast names allowed), `new:` words said and untaught, answers
+  not copied from the text, then writes `assets/data/story.json` + `syllabus_story.g.dart`; `make_assets.py` runs it
+  (does nothing without story files). Chapters carry these as `SyllabusChapter.storyWords`, apart from `words`/`core`,
+  so the word pillar asks finished chapters for nothing new and `syllabus_core_v1.g.dart` stays frozen. With the
+  readings: HSK 4 70.6 %, 5 60.1 %, 6 46.0 % (6 stays under its 60 % goal at 25 a reading). Cast glyphs 刘 娜 are
+  not yet in the font subset: `make_fonts.py` now reads `content/story` and `content/lesson`; re-run it with `fonts-src/`.
   Home's word-of-the-day chip stays removed (Josh, Dec 2026: "clean look"); the Today card is the chapter card.
 - **Realms** (Josh's cultivator idea): 凡人 (0, untested), 炼气 筑基 金丹 元婴 化神 渡劫 (1–6 = HSK 1–6), 飞升 (7). Only
   tests change the realm. Stages 初期/中期/后期/圆满 = progress <25/25–50/50–80/≥80 %, progress = (solid words + ½ × the
@@ -369,6 +378,7 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   - `app/rewards.dart` `RewardBook` (`xc_rw`) + `data/reward_data.dart` (`rwDefs`: 17 medals = Huhu in a costume each, 4 titles = hanging scrolls, 5 streak treasures 7/30/100/180/365; `rwQuotes` = the audited classical lines, 4 languages; unit seals share line 28). `check()` (on Home 520 ms after arriving, with `charmTick` and `wraps.keep`, so a page move never pays for it; after a paper, after Sharp Ear) gives what `facts()` meets; the first check ever gives what the learner already had in one welcome sheet, seals quietly. Charm 护身符: 1 per 30 days of a run (2 held), `charmTick()` mends a day just missed (yesterday or the day before) through `LM.keep` (days that hold `streak()` like practice) and `LM.streakGap()`. Pictures: `art/badges.html` → `node art/make_badges.js` → `mobile/assets/badges/<id>.png` (288 px) + `art/badges-preview.png` (look at it). UI `ui/rewards.dart`: `CollectionRow` (Soul Sea), `RewardsScreen` (route `koleksi`), `openReward`, `openNewRewards` (stamp + `Hx.seal`, `app.onRewards` on Home), worn title as a red tag beside the Soul Sea title.
   - `app/wrap.dart` `WrapBook` (`xc_wrap`): each finished week summed once (`keep()`, a year back at most; the log is read once and split by week), month = weeks whose Thursday is in it, year = months. `due()`: the 1st–7th the month (January: the year), else last week, until opened. Home shows `WrapPill` in place of the date (no new row); `ui/recap.dart` `RecapScreen` (route `recap`, `app.recapOpen`; null = archive): swiped cards days/words/accuracy/simulations/rewards/advice (`AdviceList(max: 2)`). Not yet: sharing a month/year as an image.
   - `app/ear.dart` `EarBook` (`xc_ear`) + `mobile/tool/make_ear.py` (→ `assets/data/ear.json`, HSK 1–6 only: one syllable differs by tone, or initial zh/z ch/c sh/s l/n f/h r/l, or final an/ang en/eng in/ing ian/iang uan/uang; no neutral tone; single-character polyphones out; `--report` lists them). Own pairs = listening answers that picked the other word ≥2 times. Forms: which hanzi / same or different / which word in the sentence (HSK 3+). Passed = right on 3 days; form 1 and 3 answers go through `LM.answer(q 'l')`. `ui/ear_screen.dart` (route `ear`, from the quiz settings sheet and the guidance).
+  - **Tone Pairs + Dictation (v2.1 practice)**: two more modes in Sharp Ear (`earMode` 0 ear / 1 tone pairs / 2 dictation, a `SegPill` under the capsule while no run is open; no Home rows). `app/tone_pairs.dart` `TonePairs`: the 20 two-syllable pairs (1–4 × 1–4 + neutral) from HSK 1–4 words up to the learner's level (no 一/不), listen → pick the pair → say it (`SpeakArea` only when `app.canListen`); tally per pair in `note['tp']` (pair → [right, asked], halved past 24), weak = <70% after 3; backup `tp` (replace sets, merge keeps the larger count). `app/dikte.dart` `Dikte` + `mobile/tool/make_dikte.py` (→ `assets/data/dikte.json` via make_assets: chapter dialogue lines, slots filled from the first variant, one syllable per hanzi; `--report` lists lines left out): type pinyin (`markPinyin`: letters aligned, tone numbers or marks, v = ü, 一/不 sandhi and neutral accepted) or order `LM.pieces`; long lines cut into sentences (`parts()`, phone voice, no translation). `VoicePack` plays whole unfilled lines, else `speak`. Grades: `app/practice_grade.dart` `gradeWord` (met words only, never Easy) — tone pairs `l`/`s`, dictation pinyin `l`, order `c`. UI `ui/tone_pairs_view.dart`, `ui/dikte_view.dart`, `ui/practice_kit.dart`; tests `test/practice_test.dart`, `test/practice_screens_test.dart` (shots `pr-*`, own contrast loop).
   - Exam date: the goal's `t: 'exam'` (already planned by the engine) now counts down in the Today card's pill (`ui/exam_date.dart` `examPill`); after the date one sheet asks the result (`goal.res` 1/0/-1; 1 gives 金榜). Official 2027 dates were not published when checked (Dec 2026), so no quick picks yet; BCT dates are not a goal yet.
   - `app/weak.dart`: `xc_mock` rows of written papers keep `{kind: [right, asked]}` at index 7 (index 6 then 0/1); a practice type (`weakQ`) is weak when <60 % in 2 of its last 3 papers with ≥8 questions, until the latest is ≥70 %; `Runner._withWeak` puts ≤6 such questions into the day's session once a day (`note['wk']`); the guidance shows it with its evidence (`'weak'`), and own sound-alike confusions (`'ear'`).
   - Soul Sea (Josh): the guidance, today's trial, cultivation days, rest and realm history cards are gone (guidance stays in the realm sheet, days in the header calendar); the three journey tiles are one short strip.
@@ -535,6 +545,23 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   not work on his phone); don't bring it back. `speech.dart` `hanDigits` turns digits the recognizer writes ("10") into
   hanzi (十) before marking. The HSK simulation is not a Quiz type: the Tests tab sets `app.mockMode` (not saved, off
   when leaving the Quiz screen).
+- **BCT scoring honesty (2.1)** (Dec 2026; the synthetic-voice check in `asr-compare/HASIL.md` found 13.4 % of hard
+  utterances falsely accepted with perfect text): `talk/honesty.dart` (part of nlu.dart) takes back `+` frames the
+  words do not support, each by a named `HonestyRule` (askedNotDone, reasonDenied, undecided, admissionUnsaid,
+  denialUnsaid, reasonForRefusal, hearsay, onTime, supposedOnly, topicTurnedDown, wordsNotMeant, deniedNotDone,
+  refusalNotReason, choiceAsked, explainedAway, otherShopsSale, reportedOffer; `TalkNlu.honestyLog`); it never adds a
+  frame. The model reads quotes out of the speaker's own words for every act but deny_fault/refuse. Practice tasks
+  (`practiceAccepted`, `_practiceCommitments` in dialog.dart): a question across a comma, 没办法/无法, a plan given up
+  (本来想…), a clause taken back (…现在不行了), a hedge or complaint about the detail (太长, 有点难, 还在核实, 没空), and
+  the detail split from the action when something else is offered (只能, 最多) commit to nothing. Method: false accept =
+  a hard utterance (tags negation/hypothetical/question/quote/offtopic) given a `+` frame the gold lacks, with the app
+  model (`dart run tool/talk_eval.dart CORPUS model=../content/talk/model/talk_model.json [before] [falses] [gate]`);
+  practice = `test/talk/practice_cases.dart` (every task × both details: model, polite, creative, hand-written right
+  replies; wrong detail, refusal, question, hedge, echo, other task, off-topic, action/detail only, given up, boss's
+  yes). Numbers (before → after): blind_final FA 13.4 → 4.0 % (27 → 8 of 201), blind_val 14.9 → 3.6 %, blind2 6.3 →
+  5.2 %, blind3 6.0 → 4.0 %, blind4 0.7 → 0.7 %, dev 9.8 → 7.8 %; true positives unchanged in every corpus (blind_final
+  tp 515, fn 96); practice FA 17.6 → 0 % (117 → 0 of 664), FR 0.8 → 0 % (2 → 0 of 247), creative replies all pass.
+  The rules were tuned on blind_final and blind_val (no longer blind); blind2/3/4 and dev were not. `talk_honesty_test`.
 - **Recognizer "ding"** (v1.5): `Listen.kt` mutes only the media stream (`Quiet`) while it listens and gives it back
   ~0.7 s after the end (a crash is repaired at the next start); ring/notification streams are left alone on purpose
   (they share the ringer on many phones). Unverified on Josh's phone until he tests an alpha.

@@ -1769,6 +1769,49 @@ Object.assign(I18N.id, {
   lsNowFit: 'Yang pas sekarang:',
 });
 
+// --- bab-hidup: practice ---
+Object.assign(I18N.id, {
+  earModeEar: 'Kata mirip',
+  earModeTone: 'Pasangan nada',
+  earModeDk: 'Dikte',
+  pkLoading: 'Sedang disiapkan',
+  tpT: 'Pasangan nada',
+  tpSub: 'Dua suku kata, dua nada',
+  tpIntro: 'Dengarkan satu kata, pilih nadanya, lalu coba ucapkan.',
+  tpRows: 'Baris: nada pertama. Kolom: nada kedua.',
+  tpWeakN: n => (n === 0 ? 'Belum ada pasangan yang lemah.' : `${n} pasangan masih sering tertukar. Itu yang keluar duluan.`),
+  tpLegend: 'Merah: masih sering salah. Hijau: sudah mantap.',
+  tpQ: 'Nada apa yang kamu dengar?',
+  tpNeu: 'ringan',
+  tpPair: (a, b) => `Nada ${a} + ${b}`,
+  tp33: 'Kalau dua nada 3 berurutan, yang pertama dibaca naik (2 + 3).',
+  tpWrong: 'Belum tepat',
+  tpSay: 'Sekarang ucapkan',
+  tpWeakNow: 'Latih lagi pasangan ini',
+  tpNoWords: 'Belum ada kata dua suku kata di levelmu.',
+  dkT: 'Dikte',
+  dkSub: 'Dengar kalimat bab, lalu tulis',
+  dkIntro: 'Dengarkan satu kalimat dari dialog bab, lalu ketik pinyinnya atau susun hanzinya.',
+  dkModePy: 'Ketik pinyin',
+  dkModeHz: 'Susun hanzi',
+  dkHowPy: 'Nada boleh pakai angka, misalnya ni3 hao3. Tulis ü sebagai v. Spasi tidak wajib.',
+  dkHowHz: 'Ketuk potongan hanzi sesuai urutan yang kamu dengar.',
+  dkGo: n => `Mulai ${n} kalimat`,
+  dkQPy: 'Ketik pinyin yang kamu dengar',
+  dkQHz: 'Susun hanzi sesuai yang kamu dengar',
+  dkSlow: 'Pelan',
+  dkHint: 'Pinyin…',
+  dkCheck: 'Periksa',
+  dkSylN: (r, n) => `${r} dari ${n} suku kata tepat`,
+  dkPieceN: (r, n) => `${r} dari ${n} potongan di tempatnya`,
+  dkKRight: 'tepat',
+  dkKTone: 'nadanya belum',
+  dkKWrong: 'belum tepat',
+  dkFrom: t => `Dari bab “${t}”`,
+  dkDone: (r, n) => `${r} dari ${n} kalimat tepat`,
+  dkNone: 'Belum ada kalimat untuk levelmu.',
+});
+
 /*<seal>*/
 Object.assign(I18N.id, {
   realmM: [

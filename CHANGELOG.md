@@ -11,6 +11,9 @@ Regular changes to main produce alpha test builds. An explicitly authorized fina
 - A guided lesson for every HSK 1–6 chapter: nine short steps from the scene to a chapter quiz, one button at a time, picking up where you left off. Come back a few days later to earn the chapter's 好 seal. The old practice stays below as free practice.
 - Pictures: Huhu's own drawings for about 300 words (on the back of word cards and in the word peek), a scene for every chapter, and the cast. Google Play fetches them once as a small extra download; the APK outside Play carries them inside. Without them the app shows the hanzi as before.
 - Chapter dialogues get their own voices: each character in the story speaks with one steady, natural voice, downloaded once as a separate pack. Until it is there, the phone's voice reads them as before.
+- Groundwork for graded readings: every HSK 4–6 chapter now has a short story with the familiar characters, pinyin, a translation and three comprehension questions, each bringing new words of its level (the lesson screen that shows them comes later).
+- Sharp Ear has two new modes: Tone Pairs (hear a two-syllable word, pick its tones from the 20 pairs, then say it; your weak pairs come back first) and Dictation (hear a line from a chapter's dialogue, then type its pinyin or put its hanzi in order, marked syllable by syllable).
+- BCT speaking practice scores more honestly: a question, a refusal, a plan given up, a hedge or someone else's words no longer count as the right answer, while right answers, also your own wording, still pass.
 
 ## v2.0.6
 

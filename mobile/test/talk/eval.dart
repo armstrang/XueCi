@@ -39,6 +39,13 @@ class Score {
   int pctN = 0, pctOk = 0, whenN = 0, whenOk2 = 0, reasonN = 0, reasonOk = 0;
   final Map<String, List<int>> perAct = {};
   final List<String> fails = [];
+
+  /// the hard utterances that were falsely accepted (a + frame the gold does not have)
+  final List<String> falseAccepts = [];
+
+  /// per honesty rule: frames it took back that the gold lacks (right) and that the gold has (wrong), with examples
+  final Map<String, List<int>> gate = {};
+  final List<String> gateHurt = [];
   double ms = 0;
   double get p => tp / max(1, tp + fp);
   double get r => tp / max(1, tp + fn);
@@ -56,6 +63,9 @@ class Score {
         'salah terima di ucapan sulit ${pc(rate)} ($advFalse/$advItems)');
     b.writeln('slot pct ${pc(pctOk / max(1, pctN))} ($pctN)  when ${pc(whenOk2 / max(1, whenN))} ($whenN)  reason ${pc(reasonOk / max(1, reasonN))} ($reasonN)');
     b.writeln('zona konfirmasi $confirm bingkai; waktu ${(ms / max(1, items)).toStringAsFixed(2)} ms/ucapan');
+    for (final e in gate.entries) {
+      b.writeln('  gerbang ${e.key.padRight(22)} benar ${e.value[0].toString().padLeft(4)} keliru ${e.value[1].toString().padLeft(4)}');
+    }
     final acts = perAct.keys.toList()..sort();
     for (final a in acts) {
       final v = perAct[a]!;
@@ -131,7 +141,11 @@ Score evaluate(TalkNlu nlu, List<Item> items, {String Function(String)? noise}) 
     final adv = it.tags.any((t) => const {'negation', 'hypothetical', 'question', 'quote', 'offtopic'}.contains(t));
     if (adv) {
       s.advItems++;
-      if (pk.any((k) => k.endsWith('+') && !equiv(k, gk) && !optional(k))) s.advFalse++;
+      final wrong = pk.where((k) => k.endsWith('+') && !equiv(k, gk) && !optional(k)).toList();
+      if (wrong.isNotEmpty) {
+        s.advFalse++;
+        s.falseAccepts.add('${it.set} [${it.tags.join(',')}] ${it.text}${noise == null ? '' : ' ⟶ $text'}\n    gold [${gk.join(',')}] lebih [${wrong.join(',')}] mesin $pred');
+      }
     }
     // slots
     for (final g in gold) {
@@ -148,6 +162,22 @@ Score evaluate(TalkNlu nlu, List<Item> items, {String Function(String)? noise}) 
       if (g['act'] == 'cause' && g['pol'] == '+' && g['reason'] != null) {
         s.reasonN++;
         if (pred.any((x) => x.act == 'cause' && x.reason == g['reason'])) s.reasonOk++;
+      }
+    }
+    for (final (rule, k0) in nlu.honestyLog) {
+      final probe = k0.startsWith('PROBE');
+      final key = probe ? k0.substring(5) : k0;
+      if (probe) {
+        final v = s.gate.putIfAbsent('probe-${rule.index == 0 ? 'cue' : 'nocue'}-${key.substring(0, key.length - 1)}', () => [0, 0]);
+        if (equiv(key, gk) || optional(key)) { v[0]++; } else { v[1]++; s.gateHurt.add('PROBE${rule.index} ${it.text} $key'); }
+        continue;
+      }
+      final v = s.gate.putIfAbsent(rule.name, () => [0, 0]);
+      if (equiv(key, gk) && !optional(key)) {
+        v[1]++;
+        s.gateHurt.add('${rule.name} ${it.set} ${it.text}  -$key');
+      } else {
+        v[0]++;
       }
     }
     if (exactOk) s.exact++;

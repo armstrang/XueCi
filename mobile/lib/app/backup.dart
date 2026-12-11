@@ -24,6 +24,7 @@ import 'mastery.dart';
 import 'native.dart';
 import 'speech.dart' show spkLevels;
 import 'syllabus.dart' show SyllabusEngine;
+import 'tone_pairs.dart' show cleanTonePairs, mergeTonePairs, setTonePairs;
 
 String _b64(List<int> u) => base64Url.encode(u).replaceAll('=', '');
 List<int> _unb64(String t) {
@@ -94,6 +95,8 @@ Map<String, Object?> _buildPayload(App a, {required bool includeLogs}) {
     // pattern was used right (`note['sp']`); always written like `sy`, so a full replace sets them exactly
     'sl': LessonMarks.clean(a.note['sl']) ?? <String, dynamic>{},
     'sp': LessonMarks.cleanPatterns(a.note['sp']) ?? <String, dynamic>{},
+    // Tone Pairs' tally (app.note['tp']); always written, so a full replace sets it exactly
+    'tp': cleanTonePairs(a.note['tp']) ?? <String, dynamic>{},
     'days': days.length > 730 ? days.sublist(days.length - 730) : days,
     'ui': {
       'level': a.level,
@@ -152,6 +155,8 @@ class Restore {
   final bool syDone;
   /// the guided lessons' marks and pattern days; null = the backup was made before 2.1 (keep this phone's)
   final Object? sl, sp;
+  /// Tone Pairs' tally (`note['tp']`); null = the backup was made before it was backed up (keep this phone's)
+  final Object? tp;
   final Map<String, Mem>? mem;
   final List<LogE>? logs;
   final bool hasGoal;
@@ -187,6 +192,7 @@ class Restore {
     this.syDone = false,
     this.sl,
     this.sp,
+    this.tp,
   });
   bool get gate => lvl is Map && jsTruthy((lvl as Map)['gate']);
   int get logCount => logs?.length ?? 0;
@@ -271,6 +277,7 @@ Future<Restore?> _parsePayloadMap(App a, Object? o) async {
     syDone: o['syv'] is num && (o['syv'] as num) >= 3,
     sl: o.containsKey('sl') ? (o['sl'] ?? const <String, dynamic>{}) : null,
     sp: o.containsKey('sp') ? (o['sp'] ?? const <String, dynamic>{}) : null,
+    tp: o.containsKey('tp') ? (o['tp'] ?? const <String, dynamic>{}) : null,
   );
 }
 
@@ -511,6 +518,7 @@ Future<bool> _applyReplace(App a, Restore b) async {
   // a backup from before the syllabus marks were backed up says nothing about them: this phone's stay
   if (b.sy != null) _applySyllabusMarks(a, b, b.sy);
   LessonMarks.restore(a, b.sl, b.sp);
+  if (b.tp != null) setTonePairs(a, cleanTonePairs(b.tp));
   a.syncRest();
   await _applyUiPrefs(a, b);
   a.setLevel(a.level);
@@ -872,6 +880,7 @@ Future<bool> _applyMerge(App a, Restore b) async {
   if (mergedWraps != null) a.wraps.restore(mergedWraps);
   if (b.sy != null) _applySyllabusMarks(a, b, mergeSyllabusMarks(a.note['sy'], b.sy));
   LessonMarks.restore(a, b.sl, b.sp, merge: true);
+  if (b.tp != null) setTonePairs(a, mergeTonePairs(a.note['tp'], b.tp));
 
   a.syncRest();
   // Only adopt incoming UI prefs if this phone was fresh/empty; otherwise keep local UI prefs!

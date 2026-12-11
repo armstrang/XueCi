@@ -335,6 +335,8 @@ def check(cid, b, ctx, problems):
             problems.append('%s: secret word %s' % (cid, w))
     # the cast's names (and their given names: 晓露, 海蜜) and the block's `allow:` words are not checked
     names = set(cast.values()) | {n[1:] for n in cast.values() if len(n) == 3}
+    # a surname with a title (郑经理, 王老师) is the cast member too
+    names |= {n[0] + t for n in cast.values() if len(n) >= 2 for t in ('经理', '老师', '总', '先生', '小姐', '女士')}
     skip = sorted(names | set(b.get('allow', [])), key=len, reverse=True)
     hi = []
     for s in chinese_of(b):

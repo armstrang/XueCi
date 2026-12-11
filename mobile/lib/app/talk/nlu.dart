@@ -13,6 +13,8 @@ import 'lexicon.dart';
 import 'model.dart';
 import 'sound.g.dart';
 
+part 'honesty.dart';
+
 class Frame {
   final String act;
 
@@ -50,7 +52,13 @@ class TalkNlu {
   final TalkModel? model;
   double wRule, boost, only;
 
-  TalkNlu({this.model, this.wRule = .5, this.boost = 1.4, this.only = .9})
+  /// 2.1 · the honesty gate (honesty.dart) takes back '+' frames the words do not support; false only to measure 2.0
+  final bool honest;
+
+  /// what the honesty gate took back in the last [parse]
+  final List<HonestyEntry> honestyLog = [];
+
+  TalkNlu({this.model, this.wRule = .5, this.boost = 1.4, this.only = .9, this.honest = true})
       : _cues = [for (final c in talkCues) _C(c)],
         _reasons = {for (final e in talkReasons.entries) e.key: RegExp(e.value)};
 
@@ -84,6 +92,7 @@ class TalkNlu {
         out.removeWhere((f) => f.act == 'cause' && f.pol == '+');
       }
       _verifySpeechActs(primary, framing, out);
+      _gate(primary, framing, out, {for (final f in ruled) f.key: f.conf});
       out.sort((a, b) => talkActs.indexOf(a.act).compareTo(talkActs.indexOf(b.act)));
       return out;
     }
@@ -93,7 +102,14 @@ class TalkNlu {
     for (var i = 0; i < hyps.length && i < 3; i++) {
       final w = const [1.0, .6, .4][i];
       tw += w;
-      m.probs(hyps[i]).forEach((k, v) => p[k] = (p[k] ?? 0) + v * w);
+      final whole = m.probs(hyps[i]);
+      // 2.1 · words quoted from someone else can be denied or refused by the speaker, never said by them: for every
+      // other act the model reads only the speaker's own words
+      final own = honest && withoutQuotes(hyps[i]) != hyps[i] ? m.probs(withoutQuotes(hyps[i])) : whole;
+      whole.forEach((k, v) {
+        final x = k.endsWith('+') && !_quotedDenial.contains(k) ? (own[k] ?? 0) : v;
+        p[k] = (p[k] ?? 0) + x * w;
+      });
     }
     p.updateAll((k, v) => v / tw);
     final byKey = {for (final f in ruled) f.key: f};
@@ -166,8 +182,14 @@ class TalkNlu {
       out.removeWhere((f) => f.act == 'cause' && f.pol == '+');
     }
     _verifySpeechActs(primary, framing, out);
+    _gate(primary, framing, out, {for (final f in ruled) f.key: f.conf});
     out.sort((a, b) => talkActs.indexOf(a.act).compareTo(talkActs.indexOf(b.act)));
     return out;
+  }
+
+  void _gate(String primary, List<Clause> framing, List<Frame> out, Map<String, double> ruled) {
+    honestyLog.clear();
+    if (honest) _honesty(primary, framing, out, ruled, honestyLog);
   }
 
   /// the frames the rules alone find (no model)
@@ -235,6 +257,8 @@ class TalkNlu {
   ];
   static const _repairProtect = {
     '致歉', '一千', '加入', '克服', '消失', '犹豫', '鼓掌', '完了', '一经', '商务', '业务', '财务', '税务', '事务', '义务',
+    // 2.1 · 确实不是 / 其实不是 are no 是不是 question
+    '实不是',
   };
   static final List<(String, String)> _repairFold = [for (final w in repairWords) (fold(w), w)];
   static const _nums = '零一二两三四五六七八九十';
@@ -292,7 +316,8 @@ class TalkNlu {
 
   static final _punct = RegExp(r'(?:[，。！？；：,!?;:、\s…—~～"“”‘’（）()\[\]【】]|(?<![0-9])\.|\.(?![0-9]))+');
   static final _conn = RegExp('(但是|可是|不过|然而|而且|并且|然后|所以|因此|另外|还有就是|同时|再说|而是|否则|要不然|不然)');
-  static final _ifMark = RegExp('(如果|要是|假如|假设|万一|若是|倘若|如若|只要)');
+  // 2.1 · 主要是 / 需要是 hold 要是 but are no condition
+  static final _ifMark = RegExp('(如果|(?<![主需])要是|假如|假设|万一|若是|倘若|如若|只要)');
   static final _then = RegExp('(的话|就|那么|那就|那)');
 
   /// the clauses of [text], each with whether it ended in a question mark
@@ -810,6 +835,9 @@ class TalkNlu {
     return null;
   }
 }
+
+/// acts the speaker can do about a quote (你说“这是你们的错”，但是我觉得不是)
+const _quotedDenial = {'deny_fault+', 'refuse+'};
 
 const offerActsNlu = {'resend', 'expedite', 'discount', 'compensate', 'promise_time'};
 

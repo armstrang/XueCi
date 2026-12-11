@@ -157,12 +157,23 @@ def main():
     import make_ear
     ear, _ = make_ear.build(words)
     write(os.path.join(OUT_DATA, 'ear.json'), json.dumps({'v': 1, 'pairs': ear}, ensure_ascii=False, separators=(',', ':')))
+    # graded readings for HSK 4-6 chapters: make_story.py writes story.json and syllabus_story.g.dart (a problem stops
+    # the build; without content/story files it does nothing)
+    import make_story
+    story_problems = make_story.build()
+    for p in story_problems:
+        print('story:', p)
+    assert not story_problems, 'fix content/story first'
     daily_src = os.path.join(ROOT, 'content', 'speak', 'daily_talk.json')
     if os.path.exists(daily_src):
         with open(daily_src, encoding='utf8') as fh:
             dt_txt = fh.read()
         assert not [w for w in SECRET if w in dt_txt], 'daily_talk.bin contains secret'
         write(os.path.join(OUT_DATA, 'daily_talk.bin'), zlib.compress(dt_txt.encode('utf8'), 9))
+        # Dikte: the dialogue lines with one syllable per hanzi (make_dikte.py)
+        import make_dikte
+        dikte, _ = make_dikte.build(words)
+        write(os.path.join(OUT_DATA, 'dikte.json'), json.dumps({'v': 1, 'l': dikte}, ensure_ascii=False, separators=(',', ':')))
     # the guided lesson's blocks (content/lesson/<level>.txt, checked by make_lesson.py; none = an empty file)
     import make_lesson
     lesson, lesson_problems = make_lesson.build()

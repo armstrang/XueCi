@@ -1770,6 +1770,49 @@ Object.assign(I18N.en, {
   lsNowFit: 'What fits now:',
 });
 
+// --- bab-hidup: practice ---
+Object.assign(I18N.en, {
+  earModeEar: 'Sound-alikes',
+  earModeTone: 'Tone pairs',
+  earModeDk: 'Dictation',
+  pkLoading: 'Getting it ready',
+  tpT: 'Tone pairs',
+  tpSub: 'Two syllables, two tones',
+  tpIntro: 'Hear a word, pick its tones, then try saying it.',
+  tpRows: 'Rows: first tone. Columns: second tone.',
+  tpWeakN: n => (n === 0 ? 'No weak pairs yet.' : n === 1 ? 'One pair still trips you up. It comes first.' : `${n} pairs still trip you up. They come first.`),
+  tpLegend: 'Red: often missed. Green: steady.',
+  tpQ: 'Which tones did you hear?',
+  tpNeu: 'light',
+  tpPair: (a, b) => `Tones ${a} + ${b}`,
+  tp33: 'When two third tones meet, the first one rises (2 + 3).',
+  tpWrong: 'Not quite',
+  tpSay: 'Now say it',
+  tpWeakNow: 'Practise these again',
+  tpNoWords: 'No two-syllable words at your level yet.',
+  dkT: 'Dictation',
+  dkSub: 'Hear a chapter line, write it down',
+  dkIntro: 'Hear one line from a chapter dialogue, then type its pinyin or put its hanzi in order.',
+  dkModePy: 'Type pinyin',
+  dkModeHz: 'Order hanzi',
+  dkHowPy: 'Tones as numbers are fine, like ni3 hao3. Write ü as v. Spaces are optional.',
+  dkHowHz: 'Tap the hanzi pieces in the order you hear them.',
+  dkGo: n => `Start ${n} lines`,
+  dkQPy: 'Type the pinyin you hear',
+  dkQHz: 'Put the hanzi in the order you hear',
+  dkSlow: 'Slower',
+  dkHint: 'Pinyin…',
+  dkCheck: 'Check',
+  dkSylN: (r, n) => `${r} of ${n} syllables right`,
+  dkPieceN: (r, n) => `${r} of ${n} pieces in place`,
+  dkKRight: 'right',
+  dkKTone: 'tone off',
+  dkKWrong: 'not yet',
+  dkFrom: t => `From the chapter “${t}”`,
+  dkDone: (r, n) => `${r} of ${n} lines right`,
+  dkNone: 'No lines for your level yet.',
+});
+
 /*<seal>*/
 Object.assign(I18N.en, {
   realmM: [

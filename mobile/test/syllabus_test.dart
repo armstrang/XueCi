@@ -10,6 +10,7 @@ import 'package:xueci/app/syllabus.dart';
 import 'package:xueci/app/syllabus_core.g.dart';
 import 'package:xueci/app/syllabus_core_v1.g.dart';
 import 'package:xueci/app/syllabus_core_v2.g.dart';
+import 'package:xueci/app/syllabus_story.g.dart';
 import 'package:xueci/app/syllabus_talk2.g.dart';
 import 'package:xueci/app/syllabus_i18n.dart';
 import 'package:xueci/app/syllabus_tips.dart';
@@ -210,6 +211,27 @@ void main() {
     expect(list[5].talksDone, 1);
     expect(list[11].ch.id, 'h3-12');
     expect(list[11].talksDone, 0);
+  });
+
+  test('an HSK 4–6 chapter knows its graded reading\'s words, and the word pillar does not ask for them', () async {
+    final a = await bootFresh();
+    final said = {for (final ws in syllabusDialogCore.values) ...ws};
+    for (var lv = 1; lv <= 6; lv++) {
+      for (final ch in SyllabusEngine.chaptersFor(a, lv)) {
+        final listed = syllabusStoryWords[ch.dailyId] ?? const <String>[];
+        expect(ch.storyWords.map((w) => w.h), listed, reason: '${ch.id}: story words as make_story.py wrote them');
+        if (lv <= 3) {
+          expect(ch.storyWords, isEmpty, reason: '${ch.id}: graded readings start at HSK 4');
+          continue;
+        }
+        final pillar = ch.pillarWords.map((w) => w.h).toSet();
+        for (final w in ch.storyWords) {
+          expect(w.l, lv, reason: '${ch.id}: ${w.h} is not a word of its level');
+          expect(pillar.contains(w.h), isFalse, reason: '${ch.id}: the word pillar asks for the story word ${w.h}');
+          expect(said.contains(w.h), isFalse, reason: '${ch.id}: ${w.h} is already said by a chapter dialogue');
+        }
+      }
+    }
   });
 
   test('a chapter sealed before the second dialogues stays sealed, and a first dialogue played counts for both', () async {

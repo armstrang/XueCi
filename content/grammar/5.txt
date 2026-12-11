@@ -251,7 +251,7 @@ i: 5-047
 n: yàoshi……jiù……fǒuzé | "Kalau …, maka …, kalau tidak …" | "If …, then …, otherwise …" | "ถ้า … ก็ … ไม่งั้น …" | "Nếu … thì …, nếu không …"
 fs: 要是 + A ， 就 + B ， 否则 + C
 k: 否则|要是
-m: 要是.{1,10}否则
+m: 要是.{1,20}否则
 id: Kalau A maka B, kalau tidak C.
 en: If A then B, otherwise C.
 th: ถ้าA ก็B มิฉะนั้นC
@@ -1035,7 +1035,7 @@ i: 5-034
 n: qūxiàng bǔyǔ 4 | Mulai, terus, menjadi tenang: 起来, 下去, 下来 | Start, keep on, settle: 起来, 下去, 下来 | เริ่ม ต่อไป ลง: 起来 下去 下来 | Bắt đầu, tiếp tục, lắng xuống: 起来, 下去, 下来
 fs: 动词 + 起来/下去/下来{mulai / terus / menjadi|start / keep on / settle|เริ่ม / ต่อไป / ลง|lên / tiếp / xuống}
 k: 起来|下去|下来|上
-m: (说|做|坚持|活|停|安静|冷静|好|热|学|想|唱|笑|哭)(起来|下去|下来)
+m: (说|做|坚持|活|停|安静|冷静|好|热|学|想|唱|笑|哭|结合|联系|留|看|听|记|写|传)(起来|下去|下来)
 id: Kiasan: 起来 mulai, 下去 terus, 下来 berhenti/tenang: 笑起来, 坚持下去, 安静下来.
 en: Figurative: 起来 start, 下去 go on, 下来 settle: 笑起来, 坚持下去, 安静下来.
 th: เชิงเปรียบ 起来 เริ่ม 下去 ต่อไป 下来 ลงตัว สงบ 笑起来 坚持下去 安静下来
