@@ -40,7 +40,10 @@ spot: 床 | 0.40 0.70
 spot: 箱子 | 0.18 0.72
 spot: 灯 | 0.30 0.20
 spot: 钥匙 | 0.55 0.60
-pat: 5-070
+pat: 5-050
+make: Bilang ke resepsionis AC di kamarmu sangat berisik, karena itu kamu tidak bisa tidur. | Tell the front desk the air conditioner in your room is very loud, and so you can't sleep. | บอกพนักงานต้อนรับว่าแอร์ในห้องเสียงดังมาก จึงนอนไม่หลับ | Nói với lễ tân điều hòa trong phòng rất ồn, vì thế bạn không ngủ được. | 房间的空调声音很大，因而我睡不着 ; 空调太吵了，因而我没法休息
+make: Bilang ke 苏海蜜 lantai lima belas lebih tenang, karena itu kamu setuju pindah kamar. | Tell 苏海蜜 the fifteenth floor is quieter, and so you agree to change rooms. | บอก 苏海蜜 ว่าชั้นสิบห้าเงียบกว่า จึงตกลงย้ายห้อง | Nói với 苏海蜜 tầng mười lăm yên tĩnh hơn, vì thế bạn đồng ý đổi phòng. | 十五楼比较安静，因而我同意换房间 ; 十五楼安静多了，因而我们换房间吧
+trap: order | 因而房间很吵，我没法休息 | 房间很吵，因而我没法休息 | 因而 membuka bagian akibat, jadi letaknya di bagian kedua, bukan di depan sebab. | 因而 opens the result part, so it goes in the second clause, not before the cause. | 因而 นำส่วนผลลัพธ์ จึงอยู่ในประโยคหลัง ไม่ได้อยู่หน้าสาเหตุ | 因而 mở đầu vế kết quả, nên nằm ở vế sau, không đặt trước nguyên nhân.
 msg: suhaimi | 经理说可以换到十五楼，今晚的房费只收一半。你觉得怎么样？ | Jīnglǐ shuō kěyǐ huàn dào shíwǔ lóu, jīnwǎn de fángfèi zhǐ shōu yíbàn. Nǐ juéde zěnmeyàng? | Kata manajernya bisa pindah ke lantai lima belas, dan malam ini cuma bayar setengah. Gimana menurutmu? | The manager says we can move to the 15th floor and pay only half for tonight. What do you think? | ผู้จัดการบอกว่าย้ายไปชั้นสิบห้าได้ และคืนนี้เก็บค่าห้องแค่ครึ่งเดียว นายว่ายังไงครับ | Quản lý nói có thể đổi lên tầng mười lăm, tiền phòng tối nay chỉ tính một nửa. Cậu thấy sao?
 reply: 可以接受。不过我们的行李比较多，请他们派人帮忙搬一下。 | Kěyǐ jiēshòu. Búguò wǒmen de xíngli bǐjiào duō, qǐng tāmen pài rén bāngmáng bān yíxià. | Bisa diterima. Tapi barang bawaan kita cukup banyak, minta mereka kirim orang untuk bantu angkat. | That's acceptable. But we have quite a lot of luggage, so ask them to send someone to help carry it. | รับได้ครับ แต่กระเป๋าเราค่อนข้างเยอะ ขอให้เขาส่งคนมาช่วยยกหน่อยครับ | Chấp nhận được. Nhưng hành lý của chúng ta khá nhiều, nhờ họ cử người giúp chuyển.
 rkw: 接受 行李 派
@@ -63,7 +66,10 @@ spot: 酒 | 0.35 0.56
 spot: 桌子 | 0.50 0.75
 spot: 门 | 0.88 0.40
 spot: 盘子 | 0.55 0.68
-pat: 5-037
+pat: 5-051
+make: Bilang ke 王丹: walaupun semua orang bersulang, kamu tetap ingin minum teh. | Tell 王丹 that even if everyone makes a toast, you still want to drink tea. | บอก 王丹 ว่าถึงทุกคนจะชนแก้ว คุณก็อยากดื่มชาแทน | Nói với 王丹: dù mọi người cạn ly, bạn vẫn muốn uống trà thay. | 即使大家干杯，我也想用茶代替 ; 即使大家都喝酒，我也喝茶
+make: Bilang ke klien: walaupun kamu tidak minum alkohol, kamu tetap ingin bersulang untuknya. | Tell the client that even though you don't drink, you still want to toast them. | บอกลูกค้าว่าถึงคุณไม่ดื่มเหล้า ก็ยังอยากชนแก้วให้เขา | Nói với khách hàng: dù bạn không uống rượu, bạn vẫn muốn nâng ly mời họ. | 即使我不喝酒，也想跟您干一杯 ; 即使不喝酒，我也要用茶跟您干杯
+trap: omit | 即使大家干杯，我想用茶代替 | 即使大家干杯，我也想用茶代替 | 即使 di bagian pertama perlu 也 di bagian kedua. | 即使 in the first part needs 也 in the second. | 即使 ในส่วนแรกต้องมี 也 ในส่วนหลัง | 即使 ở vế trước cần 也 ở vế sau.
 msg: wangdan | 明天你坐在我旁边就可以。聊天的时候，有什么话题你想先了解一下吗？ | Míngtiān nǐ zuò zài wǒ pángbiān jiù kěyǐ. Liáotiān de shíhou, yǒu shénme huàtí nǐ xiǎng xiān liǎojiě yíxià ma? | Besok kamu duduk di sebelah saya saja. Waktu mengobrol, ada topik yang ingin kamu ketahui dulu? | Tomorrow just sit next to me. Is there any topic you'd like to know about before the chat? | พรุ่งนี้นั่งข้าง ๆ ผมก็ได้ครับ ตอนคุยกัน มีหัวข้ออะไรที่อยากรู้ไว้ก่อนไหมครับ | Mai cậu ngồi cạnh tôi là được. Lúc nói chuyện, có chủ đề nào cậu muốn tìm hiểu trước không?
 reply: 我想知道哪些问题最好不要问，比如收入和年龄，可以问吗？ | Wǒ xiǎng zhīdào nǎxiē wèntí zuìhǎo búyào wèn, bǐrú shōurù hé niánlíng, kěyǐ wèn ma? | Saya ingin tahu pertanyaan apa yang sebaiknya tidak ditanyakan. Misalnya penghasilan dan umur, boleh ditanya? | I'd like to know which questions are better not asked. For example, can I ask about income and age? | ฉันอยากรู้ว่าคำถามไหนไม่ควรถาม เช่นเรื่องรายได้กับอายุ ถามได้ไหมคะ | Tôi muốn biết những câu nào tốt nhất không nên hỏi, ví dụ thu nhập và tuổi tác, có hỏi được không?
 rkw: 收入 年龄
@@ -87,6 +93,9 @@ spot: 杯子 | 0.70 0.62
 spot: 桌子 | 0.50 0.78
 spot: 窗户 | 0.88 0.25
 pat: 5-035
+make: Bilang ke 刘晓露: kalau masalah suaranya tidak bisa diatasi, kamu rapat pakai ponsel. | Tell 刘晓露: if the sound problem can't be fixed, you'll join from your phone. | บอก 刘晓露 ว่าถ้าแก้ปัญหาเสียงไม่ได้ จะเข้าประชุมด้วยมือถือ | Nói với 刘晓露: nếu không giải quyết được vấn đề âm thanh, bạn sẽ họp bằng điện thoại. | 要是解决不了，我就用手机开会 ; 声音的问题要是解决不了，我就用手机参加
+make: Bilang ke klien hari ini videomu tidak bisa dinyalakan, jadi kamu hanya pakai suara. | Tell the client your video won't turn on today, so you'll use sound only. | บอกลูกค้าว่าวันนี้เปิดวิดีโอไม่ได้ จึงใช้แค่เสียง | Nói với khách hàng hôm nay video không mở được, nên bạn chỉ dùng âm thanh. | 我的视频今天开不了，只能用声音 ; 视频打开不了，我先只用声音
+trap: choice | 这个问题我不能解决了 | 这个问题我解决不了 | "Tidak bisa (karena keadaan)" memakai kata kerja + 不了, bukan 不能 … 了. | "Can't manage it" is verb + 不了, not 不能 … 了. | "ทำไม่ได้ (เพราะสถานการณ์)" ใช้ กริยา + 不了 ไม่ใช่ 不能 … 了 | "Không làm được (do hoàn cảnh)" dùng động từ + 不了, không phải 不能 … 了.
 msg: liuxiaolu | 客户已经在会议里等了，你那边怎么样了？ | Kèhù yǐjīng zài huìyì lǐ děng le, nǐ nàbian zěnmeyàng le? | Klien sudah menunggu di rapat, gimana di tempatmu? | The client is already waiting in the meeting. How's it going on your end? | ลูกค้ารออยู่ในห้องประชุมแล้ว ทางนายเป็นยังไงบ้างคะ | Khách hàng đang đợi trong cuộc họp rồi, bên cậu sao rồi?
 reply: 马上好！设置已经改过来了。网络不太稳定，我先关闭视频，只用声音。 | Mǎshàng hǎo! Shèzhì yǐjīng gǎi guòlai le. Wǎngluò bú tài wěndìng, wǒ xiān guānbì shìpín, zhǐyòng shēngyīn. | Sebentar lagi! Pengaturannya sudah saya betulkan. Jaringannya kurang stabil, saya matikan video dulu, pakai suara saja. | Almost there! I've fixed the settings. The network's a bit unstable, so I'll turn off video and use audio only. | ใกล้แล้วครับ แก้การตั้งค่าแล้ว เน็ตไม่ค่อยเสถียร ผมจะปิดวิดีโอก่อน ใช้แค่เสียงครับ | Xong ngay đây! Cài đặt tôi đã sửa lại rồi. Mạng không ổn định lắm, tôi tắt video trước, chỉ dùng âm thanh.
 rkw: 关闭 网络
@@ -108,7 +117,10 @@ spot: 文件 | 0.58 0.62
 spot: 表格 | 0.30 0.60
 spot: 打印机 | 0.85 0.45
 spot: 咖啡 | 0.66 0.58
-pat: 5-039
+pat: 5-072
+make: Bilang ke 郑西莫: sendirian, laporannya sulit selesai malam ini. | Tell 郑西莫 that alone, the report will be hard to finish tonight. | บอก 郑西莫 ว่าทำคนเดียว รายงานคืนนี้คงทำให้เสร็จได้ยาก | Nói với 郑西莫: một mình thì tối nay khó hoàn thành báo cáo. | 一个人今晚难以完成报告 ; 我一个人今晚恐怕难以完成
+make: Bilang tanpa data dari bagian penjualan, pasar sulit dianalisis. | Say that without data from sales, the market is hard to analyse. | บอกว่าถ้าไม่มีข้อมูลจากฝ่ายขาย ก็วิเคราะห์ตลาดได้ยาก | Nói nếu không có số liệu của phòng kinh doanh thì khó phân tích thị trường. | 没有销售部的数据，难以分析市场 ; 没有销售的数据，市场难以分析
+trap: order | 报告难以今晚完成 | 报告今晚难以完成 | Keterangan waktu berdiri di depan 难以; 难以 langsung menempel pada kata kerjanya. | The time word goes before 难以; 难以 sits right against its verb. | คำบอกเวลาอยู่หน้า 难以 และ 难以 ติดกับกริยาเลย | Từ chỉ thời gian đứng trước 难以; 难以 đi liền với động từ.
 msg: zhengximo | 总结推迟一天没关系，我去跟客户说明。数据方面，你需要谁配合？ | Zǒngjié tuīchí yì tiān méiguānxi, wǒ qù gēn kèhù shuōmíng. Shùjù fāngmiàn, nǐ xūyào shuí pèihé? | Ringkasan mundur satu hari tidak masalah, saya yang jelaskan ke klien. Soal data, Anda perlu bantuan siapa? | A one-day delay on the summary is fine; I'll explain to the client. For the data, who do you need to help you? | สรุปเลื่อนไปหนึ่งวันไม่เป็นไรครับ ผมจะอธิบายกับลูกค้าเอง เรื่องข้อมูล คุณต้องการให้ใครช่วยครับ | Tổng kết lùi một ngày không sao, tôi sẽ giải thích với khách hàng. Về số liệu, cậu cần ai phối hợp?
 reply: 销售数据在李经理那儿。如果刘晓露今晚能帮我做表格，大部分今晚就能完成。 | Xiāoshòu shùjù zài Lǐ jīnglǐ nàr. Rúguǒ Liú Xiǎolù jīnwǎn néng bāng wǒ zuò biǎogé, dà bùfen jīnwǎn jiù néng wánchéng. | Data penjualannya ada di Pak 李. Kalau 刘晓露 bisa bantu buat tabel malam ini, sebagian besar bisa selesai malam ini juga. | The sales data is with Mr 李. If 刘晓露 can help me with the tables tonight, most of it can be done tonight. | ข้อมูลยอดขายอยู่ที่คุณ李ครับ ถ้าคืนนี้ 刘晓露 ช่วยทำตารางได้ ส่วนใหญ่ก็จะเสร็จคืนนี้เลยครับ | Số liệu bán hàng ở chỗ anh 李. Nếu tối nay 刘晓露 giúp tôi làm bảng, phần lớn tối nay sẽ xong.
 rkw: 数据 完成
@@ -183,6 +195,9 @@ spot: 二维码 | 0.80 0.40
 spot: 门 | 0.20 0.35
 spot: 笔 | 0.45 0.66
 pat: 5-055
+make: Bilang ke para tamu: sebanyak apa pun orangnya, semua harus mendaftar dulu. | Tell the guests: however many people there are, everyone must register first. | บอกแขกว่าไม่ว่าคนจะเยอะแค่ไหน ทุกคนต้องลงทะเบียนก่อน | Nói với khách: dù đông đến đâu, mọi người cũng phải đăng ký trước. | 人再多，也要先登记 ; 人再多，大家也要先登记名字
+make: Bilang ke 艾娜: secapek apa pun, kamu tetap berjaga di pintu sampai selesai. | Tell 艾娜: however tired you get, you'll stay at the entrance until the end. | บอก 艾娜 ว่าไม่ว่าจะเหนื่อยแค่ไหน ก็จะอยู่ที่ทางเข้าจนเลิก | Nói với 艾娜: mệt đến đâu bạn cũng đứng ở cửa đến cuối. | 再累，我也会在入口站到最后 ; 我再累也要在门口帮忙到结束
+trap: omit | 人再多，要对客人有礼貌 | 人再多，也要对客人有礼貌 | 再 … di bagian pertama perlu 也 di bagian kedua. | 再 … in the first part needs 也 in the second. | 再 … ในส่วนแรกต้องมี 也 ในส่วนหลัง | 再 … ở vế trước cần 也 ở vế sau.
 msg: aina | 好多人没提前报名，门口已经排了很长的队，可以现场登记吗？ | Hǎoduō rén méi tíqián bàomíng, ménkǒu yǐjīng pái le hěn cháng de duì, kěyǐ xiànchǎng dēngjì ma? | Banyak orang belum daftar sebelumnya, antrean di pintu sudah panjang. Boleh daftar di tempat? | Lots of people didn't sign up in advance and there's a long queue at the door. Can they register on the spot? | หลายคนไม่ได้ลงทะเบียนล่วงหน้า หน้าประตูต่อแถวยาวแล้ว ลงทะเบียนหน้างานได้ไหมคะ | Nhiều người không đăng ký trước, trước cửa đã xếp hàng dài rồi, đăng ký tại chỗ được không?
 reply: 可以现场登记。不过人满了，就请他们在外面等一等。 | Kěyǐ xiànchǎng dēngjì. Búguò rén mǎn le, jiù qǐng tāmen zài wàimian děng yì děng. | Bisa daftar di tempat. Tapi kalau sudah penuh, minta mereka menunggu sebentar di luar. | They can register on the spot. But once it's full, ask them to wait outside for a bit. | ลงทะเบียนหน้างานได้ครับ แต่ถ้าคนเต็มแล้ว ก็ขอให้เขารอข้างนอกสักพักครับ | Đăng ký tại chỗ được. Nhưng nếu đầy người rồi thì mời họ đợi bên ngoài một lát.
 rkw: 现场 登记
@@ -205,6 +220,9 @@ spot: 牙刷 | 0.62 0.58
 spot: 盒子 | 0.25 0.66
 spot: 电视 | 0.78 0.30
 pat: 5-045
+make: Bilang ke teman serumah: meski pembawa acara bilang tinggal lima puluh, menurutmu tidak perlu buru-buru. | Tell your flatmate: although the host says only fifty are left, you don't think there's any rush. | บอกเพื่อนร่วมห้องว่าแม้พิธีกรบอกว่าเหลือห้าสิบชิ้น แต่คุณคิดว่าไม่ต้องรีบ | Nói với bạn cùng phòng: dù người dẫn nói chỉ còn năm mươi cái, bạn thấy không cần vội. | 尽管主持人说只剩五十件，可是我觉得不用着急 ; 尽管只剩五十件了，但是我们不用着急
+make: Bilang ke teman serumah: meski harganya murah, kualitasnya belum tentu bagus. | Tell your flatmate: although it's cheap, the quality isn't necessarily good. | บอกเพื่อนร่วมห้องว่าแม้ราคาจะถูก แต่คุณภาพก็ไม่แน่ว่าจะดี | Nói với bạn cùng phòng: dù giá rẻ nhưng chất lượng chưa chắc đã tốt. | 尽管价格很便宜，但是质量不一定好 ; 尽管很便宜，可是质量不一定好
+trap: choice | 尽管很便宜，所以质量不一定好 | 尽管很便宜，但是质量不一定好 | 尽管 berpasangan dengan 但是 atau 可是 (pertentangan), bukan 所以. | 尽管 pairs with 但是 or 可是 (contrast), not 所以. | 尽管 คู่กับ 但是 หรือ 可是 (ขัดแย้ง) ไม่ใช่ 所以 | 尽管 đi với 但是 hoặc 可是 (tương phản), không đi với 所以.
 msg: shiyou | 可是主持人说只剩最后五十件了，五分钟以后就恢复原价！ | Kěshì zhǔchí rén shuō zhǐ shèng zuìhòu wǔshí jiàn le, wǔ fēnzhōng yǐhòu jiù huīfù yuánjià! | Tapi kata pembawa acaranya tinggal lima puluh buah lagi, lima menit lagi harganya kembali normal! | But the host says there are only 50 left, and in five minutes it goes back to the original price! | แต่พิธีกรบอกว่าเหลือแค่ห้าสิบชิ้นสุดท้าย อีกห้านาทีก็กลับเป็นราคาเดิมแล้วนะครับ | Nhưng người dẫn nói chỉ còn năm mươi chiếc cuối cùng, năm phút nữa là về giá cũ!
 reply: 这种说法很常见，目的就是让大家马上买。过两天再说吧，真的需要再买。 | Zhè zhǒng shuōfa hěn chángjiàn, mùdì jiùshì ràng dàjiā mǎshàng mǎi. Guò liǎng tiān zàishuō ba, zhēn de xūyào zài mǎi. | Cara ngomong begitu sudah biasa, tujuannya supaya orang langsung beli. Tunggu dua hari lagi saja, kalau benar-benar perlu baru pesan. | That line is really common; the point is to make everyone buy right away. Let's wait a couple of days and order only if you really need it. | คำพูดแบบนี้เจอบ่อยครับ จุดประสงค์ก็คือให้ทุกคนรีบซื้อ รออีกสองวันดีกว่า ถ้าจำเป็นจริงค่อยสั่งครับ | Kiểu nói này rất thường gặp, mục đích chính là để mọi người mua ngay. Đợi hai hôm nữa hẵng tính, thật sự cần thì đặt.
 rkw: 常见 目的
@@ -252,7 +270,10 @@ spot: 电脑 | 0.30 0.62
 spot: 椅子 | 0.60 0.78
 spot: 文件 | 0.70 0.66
 spot: 桌子 | 0.50 0.72
-pat: 5-021
+pat: 5-037
+make: 刘晓露 menjawab dengan sangat tenang. | 刘晓露 answered very calmly. | 刘晓露 ตอบอย่างใจเย็นมาก | 刘晓露 trả lời rất bình tĩnh. | 刘晓露回答得很冷静 ; 她回答得非常冷静
+make: Semua orang mendengarkan dengan serius. | Everyone listened very carefully. | ทุกคนฟังอย่างตั้งใจมาก | Mọi người nghe rất chăm chú. | 大家听得很认真 ; 大家都听得非常认真
+trap: omit | 他回答很冷静 | 他回答得很冷静 | Untuk menilai cara melakukan sesuatu, pakai kata kerja + 得 + keterangan; 得 tidak boleh hilang. | To describe how an action was done, use verb + 得 + description; 得 can't be dropped. | ถ้าบอกว่าทำอะไรได้อย่างไร ใช้ กริยา + 得 + คำบรรยาย ตัด 得 ไม่ได้ | Muốn nói hành động làm thế nào, dùng động từ + 得 + bổ ngữ; không được bỏ 得.
 msg: zhengximo | 年底总结快到了。你觉得今年最有成就感的是哪个项目？ | Niándǐ zǒngjié kuài dào le. Nǐ juéde jīnnián zuì yǒu chéngjiù gǎn de shì nǎge xiàngmù? | Evaluasi tahunan sudah dekat. Menurut Anda, proyek mana yang paling membanggakan tahun ini? | The annual review is coming up. Which project gave you the greatest sense of achievement this year? | ใกล้ถึงการสรุปประจำปีแล้ว คุณคิดว่าโปรเจกต์ไหนปีนี้ที่ภูมิใจที่สุดครับ | Sắp đến tổng kết năm rồi. Cậu thấy năm nay dự án nào làm cậu thấy thành tựu nhất?
 reply: 是上半年的那个项目，我们把工作效率提升了将近百分之三十。 | Shì shàng bàn nián de nàge xiàngmù, wǒmen bǎ gōngzuò xiàolǜ tíshēng le jiāngjìn bǎi fēn zhī sānshí. | Proyek semester pertama itu, Pak; kami meningkatkan efisiensi kerja hampir tiga puluh persen. | The project in the first half of the year; we raised work efficiency by nearly 30 percent. | โปรเจกต์ช่วงครึ่งปีแรกครับ เราเพิ่มประสิทธิภาพการทำงานได้เกือบสามสิบเปอร์เซ็นต์ครับ | Là dự án nửa đầu năm, chúng tôi đã nâng hiệu suất làm việc lên gần ba mươi phần trăm.
 rkw: 效率 提升 将近
@@ -300,6 +321,9 @@ spot: 日历 | 0.80 0.30
 spot: 文件 | 0.62 0.66
 spot: 椅子 | 0.40 0.80
 pat: 5-025
+make: Bilang ke 刘晓露 tanggal iklan tidak perlu diubah. | Tell 刘晓露 there's no need to change the advert's date. | บอก 刘晓露 ว่าไม่ต้องเปลี่ยนวันของโฆษณา | Nói với 刘晓露 không cần đổi ngày quảng cáo. | 广告的日期用不着改 ; 我们用不着改广告的日期
+make: Bilang ke tim teknik pengujian tahap pertama tidak butuh waktu lama. | Tell the tech team the first-stage testing won't need long. | บอกทีมเทคนิคว่าการทดสอบช่วงแรกไม่ต้องใช้เวลานาน | Nói với nhóm kỹ thuật việc kiểm tra giai đoạn một không cần nhiều thời gian. | 第一期的测试用不着很长时间 ; 第一期用不着测试很久
+trap: choice | 广告的日期不用着改 | 广告的日期用不着改 | Bentuknya 用不着 ("tidak perlu"), bukan 不用着. | The form is 用不着 ("no need"), not 不用着. | รูปที่ถูกคือ 用不着 ("ไม่จำเป็น") ไม่ใช่ 不用着 | Dạng đúng là 用不着 ("không cần"), không phải 不用着.
 msg: liuxiaolu | 研发部同意分两期推出了吗？广告的日期可不能改了。 | Yánfā bù tóngyì fēn liǎng qī tuīchū le ma? Guǎnggào de rìqī kě bù néng gǎi le. | Tim teknik setuju peluncuran dua tahap? Tanggal iklannya tidak bisa diubah lagi lho. | Has the tech team agreed to launch in two stages? We really can't change the ad date. | ทีมพัฒนาตกลงเปิดตัวสองระยะไหมคะ วันที่ของโฆษณาเปลี่ยนไม่ได้แล้วนะคะ | Phòng nghiên cứu phát triển đồng ý ra mắt hai đợt chưa? Ngày quảng cáo không đổi được nữa đâu.
 reply: 同意了。他们要我们今天下班前把活动规则确定下来，以后不再临时加要求。 | Tóngyì le. Tāmen yào wǒmen jīntiān xiàbān qián bǎ huódòng guīzé quèdìng xiàlai, yǐhòu bú zài línshí jiā yāoqiú. | Setuju. Mereka minta aturan acara ditetapkan sebelum pulang kerja hari ini, dan sesudahnya tidak ada permintaan tambahan mendadak. | Yes. They want us to fix the event rules before the end of today, with no more last-minute requests after that. | ตกลงแล้วครับ เขาให้เรากำหนดกติกาของกิจกรรมให้เสร็จก่อนเลิกงานวันนี้ และหลังจากนั้นห้ามเพิ่มความต้องการกะทันหันอีกครับ | Đồng ý rồi. Họ yêu cầu chúng ta chốt quy tắc của hoạt động trước khi tan làm hôm nay, sau đó không thêm yêu cầu đột xuất nữa.
 rkw: 规则 临时
@@ -321,7 +345,10 @@ spot: 电脑 | 0.62 0.48
 spot: 文件 | 0.35 0.66
 spot: 笔 | 0.52 0.70
 spot: 椅子 | 0.25 0.80
-pat: 5-040
+pat: 5-039
+make: Kamu mengirim rencana ini ke 苏海蜜 untuk dilihat. | You send this plan to 苏海蜜 to look at. | คุณส่งแผนนี้ให้ 苏海蜜 ดู | Bạn gửi kế hoạch này cho 苏海蜜 xem. | 我把这个计划发给苏海蜜看看 ; 我把计划发给了苏海蜜
+make: Kamu menyerahkan kontrak yang sudah ditandatangani ke petugas bank. | You hand the signed contract to the bank clerk. | คุณยื่นสัญญาที่เซ็นแล้วให้พนักงานธนาคาร | Bạn đưa bản hợp đồng đã ký cho nhân viên ngân hàng. | 我把签好的合同交给银行的工作人员 ; 我把合同交给了他
+trap: omit | 我把存款计划发苏海蜜了 | 我把存款计划发给苏海蜜了 | Dalam kalimat 把, penerima didahului 给: 把 + benda + 发给 + orang. | In a 把 sentence the receiver needs 给: 把 + thing + 发给 + person. | ในประโยค 把 ผู้รับต้องมี 给 นำหน้า: 把 + สิ่งของ + 发给 + คน | Trong câu 把, người nhận cần có 给: 把 + vật + 发给 + người.
 msg: suhaimi | 我想买车，银行说可以分三年还。你觉得借钱买车好吗？ | Wǒ xiǎng mǎi chē, yínháng shuō kěyǐ fēn sān nián hái. Nǐ juéde jièqián mǎi chē hǎo ma? | Aku mau beli mobil, kata bank bisa dicicil tiga tahun. Menurutmu pinjam uang buat beli mobil itu bagus? | I want to buy a car, and the bank says I can pay it back over three years. Do you think borrowing to buy a car is a good idea? | ผมอยากซื้อรถ ธนาคารบอกว่าผ่อนได้สามปี นายว่ากู้เงินซื้อรถดีไหมครับ | Mình muốn mua xe, ngân hàng nói có thể trả góp ba năm. Cậu thấy vay tiền mua xe có ổn không?
 reply: 要看你每个月的收入稳定不稳定。另外别忘了，保险、停车和加油的费用也不少。 | Yào kàn nǐ měi gè yuè de shōurù wěndìng bù wěndìng. Lìngwài bié wàng le, bǎoxiǎn, tíngchē hé jiāyóu de fèiyòng yě bù shǎo. | Tergantung penghasilanmu tiap bulan stabil atau tidak. Selain itu jangan lupa, biaya asuransi, parkir, dan bensin juga tidak sedikit. | It depends on whether your monthly income is stable. And don't forget insurance, parking and fuel cost quite a bit too. | ต้องดูว่ารายได้แต่ละเดือนของนายมั่นคงไหมครับ อีกอย่างอย่าลืมว่าค่าประกัน ค่าที่จอดรถ และค่าน้ำมันก็ไม่น้อยครับ | Còn phải xem thu nhập hằng tháng của cậu có ổn định không. Ngoài ra đừng quên, tiền bảo hiểm, đỗ xe và đổ xăng cũng không ít.
 rkw: 稳定 保险
@@ -343,7 +370,10 @@ spot: 袋子 | 0.45 0.66
 spot: 电池 | 0.62 0.70
 spot: 树 | 0.85 0.30
 spot: 图片 | 0.50 0.45
-pat: 5-003
+pat: 5-009
+make: Bilang ke seorang lansia: seiring orang-orang terbiasa, memilah sampah akan makin mudah. | Tell an elderly resident: as people get used to it, sorting will get easier and easier. | บอกผู้สูงอายุว่าเมื่อทุกคนชินขึ้น การแยกขยะจะง่ายขึ้นเรื่อย ๆ | Nói với một cụ già: cùng với việc mọi người quen dần, phân loại rác sẽ ngày càng dễ. | 随着大家慢慢习惯，分类会越来越容易 ; 随着大家习惯了，垃圾分类就不难了
+make: Bilang ke 艾娜: seiring makin banyak warga ikut, sekitar tempat sampah jadi jauh lebih bersih. | Tell 艾娜: as more residents join in, the area around the bins has got much cleaner. | บอก 艾娜 ว่าเมื่อผู้อยู่อาศัยร่วมมือมากขึ้น รอบถังขยะก็สะอาดขึ้นมาก | Nói với 艾娜: cùng với việc nhiều cư dân tham gia hơn, quanh thùng rác sạch hơn nhiều. | 随着参加的人越来越多，垃圾桶周围干净多了 ; 随着大家都参加，垃圾桶旁边干净多了
+trap: order | 大家随着慢慢习惯，就不难了 | 随着大家慢慢习惯，就不难了 | 随着 membuka kalimat dan berdiri di depan subjeknya: 随着 + 大家…. | 随着 opens the sentence, before its subject: 随着 + 大家…. | 随着 ขึ้นต้นประโยค อยู่หน้าประธาน: 随着 + 大家… | 随着 mở đầu câu, đứng trước chủ ngữ: 随着 + 大家….
 msg: aina | 有位老人问：剩饭剩菜和装它的塑料袋能一起扔吗？我该怎么回答？ | Yǒu wèi lǎorén wèn: shèng fàn shèng cài hé zhuāng tā de sùliào dài néng yìqǐ rēng ma? Wǒ gāi zěnme huídá? | Ada seorang lansia bertanya: sisa makanan dan kantong plastiknya boleh dibuang bersama? Aku harus jawab apa? | An elderly man asks whether leftover food can go in together with the plastic bag it's in. What should I say? | มีผู้สูงอายุคนหนึ่งถามว่า เศษอาหารกับถุงพลาสติกที่ใส่ ทิ้งรวมกันได้ไหม ฉันควรตอบว่ายังไงคะ | Có một cụ hỏi: thức ăn thừa và túi ni lông đựng nó có vứt chung được không? Mình nên trả lời thế nào?
 reply: 不能一起扔。剩饭剩菜扔进绿色的桶，塑料袋要另外扔。 | Bù néng yìqǐ rēng. Shèng fàn shèng cài rēng jìn lǜsè de tǒng, sùliào dài yào lìngwài rēng. | Tidak boleh dibuang bersama. Sisa makanan masuk ke tong hijau, kantong plastiknya dibuang terpisah. | They can't go together. Leftovers go in the green bin; the plastic bag goes in separately. | ทิ้งรวมกันไม่ได้ครับ เศษอาหารทิ้งลงถังสีเขียว ส่วนถุงพลาสติกต้องทิ้งแยกครับ | Không vứt chung được. Thức ăn thừa bỏ vào thùng màu xanh lá, túi ni lông phải vứt riêng.
 rkw: 另外 塑料袋
@@ -440,10 +470,10 @@ spot: 电梯 | 0.85 0.45
 spot: 空调 | 0.50 0.15
 spot: 灯 | 0.30 0.12
 spot: 袋子 | 0.62 0.66
-pat: 5-034
 make: Meski capek, kamu bertekad terus belajar. | Even though you're tired, you're determined to keep on studying. | ถึงจะเหนื่อย คุณก็ตั้งใจจะเรียนต่อไป | Dù mệt, bạn vẫn quyết tâm tiếp tục học. | 虽然很累，我也要学下去 ; 再累我也要坚持学下去
 make: Ruangan rapat akhirnya jadi tenang. | The meeting room finally went quiet. | ห้องประชุมเงียบลงในที่สุด | Phòng họp cuối cùng cũng yên tĩnh lại. | 会议室终于安静下来了 ; 大家终于安静下来了
 trap: choice | 这个习惯我们要坚持下来 | 这个习惯我们要坚持下去 | 下去 = terus berlanjut ke depan; 下来 = bertahan dari dulu sampai sekarang. Untuk rencana ke depan pakai 下去. | 下去 means carrying on into the future; 下来 means having kept it up until now. For future plans use 下去. | 下去 = ทำต่อไปในอนาคต 下来 = ทำมาจนถึงตอนนี้ ถ้าพูดถึงแผนข้างหน้าใช้ 下去 | 下去 là tiếp tục về sau; 下来 là đã duy trì đến nay. Nói kế hoạch tương lai dùng 下去.
+pat: 5-034
 msg: zhengximo | 这个月公司的电费比上个月多了三千块。你有什么节约用电的建议？ | Zhège yuè gōngsī de diànfèi bǐ shàng gè yuè duō le sān qiān kuài. Nǐ yǒu shénme jiéyuē yòngdiàn de jiànyì? | Tagihan listrik kantor bulan ini tiga ribu yuan lebih mahal dari bulan lalu. Ada usul untuk menghemat listrik? | This month's electricity bill is 3,000 yuan higher than last month. Any suggestions for saving power? | เดือนนี้ค่าไฟของบริษัทมากกว่าเดือนที่แล้วสามพันหยวน คุณมีข้อเสนอเรื่องประหยัดไฟไหมครับ | Tiền điện tháng này của công ty nhiều hơn tháng trước ba nghìn tệ. Cậu có đề xuất gì để tiết kiệm điện không?
 reply: 我建议把空调统一设置在二十六度，最后离开的人负责检查灯和空调有没有关。 | Wǒ jiànyì bǎ kōngtiáo tǒngyī shèzhì zài èrshí liù dù, zuìhòu líkāi de rén fùzé jiǎnchá dēng hé kōngtiáo yǒu méiyǒu guān. | Saya usul AC diatur seragam di dua puluh enam derajat, dan orang terakhir yang pulang bertugas memeriksa lampu dan AC sudah mati atau belum. | I suggest setting all air conditioners to 26 degrees, and the last person to leave checks that the lights and AC are off. | ผมเสนอให้ตั้งแอร์ที่ยี่สิบหกองศาเหมือนกันหมด และให้คนสุดท้ายที่ออกจากห้องตรวจว่าปิดไฟกับแอร์แล้วหรือยังครับ | Tôi đề xuất thống nhất đặt điều hòa ở hai mươi sáu độ, người về cuối cùng chịu trách nhiệm kiểm tra đèn và điều hòa đã tắt chưa.
 rkw: 统一 设置 负责
@@ -465,7 +495,10 @@ spot: 玩具 | 0.65 0.70
 spot: 黑板 | 0.50 0.25
 spot: 椅子 | 0.30 0.78
 spot: 画 | 0.80 0.35
-pat: 5-066
+pat: 5-008
+make: Bilang ke guru TK: anaknya kadang mencampur bahasa, wajar saja, dia kan belajar dua bahasa sekaligus. | Tell the kindergarten teacher: the boy sometimes mixes languages; after all, he's learning two at once. | บอกครูอนุบาลว่าเด็กผสมภาษาบ้าง ก็เพราะเขากำลังเรียนสองภาษาพร้อมกัน | Nói với cô giáo mẫu giáo: bé đôi khi trộn hai thứ tiếng, dù sao bé cũng đang học hai ngôn ngữ cùng lúc. | 他偶尔会把两种语言放在一起，毕竟他在同时学两种语言 ; 毕竟他同时在学两种语言，偶尔说错很正常
+make: Tenangkan 郑西莫: jangan khawatir, anaknya kan masih kecil. | Reassure 郑西莫: don't worry, after all your son is still little. | ปลอบ 郑西莫 ว่าไม่ต้องห่วง ยังไงลูกก็ยังเล็ก | Trấn an 郑西莫: đừng lo, dù sao con anh vẫn còn nhỏ. | 别担心，孩子毕竟还小 ; 别着急，毕竟孩子还小
+trap: choice | 别担心，孩子居然还小 | 别担心，孩子毕竟还小 | 毕竟 memberi alasan ("bagaimanapun juga"); 居然 menunjukkan rasa heran. | 毕竟 gives a reason ("after all"); 居然 shows surprise. | 毕竟 ให้เหตุผล ("ยังไงก็ตาม") ส่วน 居然 แสดงความประหลาดใจ | 毕竟 nêu lý do ("dù sao"); 居然 thể hiện sự ngạc nhiên.
 msg: zhengximo | {ME}老师，我儿子最近说话总是把两种语言放在一起，这正常吗？ | {ME} lǎoshī, wǒ érzi zuìjìn shuōhuà zǒngshì bǎ liǎng zhǒng yǔyán fàng zài yìqǐ, zhè zhèngcháng ma? | Bu {ME}, belakangan anak saya selalu mencampur dua bahasa. Apakah ini normal? | Ms {ME}, my son keeps mixing up the two languages lately. Is that normal? | คุณครู{ME}ครับ ช่วงนี้ลูกชายผมพูดสองภาษาปนกันตลอด แบบนี้ปกติไหมครับ | Cô {ME}, dạo này con trai tôi cứ lẫn lộn hai ngôn ngữ, như vậy có bình thường không?
 reply: 很正常，这只是一个阶段。慢慢地，他就能根据说话的对象，自然地换语言了。 | Hěn zhèngcháng, zhè zhǐshì yí gè jiēduàn. Mànmàn de, tā jiù néng gēnjù shuōhuà de duìxiàng, zìrán de huàn yǔyán le. | Sangat normal, ini hanya satu tahap. Perlahan-lahan ia akan bisa berganti bahasa secara alami sesuai lawan bicaranya. | Perfectly normal; it's just a phase. Gradually he'll switch languages naturally depending on who he's talking to. | ปกติมากค่ะ นี่เป็นแค่ช่วงหนึ่งเท่านั้น ค่อย ๆ ไปเขาจะเปลี่ยนภาษาได้เองตามคนที่คุยด้วยค่ะ | Rất bình thường, đây chỉ là một giai đoạn. Dần dần cháu sẽ tự nhiên đổi ngôn ngữ tùy theo người nói chuyện.
 rkw: 正常 对象

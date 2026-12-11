@@ -67,6 +67,9 @@ spot: 垃圾 | 0.12 0.82
 spot: 门 | 0.62 0.40
 spot: 家具 | 0.35 0.62
 pat: 4-024
+make: Bilang ke agen kamu mencari flat satu kamar tidur dan satu ruang tamu. | Tell the agent you're looking for a flat with one bedroom and one living room. | บอกนายหน้าว่าคุณกำลังหาห้องแบบหนึ่งห้องนอนหนึ่งห้องนั่งเล่น | Nói với môi giới bạn đang tìm căn hộ một phòng ngủ một phòng khách. | 我想找一室一厅的房子 ; 我想租一室一厅 ; 我要一室一厅
+make: Kamu dan 王丹 mengangkat sofa masuk, satu di depan, satu di belakang. | You and 王丹 carry the sofa in, one in front and one behind. | คุณกับ 王丹 ยกโซฟาเข้ามา คนหนึ่งอยู่หน้า อีกคนอยู่หลัง | Bạn và 王丹 khiêng sofa vào, một người trước một người sau. | 我们一前一后把沙发搬进来了 ; 我和王丹一前一后地搬沙发
+trap: choice | 我想租一个房一个厅 | 我想租一室一厅 | "Satu kamar satu ruang tamu" diringkas jadi 一室一厅, bukan 一个房一个厅. | "One bedroom, one living room" is the set phrase 一室一厅, not 一个房一个厅. | "หนึ่งห้องนอนหนึ่งห้องนั่งเล่น" พูดย่อว่า 一室一厅 ไม่ใช่ 一个房一个厅 | "Một phòng ngủ một phòng khách" nói gọn là 一室一厅, không phải 一个房一个厅.
 msg: liuxiaolu | 新房子怎么样？房东说了什么要注意的事吗？ | Xīn fángzi zěnmeyàng? Fángdōng shuō le shénme yào zhùyì de shì ma? | Gimana rumah barunya? Pemilik rumah bilang ada hal yang perlu diperhatikan? | How's the new place? Did the landlord mention anything to watch out for? | ห้องใหม่เป็นยังไงบ้าง เจ้าของห้องบอกเรื่องที่ต้องระวังอะไรไหมคะ | Nhà mới thế nào? Chủ nhà có dặn gì cần chú ý không?
 reply: 房子很好。房东说垃圾要晚上八点以前扔，房租每个月五号以前交。 | Fángzi hěn hǎo. Fángdōng shuō lājī yào wǎnshang bā diǎn yǐqián rēng, fángzū měi gè yuè wǔ hào yǐqián jiāo. | Rumahnya bagus. Kata pemiliknya, sampah dibuang sebelum jam delapan malam, sewa dibayar sebelum tanggal lima tiap bulan. | The place is nice. The landlord said rubbish goes out before 8 p.m. and rent is due before the fifth of each month. | ห้องดีครับ เจ้าของห้องบอกว่าต้องทิ้งขยะก่อนสองทุ่ม ค่าเช่าจ่ายก่อนวันที่ห้าของทุกเดือนครับ | Nhà tốt lắm. Chủ nhà nói phải đổ rác trước tám giờ tối, tiền nhà nộp trước ngày năm hằng tháng.
 rkw: 垃圾 房租
@@ -88,7 +91,10 @@ spot: 护照 | 0.38 0.65
 spot: 手机 | 0.66 0.60
 spot: 现金 | 0.22 0.55
 spot: 桌子 | 0.50 0.78
-pat: 4-026
+pat: 4-038
+make: Kamu minta 刘晓露 mengirim berkas ini ke Pak 郑. | Ask 刘晓露 to send this file to Mr 郑. | ขอให้ 刘晓露 ส่งไฟล์นี้ให้คุณ郑 | Nhờ 刘晓露 gửi tập tài liệu này cho anh 郑. | 请把这个文件发给郑经理 ; 你把文件发给郑经理吧 ; 麻烦你把这个文件发给郑经理
+make: Kunci sudah kamu taruh di dalam kotak. | You've put the key in the box. | คุณเอากุญแจใส่ไว้ในกล่องแล้ว | Bạn đã để chìa khóa vào trong hộp. | 我把钥匙放在盒子里了 ; 我已经把钥匙放进盒子里了
+trap: omit | 请把银行卡放 | 请把银行卡放好 | Kalimat 把 butuh sesuatu setelah kata kerja (好, 在…, 给…); kata kerja saja tidak cukup. | A 把 sentence needs something after the verb (好, 在…, 给…); the bare verb is not enough. | ประโยค 把 ต้องมีส่วนเติมหลังกริยา (好, 在…, 给…) กริยาเดี่ยว ๆ ไม่พอ | Câu 把 cần thêm thành phần sau động từ (好, 在…, 给…); chỉ có động từ là chưa đủ.
 msg: liuxiaolu | 银行卡办好了吗？公司下周发工资，要用这里的银行卡。 | Yínhángkǎ bànhǎo le ma? Gōngsī xià zhōu fā gōngzī, yào yòng zhèlǐ de yínhángkǎ. | Kartu banknya sudah jadi? Kantor bayar gaji minggu depan, harus pakai kartu bank lokal. | Is your bank card done? The office pays salaries next week, and it has to be a local card. | ทำบัตรธนาคารเสร็จหรือยังคะ บริษัทจะจ่ายเงินเดือนสัปดาห์หน้า ต้องใช้บัตรธนาคารในเมืองนะคะ | Làm thẻ ngân hàng xong chưa? Tuần sau công ty trả lương, phải dùng thẻ ngân hàng ở đây đấy.
 reply: 办好了。我已经把卡号发给公司了，手机银行也开好了。 | Bànhǎo le. Wǒ yǐjīng bǎ kǎ hào fā gěi gōngsī le, shǒujī yínháng yě kāi hǎo le. | Sudah. Nomor kartunya sudah saya kirim ke kantor, mobile banking juga sudah aktif. | Done. I've sent the card number to the office, and mobile banking is set up too. | เสร็จแล้วครับ ผมส่งเลขบัตรให้บริษัทแล้ว โมบายแบงก์กิ้งก็เปิดแล้วครับ | Xong rồi. Tôi đã gửi số thẻ cho công ty, ngân hàng trên điện thoại cũng mở xong rồi.
 rkw: 把 发给
@@ -138,6 +144,9 @@ spot: 手机 | 0.55 0.60
 spot: 椅子 | 0.50 0.82
 spot: 窗户 | 0.72 0.35
 pat: 4-039
+make: Bilang ke petugas kopermu tertinggal di kota transit. | Tell the agent your suitcase was left behind in the transit city. | บอกพนักงานว่ากระเป๋าเดินทางของคุณถูกทิ้งไว้ที่เมืองที่ต่อเครื่อง | Nói với nhân viên vali của bạn bị để lại ở thành phố quá cảnh. | 我的箱子被留在转机的城市了 ; 我的行李被留在了转机的地方
+make: Bilang ke 刘晓露 penerbangan kalian dibatalkan karena cuaca. | Tell 刘晓露 your flight has been cancelled because of the weather. | บอก 刘晓露 ว่าเที่ยวบินของพวกคุณถูกยกเลิกเพราะสภาพอากาศ | Nói với 刘晓露 chuyến bay của các bạn bị hủy vì thời tiết. | 因为天气，我们的航班被取消了 ; 我们的航班因为天气被取消了
+trap: order | 我的箱子留在被转机的城市了 | 我的箱子被留在转机的城市了 | 被 langsung di depan kata kerjanya: 被 + 留在…, bukan di tengah keterangan tempat. | 被 goes right before the verb: 被 + 留在…, not inside the place phrase. | 被 ต้องอยู่หน้ากริยาทันที: 被 + 留在… ไม่ได้แทรกในส่วนสถานที่ | 被 đứng ngay trước động từ: 被 + 留在…, không chen vào cụm chỉ nơi chốn.
 msg: zhengximo | 收到。注意安全。明天上午十点的会议，你能准时参加吗？ | Shōudào. Zhùyì ānquán. Míngtiān shàngwǔ shí diǎn de huìyì, nǐ néng zhǔnshí cānjiā ma? | Diterima. Hati-hati di jalan. Rapat besok jam sepuluh pagi, apakah Anda bisa ikut tepat waktu? | Noted. Travel safely. Can you make tomorrow's 10 a.m. meeting on time? | รับทราบครับ เดินทางปลอดภัยนะครับ ประชุมพรุ่งนี้สิบโมงเช้า คุณจะเข้าร่วมทันเวลาไหมครับ | Đã nhận. Đi đường cẩn thận. Cuộc họp mười giờ sáng mai cậu có tham gia đúng giờ được không?
 reply: 能参加。飞机晚上十一点到，明天十点以前我一定到公司。 | Néng cānjiā. Fēijī wǎnshang shíyī diǎn dào, míngtiān shí diǎn yǐqián wǒ yídìng dào gōngsī. | Bisa, Pak. Pesawatnya tiba jam sebelas malam, besok sebelum jam sepuluh saya pasti sudah di kantor. | Yes. The plane lands at 11 p.m., and I'll definitely be at the office before ten tomorrow. | ได้ครับ เครื่องจะถึงห้าทุ่ม พรุ่งนี้ก่อนสิบโมงผมถึงบริษัทแน่นอนครับ | Được ạ. Máy bay hạ cánh lúc mười một giờ đêm, trước mười giờ sáng mai tôi nhất định có mặt ở công ty.
 rkw: 参加 以前
@@ -161,7 +170,10 @@ spot: 筷子 | 0.66 0.64
 spot: 手机 | 0.25 0.58
 spot: 桌子 | 0.50 0.76
 spot: 袋子 | 0.80 0.70
-pat: 4-037
+pat: 4-047
+make: Bilang ke CS dua minuman tidak dikirim, bahkan sedotannya pun tidak ada. | Tell support two drinks never came, and there weren't even straws. | บอกฝ่ายบริการว่าเครื่องดื่มไม่มาสองแก้ว แม้แต่หลอดก็ไม่มี | Nói với chăm sóc khách hàng hai cốc đồ uống không tới, thậm chí ống hút cũng không có. | 少送了两杯饮料，甚至连吸管也没有 ; 两杯饮料没送到，甚至吸管也没有
+make: Bilang ke rekan-rekanmu makan siangnya terlambat, bahkan rapat pun hampir terlambat. | Tell your colleagues lunch came late, and the meeting was even nearly delayed. | บอกเพื่อนร่วมงานว่าอาหารกลางวันมาช้า ถึงขั้นเกือบทำให้ประชุมช้า | Nói với đồng nghiệp bữa trưa đến muộn, thậm chí suýt làm cuộc họp trễ. | 午饭来晚了，甚至差点儿影响开会 ; 外卖来得很晚，甚至开会都差点儿晚了
+trap: order | 甚至骑手说，已经送到了 | 骑手甚至说已经送到了 | 甚至 berdiri di depan bagian yang paling mengejutkan, biasanya sesudah subjek: 骑手甚至说…. | 甚至 sits before the most surprising part, usually after the subject: 骑手甚至说…. | 甚至 อยู่หน้าส่วนที่น่าตกใจที่สุด มักอยู่หลังประธาน: 骑手甚至说… | 甚至 đứng trước phần gây bất ngờ nhất, thường sau chủ ngữ: 骑手甚至说….
 msg: liuxiaolu | 我的奶茶怎么没有？是不是送错了？ | Wǒ de nǎichá zěnme méiyǒu? Shì bu shì sòng cuò le? | Kok milk tea-ku nggak ada? Salah antar ya? | Why isn't my milk tea here? Did they get it wrong? | ชานมของฉันทำไมไม่มีล่ะ ส่งผิดหรือเปล่าคะ | Sao trà sữa của mình không có? Có phải giao nhầm không?
 reply: 少送了两杯。我已经打电话问了，他们会把钱还给我们。 | Shǎo sòng le liǎng bēi. Wǒ yǐjīng dǎdiànhuà wèn le, tāmen huì bǎ qián huán gěi wǒmen. | Kurang dua gelas. Saya sudah menelepon mereka, mereka akan mengembalikan uangnya. | They left out two cups. I've called them and they'll give us the money back. | ส่งขาดไปสองแก้วครับ ผมโทรไปถามแล้ว เขาจะคืนเงินให้เราครับ | Thiếu hai cốc. Tôi đã gọi điện hỏi rồi, họ sẽ trả lại tiền cho chúng ta.
 rkw: 把 还
@@ -209,6 +221,9 @@ spot: 药 | 0.70 0.60
 spot: 杯子 | 0.78 0.62
 spot: 电脑 | 0.20 0.55
 pat: 4-055
+make: Kamu demam. Bilang ke 郑西莫, karena sudah demam, hari ini kamu istirahat di rumah. | You have a fever. Tell 郑西莫 that since you have a fever, you'll rest at home today. | คุณมีไข้ บอก 郑西莫 ว่าในเมื่อมีไข้แล้ว วันนี้จะพักอยู่บ้าน | Bạn bị sốt. Nói với 郑西莫 vì đã sốt rồi nên hôm nay bạn nghỉ ở nhà. | 既然发烧了，我今天就在家休息 ; 既然我发烧了，今天就在家休息吧
+make: Rapat klien tetap jalan. Bilang ke rekanmu: karena kamu tidak bisa datang, dia saja yang presentasi. | The client meeting goes ahead. Tell a colleague: since you can't come, they should present. | ประชุมลูกค้ายังมีตามเดิม บอกเพื่อนร่วมงานว่าในเมื่อคุณมาไม่ได้ ให้เขานำเสนอแทน | Cuộc họp với khách vẫn diễn ra. Nói với đồng nghiệp: vì bạn không đến được nên họ trình bày thay. | 既然我去不了，就请你来介绍吧 ; 既然我来不了，你就帮我介绍吧
+trap: choice | 既然发烧了，所以先休息 | 既然发烧了，就先休息 | Pasangan 既然 adalah 就, bukan 所以: "karena sudah begitu, ya…". | 既然 pairs with 就, not 所以. | 既然 คู่กับ 就 ไม่ใช่ 所以 | 既然 đi với 就, không đi với 所以.
 msg: zhengximo | 收到。身体最重要，先好好休息。你明天能回来上班吗？ | Shōudào. Shēntǐ zuì zhòngyào, xiān hǎohǎo xiūxi. Nǐ míngtiān néng huílai shàngbān ma? | Diterima. Kesehatan paling penting, istirahatlah dulu. Besok Anda bisa kembali bekerja? | Noted. Your health comes first, rest well. Can you come back to work tomorrow? | รับทราบครับ สุขภาพสำคัญที่สุด พักผ่อนให้ดีก่อน พรุ่งนี้คุณกลับมาทำงานได้ไหมครับ | Đã nhận. Sức khỏe là quan trọng nhất, cậu nghỉ ngơi cho tốt. Mai cậu đi làm lại được không?
 reply: 谢谢郑经理。如果不再发烧，我明天就回来上班。 | Xièxie Zhèng jīnglǐ. Rúguǒ bú zài fāshāo, wǒ míngtiān jiù huílai shàngbān. | Terima kasih, Pak 郑. Kalau tidak demam lagi, besok saya kembali bekerja. | Thank you, Mr 郑. If the fever's gone, I'll be back at work tomorrow. | ขอบคุณครับคุณ郑 ถ้าไม่มีไข้แล้ว พรุ่งนี้ผมจะกลับไปทำงานครับ | Cảm ơn anh 郑. Nếu không sốt nữa, mai tôi sẽ đi làm lại.
 rkw: 发烧 上班
@@ -231,6 +246,10 @@ spot: 咖啡 | 0.68 0.56
 spot: 笔 | 0.42 0.70
 spot: 电脑 | 0.22 0.55
 pat: 4-084
+allow: 级
+make: Bilang ke 艾娜 targetmu lulus HSK 4 akhir tahun ini. | Tell 艾娜 your goal is to pass HSK 4 by the end of this year. | บอก 艾娜 ว่าเป้าหมายของคุณคือสอบผ่าน HSK 4 ภายในสิ้นปีนี้ | Nói với 艾娜 mục tiêu của bạn là thi đỗ HSK 4 trước cuối năm nay. | 我的目标是今年年底通过HSK四级 ; 我想今年年底通过HSK四级
+make: Bilang kamu belajar banyak kata baru lewat menonton film Tiongkok. | Say you learned lots of new words by watching Chinese films. | บอกว่าคุณเรียนรู้คำศัพท์ใหม่มากมายผ่านการดูหนังจีน | Nói bạn học được nhiều từ mới thông qua việc xem phim Trung Quốc. | 我通过看中国电影学会了很多新词 ; 通过看中国电影，我学了很多新词
+trap: overgen | 我通过了看电影学汉语 | 我通过看电影学汉语 | 通过 sebagai "lewat/melalui" langsung diikuti caranya, tanpa 了. 通过了 artinya "sudah lulus". | 通过 meaning "through/by" is followed directly by the method, with no 了. 通过了 means "passed". | 通过 ในความหมาย "ผ่านทาง" ตามด้วยวิธีการเลย ไม่มี 了 ส่วน 通过了 แปลว่า "สอบผ่านแล้ว" | 通过 nghĩa "thông qua" đi thẳng với cách thức, không có 了; 通过了 nghĩa là "đã thi đỗ".
 msg: wangdan | 老师给你的练习题做完了吗？明天要交吧？ | Lǎoshī gěi nǐ de liànxí tí zuò wán le ma? Míngtiān yào jiāo ba? | Soal latihan dari guru sudah selesai? Besok dikumpulkan, kan? | Have you finished the practice questions from your teacher? They're due tomorrow, right? | แบบฝึกหัดที่ครูให้ทำเสร็จหรือยังครับ พรุ่งนี้ต้องส่งใช่ไหมครับ | Bài luyện tập cô giáo giao làm xong chưa? Mai phải nộp đúng không?
 reply: 快做完了，我一定按时交。阅读部分还是有点难。 | Kuài zuò wán le, wǒ yídìng ànshí jiāo. Yuèdú bùfen háishi yǒu diǎn nán. | Hampir selesai, pasti aku kumpulkan tepat waktu. Bagian membacanya masih agak sulit. | Almost done, I'll definitely hand them in on time. The reading part is still a bit hard. | ใกล้เสร็จแล้วค่ะ ฉันจะส่งตรงเวลาแน่นอน ส่วนการอ่านยังยากอยู่หน่อยค่ะ | Sắp xong rồi, mình nhất định nộp đúng hạn. Phần đọc hiểu vẫn hơi khó.
 rkw: 按时 阅读
@@ -253,6 +272,9 @@ spot: 桌子 | 0.50 0.76
 spot: 窗户 | 0.82 0.30
 spot: 沙发 | 0.22 0.68
 pat: 4-007
+make: Bilang ke pemilik kamu selalu membayar sewa tepat waktu. | Tell the landlord you always pay the rent on time. | บอกเจ้าของห้องว่าคุณจ่ายค่าเช่าตรงเวลาเสมอ | Nói với chủ nhà bạn luôn trả tiền thuê đúng hạn. | 我一直按时交房租 ; 我每个月都按时交房租
+make: Janjikan ke pemilik bulan depan pun kamu akan membayar tepat waktu. | Promise the landlord you'll pay on time next month too. | สัญญากับเจ้าของห้องว่าเดือนหน้าก็จะจ่ายตรงเวลา | Hứa với chủ nhà tháng sau bạn cũng sẽ trả đúng hạn. | 下个月我也会按时交房租 ; 以后我也一定按时交房租
+trap: order | 我交房租按时 | 我按时交房租 | 按时 berdiri di depan kata kerja, tidak di akhir kalimat seperti "tepat waktu". | 按时 comes before the verb, not at the end like "on time". | 按时 อยู่หน้ากริยา ไม่ได้อยู่ท้ายประโยค | 按时 đứng trước động từ, không đặt cuối câu như "đúng hạn".
 msg: liuxiaolu | 房东同意少加一点了吗？ | Fángdōng tóngyì shǎo jiā yì diǎn le ma? | Pemilik rumah setuju naiknya lebih kecil? | Did the landlord agree to a smaller rise? | เจ้าของห้องยอมขึ้นน้อยลงไหมคะ | Chủ nhà đồng ý tăng ít hơn chưa?
 reply: 同意了，只加一半。这个周末我就把下个月的房租交了。 | Tóngyì le, zhǐ jiā yíbàn. Zhège zhōumò wǒ jiù bǎ xià gè yuè de fángzū jiāo le. | Setuju, naiknya cuma setengah. Akhir pekan ini saya langsung bayar sewa bulan depan. | Yes, only half the rise. I'll pay next month's rent this weekend. | ยอมแล้วครับ ขึ้นแค่ครึ่งเดียว สุดสัปดาห์นี้ผมจะจ่ายค่าเช่าเดือนหน้าเลยครับ | Đồng ý rồi, chỉ tăng một nửa. Cuối tuần này tôi đóng luôn tiền nhà tháng sau.
 rkw: 同意 把
@@ -324,7 +346,10 @@ spot: 卡 | 0.30 0.62
 spot: 袋子 | 0.65 0.70
 spot: 身份证 | 0.55 0.60
 spot: 门 | 0.85 0.40
-pat: 4-038
+pat: 4-053
+make: Bilang ke CS bank: entah kartunya sudah dipakai orang atau belum, kamu mau memblokirnya sekarang. | Tell the bank hotline: whether or not someone has used the card, you want it blocked now. | บอกฝ่ายบริการธนาคารว่าไม่ว่าจะมีคนใช้บัตรหรือยัง คุณอยากอายัดบัตรตอนนี้ | Nói với tổng đài ngân hàng: dù đã có ai dùng thẻ hay chưa, bạn muốn khóa thẻ ngay. | 不管有没有人用过，我都想马上把卡停了 ; 不管别人用没用过，我都要马上停卡
+make: Bilang ke 王丹, apa pun yang terjadi, besok kamu pergi ke bank mengurus kartu baru. | Tell 王丹 that whatever happens, you'll go to the bank tomorrow for a new card. | บอก 王丹 ว่าไม่ว่าอย่างไร พรุ่งนี้คุณจะไปธนาคารทำบัตรใหม่ | Nói với 王丹 dù thế nào ngày mai bạn cũng đến ngân hàng làm thẻ mới. | 不管怎么样，我明天都要去银行办新卡 ; 不管多忙，明天我也要去银行办新卡
+trap: omit | 不管有没有人用过，我想马上停卡 | 不管有没有人用过，我都想马上停卡 | Kalimat 不管 butuh 都 atau 也 di bagian kedua. | A 不管 sentence needs 都 or 也 in the second part. | ประโยค 不管 ต้องมี 都 หรือ 也 ในส่วนหลัง | Câu 不管 cần 都 hoặc 也 ở vế sau.
 msg: liuxiaolu | 听说你的银行卡丢了？工资卡要重新办吗？ | Tīngshuō nǐ de yínhángkǎ diū le? Gōngzī kǎ yào chóngxīn bàn ma? | Katanya kartu bankmu hilang? Kartu gajinya harus dibuat ulang? | I heard you lost your bank card? Do you need to get the salary card again? | ได้ยินว่าบัตรธนาคารเธอหาย ต้องทำบัตรเงินเดือนใหม่ไหมคะ | Nghe nói cậu mất thẻ ngân hàng? Thẻ lương có phải làm lại không?
 reply: 卡已经停了。我下午三点以前带身份证去银行，马上就能拿到新的。 | Kǎ yǐjīng tíng le. Wǒ xiàwǔ sān diǎn yǐqián dài shēnfènzhèng qù yínháng, mǎshàng jiù néng nádào xīn de. | Kartunya sudah diblokir. Sebelum jam tiga sore saya bawa KTP ke bank, langsung bisa dapat yang baru. | The card's been stopped. I'll take my ID to the bank before 3 p.m. and get a new one on the spot. | ระงับบัตรแล้วครับ ก่อนบ่ายสามผมจะเอาบัตรประชาชนไปธนาคาร ได้บัตรใหม่ทันทีครับ | Thẻ đã khóa rồi. Trước ba giờ chiều tôi mang chứng minh thư đến ngân hàng, lấy được thẻ mới ngay.
 rkw: 身份证 银行
@@ -346,7 +371,10 @@ spot: 电脑 | 0.25 0.50
 spot: 手机 | 0.62 0.62
 spot: 药 | 0.72 0.55
 spot: 杯子 | 0.50 0.64
-pat: 4-022
+pat: 4-082
+make: Bilang ke dokter perutmu sering tidak enak, terutama pagi hari sebelum sarapan. | Tell the doctor your stomach often feels bad, especially in the morning before breakfast. | บอกหมอว่าท้องไม่สบายบ่อย โดยเฉพาะตอนเช้าก่อนกินอาหารเช้า | Nói với bác sĩ bụng bạn hay khó chịu, nhất là buổi sáng trước khi ăn sáng. | 我的肚子经常不舒服，特别是早上没吃早饭的时候 ; 我经常肚子不舒服，尤其是早上
+make: Bilang kamu minum banyak kopi, terutama saat lembur. | Say you drink a lot of coffee, especially when you work overtime. | บอกว่าคุณดื่มกาแฟเยอะ โดยเฉพาะตอนทำงานล่วงเวลา | Nói bạn uống nhiều cà phê, nhất là khi tăng ca. | 我喝很多咖啡，特别是加班的时候 ; 我咖啡喝得很多，尤其是加班的时候
+trap: order | 特别是早上，我的肚子经常不舒服 | 我的肚子经常不舒服，特别是早上 | 特别是 menambahkan contoh yang paling menonjol sesudah pernyataan umumnya. | 特别是 adds the strongest case after the general statement. | 特别是 ใช้เติมกรณีที่เด่นที่สุดหลังข้อความทั่วไป | 特别是 bổ sung trường hợp nổi bật nhất sau câu nói chung.
 msg: liuxiaolu | 周六早上八点我来接你，我们去爬山。记得穿一双舒服的鞋！ | Zhōuliù zǎoshang bā diǎn wǒ lái jiē nǐ, wǒmen qù páshān. Jìde chuān yì shuāng shūfu de xié! | Sabtu jam delapan pagi aku jemput kamu, kita naik gunung. Jangan lupa pakai sepatu yang nyaman! | I'll pick you up at 8 on Saturday morning and we'll go hiking. Remember to wear comfortable shoes! | วันเสาร์แปดโมงเช้าฉันจะไปรับ เราไปเดินขึ้นเขากัน อย่าลืมใส่รองเท้าที่ใส่สบายนะคะ | Tám giờ sáng thứ Bảy mình qua đón cậu, mình đi leo núi. Nhớ đi đôi giày thoải mái nhé!
 reply: 好主意！我会准备好，再带点水和水果。 | Hǎo zhǔyi! Wǒ huì zhǔnbèi hǎo, zài dài diǎn shuǐ hé shuǐguǒ. | Ide bagus! Saya siap-siap, sekalian bawa air dan buah. | Good idea! I'll get ready and bring some water and fruit. | ไอเดียดีครับ ผมจะเตรียมตัวให้พร้อม เอาน้ำกับผลไม้ไปด้วยครับ | Ý hay đấy! Tôi sẽ chuẩn bị sẵn, mang thêm nước và hoa quả.
 rkw: 准备 水果
@@ -392,7 +420,10 @@ spot: 笔 | 0.55 0.64
 spot: 本子 | 0.62 0.66
 spot: 电脑 | 0.28 0.50
 spot: 桌子 | 0.50 0.78
-pat: 4-063
+pat: 4-037
+make: Rapat hari ini penting; kamu mencatat semua yang dikatakan Pak 郑. | Today's meeting matters; you note down everything Mr 郑 says. | ประชุมวันนี้สำคัญ คุณจดทุกอย่างที่คุณ郑พูดไว้ | Cuộc họp hôm nay quan trọng; bạn ghi lại mọi điều anh 郑 nói. | 我把郑经理说的话都记下来了 ; 郑经理说的话，我都记下来了
+make: Kamu tiba-tiba teringat nama klien itu. | You suddenly remember the client's name. | คุณนึกชื่อลูกค้าคนนั้นขึ้นมาได้ทันที | Bạn bỗng nhớ ra tên của vị khách đó. | 我想起来了，他姓李 ; 我突然想起了那个客人的名字
+trap: choice | 请等一下，我记住您的电话号码 | 请等一下，我把您的电话号码记下来 | 记住 = mengingat di kepala; 记下来 = mencatat. Untuk "saya catat nomornya" pakai 记下来. | 记住 means keep in mind; 记下来 means write down. For "let me note your number" use 记下来. | 记住 = จำไว้ในหัว 记下来 = จดไว้ ถ้าจะ "จดเบอร์ไว้" ใช้ 记下来 | 记住 là nhớ trong đầu; 记下来 là ghi chép lại. "Để tôi ghi số" dùng 记下来.
 msg: liuxiaolu | 这几天谢谢你帮我！有人找我吗？ | Zhè jǐ tiān xièxie nǐ bāng wǒ! Yǒu rén zhǎo wǒ ma? | Makasih ya beberapa hari ini sudah bantu aku! Ada yang cari aku? | Thanks for helping me these few days! Has anyone been looking for me? | ขอบคุณที่ช่วยฉันช่วงนี้นะคะ มีใครหาฉันไหมคะ | Mấy hôm nay cảm ơn cậu đã giúp mình! Có ai tìm mình không?
 reply: 有一个客人打电话问货的事，我都记下来了，等你回来再详细说。 | Yǒu yí gè kèrén dǎdiànhuà wèn huò de shì, wǒ dōu jì xiàlai le, děng nǐ huílai zài xiángxì shuō. | Ada satu klien menelepon soal barang, semuanya sudah saya catat, nanti saya jelaskan detail setelah kamu kembali. | One client called about the goods. I noted everything down and will tell you the details when you're back. | มีลูกค้าคนหนึ่งโทรมาถามเรื่องสินค้า ผมจดไว้หมดแล้ว รอคุณกลับมาแล้วจะเล่ารายละเอียดครับ | Có một khách hàng gọi hỏi về hàng, tôi đã ghi lại hết, đợi cậu về sẽ kể chi tiết.
 rkw: 记下来 客人
@@ -438,7 +469,11 @@ spot: 打印机 | 0.80 0.45
 spot: 表 | 0.55 0.64
 spot: 照片 | 0.60 0.58
 spot: 椅子 | 0.25 0.78
-pat: 4-058
+pat: 4-050
+allow: 回执
+make: Kamu mengingatkan 艾娜: simpan tanda terimanya, kalau tidak, paspornya tidak bisa diambil. | Remind 艾娜: keep the receipt, otherwise you can't collect the passport. | เตือน 艾娜 ว่าเก็บใบรับเรื่องไว้ ไม่อย่างนั้นจะรับหนังสือเดินทางไม่ได้ | Nhắc 艾娜: giữ giấy hẹn, nếu không sẽ không lấy được hộ chiếu. | 回执要收好，否则取不了护照 ; 你要把回执收好，否则拿不到护照
+make: Bilang kamu harus memperbarui alamat dulu, kalau tidak, urusannya tidak bisa diproses. | Say you must update your address first, otherwise the application can't be processed. | บอกว่าคุณต้องอัปเดตที่อยู่ก่อน ไม่อย่างนั้นจะดำเนินเรื่องไม่ได้ | Nói bạn phải cập nhật địa chỉ trước, nếu không sẽ không làm được thủ tục. | 我得先更新地址，否则办不了 ; 我要先更新地址，否则不能办
+trap: choice | 回执要收好，如果取不了护照 | 回执要收好，否则取不了护照 | "Kalau tidak, …" sesudah sebuah perintah memakai 否则, bukan 如果. | "Otherwise …" after an instruction is 否则, not 如果. | "ไม่อย่างนั้น…" หลังคำสั่งใช้ 否则 ไม่ใช่ 如果 | "Nếu không thì…" sau một lời dặn dùng 否则, không dùng 如果.
 msg: wangdan | 办得怎么样了？什么时候能拿到护照？ | Bàn de zěnmeyàng le? Shénme shíhou néng nádào hùzhào? | Sudah beres? Kapan paspornya bisa diambil? | How did the paperwork go? When can you get your passport back? | เรื่องเอกสารเป็นยังไงบ้างครับ จะได้หนังสือเดินทางคืนเมื่อไรครับ | Thủ tục làm thế nào rồi? Bao giờ lấy được hộ chiếu?
 reply: 材料都交了，七个工作日以后就能去拿护照。谢谢你陪我来！ | Cáiliào dōu jiāo le, qī gè gōngzuòrì yǐhòu jiù néng qù ná hùzhào. Xièxie nǐ péi wǒ lái! | Dokumennya sudah diserahkan semua, tujuh hari kerja lagi paspornya bisa diambil. Makasih sudah menemani saya! | I've handed in all the documents; I can collect my passport in seven working days. Thanks for coming with me! | ส่งเอกสารครบแล้วค่ะ อีกเจ็ดวันทำการก็ไปรับหนังสือเดินทางได้ ขอบคุณที่มาเป็นเพื่อนนะคะ | Giấy tờ nộp đủ rồi, bảy ngày làm việc nữa là lấy được hộ chiếu. Cảm ơn cậu đã đi cùng tôi!
 rkw: 材料 护照

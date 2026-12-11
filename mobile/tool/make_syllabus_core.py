@@ -406,12 +406,14 @@ def place(pts, sents, core, inside, hz_words):
     return out, by_use, by_theme
 
 
-def place_said(pts, sents, inside, hz_words):
+def place_said(pts, sents, inside, hz_words, pinned=None):
     """The HSK chapters' rule (v2.1, Josh's content review: "pola bab wajib muncul di salah satu dari dua dialog"):
     a point goes only to a chapter whose own dialogues ([sents]: turns, model answers, the closing line) use it,
     every chapter first gets one (a matching), then each other point goes to the chapter nearest to where the book's
     order would put it (within a third of the level, at most an even share + 2 each). A point no dialogue of the level
     uses (and a read-only point, which no sentence can show) goes to no chapter: it stays in the grammar book.
+    [pinned] (chapter index -> point id) seats a point first in the chapter whose guided lesson teaches it (its
+    `pat:` line), when that chapter's dialogues use it, so the 法 step's own prompts and the chapter map agree.
     Returns the point ids per chapter (book order) and the ids no chapter takes."""
     import make_grammar as mg
     count = len(sents)
@@ -425,6 +427,13 @@ def place_said(pts, sents, inside, hz_words):
     # takes the usable point nearest to its place in the book's order, taking it over from another chapter only
     # when that one can find another)
     owner = {}
+    held = set()
+    kof = {p['id']: k for k, p in enumerate(pts)}
+    for i, pid in sorted((pinned or {}).items()):
+        k = kof.get(pid)
+        if k is not None and k not in owner and i in uses[k]:
+            owner[k] = i
+            held.add(k)
 
     def seat(i, seen):
         for k in sorted((k for k in range(n) if i in uses[k]), key=lambda k: (abs(pos[k] - i), k)):
@@ -436,8 +445,10 @@ def place_said(pts, sents, inside, hz_words):
                 return True
         return False
 
+    have = set(owner.values())
     for i in sorted(range(count), key=lambda i: (sum(1 for u in uses if i in u), i)):
-        seat(i, set())
+        if i not in have:
+            seat(i, set(held))
     out = [[] for _ in range(count)]
     for k, i in owner.items():
         out[i].append(pts[k]['id'])
@@ -467,8 +478,23 @@ def grammar_places(lv, ids, daily, full, second):
     pts = [pts[i] for i in order]
     hz_words = {d['h'] for d in full if len(d['h']) > 1}
     sents = [[z for sc in dialogues(daily, did, second) for z in sentences(sc)] for did in ids]
-    out, free = place_said(pts, sents, mg.inside, hz_words)
+    out, free = place_said(pts, sents, mg.inside, hz_words, lesson_pins(lv))
     return {did: out[i] for i, did in enumerate(ids)}, free, len(pts)
+
+
+def lesson_pins(lv):
+    """The guided lessons' `pat:` lines of the level (content/lesson/N.txt): chapter index (h3-01 = 0) -> point id."""
+    path = os.path.join(ROOT, 'content', 'lesson', '%d.txt' % lv)
+    pins, cur = {}, None
+    if not os.path.exists(path):
+        return pins
+    for line in open(path, encoding='utf8'):
+        m = re.match(r'## h(\d)-(\d+)', line)
+        if m:
+            cur = int(m.group(2)) - 1 if int(m.group(1)) == lv else None
+        elif cur is not None and line.startswith('pat:') and cur not in pins:
+            pins[cur] = line[4:].strip()
+    return pins
 
 
 def bct_core(daily, lex, maxlen):

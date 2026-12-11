@@ -42,7 +42,10 @@ spot: 钱 | 0.58 0.62
 spot: 包 | 0.24 0.66
 spot: 手表 | 0.40 0.46
 spot: 椅子 | 0.14 0.82
-pat: 2-048
+pat: 2-038
+make: Ada tiket pagi dan sore. Kamu mau yang sore. | There are morning and afternoon tickets. You want the afternoon one. | มีตั๋วรอบเช้ากับรอบบ่าย คุณอยากได้รอบบ่าย | Có vé buổi sáng và buổi chiều. Bạn muốn vé buổi chiều. | 我要下午的。 ; 我要下午的票。
+make: Tas merah itu punyamu. | The red bag is yours. | กระเป๋าสีแดงใบนั้นเป็นของคุณ | Cái túi màu đỏ kia là của bạn. | 红色的是我的。 ; 那个红色的是我的。 ; 那个红色的包是我的。
+trap: omit | 我要下午。 | 我要下午的。 | "Yang sore" = 下午的; tanpa 的 artinya cuma "sore". | "The afternoon one" is 下午的; without 的 it just means "afternoon". | "อันรอบบ่าย" คือ 下午的 ถ้าไม่มี 的 จะเหลือแค่ "ตอนบ่าย" | "Cái buổi chiều" là 下午的; thiếu 的 chỉ còn là "buổi chiều".
 msg: suhaimi | 票买了吗？是上午的还是下午的？ | Piào mǎi le ma? Shì shàngwǔ de háishi xiàwǔ de? | Tiketnya sudah dibeli? Yang pagi atau yang sore? | Did you get the tickets? Morning or afternoon? | ซื้อตั๋วแล้วยัง รอบเช้าหรือรอบบ่าย | Mua vé chưa? Vé sáng hay vé chiều?
 reply: 买了，是上午九点的。 | Mǎi le, shì shàngwǔ jiǔ diǎn de. | Sudah, yang jam sembilan pagi. | Got them, the 9 a.m. one. | ซื้อแล้ว รอบเก้าโมงเช้า | Mua rồi, vé chín giờ sáng.
 rkw: 买 上午 的
@@ -64,7 +67,10 @@ spot: 肉 | 0.58 0.60
 spot: 奶茶 | 0.72 0.54
 spot: 椅子 | 0.24 0.78
 spot: 门口 | 0.90 0.30
-pat: 2-038
+pat: 2-010
+make: Perkenalkan gurumu dengan sopan. | Introduce your teacher politely. | แนะนำครูของคุณอย่างสุภาพ | Lịch sự giới thiệu thầy giáo của bạn. | 这位是我的老师。 ; 这位是我们的老师。
+make: Kamu pelayan. Tanya tamu dengan sopan: berapa orang? | You're the waiter. Ask the guests politely how many they are. | คุณเป็นพนักงาน ถามลูกค้าอย่างสุภาพว่ามากี่ท่าน | Bạn là phục vụ. Lịch sự hỏi khách đi mấy người. | 您几位？ ; 请问您几位？ ; 请问你们几位？
+trap: choice | 我们四位。 | 我们四个人。 | 位 itu sopan untuk orang lain; untuk dirimu sendiri pakai 个. | 位 is the polite word for others; for your own group, use 个. | 位 ใช้ยกย่องผู้อื่น ถ้าพูดถึงกลุ่มตัวเองใช้ 个 | 位 là cách nói lịch sự về người khác; nói về nhóm mình thì dùng 个.
 msg: aina | 我们几点去饭馆？我想吃鱼！ | Wǒmen jǐ diǎn qù fànguǎn? Wǒ xiǎng chī yú! | Kita ke restoran jam berapa? Aku mau makan ikan! | What time are we going to the restaurant? I want fish! | เราไปร้านกี่โมง ฉันอยากกินปลา | Mấy giờ mình đi nhà hàng? Mình muốn ăn cá!
 reply: 晚上七点。那儿的鱼很好吃！ | Wǎnshang qī diǎn. Nàr de yú hěn hǎochī! | Jam tujuh malam. Ikan di sana enak banget! | Seven this evening. The fish there is really good! | หนึ่งทุ่ม ปลาที่ร้านนั้นอร่อยมาก | Bảy giờ tối. Cá ở đó ngon lắm!
 rkw: 晚上 鱼
@@ -140,7 +146,10 @@ spot: 水 | 0.70 0.54
 spot: 钱 | 0.60 0.68
 spot: 手机 | 0.30 0.62
 spot: 门 | 0.90 0.50
-pat: 2-059
+pat: 2-011
+make: Obat ini diminum dua kali sehari. | This medicine is taken twice a day. | ยานี้กินวันละสองครั้ง | Thuốc này uống hai lần một ngày. | 一天吃两次。 ; 这个药一天吃两次。 ; 药一天吃两次。
+make: Minggu ini kamu sudah tiga kali ke apotek. | You've been to the pharmacy three times this week. | สัปดาห์นี้คุณไปร้านขายยามาสามครั้งแล้ว | Tuần này bạn đã ra hiệu thuốc ba lần rồi. | 这个星期我去了三次药店。 ; 我这个星期去了三次药店。 ; 这个星期我去了药店三次。
+trap: order | 一天三次吃。 | 一天吃三次。 | Jumlah kali (次) datang sesudah kata kerja. | The number of times (次) comes after the verb. | จำนวนครั้ง (次) วางหลังกริยา | Số lần (次) đứng sau động từ.
 msg: suhaimi | 药买了吗？我头很疼，也不想吃饭。 | Yào mǎi le ma? Wǒ tóu hěn téng, yě bù xiǎng chī fàn. | Obatnya sudah dibeli? Kepalaku sakit banget, nggak mau makan juga. | Did you get the medicine? My head really hurts and I don't feel like eating. | ซื้อยาแล้วยัง หัวเราปวดมาก ไม่อยากกินข้าวด้วย | Mua thuốc chưa? Mình đau đầu lắm, cũng không muốn ăn.
 reply: 买了，我快回来了。你多喝水，多休息。 | Mǎi le, wǒ kuài huílai le. Nǐ duō hē shuǐ, duō xiūxi. | Sudah, aku hampir sampai. Banyak minum dan istirahat ya. | Got it, I'm almost back. Drink lots of water and rest. | ซื้อแล้ว ใกล้ถึงแล้ว ดื่มน้ำเยอะๆ แล้วพักผ่อนนะ | Mua rồi, mình sắp về. Bạn uống nhiều nước, nghỉ ngơi nhiều vào.
 rkw: 买 喝 休息
@@ -163,7 +172,10 @@ spot: 手机 | 0.76 0.60
 spot: 包 | 0.20 0.70
 spot: 水 | 0.64 0.76
 spot: 门 | 0.90 0.44
-pat: 2-053
+pat: 2-004
+make: Kamu belum tahu harganya. Tanya dulu sebentar. | You don't know the price. Ask about it first. | คุณยังไม่รู้ราคา ถามดูก่อน | Bạn chưa biết giá. Hỏi thử trước đã. | 我问问。 ; 我去问问。 ; 我问问吧。
+make: Sambil menunggu, ajak 艾娜 jalan-jalan sebentar. | While you wait, suggest a little walk with 艾娜. | ระหว่างรอ ชวน 艾娜 ไปเดินเล่นสักหน่อย | Trong lúc đợi, rủ 艾娜 đi dạo một chút. | 我们走走吧。 ; 我们去走走吧。
+trap: overgen | 我看看一下。 | 我看看。 | Kata kerja ganda (看看) sudah berarti "sebentar", jangan tambah 一下. | A doubled verb (看看) already means "a little", so drop 一下. | กริยาซ้ำ (看看) มีความหมายว่า "สักหน่อย" อยู่แล้ว ไม่ต้องเติม 一下 | Động từ lặp (看看) đã có nghĩa "một chút", đừng thêm 一下.
 msg: aina | 你的头发怎么样？我想看看！ | Nǐ de tóufa zěnmeyàng? Wǒ xiǎng kànkan! | Rambutmu gimana? Aku mau lihat! | How's your hair? I want to see! | ฉันนายเป็นไงบ้าง ฉันอยากดู | Tóc bạn thế nào rồi? Mình muốn xem!
 reply: 很不错！明天上课你看看吧。 | Hěn búcuò! Míngtiān shàngkè nǐ kànkan ba. | Bagus kok! Besok di kelas kamu lihat sendiri ya. | Pretty good! Have a look tomorrow in class. | ดีมากเลย พรุ่งนี้ตอนเรียนดูเองนะ | Đẹp lắm! Mai lên lớp bạn xem nhé.
 rkw: 不错 看看
@@ -187,7 +199,10 @@ spot: 水 | 0.70 0.54
 spot: 手表 | 0.62 0.42
 spot: 包 | 0.16 0.74
 spot: 门 | 0.90 0.40
-pat: 2-004
+pat: 2-001
+make: Tanya petugas: hari ini boleh berenang? | Ask the staff if you can swim today. | ถามพนักงานว่าวันนี้ว่ายน้ำได้ไหม | Hỏi nhân viên hôm nay có được bơi không. | 今天可以游泳吗？ ; 我今天可以游泳吗？
+make: Bilang besok mungkin hujan. | Say it might rain tomorrow. | บอกว่าพรุ่งนี้ฝนอาจจะตก | Nói mai có thể sẽ mưa. | 明天可能下雨。 ; 明天可能会下雨。
+trap: choice | 我可以游泳。 | 我会游泳。 | "Bisa" karena sudah belajar = 会; 可以 artinya "boleh". | "Can" as a learned skill is 会; 可以 means "may". | "ว่ายน้ำเป็น" ใช้ 会 ส่วน 可以 แปลว่า "ได้รับอนุญาต" | "Biết" (kỹ năng đã học) là 会; 可以 là "được phép".
 msg: suhaimi | 明天早上七点去跑步，你可以吗？ | Míngtiān zǎoshang qī diǎn qù pǎobù, nǐ kěyǐ ma? | Besok jam tujuh pagi lari, kamu bisa? | Running tomorrow at 7 a.m. Can you make it? | พรุ่งนี้เจ็ดโมงเช้าไปวิ่งกัน นายไปได้ไหม | Sáng mai bảy giờ đi chạy bộ, bạn đi được không?
 reply: 可以！我们在楼下见。 | Kěyǐ! Wǒmen zài lóu xià jiàn. | Bisa! Kita ketemu di bawah ya. | Sure! See you downstairs. | ได้สิ เจอกันข้างล่างนะ | Được! Mình gặp nhau dưới nhà nhé.
 rkw: 可以 见
