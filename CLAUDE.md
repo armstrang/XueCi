@@ -190,7 +190,7 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
     a page built during a move no longer steals the back button (Bicara BCT A/B → Home). `page_motion_test`
     (FILM=1 → `test/film/`, not committed).
   - **v14 · mulus** (Dec 2026, Josh's grill answers on alpha-58: "still laggy" on a Snapdragon 8s Gen 4, BCT B needs
-    guiding words, HSKK like the real exam): a hidden frame meter (`frame_meter.dart`; Help › About: tap the heading 5×;
+    guiding words, HSKK like the real exam): a hidden frame meter (`frame_meter.dart`; Help › About: tap the heading 5× (7× opens the review mode below and puts the meter back);
     `note['fm']`; each page change records Flutter's own frame timings on the phone, ui/gpu worst/median, in a pill at
     the top); page springs quicker (`Spr.zoom` .36/.92, `Spr.close` .3/1, stage `eps` .004), a closing page and its
     own painting fade before they are small (no dark block over the tile), Home dims less. HSKK follows the real
@@ -538,6 +538,29 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
 - **Recognizer "ding"** (v1.5): `Listen.kt` mutes only the media stream (`Quiet`) while it listens and gives it back
   ~0.7 s after the end (a crash is repaired at the next start); ring/notification streams are left alone on purpose
   (they share the ringer on many phones). Unverified on Josh's phone until he tests an alpha.
+- **Guided lesson (2.1)** (`app/lesson.dart` builder, `app/lesson/` data/marks/grade, `app/chapter_quiz.dart`,
+  `ui/lesson.dart` route `lesson` + `ui/lesson/*.dart` one file per step; contract `docs/bab-hidup.md`): each HSK 1–6
+  chapter is one lesson of nine steps 景 识 仿 法 演 写 用 验 结 (`LStep`), built from what the chapter has (dialogue 1 =
+  `dailyId`, dialogue 2 = `talk2`, `pillarWords`, its grammar) plus an optional hand-written block
+  (`content/lesson/<level>.txt` → `assets/data/lesson.json`, checked by `tool/make_lesson.py`, run from
+  `make_assets.py`; no file = an empty one) and, at HSK 4–6, the reading in `assets/data/story.json` (read
+  defensively). Open with `LessonNav.open(app, chapterId, revisit:)`. One main button per screen; steps without
+  content (no new words, no pattern) are passed over. Every action is graded through `LM.answer` by `LessonGrader`
+  (Good/Hard/Again set by the answer time, never Easy). Progress only in `note['sl']` {chapterId: {st, d, rv, sp, q,
+  rq, try, ok}} and `note['sp']` {grammarId: [days]}, both in backups next to `sy` (merge: furthest step, best
+  scores). A finished lesson opens the next chapter (`_pillars` rawDone) and plans the revisit 回 3 days later
+  (Home's Today card swaps its meta line for "Kembali ke …"); the 好 seal only at the revisit (`LessonMarks.canSeal`:
+  both quizzes ≥ 80 %, unaided speaking ≥ 70, ≥ 80 % core words level ≥ 7, words met new passed `f` and `s` on a later
+  day, the pattern right on two days), else it comes back in 2 days. The chapter quiz (8 questions, revisit 5) uses
+  only the chapter's words, lines and pattern plus due words; wrong options come from traps, `pair:` lines and
+  `lm.similar`, never random level words; it is not the general Quiz tile. The old pillars stay below the lesson in
+  the chapter sheet as *Latihan bebas*. The close shows the quiz per part (`ChapterQuiz.byPart`: sound, characters,
+  words, pattern, story) and offers *Bab berikutnya* in the same screen; a lesson that cannot be built shows the
+  empty state with a way to the free practice. `make_lesson.py`'s level check cuts a line so that the fewest pieces
+  are above the level (四个人 = 四|个|人), skips the cast's names (also 晓露 alone) and `allow:` words;
+  `make_fonts.py` reads `content/lesson` and `content/story` too, so re-run it (with fonts-src) once their cast names
+  (刘, 娜) land. Tests: `lesson_test.dart`; screenshots `lesson_shots_test.dart` (`--update-goldens`). Defaults
+  marked `PENDING-JOSH` in the code.
 
 ## Content checks (v2.1, bab-hidup p0)
 
@@ -546,6 +569,7 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
 - Finished chapters stay finished: `syllabus_core_v2.g.dart` freezes the v2.0 maps (never edit it); `note['sy3']` runs once and adds every chapter that was done under them to `sy.dn`. Backups export `syv: 3`; restoring an older one (`syv` < 3) re-runs that step.
 - `TermHelp` (`term_help.dart`): one-line explanations of Peta Bab, Pindah level and Selesai, each shown once; seen terms live in `note['tm']`.
 - Cast: `content/story/cast.txt` (Wang Dan is the learner; roles `PENDING-JOSH`). Every cast hanzi must be in the font subset.
+- Review mode for Josh (plan 5.5; `lib/app/review.dart`, `lib/ui/review_sheet.dart`, `test/review_test.dart`): About › tap the heading 7× within 1.5 s per tap (5× toggles the frame meter; going on to 7× toggles it back, so the meter ends as it was, and opens the review). Per level and chapter it lists the core words (4 meanings + example), both dialogues line by line (title, each turn's other-person line and model answer, closing), the grammar points, and the lesson block / story fields when `assets/data/lesson.json` / `story.json` exist (looked up in the asset manifest; absent = hidden). Each row: ✓ ok, ✎ ubah (note), ✗ buang, stored in `note['rv']` as `{"kind:id": [verdict 1–3, yyyymmdd, note?]}` (kinds `w` word id, `d` `<talkId>:<turn>:a|b` / `:t` / `:c`, `g` point id, `l`/`s` `<chapter>:<field>`; a word or point shared by chapters has one mark). "Salin hasil" / "Bagikan" export one text (`# huhu-review 1`, then `verdict⇥kind⇥id⇥date⇥note⇥text`). Apply it with `python3 mobile/tool/apply_review.py export.txt`: upserts `content/review/status.tsv` (kind kata/dialog/pola/pelajaran/cerita, id, status ok/ubah/buang, date, note; newest date wins) and prints the edits with the file to change; it never edits content. `Review.levelReviewed` / `reviewedLabel` (every row of every chapter of a level has a verdict) gate the "Diperiksa penerjemah Mandarin" line, shown nowhere yet.
 
 ## Android release build
 

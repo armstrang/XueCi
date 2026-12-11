@@ -13,6 +13,7 @@ import '../data/words.dart';
 import '../engine/learn.dart';
 import 'app.dart';
 import 'grammar.dart';
+import 'lesson/marks.dart' show LessonMarks;
 import 'syllabus_core.g.dart';
 import 'syllabus_core_v1.g.dart';
 import 'syllabus_core_v2.g.dart';
@@ -717,7 +718,8 @@ class SyllabusEngine {
     final stDone = stSet.contains(ch.id);
     // a chapter sealed before the second dialogues came stays sealed ([_keepOldSeals])
     final sealed = dnSet.contains(ch.id);
-    final rawDone = passedTo || sealed || (wDone && gDone && mDone);
+    // 2.1: a guided lesson played to the end opens the next chapter too (app/lesson.dart)
+    final rawDone = passedTo || sealed || (wDone && gDone && mDone) || LessonMarks.finished(a, ch.id);
     return (
       ch: ch,
       seen: strong,

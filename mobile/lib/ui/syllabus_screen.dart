@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import '../app/app.dart';
 import '../app/grammar.dart' show GPoint;
+import '../app/lesson.dart' show LessonMarks, LessonNav;
 import '../app/syllabus.dart';
 import '../app/syllabus_i18n.dart';
 import '../app/syllabus_content.dart';
@@ -18,6 +19,7 @@ import 'glass.dart';
 import 'huhu_art.dart';
 import 'icons.dart';
 import 'kit.dart';
+import 'lesson/chapter_sheet.dart' show LessonChapterHead, lessonCta, lessonNext;
 import 'sheet.dart' show openSheet;
 import 'syllabus_scroll.dart';
 import 'theme.dart';
@@ -72,6 +74,12 @@ Future<void> launchSyllabusNextStep(BuildContext context) async {
   }
 
   final ch = snap.hskChapter;
+  // 2.1: the guided lesson of the chapter, until it is played to the end
+  final lessonCh = lessonNext(app, snap);
+  if (lessonCh != null) {
+    LessonNav.open(app, lessonCh.id);
+    return;
+  }
   switch (snap.nextKind) {
     case NextPillarKind.realmExam:
       app.go('bt');
@@ -357,7 +365,16 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
               lead: chips,
             ),
           ),
-          for (final t in terms) Padding(padding: EdgeInsets.fromLTRB(hp + 4, 8, hp, 0), child: TermLine(TermHelp.text(app, t))),
+          // on a card: the page background (sky art in some themes) is too busy for 12 px text
+          for (final t in terms)
+            Padding(
+              padding: EdgeInsets.fromLTRB(hp, 8, hp, 0),
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(12, 9, 12, 9),
+                decoration: BoxDecoration(color: p.cardC, borderRadius: BorderRadius.circular(14)),
+                child: TermLine(TermHelp.text(app, t)),
+              ),
+            ),
           for (final w in v.top) Padding(padding: EdgeInsets.fromLTRB(hp, 8, hp, 0), child: w),
           const SizedBox(height: 10),
           Padding(padding: EdgeInsets.symmetric(horizontal: hp - 8 < 4 ? 4 : hp - 8), child: v.scroll),
@@ -583,6 +600,10 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
       go: switch (cp.state) {
         ChapterState.testOut => (copy.testOutGo, () => _openChapterTestOut(context, ch)),
         ChapterState.locked => null,
+        _ when !LessonMarks.finished(app, ch.id) || LessonMarks.revisitDue(app, ch.id) => (
+          lessonCta(app, ch.id).$1,
+          () => LessonNav.open(app, ch.id, revisit: lessonCta(app, ch.id).$2),
+        ),
         _ when cp.mastered => (copy.againWords, () => _hskWords(ch)),
         _ when !cp.wordsDone => (copy.nextWords, () => _hskWords(ch)),
         _ when !cp.grammarDone => (copy.nextGrammar, () => _hskGrammar(ch)),
@@ -1153,7 +1174,8 @@ class _HskChapterDetailSheetState extends State<_HskChapterDetailSheet> {
               Text('${ch.index}. ${ch.titleOf(app.lang)}', style: F.s(17, w: FontWeight.w800, c: p.fg)),
               const SizedBox(height: 4),
               Text(copy.pillarProgress(live.pillarsDone), style: F.s(12.5, c: p.soft)),
-              const SizedBox(height: 12),
+              // 2.1: the guided lesson first; the pillars below are free practice
+              LessonChapterHead(ch: ch, onOpen: () => Navigator.of(context).pop()),
               // L1 Contrastive Tip (BFSU — zero academic jargon)
               if (ch.tipOf(app.lang).isNotEmpty) ...[
                 Container(

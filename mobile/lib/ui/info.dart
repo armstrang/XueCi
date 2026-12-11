@@ -11,6 +11,7 @@ import '../i18n/l10.dart';
 import 'glass.dart';
 import 'icons.dart';
 import 'realm.dart' show rcol;
+import 'review_sheet.dart';
 import 'settings.dart' show privacyUrl, termsUrl;
 import 'sheet.dart';
 import 'soul.dart' show el5, atz, elp, elColor;
@@ -195,17 +196,21 @@ class _InfoState extends State<_Info> {
             ),
         ]),
         isec([
-          // five taps on the heading: the hidden frame meter (frame_meter.dart)
+          // five taps on the heading: the hidden frame meter (frame_meter.dart); keep going to seven: the frame meter
+          // goes back as it was and Josh's review mode opens (review_sheet.dart)
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () {
               final now = DateTime.now().millisecondsSinceEpoch;
-              _fmTaps = now - _fmAt < 1500 ? _fmTaps + 1 : 1;
+              _fmTaps = now - _fmAt < _tapGap ? _fmTaps + 1 : 1;
               _fmAt = now;
-              if (_fmTaps >= 5) {
-                _fmTaps = 0;
+              if (_fmTaps == _meterTaps) {
                 FrameMeter.toggle();
                 app.toast(FrameMeter.on.value ? 'Frame meter: on' : 'Frame meter: off');
+              } else if (_fmTaps >= _reviewTaps) {
+                _fmTaps = 0;
+                FrameMeter.toggle();
+                openReview(context);
               }
             },
             child: h3(t.aboutT),
@@ -455,3 +460,4 @@ class _ToneCurve extends CustomPainter {
 }
 
 int _fmTaps = 0, _fmAt = 0;
+const _tapGap = 1500, _meterTaps = 5, _reviewTaps = 7;

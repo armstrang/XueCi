@@ -18,6 +18,7 @@ import '../app/app.dart';
 import '../app/haptics.dart';
 import '../app/laoshi.dart';
 import '../app/laoshi_i18n.dart';
+import '../app/lesson.dart' show LessonMarks, LessonNav;
 import '../app/syllabus.dart';
 import '../app/syllabus_i18n.dart';
 import '../app/term_help.dart';
@@ -35,6 +36,8 @@ import 'sky.dart';
 import 'stage.dart';
 import 'splash.dart';
 import 'syllabus_screen.dart' show TermLine, launchSyllabusNextStep;
+import 'lesson.dart' show lessonChapter;
+import 'lesson/chapter_sheet.dart' show lessonCta, lessonNext;
 import 'theme.dart';
 import 'world_shift.dart';
 import 'exam_date.dart';
@@ -1025,7 +1028,11 @@ class _Today extends StatelessWidget {
     }
 
     final quick = min >= 4;
-    final ctaLabel = switch (snap.nextKind) {
+    // 2.1: the chapter's guided lesson until it is played to the end; a revisit due takes the meta line
+    final lessonCh = lessonNext(app, snap);
+    final rvId = LessonMarks.dueRevisit(app);
+    final rvCh = rvId == null ? null : lessonChapter(app, rvId);
+    final ctaLabel = lessonCh != null ? lessonCta(app, lessonCh.id).$1 : switch (snap.nextKind) {
       NextPillarKind.stage0 => copy.ctaStage0(snap.stage0Done + 1),
       NextPillarKind.words => copy.ctaWords(snap.chapterTag, P.newToday, P.revToday),
       NextPillarKind.grammar => copy.ctaGrammar(snap.chapterTag),
@@ -1093,12 +1100,30 @@ class _Today extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 6),
-          Text(
-            copy.chapterMeta(snap.pillarsDone, P.newToday, P.revToday, min),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: F.s(12, c: p.soft),
-          ),
+          if (rvCh != null)
+            Press(
+              onTap: () => LessonNav.open(app, rvCh.id, revisit: true),
+              label: t.lsBackTo(rvCh.titleOf(app.lang)),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 32),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    '回 · ${t.lsBackTo(rvCh.titleOf(app.lang))}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: F.s(13, w: FontWeight.w700, c: Th.of(context).acc),
+                  ),
+                ),
+              ),
+            )
+          else
+            Text(
+              copy.chapterMeta(snap.pillarsDone, P.newToday, P.revToday, min),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: F.s(12, c: p.soft),
+            ),
           SizedBox(height: short ? 8 : 11),
           // 1-Click Direct Execution CTA + 2-minute quick option
           Row(

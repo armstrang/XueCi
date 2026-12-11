@@ -7,6 +7,8 @@ Regular changes to main produce alpha test builds. An explicitly authorized fina
 - Every chapter now practises only the grammar patterns that its own conversations really use, and each conversation was checked so every chapter has at least one. Patterns no conversation uses yet stay in the grammar book. Chapters you already finished stay finished.
 - Clearer names: the map is now the Chapter Map, the level test is Change level, and a finished chapter says Done. Each name is explained once, in one line, the first time you see it.
 - Wang Dan is now the learner's name in the conversations, and a few conversations got clearer titles.
+- A hidden review mode lets a Mandarin translator check every chapter line by line (words, conversations, patterns) and send the results back as one text.
+- A guided lesson for every HSK 1–6 chapter: nine short steps from the scene to a chapter quiz, one button at a time, picking up where you left off. Come back a few days later to earn the chapter's 好 seal. The old practice stays below as free practice.
 
 ## v2.0.6
 

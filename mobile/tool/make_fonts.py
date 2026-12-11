@@ -28,15 +28,22 @@ def is_han(c):
 
 
 def app_text():
-    """Every character the app can show: the word data, the interface text and the Dart sources."""
+    """Every character the app can show: the word data, the interface text, the Dart sources and the lessons."""
     parts = []
-    for pat in ('content/i18n/**/*', 'mobile/lib/**/*.dart'):
+    # 2.1: the guided lessons' blocks and the cast/readings (content/lesson, content/story) are shown too
+    for pat in ('content/i18n/**/*', 'mobile/lib/**/*.dart', 'content/lesson/*.txt', 'content/story/*.txt'):
         for p in glob.glob(os.path.join(ROOT, pat), recursive=True):
-            if os.path.isfile(p):
+            # sound-matching tables for speech scoring are never shown on screen
+            if os.path.isfile(p) and not p.endswith(('talk/sound.g.dart', 'app/speech.dart')):
                 with open(p, encoding='utf8') as f:
                     parts.append(f.read())
-    with open(os.path.join(ROOT, 'web', 'data', 'vocab.json'), encoding='utf8') as f:
+    with open(os.path.join(ROOT, 'content', 'vocab.json'), encoding='utf8') as f:
         parts.append(json.dumps(json.load(f), ensure_ascii=False))
+    # never drop a character an earlier subset had (grammar, mock and speaking banks were added to it over time)
+    old = os.path.join(OUT, 'charset.txt')
+    if os.path.exists(old):
+        with open(old, encoding='utf8') as f:
+            parts.append(f.read())
     return ''.join(parts)
 
 

@@ -19,6 +19,7 @@ import '../i18n/l10.dart' show jsTruthy;
 import 'app.dart';
 import 'grammar.dart' show gramBooks;
 import 'hskk.dart';
+import 'lesson/marks.dart' show LessonMarks;
 import 'mastery.dart';
 import 'native.dart';
 import 'speech.dart' show spkLevels;
@@ -89,6 +90,10 @@ Map<String, Object?> _buildPayload(App a, {required bool includeLogs}) {
     // the marks follow the rules of two dialogues per HSK 3–6 chapter (Dec 2026); a backup without it is converted.
     // 3 (v2.1): chapters finished before the patterns had to be used in their dialogues are already in `dn`
     'syv': 3,
+    // the guided lessons (2.1, app/lesson/marks.dart): steps, scores, seals (`note['sl']`) and the days a chapter's
+    // pattern was used right (`note['sp']`); always written like `sy`, so a full replace sets them exactly
+    'sl': LessonMarks.clean(a.note['sl']) ?? <String, dynamic>{},
+    'sp': LessonMarks.cleanPatterns(a.note['sp']) ?? <String, dynamic>{},
     'days': days.length > 730 ? days.sublist(days.length - 730) : days,
     'ui': {
       'level': a.level,
@@ -145,6 +150,8 @@ class Restore {
 
   /// [sy] already keeps the chapters finished before v2.1 (`syv` 3); false = they are found when applied
   final bool syDone;
+  /// the guided lessons' marks and pattern days; null = the backup was made before 2.1 (keep this phone's)
+  final Object? sl, sp;
   final Map<String, Mem>? mem;
   final List<LogE>? logs;
   final bool hasGoal;
@@ -178,6 +185,8 @@ class Restore {
     this.sy,
     this.syNew = false,
     this.syDone = false,
+    this.sl,
+    this.sp,
   });
   bool get gate => lvl is Map && jsTruthy((lvl as Map)['gate']);
   int get logCount => logs?.length ?? 0;
@@ -260,6 +269,8 @@ Future<Restore?> _parsePayloadMap(App a, Object? o) async {
     sy: o.containsKey('sy') ? (cleanSyllabusMarks(o['sy']) ?? <String, dynamic>{}) : null,
     syNew: o['syv'] is num && (o['syv'] as num) >= 2,
     syDone: o['syv'] is num && (o['syv'] as num) >= 3,
+    sl: o.containsKey('sl') ? (o['sl'] ?? const <String, dynamic>{}) : null,
+    sp: o.containsKey('sp') ? (o['sp'] ?? const <String, dynamic>{}) : null,
   );
 }
 
@@ -499,6 +510,7 @@ Future<bool> _applyReplace(App a, Restore b) async {
   a.wraps.restore(b.wrap);
   // a backup from before the syllabus marks were backed up says nothing about them: this phone's stay
   if (b.sy != null) _applySyllabusMarks(a, b, b.sy);
+  LessonMarks.restore(a, b.sl, b.sp);
   a.syncRest();
   await _applyUiPrefs(a, b);
   a.setLevel(a.level);
@@ -859,6 +871,7 @@ Future<bool> _applyMerge(App a, Restore b) async {
   final mergedWraps = _mergeWraps(a.wraps.exportJ(), b.wrap);
   if (mergedWraps != null) a.wraps.restore(mergedWraps);
   if (b.sy != null) _applySyllabusMarks(a, b, mergeSyllabusMarks(a.note['sy'], b.sy));
+  LessonMarks.restore(a, b.sl, b.sp, merge: true);
 
   a.syncRest();
   // Only adopt incoming UI prefs if this phone was fresh/empty; otherwise keep local UI prefs!

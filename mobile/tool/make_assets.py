@@ -163,6 +163,13 @@ def main():
             dt_txt = fh.read()
         assert not [w for w in SECRET if w in dt_txt], 'daily_talk.bin contains secret'
         write(os.path.join(OUT_DATA, 'daily_talk.bin'), zlib.compress(dt_txt.encode('utf8'), 9))
+    # the guided lesson's blocks (content/lesson/<level>.txt, checked by make_lesson.py; none = an empty file)
+    import make_lesson
+    lesson, lesson_problems = make_lesson.build()
+    for p in lesson_problems:
+        print('lesson:', p)
+    assert not lesson_problems, 'fix content/lesson first'
+    write(os.path.join(OUT_DATA, 'lesson.json'), json.dumps(lesson, ensure_ascii=False, separators=(',', ':')))
     for f in sorted(os.listdir(OUT_DATA)):
         if f.endswith('.json'):
             with open(os.path.join(OUT_DATA, f), encoding='utf8') as fh:
