@@ -57,8 +57,8 @@ nkw: 要 吃
 pair: 想 要
 pair: 包子 饺子
 story: 你要喝什么？ | Nǐ yào hē shénme? | Kamu mau minum apa? | What do you want to drink? | คุณอยากดื่มอะไร | Bạn muốn uống gì? | A=茶 | B=牛奶 | C=水 | A
-pick: 1 | 我想喝一杯水。 | Wǒ xiǎng hē yì bēi shuǐ. | Saya mau minum segelas air. | I would like a glass of water. | ผมขอน้ำเปล่าหนึ่งแก้วครับ | Tôi muốn uống một cốc nước. | 好的，一杯水。 | Hǎo de, yì bēi shuǐ. | Baik, segelas air. | Sure, a glass of water. | ได้ค่ะ น้ำหนึ่งแก้วค่ะ | Vâng, một cốc nước.
-pick: 1 | 请给我一杯热茶。 | Qǐng gěi wǒ yì bēi rè chá. | Tolong beri saya segelas teh panas. | A cup of hot tea, please. | ขอชาร้อนหนึ่งแก้วครับ | Cho tôi một cốc trà nóng. | 好的，一杯热茶。 | Hǎo de, yì bēi rè chá. | Baik, segelas teh panas. | Sure, a cup of hot tea. | ได้ค่ะ ชาร้อนหนึ่งแก้วค่ะ | Vâng, một cốc trà nóng.
+pick: 1 | 我想喝一杯水。 | Wǒ xiǎng hē yì bēi shuǐ. | Saya mau minum segelas air. | I would like a glass of water. | ผมขอน้ำเปล่าหนึ่งแก้วครับ | Tôi muốn uống một cốc nước. | 好的，一杯水。 | Hǎo de, yì bēi shuǐ. | Baik, segelas air. | Sure, a glass of water. | ได้ครับ น้ำหนึ่งแก้วครับ | Vâng, một cốc nước.
+pick: 1 | 请给我一杯热茶。 | Qǐng gěi wǒ yì bēi rè chá. | Tolong beri saya segelas teh panas. | A cup of hot tea, please. | ขอชาร้อนหนึ่งแก้วครับ | Cho tôi một cốc trà nóng. | 好的，一杯热茶。 | Hǎo de, yì bēi rè chá. | Baik, segelas teh panas. | Sure, a cup of hot tea. | ได้ครับ ชาร้อนหนึ่งแก้วครับ | Vâng, một cốc trà nóng.
 
 ## h1-03
 scene: h1-03
@@ -85,8 +85,8 @@ nkw: 块 钱
 pair: 买 卖
 pair: 多少 几
 story: 苹果多少钱？ | Píngguǒ duōshao qián? | Apelnya berapa harganya? | How much are the apples? | แอปเปิลราคาเท่าไหร่ | Táo giá bao nhiêu? | A=六块 | B=八块 | C=十块 | B
-pick: 3 | 不要了，谢谢。 | Bú yào le, xièxie. | Tidak usah, terima kasih. | No, thank you. | ไม่เอาแล้วครับ ขอบคุณครับ | Thôi, cảm ơn. | 好，没关系。 | Hǎo, méi guānxi. | Oke, tidak apa-apa. | Okay, no problem. | ได้ค่ะ ไม่เป็นไรค่ะ | Được, không sao.
-pick: 3 | 我明天再来买。 | Wǒ míngtiān zài lái mǎi. | Besok saya datang beli lagi. | I will come back tomorrow to buy it. | พรุ่งนี้ผมจะมาซื้ออีกครับ | Mai tôi lại đến mua. | 好的，明天见！ | Hǎo de, míngtiān jiàn! | Baik, sampai besok! | Sure, see you tomorrow! | ได้เลยค่ะ พรุ่งนี้เจอกันค่ะ | Được, mai gặp nhé!
+pick: 3 | 不要了，谢谢。 | Bú yào le, xièxie. | Tidak usah, terima kasih. | No, thank you. | ไม่เอาแล้วครับ ขอบคุณครับ | Thôi, cảm ơn. | 好，没关系。 | Hǎo, méi guānxi. | Oke, tidak apa-apa. | Okay, no problem. | ได้ครับ ไม่เป็นไรครับ | Được, không sao.
+pick: 3 | 我明天再来买。 | Wǒ míngtiān zài lái mǎi. | Besok saya datang beli lagi. | I will come back tomorrow to buy it. | พรุ่งนี้ผมจะมาซื้ออีกครับ | Mai tôi lại đến mua. | 好的，明天见！ | Hǎo de, míngtiān jiàn! | Baik, sampai besok! | Sure, see you tomorrow! | ได้เลยครับ พรุ่งนี้เจอกันครับ | Được, mai gặp nhé!
 
 ## h1-04
 scene: h1-04
@@ -113,8 +113,8 @@ nkw: 点 课
 pair: 上午 中午 下午
 pair: 半 一半
 story: 你们明天几点见？ | Nǐmen míngtiān jǐ diǎn jiàn? | Besok kalian ketemu jam berapa? | What time are you meeting tomorrow? | พรุ่งนี้พวกคุณเจอกันกี่โมง | Mai các bạn gặp nhau lúc mấy giờ? | A=上午十点半 | B=下午三点 | C=下午两点 | B
-pick: 0 | 现在十点三十五分。 | Xiànzài shí diǎn sānshíwǔ fēn. | Sekarang jam sepuluh lewat tiga puluh lima. | It is 10:35 now. | ตอนนี้สิบโมงสามสิบห้านาทีครับ | Bây giờ là mười giờ ba mươi lăm phút. | 好，十点多了。 | Hǎo, shí diǎn duō le. | Oke, sudah lewat jam sepuluh. | Okay, it is past ten. | โอเค สิบโมงกว่าแล้วครับ | Được, hơn mười giờ rồi.
-pick: 0 | 我看看，十点半了。 | Wǒ kànkan, shí diǎn bàn le. | Saya lihat dulu, sudah setengah sebelas. | Let me see, it is half past ten. | ขอดูก่อนนะครับ สิบโมงครึ่งแล้วครับ | Để tôi xem, mười rưỡi rồi. | 好，我知道了。 | Hǎo, wǒ zhīdào le. | Oke, aku tahu sekarang. | Okay, got it. | โอเค รู้แล้วครับ | Được, tôi biết rồi.
+pick: 0 | 现在十点三十五分。 | Xiànzài shí diǎn sānshíwǔ fēn. | Sekarang jam sepuluh lewat tiga puluh lima. | It is 10:35 now. | ตอนนี้สิบโมงสามสิบห้านาทีครับ | Bây giờ là mười giờ ba mươi lăm phút. | 好，十点多了。 | Hǎo, shí diǎn duō le. | Oke, sudah lewat jam sepuluh. | Okay, it is past ten. | โอเค สิบโมงกว่าแล้วค่ะ | Được, hơn mười giờ rồi.
+pick: 0 | 我看看，十点半了。 | Wǒ kànkan, shí diǎn bàn le. | Saya lihat dulu, sudah setengah sebelas. | Let me see, it is half past ten. | ขอดูก่อนนะครับ สิบโมงครึ่งแล้วครับ | Để tôi xem, mười rưỡi rồi. | 好，我知道了。 | Hǎo, wǒ zhīdào le. | Oke, aku tahu sekarang. | Okay, got it. | โอเค รู้แล้วค่ะ | Được, tôi biết rồi.
 
 ## h1-05
 scene: h1-05
@@ -252,8 +252,8 @@ nkw: 喜欢 歌
 pair: 看 看见
 pair: 听 听见
 story: 你们星期天几点见？ | Nǐmen xīngqītiān jǐ diǎn jiàn? | Hari Minggu kalian ketemu jam berapa? | What time are you meeting on Sunday? | วันอาทิตย์พวกคุณเจอกันกี่โมง | Chủ nhật các bạn gặp nhau lúc mấy giờ? | A=上午九点 | B=上午十点 | C=下午九点 | A
-pick: 0 | 我喜欢在家做饭。 | Wǒ xǐhuan zài jiā zuò fàn. | Saya suka masak di rumah. | I like cooking at home. | ผมชอบทำอาหารที่บ้านครับ | Tôi thích nấu ăn ở nhà. | 你会做饭？我想去你家吃！ | Nǐ huì zuò fàn? Wǒ xiǎng qù nǐ jiā chī! | Kamu bisa masak? Aku mau makan di rumahmu! | You can cook? I want to eat at your place! | ทำอาหารเป็นด้วยเหรอ ผมอยากไปกินที่บ้านคุณครับ | Bạn biết nấu ăn à? Tôi muốn đến nhà bạn ăn!
-pick: 0 | 我喜欢和朋友去喝茶。 | Wǒ xǐhuan hé péngyou qù hē chá. | Saya suka minum teh bersama teman. | I like going for tea with friends. | ผมชอบไปดื่มชากับเพื่อนครับ | Tôi thích đi uống trà với bạn bè. | 我也喜欢喝茶！ | Wǒ yě xǐhuan hē chá! | Aku juga suka minum teh! | I like tea too! | ผมก็ชอบดื่มชาครับ | Tôi cũng thích uống trà!
+pick: 0 | 我喜欢在家做饭。 | Wǒ xǐhuan zài jiā zuò fàn. | Saya suka masak di rumah. | I like cooking at home. | ผมชอบทำอาหารที่บ้านครับ | Tôi thích nấu ăn ở nhà. | 你会做饭？我想去你家吃！ | Nǐ huì zuò fàn? Wǒ xiǎng qù nǐ jiā chī! | Kamu bisa masak? Aku mau makan di rumahmu! | You can cook? I want to eat at your place! | ทำอาหารเป็นด้วยเหรอ ฉันอยากไปกินที่บ้านคุณค่ะ | Bạn biết nấu ăn à? Tôi muốn đến nhà bạn ăn!
+pick: 0 | 我喜欢和朋友去喝茶。 | Wǒ xǐhuan hé péngyou qù hē chá. | Saya suka minum teh bersama teman. | I like going for tea with friends. | ผมชอบไปดื่มชากับเพื่อนครับ | Tôi thích đi uống trà với bạn bè. | 我也喜欢喝茶！ | Wǒ yě xǐhuan hē chá! | Aku juga suka minum teh! | I like tea too! | ฉันก็ชอบดื่มชาค่ะ | Tôi cũng thích uống trà!
 
 ## h1-10
 scene: h1-10
@@ -279,6 +279,6 @@ new: 明天星期六，我们去看电影，好吗？你几点可以？ | Míngt
 nkw: 点 吧
 pair: 吗 吧 呢
 story: 你们几点见？ | Nǐmen jǐ diǎn jiàn? | Kalian ketemu jam berapa? | What time do you meet? | พวกคุณเจอกันกี่โมง | Các bạn gặp nhau lúc mấy giờ? | A=五点 | B=六点 | C=七点 | B
-pick: 1 | 我们去吃中国菜吧。 | Wǒmen qù chī Zhōngguó cài ba. | Ayo makan masakan Tiongkok. | Let us have Chinese food. | ไปกินอาหารจีนกันเถอะครับ | Chúng ta đi ăn món Trung Quốc nhé. | 好，我也想吃中国菜！ | Hǎo, wǒ yě xiǎng chī Zhōngguó cài! | Oke, aku juga mau makan masakan Tiongkok! | Okay, I want Chinese food too! | ได้ ผมก็อยากกินอาหารจีนครับ | Được, tôi cũng muốn ăn món Trung Quốc!
-pick: 1 | 我们去学校里的饭店吧。 | Wǒmen qù xuéxiào lǐ de fàndiàn ba. | Ayo ke restoran di dalam kampus. | Let us go to the restaurant at the school. | ไปร้านอาหารในมหาวิทยาลัยกันเถอะครับ | Chúng ta đến nhà hàng trong trường nhé. | 那个饭店的菜很好吃！ | Nàge fàndiàn de cài hěn hǎochī! | Masakan di restoran itu enak! | That restaurant's food is tasty! | ร้านนั้นอาหารอร่อยมากครับ | Món ăn ở nhà hàng đó ngon lắm!
+pick: 1 | 我们去吃中国菜吧。 | Wǒmen qù chī Zhōngguó cài ba. | Ayo makan masakan Tiongkok. | Let us have Chinese food. | ไปกินอาหารจีนกันเถอะครับ | Chúng ta đi ăn món Trung Quốc nhé. | 好，我也想吃中国菜！ | Hǎo, wǒ yě xiǎng chī Zhōngguó cài! | Oke, aku juga mau makan masakan Tiongkok! | Okay, I want Chinese food too! | ได้ ฉันก็อยากกินอาหารจีนค่ะ | Được, tôi cũng muốn ăn món Trung Quốc!
+pick: 1 | 我们去学校里的饭店吧。 | Wǒmen qù xuéxiào lǐ de fàndiàn ba. | Ayo ke restoran di dalam kampus. | Let us go to the restaurant at the school. | ไปร้านอาหารในมหาวิทยาลัยกันเถอะครับ | Chúng ta đến nhà hàng trong trường nhé. | 那个饭店的菜很好吃！ | Nàge fàndiàn de cài hěn hǎochī! | Masakan di restoran itu enak! | That restaurant's food is tasty! | ร้านนั้นอาหารอร่อยมากค่ะ | Món ăn ở nhà hàng đó ngon lắm!
 

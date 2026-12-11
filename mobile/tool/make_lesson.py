@@ -262,6 +262,12 @@ def dialogue_voices():
     return out
 
 
+def block_speaker(b):
+    """who speaks a chapter dialogue's other part: the block's first cast member after 你 (the narrator aside), as
+    Lesson.other in the app"""
+    return next((c for c in b.get('cast') or [] if c not in ('ni', 'huhu')), None)
+
+
 def cast_ids():
     if not os.path.exists(CAST):
         return dict(CONTRACT_CAST)
@@ -422,9 +428,16 @@ def build(src=SRC):
         for cid in sorted(blocks):
             check(cid, blocks[cid], ctx, problems)
             # who speaks the chapter dialogue's other part (role-play and shadowing show them)
-            talk = voices.get((chs.get(cid) or [''])[0])
+            # (voices.tsv: the block's speaker for both dialogues, else the shown name is not the voice heard)
+            ds = chs.get(cid) or []
+            talk = voices.get(ds[0]) if ds else None
             if talk:
                 blocks[cid]['talk'] = talk
+            who = block_speaker(blocks[cid])
+            for d in ds:
+                if src == SRC and voices and who and voices.get(d) != who:
+                    problems.append('%s: dialogue %s is voiced by %s, the chapter shows %s (content/story/voices.tsv)'
+                                    % (cid, d, voices.get(d), who))
             c = blocks[cid].get('cast') or []
             if c and c[0] != 'ni':
                 problems.append('%s: the cast starts with ni (你, the learner)' % cid)

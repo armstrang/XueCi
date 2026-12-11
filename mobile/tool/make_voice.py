@@ -114,14 +114,34 @@ def load_talks():
         return [t for t in json.load(f) if CHAPTER_TALK.match(t['id'])]
 
 
+def chapter_speakers():
+    """dialogue id → who speaks its other part in the guided lesson: the chapter block's first cast member after 你
+    (content/lesson), the same for both dialogues of a chapter, so the name the lesson shows is the voice heard"""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import make_lesson
+    data, _ = make_lesson.build()
+    out = {}
+    for cid, ds in make_lesson.chapters().items():
+        who = make_lesson.block_speaker(data['ch'].get(cid) or {})
+        if who:
+            for d in ds:
+                out[d] = who
+    return out
+
+
 def make_map(talks):
-    rows, alt = [], 0
+    """the chapter's speaker (chapter_speakers) for its dialogues; the role rules for dialogues in no chapter"""
+    rows, alt, spk = [], 0, chapter_speakers()
     for t in talks:
-        who, alt = role_voice(t['role']['en'], alt)
+        if t['id'] in spk:
+            who = spk[t['id']]
+        else:
+            who, alt = role_voice(t['role']['en'], alt)
         rows.append((t['id'], who, LEARNER, t['role']['en']))
     with open(VOICES_TSV, 'w', encoding='utf-8') as f:
         f.write('# Who speaks each chapter dialogue (made by mobile/tool/make_voice.py --map, then edited by hand).\n'
-                '# PENDING-JOSH: the counterpart voices follow role rules; Josh checks and changes any line.\n'
+                '# A chapter dialogue is spoken by its chapter\'s person (the lesson block\'s first cast member after ni), so the\n'
+                '# name shown is the voice heard; dialogues in no chapter follow the role rules. PENDING-JOSH: Josh checks.\n'
                 '# talkId | counterpart cast id | learner cast id | role (en, for reading only)\n')
         for r in rows:
             f.write(' | '.join(r) + '\n')

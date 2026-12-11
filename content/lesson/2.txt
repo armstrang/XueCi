@@ -176,7 +176,7 @@ pat: 2-004
 make: Kamu belum tahu harganya. Tanya dulu sebentar. | You don't know the price. Ask about it first. | คุณยังไม่รู้ราคา ถามดูก่อน | Bạn chưa biết giá. Hỏi thử trước đã. | 我问问。 ; 我去问问。 ; 我问问吧。
 make: Sambil menunggu, ajak 艾娜 jalan-jalan sebentar. | While you wait, suggest a little walk with 艾娜. | ระหว่างรอ ชวน 艾娜 ไปเดินเล่นสักหน่อย | Trong lúc đợi, rủ 艾娜 đi dạo một chút. | 我们走走吧。 ; 我们去走走吧。
 trap: overgen | 我看看一下。 | 我看看。 | Kata kerja ganda (看看) sudah berarti "sebentar", jangan tambah 一下. | A doubled verb (看看) already means "a little", so drop 一下. | กริยาซ้ำ (看看) มีความหมายว่า "สักหน่อย" อยู่แล้ว ไม่ต้องเติม 一下 | Động từ lặp (看看) đã có nghĩa "một chút", đừng thêm 一下.
-msg: aina | 你的头发怎么样？我想看看！ | Nǐ de tóufa zěnmeyàng? Wǒ xiǎng kànkan! | Rambutmu gimana? Aku mau lihat! | How's your hair? I want to see! | ผมนายเป็นไงบ้าง ฉันอยากดู | Tóc bạn thế nào rồi? Mình muốn xem!
+msg: aina | 你的头发怎么样？我想看看！ | Nǐ de tóufa zěnmeyàng? Wǒ xiǎng kànkan! | Rambutmu gimana? Aku mau lihat! | How's your hair? I want to see! | ฉันนายเป็นไงบ้าง ฉันอยากดู | Tóc bạn thế nào rồi? Mình muốn xem!
 reply: 很不错！明天上课你看看吧。 | Hěn búcuò! Míngtiān shàngkè nǐ kànkan ba. | Bagus kok! Besok di kelas kamu lihat sendiri ya. | Pretty good! Have a look tomorrow in class. | ดีมากเลย พรุ่งนี้ตอนเรียนดูเองนะ | Đẹp lắm! Mai lên lớp bạn xem nhé.
 rkw: 不错 看看
 new: 我也想洗洗头，你等等我，好吗？ | Wǒ yě xiǎng xǐxi tóu, nǐ děngdeng wǒ, hǎo ma? | Aku juga mau keramas, tunggu aku sebentar ya? | I want to get my hair washed too. Can you wait for me a bit? | ฉันก็อยากสระผมด้วย รอฉันแป๊บนึงได้ไหม | Mình cũng muốn gội đầu, bạn đợi mình một chút nhé?
