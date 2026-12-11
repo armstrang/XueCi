@@ -1,0 +1,26 @@
+# Test fixture for make_lesson.py and lesson_test (not the real content: content/lesson/ is written elsewhere)
+
+## h3-05
+scene: h3-05
+cast: ni wangdan suhaimi
+narr: 王丹 baru seminggu di kantor. Besok pagi ada rapat penting. | 王丹 has been at the office a week. There's a big meeting tomorrow. | 王丹 เพิ่งทำงานได้หนึ่งสัปดาห์ พรุ่งนี้มีประชุมสำคัญ | 王丹 mới đi làm một tuần. Sáng mai có cuộc họp quan trọng.
+task: File-nya tidak bisa dibuka. Minta tolong 苏海蜜. | The file won't open. Ask 苏海蜜 for help. | ไฟล์เปิดไม่ได้ ขอให้ 苏海蜜 ช่วย | Tệp không mở được. Nhờ 苏海蜜 giúp.
+try: 麻烦你帮我看一下，这个文件我打不开。 | Máfan nǐ bāng wǒ kàn yíxià, zhège wénjiàn wǒ dǎ bu kāi. | Tolong lihat sebentar, file ini tidak bisa kubuka. | Could you take a look? I can't open this file. | ช่วยดูหน่อย ไฟล์นี้ฉันเปิดไม่ได้ | Phiền bạn xem giúp, tệp này mình không mở được.
+kw: 麻烦 帮 打不开
+spot: 电脑 | 0.30 0.55
+spot: 同事 | 0.72 0.40
+spot: 会议 | 0.55 0.20
+spot: 问题 | 0.42 0.70
+pat: 3-048
+make: Pintunya tidak bisa dibuka. | The door won't open. | ประตูเปิดไม่ได้ | Cửa không mở được. | 门打不开 ; 门开不了 ; 打不开门
+make: Kamu tidak bisa menyelesaikannya hari ini. | You can't finish it today. | วันนี้ทำไม่เสร็จ | Hôm nay bạn làm không xong. | 今天做不完 ; 今天我做不完
+trap: avoid | 我不能打开这个文件 | 我打不开这个文件 | Kalau gagal karena keadaan, pakai 打不开, bukan 不能打开. | When it fails for a reason, say 打不开, not 不能打开. | ถ้าทำไม่ได้เพราะสถานการณ์ ใช้ 打不开 ไม่ใช่ 不能打开 | Khi không làm được vì hoàn cảnh, dùng 打不开, không dùng 不能打开.
+msg: suhaimi | 文件打开了吗？还要我帮忙吗？ | Wénjiàn dǎkāi le ma? Hái yào wǒ bāngmáng ma? | File-nya sudah terbuka? Masih perlu kubantu? | Did the file open? Need more help? | เปิดไฟล์ได้หรือยัง ยังต้องให้ช่วยไหม | Mở được tệp chưa? Còn cần mình giúp không?
+reply: 打开了，不用了，谢谢你！ | Dǎkāi le, búyòng le, xièxie nǐ! | Sudah, tidak usah, terima kasih! | It opened, no need, thank you! | เปิดได้แล้ว ไม่ต้องแล้ว ขอบคุณนะ | Mở được rồi, không cần nữa, cảm ơn bạn!
+rkw: 打开 谢谢
+new: 王丹，会议室的门打不开，你有办法吗？ | Wáng Dān, huìyìshì de mén dǎ bu kāi, nǐ yǒu bànfǎ ma? | 王丹, pintu ruang rapat tidak bisa dibuka, ada cara? | 王丹, the meeting room door won't open. Any idea? | 王丹 ประตูห้องประชุมเปิดไม่ได้ มีวิธีไหม | 王丹, cửa phòng họp không mở được, bạn có cách không?
+nkw: 门 办法
+pair: 遇到 见到
+pair: 打不开 不能打开
+story: 王丹为什么需要帮忙？ | Wáng Dān wèishénme xūyào bāngmáng? | Kenapa 王丹 perlu bantuan? | Why does 王丹 need help? | ทำไม 王丹 ต้องการความช่วยเหลือ | Vì sao 王丹 cần giúp đỡ? | A=文件打不开 | B=电脑坏了 | C=开会迟到了 | A
+allow: 麻烦 文件

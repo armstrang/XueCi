@@ -20,7 +20,8 @@ level goes to the chapter whose topic words (`TOPICS`, English stems) its Englis
 (ties: the earlier chapter). What neither source places is a general word of the level: the engine
 appends it to a chapter as an extra word that the chapter's pillar does not ask for.
 
-Also places each grammar point of the level in the chapter whose sentences use it (`grammar_places`).
+Also places each grammar point of the level in a chapter whose own dialogues use it (`grammar_places`, v2.1); a point no
+dialogue uses stays in the grammar book only (check_content.py checks the rule).
 
 Writes `lib/app/syllabus_core.g.dart` (hanzi and grammar point ids, levels 1-6, keyed by the chapter's first dailyId).
 Run after editing the dialogues, the word list or the chapters' dailyIds:  python3 mobile/tool/make_syllabus_core.py
@@ -162,7 +163,7 @@ HAND = {
  'h2-03': '机场 飞 出国',
  'h2-04': '饭馆 红茶 绿茶 奶茶 咖啡 肉 鱼 介绍 准备',
  'h2-06': '白色 红色 绿色 条 手表',
- 'h2-12': '万 花 完 从 外国 帮忙 离 近 最 快',
+ 'h2-12': '万 花 完 从 外国 帮忙 名 近 最 快',  # 离 is said in h2-01 since v2.1
  'h2-09': '一会儿 快要 动 比 过去 让 正 着',
  'h2-10': '踢 打 经常',
  'h2-15': '意思 有意思 没意思 笑 门口',
@@ -405,30 +406,95 @@ def place(pts, sents, core, inside, hz_words):
     return out, by_use, by_theme
 
 
-def grammar_places(lv, ids, daily, core, full, second):
-    """Each grammar point of the level goes to the chapter whose dialogue or whose words' example sentences use it, nearest to where the book's order would put it (never more than a third of the level away), so a
-    chapter teaches the patterns its own sentences show; a point no chapter uses keeps its place in the book's order.
-    Returns dailyId -> point ids, and how many points a chapter's sentences placed."""
+def place_said(pts, sents, inside, hz_words, pinned=None):
+    """The HSK chapters' rule (v2.1, Josh's content review: "pola bab wajib muncul di salah satu dari dua dialog"):
+    a point goes only to a chapter whose own dialogues ([sents]: turns, model answers, the closing line) use it,
+    every chapter first gets one (a matching), then each other point goes to the chapter nearest to where the book's
+    order would put it (within a third of the level, at most an even share + 2 each). A point no dialogue of the level
+    uses (and a read-only point, which no sentence can show) goes to no chapter: it stays in the grammar book.
+    [pinned] (chapter index -> point id) seats a point first in the chapter whose guided lesson teaches it (its
+    `pat:` line), when that chapter's dialogues use it, so the 法 step's own prompts and the chapter map agree.
+    Returns the point ids per chapter (book order) and the ids no chapter takes."""
+    import make_grammar as mg
+    count = len(sents)
+    uses = []
+    for p in pts:
+        longer = inside(p, hz_words)
+        uses.append([i for i in range(count) if any(mg.fits(p, z, longer) for z in sents[i])])
+    n = len(pts)
+    pos = [min(count - 1, k * count // n) for k in range(n)]
+    # first one point for every chapter (a matching: chapters whose dialogues use few points choose first, each
+    # takes the usable point nearest to its place in the book's order, taking it over from another chapter only
+    # when that one can find another)
+    owner = {}
+    held = set()
+    kof = {p['id']: k for k, p in enumerate(pts)}
+    for i, pid in sorted((pinned or {}).items()):
+        k = kof.get(pid)
+        if k is not None and k not in owner and i in uses[k]:
+            owner[k] = i
+            held.add(k)
+
+    def seat(i, seen):
+        for k in sorted((k for k in range(n) if i in uses[k]), key=lambda k: (abs(pos[k] - i), k)):
+            if k in seen:
+                continue
+            seen.add(k)
+            if k not in owner or seat(owner[k], seen):
+                owner[k] = i
+                return True
+        return False
+
+    have = set(owner.values())
+    for i in sorted(range(count), key=lambda i: (sum(1 for u in uses if i in u), i)):
+        if i not in have:
+            seat(i, set(held))
+    out = [[] for _ in range(count)]
+    for k, i in owner.items():
+        out[i].append(pts[k]['id'])
+    # then the rest, each in the chapter nearest to the book's order that uses it
+    cap = -(-sum(1 for u in uses if u) // count) + 2
+    reach = max(2, round(count / 3))
+    free = []
+    for k, (p, u) in enumerate(zip(pts, uses)):
+        if k in owner:
+            continue
+        if not u:
+            free.append(p['id'])
+            continue
+        best = min(u, key=lambda i: (abs(i - pos[k]) > reach, len(out[i]) >= cap, abs(i - pos[k]), i))
+        out[best].append(p['id'])
+    order = {p['id']: k for k, p in enumerate(pts)}
+    return [sorted(x, key=order.get) for x in out], free
+
+
+def grammar_places(lv, ids, daily, full, second):
+    """Each grammar point of the level goes to a chapter whose own dialogues use it ([place_said]), so a chapter
+    teaches the patterns its story shows. Returns dailyId -> point ids, the ids no chapter takes, and the level's
+    number of points."""
     import make_grammar as mg
     pts = mg.parse(os.path.join(mg.DIR, '%d.txt' % lv), lv)
     order = sorted(range(len(pts)), key=lambda i: (pts[i]['t'], i))
     pts = [pts[i] for i in order]
     hz_words = {d['h'] for d in full if len(d['h']) > 1}
-    zs = {d['h']: d.get('z', '') for d in full if d['l'] == lv}
-    # the chapter's other words as the engine spreads them (from HSK 3: most frequent first, each to the smallest
-    # chapter), so their example sentences, which the chapter's cards show, count too
-    words = [list(c) for c in core]
-    if lv >= 3:
-        taken = {h for c in core for h in c}
-        rest = sorted((d for d in full if d['l'] == lv and d['h'] not in taken), key=lambda d: -(d.get('f') or 0))
-        for d in rest:
-            i = min(range(count := len(ids)), key=lambda i: (len(words[i]), i))
-            words[i].append(d['h'])
-    sents = []
-    for i, did in enumerate(ids):
-        sents.append([z for sc in dialogues(daily, did, second) for z in sentences(sc)] + [zs[h] for h in words[i] if zs.get(h)])
-    out, by_use, by_theme = place(pts, sents, core, mg.inside, hz_words)
-    return {did: out[i] for i, did in enumerate(ids)}, (by_use, by_theme), len(pts)
+    sents = [[z for sc in dialogues(daily, did, second) for z in sentences(sc)] for did in ids]
+    out, free = place_said(pts, sents, mg.inside, hz_words, lesson_pins(lv))
+    return {did: out[i] for i, did in enumerate(ids)}, free, len(pts)
+
+
+def lesson_pins(lv):
+    """The guided lessons' `pat:` lines of the level (content/lesson/N.txt): chapter index (h3-01 = 0) -> point id."""
+    path = os.path.join(ROOT, 'content', 'lesson', '%d.txt' % lv)
+    pins, cur = {}, None
+    if not os.path.exists(path):
+        return pins
+    for line in open(path, encoding='utf8'):
+        m = re.match(r'## h(\d)-(\d+)', line)
+        if m:
+            cur = int(m.group(2)) - 1 if int(m.group(1)) == lv else None
+        elif cur is not None and line.startswith('pat:') and cur not in pins:
+            pins[cur] = line[4:].strip()
+    return pins
 
 
 def bct_core(daily, lex, maxlen):
@@ -504,6 +570,7 @@ def main():
     second = talk2()
     result = {}
     report = []
+    empty = []  # chapters whose dialogues use no grammar point of their level
     for lv, ids in chapters.items():
         missing = [i for i in ids if i not in daily] + [second[i] for i in ids if i in second and second[i] not in daily]
         if missing:
@@ -560,10 +627,14 @@ def main():
                       % (lv, got, total, said, by_hand, by_topic, round(100 * got / total), [len(x) for x in core]))
         for did, ws in zip(ids, core):
             result[did] = sorted(ws)
-        places, (by_use, by_theme), npts = grammar_places(lv, ids, daily, core, full, second)
+        places, free, npts = grammar_places(lv, ids, daily, full, second)
         gram.update(places)
-        report.append('       grammar: %d of %d points placed by the chapter\'s own sentences, %d more by examples about its '
-                      'topic; per chapter %s' % (by_use, npts, by_theme, [len(places[d]) for d in ids]))
+        report.append('       grammar: %d of %d points used by a chapter\'s own dialogues; per chapter %s; %d stay in the '
+                      'grammar book only' % (npts - len(free), npts, [len(places[d]) for d in ids], len(free)))
+        empty += [d for d in ids if not places[d]]
+    if empty:
+        print('\n'.join(report))
+        sys.exit('chapters whose dialogues use no grammar point of their level (give one a line that does): %s' % empty)
     bct = bct_core(daily, lex, maxlen)
     report.append('BCT: words of the book its business dialogue says, per module %s'
                   % ', '.join('%s %d' % (m, len(bct[m])) for m in sorted(bct)))

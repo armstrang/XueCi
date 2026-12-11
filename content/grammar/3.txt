@@ -658,7 +658,7 @@ i: 3-023
 n: jiècí "wèi" 2 | Untuk seseorang: 为 | For someone: 为 | เพื่อใคร: 为 | Cho ai: 为
 fs: 为 + 人 + 动词
 k: 为
-m: 为(了)?[^\s]{1,4}[做服准]
+m: 为(了)?[^\s]{1,4}[做服准]|为(您|你|我|他|她|大家|别人|客人|孩子)们?[^\s，。！？]{0,3}[改换买办写订送安]
 id: 为 = demi atau untuk seseorang: 为大家服务.
 en: 为 is for or on behalf of: 为大家服务.
 th: 为 คือเพื่อ หรือแทน 为大家服务

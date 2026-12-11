@@ -90,11 +90,19 @@ jobs:
         with:
           path: |
             mobile/android/app/libs/sherpa-onnx.aar
-            mobile/android/app/src/main/assets/sherpa
+            mobile/android/asr_pack/src/main/assets
           key: sherpa-${{ hashFiles('mobile/tool/fetch_sherpa.py') }}
 
       - name: Fetch offline speech runtime & models
         run: python3 mobile/tool/fetch_sherpa.py >> ci-out/assets.txt 2>&1
+
+      # v2.1 chapter dialogue voices: only when the release asset voice-pack-v5.zip exists (PENDING-JOSH: Josh uploads
+      # it); never fails the build, without it the dialogues keep the phone's TTS
+      - name: Fetch chapter dialogue voices (optional)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash mobile/tool/fetch_voice_pack.sh
 
       - name: Build APK
         id: apk

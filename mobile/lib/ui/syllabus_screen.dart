@@ -8,15 +8,18 @@ import 'package:flutter/material.dart';
 
 import '../app/app.dart';
 import '../app/grammar.dart' show GPoint;
+import '../app/lesson.dart' show LessonMarks, LessonNav;
 import '../app/syllabus.dart';
 import '../app/syllabus_i18n.dart';
 import '../app/syllabus_content.dart';
+import '../app/term_help.dart';
 import 'daily_talk.dart' show dailyStart;
 import 'focus.dart' show Capsule;
 import 'glass.dart';
 import 'huhu_art.dart';
 import 'icons.dart';
 import 'kit.dart';
+import 'lesson/chapter_sheet.dart' show LessonChapterHead, lessonCta, lessonNext;
 import 'sheet.dart' show openSheet;
 import 'syllabus_scroll.dart';
 import 'theme.dart';
@@ -71,6 +74,12 @@ Future<void> launchSyllabusNextStep(BuildContext context) async {
   }
 
   final ch = snap.hskChapter;
+  // 2.1: the guided lesson of the chapter, until it is played to the end
+  final lessonCh = lessonNext(app, snap);
+  if (lessonCh != null) {
+    LessonNav.open(app, lessonCh.id);
+    return;
+  }
   switch (snap.nextKind) {
     case NextPillarKind.realmExam:
       app.go('bt');
@@ -309,6 +318,11 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
     final isBct = app.bctMode;
     final v = isBct ? _bctView(context, p, copy) : (_selectedLv == 0 ? _stage0View(context, p, copy) : _hskView(context, p, copy));
     final hp = (mq.size.width - 640) / 2 > 16 ? (mq.size.width - 640) / 2 : 16.0;
+    // the plain names on this page, each explained once (v2.1)
+    final terms = [
+      if (TermHelp.show(app, TermHelp.jump)) TermHelp.jump,
+      if (v.done > 0 && TermHelp.show(app, TermHelp.done)) TermHelp.done,
+    ];
 
     final chips = isBct
         ? [
@@ -351,6 +365,16 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
               lead: chips,
             ),
           ),
+          // on a card: the page background (sky art in some themes) is too busy for 12 px text
+          for (final t in terms)
+            Padding(
+              padding: EdgeInsets.fromLTRB(hp, 8, hp, 0),
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(12, 9, 12, 9),
+                decoration: BoxDecoration(color: p.cardC, borderRadius: BorderRadius.circular(14)),
+                child: TermLine(TermHelp.text(app, t)),
+              ),
+            ),
           for (final w in v.top) Padding(padding: EdgeInsets.fromLTRB(hp, 8, hp, 0), child: w),
           const SizedBox(height: 10),
           Padding(padding: EdgeInsets.symmetric(horizontal: hp - 8 < 4 ? 4 : hp - 8), child: v.scroll),
@@ -576,6 +600,10 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
       go: switch (cp.state) {
         ChapterState.testOut => (copy.testOutGo, () => _openChapterTestOut(context, ch)),
         ChapterState.locked => null,
+        _ when !LessonMarks.finished(app, ch.id) || LessonMarks.revisitDue(app, ch.id) => (
+          lessonCta(app, ch.id).$1,
+          () => LessonNav.open(app, ch.id, revisit: lessonCta(app, ch.id).$2),
+        ),
         _ when cp.mastered => (copy.againWords, () => _hskWords(ch)),
         _ when !cp.wordsDone => (copy.nextWords, () => _hskWords(ch)),
         _ when !cp.grammarDone => (copy.nextGrammar, () => _hskGrammar(ch)),
@@ -1146,7 +1174,8 @@ class _HskChapterDetailSheetState extends State<_HskChapterDetailSheet> {
               Text('${ch.index}. ${ch.titleOf(app.lang)}', style: F.s(17, w: FontWeight.w800, c: p.fg)),
               const SizedBox(height: 4),
               Text(copy.pillarProgress(live.pillarsDone), style: F.s(12.5, c: p.soft)),
-              const SizedBox(height: 12),
+              // 2.1: the guided lesson first; the pillars below are free practice
+              LessonChapterHead(ch: ch, onOpen: () => Navigator.of(context).pop()),
               // L1 Contrastive Tip (BFSU — zero academic jargon)
               if (ch.tipOf(app.lang).isNotEmpty) ...[
                 Container(
@@ -1450,7 +1479,7 @@ class _TestOutSheetState extends State<_TestOutSheet> {
 }
 
 /// Compact 2-way harmony card shared by Soul Sea (识海) and BCT Stats (商海):
-/// displays Syllabus chapter completion + 5-skill balance + 1-tap Peta 3D button.
+/// displays Syllabus chapter completion + 5-skill balance + 1-tap Peta Bab (chapter map) button.
 class SyllabusSoulCard extends StatelessWidget {
   const SyllabusSoulCard({super.key});
 
@@ -1803,6 +1832,25 @@ class _ChapterCard extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// a one-line explanation of a plain name, shown the first time it is on screen ([TermHelp], v2.1)
+class TermLine extends StatelessWidget {
+  final String text;
+  const TermLine(this.text, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Th.of(context).p;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(padding: const EdgeInsets.only(top: 1), child: Icon2(I.star, size: 13, color: p.gold)),
+        const SizedBox(width: 6),
+        Expanded(child: Text(text, style: F.s(12, c: p.soft, h: 1.3))),
+      ],
     );
   }
 }

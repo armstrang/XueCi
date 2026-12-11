@@ -36,6 +36,11 @@ class Native {
           listenEv?.call(json.decode(c.arguments as String) as Map);
         } catch (_) {}
       }
+      if (c.method == 'asrEv' && c.arguments is String) {
+        try {
+          asrEv?.call(json.decode(c.arguments as String) as Map);
+        } catch (_) {}
+      }
       if (c.method == 'talkRecEv' && c.arguments is String) {
         try {
           talkRecEv?.call(json.decode(c.arguments as String) as Map);
@@ -70,6 +75,9 @@ class Native {
 
   /// while the app listens: {t: ready|begin|rms|partial|end|err, v}
   void Function(Map ev)? listenEv;
+
+  /// while the offline speech model is readied ([asrPrepare]): {t: dl, v: percent} | {t: wifi} | {t: load}
+  void Function(Map ev)? asrEv;
 
   /// while BCT audio is being recorded: {t: rms, v, ms}
   void Function(Map ev)? talkRecEv;
@@ -176,6 +184,33 @@ class Native {
   // ---- speaking practice ----
   Future<bool> canListen() async => (await _call<bool>('canListen')) ?? false;
 
+  /// readies the offline speech model for a speaking screen (Google Play downloads it the first time, then it is
+  /// loaded): 'ready', 'none' (no model for this install: the phone's own recognizer listens) or 'fail'
+  Future<String> asrPrepare() async => await _call<String>('asrPrepare') ?? 'none';
+
+  // ---- Huhu's own pictures (ArtPack.kt, lib/ui/art_img.dart) ----
+  /// where the pictures are: {assets: true} (inside this APK: read each with [artRead]), {dir: path} (Play's
+  /// on-demand pack folder) or null (not on the phone)
+  Future<Map?> artLocate() => _call<Map>('artLocate');
+
+  /// one picture from the APK's own assets ('words/82f9_679c.webp')
+  Future<Uint8List?> artRead(String path) => _call<Uint8List>('artRead', path);
+
+  /// asks Google Play for the picture pack, quietly: 'ready', 'wait' (Play waits for Wi-Fi), 'none' or 'fail'
+  Future<String> artFetch() async => await _call<String>('artFetch') ?? 'none';
+
+  Completer<void>? _stopWait;
+
+  /// [f], or null as soon as [listenStop] is called (the learner stopped while the model was being readied)
+  Future<T?> untilListenStop<T>(Future<T> f) async {
+    final stop = _stopWait = Completer<void>();
+    try {
+      return await Future.any<T?>([f, stop.future.then((_) => null)]);
+    } finally {
+      if (identical(_stopWait, stop)) _stopWait = null;
+    }
+  }
+
   Future<List<String>?> listen(String prompt) async {
     final s = await _call<String>('listen', prompt);
     if (s == null) return null;
@@ -209,6 +244,26 @@ class Native {
     return mock == null ? _call<T>(method, argument) : await mock(method, argument) as T?;
   }
 
+  // ---- chapter dialogue voices (v2.1, VoicePack.kt) ----
+  /// the clip index json ({"v":1,"clips":[names]}) when the clips are on the phone, else null
+  Future<String?> voiceIndex() => _call<String>('voiceIndex');
+
+  /// plays one clip; true once it was heard (or stopped), false when it could not play
+  Future<bool> voicePlay(String name, {bool slow = false}) async =>
+      await _call<bool>('voicePlay', {'name': name, 'slow': slow}) ?? false;
+  Future<void> voiceStop() => _call('voiceStop');
+
+  // ---- the learner's own recordings of 你's lines (v2.1 你, OwnVoice.kt) ----
+  /// keeps the last [talkRecord] as the line [name]; false when there was none or it could not be written
+  Future<bool> ownKeep(String name) async => await _call<bool>('ownKeep', name) ?? false;
+
+  /// plays the line [name]; true once heard (or stopped), false when there is no such recording
+  Future<bool> ownPlay(String name) async => await _call<bool>('ownPlay', name) ?? false;
+  Future<List<String>> ownList() async => [for (final x in await _call<List<Object?>>('ownList') ?? const []) '$x'];
+
+  /// deletes the line [name], or every recording when null
+  Future<void> ownDelete([String? name]) => _call('ownDelete', name);
+
   Future<bool> talkAudioSupported() async => await _talkCall<bool>('talkAudioSupported') ?? false;
   Future<bool> talkDownloadOnDevice() async => await _talkCall<bool>('talkDownloadOnDevice') ?? false;
   Future<Map<Object?, Object?>?> talkRecord() => _talkCall<Map<Object?, Object?>>('talkRecord');
@@ -226,7 +281,12 @@ class Native {
     return [for (final text in json.decode(result) as List) '$text'];
   }
 
-  Future<void> listenStop() => _call('listenStop');
+  Future<void> listenStop() {
+    final w = _stopWait;
+    _stopWait = null;
+    if (w != null && !w.isCompleted) w.complete();
+    return _call('listenStop');
+  }
 
   Future<bool> micGranted() async => (await _call<bool>('micGranted')) ?? false;
   Future<void> openAppSettings() => _call('openAppSettings');

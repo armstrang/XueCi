@@ -40,7 +40,7 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
 - **Progress keys never change** (users' data): `mm_stats`, `mm_lang`, `hsk16_ui`, `hsk16_theme`, `hsk16_known`, `xc_mem`,
   `xc_log`, `xc_logA`, `xc_goal`, `xc_w`, `xc_fit`, `xc_onb`, `xc_lvl` (+ `th`, `pt`, `gate`, `gs`, `stab`, `hist`),
   `xc_rem`, `xc_tests`, `xc_rest`, `xc_game`, `xc_amb`, `xc_note`, `xc_schema`, `xc_days`, `xc_bk`, `xc_res`, `xc_fx`,
-  `xc_fxd`, `xc_mock`, `xc_legacy`, `xc_dn`, `xc_spk` (v1.4: HSKK — `n` where each list's walk stands, `c` counts, `m` mocks), `xc_gram` (v1.6: grammar point id → [d, s, t, n, right], FSRS with the learner's parameters; in backup codes as `gram`); `xc_rw` (Dec 2026 rewards: `g` earned, `u` unit seals, `t` title worn, `p` waiting for the sheet, `c` charms, `f` failed breakthroughs; backup `rw`), `xc_ear` (Sharp Ear: `p` pair → days right, `w` own confusions; backup `ear`), `xc_wrap` (weekly look-back rows by Monday's day, `seen`; backup `wrap`); Android SharedPreferences `reminder`, `widget`. Schema `xc_schema` = 3; a data format
+  `xc_fxd`, `xc_mock`, `xc_legacy`, `xc_dn`, `xc_spk` (v1.4: HSKK — `n` where each list's walk stands, `c` counts, `m` mocks), `xc_gram` (v1.6: grammar point id → [d, s, t, n, right], FSRS with the learner's parameters; in backup codes as `gram`); `xc_rw` (Dec 2026 rewards: `g` earned, `u` unit seals, `t` title worn, `p` waiting for the sheet, `c` charms, `f` failed breakthroughs; backup `rw`), `xc_ear` (Sharp Ear: `p` pair → days right, `w` own confusions; backup `ear`), `note['tp']` (Tone Pairs tally; backup `tp`), `xc_wrap` (weekly look-back rows by Monday's day, `seen`; backup `wrap`); Android SharedPreferences `reminder`, `widget`. Schema `xc_schema` = 3; a data format
   change = a new migration + schema + a test in `store_test`; migrations never delete keys.
 - **Moving progress from the earlier version** (first start): `App.boot` asks `Native.legacy()` when the store has no
   `xc_schema`; `MainActivity` opens a hidden WebView on the old origin `https://appassets.androidplatform.net`
@@ -190,7 +190,7 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
     a page built during a move no longer steals the back button (Bicara BCT A/B → Home). `page_motion_test`
     (FILM=1 → `test/film/`, not committed).
   - **v14 · mulus** (Dec 2026, Josh's grill answers on alpha-58: "still laggy" on a Snapdragon 8s Gen 4, BCT B needs
-    guiding words, HSKK like the real exam): a hidden frame meter (`frame_meter.dart`; Help › About: tap the heading 5×;
+    guiding words, HSKK like the real exam): a hidden frame meter (`frame_meter.dart`; Help › About: tap the heading 5× (7× opens the review mode below and puts the meter back);
     `note['fm']`; each page change records Flutter's own frame timings on the phone, ui/gpu worst/median, in a pill at
     the top); page springs quicker (`Spr.zoom` .36/.92, `Spr.close` .3/1, stage `eps` .004), a closing page and its
     own painting fade before they are small (no dark block over the tile), Home dims less. HSKK follows the real
@@ -351,6 +351,15 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   its own missions converted (`adoptOldMarks`). `talk2.py` keeps the learner's voice the bank's: Thai ผม/ครับ (เรา
   among friends), one pronoun per speaker in Vietnamese and Indonesian. Core-word coverage per level: HSK 3 60 %,
   4 37 %, 5 28 %, 6 22 %.
+  **Graded readings** (Bab Hidup 2.1, plan 5.7): one reading per HSK 4–6 chapter in `content/story/h4.txt`…`h6.txt`
+  (format in `docs/bab-hidup.md`: cast, zh 120–250 hanzi, py, id/en/th/vi, `new:` 15–25 level words no chapter
+  dialogue says (HSK 5 up to 28, PENDING-JOSH), 3 questions A/B/C). `python3 mobile/tool/make_story.py [--report]`
+  checks fonts, secret words, every word within the level (cast names allowed), `new:` words said and untaught, answers
+  not copied from the text, then writes `assets/data/story.json` + `syllabus_story.g.dart`; `make_assets.py` runs it
+  (does nothing without story files). Chapters carry these as `SyllabusChapter.storyWords`, apart from `words`/`core`,
+  so the word pillar asks finished chapters for nothing new and `syllabus_core_v1.g.dart` stays frozen. With the
+  readings: HSK 4 70.6 %, 5 60.1 %, 6 46.0 % (6 stays under its 60 % goal at 25 a reading). Cast glyphs 刘 娜 are
+  not yet in the font subset: `make_fonts.py` now reads `content/story` and `content/lesson`; re-run it with `fonts-src/`.
   Home's word-of-the-day chip stays removed (Josh, Dec 2026: "clean look"); the Today card is the chapter card.
 - **Realms** (Josh's cultivator idea): 凡人 (0, untested), 炼气 筑基 金丹 元婴 化神 渡劫 (1–6 = HSK 1–6), 飞升 (7). Only
   tests change the realm. Stages 初期/中期/后期/圆满 = progress <25/25–50/50–80/≥80 %, progress = (solid words + ½ × the
@@ -369,6 +378,7 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   - `app/rewards.dart` `RewardBook` (`xc_rw`) + `data/reward_data.dart` (`rwDefs`: 17 medals = Huhu in a costume each, 4 titles = hanging scrolls, 5 streak treasures 7/30/100/180/365; `rwQuotes` = the audited classical lines, 4 languages; unit seals share line 28). `check()` (on Home 520 ms after arriving, with `charmTick` and `wraps.keep`, so a page move never pays for it; after a paper, after Sharp Ear) gives what `facts()` meets; the first check ever gives what the learner already had in one welcome sheet, seals quietly. Charm 护身符: 1 per 30 days of a run (2 held), `charmTick()` mends a day just missed (yesterday or the day before) through `LM.keep` (days that hold `streak()` like practice) and `LM.streakGap()`. Pictures: `art/badges.html` → `node art/make_badges.js` → `mobile/assets/badges/<id>.png` (288 px) + `art/badges-preview.png` (look at it). UI `ui/rewards.dart`: `CollectionRow` (Soul Sea), `RewardsScreen` (route `koleksi`), `openReward`, `openNewRewards` (stamp + `Hx.seal`, `app.onRewards` on Home), worn title as a red tag beside the Soul Sea title.
   - `app/wrap.dart` `WrapBook` (`xc_wrap`): each finished week summed once (`keep()`, a year back at most; the log is read once and split by week), month = weeks whose Thursday is in it, year = months. `due()`: the 1st–7th the month (January: the year), else last week, until opened. Home shows `WrapPill` in place of the date (no new row); `ui/recap.dart` `RecapScreen` (route `recap`, `app.recapOpen`; null = archive): swiped cards days/words/accuracy/simulations/rewards/advice (`AdviceList(max: 2)`). Not yet: sharing a month/year as an image.
   - `app/ear.dart` `EarBook` (`xc_ear`) + `mobile/tool/make_ear.py` (→ `assets/data/ear.json`, HSK 1–6 only: one syllable differs by tone, or initial zh/z ch/c sh/s l/n f/h r/l, or final an/ang en/eng in/ing ian/iang uan/uang; no neutral tone; single-character polyphones out; `--report` lists them). Own pairs = listening answers that picked the other word ≥2 times. Forms: which hanzi / same or different / which word in the sentence (HSK 3+). Passed = right on 3 days; form 1 and 3 answers go through `LM.answer(q 'l')`. `ui/ear_screen.dart` (route `ear`, from the quiz settings sheet and the guidance).
+  - **Tone Pairs + Dictation (v2.1 practice)**: two more modes in Sharp Ear (`earMode` 0 ear / 1 tone pairs / 2 dictation, a `SegPill` under the capsule while no run is open; no Home rows). `app/tone_pairs.dart` `TonePairs`: the 20 two-syllable pairs (1–4 × 1–4 + neutral) from HSK 1–4 words up to the learner's level (no 一/不), listen → pick the pair → say it (`SpeakArea` only when `app.canListen`); tally per pair in `note['tp']` (pair → [right, asked], halved past 24), weak = <70% after 3; backup `tp` (replace sets, merge keeps the larger count). `app/dikte.dart` `Dikte` + `mobile/tool/make_dikte.py` (→ `assets/data/dikte.json` via make_assets: chapter dialogue lines, slots filled from the first variant, one syllable per hanzi; `--report` lists lines left out): type pinyin (`markPinyin`: letters aligned, tone numbers or marks, v = ü, 一/不 sandhi and neutral accepted) or order `LM.pieces`; long lines cut into sentences (`parts()`, phone voice, no translation). `VoicePack` plays whole unfilled lines, else `speak`. Grades: `app/practice_grade.dart` `gradeWord` (met words only, never Easy) — tone pairs `l`/`s`, dictation pinyin `l`, order `c`. UI `ui/tone_pairs_view.dart`, `ui/dikte_view.dart`, `ui/practice_kit.dart`; tests `test/practice_test.dart`, `test/practice_screens_test.dart` (shots `pr-*`, own contrast loop).
   - Exam date: the goal's `t: 'exam'` (already planned by the engine) now counts down in the Today card's pill (`ui/exam_date.dart` `examPill`); after the date one sheet asks the result (`goal.res` 1/0/-1; 1 gives 金榜). Official 2027 dates were not published when checked (Dec 2026), so no quick picks yet; BCT dates are not a goal yet.
   - `app/weak.dart`: `xc_mock` rows of written papers keep `{kind: [right, asked]}` at index 7 (index 6 then 0/1); a practice type (`weakQ`) is weak when <60 % in 2 of its last 3 papers with ≥8 questions, until the latest is ≥70 %; `Runner._withWeak` puts ≤6 such questions into the day's session once a day (`note['wk']`); the guidance shows it with its evidence (`'weak'`), and own sound-alike confusions (`'ear'`).
   - Soul Sea (Josh): the guidance, today's trial, cultivation days, rest and realm history cards are gone (guidance stays in the realm sheet, days in the header calendar); the three journey tiles are one short strip.
@@ -535,9 +545,73 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   not work on his phone); don't bring it back. `speech.dart` `hanDigits` turns digits the recognizer writes ("10") into
   hanzi (十) before marking. The HSK simulation is not a Quiz type: the Tests tab sets `app.mockMode` (not saved, off
   when leaving the Quiz screen).
+- **BCT scoring honesty (2.1)** (Dec 2026; the synthetic-voice check in `asr-compare/HASIL.md` found 13.4 % of hard
+  utterances falsely accepted with perfect text): `talk/honesty.dart` (part of nlu.dart) takes back `+` frames the
+  words do not support, each by a named `HonestyRule` (askedNotDone, reasonDenied, undecided, admissionUnsaid,
+  denialUnsaid, reasonForRefusal, hearsay, onTime, supposedOnly, topicTurnedDown, wordsNotMeant, deniedNotDone,
+  refusalNotReason, choiceAsked, explainedAway, otherShopsSale, reportedOffer; `TalkNlu.honestyLog`); it never adds a
+  frame. The model reads quotes out of the speaker's own words for every act but deny_fault/refuse. Practice tasks
+  (`practiceAccepted`, `_practiceCommitments` in dialog.dart): a question across a comma, 没办法/无法, a plan given up
+  (本来想…), a clause taken back (…现在不行了), a hedge or complaint about the detail (太长, 有点难, 还在核实, 没空), and
+  the detail split from the action when something else is offered (只能, 最多) commit to nothing. Method: false accept =
+  a hard utterance (tags negation/hypothetical/question/quote/offtopic) given a `+` frame the gold lacks, with the app
+  model (`dart run tool/talk_eval.dart CORPUS model=../content/talk/model/talk_model.json [before] [falses] [gate]`);
+  practice = `test/talk/practice_cases.dart` (every task × both details: model, polite, creative, hand-written right
+  replies; wrong detail, refusal, question, hedge, echo, other task, off-topic, action/detail only, given up, boss's
+  yes). Numbers (before → after): blind_final FA 13.4 → 4.0 % (27 → 8 of 201), blind_val 14.9 → 3.6 %, blind2 6.3 →
+  5.2 %, blind3 6.0 → 4.0 %, blind4 0.7 → 0.7 %, dev 9.8 → 7.8 %; true positives unchanged in every corpus (blind_final
+  tp 515, fn 96); practice FA 17.6 → 0 % (117 → 0 of 664), FR 0.8 → 0 % (2 → 0 of 247), creative replies all pass.
+  The rules were tuned on blind_final and blind_val (no longer blind); blind2/3/4 and dev were not. `talk_honesty_test`.
 - **Recognizer "ding"** (v1.5): `Listen.kt` mutes only the media stream (`Quiet`) while it listens and gives it back
   ~0.7 s after the end (a crash is repaired at the next start); ring/notification streams are left alone on purpose
   (they share the ringer on many phones). Unverified on Josh's phone until he tests an alpha.
+- **Guided lesson (2.1)** (`app/lesson.dart` builder, `app/lesson/` data/marks/grade, `app/chapter_quiz.dart`,
+  `ui/lesson.dart` route `lesson` + `ui/lesson/*.dart` one file per step; contract `docs/bab-hidup.md`): each HSK 1–6
+  chapter is one lesson of nine steps 景 识 仿 法 演 写 用 验 结 (`LStep`), built from what the chapter has (dialogue 1 =
+  `dailyId`, dialogue 2 = `talk2`, `pillarWords`, its grammar) plus an optional hand-written block
+  (`content/lesson/<level>.txt` → `assets/data/lesson.json`, checked by `tool/make_lesson.py`, run from
+  `make_assets.py`; no file = an empty one) and, at HSK 4–6, the reading in `assets/data/story.json` (read
+  defensively). Open with `LessonNav.open(app, chapterId, revisit:)`. One main button per screen; steps without
+  content (no new words, no pattern) are passed over. Every action is graded through `LM.answer` by `LessonGrader`
+  (Good/Hard/Again set by the answer time, never Easy). Progress only in `note['sl']` {chapterId: {st, d, rv, sp, q,
+  rq, try, ok}} and `note['sp']` {grammarId: [days]}, both in backups next to `sy` (merge: furthest step, best
+  scores). A finished lesson opens the next chapter (`_pillars` rawDone) and plans the revisit 回 3 days later
+  (Home's Today card swaps its meta line for "Kembali ke …"); the 好 seal only at the revisit (`LessonMarks.canSeal`:
+  both quizzes ≥ 80 %, unaided speaking ≥ 70, ≥ 80 % core words level ≥ 7, words met new passed `f` and `s` on a later
+  day, the pattern right on two days), else it comes back in 2 days. The chapter quiz (8 questions, revisit 5) uses
+  only the chapter's words, lines and pattern plus due words; wrong options come from traps, `pair:` lines and
+  `lm.similar`, never random level words; it is not the general Quiz tile. The old pillars stay below the lesson in
+  the chapter sheet as *Latihan bebas*. The close shows the quiz per part (`ChapterQuiz.byPart`: sound, characters,
+  words, pattern, story) and offers *Bab berikutnya* in the same screen; a lesson that cannot be built shows the
+  empty state with a way to the free practice. `make_lesson.py`'s level check cuts a line so that the fewest pieces
+  are above the level (四个人 = 四|个|人), skips the cast's names (also 晓露 alone) and `allow:` words;
+  `make_fonts.py` reads `content/lesson` and `content/story` too, so re-run it (with fonts-src) once their cast names
+  (刘, 娜) land. Tests: `lesson_test.dart`; screenshots `lesson_shots_test.dart` (`--update-goldens`). Defaults
+  marked `PENDING-JOSH` in the code.
+
+## Content checks (v2.1, bab-hidup p0)
+
+- `python3 mobile/tool/check_content.py` (needs `jieba`; CI: `.github/workflows/content-check.yml`, PRs and non-main pushes only) checks: chapter dialogues use no word above their level unless `content/review/known_above.tsv` lists it (baseline; `--update-known` rewrites it, only when Josh approves new words), every chapter's grammar points fit its dialogues and the generated map is current, no duplicate talk titles per language, core words have 4 meanings, art manifest has a licence, and no sealed words in public content. Lesson/story blocks (`content/lesson/*.txt`, `content/story/h*.txt`) and `content/story/cast.txt` are checked leniently (fatal only with `--strict`).
+- Grammar placement since v2.1 (`make_syllabus_core.place_said`): a point goes only to a chapter whose dialogue sentences use it (a matching gives each chapter one first); points no dialogue uses stay in the grammar book only. A chapter must have at least one point, or the generator stops. Edit dialogues, never the placement rule.
+- Finished chapters stay finished: `syllabus_core_v2.g.dart` freezes the v2.0 maps (never edit it); `note['sy3']` runs once and adds every chapter that was done under them to `sy.dn`. Backups export `syv: 3`; restoring an older one (`syv` < 3) re-runs that step.
+- `TermHelp` (`term_help.dart`): one-line explanations of Peta Bab, Pindah level and Selesai, each shown once; seen terms live in `note['tm']`.
+- Cast: `content/story/cast.txt` (the learner is 你, cast `ni`, from the 你 profile in `app/me.dart` with tokens `{ME}` `{TA}` `{GUO}`; 王丹 is the close friend; roles `PENDING-JOSH`). Every cast hanzi must be in the font subset.
+- Review mode for Josh (plan 5.5; `lib/app/review.dart`, `lib/ui/review_sheet.dart`, `test/review_test.dart`): About › tap the heading 7× within 1.5 s per tap (5× toggles the frame meter; going on to 7× toggles it back, so the meter ends as it was, and opens the review). Per level and chapter it lists the core words (4 meanings + example), both dialogues line by line (title, each turn's other-person line and model answer, closing), the grammar points, and the lesson block / story fields when `assets/data/lesson.json` / `story.json` exist (looked up in the asset manifest; absent = hidden). Each row: ✓ ok, ✎ ubah (note), ✗ buang, stored in `note['rv']` as `{"kind:id": [verdict 1–3, yyyymmdd, note?]}` (kinds `w` word id, `d` `<talkId>:<turn>:a|b` / `:t` / `:c`, `g` point id, `l`/`s` `<chapter>:<field>`; a word or point shared by chapters has one mark). "Salin hasil" / "Bagikan" export one text (`# huhu-review 1`, then `verdict⇥kind⇥id⇥date⇥note⇥text`). Apply it with `python3 mobile/tool/apply_review.py export.txt`: upserts `content/review/status.tsv` (kind kata/dialog/pola/pelajaran/cerita, id, status ok/ubah/buang, date, note; newest date wins) and prints the edits with the file to change; it never edits content. `Review.levelReviewed` / `reviewedLabel` (every row of every chapter of a level has a verdict) gate the "Diperiksa penerjemah Mandarin" line, shown nowhere yet.
+
+## Pictures (art)
+
+- Huhu's own "ink and seal" pictures, drawn in code: `python3 mobile/tool/make_art.py` writes the SVG sources to
+  `content/art/{cast,scenes,words}/` with `manifest.tsv` and `LICENSES.tsv` (every row "karya sendiri"); `--check`
+  (no `<text>`, no images or links, a licence per row), `--render` (cairosvg + Pillow: WebP, words 256 px, scenes
+  720 px, into the git-ignored `mobile/android/art_pack/src/main/assets/art/` with `index.txt`), `--samples DIR`.
+  The drawing lives in `mobile/tool/artlib/` (palette in `ink.py`, the fixed cast in `cast.py`, place templates in
+  `places.py`, one scene per chapter in `scenes.py`, word pictures in `words_*.py`). A `spot:` line in a lesson
+  file places a thing in its chapter's scene. Never third-party art, photos or AI image models; no text inside.
+- Delivery mirrors the speech model: Play gets the on-demand pack `art_pack` (only with `XC_PLAY=1` and only when
+  rendered), the APK outside Play carries the pictures in its assets. `ArtPack.kt` behind `artLocate`/`artRead`/
+  `artFetch`; `lib/ui/art_img.dart` (`ArtStore`, `ArtImg`) loads, caches (20 MB) and fades in, and falls back to the
+  hanzi (words) or nothing (scenes, people). Word pictures go on the card's back only (the front would give the
+  meaning away) and in the peek. CI renders them next to the speech-model step and never fails on them.
 
 ## Android release build
 
@@ -554,26 +628,67 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   - `com.android.billingclient.api.**`: Google Play Billing 8 client (`Donate.kt`; AAR also bundles consumer rules).
   - `com.k2fsa.sherpa.onnx.**` + `native <methods>`: JNI classes, constructors, fields, and native methods read by name
     from `libsherpa-onnx-jni.so` (`NeuralAsr.kt`).
+  - Play Asset Delivery (`com.google.android.play:asset-delivery`, `AsrPack.kt`) ships its own consumer rules; no
+    extra keep rule was added.
 - **Reading R8 failures:** locally inspect `mobile/build/app/outputs/mapping/release/missing_rules.txt` after a failed
   release build; in CI check the `"Build signed APK"` step of `.github/workflows/build-apk.yml` or `build.txt` on branch
   `ci-out/main` (pushed by `.github/workflows/flutter.yml`).
-- **Offline speech recognition (`mobile/tool/fetch_sherpa.py`, `SherpaPack.kt`, `NeuralAsr.kt`):** downloads
+- **Offline speech recognition (`mobile/tool/fetch_sherpa.py`, `AsrPack.kt`, `NeuralAsr.kt`, since v2.0.6):** downloads
   `sherpa-onnx-2.0.3.aar` (~50 MB) and `sherpa-onnx-streaming-zipformer-multi-zh-hans-int8-2023-12-13` (14,000-hour
-  multi-domain Mandarin Zipformer2 int8, 72.8 MB raw — Apache-2.0; notices in `mobile/assets/legal/licenses.txt`, plus
-  0BSD/Public Domain for `org.tukaani:xz`). Bundled `vits-icefall-zh-aishell3` TTS was removed (robotic); TTS now uses
-  the phone's system voice (`SpeechEngine.kt`, offline-first `zh-CN`/`Hans`, then network system voice / `zh-TW`/`zh-SG`
-  fallback, no forced startup download popup; stale `noBackupFilesDir/sherpa/tts` is auto-cleaned on startup).
-  `fetch_sherpa.py` packs the ASR model deterministically into `assets/sherpa/asr.tar.xz` (**55.5 MiB / 58.2 MB**) +
-  `asr.sha256` (`noCompress += "xz"`). At first launch after install or model-changing update, `SherpaPack.kt`
-  atomically extracts it **once** into `context.noBackupFilesDir/sherpa/asr/` (verified by `.ready` SHA-256 stamp;
-  subsequent launches skip extraction in <1 ms) and `NeuralAsr` loads directly from disk via `newFromFile`
-  (`assetManager = null`, `modelType = ""` auto-detects `zipformer2`). Gitignored and never committed; cached in CI with
-  `actions/cache` keyed on `hashFiles('mobile/tool/fetch_sherpa.py')`. Resulting `arm64-v8a` release APK is **114 MiB
-  (119.2 MB)**; `flutter.yml` keeps the APK out of `ci-out/<branch>` (GitHub 100 MB git file limit) and publishes it as
-  a GitHub Release asset (`XueCiMandarin-alpha.apk`) on `main`.
+  multi-domain Mandarin Zipformer2 int8, 72.8 MB raw — Apache-2.0; notices in `mobile/assets/legal/licenses.txt`).
+  Bundled `vits-icefall-zh-aishell3` TTS was removed (robotic); TTS uses the phone's system voice (`SpeechEngine.kt`,
+  offline-first `zh-CN`/`Hans`, then network system voice / `zh-TW`/`zh-SG` fallback, no forced startup download popup).
+  `fetch_sherpa.py` writes the four model files (encoder, decoder, joiner, `tokens.txt`) as plain files into
+  `mobile/android/asr_pack/src/main/assets/sherpa/asr/` (gitignored, never committed; cached in CI with
+  `actions/cache` keyed on `hashFiles('mobile/tool/fetch_sherpa.py')`). No `.tar.xz`, no unpacking on the phone, no
+  `org.tukaani:xz`. That one folder is used two ways:
+  - **Play bundle (`XC_PLAY=1`):** `settings.gradle.kts` includes `:asr_pack` (`com.android.asset-pack`, pack
+    `asr_pack`, delivery **on-demand**) and `app/build.gradle.kts` adds it to `assetPacks`. Play downloads it the first
+    time a speaking screen opens (`AsrPack.fetch`, `com.google.android.play:asset-delivery:2.3.0`); progress goes to
+    Dart as `asrEv` `{t: dl, v: %}` / `{t: wifi}` (Play's cellular / update question, `showConfirmationDialog`), and
+    the model is read straight from `getPackLocation("asr_pack").assetsPath()/sherpa/asr/` (file paths, no copy).
+    `build-apk.yml` / `play-test.yml` fail when the AAB lacks `asr_pack/assets/sherpa/asr/` or has it in `base/`.
+  - **APK shared outside Play (no `XC_PLAY`, also debug):** the same folder is added as an extra `assets` source dir,
+    so the APK stays one file that works offline; `NeuralAsr` loads it through the AssetManager (`assets/sherpa/asr/`,
+    no copy on disk). `build-apk.yml` fails when the APK lacks it.
+  - **Old copy:** builds before v2.0.6 unpacked `asr.tar.xz` into `noBackupFilesDir/sherpa/asr/` (~73 MB, plus a
+    `.ready` stamp and the retired `sherpa/tts`). `AsrPack.cleanOldCopy` deletes the whole `noBackupFilesDir/sherpa/`
+    on startup ("ready", off the main thread).
+  - **When it loads:** never at app start. Speaking screens (`SpeakArea` in `word_ui.dart`, HSKK run, Bicara BCT,
+    daily talk) call `app.prepareSpeech()` in `initState` (Dart `asrPrepare` → `NeuralAsr.prepare`: download if
+    needed, then load on the file thread). `listenRaw` and the BCT `talkAudioSend` calls wait for it; the learner's
+    stop (`Native.listenStop`) ends the wait. Notices: `spkPrepDl` (download %), `spkPrep` (only when loading takes
+    over 0.7 s), `spkPrepWifi`, `spkPrepFail`. When there is no model (`none`) or it fails, Android `Listen` is used.
+    `canListen` / `talkAudioSupported` answer true for a Play install whose pack is still a download away.
+  - **One lock (v2.0.6 force-close fix):** `recognizerLock` guards getting, using and freeing the native recognizer.
+    Every session/job takes a use (`acquire`, which loads if needed) and gives it back (`putBack`); `createStream`
+    runs under the lock. `unloadRecognizer` (`onTrimMemory`) and `release` (`onDestroy`) never free it while a use is
+    held (they mark `freeWhenIdle`; the last user frees it) and never take the lock on the main thread. A load
+    failure sets `initFailed` for the run (then Android `Listen`).
+  `modelType = ""` auto-detects `zipformer2`. The pre-v2.0.6 arm64-v8a APK was **114 MiB (119.2 MB)** with the xz pack;
+  sizes after this change were not measured yet. `flutter.yml` keeps the APK out of `ci-out/<branch>` (GitHub 100 MB
+  git file limit) and publishes it as a GitHub Release asset (`XueCiMandarin-alpha.apk`) on `main`.
+- **Chapter dialogue voices (v2.1 "Bab Hidup", `mobile/tool/make_voice.py`, `VoicePack.kt`, `lib/app/voice_pack.dart`):**
+  Kokoro v1.1-zh clips ("versi 2", Josh 11 Dec 2026) for every line of the HSK 1–6 chapter dialogues (`h1-01`…`h6-40`
+  in `content/speak/daily_talk.json`; BCT `ba-`/`bb-` keep TTS): `<talkId>-<turn>-zh[-<variant>].webm` for the other
+  person's lines and `<talkId>-<turn>-re<k>.webm` for their answer to the learner's k-th role-play pick (`pick` lines);
+  你's own lines (`ex`) get no clip since voice-pack-v2 (phone TTS or the learner's own recording); turn 4 = the
+  closing line; a `{slot}` line has one clip per variant, `DailySession.variantIx`), Opus mono 24 kbps WebM. Who speaks:
+  `content/story/voices.tsv` (PENDING-JOSH; `make_voice.py --map` rules, `--check` and `test/voice_pack_test.dart`
+  check it): a friend, classmate, flatmate or the manager is that cast member; a stranger (doctor, clerk, landlord…)
+  is an unnamed role `role:<hanzi>:<m|f>` with a voice outside the cast (`make_voice.py ROLE_VOICES`), shown by its
+  hanzi and no picture (`castLabel`/`roleName`, lesson.json `talks`, `Lesson.talkWhoFor`). Clips are **not in git**: made with `make_voice.py --gen` (sherpa-onnx, read back by the zipformer, see
+  its docstring), packed by `--zip` as `voice-pack-v5.zip` (v3: each dialogue in the voice of the person its chapter shows), which Josh uploads as a release asset; CI
+  (`tool/fetch_voice_pack.sh`, never fails) unpacks it into `mobile/android/voice_pack/src/main/assets/voice/`
+  (gitignored). Play (`XC_PLAY=1` and the clips there): on-demand pack `:voice_pack`, fetched quietly on an unmetered
+  network when a dialogue screen first asks (`voiceIndex`); APK: in its own assets (`noCompress` webm, MediaPlayer
+  by fd). Dart: `VoicePack.instance.has/play/stop` (+ `variant`, `slow` = time-stretch, never pitch); `play` → false
+  means speak with TTS. `Spk(text, voice: VoiceLine(...))` does that fallback; daily talk passes its lines (a line
+  with an adaptive bridge in front stays TTS). Licence: `content/story/VOICE-LICENSE.md`, `assets/legal/licenses.txt`.
 - **ABI splits & native libs (`XC_ABIS`, `packaging.jniLibs.excludes` in `build.gradle.kts`):** sideload/alpha APKs build
-  `arm64-v8a` only (`XC_ABIS=arm64-v8a`); Play AABs build `arm64-v8a,armeabi-v7a` (estimated ~105 MB 2-ABI AAB, ~89 MB
-  per-device Play download). Because Flutter's Gradle plugin injects its default ABIs (`armeabi-v7a`, `arm64-v8a`,
+  `arm64-v8a` only (`XC_ABIS=arm64-v8a`); Play AABs build `arm64-v8a,armeabi-v7a` (before v2.0.6: estimated ~105 MB 2-ABI
+  AAB, ~89 MB per-device Play download; since v2.0.6 the speech model is an on-demand pack outside that download, new
+  sizes not measured yet). Because Flutter's Gradle plugin injects its default ABIs (`armeabi-v7a`, `arm64-v8a`,
   `x86_64`) into `ndk.abiFilters`, `build.gradle.kts` also enforces `packaging.jniLibs.excludes` for every ABI outside
   `targetAbis` and excludes unused `libsherpa-onnx-c-api.so` and `libsherpa-onnx-cxx-api.so` (`libsherpa-onnx-jni.so`
   only needs `libonnxruntime.so` + Android system libs, verified by `readelf -d` in `flutter.yml`).

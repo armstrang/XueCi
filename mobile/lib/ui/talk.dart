@@ -97,6 +97,8 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
     Native.I.talkAudioDone = _onTalkAudioDone;
     WidgetsBinding.instance.addObserver(this);
     _load();
+    // the offline speech model: downloaded from Play the first time, then loaded (not at app start)
+    unawaited(app.prepareSpeech());
     if (talkListen == null) {
       Native.I.talkAudioSupported().then((supported) {
         if (mounted) setState(() => _audioReview = supported);
@@ -338,6 +340,8 @@ class _TalkState extends State<TalkScreen> with WidgetsBindingObserver {
   Future<void> _transcribeRecording() async {
     final session = _session;
     setState(() => _sending = true);
+    await app.prepareSpeech(); // the model may still be downloading or loading
+    if (!mounted || session != _session) return;
     final heard = await Native.I.talkAudioSend(
       recordedMs: _recordedMs,
       hotwords: _talkHotwords(),

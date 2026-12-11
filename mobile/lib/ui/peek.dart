@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import '../app/app.dart';
 import '../app/haptics.dart';
 import '../data/words.dart';
+import 'art_img.dart';
 import 'glass.dart';
 import 'motion.dart';
 import 'theme.dart';
@@ -94,6 +95,7 @@ class _PeekView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (ArtImg.hasWord(w)) ...[ArtImg.word(w, size: _artPeek), const SizedBox(height: 12)],
           Text(
             w.h,
             locale: const Locale('zh', 'CN'),
@@ -203,3 +205,6 @@ class _Sentence extends StatelessWidget {
 
 /// an overlay's own text style (without one Flutter underlines every line in yellow)
 const _noLine = TextStyle(decoration: TextDecoration.none, color: Color(0xFFFFFFFF), fontSize: 14);
+
+/// the word's picture above its hanzi (art_img.dart), when it has one
+const _artPeek = 104.0;

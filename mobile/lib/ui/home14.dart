@@ -18,8 +18,10 @@ import '../app/app.dart';
 import '../app/haptics.dart';
 import '../app/laoshi.dart';
 import '../app/laoshi_i18n.dart';
+import '../app/lesson.dart' show LessonMarks, LessonNav;
 import '../app/syllabus.dart';
 import '../app/syllabus_i18n.dart';
+import '../app/term_help.dart';
 import '../i18n/l10.dart';
 import 'flight.dart';
 import 'glass.dart';
@@ -33,7 +35,9 @@ import 'qi.dart';
 import 'sky.dart';
 import 'stage.dart';
 import 'splash.dart';
-import 'syllabus_screen.dart' show launchSyllabusNextStep;
+import 'syllabus_screen.dart' show TermLine, launchSyllabusNextStep;
+import 'lesson.dart' show lessonChapter;
+import 'lesson/chapter_sheet.dart' show lessonCta, lessonNext;
 import 'theme.dart';
 import 'world_shift.dart';
 import 'exam_date.dart';
@@ -756,9 +760,7 @@ class _StageStrip extends StatelessWidget {
     const zh = ['初', '中', '后', '圆'];
     final cur = st?.i ?? 0;
 
-    return Padding(
-      padding: EdgeInsets.only(bottom: short ? 8 : 10),
-      child: Row(
+    final row = Row(
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
@@ -797,30 +799,53 @@ class _StageStrip extends StatelessWidget {
               ),
             ),
           ],
-          const Spacer(),
-          Press(
-            onTap: () => app.go('syllabus'),
-            scale: .95,
-            label: '${copy.titleHsk} · ${snap.levelTag}',
-            child: Container(
-              constraints: const BoxConstraints(minHeight: 38),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                color: p.sky.pc,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(copy.mapBtn, style: F.s(12, w: FontWeight.w800, c: p.sky.onPc)),
-                  const SizedBox(width: 2),
-                  Icon2(I.chevRight, size: 13, color: p.sky.onPc),
-                ],
+          const SizedBox(width: 8),
+          // the button keeps to the right and shortens its name on a narrow phone ("Peta Bab" / "Chapter Map", v2.1)
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: Press(
+                onTap: () => app.go('syllabus'),
+                scale: .95,
+                label: '${copy.titleHsk} · ${snap.levelTag}',
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 38),
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: p.sky.pc,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          copy.mapBtn,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: F.s(12, w: FontWeight.w800, c: p.sky.onPc),
+                        ),
+                      ),
+                      const SizedBox(width: 2),
+                      Icon2(I.chevRight, size: 13, color: p.sky.onPc),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
         ],
-      ),
+      );
+    // "Peta Bab" explained once, under the strip (v2.1)
+    final note = TermHelp.show(app, TermHelp.map);
+    return Padding(
+      padding: EdgeInsets.only(bottom: short ? 8 : 10),
+      child: !note
+          ? row
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [row, const SizedBox(height: 6), TermLine(TermHelp.text(app, TermHelp.map))],
+            ),
     );
   }
 }
@@ -1003,7 +1028,11 @@ class _Today extends StatelessWidget {
     }
 
     final quick = min >= 4;
-    final ctaLabel = switch (snap.nextKind) {
+    // 2.1: the chapter's guided lesson until it is played to the end; a revisit due takes the meta line
+    final lessonCh = lessonNext(app, snap);
+    final rvId = LessonMarks.dueRevisit(app);
+    final rvCh = rvId == null ? null : lessonChapter(app, rvId);
+    final ctaLabel = lessonCh != null ? lessonCta(app, lessonCh.id).$1 : switch (snap.nextKind) {
       NextPillarKind.stage0 => copy.ctaStage0(snap.stage0Done + 1),
       NextPillarKind.words => copy.ctaWords(snap.chapterTag, P.newToday, P.revToday),
       NextPillarKind.grammar => copy.ctaGrammar(snap.chapterTag),
@@ -1071,12 +1100,30 @@ class _Today extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 6),
-          Text(
-            copy.chapterMeta(snap.pillarsDone, P.newToday, P.revToday, min),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: F.s(12, c: p.soft),
-          ),
+          if (rvCh != null)
+            Press(
+              onTap: () => LessonNav.open(app, rvCh.id, revisit: true),
+              label: t.lsBackTo(rvCh.titleOf(app.lang)),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 32),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    '回 · ${t.lsBackTo(rvCh.titleOf(app.lang))}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: F.s(13, w: FontWeight.w700, c: Th.of(context).acc),
+                  ),
+                ),
+              ),
+            )
+          else
+            Text(
+              copy.chapterMeta(snap.pillarsDone, P.newToday, P.revToday, min),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: F.s(12, c: p.soft),
+            ),
           SizedBox(height: short ? 8 : 11),
           // 1-Click Direct Execution CTA + 2-minute quick option
           Row(

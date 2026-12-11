@@ -85,8 +85,15 @@ class MainActivity : FlutterActivity() {
         )
     }
 
+    private val asrPack: AsrPack by lazy { AsrPack(applicationContext) }
+    private val artPack: ArtPack by lazy { ArtPack(applicationContext) }
+
+    /** v2.1: the chapter dialogue voices (Play pack voice_pack, or the APK's own assets) */
+    private val voicePack: VoicePack by lazy { VoicePack(applicationContext) }
+    private var voiceUsed = false
+
     private val neuralAsr: NeuralAsr by lazy {
-        NeuralAsr(applicationContext) { ev -> invokeUi("listenEv", ev) }
+        NeuralAsr(applicationContext, asrPack) { ev -> invokeUi("listenEv", ev) }
     }
 
     private val uiSound: UiSound by lazy {
@@ -100,6 +107,9 @@ class MainActivity : FlutterActivity() {
             onDone = { invokeUi("talkAudioDone", null) },
         )
     }
+
+    private val ownVoice: OwnVoice by lazy { OwnVoice(applicationContext) }
+    private var ownUsed = false
 
     private val listener: Listen by lazy {
         Listen(this) { ev -> invokeUi("listenEv", ev) }
@@ -198,16 +208,9 @@ class MainActivity : FlutterActivity() {
                     ready = true
                     uiSound.warmUp()
                     if (speech.state != "init") invokeUi("ttsReady", speech.state)
-                    if (neuralAsr.isBundled()) {
-                        neuralAsr.extractPackOnly()
-                    }
-                    // Clean up legacy extracted TTS pack from earlier alpha installs to reclaim ~31 MB.
-                    widgetIo.execute {
-                        runCatching {
-                            val oldTts = File(applicationContext.noBackupFilesDir, "sherpa/tts")
-                            if (oldTts.exists()) oldTts.deleteRecursively()
-                        }
-                    }
+                    // The speech model loads only when a speaking screen opens ("asrPrepare"), never here.
+                    // v2.0.6: delete the copy older versions unpacked (~73 MB) and the retired TTS pack (~31 MB).
+                    widgetIo.execute { AsrPack.cleanOldCopy(applicationContext) }
                     result.success(null)
                 }
                 "ttsStatus" -> {
@@ -229,6 +232,7 @@ class MainActivity : FlutterActivity() {
                     val pitch = (call.argument<Number>("pitch")?.toFloat() ?: 1.0f)
                     listener.unmuteNow()
                     talkRecording.pause()
+                    if (voiceUsed) voicePack.stop()
                     speech.speak(text, rate, pitch, call.argument<String>("id"))
                     result.success(null)
                 }
@@ -240,6 +244,7 @@ class MainActivity : FlutterActivity() {
                     val pitch = (call.argument<Number>("pitch")?.toFloat() ?: 1.0f)
                     listener.unmuteNow()
                     talkRecording.pause()
+                    if (voiceUsed) voicePack.stop()
                     speech.speakSegments(segments, rate, pauseMs, pitch, call.argument<String>("id"))
                     result.success(null)
                 }
@@ -271,6 +276,7 @@ class MainActivity : FlutterActivity() {
                 }
                 "stopSpeaking" -> {
                     speech.stop()
+                    if (voiceUsed) voicePack.stop()
                     result.success(null)
                 }
                 "openTtsSettings" -> result.success(openTtsSettings())
@@ -312,7 +318,19 @@ class MainActivity : FlutterActivity() {
                     don().products((0 until a.length()).map { a.getString(it) }) { main.post { result.success(it) } }
                 }
                 "donBuy" -> don().buy(call.arguments as String) { main.post { result.success(it) } }
-                "canListen" -> result.success(neuralAsr.isBundled() || canListen() || listener.available())
+                "canListen" -> {
+                    if (neuralAsr.isBundled() || canListen() || listener.available()) {
+                        result.success(true)
+                    } else {
+                        // a Play install before its first speaking screen: the model is a download away
+                        asrPack.available { ok -> result.success(ok) }
+                    }
+                }
+                "asrPrepare" -> neuralAsr.prepare(this, { ev -> invokeUi("asrEv", ev) }) { r -> result.success(r) }
+                // Huhu's own pictures (ArtPack.kt): where they are, one picture from the APK's assets, the Play pack
+                "artLocate" -> result.success(artPack.locate())
+                "artRead" -> artPack.read(call.arguments as? String ?: "") { bytes -> result.success(bytes) }
+                "artFetch" -> artPack.fetch { r -> result.success(r) }
                 "micGranted" -> result.success(micGranted())
                 "listenStart" -> {
                     val args = call.arguments as? Map<*, *>
@@ -321,6 +339,7 @@ class MainActivity : FlutterActivity() {
                     listenHotwords = (args?.get("hotwords") as? List<*>)?.mapNotNull { it as? String } ?: emptyList()
                     // Stop any active TTS or BCT recording before opening the speech recognizer.
                     speech.stop()
+                    if (voiceUsed) voicePack.stop()
                     talkRecording.stop()
                     talkRecording.pause()
                     if (micGranted()) {
@@ -335,10 +354,40 @@ class MainActivity : FlutterActivity() {
                     if (neuralAsr.isBundled()) {
                         result.success(true)
                     } else {
-                        listener.probeOnDeviceSupport { ok -> result.success(ok) }
+                        asrPack.available { here ->
+                            if (here) result.success(true)
+                            else listener.probeOnDeviceSupport { ok -> result.success(ok) }
+                        }
                     }
                 }
                 "talkDownloadOnDevice" -> result.success(listener.triggerOnDeviceDownload())
+                "voiceIndex" -> { voiceUsed = true; result.success(voicePack.index()) }
+                "voicePlay" -> {
+                    voiceUsed = true
+                    listener.unmuteNow()
+                    speech.stop()
+                    talkRecording.pause()
+                    if (ownUsed) ownVoice.stop()
+                    val name = call.argument<String>("name") ?: ""
+                    voicePack.play(name, call.argument<Boolean>("slow") == true) { ok -> result.success(ok) }
+                }
+                "voiceStop" -> { if (voiceUsed) voicePack.stop(); if (ownUsed) ownVoice.stop(); result.success(null) }
+                // the learner's own recordings of 你's lines (OwnVoice): keep the last talkRecord, play, list, delete
+                "ownKeep" -> {
+                    ownUsed = true
+                    val f = ownVoice.file(call.arguments as? String ?: "")
+                    if (f == null) result.success(false) else talkRecording.keep(f) { ok -> result.success(ok) }
+                }
+                "ownPlay" -> {
+                    ownUsed = true
+                    listener.unmuteNow()
+                    speech.stop()
+                    talkRecording.pause()
+                    if (voiceUsed) voicePack.stop()
+                    ownVoice.play(call.arguments as? String ?: "") { ok -> result.success(ok) }
+                }
+                "ownList" -> { ownUsed = true; result.success(ownVoice.list()) }
+                "ownDelete" -> { ownUsed = true; ownVoice.delete(call.arguments as? String); result.success(null) }
                 "talkRecord" -> {
                     if (micGranted()) recordTalk(result)
                     else if (talkMicResult == null) {
@@ -665,6 +714,8 @@ class MainActivity : FlutterActivity() {
 
     override fun onPause() {
         speech.stop()
+        if (voiceUsed) voicePack.stop()
+        if (ownUsed) ownVoice.stop()
         neuralAsr.cancelLive()
         listener.end()
         talkRecording.stop()
@@ -678,6 +729,8 @@ class MainActivity : FlutterActivity() {
         backupFile.release()
         driveSync.release()
         talkRecording.release()
+        if (voiceUsed) voicePack.release()
+        if (ownUsed) ownVoice.release()
         neuralAsr.release()
         listener.release()
         uiSound.release()

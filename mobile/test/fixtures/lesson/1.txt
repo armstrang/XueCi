@@ -1,0 +1,9 @@
+# Test fixture (HSK 1): the first chapter, a short block (no make, no trap: the app falls back to the grammar book)
+
+## h1-01
+cast: ni suhaimi
+narr: Hari pertama di kelas. 苏海蜜 duduk di sebelahmu. | First day in class. 苏海蜜 sits next to you. | วันแรกในห้องเรียน 苏海蜜 นั่งข้างคุณ | Ngày đầu ở lớp. 苏海蜜 ngồi cạnh bạn.
+task: Sapa dia dan sebut namamu. | Greet him and say your name. | ทักทายและบอกชื่อของคุณ | Chào bạn ấy và nói tên của bạn.
+try: 你好，我叫王丹。 | Nǐ hǎo, wǒ jiào Wáng Dān. | Halo, namaku 王丹. | Hi, I'm 王丹. | สวัสดี ฉันชื่อ 王丹 | Xin chào, mình tên là 王丹.
+kw: 你好 叫
+pick: 2 | 我学习汉语一年了。 | Wǒ xuéxí Hànyǔ yì nián le. | Saya sudah belajar bahasa Mandarin satu tahun. | I have been studying Chinese for a year. | ผมเรียนภาษาจีนมาหนึ่งปีแล้วครับ | Tôi học tiếng Trung được một năm rồi. | 一年了？你的汉语很好！ | Yì nián le? Nǐ de Hànyǔ hěn hǎo! | Satu tahun? Bahasa Mandarinmu bagus! | A year? Your Chinese is good! | หนึ่งปีแล้วเหรอ ภาษาจีนของคุณดีมากครับ | Một năm rồi à? Tiếng Trung của bạn tốt lắm!

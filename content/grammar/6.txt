@@ -411,7 +411,7 @@ i: 6-022
 n: jiégòu zhùcí "suǒ" | Apa yang…: 所……的 | What…: 所……的 | สิ่งที่…: 所……的 | Điều mà…: 所……的
 fs: 主语 + 所 + 动词 + 的
 k: 所
-m: 所(说|做|有|学|需|知|见|想)
+m: 所(说|做|有|学|需|知|见|想|在|提|讲|用)
 id: 所 + kata kerja + 的 = apa yang…: 我所知道的 = apa yang kuketahui.
 en: 所 + verb + 的 is what…: 我所知道的 is what I know.
 th: 所 + กริยา + 的 คือสิ่งที่… 我所知道的
@@ -729,7 +729,7 @@ n: qūxiàng bǔyǔ de yĭnshēn yòngfǎ | Arah yang berarti perubahan: 下来,
 fs: 动词/形容词 + 下来/下去/起来/过来
 w: Di sini 下来 bukan "turun". 暗下来 = jadi gelap, 醒过来 = sadar kembali, 胖起来 = mulai gemuk. | Here 下来 doesn't mean "come down". 暗下来 = get dark, 醒过来 = come to, 胖起来 = start getting fat. | 下来 ตรงนี้ไม่ได้แปลว่าลงมา 暗下来 = มืดลง 醒过来 = ฟื้น 胖起来 = เริ่มอ้วน | 下来 ở đây không phải "xuống". 暗下来 = tối dần, 醒过来 = tỉnh lại, 胖起来 = bắt đầu béo.
 k: 过来|起来|下来|下去
-m: (醒|明白|反应|暗|冷|胖|瘦|好|多|少|坚持|传)(过来|起来|下来|下去)
+m: (醒|明白|反应|暗|冷|胖|瘦|好|多|少|坚持|传|慢|静|停|安静)(过来|起来|下来|下去)
 id: Arah dengan makna perubahan: 醒过来 (sadar kembali), 暗下来 (jadi gelap), 胖起来 (mulai gemuk).
 en: Directions showing change: 醒过来 (come round), 暗下来 (grow dark), 胖起来 (put on weight).
 th: ทิศทางแสดงการเปลี่ยนแปลง 醒过来 (ฟื้น) 暗下来 (มืดลง) 胖起来 (อ้วนขึ้น)

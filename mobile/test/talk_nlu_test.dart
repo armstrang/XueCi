@@ -64,7 +64,8 @@ void main() {
   });
 
   group('corpus', () {
-    // dev: written while building the engine; blind_final: written by separate authors, never used to tune it
+    // dev: written while building the engine; blind_final: written by separate authors, not used to tune it until
+    // the 2.1 honesty gate (talk_honesty_test)
     test('dev', () {
       final s = evaluate(nlu, loadCorpus('../content/talk/corpus/dev.jsonl'));
       expect(s.p, greaterThanOrEqualTo(.97));

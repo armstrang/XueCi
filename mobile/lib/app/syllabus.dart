@@ -13,8 +13,11 @@ import '../data/words.dart';
 import '../engine/learn.dart';
 import 'app.dart';
 import 'grammar.dart';
+import 'lesson/marks.dart' show LessonMarks;
 import 'syllabus_core.g.dart';
 import 'syllabus_core_v1.g.dart';
+import 'syllabus_core_v2.g.dart';
+import 'syllabus_story.g.dart';
 import 'syllabus_talk2.g.dart';
 import 'syllabus_tips.dart';
 import 'syllabus_i18n.dart';
@@ -52,6 +55,9 @@ class SyllabusChapter {
   final String? talk2;
   final List<Word> words; // the chapter's words from core.json: its [core] first, then the level's general words
   final int core; // how many of [words] its dialogue says or its topic covers (the word pillar asks for these)
+  /// HSK 4–6: the level's words its graded reading brings (syllabus_story.g.dart, tool/make_story.py); kept apart
+  /// from [words] so the word pillar asks finished chapters for nothing new
+  final List<Word> storyWords;
   final List<GPoint> grammar; // spiral grammar points from grammar.bin
   final List<String> rootChars; // 4–6 high-yield root characters for optional stroke boost
   final Map<String, String> l1Tip; // L1 contrastive pitfall note (id/en/th/vi)
@@ -67,6 +73,7 @@ class SyllabusChapter {
     this.talk2,
     required this.words,
     this.core = 0,
+    this.storyWords = const [],
     required this.grammar,
     required this.rootChars,
     required this.l1Tip,
@@ -467,11 +474,13 @@ class SyllabusEngine {
     return _hskCache.putIfAbsent(lv, () => _buildHskLevel(a, lv));
   }
 
-  /// [legacy]: the chapters as they were before HSK 3–6 got a second dialogue (syllabus_core_v1.g.dart), only to find
-  /// the chapters sealed under those rules once ([_keepOldSeals])
-  static List<SyllabusChapter> _buildHskLevel(App a, int lv, {bool legacy = false}) {
-    final coreOf = legacy ? syllabusDialogCoreV1 : syllabusDialogCore;
-    final gramOf = legacy ? syllabusGrammarV1 : syllabusGrammar;
+  /// [frozen] 1: the chapters as they were before HSK 3–6 got a second dialogue (syllabus_core_v1.g.dart); 2: as they
+  /// were before a chapter's patterns had to be used in its own dialogues (v2.1, syllabus_core_v2.g.dart); only to find
+  /// the chapters finished under those rules once ([_keepOldSeals])
+  static List<SyllabusChapter> _buildHskLevel(App a, int lv, {int frozen = 0}) {
+    final legacy = frozen == 1;
+    final coreOf = switch (frozen) { 1 => syllabusDialogCoreV1, 2 => syllabusDialogCoreV2, _ => syllabusDialogCore };
+    final gramOf = switch (frozen) { 1 => syllabusGrammarV1, 2 => syllabusGrammarV2, _ => syllabusGrammar };
     final specs = _hskSpecs(lv);
     final allWords = a.by(lv);
     final count = specs.length;
@@ -533,8 +542,9 @@ class SyllabusEngine {
       for (var i = 0; i < count; i++) [...(core[i]..sort(byFreq)), ...(extra[i]..sort(byFreq))],
     ];
 
-    // 2. Grammar points: each where the chapter's own dialogue and word sentences use it (syllabusGrammar, made by
-    //    tool/make_syllabus_core.py), else at its place in the book's order (GBook.inBook is ordered by stage)
+    // 2. Grammar points: each in a chapter whose own dialogues use it (syllabusGrammar, made by
+    //    tool/make_syllabus_core.py; v2.1); a point no dialogue uses stays in the grammar book only. The frozen maps
+    //    put a point they lack at its place in the book's order (GBook.inBook is ordered by stage), as before
     final gPts = a.gram?.inBook('h3', lv) ?? const <GPoint>[];
     final gBuckets = List.generate(count, (_) => <GPoint>[]);
     final byId = {for (final g in gPts) g.id: g};
@@ -546,7 +556,7 @@ class SyllabusEngine {
       }
     }
     for (var i = 0; i < gPts.length; i++) {
-      if (placedG.contains(gPts[i].id)) continue;
+      if (frozen == 0 || placedG.contains(gPts[i].id)) continue;
       gBuckets[(i * count ~/ gPts.length).clamp(0, count - 1)].add(gPts[i]);
     }
     for (final b in gBuckets) {
@@ -567,6 +577,11 @@ class SyllabusEngine {
           talk2: legacy ? null : syllabusTalk2[specs[i].dailyId],
           words: List.unmodifiable(buckets[i]),
           core: core[i].length,
+          storyWords: legacy
+              ? const []
+              : List.unmodifiable([
+                  for (final h in syllabusStoryWords[specs[i].dailyId] ?? const <String>[]) ...?byHan[h]?.take(1),
+                ]),
           grammar: List.unmodifiable(gBuckets[i]),
           rootChars: _pickRootChars(buckets[i].take(math.max(core[i].length, math.min(12, buckets[i].length))).toList()),
           l1Tip: switch (syllabusTips[specs[i].dailyId]) {
@@ -713,7 +728,8 @@ class SyllabusEngine {
     final stDone = stSet.contains(ch.id);
     // a chapter sealed before the second dialogues came stays sealed ([_keepOldSeals])
     final sealed = dnSet.contains(ch.id);
-    final rawDone = passedTo || sealed || (wDone && gDone && mDone);
+    // 2.1: a guided lesson played to the end opens the next chapter too (app/lesson.dart)
+    final rawDone = passedTo || sealed || (wDone && gDone && mDone) || LessonMarks.finished(a, ch.id);
     return (
       ch: ch,
       seen: strong,
@@ -735,11 +751,50 @@ class SyllabusEngine {
   /// a first dialogue already played counts for the second too, so nobody loses a seal or must play a mission again.
   /// Marked done in `note['sy2']` (this phone only: a backup carries `dn` and the `t2:` marks themselves, and says with
   /// `syv` that its marks follow these rules; see [adoptOldMarks]).
+  /// Then once more (`note['sy3']`, v2.1): the chapters finished before a chapter's patterns had to be used in its own
+  /// dialogues ([_keepDone]) stay finished.
   static void _keepOldSeals(App a) {
-    if (a.note['sy2'] == 1) return;
-    _convertOld(a, null);
-    a.note['sy2'] = 1;
+    if (a.note['sy2'] == 1 && a.note['sy3'] == 1) return;
+    if (a.note['sy2'] != 1) {
+      _convertOld(a, null);
+      a.note['sy2'] = 1;
+    }
+    if (a.note['sy3'] != 1) {
+      _keepDone(a);
+      a.note['sy3'] = 1;
+    }
     a.saveNote(); // no changed(): this runs while a screen is being built
+  }
+
+  /// The marks of a backup made before v2.1 (`syv` below 3, applied already): its chapters finished under the old
+  /// placement stay finished, as [_keepOldSeals] did on its phone.
+  static void adoptOldDone(App a) {
+    _keepDone(a);
+    a.saveNote();
+  }
+
+  /// Every HSK chapter finished under the placement before v2.1 (syllabus_core_v2.g.dart: its words and patterns then)
+  /// goes into `sy.dn`, so a chapter that gained a pattern or a word in v2.1 is not taken back from anyone.
+  static void _keepDone(App a) {
+    final sy = _sy(a);
+    final mSet = _strSet(sy, 'm');
+    // nothing can be finished without a mission mark, unless the learner knew most words already
+    if (mSet.isEmpty && a.lm.mem.length < 40) return;
+    final dn = _strSet(sy, 'dn');
+    final before = dn.length;
+    final toSet = _strSet(sy, 'to');
+    final gSet = _strSet(sy, 'g');
+    final stSet = _strSet(sy, 'st');
+    for (var lv = 1; lv <= 6; lv++) {
+      for (final ch in _buildHskLevel(a, lv, frozen: 2)) {
+        final r = _pillars(a, ch, toSet, gSet, mSet, dn, stSet);
+        if (r.rawDone && !r.passedTo) dn.add(ch.id);
+      }
+    }
+    if (dn.length != before) {
+      sy['dn'] = dn.toList()..sort();
+      a.note['sy'] = sy;
+    }
   }
 
   /// Before a backup's marks are applied: this phone's own marks are turned to the two-dialogue rules first, so the
@@ -770,7 +825,7 @@ class SyllabusEngine {
       final stSet = _strSet(sy, 'st');
       final played = only ?? Set<String>.of(mSet);
       for (var lv = 3; lv <= 6; lv++) {
-        for (final ch in _buildHskLevel(a, lv, legacy: true)) {
+        for (final ch in _buildHskLevel(a, lv, frozen: 1)) {
           if (only != null && !only.contains(ch.id)) continue;
           final r = _pillars(a, ch, toSet, gSet, mSet, const {}, stSet);
           if (r.rawDone && !r.passedTo) dn.add(ch.id);

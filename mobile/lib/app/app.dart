@@ -27,6 +27,9 @@ import '../i18n/l10.dart';
 import 'bct_prog.dart';
 import 'bct_rank.dart';
 import 'daily_talk.dart';
+import 'lesson/data.dart' show LessonBook;
+import 'me.dart';
+import 'voice_pack.dart';
 import 'drive_sync.dart';
 import 'ear.dart';
 import 'grammar.dart';
@@ -146,6 +149,7 @@ class App extends ChangeNotifier {
     final lv = store.get('xc_lvl', null);
     final gate = lv is Map && jsTruthy(lv['gate']);
     final a = App._(store, vocab, texts, bundle, pref, lang);
+    VoicePack.gender = () => Me.filler(a).g; // the flatmate (室友) is heard with 你's gender
     if (gate) await a._openBand();
     store.migrate({...vocab.data.map((d) => d.id), ...a._bandIdsCache});
     a.lm = LM(store, vocab, random: random, clock: clock, tzOffset: tzOffset);
@@ -878,6 +882,55 @@ class App extends ChangeNotifier {
   bool micOK = false;
   bool _micDenied = false;
 
+  Future<String>? _speechPrep;
+
+  /// readies the offline speech model when a speaking screen opens (v2.0.6): from Google Play it is downloaded the
+  /// first time, with its progress on a notice; then it is loaded, never at app start. Calls during one prepare
+  /// share it. 'ready', 'none' (the phone's own recognizer is used) or 'fail'.
+  Future<String> prepareSpeech() {
+    if (!Native.I.isAndroid) return Future.value('none');
+    final running = _speechPrep;
+    if (running != null) return running;
+    final f = _speechPrep = _prepareSpeech();
+    f.whenComplete(() {
+      if (identical(_speechPrep, f)) _speechPrep = null;
+    });
+    return f;
+  }
+
+  Future<String> _prepareSpeech() async {
+    int? shown; // the notice this prepare put up
+    Timer? slow;
+    void show(String msg, int ms) {
+      toast(msg, ms);
+      shown = _toastN;
+    }
+
+    Native.I.asrEv = (ev) {
+      switch (ev['t']) {
+        case 'dl':
+          slow?.cancel();
+          show(t.spkPrepDl((ev['v'] as num?)?.toInt() ?? 0), 60000);
+        case 'wifi':
+          slow?.cancel();
+          show(t.spkPrepWifi, 8000);
+        case 'load':
+          // loading takes about a second: say so only when it takes longer
+          slow ??= Timer(const Duration(milliseconds: 700), () => show(t.spkPrep, 15000));
+      }
+    };
+    final r = await Native.I.asrPrepare();
+    slow?.cancel();
+    Native.I.asrEv = null;
+    if (shown != null && toastV.value?.id == shown) toastV.value = null;
+    if (r == 'fail' && shown != null) toast(t.spkPrepFail, 4000);
+    if (r == 'ready' && !canListen) {
+      canListen = true;
+      notifyListeners();
+    }
+    return r;
+  }
+
   /// listens once inside the app and marks [target]; [onEvent] gets the loudness and what was heard so far.
   /// Falls back to the phone's recognizer window when the phone can't listen inside apps. null when stopped/cancelled.
   Future<SpeakResult?> hear(String target, {void Function(Map ev)? onEvent, int limitMs = 15000, List<String> hotwords = const []}) async {
@@ -896,6 +949,11 @@ class App extends ChangeNotifier {
     List<String> hotwords = const [],
   }) async {
     activeTts.value = null;
+    // the model may still be downloading or loading: wait for it, unless the learner stops first
+    if (Native.I.isAndroid) {
+      final prep = await Native.I.untilListenStop(prepareSpeech());
+      if (prep == null) return null;
+    }
     Native.I.listenEv = onEvent;
     var h = await Native.I.listenIn(limitMs: limitMs, conversation: conversation, hotwords: hotwords);
     Native.I.listenEv = null;
@@ -1024,7 +1082,7 @@ class App extends ChangeNotifier {
     if (dailyTalk != null) return Future.value(dailyTalk);
     return _dailyTalkFut ??= () async {
       try {
-        final b = await DailyBank.load(bundle);
+        final b = await DailyBank.load(bundle, fill: Me.filler(this).fillTree);
         dailyTalk = b;
         notifyListeners();
         return b;
@@ -1034,6 +1092,14 @@ class App extends ChangeNotifier {
         return null;
       }
     }();
+  }
+
+  /// 你's profile changed: the dialogues and lesson blocks are read again with the new name, gender and country
+  void refillMe() {
+    dailyTalk = null;
+    _dailyTalkFut = null;
+    LessonBook.reset();
+    notifyListeners();
   }
 
   /// the levels the grammar book shows (the advanced band as one level 7, after the gate)

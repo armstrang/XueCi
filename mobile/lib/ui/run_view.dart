@@ -18,6 +18,7 @@ import '../data/words.dart';
 import '../engine/learn.dart';
 import '../engine/model.dart';
 import '../i18n/l10.dart';
+import 'art_img.dart';
 import 'flight.dart' show SealFlight;
 import 'focus.dart';
 import 'bct_words.dart';
@@ -111,6 +112,9 @@ String tName(String q) => switch (q) {
 
 final _pyOptAposRe = RegExp(r'^[aeoāáǎàēéěèōóǒò]', caseSensitive: false);
 final _endPunctRe = RegExp(r'[。！？!?.]+$');
+
+/// the word's picture on the card's back (art_img.dart)
+const _artCard = 116.0;
 
 /// pinyin syllables written as one word (an apostrophe before a, e, o)
 String pyOpt(List<String> a) {
@@ -665,7 +669,13 @@ class _CardView extends StatelessWidget {
       scroll: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [WordHead(d, hz: 56), const SizedBox(height: 8), WordBody(d, mean: 20)],
+        children: [
+          // the word's picture (art_img.dart) on the back only: on the front it would give the meaning away
+          if (ArtImg.hasWord(d)) ...[ArtImg.word(d, size: _artCard), const SizedBox(height: 10)],
+          WordHead(d, hz: 56),
+          const SizedBox(height: 8),
+          WordBody(d, mean: 20),
+        ],
       ),
     );
     return Column(

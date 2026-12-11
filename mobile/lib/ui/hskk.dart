@@ -769,6 +769,8 @@ class _HkRunState extends State<HkRunScreen> {
     super.initState();
     app.backHook = _back;
     _load();
+    // the offline speech model: downloaded from Play the first time, then loaded (not at app start)
+    unawaited(app.prepareSpeech());
   }
 
   @override

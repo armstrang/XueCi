@@ -1,6 +1,7 @@
 package com.armstrang.xueci
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.Context
 import android.media.AudioFormat
 import android.media.AudioRecord
@@ -39,9 +40,17 @@ import kotlin.math.sqrt
  *    and live `partial`/`rms` events matching [Listen].
  * 2. Offline recorded PCM file transcription for Bicara BCT on ALL Android 7+ (API 24+) devices,
  *    with DC-offset removal, soft gain normalization, silence padding, and dual hotword/raw decoding.
+ *
+ * Where the model comes from is [AsrPack]'s job (the APK's own assets, or the Play asset pack). It is loaded
+ * only when a speaking screen opens ([prepare]) or a session starts, never at app start.
+ *
+ * One lock ([recognizerLock]) guards getting, using and freeing the native recognizer (v2.0.6 force-close
+ * fix). Every user holds a use ([acquire] / [putBack]); [unloadRecognizer] (memory pressure) and [release]
+ * (activity destroyed) never free the model while a session uses it: the last user frees it instead.
  */
 class NeuralAsr(
     context: Context,
+    private val pack: AsrPack,
     private val onEvent: (String) -> Unit,
 ) {
     private class LiveSession(val id: Int, val onDone: (String?) -> Unit) {
@@ -61,56 +70,39 @@ class NeuralAsr(
     @Volatile private var released = false
 
     private val recognizerLock = Any()
+    private var users = 0 // guarded by recognizerLock: sessions and jobs using [recognizer] now
+    private var freeWhenIdle = false // guarded by recognizerLock: free it once the last user is done
     private val liveSeq = AtomicInteger(0)
     private val fileSeq = AtomicInteger(0)
-    private val liveActiveCount = AtomicInteger(0)
     @Volatile private var activeLive: LiveSession? = null
 
-    private data class ModelFiles(
-        val encoder: String,
-        val decoder: String,
-        val joiner: String,
-        val tokens: String,
-    )
+    /** The model is on the phone and has not failed to load: the app's own recognizer can listen now. */
+    fun isBundled(): Boolean = !initFailed && !released && pack.locate() != null
 
-    private val legacyAssetFiles: ModelFiles? by lazy {
-        val files = runCatching { appCtx.assets.list(ASSET_DIR)?.toList() }.getOrNull().orEmpty()
-        resolveFiles(files, prefix = "$ASSET_DIR/")
+    /**
+     * Readies the model for a speaking screen: Play downloads the pack if it is not here yet ([AsrPack.fetch]),
+     * then the model is loaded in the background. [onEv] gets the download's `{t: dl, v}` / `{t: wifi}` and
+     * `{t: load}` while loading; [done] gets `ready`, `none` (no model for this install: the phone's own
+     * recognizer is used) or `fail`. Main thread.
+     */
+    fun prepare(activity: Activity?, onEv: (String) -> Unit, done: (String) -> Unit) {
+        if (released) return done("none")
+        if (initFailed) return done("fail")
+        if (pack.locate() != null) return load(onEv, done)
+        pack.fetch(activity, onEv) { r -> if (r == "ready") load(onEv, done) else done(r) }
     }
 
-    private fun resolveFiles(names: List<String>, prefix: String): ModelFiles? {
-        val enc = names.firstOrNull { it.startsWith("encoder") && it.endsWith(".int8.onnx") }
-            ?: names.firstOrNull { it.startsWith("encoder") && it.endsWith(".onnx") }
-        val dec = names.firstOrNull { it.startsWith("decoder") && it.endsWith(".int8.onnx") }
-            ?: names.firstOrNull { it.startsWith("decoder") && it.endsWith(".onnx") }
-        val join = names.firstOrNull { it.startsWith("joiner") && it.endsWith(".int8.onnx") }
-            ?: names.firstOrNull { it.startsWith("joiner") && it.endsWith(".onnx") }
-        val tok = names.firstOrNull { it == "tokens.txt" }
-        return if (enc != null && dec != null && join != null && tok != null) {
-            ModelFiles("$prefix$enc", "$prefix$dec", "$prefix$join", "$prefix$tok")
-        } else {
-            null
-        }
-    }
-
-    private fun resolveDir(dir: File): ModelFiles? {
-        val names = dir.listFiles()?.filter { it.isFile && it.length() > 0L }?.map { it.name }.orEmpty()
-        return resolveFiles(names, prefix = "${dir.absolutePath}${File.separator}")
-    }
-
-    fun isBundled(): Boolean = (SherpaPack.hasPack(appCtx, PACK_NAME) || legacyAssetFiles != null) && !initFailed
-
-    /** Extracts the bundled `.tar.xz` ASR pack once per install/update without loading ONNX weights into RAM. */
-    fun extractPackOnly() {
-        if (!SherpaPack.hasPack(appCtx, PACK_NAME) || released) return
-        fileExecutor.execute {
-            if (!released) SherpaPack.ensureExtracted(appCtx, PACK_NAME) { resolveDir(it) != null }
-        }
-    }
-
-    fun warmUp() {
-        if (!isBundled() || released) return
-        fileExecutor.execute { ensureRecognizer() }
+    private fun load(onEv: (String) -> Unit, done: (String) -> Unit) {
+        if (recognizer != null) return done("ready")
+        onEv(JSONObject().put("t", "load").toString())
+        val ok = runCatching {
+            fileExecutor.execute {
+                val rec = acquire()
+                if (rec != null) putBack()
+                main.post { done(if (rec != null) "ready" else "fail") }
+            }
+        }.isSuccess
+        if (!ok) done("none")
     }
 
     @SuppressLint("MissingPermission")
@@ -128,11 +120,14 @@ class NeuralAsr(
         val formattedHotwords = formatHotwords(hotwords)
 
         Thread({
-            liveActiveCount.incrementAndGet()
-            try {
             runCatching { Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO) }
-            val rec = ensureRecognizer()
-            if (rec == null || released || session.cancelled.get()) {
+            val rec = acquire()
+            if (rec == null) {
+                finishLive(session, if (session.cancelled.get()) null else "!")
+                return@Thread
+            }
+            try {
+            if (released || session.cancelled.get()) {
                 finishLive(session, if (session.cancelled.get()) null else "!")
                 return@Thread
             }
@@ -170,8 +165,10 @@ class NeuralAsr(
                 return@Thread
             }
 
-            val stream = runCatching { rec.createStream(formattedHotwords) }.getOrNull()
-                ?: runCatching { rec.createStream() }.getOrNull()
+            val stream = synchronized(recognizerLock) {
+                runCatching { rec.createStream(formattedHotwords) }.getOrNull()
+                    ?: runCatching { rec.createStream() }.getOrNull()
+            }
             if (stream == null) {
                 runCatching { input.stop() }
                 runCatching { ns?.release() }
@@ -275,7 +272,7 @@ class NeuralAsr(
                 finishLive(session, out)
             }
             } finally {
-                liveActiveCount.decrementAndGet()
+                putBack()
             }
         }, "xueci-neural-asr-live").start()
     }
@@ -301,54 +298,64 @@ class NeuralAsr(
     ) {
         val jobId = fileSeq.incrementAndGet()
         val formattedHotwords = formatHotwords(hotwords)
-        fileExecutor.execute {
-            try {
-                if (released || fileSeq.get() != jobId) {
-                    main.post { onDone(null) }
-                    return@execute
-                }
-                val rec = ensureRecognizer()
-                if (rec == null) {
-                    main.post { onDone("!") }
-                    return@execute
-                }
-                val raw = runCatching { pcmFile.readBytes() }.getOrNull()
-                if (raw == null || raw.size < 2) {
-                    main.post { onDone("[]") }
-                    return@execute
-                }
-                val paddedFloats = preprocessRecordedPcm(raw)
-                val candidates = LinkedHashSet<String>(2)
-
-                val primary = decodeFloats(rec, paddedFloats, formattedHotwords, jobId)
-                if (primary == null) {
-                    main.post { onDone(null) }
-                    return@execute
-                }
-                if (primary.isNotEmpty()) candidates.add(primary)
-
-                // Run a second un-biased pass when hotwords were supplied so Bicara BCT can offer
-                // both transcripts if hotword biasing changed what the model heard.
-                if (formattedHotwords.isNotEmpty() && !released && fileSeq.get() == jobId) {
-                    val rawPass = decodeFloats(rec, paddedFloats, "", jobId)
-                    if (rawPass == null) {
+        val queued = runCatching {
+            fileExecutor.execute {
+                try {
+                    if (released || fileSeq.get() != jobId) {
                         main.post { onDone(null) }
                         return@execute
                     }
-                    if (rawPass.isNotEmpty()) candidates.add(rawPass)
-                }
+                    val rec = acquire()
+                    if (rec == null) {
+                        main.post { onDone("!") }
+                        return@execute
+                    }
+                    try {
+                        val raw = runCatching { pcmFile.readBytes() }.getOrNull()
+                        if (raw == null || raw.size < 2) {
+                            main.post { onDone("[]") }
+                            return@execute
+                        }
+                        val paddedFloats = preprocessRecordedPcm(raw)
+                        val candidates = LinkedHashSet<String>(2)
 
-                if (released || fileSeq.get() != jobId) {
-                    main.post { onDone(null) }
-                    return@execute
+                        val primary = decodeFloats(rec, paddedFloats, formattedHotwords, jobId)
+                        if (primary == null) {
+                            main.post { onDone(null) }
+                            return@execute
+                        }
+                        if (primary.isNotEmpty()) candidates.add(primary)
+
+                        // Run a second un-biased pass when hotwords were supplied so Bicara BCT can offer
+                        // both transcripts if hotword biasing changed what the model heard.
+                        if (formattedHotwords.isNotEmpty() && !released && fileSeq.get() == jobId) {
+                            val rawPass = decodeFloats(rec, paddedFloats, "", jobId)
+                            if (rawPass == null) {
+                                main.post { onDone(null) }
+                                return@execute
+                            }
+                            if (rawPass.isNotEmpty()) candidates.add(rawPass)
+                        }
+
+                        if (released || fileSeq.get() != jobId) {
+                            main.post { onDone(null) }
+                            return@execute
+                        }
+                        val out = if (candidates.isEmpty()) "[]" else JSONArray(candidates.toList()).toString()
+                        main.post { onDone(out) }
+                    } finally {
+                        putBack()
+                    }
+                } catch (_: Throwable) {
+                    main.post { onDone("!") }
+                } finally {
+                    runCatching { pcmFile.delete() }
                 }
-                val out = if (candidates.isEmpty()) "[]" else JSONArray(candidates.toList()).toString()
-                main.post { onDone(out) }
-            } catch (_: Throwable) {
-                main.post { onDone("!") }
-            } finally {
-                runCatching { pcmFile.delete() }
             }
+        }.isSuccess
+        if (!queued) {
+            runCatching { pcmFile.delete() }
+            main.post { onDone(null) }
         }
     }
 
@@ -441,87 +448,102 @@ class NeuralAsr(
     }
 
     /**
-     * Releases loaded ONNX weights (~70–90 MB native RAM) when the app is backgrounded or under
-     * memory pressure, as long as no live microphone capture is active. The next speaking session
-     * transparently reloads from the already-extracted disk files in ~0.4 s.
+     * Frees the loaded model (~70–90 MB native RAM) when the app is backgrounded or under memory pressure.
+     * While a session or a recording job uses it, it is only marked: the last user frees it. The next
+     * speaking session loads it again in about a second.
      */
     fun unloadRecognizer() {
         if (released || recognizer == null) return
-        runCatching {
-            fileExecutor.execute {
-                if (released || liveActiveCount.get() > 0) return@execute
-                synchronized(recognizerLock) {
-                    if (released || liveActiveCount.get() > 0) return@synchronized
-                    runCatching { recognizer?.release() }
-                    recognizer = null
-                }
+        // never block the main thread on the lock: a load may hold it for a second or two
+        Thread({
+            synchronized(recognizerLock) {
+                if (users == 0) freeLocked() else freeWhenIdle = true
             }
-        }
+        }, "xueci-neural-asr-unload").start()
     }
 
     fun release() {
         released = true
         cancelLive()
         cancelFileTranscription()
-        fileExecutor.execute {
+        Thread({
             synchronized(recognizerLock) {
-                runCatching { recognizer?.release() }
-                recognizer = null
+                if (users == 0) freeLocked() else freeWhenIdle = true
             }
-        }
+        }, "xueci-neural-asr-release").start()
         fileExecutor.shutdown()
     }
 
-    private fun ensureRecognizer(): OnlineRecognizer? {
-        recognizer?.let { return it }
-        if (initFailed || released) return null
-        val (assetMgr, files) = when {
-            SherpaPack.hasPack(appCtx, PACK_NAME) -> {
-                val dir = SherpaPack.ensureExtracted(appCtx, PACK_NAME) { resolveDir(it) != null }
-                val extracted = dir?.let { resolveDir(it) }
-                // Do not set initFailed on extraction failure: user may simply be temporarily low on storage.
-                if (extracted == null) return null
-                null to extracted
-            }
-            legacyAssetFiles != null -> appCtx.assets to legacyAssetFiles!!
-            else -> return null
-        }
+    private fun freeLocked() {
+        val rec = recognizer ?: return
+        recognizer = null
+        freeWhenIdle = false
+        runCatching { rec.release() }
+    }
+
+    /**
+     * Takes one use of the recognizer, loading it first when needed; null when there is no model, it failed to
+     * load or the app is closing. Every non-null answer must be followed by one [putBack].
+     */
+    private fun acquire(): OnlineRecognizer? {
         synchronized(recognizerLock) {
-            recognizer?.let { return it }
-            if (initFailed || released) return null
-            return try {
-                val threads = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 4)
-                val config = OnlineRecognizerConfig(
-                    featConfig = FeatureConfig(sampleRate = RATE, featureDim = 80),
-                    modelConfig = OnlineModelConfig(
-                        transducer = OnlineTransducerModelConfig(
-                            encoder = files.encoder,
-                            decoder = files.decoder,
-                            joiner = files.joiner,
-                        ),
-                        tokens = files.tokens,
-                        numThreads = threads,
-                        debug = false,
-                        provider = "cpu",
-                        modelType = "", // auto-detect zipformer2 / zipformer from ONNX metadata
-                        modelingUnit = "cjkchar",
-                    ),
-                    endpointConfig = EndpointConfig(
-                        rule1 = EndpointRule(false, 2.8f, 0.0f),
-                        rule2 = EndpointRule(true, 1.8f, 0.0f),
-                        rule3 = EndpointRule(false, 0.0f, 28.0f),
-                    ),
-                    enableEndpoint = true,
-                    decodingMethod = "modified_beam_search",
-                    maxActivePaths = 6,
-                    hotwordsScore = 1.5f,
-                )
-                OnlineRecognizer(assetManager = assetMgr, config = config).also { recognizer = it }
-            } catch (_: Throwable) {
-                initFailed = true
-                null
+            if (released || initFailed) return null
+            recognizer?.let {
+                users++
+                freeWhenIdle = false
+                return it
             }
         }
+        val model = pack.locate() ?: return null
+        synchronized(recognizerLock) {
+            if (released || initFailed) return null
+            val rec = recognizer ?: build(model)?.also { recognizer = it } ?: return null
+            users++
+            freeWhenIdle = false
+            return rec
+        }
+    }
+
+    /** Gives back one use; the last user frees the model when that was asked for meanwhile. */
+    private fun putBack() {
+        synchronized(recognizerLock) {
+            if (users > 0) users--
+            if (users == 0 && (freeWhenIdle || released)) freeLocked()
+        }
+    }
+
+    /** Builds the recognizer (holding [recognizerLock]); a failure is final for this run of the app. */
+    private fun build(model: AsrPack.Model): OnlineRecognizer? = try {
+        val threads = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 4)
+        val config = OnlineRecognizerConfig(
+            featConfig = FeatureConfig(sampleRate = RATE, featureDim = 80),
+            modelConfig = OnlineModelConfig(
+                transducer = OnlineTransducerModelConfig(
+                    encoder = model.encoder,
+                    decoder = model.decoder,
+                    joiner = model.joiner,
+                ),
+                tokens = model.tokens,
+                numThreads = threads,
+                debug = false,
+                provider = "cpu",
+                modelType = "", // auto-detect zipformer2 / zipformer from ONNX metadata
+                modelingUnit = "cjkchar",
+            ),
+            endpointConfig = EndpointConfig(
+                rule1 = EndpointRule(false, 2.8f, 0.0f),
+                rule2 = EndpointRule(true, 1.8f, 0.0f),
+                rule3 = EndpointRule(false, 0.0f, 28.0f),
+            ),
+            enableEndpoint = true,
+            decodingMethod = "modified_beam_search",
+            maxActivePaths = 6,
+            hotwordsScore = 1.5f,
+        )
+        OnlineRecognizer(assetManager = model.assets, config = config)
+    } catch (_: Throwable) {
+        initFailed = true
+        null
     }
 
     /**
@@ -587,8 +609,6 @@ class NeuralAsr(
     }
 
     companion object {
-        private const val PACK_NAME = "asr"
-        private const val ASSET_DIR = "sherpa/asr"
         private const val RATE = 16000
         private const val CHUNK_SAMPLES = 1600 // 100 ms
         private const val LEAD_SILENCE_SAMPLES = 4000 // 250 ms

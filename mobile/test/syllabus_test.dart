@@ -9,6 +9,8 @@ import 'package:xueci/app/backup.dart';
 import 'package:xueci/app/syllabus.dart';
 import 'package:xueci/app/syllabus_core.g.dart';
 import 'package:xueci/app/syllabus_core_v1.g.dart';
+import 'package:xueci/app/syllabus_core_v2.g.dart';
+import 'package:xueci/app/syllabus_story.g.dart';
 import 'package:xueci/app/syllabus_talk2.g.dart';
 import 'package:xueci/app/syllabus_i18n.dart';
 import 'package:xueci/app/syllabus_tips.dart';
@@ -211,6 +213,27 @@ void main() {
     expect(list[11].talksDone, 0);
   });
 
+  test('an HSK 4–6 chapter knows its graded reading\'s words, and the word pillar does not ask for them', () async {
+    final a = await bootFresh();
+    final said = {for (final ws in syllabusDialogCore.values) ...ws};
+    for (var lv = 1; lv <= 6; lv++) {
+      for (final ch in SyllabusEngine.chaptersFor(a, lv)) {
+        final listed = syllabusStoryWords[ch.dailyId] ?? const <String>[];
+        expect(ch.storyWords.map((w) => w.h), listed, reason: '${ch.id}: story words as make_story.py wrote them');
+        if (lv <= 3) {
+          expect(ch.storyWords, isEmpty, reason: '${ch.id}: graded readings start at HSK 4');
+          continue;
+        }
+        final pillar = ch.pillarWords.map((w) => w.h).toSet();
+        for (final w in ch.storyWords) {
+          expect(w.l, lv, reason: '${ch.id}: ${w.h} is not a word of its level');
+          expect(pillar.contains(w.h), isFalse, reason: '${ch.id}: the word pillar asks for the story word ${w.h}');
+          expect(said.contains(w.h), isFalse, reason: '${ch.id}: ${w.h} is already said by a chapter dialogue');
+        }
+      }
+    }
+  });
+
   test('a chapter sealed before the second dialogues stays sealed, and a first dialogue played counts for both', () async {
     final a = await bootFresh();
     a.note.remove('sy2');
@@ -312,6 +335,44 @@ void main() {
     expect((dl[1].missionDone, dl[1].talksDone), (false, 1));
   });
 
+  test('a chapter finished before its patterns had to come from its dialogues stays finished (v2.1)', () async {
+    final a = await bootFresh();
+    a.note['sy2'] = 1; // already on the two-dialogue rules, not yet on v2.1's
+    // HSK 4 chapter 4 under the old placement: its words strong, its patterns practised, both dialogues played
+    final byH = {for (final w in a.by(4)) w.h: w};
+    for (final h in syllabusDialogCoreV2['h4-04']!) {
+      final w = byH[h];
+      if (w == null) continue;
+      a.lm.answer(w, Ans('m', true, ms: 1500));
+      a.lm.mem[w.id]!.w[1] = 12;
+    }
+    for (final id in syllabusGrammarV2['h4-04']!) {
+      a.gprog.j[id] = [1, 1, a.lm.now(), 1, 1];
+    }
+    // v2.1 gave it a pattern the learner never practised
+    expect(syllabusGrammar['h4-04']!.any((id) => !a.gprog.j.containsKey(id)), isTrue);
+    a.note['sy'] = {
+      'm': ['h4-04', 't2:h4-04'],
+    };
+    a.saveNote();
+    SyllabusEngine.clearCache();
+    final list = SyllabusEngine.progressFor(a, 4);
+    expect(a.note['sy3'], 1);
+    expect((a.note['sy'] as Map)['dn'], contains('h4-04'));
+    expect((list[3].wordsDone, list[3].grammarDone, list[3].missionDone), (true, true, true));
+    // a backup made before v2.1 (syv 2) brings the same chapter back finished on a fresh phone
+    final s = (await readBackupBytes(a, makeBackupBytes(a, includeLogs: true)))!;
+    expect(s.syDone, isTrue);
+    (a.note['sy'] as Map).remove('dn');
+    final old = (await readBackupBytes(a, makeBackupBytes(a, includeLogs: true)))!;
+    final b = await bootFresh();
+    SyllabusEngine.progressFor(b, 4);
+    final asOld = Restore(stats: old.stats, at: old.at, mem: old.mem, logs: old.logs, hasGoal: old.hasGoal,
+        goal: old.goal, gram: old.gram, sy: old.sy, syNew: true);
+    expect(await applyRestore(b, asOld, mode: RestoreMode.replace, saveUndo: false), isTrue);
+    expect((b.note['sy'] as Map)['dn'], contains('h4-04'));
+  });
+
   test('BCT A & B curriculum modules and 5-skill telemetry compute cleanly with zero jargon or forbidden words', () async {
     final a = await bootFresh(withProgress: true);
     await a.ensureBct();
@@ -392,10 +453,13 @@ void main() {
         expect(ch.core, greaterThanOrEqualTo(lv == 1 ? 6 : 12), reason: '${ch.id} core ${ch.core}');
         expect(ch.grammar, isNotEmpty, reason: '${ch.id} has no pattern');
       }
-      // every grammar point of the level is taught exactly once
+      // every point a chapter's dialogues use is taught once; the others stay in the grammar book (v2.1:
+      // check_content.py and content_check_test check that each is used in its chapter's dialogues)
       final ids = [for (final ch in chs) ...ch.grammar.map((g) => g.id)];
       expect(ids.toSet().length, ids.length, reason: 'HSK $lv repeats a point');
-      expect(ids.length, a.gram!.inBook('h3', lv).length, reason: 'HSK $lv lost a point');
+      final book = {for (final g in a.gram!.inBook('h3', lv)) g.id};
+      final placed = {for (final ch in chs) ...?syllabusGrammar[ch.dailyId]}.intersection(book);
+      expect(ids.toSet(), placed, reason: 'HSK $lv: a point outside its dialogues');
       // one language note per chapter, written for it (syllabus_tips.dart), never the same twice
       for (final ch in chs) {
         expect(syllabusTips[ch.dailyId], isNotNull, reason: '${ch.id} has no note of its own');
@@ -546,11 +610,11 @@ void main() {
     await tester.pumpWidget(const XueCiApp());
     await tester.pump(const Duration(milliseconds: 250));
 
-    // Unified Home card shows Peta 3D button
+    // Unified Home card shows Peta Bab button
     final copy = SyllabusCopy(app.lang);
     expect(find.text(copy.mapBtn), findsOneWidget);
 
-    // Tap Peta 3D to enter the 3D Syllabus Path
+    // Tap Peta Bab to enter the chapter map
     await tester.tap(find.text(copy.mapBtn));
     await tester.pump(const Duration(milliseconds: 350));
 

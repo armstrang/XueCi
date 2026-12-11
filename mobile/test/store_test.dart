@@ -28,4 +28,23 @@ void main() {
     expect((s.get('mm_stats', {}) as Map)['1:爱'], hasLength(3));
     expect(s.get('xc_onb', 0), 0); // the near-empty start is replaced
   });
+
+  test('the guided lesson keeps its marks inside xc_note (no new progress key)', () {
+    final be = MemoryBackend({});
+    final s = Store(be)..open();
+    s.set('xc_note', {
+      'sl': {
+        'h1-01': {'st': 4, 'd': 300},
+      },
+      'sp': {
+        '1-036': [300],
+      },
+    });
+    s.flush();
+    final again = Store(be)..open();
+    final note = again.get('xc_note', {}) as Map;
+    expect((note['sl'] as Map)['h1-01'], {'st': 4, 'd': 300});
+    expect((note['sp'] as Map)['1-036'], [300]);
+    expect(be.loadAll().keys.where((k) => k.contains('lesson')), isEmpty);
+  });
 }

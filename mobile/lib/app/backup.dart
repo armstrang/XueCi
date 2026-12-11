@@ -17,12 +17,15 @@ import '../engine/js.dart';
 import '../engine/model.dart';
 import '../i18n/l10.dart' show jsTruthy;
 import 'app.dart';
+import 'me.dart';
 import 'grammar.dart' show gramBooks;
 import 'hskk.dart';
+import 'lesson/marks.dart' show LessonMarks;
 import 'mastery.dart';
 import 'native.dart';
 import 'speech.dart' show spkLevels;
 import 'syllabus.dart' show SyllabusEngine;
+import 'tone_pairs.dart' show cleanTonePairs, mergeTonePairs, setTonePairs;
 
 String _b64(List<int> u) => base64Url.encode(u).replaceAll('=', '');
 List<int> _unb64(String t) {
@@ -86,8 +89,17 @@ Map<String, Object?> _buildPayload(App a, {required bool includeLogs}) {
     // the Syllabus Map's marks (app.note['sy']): Stage 0, missions, test-outs, notes opened; always written, even empty,
     // so a full replace (and the undo snapshot) sets them exactly
     'sy': cleanSyllabusMarks(a.note['sy']) ?? <String, dynamic>{},
-    // the marks follow the rules of two dialogues per HSK 3–6 chapter (Dec 2026); a backup without it is converted
-    'syv': 2,
+    // the marks follow the rules of two dialogues per HSK 3–6 chapter (Dec 2026); a backup without it is converted.
+    // 3 (v2.1): chapters finished before the patterns had to be used in their dialogues are already in `dn`
+    'syv': 3,
+    // the guided lessons (2.1, app/lesson/marks.dart): steps, scores, seals (`note['sl']`) and the days a chapter's
+    // pattern was used right (`note['sp']`); always written like `sy`, so a full replace sets them exactly
+    'sl': LessonMarks.clean(a.note['sl']) ?? <String, dynamic>{},
+    'sp': LessonMarks.cleanPatterns(a.note['sp']) ?? <String, dynamic>{},
+    // Tone Pairs' tally (app.note['tp']); always written, so a full replace sets it exactly
+    'tp': cleanTonePairs(a.note['tp']) ?? <String, dynamic>{},
+    // 你's profile (app/me.dart, note['me']); left out until it was made
+    if (Me.clean(a.note[Me.key]) != null) 'me': Me.clean(a.note[Me.key]),
     'days': days.length > 730 ? days.sublist(days.length - 730) : days,
     'ui': {
       'level': a.level,
@@ -141,6 +153,16 @@ class Restore {
 
   /// [sy] already follows the two-dialogue rules (`syv` 2); false = made before them, converted when applied
   final bool syNew;
+
+  /// [sy] already keeps the chapters finished before v2.1 (`syv` 3); false = they are found when applied
+  final bool syDone;
+  /// the guided lessons' marks and pattern days; null = the backup was made before 2.1 (keep this phone's)
+  final Object? sl, sp;
+  /// Tone Pairs' tally (`note['tp']`); null = the backup was made before it was backed up (keep this phone's)
+  final Object? tp;
+
+  /// 你's profile (`note['me']`); null = none in the backup (keep this phone's)
+  final Object? me;
   final Map<String, Mem>? mem;
   final List<LogE>? logs;
   final bool hasGoal;
@@ -173,6 +195,11 @@ class Restore {
     this.wrap,
     this.sy,
     this.syNew = false,
+    this.syDone = false,
+    this.sl,
+    this.sp,
+    this.tp,
+    this.me,
   });
   bool get gate => lvl is Map && jsTruthy((lvl as Map)['gate']);
   int get logCount => logs?.length ?? 0;
@@ -253,7 +280,12 @@ Future<Restore?> _parsePayloadMap(App a, Object? o) async {
     ear: o['ear'],
     wrap: o['wrap'],
     sy: o.containsKey('sy') ? (cleanSyllabusMarks(o['sy']) ?? <String, dynamic>{}) : null,
-    syNew: o['syv'] == 2,
+    syNew: o['syv'] is num && (o['syv'] as num) >= 2,
+    syDone: o['syv'] is num && (o['syv'] as num) >= 3,
+    sl: o.containsKey('sl') ? (o['sl'] ?? const <String, dynamic>{}) : null,
+    sp: o.containsKey('sp') ? (o['sp'] ?? const <String, dynamic>{}) : null,
+    tp: o.containsKey('tp') ? (o['tp'] ?? const <String, dynamic>{}) : null,
+    me: Me.clean(o['me']),
   );
 }
 
@@ -307,6 +339,7 @@ Map<String, dynamic>? mergeSyllabusMarks(Object? cur, Object? inc) {
 void _applySyllabusMarks(App a, Restore b, Map<String, dynamic>? sy) {
   _setSyllabusMarks(a, sy);
   if (!b.syNew && b.sy != null) SyllabusEngine.adoptOldMarks(a, b.sy!);
+  if (!b.syDone && b.sy != null) SyllabusEngine.adoptOldDone(a);
 }
 
 void _setSyllabusMarks(App a, Map<String, dynamic>? sy) {
@@ -492,6 +525,9 @@ Future<bool> _applyReplace(App a, Restore b) async {
   a.wraps.restore(b.wrap);
   // a backup from before the syllabus marks were backed up says nothing about them: this phone's stay
   if (b.sy != null) _applySyllabusMarks(a, b, b.sy);
+  LessonMarks.restore(a, b.sl, b.sp);
+  if (b.tp != null) setTonePairs(a, cleanTonePairs(b.tp));
+  if (b.me != null) a.note[Me.key] = b.me;
   a.syncRest();
   await _applyUiPrefs(a, b);
   a.setLevel(a.level);
@@ -852,6 +888,10 @@ Future<bool> _applyMerge(App a, Restore b) async {
   final mergedWraps = _mergeWraps(a.wraps.exportJ(), b.wrap);
   if (mergedWraps != null) a.wraps.restore(mergedWraps);
   if (b.sy != null) _applySyllabusMarks(a, b, mergeSyllabusMarks(a.note['sy'], b.sy));
+  LessonMarks.restore(a, b.sl, b.sp, merge: true);
+  if (b.tp != null) setTonePairs(a, mergeTonePairs(a.note['tp'], b.tp));
+  // merge: this phone's profile stays; a phone without one takes the backup's
+  if (b.me != null && Me.of(a) == null) a.note[Me.key] = b.me;
 
   a.syncRest();
   // Only adopt incoming UI prefs if this phone was fresh/empty; otherwise keep local UI prefs!

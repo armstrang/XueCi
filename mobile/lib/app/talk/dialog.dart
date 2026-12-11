@@ -139,7 +139,14 @@ class TalkDialog {
   }
 
   static final _practicePolite = RegExp(r'没有问题|没问题|没关系|不用谢|不好意思|不客气');
-  static final _practiceNeg = RegExp(r'不能|没法|不会|不行|不打算|不接受|不同意|没有|无货|还没|尚未|只能考虑|待确认|不了|做不到|办不到');
+  static final _practiceNeg = RegExp(r'不能|没法|没办法|无法|不可以|不会|不行|不打算|不接受|不同意|没有|无货|还没|尚未|只能考虑|待确认|不了|做不到|办不到|来不及');
+  static final _practiceAskOpen = RegExp(r'^(?:请问|能否|能不能|是否|可不可以|可否|要不要)');
+  static final _practiceAskEnd = RegExp(r'(?:吗|么|呢)[啊呀吧]?$');
+  static final _practiceGivenUp = RegExp(r'^(?:我们|我)?(?:本来|原本|本想|原来打算|原打算|原先|之前想|本打算)');
+  static final _practiceTakenBack = RegExp(r'(?:现在|又|已经)?(?:不行了|取消了|算了|作废|不算了|改不了了)$');
+  static final _practiceHedge = RegExp(r'太(?:远|长|短|低|高|贵|少|多|晚|早|紧|急)|有点难|很难|难以|尽量|争取|还在(?:核实|确认|查|商量|考虑)|'
+      r'再说|看看(?:能不能|再说)|再看看|考虑(?:一下|考虑)?$|要考虑|没空|休息|不在|要先|得先|先要');
+  static final _practiceInstead = RegExp(r'只能|只接受|只有|最多|顶多|而是');
   static final _practiceModelSpace = RegExp(r'([A-Za-zａ-ｚＡ-Ｚ])\s+型');
   static final _practiceColloquial = RegExp(r'(块钱|块)(?=[，。！？,!?]|$|的|每|一)');
   static final _practiceZheDot = RegExp(r'([零一二三四五六七八九])点([一二三四五六七八九])折');
@@ -192,32 +199,46 @@ class TalkDialog {
 
   bool practiceAccepted(String text) {
     final goal = sc.practice!;
-    final norm = _normalizePractice(text);
-    final firm = <String>[];
-    for (final c in commitmentClauses(norm, firmOnly: true)) {
-      if (c.q || c.cond || quotedCommitment(c.text)) continue;
-      final clean = c.text.replaceAll(_practicePolite, '');
-      if (_practiceNeg.hasMatch(clean)) continue;
-      if (goal.action.hasMatch(c.text) && goal.detail.hasMatch(c.text)) return true;
-      firm.add(c.text);
-    }
-    if (firm.length >= 2) {
-      final joined = firm.join('，');
-      if (goal.action.hasMatch(joined) && goal.detail.hasMatch(joined)) return true;
-    }
-    return false;
+    final firm = _practiceCommitments(_normalizePractice(text));
+    bool does(String t) => goal.detail.hasMatch(t) && goal.action.hasMatch(t.replaceAll(goal.detail, '〇'));
+    if (firm.any(does)) return true;
+    // the detail in one clause and the action in another, only when nothing was turned down or offered instead
+    // (一年太长，我们同意续签半年 / 南门仓库太远了，我们只能送到办公室)
+    final whole = commitmentClauses(_normalizePractice(text), firmOnly: true);
+    if (whole.length != firm.length || firm.any(_practiceInstead.hasMatch)) return false;
+    return firm.length >= 2 && does(firm.join('，'));
   }
 
   /// the task's detail (the number, the model, the amount) in a firm clause that is not a question and not refused
   bool practiceDetailFirm(String text) {
     final goal = sc.practice!;
-    final norm = _normalizePractice(text);
-    for (final c in commitmentClauses(norm, firmOnly: true)) {
-      if (c.q || c.cond || quotedCommitment(c.text)) continue;
-      if (_practiceNeg.hasMatch(c.text.replaceAll(_practicePolite, ''))) continue;
-      if (goal.detail.hasMatch(c.text)) return true;
+    return _practiceCommitments(_normalizePractice(text)).any(goal.detail.hasMatch);
+  }
+
+  /// 2.1 · BCT scoring honesty (an eval of every practice task found 17 % of wrong replies accepted): the clauses of a
+  /// practice reply that commit to something. Not a question, also one asked across a comma (请问…，…吗？), not a
+  /// condition or a quote, not refused (没办法 too), not a plan given up (本来想…), and none of the clauses before one
+  /// that takes them back (…，但是现在不行了). The action must be said beside the detail, not only inside it
+  /// (发货清单 holds 发货). A hedge or a complaint about the detail (太长, 有点难, 还在核实, 没空) commits to nothing.
+  List<String> _practiceCommitments(String norm) {
+    final clauses = commitmentClauses(norm, firmOnly: true);
+    if (clauses.isEmpty) return const [];
+    if (_practiceAskOpen.hasMatch(clauses.first.text) &&
+        (clauses.last.q || _practiceAskEnd.hasMatch(clauses.last.text))) {
+      return const [];
     }
-    return false;
+    final firm = <String>[];
+    for (final c in clauses) {
+      if (_practiceTakenBack.hasMatch(c.text)) {
+        firm.clear();
+        continue;
+      }
+      if (c.q || c.cond || quotedCommitment(c.text) || _practiceGivenUp.hasMatch(c.text)) continue;
+      final clean = c.text.replaceAll(_practicePolite, '');
+      if (_practiceNeg.hasMatch(clean) || _practiceHedge.hasMatch(clean)) continue;
+      firm.add(c.text);
+    }
+    return firm;
   }
 
   /// what the client needs next

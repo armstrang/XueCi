@@ -2,6 +2,7 @@
 /// sentence with the word marked, its pinyin, its translation; speaker buttons.
 library;
 
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
@@ -12,6 +13,7 @@ import '../app/haptics.dart';
 import '../app/mastery.dart';
 import '../app/native.dart';
 import '../app/speech.dart';
+import '../app/voice_pack.dart';
 import '../data/words.dart';
 import '../i18n/l10.dart';
 import 'glass.dart';
@@ -50,14 +52,33 @@ Future<bool> speak(String text, {String? pinyin, double? rate, bool slow = false
 }
 
 /// a round speaker button (sm 26, normal 32, lg 46, xl 76): tap speaks (or stops if already speaking this item),
-/// long-press speaks slowly (0.65×), ≥44×44 dp touch target.
+/// long-press speaks slowly (0.65×), ≥44×44 dp touch target. With [voice] (a chapter dialogue line) it plays the
+/// line's recorded clip when the voice pack has it, else the phone's TTS as always.
 class Spk extends StatelessWidget {
   final String text;
   final String? pinyin;
   final String? id;
   final double size;
   final VoidCallback? onSpoken;
-  const Spk(this.text, {super.key, this.pinyin, this.id, this.size = 32, this.onSpoken});
+  final VoiceLine? voice;
+  const Spk(this.text, {super.key, this.pinyin, this.id, this.size = 32, this.onSpoken, this.voice});
+
+  void _say(String key, {bool slow = false}) {
+    final v = voice;
+    if (v == null || !v.available) {
+      speak(text, pinyin: pinyin, slow: slow, id: key);
+      return;
+    }
+    app.activeTts.value = key;
+    v.play(slow: slow).then((ok) {
+      if (!ok) {
+        speak(text, pinyin: pinyin, slow: slow, id: key);
+      } else if (app.activeTts.value == key) {
+        app.activeTts.value = null;
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     if (!app.canSpeak()) return const SizedBox.shrink();
@@ -75,12 +96,12 @@ class Spk extends StatelessWidget {
               return;
             }
             if (app.ttsOK) onSpoken?.call();
-            speak(text, pinyin: pinyin, id: key);
+            _say(key);
           },
           onLongPress: () {
             Hx.grab();
             if (app.ttsOK) onSpoken?.call();
-            speak(text, pinyin: pinyin, slow: true, id: key);
+            _say(key, slow: true);
           },
           scale: .9,
           label: app.t.listen,
@@ -822,6 +843,13 @@ class _SpeakAreaState extends State<SpeakArea> {
   bool busy = false, nothing = false;
   final level = ValueNotifier<double>(0);
   String partial = '', err = '';
+
+  @override
+  void initState() {
+    super.initState();
+    // the offline speech model: downloaded from Play the first time, then loaded (not at app start)
+    unawaited(app.prepareSpeech());
+  }
 
   @override
   void dispose() {

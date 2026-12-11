@@ -27,6 +27,10 @@ enum _Ph { load, intro, sec, page, result }
 @visibleForTesting
 int? paperSeed;
 
+/// the clock the section timers read (milliseconds); a screenshot test pins it so the shown time never depends on how
+/// fast the machine runs
+int Function() paperNow = () => DateTime.now().millisecondsSinceEpoch;
+
 class PaperScreen extends StatefulWidget {
   const PaperScreen({super.key});
   @override
@@ -116,7 +120,7 @@ class _PaperState extends State<PaperScreen> {
   void _openSection() {
     final r = run!;
     r.pi = 0;
-    r.secT0 = DateTime.now().millisecondsSinceEpoch;
+    r.secT0 = paperNow();
     left = r.sec.sec;
     _tick?.cancel();
     _tick = Timer.periodic(const Duration(seconds: 1), (_) => _onTick());
@@ -127,7 +131,7 @@ class _PaperState extends State<PaperScreen> {
   void _onTick() {
     final r = run;
     if (r == null || ph != _Ph.page) return;
-    final gone = ((DateTime.now().millisecondsSinceEpoch - r.secT0) / 1000).floor();
+    final gone = ((paperNow() - r.secT0) / 1000).floor();
     final l = r.sec.sec - gone;
     if (l <= 0) {
       app.toast(app.t.ppTimeUp);
@@ -195,7 +199,7 @@ class _PaperState extends State<PaperScreen> {
     final r = run!;
     _stopAudio();
     _tick?.cancel();
-    r.used += ((DateTime.now().millisecondsSinceEpoch - r.secT0) / 1000).round().clamp(0, r.sec.sec);
+    r.used += ((paperNow() - r.secT0) / 1000).round().clamp(0, r.sec.sec);
     FocusManager.instance.primaryFocus?.unfocus();
     if (r.si + 1 < r.secs.length) {
       r.si++;

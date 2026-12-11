@@ -35,6 +35,7 @@ import 'sky.dart';
 import 'splash.dart';
 import 'paper.dart';
 import 'stage.dart';
+import 'lesson.dart';
 import 'syllabus_screen.dart';
 import 'world_shift.dart';
 import 'talk.dart';
@@ -175,7 +176,7 @@ class _XueCiAppState extends State<XueCiApp> with WidgetsBindingObserver {
 bool _showTabs(BuildContext context) {
   final s = app.screen;
   final kb = MediaQuery.viewInsetsOf(context).bottom > 80;
-  return !const ['session', 'placement', 'bt', 'hkrun', 'shadowing', 'bctshadow', 'paper', 'syllabus'].contains(s) &&
+  return !const ['session', 'placement', 'bt', 'hkrun', 'shadowing', 'bctshadow', 'paper', 'syllabus', 'lesson'].contains(s) &&
       !(s == 'talk' && app.talkActive) &&
       !(s == 'dailytalk' && app.dailyTalkActive) &&
       !kb &&
@@ -382,6 +383,7 @@ Widget screenFor(String s) => switch (s) {
   'bctshadow' => const ShadowingScreen(bctOnly: true),
   'dailytalk' => const DailyTalkScreen(),
   'syllabus' => const SyllabusScreen(),
+  'lesson' => const LessonScreen(),
   _ => FocusScreenHost(mode: s),
 };
 

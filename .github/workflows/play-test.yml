@@ -58,11 +58,24 @@ jobs:
         with:
           path: |
             mobile/android/app/libs/sherpa-onnx.aar
-            mobile/android/app/src/main/assets/sherpa
+            mobile/android/asr_pack/src/main/assets
           key: sherpa-${{ hashFiles('mobile/tool/fetch_sherpa.py') }}
 
       - name: Fetch offline speech runtime & models
         run: python3 mobile/tool/fetch_sherpa.py
+
+      - name: Pictures (Huhu's own art, rendered into the art pack)
+        continue-on-error: true
+        run: |
+          pip install --quiet cairosvg pillow || true
+          python3 mobile/tool/make_art.py --render --soft || echo "::warning title=Pictures not rendered::The app shows the hanzi instead"
+      # v2.1 chapter dialogue voices: only when the release asset voice-pack-v5.zip exists (PENDING-JOSH: Josh uploads
+      # it); never fails the build, without it the dialogues keep the phone's TTS
+      - name: Fetch chapter dialogue voices (optional)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash mobile/tool/fetch_voice_pack.sh
 
       - name: Build Play bundle (AAB)
         working-directory: mobile
@@ -80,6 +93,11 @@ jobs:
           export XC_UPLOAD_KEYSTORE="$RUNNER_TEMP/upload.jks"
           XC_PLAY=1 XC_ABIS=arm64-v8a,armeabi-v7a flutter build appbundle --release --target-platform android-arm64,android-arm --build-number=$CODE --build-name=$VER
           cp build/app/outputs/bundle/release/app-release.aab "../XueCiMandarin-$VER.aab"
+          # the speech model rides in the on-demand pack asr_pack, never in the base app
+          unzip -l "../XueCiMandarin-$VER.aab" | grep -q 'asr_pack/assets/sherpa/asr/tokens.txt' || { echo "::error title=Speech pack missing::The bundle has no asr_pack"; exit 1; }
+          if unzip -l "../XueCiMandarin-$VER.aab" | grep -q 'base/assets/sherpa/'; then echo "::error title=Speech model in base::The model must only be in asr_pack"; exit 1; fi
+          echo "AAB: $(du -m "../XueCiMandarin-$VER.aab" | cut -f1) MB (asr_pack inside, downloaded on demand)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Pictures in art_pack: $(unzip -l "../XueCiMandarin-$VER.aab" | grep -c 'art_pack/assets/art/.*\.webp' || true)" >> "$GITHUB_STEP_SUMMARY"
           rm -f "$RUNNER_TEMP/upload.jks"
           echo "### Play test bundle $VER (versionCode $CODE)" >> "$GITHUB_STEP_SUMMARY"
           echo "Download the artifact below and upload it in Play Console → Testing." >> "$GITHUB_STEP_SUMMARY"

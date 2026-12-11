@@ -10,6 +10,7 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart' show AssetBundle;
 
 import 'speaking_i18n.dart';
+import 'voice_pack.dart' show VoiceLine;
 import 'talk/nlu.dart' show TalkNlu;
 
 /// Graduated difficulty profile for HSK 1–6 Daily Conversation & Shadowing.
@@ -189,10 +190,13 @@ class DailyBank {
 
   List<DailyScenario> byLevel(int lv) => _byLv[lv] ?? const [];
 
-  static Future<DailyBank> load(AssetBundle bundle) async {
+  /// [fill] fills 你's tokens (`Me.fillTree`) before the lines are read
+  static Future<DailyBank> load(AssetBundle bundle, {Object? Function(Object?)? fill}) async {
     final raw = (await bundle.load('assets/data/daily_talk.bin')).buffer.asUint8List();
     final jsonStr = utf8.decode(zlib.decode(raw));
-    final list = json.decode(jsonStr) as List;
+    var decoded = json.decode(jsonStr);
+    if (fill != null) decoded = fill(decoded);
+    final list = decoded as List;
     return DailyBank([for (final e in list) DailyScenario.fromJson((e as Map).cast<String, dynamic>())]);
   }
 }
@@ -225,8 +229,11 @@ class DailyMessage {
   final String zh, py, tr;
   final int? score;
   final DailyTurnEval? eval;
-  const DailyMessage.npc(this.zh, this.tr, {this.py = ''}) : mine = false, score = null, eval = null;
-  const DailyMessage.mine(this.zh, this.score, {this.eval}) : mine = true, py = '', tr = '';
+
+  /// the dialogue line this message says word for word (its recorded voice, when the pack has it)
+  final VoiceLine? voice;
+  const DailyMessage.npc(this.zh, this.tr, {this.py = '', this.voice}) : mine = false, score = null, eval = null;
+  const DailyMessage.mine(this.zh, this.score, {this.eval}) : mine = true, py = '', tr = '', voice = null;
 }
 
 class DailySession {
@@ -262,6 +269,7 @@ class DailySession {
           fillZh(first.zh),
           fillTr(first.trIn(lang)),
           py: difficulty.showPinyin ? fillPy(first.py) : '',
+          voice: voiceOf(0),
         ),
       );
     } else {
@@ -272,6 +280,15 @@ class DailySession {
   String fillZh(String s) => s.replaceAllMapped(_placeholderRe, (m) => variant[m.group(1)]?.zh ?? m.group(0)!);
   String fillPy(String s) => s.replaceAllMapped(_placeholderRe, (m) => variant[m.group(1)]?.py ?? m.group(0)!);
   String fillTr(String s) => s.replaceAllMapped(_placeholderRe, (m) => variant[m.group(1)]?.trIn(lang) ?? m.group(0)!);
+
+  /// which of the scenario's variants this session uses (null: none), as numbered in the voice clips
+  int? get variantIx {
+    final i = scenario.variants.indexOf(variant);
+    return i < 0 ? null : i;
+  }
+
+  /// the recorded voice of turn [turn]'s line ([part] 'ex' = its model answer; turn == turns.length = the close)
+  VoiceLine voiceOf(int turn, {String part = 'zh'}) => VoiceLine(scenario.id, turn, part: part, variant: variantIx);
 
   DailyTurn? get currentTurn => !over && turnIndex < scenario.turns.length ? scenario.turns[turnIndex] : null;
 
@@ -483,6 +500,8 @@ class DailySession {
           '${bridge.zh}${fillZh(next.zh)}',
           '${bridge.tr}${fillTr(next.trIn(lang))}',
           py: difficulty.showPinyin ? '${bridge.py}${fillPy(next.py)}' : '',
+          // a clip says the line alone: with a bridge in front the phone's TTS says the whole message
+          voice: bridge.zh.isEmpty ? voiceOf(turnIndex) : null,
         ),
       );
     } else {
@@ -492,6 +511,7 @@ class DailySession {
           fillZh(scenario.closeZh),
           fillTr(scenario.closeTrIn(lang)),
           py: difficulty.showPinyin ? fillPy(scenario.closePy) : '',
+          voice: voiceOf(scenario.turns.length),
         ),
       );
     }

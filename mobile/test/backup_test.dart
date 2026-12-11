@@ -288,6 +288,32 @@ void main() {
     expect(cleanSyllabusMarks({'g': []}), isNull);
   });
 
+  test('the guided lessons\' marks (sl, sp) travel with the backup; a backup without them keeps this phone\'s', () async {
+    await clearUndoSnapshot();
+    final devA = await boot({});
+    app = devA;
+    devA.note['sl'] = {
+      'h1-01': {'st': 9, 'd': 300, 'rv': 303, 'q': 90, 'try': '你好'},
+    };
+    devA.note['sp'] = {
+      '1-036': [300],
+    };
+    devA.saveNote();
+    final bytes = makeBackupBytes(devA, includeLogs: true);
+    final fresh = await boot({});
+    app = fresh;
+    final snap = (await readBackupBytes(fresh, bytes))!;
+    expect(await applyRestore(fresh, snap, mode: RestoreMode.replace, saveUndo: false), isTrue);
+    expect((fresh.note['sl'] as Map)['h1-01'], {'st': 9, 'd': 300, 'rv': 303, 'sp': 0, 'q': 90, 'rq': 0, 'try': '你好'});
+    expect(fresh.note['sp'], {
+      '1-036': [300],
+    });
+    final old = (await readCode(fresh, jsCode))!;
+    expect(old.sl, isNull);
+    expect(await applyRestore(fresh, old, mode: RestoreMode.replace, saveUndo: false), isTrue);
+    expect((fresh.note['sl'] as Map).keys, ['h1-01']);
+  });
+
   test('DriveSyncController performs 2-way Smart-Merge sync and handles offline errors gracefully', () async {
     await clearUndoSnapshot();
     // Prepare cloud snapshot with 1:爸爸

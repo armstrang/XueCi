@@ -7,7 +7,7 @@ i: 4-038
 n: bǎ zì jù 2 | Lebih banyak bentuk 把 | More shapes of 把 | รูปแบบอื่นของ 把 | Thêm dạng câu 把
 fs: 把 + 宾语 + 动词 + 补语
 k: 把
-m: 把.{1,6}(一下|了|着|一遍|两遍)
+m: 把.{1,6}(一下|了|着|一遍|两遍)|把[^，。？！\s]{1,6}(写完|做完|看完|养好|做好|准备好|退回|送回|改过来)
 id: Lebih banyak bentuk 把: 把桌子擦一擦, 把门关上了, 把课文读两遍.
 en: More 把 shapes: 把桌子擦一擦, 把门关上了, 把课文读两遍.
 th: 把 แบบอื่น ๆ 把桌子擦一擦 把门关上了 把课文读两遍
@@ -168,7 +168,7 @@ i: 4-033
 n: zài……shàng / xià / zhōng | "Dalam …", "dengan bantuan …": 在……上/下/中 | "In …", "with the help of …": 在……上/下/中 | "ใน …" "ด้วยความช่วยเหลือ …" | "Trong …", "dưới sự giúp đỡ …"
 fs: 在 + 名词 + 上/下/中
 k: 在
-m: 在.{1,8}(上|下|中)[，]
+m: 在.{1,8}(上|下|中)[，]|在[^，。？！\s]{2,8}(上|中)(?![班课学网午来去车楼边])
 id: 在…上/下/中 secara abstrak: 在工作上 (dalam pekerjaan), 在老师的帮助下 (dengan bantuan guru).
 en: Abstract 在…上/下/中: 在工作上 (at work), 在老师的帮助下 (with the teacher's help).
 th: 在…上/下/中 แบบนามธรรม 在工作上 (ในงาน) 在老师的帮助下 (ด้วยความช่วยเหลือของครู)
