@@ -36,6 +36,8 @@ Future<void> openLesson(WidgetTester t, String id, int step, Map<String, String>
   await t.runAsync(() async {
     SyllabusEngine.clearCache();
     await bootApp(saved, lang: lang);
+    // 你's profile, so the lesson opens on its step (without one it asks for the profile first)
+    app.note['me'] ??= {'g': 'f', 'n': '明月', 'c': 'id', 'k': 1};
     LessonBook.cur = fixtureBook();
     await loadLesson(app, id, revisit: revisit);
   });

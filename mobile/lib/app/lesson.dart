@@ -13,6 +13,7 @@ import 'daily_talk.dart';
 import 'grammar.dart';
 import 'lesson/data.dart';
 import 'lesson/marks.dart';
+import 'me.dart';
 import 'syllabus.dart';
 import 'syllabus_content.dart';
 
@@ -28,8 +29,10 @@ const revisitSeals = ['景', '演', '写', '验', '回'];
 
 enum LStep { scene, words, shadow, pattern, role, reply, use, quiz, close }
 
-/// the fixed cast (docs/bab-hidup.md; names by Josh): id → name. PENDING-JOSH: roles
+/// the fixed cast (docs/bab-hidup.md; names by Josh): id → name. PENDING-JOSH: roles. 'ni' (你) is the learner,
+/// the main character (`app/me.dart`): its label comes from the profile, see [castLabel]
 const castNames = {
+  'ni': '你',
   'huhu': '虎虎',
   'wangdan': '王丹',
   'liuxiaolu': '刘晓露',
@@ -37,6 +40,9 @@ const castNames = {
   'zhengximo': '郑西莫',
   'aina': '艾娜',
 };
+
+/// a cast member's name as shown: 你 (or 你：Name) for the learner, else the fixed name
+String castLabel(App a, String id) => id == 'ni' ? (Me.of(a)?.label ?? '你') : (castNames[id] ?? id);
 
 /// which lesson the screen opens (set just before `app.go('lesson')`)
 class LessonNav {
@@ -157,8 +163,9 @@ class Lesson {
     this.revisit = false,
   });
 
-  String get learner => cast.isNotEmpty ? cast.first : 'wangdan';
-  String get other => cast.length > 1 ? cast[1] : 'suhaimi';
+  /// 你 always plays the learner's part; the other person is the block's first other cast member (王丹 by default)
+  String get learner => 'ni';
+  String get other => cast.firstWhere((c) => c != 'ni', orElse: () => 'wangdan');
 
   /// a step with nothing to do is passed over (no new words, no pattern)
   bool skips(int step) => switch (LStep.values[step]) {
@@ -303,10 +310,10 @@ class LessonBuilder {
   /// the place's cast when a chapter has no block (PENDING-JOSH: roles of the cast). 刘晓露 and 艾娜 are left out
   /// until the font subset has 刘 and 娜 (tool/make_fonts.py); a block may still name them
   static List<String> defaultCast(int level, Scene place) => [
-    'wangdan',
+    'ni',
     switch (place) {
       Scene.hall || Scene.bank || Scene.mill when level >= 4 => 'zhengximo',
-      _ => 'suhaimi',
+      _ => 'wangdan',
     },
   ];
 
@@ -320,7 +327,9 @@ class LessonBuilder {
     final blk = book?.block(ch.id) ?? LessonBlock.empty;
     final lex = LessonLex.of(a);
     final place = sceneFor(ch.zhTag);
-    final cast = blk.cast.length >= 2 ? blk.cast : [...blk.cast, ...defaultCast(ch.level, place)].take(2).toList();
+    // 你 first, then the block's people (or the place's default other person)
+    final others = [for (final c in blk.cast) if (c != 'ni' && c != 'huhu') c];
+    final cast = ['ni', ...(others.isNotEmpty ? others : defaultCast(ch.level, place).skip(1))];
     final d1 = _lines(s1, lang, lex);
     final d2 = s2 == null ? const <DLine>[] : _lines(s2, lang, lex);
     final core = ch.pillarWords;

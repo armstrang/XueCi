@@ -182,12 +182,14 @@ class LessonBook {
   LStory? story(String chapterId) => stories[chapterId];
 
   /// reads lesson.json and story.json once; a missing or broken file gives nothing, never an error
-  static Future<LessonBook> ensure(AssetBundle bundle) {
+  /// [fill] fills 你's tokens (`Me.fillTree`) before the blocks are read
+  static Future<LessonBook> ensure(AssetBundle bundle, {Object? Function(Object?)? fill}) {
     final c = cur;
     if (c != null) return Future.value(c);
     return _loading ??= () async {
-      final b = LessonBook(parseBlocks(await _read(bundle, 'assets/data/lesson.json')),
-          parseStories(await _read(bundle, 'assets/data/story.json')));
+      Object? f(Object? o) => fill == null ? o : fill(o);
+      final b = LessonBook(parseBlocks(f(await _read(bundle, 'assets/data/lesson.json'))),
+          parseStories(f(await _read(bundle, 'assets/data/story.json'))));
       cur = b;
       _loading = null;
       return b;

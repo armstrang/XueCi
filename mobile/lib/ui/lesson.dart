@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import '../app/app.dart';
 import '../app/chapter_quiz.dart';
 import '../app/lesson.dart';
+import '../app/me.dart';
 import '../app/syllabus.dart';
 import '../data/words.dart';
 import 'focus.dart';
@@ -26,6 +27,7 @@ import 'lesson/scene_step.dart';
 import 'lesson/shadow_step.dart';
 import 'lesson/use_step.dart';
 import 'lesson/words_step.dart';
+import 'me_setup.dart';
 import 'motion.dart' show inkSwap;
 import 'theme.dart';
 
@@ -44,7 +46,7 @@ SyllabusChapter? lessonChapter(App a, String id) {
 
 /// loads what a lesson needs (dialogues, grammar, the blocks) and builds it
 Future<Lesson?> loadLesson(App a, String chapterId, {bool revisit = false}) async {
-  await Future.wait([a.ensureDailyTalk(), a.ensureGram(), LessonBook.ensure(a.bundle)]);
+  await Future.wait([a.ensureDailyTalk(), a.ensureGram(), LessonBook.ensure(a.bundle, fill: Me.filler(a).fillTree)]);
   final ch = lessonChapter(a, chapterId);
   if (ch == null) return null;
   return LessonBuilder.build(a, ch, book: LessonBook.cur, revisit: revisit);
@@ -199,6 +201,17 @@ class _LessonScreenState extends State<LessonScreen> {
         ? const _Skeleton()
         : x == null
         ? const _Empty()
+        // 你's profile first: the lines are filled with it, so the lesson is read again once it is saved
+        : Me.of(app) == null
+        ? MeSetup(
+            onDone: () {
+              setState(() {
+                l = null;
+                loading = true;
+              });
+              _load();
+            },
+          )
         : _step(x);
     return Stack(
       children: [

@@ -27,6 +27,8 @@ import '../i18n/l10.dart';
 import 'bct_prog.dart';
 import 'bct_rank.dart';
 import 'daily_talk.dart';
+import 'lesson/data.dart' show LessonBook;
+import 'me.dart';
 import 'drive_sync.dart';
 import 'ear.dart';
 import 'grammar.dart';
@@ -1078,7 +1080,7 @@ class App extends ChangeNotifier {
     if (dailyTalk != null) return Future.value(dailyTalk);
     return _dailyTalkFut ??= () async {
       try {
-        final b = await DailyBank.load(bundle);
+        final b = await DailyBank.load(bundle, fill: Me.filler(this).fillTree);
         dailyTalk = b;
         notifyListeners();
         return b;
@@ -1088,6 +1090,14 @@ class App extends ChangeNotifier {
         return null;
       }
     }();
+  }
+
+  /// 你's profile changed: the dialogues and lesson blocks are read again with the new name, gender and country
+  void refillMe() {
+    dailyTalk = null;
+    _dailyTalkFut = null;
+    LessonBook.reset();
+    notifyListeners();
   }
 
   /// the levels the grammar book shows (the advanced band as one level 7, after the gate)

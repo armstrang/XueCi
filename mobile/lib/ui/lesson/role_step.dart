@@ -93,7 +93,7 @@ class _RoleStepState extends State<RoleStep> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        StepHead(l.revisit ? revisitSeals[1] : lessonSeals[4], t.lsRoleT(castNames[l.learner] ?? ''), sub: t.lsRoleSub),
+        StepHead(l.revisit ? revisitSeals[1] : lessonSeals[4], t.lsRoleT(castLabel(app, l.learner)), sub: t.lsRoleSub),
         for (final x in shown.sublist(from))
           Bubble(
             who: x.learner ? l.learner : l.other,

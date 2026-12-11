@@ -126,7 +126,7 @@ class ReplyStep extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        StepHead(l.revisit ? revisitSeals[2] : lessonSeals[5], t.lsReplyT(castNames[l.other] ?? '')),
+        StepHead(l.revisit ? revisitSeals[2] : lessonSeals[5], t.lsReplyT(castLabel(app, l.other))),
         ReplyBody(l: l, task: l.reply, onNext: onNext),
       ],
     );

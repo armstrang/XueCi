@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import '../../app/app.dart';
 import '../../app/haptics.dart';
 import '../../app/lesson.dart';
+import '../../app/me.dart';
 import '../../app/native.dart';
 import '../../app/syllabus_content.dart';
 import '../../app/voice_pack.dart';
@@ -178,7 +179,7 @@ class CastRow extends StatelessWidget {
             children: [
               Avatar(id),
               const SizedBox(width: 8),
-              Text(castNames[id] ?? id, style: F.s(16, family: F.hz, w: FontWeight.w600, c: p.fg)),
+              Text(castLabel(app, id), style: F.s(16, family: F.hz, w: FontWeight.w600, c: p.fg)),
             ],
           ),
       ],
@@ -193,7 +194,7 @@ class Avatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = Th.of(context).p;
-    final name = castNames[id] ?? id;
+    final name = castLabel(app, id);
     return SizedBox(
       width: size,
       height: size,
@@ -205,7 +206,7 @@ class Avatar extends StatelessWidget {
             alignment: Alignment.center,
             child: Text(name.isEmpty ? '' : name.substring(0, 1), style: F.s(size * .45, family: F.hz, c: p.sky.onPc)),
           ),
-          ClipOval(child: ArtImg.person(id, size: size)),
+          ClipOval(child: ArtImg.person(id == 'ni' ? Me.filler(app).art : id, size: size)),
         ],
       ),
     );

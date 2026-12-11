@@ -190,10 +190,13 @@ class DailyBank {
 
   List<DailyScenario> byLevel(int lv) => _byLv[lv] ?? const [];
 
-  static Future<DailyBank> load(AssetBundle bundle) async {
+  /// [fill] fills 你's tokens (`Me.fillTree`) before the lines are read
+  static Future<DailyBank> load(AssetBundle bundle, {Object? Function(Object?)? fill}) async {
     final raw = (await bundle.load('assets/data/daily_talk.bin')).buffer.asUint8List();
     final jsonStr = utf8.decode(zlib.decode(raw));
-    final list = json.decode(jsonStr) as List;
+    var decoded = json.decode(jsonStr);
+    if (fill != null) decoded = fill(decoded);
+    final list = decoded as List;
     return DailyBank([for (final e in list) DailyScenario.fromJson((e as Map).cast<String, dynamic>())]);
   }
 }

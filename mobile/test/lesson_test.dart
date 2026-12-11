@@ -10,6 +10,7 @@ import 'package:xueci/app/app.dart';
 import 'package:xueci/app/backup.dart';
 import 'package:xueci/app/chapter_quiz.dart';
 import 'package:xueci/app/lesson.dart';
+import 'package:xueci/app/me.dart';
 import 'package:xueci/app/syllabus.dart';
 import 'package:xueci/app/native.dart';
 import 'package:xueci/data/store.dart';
@@ -86,7 +87,9 @@ void main() {
     expect(l.pattern!.id, '3-048');
     expect(l.patternLine, isNotNull, reason: 'pat: must fit a line of the chapter dialogue');
     expect(l.pattern!.fits(l.patternLine!.zh), isTrue);
-    expect(l.cast, ['wangdan', 'suhaimi']);
+    expect(l.cast, ['ni', 'wangdan', 'suhaimi'], reason: '你 plays the learner; the block names the others');
+    expect(l.learner, 'ni');
+    expect(l.other, 'wangdan');
     expect(l.task, isNotEmpty);
     expect(l.tryTask.model.zh, '麻烦你帮我看一下，这个文件我打不开。');
     expect(l.trap!.kind, 'avoid');
@@ -277,9 +280,44 @@ void main() {
     expect((json.decode(be.loadAll()['xc_note']!) as Map)['sl'], isA<Map>());
   });
 
-  testWidgets('a lesson left halfway opens where it was left', (t) async {
+  testWidgets('without 你\'s profile the lesson asks for it first, then goes on', (t) async {
     await t.runAsync(() async {
       await bootLesson(saved: {'hsk16_theme': '"light"', 'xc_onb': '1'});
+      LessonBook.cur = fixtureBook();
+      await loadLesson(app, 'h3-05');
+    });
+    LessonNav.chapterId = 'h3-05';
+    LessonNav.revisit = false;
+    app.go('lesson');
+    await t.pumpWidget(const XueCiApp());
+    for (var k = 0; k < 10; k++) {
+      await t.pump(const Duration(milliseconds: 200));
+    }
+    expect(find.text(app.t.meTitle), findsOneWidget);
+    await t.tap(find.text(app.t.meFemale));
+    await t.pump(const Duration(milliseconds: 300));
+    await t.ensureVisible(find.text(app.t.meSave));
+    await t.tap(find.text(app.t.meSave));
+    await t.runAsync(() async {
+      LessonBook.cur = fixtureBook();
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    });
+    for (var k = 0; k < 10; k++) {
+      await t.pump(const Duration(milliseconds: 200));
+    }
+    expect(Me.of(app)?.g, 'f');
+    expect(find.text(app.t.meTitle), findsNothing);
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 8));
+  });
+
+  testWidgets('a lesson left halfway opens where it was left', (t) async {
+    await t.runAsync(() async {
+      await bootLesson(saved: {
+        'hsk16_theme': '"light"',
+        'xc_onb': '1',
+        'xc_note': '{"me":{"g":"f","n":"明月","c":"id","k":1}}',
+      });
       LessonBook.cur = fixtureBook();
       await loadLesson(app, 'h3-05');
     });
@@ -293,7 +331,7 @@ void main() {
       await t.pump(const Duration(milliseconds: 200));
     }
     expect(find.textContaining(app.t.lsStepOf(5, 9)), findsWidgets);
-    expect(find.textContaining(app.t.lsRoleT('王丹')), findsOneWidget);
+    expect(find.textContaining(app.t.lsRoleT('你：明月')), findsOneWidget);
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 8));
   });

@@ -17,6 +17,7 @@ import '../engine/js.dart';
 import '../engine/model.dart';
 import '../i18n/l10.dart' show jsTruthy;
 import 'app.dart';
+import 'me.dart';
 import 'grammar.dart' show gramBooks;
 import 'hskk.dart';
 import 'lesson/marks.dart' show LessonMarks;
@@ -97,6 +98,8 @@ Map<String, Object?> _buildPayload(App a, {required bool includeLogs}) {
     'sp': LessonMarks.cleanPatterns(a.note['sp']) ?? <String, dynamic>{},
     // Tone Pairs' tally (app.note['tp']); always written, so a full replace sets it exactly
     'tp': cleanTonePairs(a.note['tp']) ?? <String, dynamic>{},
+    // 你's profile (app/me.dart, note['me']); left out until it was made
+    if (Me.clean(a.note[Me.key]) != null) 'me': Me.clean(a.note[Me.key]),
     'days': days.length > 730 ? days.sublist(days.length - 730) : days,
     'ui': {
       'level': a.level,
@@ -157,6 +160,9 @@ class Restore {
   final Object? sl, sp;
   /// Tone Pairs' tally (`note['tp']`); null = the backup was made before it was backed up (keep this phone's)
   final Object? tp;
+
+  /// 你's profile (`note['me']`); null = none in the backup (keep this phone's)
+  final Object? me;
   final Map<String, Mem>? mem;
   final List<LogE>? logs;
   final bool hasGoal;
@@ -193,6 +199,7 @@ class Restore {
     this.sl,
     this.sp,
     this.tp,
+    this.me,
   });
   bool get gate => lvl is Map && jsTruthy((lvl as Map)['gate']);
   int get logCount => logs?.length ?? 0;
@@ -278,6 +285,7 @@ Future<Restore?> _parsePayloadMap(App a, Object? o) async {
     sl: o.containsKey('sl') ? (o['sl'] ?? const <String, dynamic>{}) : null,
     sp: o.containsKey('sp') ? (o['sp'] ?? const <String, dynamic>{}) : null,
     tp: o.containsKey('tp') ? (o['tp'] ?? const <String, dynamic>{}) : null,
+    me: Me.clean(o['me']),
   );
 }
 
@@ -519,6 +527,7 @@ Future<bool> _applyReplace(App a, Restore b) async {
   if (b.sy != null) _applySyllabusMarks(a, b, b.sy);
   LessonMarks.restore(a, b.sl, b.sp);
   if (b.tp != null) setTonePairs(a, cleanTonePairs(b.tp));
+  if (b.me != null) a.note[Me.key] = b.me;
   a.syncRest();
   await _applyUiPrefs(a, b);
   a.setLevel(a.level);
@@ -881,6 +890,8 @@ Future<bool> _applyMerge(App a, Restore b) async {
   if (b.sy != null) _applySyllabusMarks(a, b, mergeSyllabusMarks(a.note['sy'], b.sy));
   LessonMarks.restore(a, b.sl, b.sp, merge: true);
   if (b.tp != null) setTonePairs(a, mergeTonePairs(a.note['tp'], b.tp));
+  // merge: this phone's profile stays; a phone without one takes the backup's
+  if (b.me != null && Me.of(a) == null) a.note[Me.key] = b.me;
 
   a.syncRest();
   // Only adopt incoming UI prefs if this phone was fresh/empty; otherwise keep local UI prefs!
