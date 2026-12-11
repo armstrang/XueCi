@@ -243,7 +243,7 @@ story: 你的目标是什么？ | Nǐ de mùbiāo shì shénme? | Apa target kam
 ## h4-11
 scene: h4-11
 cast: ni liuxiaolu
-narr: Kontrak sewamu habis bulan depan. Pemilik rumah ingin menaikkan sewa tiga ratus yuan, dan kamu ingin menawar. | Your lease ends next month. The landlord wants to raise the rent by 300 yuan, and you want to bargain. | สัญญาเช่าของคุณจะหมดเดือนหน้า เจ้าของห้องอยากขึ้นค่าเช่าสามร้อยหยวน คุณอยากต่อรอง | Hợp đồng thuê nhà của bạn hết hạn vào tháng sau. Chủ nhà muốn tăng tiền thuê ba trăm tệ, bạn muốn mặc cả.
+narr: Kontrak sewamu habis bulan depan. Pemilik rumah ingin menaikkan sewa dua ratus yuan, dan kamu ingin menawar. | Your lease ends next month. The landlord wants to raise the rent by 200 yuan, and you want to bargain. | สัญญาเช่าของคุณจะหมดเดือนหน้า เจ้าของห้องอยากขึ้นค่าเช่าสองร้อยหยวน คุณอยากต่อรอง | Hợp đồng thuê nhà của bạn hết hạn vào tháng sau. Chủ nhà muốn tăng tiền thuê hai trăm tệ, bạn muốn mặc cả.
 task: Jelaskan bahwa kamu selalu bayar tepat waktu, lalu minta kenaikannya lebih kecil. | Explain that you've always paid on time, then ask for a smaller rise. | อธิบายว่าคุณจ่ายตรงเวลามาตลอด แล้วขอให้ขึ้นน้อยลง | Giải thích rằng bạn luôn trả đúng hạn, rồi xin tăng ít hơn.
 try: 我一直按时交房租，也把房子打扫得很干净。能不能只加一百？如果可以，我就再住一年。 | Wǒ yìzhí ànshí jiāo fángzū, yě bǎ fángzi dǎsǎo de hěn gānjìng. Néng bu néng zhǐ jiā yì bǎi? Rúguǒ kěyǐ, wǒ jiù zài zhù yì nián. | Saya selalu bayar sewa tepat waktu dan menjaga rumah tetap bersih. Bisakah naiknya seratus saja? Kalau bisa, saya tinggal setahun lagi. | I've always paid the rent on time and kept the flat clean. Could you raise it by only 100? If so, I'll stay another year. | ผมจ่ายค่าเช่าตรงเวลามาตลอด และทำความสะอาดห้องอย่างดี ขึ้นแค่ร้อยเดียวได้ไหมครับ ถ้าได้ ผมจะอยู่ต่ออีกปีครับ | Tôi luôn đóng tiền nhà đúng hạn, cũng dọn dẹp nhà cửa sạch sẽ. Có thể chỉ tăng một trăm thôi không? Nếu được, tôi sẽ ở thêm một năm.
 kw: 按时 房租 一年
@@ -260,7 +260,7 @@ new: 我下周要搬家了，房东说沙发上有一块很脏，可是那块本
 nkw: 本来 照片
 pair: 增加 增长
 pair: 本来 原来
-story: 最后房租加了多少？ | Zuìhòu fángzū jiā le duōshao? | Akhirnya sewa naik berapa? | In the end, how much did the rent go up? | สุดท้ายค่าเช่าขึ้นเท่าไร | Cuối cùng tiền thuê tăng bao nhiêu? | A=一点都没加 | B=加了三百 | C=加了原来的一半 | C
+story: 最后房租加了多少？ | Zuìhòu fángzū jiā le duōshao? | Akhirnya sewa naik berapa? | In the end, how much did the rent go up? | สุดท้ายค่าเช่าขึ้นเท่าไร | Cuối cùng tiền thuê tăng bao nhiêu? | A=一点都没加 | B=加了两百 | C=加了原来的一半 | C
 
 ## h4-12
 scene: h4-12
