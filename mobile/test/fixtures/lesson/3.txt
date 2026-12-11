@@ -2,7 +2,7 @@
 
 ## h3-05
 scene: h3-05
-cast: ni suhaimi
+cast: ni wangdan suhaimi
 narr: 王丹 baru seminggu di kantor. Besok pagi ada rapat penting. | 王丹 has been at the office a week. There's a big meeting tomorrow. | 王丹 เพิ่งทำงานได้หนึ่งสัปดาห์ พรุ่งนี้มีประชุมสำคัญ | 王丹 mới đi làm một tuần. Sáng mai có cuộc họp quan trọng.
 task: File-nya tidak bisa dibuka. Minta tolong 苏海蜜. | The file won't open. Ask 苏海蜜 for help. | ไฟล์เปิดไม่ได้ ขอให้ 苏海蜜 ช่วย | Tệp không mở được. Nhờ 苏海蜜 giúp.
 try: 麻烦你帮我看一下，这个文件我打不开。 | Máfan nǐ bāng wǒ kàn yíxià, zhège wénjiàn wǒ dǎ bu kāi. | Tolong lihat sebentar, file ini tidak bisa kubuka. | Could you take a look? I can't open this file. | ช่วยดูหน่อย ไฟล์นี้ฉันเปิดไม่ได้ | Phiền bạn xem giúp, tệp này mình không mở được.

@@ -432,3 +432,36 @@ class LCard extends StatelessWidget {
   Widget build(BuildContext context) =>
       Padding(padding: const EdgeInsets.only(bottom: 12), child: Paper(child: child));
 }
+
+/// one answer to pick (the role-play's choices): its meaning, and its Chinese when the help shows it
+class LChoice extends StatelessWidget {
+  final String tr;
+  final String? zh;
+  final VoidCallback onTap;
+  const LChoice({super.key, required this.tr, this.zh, required this.onTap});
+  @override
+  Widget build(BuildContext context) {
+    final p = Th.of(context).p;
+    return Press(
+      onTap: onTap,
+      label: tr,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 56),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        alignment: Alignment.centerLeft,
+        decoration: BoxDecoration(
+          color: p.cardC,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: p.line),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(tr, style: F.s(15.5, w: FontWeight.w600, c: p.fg, h: 1.35)),
+            if (zh != null) Text(zh!, style: F.s(19, family: F.hz, c: p.soft, h: 1.3)),
+          ],
+        ),
+      ),
+    );
+  }
+}

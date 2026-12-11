@@ -81,6 +81,10 @@ trap: avoid | 我不能打开文件 | 我打不开文件 | id | en | th | vi    
                                             right | why, one short line per language
 msg: liuxiaolu | 汉字 | pinyin | id | en | th | vi    step 5 message from a cast member
 reply: 汉字 | pinyin | id | en | th | vi       a natural reply (shown after the learner's own)
+pick: turn | 汉字 | pinyin | id | en | th | vi | 汉字 | pinyin | id | en | th | vi
+                                            step 4: another right answer for 你's turn (0–3) of the first dialogue and
+                                            how the other person answers it (voiced as <talk>-<turn>-re<k>); at most
+                                            2 per turn, so 2–3 choices. PENDING-JOSH: written for HSK 1 only so far
 rkw: 好 谢谢 帮                               keywords the reply must use (2–4)
 new: 汉字 situation line | pinyin | id | en | th | vi   step 6 new situation said by a cast member
 nkw: 词 词                                    keywords for the new-situation answer

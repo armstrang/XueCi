@@ -29,6 +29,8 @@ nkw: 是 同学
 pair: 汉语 汉字
 pair: 认识 知道
 story: 你学习汉语几个月了？ | Nǐ xuéxí Hànyǔ jǐ ge yuè le? | Sudah berapa bulan kamu belajar bahasa Mandarin? | How many months have you been studying Chinese? | คุณเรียนภาษาจีนมากี่เดือนแล้ว | Bạn học tiếng Trung được mấy tháng rồi? | A=三个月 | B=六个月 | C=十个月 | B
+pick: 2 | 我学习汉语一年了。 | Wǒ xuéxí Hànyǔ yì nián le. | Saya sudah belajar bahasa Mandarin satu tahun. | I have been studying Chinese for a year. | ผมเรียนภาษาจีนมาหนึ่งปีแล้วครับ | Tôi học tiếng Trung được một năm rồi. | 一年了？你的汉语很好！ | Yì nián le? Nǐ de Hànyǔ hěn hǎo! | Satu tahun? Bahasa Mandarinmu bagus! | A year? Your Chinese is good! | หนึ่งปีแล้วเหรอ ภาษาจีนของคุณดีมากครับ | Một năm rồi à? Tiếng Trung của bạn tốt lắm!
+pick: 2 | 我学习汉语三个星期了。 | Wǒ xuéxí Hànyǔ sān gè xīngqī le. | Saya baru belajar bahasa Mandarin tiga minggu. | I have been studying Chinese for three weeks. | ผมเรียนภาษาจีนมาสามสัปดาห์แล้วครับ | Tôi học tiếng Trung được ba tuần rồi. | 三个星期？没关系，我们都是同学！ | Sān gè xīngqī? Méi guānxi, wǒmen dōu shì tóngxué! | Tiga minggu? Tidak apa-apa, kita teman sekelas! | Three weeks? No worries, we are classmates! | สามสัปดาห์เหรอ ไม่เป็นไรครับ เราเป็นเพื่อนร่วมชั้นกัน | Ba tuần à? Không sao, chúng ta là bạn cùng lớp mà!
 
 ## h1-02
 scene: h1-02
@@ -55,6 +57,8 @@ nkw: 要 吃
 pair: 想 要
 pair: 包子 饺子
 story: 你要喝什么？ | Nǐ yào hē shénme? | Kamu mau minum apa? | What do you want to drink? | คุณอยากดื่มอะไร | Bạn muốn uống gì? | A=茶 | B=牛奶 | C=水 | A
+pick: 1 | 我想喝一杯水。 | Wǒ xiǎng hē yì bēi shuǐ. | Saya mau minum segelas air. | I would like a glass of water. | ผมขอน้ำเปล่าหนึ่งแก้วครับ | Tôi muốn uống một cốc nước. | 好的，一杯水。 | Hǎo de, yì bēi shuǐ. | Baik, segelas air. | Sure, a glass of water. | ได้ค่ะ น้ำหนึ่งแก้วค่ะ | Vâng, một cốc nước.
+pick: 1 | 请给我一杯热茶。 | Qǐng gěi wǒ yì bēi rè chá. | Tolong beri saya segelas teh panas. | A cup of hot tea, please. | ขอชาร้อนหนึ่งแก้วครับ | Cho tôi một cốc trà nóng. | 好的，一杯热茶。 | Hǎo de, yì bēi rè chá. | Baik, segelas teh panas. | Sure, a cup of hot tea. | ได้ค่ะ ชาร้อนหนึ่งแก้วค่ะ | Vâng, một cốc trà nóng.
 
 ## h1-03
 scene: h1-03
@@ -81,6 +85,8 @@ nkw: 块 钱
 pair: 买 卖
 pair: 多少 几
 story: 苹果多少钱？ | Píngguǒ duōshao qián? | Apelnya berapa harganya? | How much are the apples? | แอปเปิลราคาเท่าไหร่ | Táo giá bao nhiêu? | A=六块 | B=八块 | C=十块 | B
+pick: 3 | 不要了，谢谢。 | Bú yào le, xièxie. | Tidak usah, terima kasih. | No, thank you. | ไม่เอาแล้วครับ ขอบคุณครับ | Thôi, cảm ơn. | 好，没关系。 | Hǎo, méi guānxi. | Oke, tidak apa-apa. | Okay, no problem. | ได้ค่ะ ไม่เป็นไรค่ะ | Được, không sao.
+pick: 3 | 我明天再来买。 | Wǒ míngtiān zài lái mǎi. | Besok saya datang beli lagi. | I will come back tomorrow to buy it. | พรุ่งนี้ผมจะมาซื้ออีกครับ | Mai tôi lại đến mua. | 好的，明天见！ | Hǎo de, míngtiān jiàn! | Baik, sampai besok! | Sure, see you tomorrow! | ได้เลยค่ะ พรุ่งนี้เจอกันค่ะ | Được, mai gặp nhé!
 
 ## h1-04
 scene: h1-04
@@ -107,6 +113,8 @@ nkw: 点 课
 pair: 上午 中午 下午
 pair: 半 一半
 story: 你们明天几点见？ | Nǐmen míngtiān jǐ diǎn jiàn? | Besok kalian ketemu jam berapa? | What time are you meeting tomorrow? | พรุ่งนี้พวกคุณเจอกันกี่โมง | Mai các bạn gặp nhau lúc mấy giờ? | A=上午十点半 | B=下午三点 | C=下午两点 | B
+pick: 0 | 现在十点三十五分。 | Xiànzài shí diǎn sānshíwǔ fēn. | Sekarang jam sepuluh lewat tiga puluh lima. | It is 10:35 now. | ตอนนี้สิบโมงสามสิบห้านาทีครับ | Bây giờ là mười giờ ba mươi lăm phút. | 好，十点多了。 | Hǎo, shí diǎn duō le. | Oke, sudah lewat jam sepuluh. | Okay, it is past ten. | โอเค สิบโมงกว่าแล้วครับ | Được, hơn mười giờ rồi.
+pick: 0 | 我看看，十点半了。 | Wǒ kànkan, shí diǎn bàn le. | Saya lihat dulu, sudah setengah sebelas. | Let me see, it is half past ten. | ขอดูก่อนนะครับ สิบโมงครึ่งแล้วครับ | Để tôi xem, mười rưỡi rồi. | 好，我知道了。 | Hǎo, wǒ zhīdào le. | Oke, aku tahu sekarang. | Okay, got it. | โอเค รู้แล้วครับ | Được, tôi biết rồi.
 
 ## h1-05
 scene: h1-05
@@ -133,6 +141,8 @@ nkw: 家 有
 pair: 哥哥 弟弟
 pair: 姐姐 妹妹
 story: 你家有几口人？ | Nǐ jiā yǒu jǐ kǒu rén? | Keluargamu ada berapa orang? | How many people are in your family? | ครอบครัวคุณมีกี่คน | Nhà bạn có mấy người? | A=三口 | B=四口 | C=五口 | B
+pick: 3 | 星期天我在家看书。 | Xīngqītiān wǒ zài jiā kàn shū. | Hari Minggu saya membaca buku di rumah. | On Sundays I read at home. | วันอาทิตย์ผมอ่านหนังสืออยู่บ้านครับ | Chủ nhật tôi ở nhà đọc sách. | 看书？你很喜欢学习！ | Kàn shū? Nǐ hěn xǐhuan xuéxí! | Baca buku? Kamu rajin sekali ya! | Reading? You really like learning! | อ่านหนังสือเหรอ ชอบเรียนจริงๆ นะครับ | Đọc sách à? Bạn chăm học thật!
+pick: 3 | 我家人不在这儿，我给他们打电话。 | Wǒ jiārén bú zài zhèr, wǒ gěi tāmen dǎ diànhuà. | Keluargaku tidak di sini, aku menelepon mereka. | My family is not here, so I call them. | ครอบครัวผมไม่ได้อยู่ที่นี่ ผมโทรหาพวกเขาครับ | Gia đình tôi không ở đây, tôi gọi điện cho họ. | 他们会很高兴的！ | Tāmen huì hěn gāoxìng de! | Mereka pasti senang! | They will be really happy! | พวกเขาคงดีใจมากครับ | Họ sẽ vui lắm!
 
 ## h1-06
 scene: h1-06
@@ -159,6 +169,8 @@ nkw: 在
 pair: 这边 那边
 pair: 哪儿 那儿
 story: 你和艾娜想去哪儿？ | Nǐ hé Ài Nà xiǎng qù nǎr? | Kamu dan 艾娜 mau ke mana? | Where do you and 艾娜 want to go? | คุณกับ 艾娜 อยากไปที่ไหน | Bạn và 艾娜 muốn đi đâu? | A=书店 | B=医院 | C=学校 | A
+pick: 2 | 去，请问怎么去？ | Qù, qǐngwèn zěnme qù? | Iya, ke sana lewat mana? | Yes, how do I get there? | ไปครับ ไปยังไงครับ | Có, đi thế nào ạ? | 你听我说。 | Nǐ tīng wǒ shuō. | Dengar ya, aku jelaskan. | Listen, I will explain. | ฟังนะคะ เดี๋ยวบอกให้ค่ะ | Bạn nghe tôi nói nhé.
+pick: 2 | 对，我要回家。 | Duì, wǒ yào huí jiā. | Ya, saya mau pulang. | Yes, I am going home. | ใช่ครับ ผมจะกลับบ้านครับ | Đúng, tôi sẽ về nhà. | 好的，我也回家。 | Hǎo de, wǒ yě huí jiā. | Oke, aku juga mau pulang. | Okay, I am going home too. | ได้ค่ะ ฉันก็จะกลับบ้านเหมือนกันค่ะ | Được, tôi cũng về nhà.
 
 ## h1-07
 scene: h1-07
@@ -184,6 +196,8 @@ new: 星期天我们去饭店吃饭，你想坐出租车去吗？ | Xīngqītiā
 nkw: 想 坐
 pair: 坐 做
 story: 你想去哪儿？ | Nǐ xiǎng qù nǎr? | Kamu mau ke mana? | Where do you want to go? | คุณอยากไปที่ไหน | Bạn muốn đi đâu? | A=学校 | B=医院 | C=饭店 | A
+pick: 0 | 我去学校。 | Wǒ qù xuéxiào. | Ke sekolah. | To the school. | ไปโรงเรียนครับ | Tôi đi đến trường. | 去学校，是吧？ | Qù xuéxiào, shì ba? | Ke sekolah, ya? | To the school, right? | ไปโรงเรียนใช่ไหมคะ | Đi đến trường phải không?
+pick: 0 | 我去医院。 | Wǒ qù yīyuàn. | Ke rumah sakit. | To the hospital. | ไปโรงพยาบาลครับ | Tôi đi bệnh viện. | 去医院？你没事吧？ | Qù yīyuàn? Nǐ méi shì ba? | Ke rumah sakit? Kamu tidak apa-apa? | The hospital? Are you okay? | ไปโรงพยาบาลเหรอคะ ไม่เป็นอะไรใช่ไหมคะ | Đi bệnh viện à? Bạn không sao chứ?
 
 ## h1-08
 scene: h1-08
@@ -210,6 +224,8 @@ nkw: 天气 会
 pair: 一点儿 有点儿
 pair: 很 太
 story: 下午天气怎么样？ | Xiàwǔ tiānqì zěnmeyàng? | Sore nanti cuacanya bagaimana? | What will the weather be like this afternoon? | บ่ายนี้อากาศจะเป็นยังไง | Chiều nay thời tiết thế nào? | A=会下雨 | B=会下雪 | C=很热 | A
+pick: 0 | 今天天气不太好，有点儿冷。 | Jīntiān tiānqì bú tài hǎo, yǒudiǎnr lěng. | Cuaca hari ini kurang bagus, agak dingin. | The weather is not great today, a bit cold. | วันนี้อากาศไม่ค่อยดีครับ หนาวนิดหน่อย | Hôm nay thời tiết không đẹp lắm, hơi lạnh. | 是吗？谢谢你。 | Shì ma? Xièxie nǐ. | Oh ya? Makasih. | Really? Thanks. | จริงเหรอ ขอบคุณนะครับ | Vậy à? Cảm ơn bạn.
+pick: 0 | 今天很热！ | Jīntiān hěn rè! | Hari ini panas sekali! | It is really hot today! | วันนี้ร้อนมากครับ | Hôm nay nóng lắm! | 太热了！我要多喝水。 | Tài rè le! Wǒ yào duō hē shuǐ. | Panas sekali! Aku harus banyak minum. | So hot! I need to drink lots of water. | ร้อนมาก ผมต้องดื่มน้ำเยอะๆ ครับ | Nóng quá! Tôi phải uống nhiều nước.
 
 ## h1-09
 scene: h1-09
@@ -236,6 +252,8 @@ nkw: 喜欢 歌
 pair: 看 看见
 pair: 听 听见
 story: 你们星期天几点见？ | Nǐmen xīngqītiān jǐ diǎn jiàn? | Hari Minggu kalian ketemu jam berapa? | What time are you meeting on Sunday? | วันอาทิตย์พวกคุณเจอกันกี่โมง | Chủ nhật các bạn gặp nhau lúc mấy giờ? | A=上午九点 | B=上午十点 | C=下午九点 | A
+pick: 0 | 我喜欢在家做饭。 | Wǒ xǐhuan zài jiā zuò fàn. | Saya suka masak di rumah. | I like cooking at home. | ผมชอบทำอาหารที่บ้านครับ | Tôi thích nấu ăn ở nhà. | 你会做饭？我想去你家吃！ | Nǐ huì zuò fàn? Wǒ xiǎng qù nǐ jiā chī! | Kamu bisa masak? Aku mau makan di rumahmu! | You can cook? I want to eat at your place! | ทำอาหารเป็นด้วยเหรอ ผมอยากไปกินที่บ้านคุณครับ | Bạn biết nấu ăn à? Tôi muốn đến nhà bạn ăn!
+pick: 0 | 我喜欢和朋友去喝茶。 | Wǒ xǐhuan hé péngyou qù hē chá. | Saya suka minum teh bersama teman. | I like going for tea with friends. | ผมชอบไปดื่มชากับเพื่อนครับ | Tôi thích đi uống trà với bạn bè. | 我也喜欢喝茶！ | Wǒ yě xǐhuan hē chá! | Aku juga suka minum teh! | I like tea too! | ผมก็ชอบดื่มชาครับ | Tôi cũng thích uống trà!
 
 ## h1-10
 scene: h1-10
@@ -261,3 +279,6 @@ new: 明天星期六，我们去看电影，好吗？你几点可以？ | Míngt
 nkw: 点 吧
 pair: 吗 吧 呢
 story: 你们几点见？ | Nǐmen jǐ diǎn jiàn? | Kalian ketemu jam berapa? | What time do you meet? | พวกคุณเจอกันกี่โมง | Các bạn gặp nhau lúc mấy giờ? | A=五点 | B=六点 | C=七点 | B
+pick: 1 | 我们去吃中国菜吧。 | Wǒmen qù chī Zhōngguó cài ba. | Ayo makan masakan Tiongkok. | Let us have Chinese food. | ไปกินอาหารจีนกันเถอะครับ | Chúng ta đi ăn món Trung Quốc nhé. | 好，我也想吃中国菜！ | Hǎo, wǒ yě xiǎng chī Zhōngguó cài! | Oke, aku juga mau makan masakan Tiongkok! | Okay, I want Chinese food too! | ได้ ผมก็อยากกินอาหารจีนครับ | Được, tôi cũng muốn ăn món Trung Quốc!
+pick: 1 | 我们去学校里的饭店吧。 | Wǒmen qù xuéxiào lǐ de fàndiàn ba. | Ayo ke restoran di dalam kampus. | Let us go to the restaurant at the school. | ไปร้านอาหารในมหาวิทยาลัยกันเถอะครับ | Chúng ta đến nhà hàng trong trường nhé. | 那个饭店的菜很好吃！ | Nàge fàndiàn de cài hěn hǎochī! | Masakan di restoran itu enak! | That restaurant's food is tasty! | ร้านนั้นอาหารอร่อยมากครับ | Món ăn ở nhà hàng đó ngon lắm!
+

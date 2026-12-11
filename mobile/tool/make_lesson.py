@@ -123,6 +123,14 @@ def parse_block(cid, lines, problems):
             b['msg'] = m
         elif key in ('reply', 'new'):
             b[key] = line6(parts, where, problems)
+        elif key == 'pick':
+            # another right answer for the learner's turn of the first dialogue, and how the other person answers it
+            if len(parts) != 13 or not parts[0].isdigit():
+                problems.append('%s: needs turn | 汉字 | pinyin | id | en | th | vi | 汉字 | pinyin | id | en | th | vi'
+                                % where)
+                continue
+            b.setdefault('pick', []).append({'t': int(parts[0]), 'say': line6(parts[1:7], where, problems),
+                                             'back': line6(parts[7:13], where, problems)})
         elif key == 'pair':
             ws = words(val)
             if not 2 <= len(ws) <= 3:
@@ -329,6 +337,8 @@ def chinese_of(b):
         out += p
     if 'story' in b:
         out += [b['story']['zh']] + b['story']['opts']
+    for p in b.get('pick', []):
+        out += [p['say']['zh'], p['back']['zh']]
     return out
 
 
@@ -376,6 +386,15 @@ def check(cid, b, ctx, problems):
     for key, lo, top in ranges:
         if key in b and not lo <= len(b[key]) <= top:
             problems.append('%s: %s has %d, wants %d–%d' % (cid, key, len(b[key]), lo, top))
+    turns = {}
+    for p in b.get('pick', []):
+        turns[p['t']] = turns.get(p['t'], 0) + 1
+        if not 0 <= p['t'] <= 3:
+            problems.append("%s: pick turn %d (the learner's turns are 0–3)" % (cid, p['t']))
+        if '{' in p['back']['zh']:
+            problems.append("%s: a pick's answer is voiced, it cannot hold {ME} {TA} {GUO}" % cid)
+    if any(n > 2 for n in turns.values()):
+        problems.append("%s: at most 2 picks per turn (3 choices with the dialogue's own)" % cid)
     if 'make' in b and len(b['make']) != 2:
         problems.append('%s: make wants 2 lines' % cid)
 

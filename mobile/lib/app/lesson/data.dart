@@ -73,6 +73,21 @@ class LAsk {
   }
 }
 
+/// another right answer for the learner's turn [turn] of the chapter's first dialogue, and how the other person
+/// answers it (voiced as `<talkId>-<turn>-re<k>`, k = its place among the turn's picks)
+class LPick {
+  final int turn;
+  final LLine say, back;
+  const LPick(this.turn, this.say, this.back);
+
+  static LPick? of(Object? o) {
+    if (o is! Map || o['t'] is! num) return null;
+    final say = LLine.of(o['say']), back = LLine.of(o['back']);
+    if (say == null || back == null) return null;
+    return LPick((o['t'] as num).toInt(), say, back);
+  }
+}
+
 /// one chapter's hand-written block (every field optional)
 class LessonBlock {
   final String? scene;
@@ -92,6 +107,7 @@ class LessonBlock {
   final List<String> rkw, nkw, allow;
   final List<List<String>> pairs;
   final LAsk? story;
+  final List<LPick> picks;
 
   const LessonBlock({
     this.scene,
@@ -113,6 +129,7 @@ class LessonBlock {
     this.allow = const [],
     this.pairs = const [],
     this.story,
+    this.picks = const [],
   });
 
   static const empty = LessonBlock();
@@ -140,6 +157,7 @@ class LessonBlock {
         if (t is Map && t['wrong'] is String && t['right'] is String)
           LTrap('${t['k'] ?? 'choice'}', t['wrong'] as String, t['right'] as String, _tr(t['why'])),
     ],
+    picks: [for (final p in (j['pick'] is List ? j['pick'] as List : const [])) ?LPick.of(p)],
     msg: LLine.of(j['msg']),
     reply: LLine.of(j['reply']),
     newLine: LLine.of(j['new']),

@@ -103,6 +103,21 @@ void main() {
     expect(l1.make.every((m) => m.pieces.length >= 2), isTrue);
   });
 
+  test("role-play choices: the dialogue's answer and the block's picks, each with its own answer back", () async {
+    final a = await bootLesson();
+    final l = LessonBuilder.build(a, chapter(a, 'h1-01'), book: fixtureBook())!;
+    expect(l.talkWho, 'wangdan', reason: 'the voice of the dialogue, not the first cast name');
+    final mine = l.role.where((d) => d.learner).toList();
+    final at2 = l.choicesFor(mine.firstWhere((d) => d.turn == 2));
+    expect(at2, hasLength(2));
+    expect(at2.first.line.zh, mine.firstWhere((d) => d.turn == 2).zh);
+    expect(at2.first.back, isNull, reason: 'the dialogue goes on as written');
+    expect(at2.last.line.zh, '我学习汉语一年了。');
+    expect(at2.last.back!.part, 're0', reason: 'voiced as h1-01-2-re0');
+    expect(at2.last.back!.learner, isFalse);
+    expect(l.choicesFor(mine.firstWhere((d) => d.turn == 0)), hasLength(1), reason: 'no pick: nothing to choose');
+  });
+
   test('the quiz asks only about the chapter; wrong options are never random words of the level', () async {
     final a = await bootLesson();
     final book = fixtureBook();

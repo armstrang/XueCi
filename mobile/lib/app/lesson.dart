@@ -76,6 +76,14 @@ class DLine {
   });
 }
 
+/// one answer the learner may pick in the role-play, and the other person's answer to it (null: the dialogue
+/// goes on as written)
+class RoleChoice {
+  final DLine line;
+  final DLine? back;
+  const RoleChoice(this.line, {this.back});
+}
+
 /// a free answer to check: keywords, and the dialogue's accepted words when there are some
 class OpenTask {
   final LLine prompt;
@@ -169,6 +177,24 @@ class Lesson {
 
   /// who speaks the other part of the dialogue (the voice pack's voice), for the role-play and shadowing
   String get talkWho => block.talk ?? other;
+
+  /// the role-play's choices for the learner's line [d]: the dialogue's own answer and the block's other right
+  /// answers (with how the other person answers each); one choice = nothing to pick
+  List<RoleChoice> choicesFor(DLine d) {
+    if (!d.learner || role.isEmpty || d.talkId != role.first.talkId) return [RoleChoice(d)];
+    final lang = app.lang;
+    final picks = block.picks.where((p) => p.turn == d.turn).take(2).toList();
+    return [
+      RoleChoice(d),
+      for (var k = 0; k < picks.length; k++)
+        RoleChoice(
+          DLine(talkId: d.talkId, turn: d.turn, part: 'ex', learner: true, zh: picks[k].say.zh, py: picks[k].say.py,
+              tr: picks[k].say.trIn(lang), kw: d.kw),
+          back: DLine(talkId: d.talkId, turn: d.turn, part: 're$k', learner: false, zh: picks[k].back.zh,
+              py: picks[k].back.py, tr: picks[k].back.trIn(lang)),
+        ),
+    ];
+  }
 
   /// who sent the step-5 message
   String get msgWho => block.msg?.who ?? other;
