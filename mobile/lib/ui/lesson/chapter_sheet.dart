@@ -77,7 +77,7 @@ class _LessonChapterHeadState extends State<LessonChapterHead> {
             if (first != null) ...[
               const SizedBox(height: 10),
               Bubble(
-                who: l!.other,
+                who: l!.talkWhoFor(first.talkId),
                 zh: first.zh,
                 py: first.py,
                 tr: first.tr,

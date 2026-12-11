@@ -95,6 +95,10 @@ class LessonBlock {
   /// who speaks the other part of the chapter dialogue (content/story/voices.tsv): the role-play and shadowing show
   /// them, so the picture matches the voice
   final String? talk;
+
+  /// who speaks the other part of each of the chapter's dialogues, by dialogue id: a cast member, or an unnamed
+  /// stranger `role:<hanzi>:<m|f>` (a doctor, a clerk, a landlord) whose voice is outside the cast
+  final Map<String, String> talks;
   final List<String> cast;
   final Map<String, String> narr, task;
   final LLine? tryLine;
@@ -112,6 +116,7 @@ class LessonBlock {
   const LessonBlock({
     this.scene,
     this.talk,
+    this.talks = const {},
     this.cast = const [],
     this.narr = const {},
     this.task = const {},
@@ -137,6 +142,11 @@ class LessonBlock {
   factory LessonBlock.fromJson(Map j) => LessonBlock(
     scene: j['scene'] is String ? j['scene'] as String : null,
     talk: j['talk'] is String ? j['talk'] as String : null,
+    talks: {
+      if (j['talks'] case final Map m)
+        for (final e in m.entries)
+          if (e.key is String && e.value is String) e.key as String: e.value as String,
+    },
     cast: _strs(j['cast']),
     narr: _tr(j['narr']),
     task: _tr(j['task']),

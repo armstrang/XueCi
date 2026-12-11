@@ -213,7 +213,8 @@ class Avatar extends StatelessWidget {
             alignment: Alignment.center,
             child: Text(name.isEmpty ? '' : name.substring(0, 1), style: F.s(size * .45, family: F.hz, c: p.sky.onPc)),
           ),
-          ClipOval(child: ArtImg.person(_art(id), size: size)),
+          // an unnamed stranger (a doctor, a clerk) has no picture: the first hanzi of the role shows
+          if (roleName(id) == null) ClipOval(child: ArtImg.person(_art(id), size: size)),
         ],
       ),
     );

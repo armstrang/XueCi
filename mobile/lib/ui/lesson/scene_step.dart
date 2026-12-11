@@ -45,7 +45,7 @@ class _SceneStepState extends State<SceneStep> {
         ),
         const SizedBox(height: 14),
         Bubble(
-          who: l.other,
+          who: l.talkWhoFor(l.ch.dailyId),
           zh: q.zh,
           py: q.py,
           tr: q.trIn(app.lang),

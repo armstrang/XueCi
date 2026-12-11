@@ -57,7 +57,9 @@ Roles (proposal, pending Josh): 王丹 the close friend 你 meets first in class
 苏海蜜 a senior from the campus food club who welcomes 你 on day one, later a travel buddy and business partner
 (Josh: not 你's roommate), 郑西莫 manager (HSK 4–6, BCT), 艾娜 student from Indonesia (makes typical Indonesian-speaker mistakes).
 Arc: HSK 1–2 arrival + class, HSK 3 study + part-time job, HSK 4 internship at 郑西莫's office, HSK 5 work + travel,
-HSK 6 leads a project (you, 你; 王丹 moves to Jakarta at the end). Other roles stay unnamed (teacher, waiter…).
+HSK 6 leads a project (you, 你; 王丹 moves to Jakarta at the end). Other roles stay unnamed (teacher, waiter…):
+voices.tsv gives a stranger's dialogue the speaker `role:<hanzi>:<m|f>` (e.g. `role:医生:m`), voiced outside the cast
+and shown as that hanzi, never as a cast member.
 你's flatmate is 室友 (cast id `shiyou`): unnamed and always the same gender as 你, so it fits a male and a female 你.
 The app draws them as `shiyou-m`/`shiyou-f` and the voice pack has both a male and a female clip of each line
 (`<clip>-m`, `<clip>-f`; voices.tsv says `shiyou`); scenes leave the flatmate out of the picture.

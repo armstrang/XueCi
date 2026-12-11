@@ -104,6 +104,16 @@ void main() {
     expect(l1.make.every((m) => m.pieces.length >= 2), isTrue);
   });
 
+  test('a stranger (the clinic doctor) is an unnamed role with its own voice, never a cast member', () async {
+    final a = await bootLesson();
+    final real = LessonBook(LessonBook.parseBlocks(json.decode(File('assets/data/lesson.json').readAsStringSync())), const {});
+    final l = LessonBuilder.build(a, chapter(a, 'h3-02'), book: real)!;
+    final who = l.talkWhoFor(l.ch.dailyId);
+    expect(who, startsWith('role:'), reason: 'the doctor is not a fixed character');
+    expect(castLabel(a, who), '医生');
+    expect(roleName('wangdan'), isNull);
+  });
+
   test("role-play choices: the dialogue's answer and the block's picks, each with its own answer back", () async {
     final a = await bootLesson();
     final l = LessonBuilder.build(a, chapter(a, 'h1-01'), book: fixtureBook())!;

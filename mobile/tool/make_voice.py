@@ -59,6 +59,25 @@ CAST_VOICE = {
     'shiyou-m': (60, 1.0),
     'shiyou-f': (40, 1.0),
 }
+# strangers (a doctor, a clerk, a landlord …) are unnamed roles, never one of the cast: voices.tsv names them
+# role:<hanzi>:<m|f> (the hanzi is the name the lesson shows), and they speak with one of these voices, picked by the
+# role's hanzi so one role keeps its voice. PENDING-JOSH: Josh hears them (none is a cast voice).
+ROLE = re.compile(r'^role:([\u4e00-\u9fff]+):([mf])$')
+ROLE_VOICES = {
+    'm': [(64, 1.0), (72, 0.95), (94, 1.0)],
+    'f': [(14, 1.0), (30, 0.95), (50, 1.0)],
+}
+
+
+def voice_of(who):
+    """(Kokoro speaker id, speed) of a cast id, a flatmate clip voice (shiyou-m/-f) or a role speaker"""
+    m = ROLE.match(who)
+    if m:
+        pool = ROLE_VOICES[m.group(2)]
+        return pool[sum(map(ord, m.group(1))) % len(pool)]
+    return CAST_VOICE[who]
+
+
 SAME_GENDER = 'shiyou'  # a counterpart heard with 你's gender: voices.tsv names it, the clips get -m / -f
 LEARNER = 'ni'          # 你: the learner's own lines get no clip
 ME_TOKEN = re.compile(r'\{(ME|TA|GUO)\}')
@@ -131,17 +150,20 @@ def chapter_speakers():
 
 def make_map(talks):
     """the chapter's speaker (chapter_speakers) for its dialogues; the role rules for dialogues in no chapter"""
-    rows, alt, spk = [], 0, chapter_speakers()
+    rows, alt, spk, kept = [], 0, chapter_speakers(), {k: v[0] for k, v in read_map().items()}
     for t in talks:
-        if t['id'] in spk:
+        if ROLE.match(kept.get(t['id'], '')):  # a stranger set by hand stays
+            who = kept[t['id']]
+        elif t['id'] in spk:
             who = spk[t['id']]
         else:
             who, alt = role_voice(t['role']['en'], alt)
         rows.append((t['id'], who, LEARNER, t['role']['en']))
     with open(VOICES_TSV, 'w', encoding='utf-8') as f:
         f.write('# Who speaks each chapter dialogue (made by mobile/tool/make_voice.py --map, then edited by hand).\n'
-                '# A chapter dialogue is spoken by its chapter\'s person (the lesson block\'s first cast member after ni), so the\n'
-                '# name shown is the voice heard; dialogues in no chapter follow the role rules. PENDING-JOSH: Josh checks.\n'
+                '# A chapter dialogue with a friend, classmate, flatmate or the manager is spoken by that cast member; a stranger\n'
+                '# (doctor, clerk, landlord …) is an unnamed role, role:<hanzi>:<m|f>, with a voice outside the cast (make_voice\n'
+                '# ROLE_VOICES). Dialogues in no chapter follow the role rules. PENDING-JOSH: Josh checks.\n'
                 '# talkId | counterpart cast id | learner cast id | role (en, for reading only)\n')
         for r in rows:
             f.write(' | '.join(r) + '\n')
@@ -226,7 +248,7 @@ def check(talks, vmap):
         other, learner = vmap[t['id']]
         if learner != LEARNER:
             errs.append(f"{t['id']}: the learner must be '{LEARNER}' (你), not '{learner}'")
-        if other not in CAST_VOICE and other != SAME_GENDER:
+        if other not in CAST_VOICE and other != SAME_GENDER and not ROLE.match(other):
             errs.append(f"{t['id']}: unknown cast voice '{other}'")
     for tid in vmap:
         if tid not in {t['id'] for t in talks}:
@@ -336,7 +358,7 @@ class Maker:
         return (r if isinstance(r, str) else r.text), len(x) / ASR_SR
 
     def make(self, name, text, who, out):
-        sid, speed = CAST_VOICE[who]
+        sid, speed = voice_of(who)
         path = os.path.join(out, name + '.webm')
         takes = [(speed, False)] + [(speed * f, False) for f in RETAKE_SPEEDS] + [(speed, True)]
         best = None

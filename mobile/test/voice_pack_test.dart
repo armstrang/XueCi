@@ -86,6 +86,11 @@ void main() {
       final id = t['id'] as String;
       expect(map[id], isNotNull, reason: '$id has no voice');
       for (final who in map[id]!) {
+        // a stranger (a doctor, a clerk) is an unnamed role with a voice outside the cast: role:<hanzi>:<m|f>
+        if (who.startsWith('role:')) {
+          expect(RegExp(r'^role:[\u4e00-\u9fff]+:[mf]$').hasMatch(who), isTrue, reason: '$id: bad role $who');
+          continue;
+        }
         expect(_cast, contains(who), reason: '$id: $who is not a cast voice');
       }
       expect((t['turns'] as List).length, 4, reason: '$id: clips are named for turns 0..3 and the close as 4');

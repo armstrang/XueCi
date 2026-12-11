@@ -43,7 +43,16 @@ const castNames = {
 };
 
 /// a cast member's name as shown: 你 (or 你：Name) for the learner, else the fixed name
-String castLabel(App a, String id) => id == 'ni' ? (Me.of(a)?.label ?? '你') : (castNames[id] ?? id);
+String castLabel(App a, String id) =>
+    id == 'ni' ? (Me.of(a)?.label ?? '你') : (roleName(id) ?? castNames[id] ?? id);
+
+/// an unnamed stranger's speaker id `role:<hanzi>:<m|f>` (content/story/voices.tsv): the role's hanzi, e.g. 医生;
+/// null for a cast member
+String? roleName(String id) {
+  if (!id.startsWith('role:')) return null;
+  final parts = id.split(':');
+  return parts.length > 1 && parts[1].isNotEmpty ? parts[1] : null;
+}
 
 /// which lesson the screen opens (set just before `app.go('lesson')`)
 class LessonNav {
@@ -178,6 +187,10 @@ class Lesson {
 
   /// who speaks the other part of the dialogue (the voice pack's voice), for the role-play and shadowing
   String get talkWho => block.talk ?? other;
+
+  /// who speaks the other part of the dialogue [talkId]: a stranger such as a doctor is an unnamed role, not a fixed
+  /// character, so the picture and name match the voice heard
+  String talkWhoFor(String talkId) => block.talks[talkId] ?? talkWho;
 
   /// the role-play's choices for the learner's line [d]: the dialogue's own answer and the block's other right
   /// answers (with how the other person answers each); one choice = nothing to pick
