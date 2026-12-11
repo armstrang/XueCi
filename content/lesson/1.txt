@@ -8,7 +8,7 @@
 scene: h1-01
 cast: ni wangdan aina liuxiaolu
 narr: Hari pertama kuliah di kota baru. Kamu duduk di sebelah mahasiswa yang belum kamu kenal: 王丹. | First day of classes in a new city. You sit next to a student you haven't met yet: 王丹. | วันแรกของการเรียนในเมืองใหม่ คุณนั่งข้างนักศึกษาที่ยังไม่รู้จัก ชื่อ 王丹 | Ngày đầu đi học ở thành phố mới. Bạn ngồi cạnh một sinh viên chưa quen: 王丹.
-task: Sapa dia dan sebutkan namamu. | Say hello and tell her your name. | ทักทายเธอแล้วบอกชื่อของคุณ | Chào cô ấy và nói tên của bạn.
+task: Sapa dia dan sebutkan namamu. | Say hello and tell him your name. | ทักทายเขาแล้วบอกชื่อของคุณ | Chào cậu ấy và nói tên của bạn.
 try: 你好！我叫{ME}。 | Nǐ hǎo! Wǒ jiào {ME}. | Halo! Namaku {ME}. | Hi! My name is {ME}. | สวัสดีครับ ผมชื่อ {ME} | Chào bạn! Mình tên là {ME}.
 kw: 你好 叫
 spot: 老师 | 0.18 0.30
