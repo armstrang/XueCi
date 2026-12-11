@@ -51,7 +51,7 @@ zhengximo | 郑西莫 | Zhèng Xīmò | m | ... | greying temples, square glasse
 aina | 艾娜 | Ài Nà | f | ... | bob with a yellow headband, jade shirt, tote bag
 ```
 Main character: 你, the learner (profile: gender 他/她, optional Chinese name, home country, ink look; mobile/lib/app/me.dart).
-Lines and narration use tokens filled at load: `{ME}` name (blank → 小明/小美, PENDING-JOSH), `{TA}` 他/她, `{GUO}` country.
+Lines and narration use tokens filled at load: `{ME}` name (blank → 小明 for a male 你, PENDING-JOSH; 小美 for a female 你, set by Josh), `{TA}` 他/她, `{GUO}` country.
 你 has no voice in the pack: the learner says those lines (and may record them). Each block's `cast:` starts with `ni`.
 Roles (proposal, pending Josh): 王丹 the close friend 你 meets first in class and who appears most, 刘晓露 classmate then teammate,
 苏海蜜 a senior from the campus food club who welcomes 你 on day one, later a travel buddy and business partner

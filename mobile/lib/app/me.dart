@@ -41,7 +41,7 @@ const meCountries = [
 /// the ink looks per gender (the art: `ni-m0`…`ni-f3`, tool/artlib/cast.py)
 const meLooks = 4;
 
-/// the name 你's lines use when none was given. PENDING-JOSH
+/// the name 你's lines use when none was given. 小美 for a female 你: Josh, 11 Dec 2026. 小明: PENDING-JOSH
 const meDefaultName = {'m': ('小明', 'Xiǎo Míng'), 'f': ('小美', 'Xiǎo Měi')};
 
 /// the country picked first, by the interface language. PENDING-JOSH
