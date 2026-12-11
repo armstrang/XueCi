@@ -6,7 +6,9 @@ Regular changes to main produce alpha test builds. An explicitly authorized fina
 
 - Every chapter now practises only the grammar patterns that its own conversations really use, and each conversation was checked so every chapter has at least one. Patterns no conversation uses yet stay in the grammar book. Chapters you already finished stay finished.
 - Clearer names: the map is now the Chapter Map, the level test is Change level, and a finished chapter says Done. Each name is explained once, in one line, the first time you see it.
-- Wang Dan is now the learner's name in the conversations, and a few conversations got clearer titles.
+- You are the main character: set up 你 with he or she, an optional Chinese name, your home country and one of four ink looks. The chapter stories follow you from student to intern to your first job, and Wang Dan is now your close friend. A few conversations got clearer titles.
+- In HSK 1 role-plays you can pick between two or three right answers, and the other person answers the one you chose.
+- Record your own lines in a role-play and play the whole conversation back with your voice in it. Recordings stay on your phone and can be deleted from your profile.
 - A hidden review mode lets a Mandarin translator check every chapter line by line (words, conversations, patterns) and send the results back as one text.
 - A guided lesson for every HSK 1–6 chapter: nine short steps from the scene to a chapter quiz, one button at a time, picking up where you left off. Come back a few days later to earn the chapter's 好 seal. The old practice stays below as free practice.
 - Pictures: Huhu's own drawings for about 300 words (on the back of word cards and in the word peek), a scene for every chapter, and the cast. Google Play fetches them once as a small extra download; the APK outside Play carries them inside. Without them the app shows the hanzi as before.
