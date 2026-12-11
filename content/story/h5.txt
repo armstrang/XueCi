@@ -13,7 +13,7 @@ vi: Sau khi kết thúc thực tập, bạn chính thức trở thành nhân vi�
 new: 实习 职工 宣布 即将 知名 制订 套 最初 毕竟 独自 善于 难度 相关 日历 打破 半夜 便 全力 劝 进一步 适当 把握 抓紧 整整 提交 结论 实践
 q: 你为什么一开始很紧张？ | A=你第一次自己负责一个项目 | B=郑经理对你很不满意 | C=客户是你的老朋友 | A | Kenapa kamu awalnya gugup? | Why were you nervous at first? | ทำไมตอนแรกคุณถึงตื่นเต้น | Vì sao lúc đầu bạn rất căng thẳng?
 q: 第二周发生了什么？ | A=刘晓露生病了 | B=客户提出了新的要求 | C=公司换了经理 | B | Apa yang terjadi di minggu kedua? | What happened in the second week? | สัปดาห์ที่สองเกิดอะไรขึ้น | Tuần thứ hai đã xảy ra chuyện gì?
-q: 郑经理建议你先做什么？ | A=马上加班到半夜 | B=把方案交给别人 | C=多了解客户的想法 | C | Apa saran Manajer Zheng untuk dilakukan kamu lebih dulu? | What did Manager Zheng advise you to do first? | ผู้จัดการเจิ้งแนะนำให้คุณทำอะไรก่อน | Giám đốc Trịnh khuyên bạn làm gì trước?
+q: 郑经理建议你先做什么？ | A=马上加班到半夜 | B=把方案交给别人 | C=多了解客户的想法 | C | Apa yang disarankan Manajer Zheng untuk kamu lakukan lebih dulu? | What did Manager Zheng advise you to do first? | ผู้จัดการเจิ้งแนะนำให้คุณทำอะไรก่อน | Giám đốc Trịnh khuyên bạn làm gì trước?
 
 ## h5-02
 cast: ni zhengximo

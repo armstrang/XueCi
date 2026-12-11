@@ -182,7 +182,7 @@ vi: Công ty dự định ra mắt vòng đeo tay thông minh, mở rộng kinh 
 new: 频率 血液 氧气 求救 血管 防治 心脏 极为 时机 血型 医药 顾问 细致 特定 毫无 自愿 加以 储存 健全 关爱
 q: 这款手环有什么功能？ | A=能测心跳和血液里的氧气，老人摔倒时会求救 | B=能检测病毒和细菌 | C=能代替医生给病人看病 | A | Fungsi apa yang dimiliki gelang ini? | What can this wristband do? | สายรัดข้อมือนี้มีฟังก์ชันอะไร | Chiếc vòng tay này có chức năng gì?
 q: 艾娜担心的是什么？ | A=手环的价格太昂贵 | B=个人的健康信息可能被坏人利用 | C=老人视力不好，看不清屏幕 | B | Apa yang dikhawatirkan Ai Na? | What was Ai Na worried about? | อ้ายน่า กังวลเรื่องอะไร | Ngải Na lo lắng điều gì?
-q: 你最后做了什么决定？ | A=停止开发这款手环 | B=把数据转让给医院 | C=用户同意后才上传数据 | C | Keputusan apa yang akhirnya diambil kamu? | What did you finally decide? | สุดท้าย คุณตัดสินใจอย่างไร | Cuối cùng bạn quyết định gì?
+q: 你最后做了什么决定？ | A=停止开发这款手环 | B=把数据转让给医院 | C=用户同意后才上传数据 | C | Keputusan apa yang akhirnya kamu ambil? | What did you finally decide? | สุดท้าย คุณตัดสินใจอย่างไร | Cuối cùng bạn quyết định gì?
 
 ## h6-15
 cast: ni
@@ -233,7 +233,7 @@ th: ปลายปี คุณนั่งอยู่หน้าหน้า
 vi: Cuối năm, bạn ngồi một mình bên cửa sổ, lúc này ngoài trời đang lất phất tuyết nhẹ. Bạn nhìn lại quãng thời gian một năm qua: dự án từ không đến có, có tranh cãi, có thất bại, cũng có những khoảnh khắc đáng tự hào; chẳng thể gọi là thuận buồm xuôi gió, nhưng rất phong phú, những gian khổ trong đó chỉ mình anh biết, nhưng giờ nhìn lại, anh không hề hối hận. Bạn nhớ lại lúc mới đến thành phố này, đến đường cũng không tìm được, lòng đầy mộng tưởng mà cũng đầy bất an về tương lai; nay bạn đã có thể dẫn dắt một nhóm, phát biểu ở diễn đàn, tranh luận trên truyền hình. Bạn nhận ra thay đổi lớn nhất của mình là tâm thế: trước đây bạn khao khát được người khác công nhận, luôn sợ bị coi thường, bây giờ bạn quan tâm hơn đến việc bản thân công việc có được làm tốt hay không. Sự ủng hộ của các bạn đồng hành luôn cổ vũ bạn; bạn biết ơn mọi người bên cạnh, rồi viết vào sổ tay mong ước cho năm mới: giữ vững niềm tin, tiếp tục làm những việc nhỏ bình thường nhưng có giá trị. Năm nay chỉ là một điểm khởi đầu.
 new: 此刻 飘 时光 挫折 自豪 一帆风顺 充实 艰辛 毫不 幻想 渴望 看不起 同伴 鼓舞 感激 心愿 坚定 信念 平凡 起点
 q: 你怎样形容这一年？ | A=有困难也有收获，过得很充实 | B=一帆风顺，毫无困难 | C=很悲伤，充满了绝望 | A | Bagaimana kamu menggambarkan tahun ini? | How do you sum up this year? | คุณอธิบายปีนี้ว่าอย่างไร | Bạn nhìn nhận năm nay thế nào?
-q: 你觉得自己最大的变化是什么？ | A=薪水倍增 | B=心态变了，更关注把事情做好 | C=变得闻名全国 | B | Menurut kamu, apa perubahan terbesar dalam dirinya? | What do you see as your biggest change? | คุณคิดว่าการเปลี่ยนแปลงที่ใหญ่ที่สุดของตัวเองคืออะไร | Bạn cho rằng thay đổi lớn nhất của mình là gì?
+q: 你觉得自己最大的变化是什么？ | A=薪水倍增 | B=心态变了，更关注把事情做好 | C=变得闻名全国 | B | Menurut kamu, apa perubahan terbesar dalam dirimu? | What do you see as your biggest change? | คุณคิดว่าการเปลี่ยนแปลงที่ใหญ่ที่สุดของตัวเองคืออะไร | Bạn cho rằng thay đổi lớn nhất của mình là gì?
 q: 你的新年心愿是什么？ | A=换一座城市生活 | B=当上公司的总裁 | C=坚持信念，继续做有价值的小事 | C | Apa harapan tahun baru kamu? | What is your wish for the new year? | ความปรารถนาปีใหม่ของคุณคืออะไร | Mong ước năm mới của bạn là gì?
 
 ## h6-19
