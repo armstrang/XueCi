@@ -35,6 +35,12 @@ void main() {
     expect(t['opts'], ['大海', '她']);
   });
 
+  test('Thai words follow 你\'s gender', () {
+    const s = '{PHOM}ชื่อ{ME}{KRAP} {NAI}มาจากไหน{KRAPQ}';
+    expect(const Me(g: 'f', name: '明月', py: 'Míng Yuè', country: 'th').fill(s, 'th'), 'ฉันชื่อ明月ค่ะ เธอมาจากไหนคะ');
+    expect(const Me(g: 'm', name: '大海', py: 'Dà Hǎi', country: 'th').fill(s, 'th'), 'ผมชื่อ大海ครับ นายมาจากไหนครับ');
+  });
+
   test('a broken or foreign note is cleaned', () {
     expect(Me.fromJson(null), isNull);
     expect(Me.fromJson({'g': 'x'}), isNull);

@@ -3,8 +3,9 @@
 /// text-only parts; never spoken by the voice pack), the home country (in 你's own lines, 我是印尼人) and one of four ink
 /// looks. Kept in `note['me']` {g, n, p, c, k}; in backups as `me`.
 ///
-/// Content says who 你 is with three tokens, filled when the dialogues and lesson blocks are loaded
-/// ([fillTree]): `{ME}` the name, `{TA}` 他/她, `{GUO}` the country. Lines with a token are 你's own lines or
+/// Content says who 你 is with tokens, filled when the dialogues and lesson blocks are loaded
+/// ([fillTree]): `{ME}` the name, `{TA}` 他/她, `{GUO}` the country; in the Thai text `{PHOM}` ผม/ฉัน,
+/// `{KRAP}` ครับ/ค่ะ, `{KRAPQ}` ครับ/คะ (a question) and `{NAI}` นาย/เธอ follow 你's gender. Lines with a token are 你's own lines or
 /// text-only lines: the voice pack never has a clip for them.
 library;
 
@@ -129,7 +130,16 @@ class Me {
     look: look ?? this.look,
   );
 
-  static final _tok = RegExp(r'\{(ME|TA|GUO)\}');
+  static final _tok = RegExp(r'\{(ME|TA|GUO|PHOM|KRAP|KRAPQ|NAI)\}');
+
+  /// Thai words that follow 你's gender: 你's own "I" and polite particles (statement, question) in 你's lines and
+  /// the flatmate's, and the friends' "you" said to 你
+  static const _thai = {
+    'PHOM': ('ผม', 'ฉัน'),
+    'KRAP': ('ครับ', 'ค่ะ'),
+    'KRAPQ': ('ครับ', 'คะ'),
+    'NAI': ('นาย', 'เธอ'),
+  };
 
   /// [s] with its tokens filled; [mode] 'zh' (Chinese), 'py' (pinyin) or an interface language
   String fill(String s, [String mode = 'zh']) {
@@ -138,6 +148,9 @@ class Me {
       switch (m[1]) {
         case 'ME':
           return mode == 'py' ? callPy : callName;
+        case 'PHOM' || 'KRAP' || 'KRAPQ' || 'NAI':
+          final w = _thai[m[1]]!;
+          return female ? w.$2 : w.$1;
         case 'TA':
           return mode == 'zh' ? (female ? '她' : '他') : (mode == 'py' ? 'tā' : (_taTr[g]![mode] ?? _taTr[g]!['en']!));
         default:

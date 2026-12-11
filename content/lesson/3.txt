@@ -9,7 +9,7 @@ scene: h3-01
 cast: ni liuxiaolu
 narr: Kamu dan 刘晓露 ikut lomba pidato bahasa Mandarin di kota lain. Malamnya di hotel, di kamarmu tidak ada air minum. | You and 刘晓露 are in another city for a Chinese speech contest. That night at the hotel, your room has no drinking water. | คุณกับ 刘晓露 ไปแข่งพูดภาษาจีนที่เมืองอื่น คืนนั้นที่โรงแรม ห้องของคุณไม่มีน้ำดื่ม | Bạn và 刘晓露 đi thi hùng biện tiếng Trung ở thành phố khác. Tối đó ở khách sạn, phòng của bạn không có nước uống.
 task: Telepon resepsionis: kamarmu tidak ada air, minta diantar ke atas. | Call the front desk: there's no water in your room, ask them to bring some up. | โทรหาแผนกต้อนรับ บอกว่าห้องไม่มีน้ำ ขอให้เอาขึ้นมาให้ | Gọi lễ tân: phòng bạn không có nước, nhờ họ mang lên.
-try: 你好，我房间里没有水，能送一点儿上来吗？ | Nǐ hǎo, wǒ fángjiān li méiyǒu shuǐ, néng sòng yìdiǎnr shànglai ma? | Halo, di kamarku nggak ada air, bisa antar sedikit ke atas? | Hi, there's no water in my room. Could you bring some up? | สวัสดีครับ ในห้องผมไม่มีน้ำ ช่วยเอาขึ้นมาให้หน่อยได้ไหมครับ | Chào chị, phòng tôi không có nước, chị mang lên cho tôi một ít được không?
+try: 你好，我房间里没有水，能送一点儿上来吗？ | Nǐ hǎo, wǒ fángjiān li méiyǒu shuǐ, néng sòng yìdiǎnr shànglai ma? | Halo, di kamarku nggak ada air, bisa antar sedikit ke atas? | Hi, there's no water in my room. Could you bring some up? | สวัสดี{KRAP} ในห้อง{PHOM}ไม่มีน้ำ ช่วยเอาขึ้นมาให้หน่อยได้ไหม{KRAPQ} | Chào chị, phòng tôi không có nước, chị mang lên cho tôi một ít được không?
 kw: 房间 水 送 上来
 spot: 床 | 0.30 0.66
 spot: 电话 | 0.72 0.50
@@ -21,7 +21,7 @@ pat: 3-047
 make: Kamu di kamar. Minta resepsionis mengantar peta ke atas. | You're in your room. Ask the front desk to bring a map up. | คุณอยู่ในห้อง ขอให้แผนกต้อนรับเอาแผนที่ขึ้นมาให้ | Bạn ở trong phòng. Nhờ lễ tân mang một tấm bản đồ lên. | 能送一张地图上来吗？ ; 请送一张地图上来。 ; 请把地图送上来。
 make: Kamu di lobi, 刘晓露 masih di kamar atas. Suruh dia turun. | You're in the lobby and 刘晓露 is still upstairs in her room. Tell her to come down. | คุณอยู่ที่ล็อบบี้ 刘晓露 ยังอยู่ในห้องข้างบน บอกให้เธอลงมา | Bạn ở sảnh, 刘晓露 vẫn ở trên phòng. Bảo cô ấy xuống. | 你下来吧。 ; 你快下来吧。 ; 下来吧，我在楼下等你。
 trap: choice | 请把水送上去。 | 请把水送上来。 | Kamu di atas, jadi barangnya datang ke arahmu: 上来. 上去 itu kata staf di bawah. | You're upstairs, so things come toward you: 上来. 上去 is what the staff downstairs say. | คุณอยู่ข้างบน ของจึงขึ้นมาหาคุณ: 上来 ส่วน 上去 เป็นคำของพนักงานข้างล่าง | Bạn ở trên, đồ đi về phía bạn: 上来. 上去 là lời của nhân viên ở dưới.
-msg: liuxiaolu | 我在楼下吃东西，你下来吗？ | Wǒ zài lóu xià chī dōngxi, nǐ xiàlai ma? | Aku lagi makan di bawah, kamu turun nggak? | I'm eating downstairs. Are you coming down? | ฉันกินข้าวอยู่ข้างล่าง นายจะลงมาไหม | Mình đang ăn ở dưới lầu, bạn xuống không?
+msg: liuxiaolu | 我在楼下吃东西，你下来吗？ | Wǒ zài lóu xià chī dōngxi, nǐ xiàlai ma? | Aku lagi makan di bawah, kamu turun nggak? | I'm eating downstairs. Are you coming down? | ฉันกินข้าวอยู่ข้างล่าง {NAI}จะลงมาไหม | Mình đang ăn ở dưới lầu, bạn xuống không?
 reply: 好，我马上下来！ | Hǎo, wǒ mǎshàng xiàlai! | Oke, aku segera turun! | OK, coming right down! | ได้ เดี๋ยวเราลงไปเลย | Ừ, mình xuống ngay!
 rkw: 马上 下来
 new: 明天比赛以后，我们出去走走吧。 | Míngtiān bǐsài yǐhòu, wǒmen chūqu zǒuzou ba. | Besok habis lomba, kita jalan-jalan keluar yuk. | After the contest tomorrow, let's go out for a walk. | พรุ่งนี้แข่งเสร็จแล้ว ออกไปเดินเล่นกันนะ | Mai thi xong, mình ra ngoài đi dạo nhé.
@@ -35,7 +35,7 @@ scene: h3-02
 cast: ni suhaimi
 narr: Pulang dari lomba, kamu demam. 苏海蜜 mengantarmu ke dokter. | Back from the contest, you have a fever. 苏海蜜 takes you to the doctor. | กลับจากการแข่ง คุณมีไข้ 苏海蜜 พาคุณไปหาหมอ | Thi về, bạn bị sốt. 苏海蜜 đưa bạn đi khám bác sĩ.
 task: Bilang ke dokter kamu sudah demam dua hari. | Tell the doctor you've had a fever for two days. | บอกหมอว่าคุณมีไข้มาสองวันแล้ว | Nói với bác sĩ là bạn sốt hai ngày rồi.
-try: 医生，我发烧两天了。 | Yīshēng, wǒ fāshāo liǎng tiān le. | Dok, aku sudah demam dua hari. | Doctor, I've had a fever for two days. | คุณหมอครับ ผมมีไข้มาสองวันแล้วครับ | Bác sĩ ơi, tôi sốt hai ngày rồi.
+try: 医生，我发烧两天了。 | Yīshēng, wǒ fāshāo liǎng tiān le. | Dok, aku sudah demam dua hari. | Doctor, I've had a fever for two days. | คุณหมอ{KRAP} {PHOM}มีไข้มาสองวันแล้ว{KRAP} | Bác sĩ ơi, tôi sốt hai ngày rồi.
 kw: 医生 发烧 天
 spot: 医生 | 0.64 0.36
 spot: 药 | 0.82 0.62
@@ -86,7 +86,7 @@ scene: h3-04
 cast: ni shiyou
 narr: Kamu sedang di kantor saat kurir menelepon: paketmu sudah sampai, tapi di rumah tidak ada orang. | You're at the office when the courier calls: your package has arrived, but nobody is home. | คุณอยู่ที่บริษัทตอนที่คนส่งของโทรมา บอกว่าพัสดุของคุณมาถึงแล้ว แต่ที่บ้านไม่มีใครอยู่ | Bạn đang ở công ty thì người giao hàng gọi: bưu kiện của bạn đã tới, nhưng ở nhà không có ai.
 task: Minta kurir menaruh barangnya di depan pintu. | Ask the courier to leave it at the door. | ขอให้คนส่งของวางของไว้หน้าประตู | Nhờ người giao hàng để đồ trước cửa.
-try: 请把东西放在门口。 | Qǐng bǎ dōngxi fàng zài ménkǒu. | Tolong taruh barangnya di depan pintu. | Please leave it at the door. | ช่วยวางของไว้หน้าประตูนะครับ | Anh để đồ trước cửa giúp tôi nhé.
+try: 请把东西放在门口。 | Qǐng bǎ dōngxi fàng zài ménkǒu. | Tolong taruh barangnya di depan pintu. | Please leave it at the door. | ช่วยวางของไว้หน้าประตูนะ{KRAPQ} | Anh để đồ trước cửa giúp tôi nhé.
 kw: 把 东西 放 门口
 spot: 门 | 0.50 0.40
 spot: 箱子 | 0.46 0.74
@@ -97,10 +97,10 @@ pat: 3-054
 make: Minta teman serumahmu menaruh barangnya di kamarmu. | Ask your flatmate to put the things in your room. | ขอให้เพื่อนร่วมห้องวางของไว้ในห้องของคุณ | Nhờ bạn cùng nhà để đồ trong phòng bạn. | 请把东西放在我的房间里。 ; 你把东西放在我房间里吧。
 make: Bilang PR-mu sudah selesai kamu kerjakan. | Say you've finished your homework. | บอกว่าคุณทำการบ้านเสร็จแล้ว | Nói bạn đã làm xong bài tập. | 我把作业写完了。 ; 我已经把作业写完了。
 trap: avoid | 我放东西在门口。 | 我把东西放在门口。 | Kita bilang "taruh barang di depan pintu", tapi bahasa Mandarin memakai 把: 把 + barang + 放在 + tempat. | English says "put the thing at the door", but Chinese uses 把: 把 + thing + 放在 + place. | ภาษาไทยพูดว่า "วางของไว้หน้าประตู" แต่ภาษาจีนใช้ 把: 把 + ของ + 放在 + ที่ | Tiếng Việt nói "để đồ trước cửa", nhưng tiếng Trung dùng 把: 把 + đồ + 放在 + nơi chốn.
-msg: shiyou | 门口有你的东西，我帮你拿进来了。 | Ménkǒu yǒu nǐ de dōngxi, wǒ bāng nǐ ná jìnlai le. | Ada barangmu di depan pintu, sudah kubawa masuk. | Your package was at the door. I brought it in for you. | มีของของนายอยู่หน้าประตู เราช่วยยกเข้ามาให้แล้ว | Trước cửa có đồ của bạn, mình mang vào giúp rồi.
+msg: shiyou | 门口有你的东西，我帮你拿进来了。 | Ménkǒu yǒu nǐ de dōngxi, wǒ bāng nǐ ná jìnlai le. | Ada barangmu di depan pintu, sudah kubawa masuk. | Your package was at the door. I brought it in for you. | มีของของ{NAI}อยู่หน้าประตู เราช่วยยกเข้ามาให้แล้ว | Trước cửa có đồ của bạn, mình mang vào giúp rồi.
 reply: 太谢谢你了！里面是我妈妈给我买的书。 | Tài xièxie nǐ le! Lǐmian shì wǒ māma gěi wǒ mǎi de shū. | Makasih banyak! Isinya buku yang dibelikan ibuku. | Thanks so much! It's books my mom bought me. | ขอบใจมาก ข้างในเป็นหนังสือที่แม่ซื้อให้เรา | Cảm ơn bạn nhiều! Bên trong là sách mẹ mình mua cho mình.
 rkw: 谢谢 里面 书
-new: 我把你的东西放在你的桌子上了。 | Wǒ bǎ nǐ de dōngxi fàng zài nǐ de zhuōzi shang le. | Barangmu kutaruh di atas mejamu. | I put your things on your desk. | เราวางของของนายไว้บนโต๊ะนายแล้วนะ | Mình để đồ của bạn trên bàn bạn rồi đấy.
+new: 我把你的东西放在你的桌子上了。 | Wǒ bǎ nǐ de dōngxi fàng zài nǐ de zhuōzi shang le. | Barangmu kutaruh di atas mejamu. | I put your things on your desk. | เราวางของของ{NAI}ไว้บนโต๊ะ{NAI}แล้วนะ | Mình để đồ của bạn trên bàn bạn rồi đấy.
 nkw: 把 放 桌子
 pair: 拿 带 送
 story: 东西现在在哪儿？ | Dōngxi xiànzài zài nǎr? | Barangnya sekarang di mana? | Where are the things now? | ตอนนี้ของอยู่ที่ไหน | Đồ bây giờ ở đâu? | A=门口 | B=你的桌子上 | C=公司里 | B
@@ -125,7 +125,7 @@ trap: avoid | 这个邮件我不能打开。 | 这个邮件我打不开。 | Sud
 msg: liuxiaolu | 好了，我帮你打开了！下午的会在几楼？ | Hǎo le, wǒ bāng nǐ dǎkāi le! Xiàwǔ de huì zài jǐ lóu? | Beres, sudah kubukakan! Rapat sore di lantai berapa? | Done, I've opened it for you! Which floor is the afternoon meeting on? | เรียบร้อย ฉันเปิดให้แล้ว ประชุมบ่ายนี้อยู่ชั้นไหน | Xong rồi, mình mở giúp bạn rồi! Cuộc họp chiều nay ở tầng mấy?
 reply: 在五楼，我们一起去吧。中午我请你喝咖啡！ | Zài wǔ lóu, wǒmen yìqǐ qù ba. Zhōngwǔ wǒ qǐng nǐ hē kāfēi! | Di lantai lima, kita pergi bareng yuk. Siang ini aku traktir kopi! | Fifth floor, let's go together. Coffee's on me at lunch! | ชั้นห้า ไปด้วยกันเถอะ เที่ยงนี้เราเลี้ยงกาแฟเธอเอง | Ở tầng năm, mình đi cùng nhé. Trưa nay mình mời bạn cà phê!
 rkw: 楼 一起 咖啡
-new: 我的电脑太慢了，你的可以用一下吗？ | Wǒ de diànnǎo tài màn le, nǐ de kěyǐ yòng yíxià ma? | Komputerku lambat banget, boleh pinjam punyamu sebentar? | My computer is too slow. Can I use yours for a minute? | คอมฯ ของฉันช้ามาก ขอใช้ของนายแป๊บนึงได้ไหม | Máy tính của mình chậm quá, cho mình dùng của bạn một chút được không?
+new: 我的电脑太慢了，你的可以用一下吗？ | Wǒ de diànnǎo tài màn le, nǐ de kěyǐ yòng yíxià ma? | Komputerku lambat banget, boleh pinjam punyamu sebentar? | My computer is too slow. Can I use yours for a minute? | คอมฯ ของฉันช้ามาก ขอใช้ของ{NAI}แป๊บนึงได้ไหม | Máy tính của mình chậm quá, cho mình dùng của bạn một chút được không?
 nkw: 电脑 慢 用
 pair: 打开 关
 pair: 看 看见
@@ -136,7 +136,7 @@ scene: h3-06
 cast: ni suhaimi wangdan
 narr: Pulang kerja, HP-mu jatuh dan layarnya rusak. 王丹 menemanimu ke tukang servis HP. | On the way home from work, you drop your phone and break the screen. 王丹 goes with you to a repair shop. | ระหว่างทางกลับจากที่ทำงาน คุณทำมือถือตกจนจอเสีย 王丹 พาคุณไปร้านซ่อมมือถือ | Trên đường đi làm về, bạn làm rơi điện thoại, hỏng màn hình. 王丹 đi cùng bạn đến tiệm sửa điện thoại.
 task: Tanya berapa lama sampai HP-nya beres. | Ask how long the repair will take. | ถามว่าซ่อมเสร็จต้องใช้เวลานานเท่าไร | Hỏi sửa xong mất bao lâu.
-try: 修好需要多长时间？ | Xiū hǎo xūyào duō cháng shíjiān? | Sampai beres butuh berapa lama? | How long will it take to fix? | ซ่อมเสร็จต้องใช้เวลานานแค่ไหนครับ | Sửa xong mất bao lâu ạ?
+try: 修好需要多长时间？ | Xiū hǎo xūyào duō cháng shíjiān? | Sampai beres butuh berapa lama? | How long will it take to fix? | ซ่อมเสร็จต้องใช้เวลานานแค่ไหน{KRAPQ} | Sửa xong mất bao lâu ạ?
 kw: 修 需要 时间
 spot: 手机 | 0.48 0.58
 spot: 桌子 | 0.50 0.76
@@ -215,7 +215,7 @@ scene: h3-09
 cast: ni aina
 narr: 艾娜 lupa HP-nya di taksi. Bahasa Mandarinnya belum lancar, jadi kamu menelepon perusahaan taksi untuknya. | 艾娜 left her phone in a taxi. Her Chinese isn't fluent yet, so you call the taxi company for her. | 艾娜 ลืมมือถือไว้บนแท็กซี่ ภาษาจีนของเธอยังไม่คล่อง คุณจึงโทรหาบริษัทแท็กซี่ให้ | 艾娜 để quên điện thoại trên taxi. Tiếng Trung của cô ấy chưa trôi chảy nên bạn gọi cho hãng taxi giúp.
 task: Bilang kamu mau sopirnya mengantar HP itu ke sini. | Say you'd like the driver to bring the phone over. | บอกว่าคุณอยากให้คนขับเอามือถือมาส่ง | Nói bạn muốn tài xế mang điện thoại tới đây.
-try: 我想让司机送过来。 | Wǒ xiǎng ràng sījī sòng guòlai. | Aku mau sopirnya antar ke sini. | I'd like the driver to bring it over. | ผมอยากให้คนขับเอามาส่งครับ | Tôi muốn nhờ tài xế mang tới đây.
+try: 我想让司机送过来。 | Wǒ xiǎng ràng sījī sòng guòlai. | Aku mau sopirnya antar ke sini. | I'd like the driver to bring it over. | {PHOM}อยากให้คนขับเอามาส่ง{KRAP} | Tôi muốn nhờ tài xế mang tới đây.
 kw: 让 司机 送
 spot: 出租车 | 0.70 0.56
 spot: 手机 | 0.40 0.50
@@ -240,7 +240,7 @@ scene: h3-10
 cast: ni suhaimi
 narr: Kamu mau ikut kelas masak bersama 苏海蜜. Hari kerja kamu sibuk, jadi kamu bertanya soal kelas akhir pekan. | You want to take a cooking class with 苏海蜜. You're busy on weekdays, so you ask about the weekend class. | คุณอยากเรียนทำอาหารกับ 苏海蜜 วันธรรมดาคุณยุ่ง จึงถามเรื่องคลาสวันเสาร์อาทิตย์ | Bạn muốn học nấu ăn cùng 苏海蜜. Ngày thường bạn bận nên hỏi về lớp cuối tuần.
 task: Bilang kelas akhir pekan lebih cocok buatmu. | Say the weekend class suits you better. | บอกว่าคลาสวันเสาร์อาทิตย์สะดวกกับคุณมากกว่า | Nói lớp cuối tuần tiện cho bạn hơn.
-try: 周末班对我更方便。 | Zhōumò bān duì wǒ gèng fāngbiàn. | Kelas akhir pekan lebih cocok buatku. | The weekend class works better for me. | คลาสวันเสาร์อาทิตย์สะดวกกับผมมากกว่าครับ | Lớp cuối tuần tiện cho tôi hơn.
+try: 周末班对我更方便。 | Zhōumò bān duì wǒ gèng fāngbiàn. | Kelas akhir pekan lebih cocok buatku. | The weekend class works better for me. | คลาสวันเสาร์อาทิตย์สะดวกกับ{PHOM}มากกว่า{KRAP} | Lớp cuối tuần tiện cho tôi hơn.
 kw: 周末 更 方便
 spot: 菜 | 0.46 0.60
 spot: 碗 | 0.60 0.64
@@ -278,7 +278,7 @@ pat: 3-005
 make: Bilang ke teman serumahmu: kemarin dia sudah sangat membantumu. | Tell your flatmate they were a big help yesterday. | บอกเพื่อนร่วมห้องว่าเมื่อวานช่วยคุณได้มาก | Nói với bạn cùng nhà là hôm qua bạn ấy đã giúp bạn rất nhiều. | 你昨天帮了我很大的忙。 ; 昨天你帮了我一个大忙。
 make: Tanya dia: bisa bantu aku sedikit? | Ask him: can you do me a favour? | ถามเขาว่า ช่วยเราหน่อยได้ไหม | Hỏi cậu ấy: bạn giúp mình một việc được không? | 你能帮我一个忙吗？ ; 你能帮我个忙吗？ ; 能帮我一个忙吗？
 trap: overgen | 我帮忙你。 | 我帮你。 | 帮忙 tidak bisa langsung diikuti orang. Bilang 帮你 atau 帮你的忙. | 帮忙 can't take a person right after it. Say 帮你 or 帮你的忙. | 帮忙 ตามด้วยคนทันทีไม่ได้ ให้พูดว่า 帮你 หรือ 帮你的忙 | Sau 帮忙 không đặt người ngay được. Nói 帮你 hoặc 帮你的忙.
-msg: shiyou | 桌子上的碗是你昨天用的吧？ | Zhuōzi shang de wǎn shì nǐ zuótiān yòng de ba? | Mangkuk di meja itu bekasmu kemarin, kan? | The bowls on the table are the ones you used yesterday, right? | ชามบนโต๊ะเป็นของที่นายใช้เมื่อวานใช่ไหม | Mấy cái bát trên bàn là bạn dùng hôm qua phải không?
+msg: shiyou | 桌子上的碗是你昨天用的吧？ | Zhuōzi shang de wǎn shì nǐ zuótiān yòng de ba? | Mangkuk di meja itu bekasmu kemarin, kan? | The bowls on the table are the ones you used yesterday, right? | ชามบนโต๊ะเป็นของที่{NAI}ใช้เมื่อวานใช่ไหม | Mấy cái bát trên bàn là bạn dùng hôm qua phải không?
 reply: 对不起，我忘了洗，现在马上去洗。 | Duìbuqǐ, wǒ wàng le xǐ, xiànzài mǎshàng qù xǐ. | Maaf, aku lupa cuci. Sekarang juga aku cuci. | Sorry, I forgot to wash them. I'll do it right now. | ขอโทษ เราลืมล้าง เดี๋ยวไปล้างเลย | Xin lỗi, mình quên rửa, giờ mình đi rửa ngay.
 rkw: 忘 洗 马上
 new: 没关系，我没有生气。你能帮我买一些水果吗？买完放进冰箱就行。 | Méi guānxi, wǒ méiyǒu shēngqì. Nǐ néng bāng wǒ mǎi yìxiē shuǐguǒ ma? Mǎi wán fàng jìn bīngxiāng jiù xíng. | Nggak apa-apa, aku nggak marah. Bisa bantu beliin buah? Habis beli, taruh aja di kulkas. | No worries, I'm not angry. Could you buy some fruit for me? Just put it in the fridge after. | ไม่เป็นไร เราไม่ได้โกรธ ช่วยซื้อผลไม้ให้หน่อยได้ไหม ซื้อแล้วใส่ตู้เย็นไว้ก็พอ | Không sao, mình không giận đâu. Bạn mua giúp mình ít hoa quả được không? Mua xong để vào tủ lạnh là được.
@@ -292,7 +292,7 @@ scene: h3-12
 cast: ni suhaimi
 narr: Libur musim dingin! Kamu mau pulang ke {GUO} naik pesawat, tapi hari ini ada urusan mendadak. Kamu pergi ke loket maskapai. | Winter break! You're flying home to {GUO}, but something has come up today. You go to the airline counter. | ปิดเทอมฤดูหนาวแล้ว คุณจะบินกลับ{GUO} แต่วันนี้มีธุระด่วน คุณจึงไปที่เคาน์เตอร์สายการบิน | Nghỉ đông rồi! Bạn định bay về {GUO}, nhưng hôm nay có việc đột xuất. Bạn ra quầy hãng hàng không.
 task: Bilang kamu mau ganti tiket hari ini ke besok. | Say you want to change today's ticket to tomorrow. | บอกว่าคุณอยากเปลี่ยนตั๋ววันนี้เป็นพรุ่งนี้ | Nói bạn muốn đổi vé hôm nay sang ngày mai.
-try: 我想把今天的机票换到明天。 | Wǒ xiǎng bǎ jīntiān de jīpiào huàn dào míngtiān. | Aku mau ganti tiket pesawat hari ini ke besok. | I'd like to change today's ticket to tomorrow. | ผมอยากเปลี่ยนตั๋วเครื่องบินวันนี้เป็นพรุ่งนี้ครับ | Tôi muốn đổi vé máy bay hôm nay sang ngày mai.
+try: 我想把今天的机票换到明天。 | Wǒ xiǎng bǎ jīntiān de jīpiào huàn dào míngtiān. | Aku mau ganti tiket pesawat hari ini ke besok. | I'd like to change today's ticket to tomorrow. | {PHOM}อยากเปลี่ยนตั๋วเครื่องบินวันนี้เป็นพรุ่งนี้{KRAP} | Tôi muốn đổi vé máy bay hôm nay sang ngày mai.
 kw: 机票 换 明天
 spot: 飞机 | 0.78 0.20
 spot: 机票 | 0.46 0.58
@@ -304,10 +304,10 @@ pat: 3-023
 make: Bilang kamu membuatkan kue untuk 苏海蜜. | Say you made a cake for 苏海蜜. | บอกว่าคุณทำเค้กให้ 苏海蜜 | Nói bạn đã làm bánh cho 苏海蜜. | 我为苏海蜜做了一个蛋糕。 ; 我为苏海蜜做了蛋糕。
 make: Ibumu sudah menyiapkan makan malam untukmu. | Your mom has made dinner for you. | แม่เตรียมอาหารเย็นไว้ให้คุณแล้ว | Mẹ đã chuẩn bị bữa tối cho bạn. | 妈妈为我准备了晚饭。 ; 我妈妈为我准备了晚饭。
 trap: order | 我买了机票为你。 | 我为你买了机票。 | 为 + orang ditaruh di depan kata kerja, bukan di akhir seperti "untukmu". | 为 + person goes before the verb, not at the end like "for you". | 为 + คน วางหน้ากริยา ไม่ใช่ท้ายประโยคแบบ "ให้คุณ" | 为 + người đặt trước động từ, không đặt cuối câu như "cho bạn".
-msg: suhaimi | 你的飞机几点起飞？我送你去机场。 | Nǐ de fēijī jǐ diǎn qǐfēi? Wǒ sòng nǐ qù jīchǎng. | Pesawatmu terbang jam berapa? Aku antar ke bandara. | What time does your plane leave? I'll take you to the airport. | เครื่องบินนายออกกี่โมง เราไปส่งที่สนามบินนะ | Máy bay bạn mấy giờ cất cánh? Mình đưa bạn ra sân bay.
+msg: suhaimi | 你的飞机几点起飞？我送你去机场。 | Nǐ de fēijī jǐ diǎn qǐfēi? Wǒ sòng nǐ qù jīchǎng. | Pesawatmu terbang jam berapa? Aku antar ke bandara. | What time does your plane leave? I'll take you to the airport. | เครื่องบิน{NAI}ออกกี่โมง เราไปส่งที่สนามบินนะ | Máy bay bạn mấy giờ cất cánh? Mình đưa bạn ra sân bay.
 reply: 我换到明天上午九点了，谢谢你！ | Wǒ huàn dào míngtiān shàngwǔ jiǔ diǎn le, xièxie nǐ! | Aku sudah ganti ke besok jam sembilan pagi, makasih ya! | I changed it to 9 a.m. tomorrow. Thanks! | เราเปลี่ยนเป็นพรุ่งนี้เก้าโมงเช้าแล้ว ขอบใจนะ | Mình đổi sang chín giờ sáng mai rồi, cảm ơn bạn!
 rkw: 换 明天 上午
-new: 已经为您换好了。明天请早两个小时到机场。 | Yǐjīng wèi nín huàn hǎo le. Míngtiān qǐng zǎo liǎng ge xiǎoshí dào jīchǎng. | Sudah kami gantikan untuk Anda. Besok tolong datang ke bandara dua jam lebih awal. | It's all changed for you. Please be at the airport two hours early tomorrow. | เปลี่ยนให้เรียบร้อยแล้วค่ะ พรุ่งนี้กรุณามาถึงสนามบินก่อนสองชั่วโมงนะคะ | Đã đổi xong cho anh rồi. Ngày mai anh vui lòng đến sân bay sớm hai tiếng nhé.
+new: 已经为您换好了。明天请早两个小时到机场。 | Yǐjīng wèi nín huàn hǎo le. Míngtiān qǐng zǎo liǎng ge xiǎoshí dào jīchǎng. | Sudah kami gantikan untuk Anda. Besok tolong datang ke bandara dua jam lebih awal. | It's all changed for you. Please be at the airport two hours early tomorrow. | เปลี่ยนให้เรียบร้อยแล้วครับ พรุ่งนี้กรุณามาถึงสนามบินก่อนสองชั่วโมงนะครับ | Đã đổi xong cho anh rồi. Ngày mai anh vui lòng đến sân bay sớm hai tiếng nhé.
 nkw: 为 换 机场
 pair: 为 给
 pair: 起飞 到
@@ -343,7 +343,7 @@ scene: h3-14
 cast: ni shiyou
 narr: Sudah dua hari tidak ada air panas di apartemenmu. Hari ini tukang datang memperbaikinya. | There's been no hot water in your flat for two days. Today a repairman comes. | ห้องของคุณไม่มีน้ำร้อนมาสองวันแล้ว วันนี้ช่างมาซ่อม | Căn hộ của bạn mất nước nóng hai ngày rồi. Hôm nay thợ đến sửa.
 task: Bilang ke tukang: akhirnya ada air panas! | Tell the repairman: hot water at last! | บอกช่างว่า ในที่สุดก็มีน้ำร้อนแล้ว | Nói với thợ: cuối cùng cũng có nước nóng rồi!
-try: 终于有热水了！ | Zhōngyú yǒu rè shuǐ le! | Akhirnya ada air panas! | Hot water at last! | ในที่สุดก็มีน้ำร้อนแล้วครับ | Cuối cùng cũng có nước nóng rồi!
+try: 终于有热水了！ | Zhōngyú yǒu rè shuǐ le! | Akhirnya ada air panas! | Hot water at last! | ในที่สุดก็มีน้ำร้อนแล้ว{KRAP} | Cuối cùng cũng có nước nóng rồi!
 kw: 终于 热 水
 spot: 水 | 0.50 0.56
 spot: 灯 | 0.50 0.12
@@ -358,7 +358,7 @@ trap: choice | 最后有热水了！ | 终于有热水了！ | "Akhirnya!" setel
 msg: shiyou | 热水有了吗？我今天晚上想洗澡。 | Rè shuǐ yǒu le ma? Wǒ jīntiān wǎnshang xiǎng xǐzǎo. | Air panasnya sudah ada? Malam ini aku mau mandi. | Is there hot water now? I want a shower tonight. | น้ำร้อนมาแล้วยัง คืนนี้เราอยากอาบน้ำ | Có nước nóng chưa? Tối nay mình muốn tắm.
 reply: 有了！你回来就可以洗澡了。 | Yǒu le! Nǐ huílai jiù kěyǐ xǐzǎo le. | Sudah! Begitu pulang kamu bisa langsung mandi. | Yes! You can shower as soon as you're back. | มีแล้ว กลับมาก็อาบน้ำได้เลย | Có rồi! Bạn về là tắm được ngay.
 rkw: 回来 洗澡
-new: 我下个月还要来检查一次，那时候你在家吗？ | Wǒ xià ge yuè hái yào lái jiǎnchá yí cì, nà shíhou nǐ zài jiā ma? | Bulan depan saya datang lagi untuk mengecek. Waktu itu Anda di rumah? | I'll come back next month to check it again. Will you be home then? | เดือนหน้าผมจะมาตรวจอีกครั้ง ตอนนั้นคุณอยู่บ้านไหม | Tháng sau tôi còn đến kiểm tra một lần nữa, lúc đó bạn có ở nhà không?
+new: 我下个月还要来检查一次，那时候你在家吗？ | Wǒ xià ge yuè hái yào lái jiǎnchá yí cì, nà shíhou nǐ zài jiā ma? | Bulan depan saya datang lagi untuk mengecek. Waktu itu Anda di rumah? | I'll come back next month to check it again. Will you be home then? | เดือนหน้า{PHOM}จะมาตรวจอีกครั้ง ตอนนั้นคุณอยู่บ้านไหม | Tháng sau tôi còn đến kiểm tra một lần nữa, lúc đó bạn có ở nhà không?
 nkw: 检查 次
 pair: 终于 最后
 pair: 热 冷
@@ -369,7 +369,7 @@ scene: h3-15
 cast: ni liuxiaolu
 narr: Ayahmu mau datang berkunjung, dan kota ini sedang dingin. Kamu dan 刘晓露 ke toko baju untuk membelikan ayahmu mantel. | Your dad is coming to visit, and it's cold in the city. You and 刘晓露 go to a clothes shop to buy him a coat. | พ่อของคุณจะมาเยี่ยม และเมืองนี้กำลังหนาว คุณกับ 刘晓露 ไปร้านเสื้อผ้าเพื่อซื้อเสื้อโค้ตให้พ่อ | Bố của bạn sắp đến thăm, mà thành phố đang lạnh. Bạn và 刘晓露 đến cửa hàng quần áo mua áo khoác cho bố.
 task: Tanya: kalau tidak pas, boleh ditukar? | Ask: if it doesn't fit, can it be exchanged? | ถามว่า ถ้าไม่พอดี เปลี่ยนได้ไหม | Hỏi: nếu không vừa thì đổi được không?
-try: 要是不合适，可以换吗？ | Yàoshi bù héshì, kěyǐ huàn ma? | Kalau nggak pas, boleh ditukar? | If it doesn't fit, can I exchange it? | ถ้าไม่พอดี เปลี่ยนได้ไหมครับ | Nếu không vừa thì đổi được không?
+try: 要是不合适，可以换吗？ | Yàoshi bù héshì, kěyǐ huàn ma? | Kalau nggak pas, boleh ditukar? | If it doesn't fit, can I exchange it? | ถ้าไม่พอดี เปลี่ยนได้ไหม{KRAPQ} | Nếu không vừa thì đổi được không?
 kw: 要是 合适 换
 spot: 大衣 | 0.40 0.44
 spot: 衣服 | 0.76 0.36
@@ -381,7 +381,7 @@ pat: 3-069
 make: Kalau besok hujan, kalian tidak jadi pergi. | If it rains tomorrow, you won't go. | ถ้าพรุ่งนี้ฝนตก พวกคุณจะไม่ไป | Nếu mai trời mưa, các bạn sẽ không đi. | 要是明天下雨，我们就不去了。 ; 要是明天下雨，我们就不去。
 make: Kalau kamu lapar, makan duluan saja. | If you're hungry, go ahead and eat first. | ถ้าหิวก็กินก่อนเลย | Nếu bạn đói thì cứ ăn trước đi. | 要是你饿了，就先吃吧。 ; 你要是饿了，就先吃饭吧。
 trap: choice | 要是你到了，给我打电话。 | 你到了以后，给我打电话。 | 要是 = "kalau (mungkin terjadi)". Untuk "kalau sudah sampai" yang pasti terjadi, pakai 以后 atau 的时候. | 要是 means "if (it might happen)". For "when you arrive", which will happen, use 以后 or 的时候. | 要是 แปลว่า "ถ้า (อาจเกิดขึ้น)" ส่วน "พอถึงแล้ว" ซึ่งเกิดแน่ๆ ให้ใช้ 以后 หรือ 的时候 | 要是 là "nếu (có thể xảy ra)". Với "khi bạn đến", chắc chắn xảy ra, dùng 以后 hoặc 的时候.
-msg: liuxiaolu | 你爸爸多高？这件会不会太大？ | Nǐ bàba duō gāo? Zhè jiàn huì bu huì tài dà? | Ayahmu tingginya berapa? Yang ini nggak kegedean? | How tall is your dad? Won't this one be too big? | พ่อนายสูงเท่าไร ตัวนี้จะใหญ่ไปไหม | Bố bạn cao bao nhiêu? Cái này có to quá không?
+msg: liuxiaolu | 你爸爸多高？这件会不会太大？ | Nǐ bàba duō gāo? Zhè jiàn huì bu huì tài dà? | Ayahmu tingginya berapa? Yang ini nggak kegedean? | How tall is your dad? Won't this one be too big? | พ่อ{NAI}สูงเท่าไร ตัวนี้จะใหญ่ไปไหม | Bố bạn cao bao nhiêu? Cái này có to quá không?
 reply: 他一米七，不胖也不瘦，这件应该合适。 | Tā yì mǐ qī, bú pàng yě bú shòu, zhè jiàn yīnggāi héshì. | Dia 170 senti, nggak gemuk nggak kurus, yang ini mestinya pas. | He's 1.70 m, neither heavy nor thin. This one should fit. | พ่อสูงร้อยเจ็ดสิบ ไม่อ้วนไม่ผอม ตัวนี้น่าจะพอดี | Bố mình cao một mét bảy, không béo không gầy, cái này chắc vừa.
 rkw: 应该 合适
 new: 要是您爸爸穿了不合适，一个星期里都可以来换。 | Yàoshi nín bàba chuān le bù héshì, yí ge xīngqī li dōu kěyǐ lái huàn. | Kalau ayah Anda pakai dan kurang pas, dalam seminggu boleh datang menukar. | If your dad tries it and it doesn't fit, you can exchange it any time within a week. | ถ้าคุณพ่อใส่แล้วไม่พอดี มาเปลี่ยนได้ภายในหนึ่งสัปดาห์ค่ะ | Nếu bố anh mặc không vừa, trong vòng một tuần đều có thể đến đổi.
@@ -408,7 +408,7 @@ pat: 3-035
 make: Kue ini kelihatan enak. | This cake looks delicious. | เค้กนี้ดูน่ากิน | Bánh này trông ngon quá. | 这个蛋糕看起来很好吃。 ; 蛋糕看起来很好吃。
 make: 苏海蜜 hari ini kelihatan senang. | 苏海蜜 looks happy today. | วันนี้ 苏海蜜 ดูมีความสุข | Hôm nay 苏海蜜 trông rất vui. | 苏海蜜今天看起来很高兴。 ; 今天苏海蜜看起来很高兴。
 trap: choice | 你今天看见很累。 | 你今天看起来很累。 | 看见 = melihat sesuatu. "Kelihatan (capek)" = 看起来. | 看见 means "to see something". "To look (tired)" is 看起来. | 看见 แปลว่า "เห็น" ส่วน "ดู (เหนื่อย)" ใช้ 看起来 | 看见 là "nhìn thấy". "Trông (mệt)" là 看起来.
-msg: liuxiaolu | 我昨天晚上一点才睡觉，你有什么好办法？ | Wǒ zuótiān wǎnshang yī diǎn cái shuìjiào, nǐ yǒu shénme hǎo bànfǎ? | Semalam aku baru tidur jam satu. Kamu punya cara bagus? | I didn't get to sleep until one last night. Any good tips? | เมื่อคืนฉันตีหนึ่งถึงได้นอน นายมีวิธีดีๆ ไหม | Tối qua một giờ mình mới ngủ, bạn có cách nào hay không?
+msg: liuxiaolu | 我昨天晚上一点才睡觉，你有什么好办法？ | Wǒ zuótiān wǎnshang yī diǎn cái shuìjiào, nǐ yǒu shénme hǎo bànfǎ? | Semalam aku baru tidur jam satu. Kamu punya cara bagus? | I didn't get to sleep until one last night. Any good tips? | เมื่อคืนฉันตีหนึ่งถึงได้นอน {NAI}มีวิธีดีๆ ไหม | Tối qua một giờ mình mới ngủ, bạn có cách nào hay không?
 reply: 睡觉以前别玩手机，早上去跑步。 | Shuìjiào yǐqián bié wán shǒujī, zǎoshang qù pǎobù. | Sebelum tidur jangan main HP, paginya lari. | Don't play on your phone before bed, and go running in the morning. | ก่อนนอนอย่าเล่นมือถือ ตอนเช้าไปวิ่ง | Trước khi ngủ đừng chơi điện thoại, sáng ra đi chạy bộ.
 rkw: 以前 手机 跑步
 new: 那我从今天晚上开始早一点儿睡！明天早上我们一起去跑步吧。 | Nà wǒ cóng jīntiān wǎnshang kāishǐ zǎo yìdiǎnr shuì! Míngtiān zǎoshang wǒmen yìqǐ qù pǎobù ba. | Kalau gitu mulai malam ini aku tidur lebih cepat! Besok pagi kita lari bareng yuk. | Then I'll start going to bed earlier tonight! Let's go running together tomorrow morning. | งั้นตั้งแต่คืนนี้ฉันจะนอนเร็วขึ้น พรุ่งนี้เช้าไปวิ่งด้วยกันนะ | Vậy từ tối nay mình sẽ ngủ sớm hơn! Sáng mai mình cùng đi chạy bộ nhé.

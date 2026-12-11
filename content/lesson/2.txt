@@ -8,7 +8,7 @@ scene: h2-01
 cast: ni liuxiaolu
 narr: Kamu mau ketemu 刘晓露 di stasiun subway, tapi baterai HP-mu habis. Kamu bertanya pada orang di jalan. | You're meeting 刘晓露 at the subway station, but your phone is dead. You ask someone on the street. | คุณนัด 刘晓露 ที่สถานีรถไฟใต้ดิน แต่มือถือแบตหมด คุณจึงถามคนบนถนน | Bạn hẹn 刘晓露 ở ga tàu điện ngầm, nhưng điện thoại hết pin. Bạn hỏi một người trên đường.
 task: Tanya jalan ke stasiun subway. | Ask the way to the subway station. | ถามทางไปสถานีรถไฟใต้ดิน | Hỏi đường đến ga tàu điện ngầm.
-try: 请问，地铁站怎么走？ | Qǐngwèn, dìtiě zhàn zěnme zǒu? | Permisi, ke stasiun subway lewat mana? | Excuse me, how do I get to the subway station? | ขอโทษครับ สถานีรถไฟใต้ดินไปทางไหนครับ | Xin hỏi, ga tàu điện ngầm đi đường nào ạ?
+try: 请问，地铁站怎么走？ | Qǐngwèn, dìtiě zhàn zěnme zǒu? | Permisi, ke stasiun subway lewat mana? | Excuse me, how do I get to the subway station? | ขอโทษ{KRAP} สถานีรถไฟใต้ดินไปทางไหน{KRAPQ} | Xin hỏi, ga tàu điện ngầm đi đường nào ạ?
 kw: 地铁 怎么 走
 spot: 地铁 | 0.20 0.30
 spot: 商场 | 0.76 0.24
@@ -34,7 +34,7 @@ scene: h2-02
 cast: ni suhaimi
 narr: Libur panjang hampir tiba. 苏海蜜 mengajak kamu pulang ke kampungnya naik kereta. Kamu antre di loket. | The long holiday is coming. 苏海蜜 invites you to his hometown by train, and you queue at the ticket window. | ใกล้วันหยุดยาวแล้ว 苏海蜜 ชวนคุณนั่งรถไฟไปบ้านเกิดของเขา คุณต่อแถวที่ช่องขายตั๋ว | Sắp đến kỳ nghỉ dài. 苏海蜜 rủ bạn đi tàu về quê cậu ấy, bạn xếp hàng ở quầy vé.
 task: Bilang kamu mau tiket yang pagi. | Say you want the morning ticket. | บอกว่าคุณอยากได้ตั๋วรอบเช้า | Nói bạn muốn vé buổi sáng.
-try: 你好，我要上午的票。 | Nǐ hǎo, wǒ yào shàngwǔ de piào. | Halo, aku mau tiket yang pagi. | Hi, I'd like a morning ticket. | สวัสดีครับ ผมเอาตั๋วรอบเช้าครับ | Chào chị, tôi lấy vé buổi sáng.
+try: 你好，我要上午的票。 | Nǐ hǎo, wǒ yào shàngwǔ de piào. | Halo, aku mau tiket yang pagi. | Hi, I'd like a morning ticket. | สวัสดี{KRAP} {PHOM}เอาตั๋วรอบเช้า{KRAP} | Chào chị, tôi lấy vé buổi sáng.
 kw: 上午 的 票
 spot: 火车 | 0.78 0.28
 spot: 票 | 0.48 0.54
@@ -49,7 +49,7 @@ trap: omit | 我要下午。 | 我要下午的。 | "Yang sore" = 下午的; tan
 msg: suhaimi | 票买了吗？是上午的还是下午的？ | Piào mǎi le ma? Shì shàngwǔ de háishi xiàwǔ de? | Tiketnya sudah dibeli? Yang pagi atau yang sore? | Did you get the tickets? Morning or afternoon? | ซื้อตั๋วแล้วยัง รอบเช้าหรือรอบบ่าย | Mua vé chưa? Vé sáng hay vé chiều?
 reply: 买了，是上午九点的。 | Mǎi le, shì shàngwǔ jiǔ diǎn de. | Sudah, yang jam sembilan pagi. | Got them, the 9 a.m. one. | ซื้อแล้ว รอบเก้าโมงเช้า | Mua rồi, vé chín giờ sáng.
 rkw: 买 上午 的
-new: 火车上没有吃的，我去买一点儿。你想吃什么？ | Huǒchē shang méiyǒu chī de, wǒ qù mǎi yìdiǎnr. Nǐ xiǎng chī shénme? | Di kereta nggak ada makanan, aku beli dulu. Kamu mau makan apa? | There's no food on the train, so I'll buy some. What do you want? | บนรถไฟไม่มีของกิน เราไปซื้อมาหน่อย นายอยากกินอะไร | Trên tàu không có đồ ăn, mình đi mua một ít. Bạn muốn ăn gì?
+new: 火车上没有吃的，我去买一点儿。你想吃什么？ | Huǒchē shang méiyǒu chī de, wǒ qù mǎi yìdiǎnr. Nǐ xiǎng chī shénme? | Di kereta nggak ada makanan, aku beli dulu. Kamu mau makan apa? | There's no food on the train, so I'll buy some. What do you want? | บนรถไฟไม่มีของกิน เราไปซื้อมาหน่อย {NAI}อยากกินอะไร | Trên tàu không có đồ ăn, mình đi mua một ít. Bạn muốn ăn gì?
 nkw: 想 吃
 pair: 票 机票 门票
 story: 你买了几点的票？ | Nǐ mǎi le jǐ diǎn de piào? | Kamu beli tiket jam berapa? | What time is the ticket you bought? | คุณซื้อตั๋วรอบกี่โมง | Bạn mua vé mấy giờ? | A=上午九点 | B=下午两点 | C=晚上九点 | A
@@ -59,7 +59,7 @@ scene: h2-03
 cast: ni liuxiaolu wangdan aina suhaimi
 narr: Pulang liburan, kamu, 王丹, 刘晓露 dan 艾娜 mau makan bersama. Kamu menelepon restoran untuk pesan meja. | Back from the holiday, you, 王丹, 刘晓露 and 艾娜 want to eat out. You call a restaurant to book a table. | กลับจากวันหยุด คุณ 王丹 刘晓露 และ 艾娜 อยากกินข้าวด้วยกัน คุณโทรไปจองโต๊ะที่ร้าน | Nghỉ lễ về, bạn, 王丹, 刘晓露 và 艾娜 muốn đi ăn cùng nhau. Bạn gọi điện đặt bàn ở nhà hàng.
 task: Bilang kalian berempat. | Say there are four of you. | บอกว่ามากันสี่คน | Nói nhóm bạn có bốn người.
-try: 我们四个人。 | Wǒmen sì ge rén. | Kami berempat. | There are four of us. | เรามากันสี่คนครับ | Chúng tôi bốn người.
+try: 我们四个人。 | Wǒmen sì ge rén. | Kami berempat. | There are four of us. | เรามากันสี่คน{KRAP} | Chúng tôi bốn người.
 kw: 我们 四 人
 spot: 桌子 | 0.50 0.70
 spot: 鱼 | 0.44 0.58
@@ -97,7 +97,7 @@ pat: 2-075
 make: Ajak teman makan jam enam, lalu tanya: oke? | Suggest eating at six, then ask if that works. | ชวนเพื่อนกินข้าวตอนหกโมง แล้วถามว่าโอเคไหม | Rủ bạn ăn lúc sáu giờ rồi hỏi có được không. | 我们六点吃饭，怎么样？ ; 我们六点吃饭，好吗？ ; 六点去吃饭，可以吗？
 make: Tanya pendapatnya soal celana hitam itu. | Ask what she thinks of the black trousers. | ถามความเห็นเรื่องกางเกงสีดำตัวนั้น | Hỏi ý kiến về cái quần màu đen kia. | 这条黑色的裤子怎么样？ ; 那条黑色的裤子怎么样？ ; 黑色的裤子怎么样？
 trap: order | 怎么样这件衣服？ | 这件衣服怎么样？ | 怎么样 di akhir, sesudah hal yang ditanyakan. | 怎么样 goes at the end, after what you ask about. | 怎么样 วางท้ายประโยค หลังสิ่งที่ถามถึง | 怎么样 đặt cuối câu, sau thứ được hỏi.
-msg: liuxiaolu | 你买了那件白色的衣服吗？ | Nǐ mǎi le nà jiàn báisè de yīfu ma? | Kamu jadi beli baju putih itu? | Did you buy that white top? | นายซื้อเสื้อสีขาวตัวนั้นไหม | Bạn có mua cái áo màu trắng đó không?
+msg: liuxiaolu | 你买了那件白色的衣服吗？ | Nǐ mǎi le nà jiàn báisè de yīfu ma? | Kamu jadi beli baju putih itu? | Did you buy that white top? | {NAI}ซื้อเสื้อสีขาวตัวนั้นไหม | Bạn có mua cái áo màu trắng đó không?
 reply: 买了！我还买了一条黑色的裤子。 | Mǎi le! Wǒ hái mǎi le yì tiáo hēisè de kùzi. | Jadi! Aku juga beli celana hitam. | I did! I also got some black trousers. | ซื้อแล้ว เรายังซื้อกางเกงสีดำมาอีกตัวด้วย | Mua rồi! Mình còn mua thêm một cái quần đen.
 rkw: 买 裤子 黑色
 new: 这条红色的裤子怎么样？我穿好看吗？ | Zhè tiáo hóngsè de kùzi zěnmeyàng? Wǒ chuān hǎokàn ma? | Celana merah ini gimana? Cocok nggak buatku? | What about these red trousers? Do they look good on me? | กางเกงสีแดงตัวนี้เป็นไง ฉันใส่แล้วสวยไหม | Cái quần đỏ này thế nào? Mình mặc có đẹp không?
@@ -111,7 +111,7 @@ scene: h2-05
 cast: ni aina
 narr: 艾娜 perlu uang tunai. Kamu menemaninya ke bank, dan kamu juga mau menukar uang. | 艾娜 needs cash. You go to the bank with her, and you want to change some money too. | 艾娜 ต้องใช้เงินสด คุณไปธนาคารเป็นเพื่อน และคุณก็จะแลกเงินด้วย | 艾娜 cần tiền mặt. Bạn đi ngân hàng cùng cô ấy, bạn cũng muốn đổi tiền.
 task: Bilang ke petugas: kamu mau tukar uang. | Tell the clerk you'd like to change money. | บอกพนักงานว่าคุณอยากแลกเงิน | Nói với nhân viên rằng bạn muốn đổi tiền.
-try: 你好，我想换钱。 | Nǐ hǎo, wǒ xiǎng huàn qián. | Halo, aku mau tukar uang. | Hi, I'd like to change some money. | สวัสดีครับ ผมอยากแลกเงินครับ | Chào chị, tôi muốn đổi tiền.
+try: 你好，我想换钱。 | Nǐ hǎo, wǒ xiǎng huàn qián. | Halo, aku mau tukar uang. | Hi, I'd like to change some money. | สวัสดี{KRAP} {PHOM}อยากแลกเงิน{KRAP} | Chào chị, tôi muốn đổi tiền.
 kw: 想 换 钱
 spot: 钱 | 0.50 0.56
 spot: 笔 | 0.36 0.62
@@ -123,10 +123,10 @@ pat: 2-061
 make: Minta dia memberitahumu nomor HP-nya. | Ask her to tell you her phone number. | ขอให้เธอบอกเบอร์มือถือของเธอ | Nhờ cô ấy cho bạn biết số điện thoại. | 请告诉我你的手机号。 ; 你告诉我你的手机号吧。
 make: Kamu mau tanya satu hal ke petugas. | You want to ask the clerk a question. | คุณอยากถามพนักงานหนึ่งเรื่อง | Bạn muốn hỏi nhân viên một câu. | 我想问你一个问题。 ; 我能问您一个问题吗？ ; 我想问您一个问题。
 trap: order | 请给一百块钱我。 | 请给我一百块钱。 | Orangnya dulu, baru bendanya: 给我 + barang. | Person first, then the thing: 给我 + the thing. | บุคคลมาก่อน แล้วค่อยสิ่งของ: 给我 + ของ | Người trước, vật sau: 给我 + vật.
-msg: aina | 我的钱换好了！你呢？你换了多少？ | Wǒ de qián huàn hǎo le! Nǐ ne? Nǐ huàn le duōshao? | Uangku sudah ditukar! Kamu? Tukar berapa? | My money's changed! What about you? How much did you change? | ฉันแลกเงินเสร็จแล้ว นายล่ะ แลกไปเท่าไหร่ | Mình đổi tiền xong rồi! Còn bạn? Bạn đổi bao nhiêu?
+msg: aina | 我的钱换好了！你呢？你换了多少？ | Wǒ de qián huàn hǎo le! Nǐ ne? Nǐ huàn le duōshao? | Uangku sudah ditukar! Kamu? Tukar berapa? | My money's changed! What about you? How much did you change? | ฉันแลกเงินเสร็จแล้ว {NAI}ล่ะ แลกไปเท่าไหร่ | Mình đổi tiền xong rồi! Còn bạn? Bạn đổi bao nhiêu?
 reply: 我也换好了，换了三百。 | Wǒ yě huàn hǎo le, huàn le sānbǎi. | Aku juga sudah, tukar tiga ratus. | Me too, I changed three hundred. | เราก็แลกเสร็จแล้ว แลกไปสามร้อย | Mình cũng đổi xong rồi, đổi ba trăm.
 rkw: 也 换
-new: 你有一百块吗？可以给我吗？我明天给你。 | Nǐ yǒu yìbǎi kuài ma? Kěyǐ gěi wǒ ma? Wǒ míngtiān gěi nǐ. | Kamu punya seratus? Boleh kasih aku dulu? Besok aku ganti. | Do you have a hundred? Could you give it to me? I'll pay you back tomorrow. | นายมีร้อยหยวนไหม ให้ฉันยืมได้ไหม พรุ่งนี้คืนให้ | Bạn có một trăm không? Đưa mình được không? Mai mình trả.
+new: 你有一百块吗？可以给我吗？我明天给你。 | Nǐ yǒu yìbǎi kuài ma? Kěyǐ gěi wǒ ma? Wǒ míngtiān gěi nǐ. | Kamu punya seratus? Boleh kasih aku dulu? Besok aku ganti. | Do you have a hundred? Could you give it to me? I'll pay you back tomorrow. | {NAI}มีร้อยหยวนไหม ให้ฉันยืมได้ไหม พรุ่งนี้คืนให้ | Bạn có một trăm không? Đưa mình được không? Mai mình trả.
 nkw: 给 你
 pair: 给 送
 pair: 告诉 说
@@ -138,7 +138,7 @@ scene: h2-06
 cast: ni suhaimi
 narr: 苏海蜜 masuk angin dan sakit kepala. Kamu pergi ke apotek untuk membelikan obat. | 苏海蜜 has a cold and a headache. You go to the pharmacy to get him some medicine. | 苏海蜜 เป็นหวัดและปวดหัว คุณจึงไปร้านขายยาเพื่อซื้อยาให้ | 苏海蜜 bị cảm và đau đầu. Bạn ra hiệu thuốc mua thuốc cho cậu ấy.
 task: Bilang temanmu sakit kepala. | Say your friend has a headache. | บอกว่าเพื่อนของคุณปวดหัว | Nói bạn của bạn bị đau đầu.
-try: 我朋友头疼。 | Wǒ péngyou tóu téng. | Temanku sakit kepala. | My friend has a headache. | เพื่อนผมปวดหัวครับ | Bạn tôi bị đau đầu.
+try: 我朋友头疼。 | Wǒ péngyou tóu téng. | Temanku sakit kepala. | My friend has a headache. | เพื่อน{PHOM}ปวดหัว{KRAP} | Bạn tôi bị đau đầu.
 kw: 朋友 头 疼
 spot: 药店 | 0.50 0.10
 spot: 药 | 0.40 0.44
@@ -164,7 +164,7 @@ scene: h2-07
 cast: ni aina
 narr: Rambutmu sudah panjang. 艾娜 mengajakmu ke salon dekat kampus, lalu potongannya selesai. | Your hair has grown long. 艾娜 takes you to a salon near campus, and now the cut is done. | ผมของคุณยาวแล้ว 艾娜 พาไปร้านตัดผมใกล้มหาวิทยาลัย ตอนนี้ตัดเสร็จแล้ว | Tóc bạn đã dài. 艾娜 dẫn bạn đến tiệm cắt tóc gần trường, giờ đã cắt xong.
 task: Bilang kamu mau lihat dulu hasilnya. | Say you'd like to have a look first. | บอกว่าขอดูผลก่อน | Nói bạn muốn xem thử trước.
-try: 好，我看看！ | Hǎo, wǒ kànkan! | Oke, aku lihat dulu! | OK, let me take a look! | ได้ครับ ขอผมดูหน่อย | Được, để tôi xem thử!
+try: 好，我看看！ | Hǎo, wǒ kànkan! | Oke, aku lihat dulu! | OK, let me take a look! | ได้{KRAP} ขอ{PHOM}ดูหน่อย | Được, để tôi xem thử!
 kw: 好 看看
 spot: 椅子 | 0.46 0.64
 spot: 头发 | 0.48 0.34
@@ -176,7 +176,7 @@ pat: 2-004
 make: Kamu belum tahu harganya. Tanya dulu sebentar. | You don't know the price. Ask about it first. | คุณยังไม่รู้ราคา ถามดูก่อน | Bạn chưa biết giá. Hỏi thử trước đã. | 我问问。 ; 我去问问。 ; 我问问吧。
 make: Sambil menunggu, ajak 艾娜 jalan-jalan sebentar. | While you wait, suggest a little walk with 艾娜. | ระหว่างรอ ชวน 艾娜 ไปเดินเล่นสักหน่อย | Trong lúc đợi, rủ 艾娜 đi dạo một chút. | 我们走走吧。 ; 我们去走走吧。
 trap: overgen | 我看看一下。 | 我看看。 | Kata kerja ganda (看看) sudah berarti "sebentar", jangan tambah 一下. | A doubled verb (看看) already means "a little", so drop 一下. | กริยาซ้ำ (看看) มีความหมายว่า "สักหน่อย" อยู่แล้ว ไม่ต้องเติม 一下 | Động từ lặp (看看) đã có nghĩa "một chút", đừng thêm 一下.
-msg: aina | 你的头发怎么样？我想看看！ | Nǐ de tóufa zěnmeyàng? Wǒ xiǎng kànkan! | Rambutmu gimana? Aku mau lihat! | How's your hair? I want to see! | ฉันนายเป็นไงบ้าง ฉันอยากดู | Tóc bạn thế nào rồi? Mình muốn xem!
+msg: aina | 你的头发怎么样？我想看看！ | Nǐ de tóufa zěnmeyàng? Wǒ xiǎng kànkan! | Rambutmu gimana? Aku mau lihat! | How's your hair? I want to see! | ฉัน{NAI}เป็นไงบ้าง ฉันอยากดู | Tóc bạn thế nào rồi? Mình muốn xem!
 reply: 很不错！明天上课你看看吧。 | Hěn búcuò! Míngtiān shàngkè nǐ kànkan ba. | Bagus kok! Besok di kelas kamu lihat sendiri ya. | Pretty good! Have a look tomorrow in class. | ดีมากเลย พรุ่งนี้ตอนเรียนดูเองนะ | Đẹp lắm! Mai lên lớp bạn xem nhé.
 rkw: 不错 看看
 new: 我也想洗洗头，你等等我，好吗？ | Wǒ yě xiǎng xǐxi tóu, nǐ děngdeng wǒ, hǎo ma? | Aku juga mau keramas, tunggu aku sebentar ya? | I want to get my hair washed too. Can you wait for me a bit? | ฉันก็อยากสระผมด้วย รอฉันแป๊บนึงได้ไหม | Mình cũng muốn gội đầu, bạn đợi mình một chút nhé?
@@ -191,7 +191,7 @@ scene: h2-08
 cast: ni suhaimi wangdan
 narr: Sudah sembuh, 苏海蜜 ingin lebih sehat. Ia mengajakmu dan 王丹 mendaftar di pusat olahraga. | Feeling better, 苏海蜜 wants to get fit. He takes you and 王丹 to sign up at a sports centre. | หายป่วยแล้ว 苏海蜜 อยากแข็งแรงขึ้น เขาชวนคุณกับ 王丹 ไปสมัครที่ศูนย์กีฬา | Khỏi bệnh rồi, 苏海蜜 muốn khỏe hơn. Cậu rủ bạn và 王丹 đăng ký ở trung tâm thể thao.
 task: Bilang kamu bisa berenang. | Say you can swim. | บอกว่าคุณว่ายน้ำเป็น | Nói bạn biết bơi.
-try: 我会游泳。 | Wǒ huì yóuyǒng. | Aku bisa berenang. | I can swim. | ผมว่ายน้ำเป็นครับ | Mình biết bơi.
+try: 我会游泳。 | Wǒ huì yóuyǒng. | Aku bisa berenang. | I can swim. | {PHOM}ว่ายน้ำเป็น{KRAP} | Mình biết bơi.
 kw: 会 游泳
 spot: 篮球 | 0.30 0.58
 spot: 足球 | 0.50 0.80
@@ -203,10 +203,10 @@ pat: 2-001
 make: Tanya petugas: hari ini boleh berenang? | Ask the staff if you can swim today. | ถามพนักงานว่าวันนี้ว่ายน้ำได้ไหม | Hỏi nhân viên hôm nay có được bơi không. | 今天可以游泳吗？ ; 我今天可以游泳吗？
 make: Bilang besok mungkin hujan. | Say it might rain tomorrow. | บอกว่าพรุ่งนี้ฝนอาจจะตก | Nói mai có thể sẽ mưa. | 明天可能下雨。 ; 明天可能会下雨。
 trap: choice | 我可以游泳。 | 我会游泳。 | "Bisa" karena sudah belajar = 会; 可以 artinya "boleh". | "Can" as a learned skill is 会; 可以 means "may". | "ว่ายน้ำเป็น" ใช้ 会 ส่วน 可以 แปลว่า "ได้รับอนุญาต" | "Biết" (kỹ năng đã học) là 会; 可以 là "được phép".
-msg: suhaimi | 明天早上七点去跑步，你可以吗？ | Míngtiān zǎoshang qī diǎn qù pǎobù, nǐ kěyǐ ma? | Besok jam tujuh pagi lari, kamu bisa? | Running tomorrow at 7 a.m. Can you make it? | พรุ่งนี้เจ็ดโมงเช้าไปวิ่งกัน นายไปได้ไหม | Sáng mai bảy giờ đi chạy bộ, bạn đi được không?
+msg: suhaimi | 明天早上七点去跑步，你可以吗？ | Míngtiān zǎoshang qī diǎn qù pǎobù, nǐ kěyǐ ma? | Besok jam tujuh pagi lari, kamu bisa? | Running tomorrow at 7 a.m. Can you make it? | พรุ่งนี้เจ็ดโมงเช้าไปวิ่งกัน {NAI}ไปได้ไหม | Sáng mai bảy giờ đi chạy bộ, bạn đi được không?
 reply: 可以！我们在楼下见。 | Kěyǐ! Wǒmen zài lóu xià jiàn. | Bisa! Kita ketemu di bawah ya. | Sure! See you downstairs. | ได้สิ เจอกันข้างล่างนะ | Được! Mình gặp nhau dưới nhà nhé.
 rkw: 可以 见
-new: 你会打篮球吗？我们可以一起打。 | Nǐ huì dǎ lánqiú ma? Wǒmen kěyǐ yìqǐ dǎ. | Kamu bisa main basket? Kita bisa main bareng. | Do you play basketball? We could play together. | นายเล่นบาสเป็นไหม เราเล่นด้วยกันได้นะ | Bạn biết chơi bóng rổ không? Tụi mình có thể chơi cùng.
+new: 你会打篮球吗？我们可以一起打。 | Nǐ huì dǎ lánqiú ma? Wǒmen kěyǐ yìqǐ dǎ. | Kamu bisa main basket? Kita bisa main bareng. | Do you play basketball? We could play together. | {NAI}เล่นบาสเป็นไหม เราเล่นด้วยกันได้นะ | Bạn biết chơi bóng rổ không? Tụi mình có thể chơi cùng.
 nkw: 会
 pair: 会 可以 能
 story: 一个月多少钱？ | Yí ge yuè duōshao qián? | Sebulan berapa? | How much is it for a month? | เดือนหนึ่งราคาเท่าไหร่ | Một tháng bao nhiêu tiền? | A=一百元 | B=两百元 | C=三百元 | B
@@ -231,7 +231,7 @@ trap: choice | 你喝茶或者咖啡？ | 你喝茶还是咖啡？ | Di pertanya
 msg: liuxiaolu | 票我已经在网上买好了！我们在电影院门口见？ | Piào wǒ yǐjīng zài wǎngshàng mǎi hǎo le! Wǒmen zài diànyǐngyuàn ménkǒu jiàn? | Tiketnya sudah kubeli online! Kita ketemu di depan bioskop? | I've already bought the tickets online! Meet at the cinema entrance? | ฉันซื้อตั๋วออนไลน์แล้วนะ เจอกันหน้าโรงหนังไหม | Mình mua vé trên mạng rồi! Gặp nhau ở cửa rạp nhé?
 reply: 好！我六点半到门口。 | Hǎo! Wǒ liù diǎn bàn dào ménkǒu. | Oke! Aku sampai di depan jam setengah tujuh. | OK! I'll be at the entrance at 6:30. | โอเค เราจะไปถึงหน้าโรงหนังหกโมงครึ่ง | Được! Sáu rưỡi mình tới cửa.
 rkw: 好 门口
-new: 你想喝奶茶还是咖啡？我去买。 | Nǐ xiǎng hē nǎichá háishi kāfēi? Wǒ qù mǎi. | Kamu mau teh susu atau kopi? Aku yang beli. | Milk tea or coffee? I'll go and get it. | นายอยากดื่มชานมหรือกาแฟ ฉันไปซื้อให้ | Bạn muốn uống trà sữa hay cà phê? Mình đi mua.
+new: 你想喝奶茶还是咖啡？我去买。 | Nǐ xiǎng hē nǎichá háishi kāfēi? Wǒ qù mǎi. | Kamu mau teh susu atau kopi? Aku yang beli. | Milk tea or coffee? I'll go and get it. | {NAI}อยากดื่มชานมหรือกาแฟ ฉันไปซื้อให้ | Bạn muốn uống trà sữa hay cà phê? Mình đi mua.
 nkw: 想 喝
 pair: 还是 或者
 pair: 意思 有意思
@@ -243,7 +243,7 @@ scene: h2-10
 cast: ni aina
 narr: Kamu dan 艾娜 belajar di kafe. Di jalan pulang, kamu sadar tasmu tertinggal. Kamu kembali ke kafe. | You and 艾娜 study at a café. On the way home, you realise you left your bag behind, so you go back. | คุณกับ 艾娜 อ่านหนังสือที่ร้านกาแฟ ระหว่างทางกลับ คุณนึกได้ว่าลืมกระเป๋าไว้ จึงกลับไปที่ร้าน | Bạn và 艾娜 học ở quán cà phê. Trên đường về, bạn phát hiện mình để quên túi nên quay lại quán.
 task: Bilang ke pegawai: tasmu ketinggalan di sini. | Tell the staff you left your bag here. | บอกพนักงานว่าคุณลืมกระเป๋าไว้ที่นี่ | Nói với nhân viên rằng bạn để quên túi ở đây.
-try: 你好，我的包忘在这儿了。 | Nǐ hǎo, wǒ de bāo wàng zài zhèr le. | Halo, tasku ketinggalan di sini. | Hi, I left my bag here. | สวัสดีครับ ผมลืมกระเป๋าไว้ที่นี่ครับ | Chào chị, tôi để quên túi ở đây.
+try: 你好，我的包忘在这儿了。 | Nǐ hǎo, wǒ de bāo wàng zài zhèr le. | Halo, tasku ketinggalan di sini. | Hi, I left my bag here. | สวัสดี{KRAP} {PHOM}ลืมกระเป๋าไว้ที่นี่{KRAP} | Chào chị, tôi để quên túi ở đây.
 kw: 包 忘
 spot: 咖啡 | 0.42 0.56
 spot: 包 | 0.30 0.70
@@ -258,7 +258,7 @@ trap: order | 我就下课去找你。 | 我下课就去找你。 | 就 berdiri 
 msg: aina | 你的包找到了吗？ | Nǐ de bāo zhǎo dào le ma? | Tasmu ketemu? | Did you find your bag? | เจอกระเป๋าหรือยัง | Tìm thấy túi chưa?
 reply: 找到了！东西都在，我一会儿就回去。 | Zhǎo dào le! Dōngxi dōu zài, wǒ yíhuìr jiù huíqu. | Ketemu! Barangnya lengkap, sebentar lagi aku pulang. | Found it! Everything's there. I'll head back soon. | เจอแล้ว ของอยู่ครบ เดี๋ยวเราก็กลับแล้ว | Tìm thấy rồi! Đồ còn đủ, lát nữa mình về.
 rkw: 找到 都 就
-new: 你的手机呢？你看看，是不是也忘在这儿了？ | Nǐ de shǒujī ne? Nǐ kànkan, shì bu shì yě wàng zài zhèr le? | HP-mu mana? Coba cek, jangan-jangan ketinggalan juga? | Where's your phone? Check whether you left that here too. | มือถือนายล่ะ ดูสิ ลืมไว้ที่นี่ด้วยหรือเปล่า | Điện thoại của bạn đâu? Xem thử có phải cũng quên ở đây không?
+new: 你的手机呢？你看看，是不是也忘在这儿了？ | Nǐ de shǒujī ne? Nǐ kànkan, shì bu shì yě wàng zài zhèr le? | HP-mu mana? Coba cek, jangan-jangan ketinggalan juga? | Where's your phone? Check whether you left that here too. | มือถือ{NAI}ล่ะ ดูสิ ลืมไว้ที่นี่ด้วยหรือเปล่า | Điện thoại của bạn đâu? Xem thử có phải cũng quên ở đây không?
 nkw: 在
 pair: 回来 回去
 story: 你的东西是什么颜色的？ | Nǐ de dōngxi shì shénme yánsè de? | Barangmu warna apa? | What colour is your lost item? | ของของคุณสีอะไร | Đồ của bạn màu gì? | A=黑色 | B=白色 | C=红色 | A
