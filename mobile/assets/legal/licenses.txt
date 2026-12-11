@@ -504,6 +504,27 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 
+== Chapter dialogue voices — Kokoro-82M v1.1-zh (hexgrad), run with sherpa-onnx ==
+https://github.com/k2-fsa/sherpa-onnx (model package kokoro-multi-lang-v1_1)
+
+The recorded voices of the chapter dialogues were generated with the Kokoro-82M v1.1-zh
+text-to-speech model (weights and voices). The model is licensed under the Apache License,
+Version 2.0 (as stated in the LICENSE file of the model package). The app ships only the
+generated audio clips, not the model.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use these files except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+
 == Font: Ma Shan Zheng (brush, realm names and seals) ==
 
 Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
@@ -695,3 +716,9 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+== Pictures — Huhu Chinese's own work ==
+The pictures of words, chapter scenes, the six characters and Huhu the tiger are
+the app's own work ("karya sendiri"), drawn in code by mobile/tool/make_art.py.
+No photos, no third-party art and no AI image models. Each file and its licence
+is listed in content/art/manifest.tsv.

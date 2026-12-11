@@ -104,6 +104,19 @@ jobs:
       - name: Fetch offline speech runtime & models
         run: python3 mobile/tool/fetch_sherpa.py
 
+      - name: Pictures (Huhu's own art, rendered into the art pack)
+        continue-on-error: true
+        run: |
+          pip install --quiet cairosvg pillow || true
+          python3 mobile/tool/make_art.py --render --soft || echo "::warning title=Pictures not rendered::The app shows the hanzi instead"
+      # v2.1 chapter dialogue voices: only when the release asset voice-pack-v1.zip exists (PENDING-JOSH: Josh uploads
+      # it); never fails the build, without it the dialogues keep the phone's TTS
+      - name: Fetch chapter dialogue voices (optional)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash mobile/tool/fetch_voice_pack.sh
+
       - name: Build signed APK
         working-directory: mobile
         run: |
@@ -112,6 +125,7 @@ jobs:
           # the APK shared outside Play is one file: the speech model must be inside it
           unzip -l ../XueCiMandarin.apk | grep -q 'assets/sherpa/asr/tokens.txt' || { echo "::error title=Speech model missing::The APK has no assets/sherpa/asr"; exit 1; }
           echo "APK: $(du -m ../XueCiMandarin.apk | cut -f1) MB" >> "$GITHUB_STEP_SUMMARY"
+          echo "Pictures in the APK: $(unzip -l ../XueCiMandarin.apk | grep -c 'assets/art/.*\.webp' || true)" >> "$GITHUB_STEP_SUMMARY"
 
       # Google Play bundle, signed with the upload key from the repository secrets when they are set
       - name: Build Play bundle (AAB)
@@ -137,6 +151,7 @@ jobs:
           unzip -l ../XueCiMandarin.aab | grep -q 'asr_pack/assets/sherpa/asr/tokens.txt' || { echo "::error title=Speech pack missing::The bundle has no asr_pack"; exit 1; }
           if unzip -l ../XueCiMandarin.aab | grep -q 'base/assets/sherpa/'; then echo "::error title=Speech model in base::The model must only be in asr_pack"; exit 1; fi
           echo "AAB: $(du -m ../XueCiMandarin.aab | cut -f1) MB (asr_pack inside, downloaded on demand)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Pictures in art_pack: $(unzip -l ../XueCiMandarin.aab | grep -c 'art_pack/assets/art/.*\.webp' || true)" >> "$GITHUB_STEP_SUMMARY"
           rm -f "$RUNNER_TEMP/upload.jks"
 
       # The Play bundle is not published on GitHub (Josh: it goes to him in chat). When .github/aab-public.pem is in the

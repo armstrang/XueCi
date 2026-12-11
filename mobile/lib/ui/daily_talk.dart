@@ -17,6 +17,7 @@ import '../app/native.dart';
 import '../app/speaking_i18n.dart';
 import '../app/syllabus.dart';
 import '../app/talk/nlu.dart' show TalkNlu;
+import '../app/voice_pack.dart';
 import 'glass.dart';
 import 'icons.dart';
 import 'theme.dart';
@@ -62,6 +63,7 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
     WidgetsBinding.instance.addObserver(this);
     // the offline speech model: downloaded from Play the first time, then loaded (not at app start)
     unawaited(app.prepareSpeech());
+    unawaited(VoicePack.instance.prepare()); // the chapter dialogues' recorded voices, when the pack is here
     Native.I.talkAudioSupported().then((ok) {
       if (mounted) setState(() => _audioReview = ok);
     });
@@ -630,7 +632,7 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
                 children: [
                   ExcludeSemantics(
                     excluding: _listening,
-                    child: IgnorePointer(ignoring: _listening, child: Spk(m.zh)),
+                    child: IgnorePointer(ignoring: _listening, child: Spk(m.zh, voice: m.voice)),
                   ),
                   const SizedBox(width: 10),
                   Flexible(
@@ -781,13 +783,13 @@ class _DailyTalkState extends State<DailyTalkScreen> with WidgetsBindingObserver
               style: F.s(13, w: FontWeight.w700, c: p.soft),
             ),
             const SizedBox(height: 8),
-            for (final turn in ses.scenario.turns)
+            for (final (ti, turn) in ses.scenario.turns.indexed)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Spk(ses.fillZh(turn.sampleZh), size: 28),
+                    Spk(ses.fillZh(turn.sampleZh), size: 28, voice: ses.voiceOf(ti, part: 'ex')),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Column(

@@ -60,5 +60,7 @@ test/cdump/
 /android/app/libs/*.aar
 /android/app/src/main/assets/sherpa/
 /android/asr_pack/src/main/assets/
+/android/art_pack/src/main/assets/
+/android/voice_pack/src/main/assets/
 /test/film/
 /test/preview/

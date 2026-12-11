@@ -188,6 +188,17 @@ class Native {
   /// loaded): 'ready', 'none' (no model for this install: the phone's own recognizer listens) or 'fail'
   Future<String> asrPrepare() async => await _call<String>('asrPrepare') ?? 'none';
 
+  // ---- Huhu's own pictures (ArtPack.kt, lib/ui/art_img.dart) ----
+  /// where the pictures are: {assets: true} (inside this APK: read each with [artRead]), {dir: path} (Play's
+  /// on-demand pack folder) or null (not on the phone)
+  Future<Map?> artLocate() => _call<Map>('artLocate');
+
+  /// one picture from the APK's own assets ('words/82f9_679c.webp')
+  Future<Uint8List?> artRead(String path) => _call<Uint8List>('artRead', path);
+
+  /// asks Google Play for the picture pack, quietly: 'ready', 'wait' (Play waits for Wi-Fi), 'none' or 'fail'
+  Future<String> artFetch() async => await _call<String>('artFetch') ?? 'none';
+
   Completer<void>? _stopWait;
 
   /// [f], or null as soon as [listenStop] is called (the learner stopped while the model was being readied)
@@ -232,6 +243,15 @@ class Native {
     final mock = talkAudioTest;
     return mock == null ? _call<T>(method, argument) : await mock(method, argument) as T?;
   }
+
+  // ---- chapter dialogue voices (v2.1, VoicePack.kt) ----
+  /// the clip index json ({"v":1,"clips":[names]}) when the clips are on the phone, else null
+  Future<String?> voiceIndex() => _call<String>('voiceIndex');
+
+  /// plays one clip; true once it was heard (or stopped), false when it could not play
+  Future<bool> voicePlay(String name, {bool slow = false}) async =>
+      await _call<bool>('voicePlay', {'name': name, 'slow': slow}) ?? false;
+  Future<void> voiceStop() => _call('voiceStop');
 
   Future<bool> talkAudioSupported() async => await _talkCall<bool>('talkAudioSupported') ?? false;
   Future<bool> talkDownloadOnDevice() async => await _talkCall<bool>('talkDownloadOnDevice') ?? false;

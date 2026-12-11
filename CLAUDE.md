@@ -571,6 +571,21 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
 - Cast: `content/story/cast.txt` (Wang Dan is the learner; roles `PENDING-JOSH`). Every cast hanzi must be in the font subset.
 - Review mode for Josh (plan 5.5; `lib/app/review.dart`, `lib/ui/review_sheet.dart`, `test/review_test.dart`): About › tap the heading 7× within 1.5 s per tap (5× toggles the frame meter; going on to 7× toggles it back, so the meter ends as it was, and opens the review). Per level and chapter it lists the core words (4 meanings + example), both dialogues line by line (title, each turn's other-person line and model answer, closing), the grammar points, and the lesson block / story fields when `assets/data/lesson.json` / `story.json` exist (looked up in the asset manifest; absent = hidden). Each row: ✓ ok, ✎ ubah (note), ✗ buang, stored in `note['rv']` as `{"kind:id": [verdict 1–3, yyyymmdd, note?]}` (kinds `w` word id, `d` `<talkId>:<turn>:a|b` / `:t` / `:c`, `g` point id, `l`/`s` `<chapter>:<field>`; a word or point shared by chapters has one mark). "Salin hasil" / "Bagikan" export one text (`# huhu-review 1`, then `verdict⇥kind⇥id⇥date⇥note⇥text`). Apply it with `python3 mobile/tool/apply_review.py export.txt`: upserts `content/review/status.tsv` (kind kata/dialog/pola/pelajaran/cerita, id, status ok/ubah/buang, date, note; newest date wins) and prints the edits with the file to change; it never edits content. `Review.levelReviewed` / `reviewedLabel` (every row of every chapter of a level has a verdict) gate the "Diperiksa penerjemah Mandarin" line, shown nowhere yet.
 
+## Pictures (art)
+
+- Huhu's own "ink and seal" pictures, drawn in code: `python3 mobile/tool/make_art.py` writes the SVG sources to
+  `content/art/{cast,scenes,words}/` with `manifest.tsv` and `LICENSES.tsv` (every row "karya sendiri"); `--check`
+  (no `<text>`, no images or links, a licence per row), `--render` (cairosvg + Pillow: WebP, words 256 px, scenes
+  720 px, into the git-ignored `mobile/android/art_pack/src/main/assets/art/` with `index.txt`), `--samples DIR`.
+  The drawing lives in `mobile/tool/artlib/` (palette in `ink.py`, the fixed cast in `cast.py`, place templates in
+  `places.py`, one scene per chapter in `scenes.py`, word pictures in `words_*.py`). A `spot:` line in a lesson
+  file places a thing in its chapter's scene. Never third-party art, photos or AI image models; no text inside.
+- Delivery mirrors the speech model: Play gets the on-demand pack `art_pack` (only with `XC_PLAY=1` and only when
+  rendered), the APK outside Play carries the pictures in its assets. `ArtPack.kt` behind `artLocate`/`artRead`/
+  `artFetch`; `lib/ui/art_img.dart` (`ArtStore`, `ArtImg`) loads, caches (20 MB) and fades in, and falls back to the
+  hanzi (words) or nothing (scenes, people). Word pictures go on the card's back only (the front would give the
+  meaning away) and in the peek. CI renders them next to the speech-model step and never fails on them.
+
 ## Android release build
 
 - **R8 minification & resource shrinking** (`mobile/android/app/build.gradle.kts`, `mobile/android/gradle.properties`):
@@ -626,6 +641,19 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   `modelType = ""` auto-detects `zipformer2`. The pre-v2.0.6 arm64-v8a APK was **114 MiB (119.2 MB)** with the xz pack;
   sizes after this change were not measured yet. `flutter.yml` keeps the APK out of `ci-out/<branch>` (GitHub 100 MB
   git file limit) and publishes it as a GitHub Release asset (`XueCiMandarin-alpha.apk`) on `main`.
+- **Chapter dialogue voices (v2.1 "Bab Hidup", `mobile/tool/make_voice.py`, `VoicePack.kt`, `lib/app/voice_pack.dart`):**
+  Kokoro v1.1-zh clips ("versi 2", Josh 11 Dec 2026) for every line of the HSK 1–6 chapter dialogues (`h1-01`…`h6-40`
+  in `content/speak/daily_talk.json`; BCT `ba-`/`bb-` keep TTS): `<talkId>-<turn>-zh|ex[-<variant>].webm` (turn 4 = the
+  closing line; a `{slot}` line has one clip per variant, `DailySession.variantIx`), Opus mono 24 kbps WebM. Who speaks:
+  `content/story/voices.tsv` (PENDING-JOSH; `make_voice.py --map` rules, `--check` and `test/voice_pack_test.dart`
+  check it). Clips are **not in git**: made with `make_voice.py --gen` (sherpa-onnx, read back by the zipformer, see
+  its docstring), packed by `--zip` as `voice-pack-v1.zip`, which Josh uploads as a release asset; CI
+  (`tool/fetch_voice_pack.sh`, never fails) unpacks it into `mobile/android/voice_pack/src/main/assets/voice/`
+  (gitignored). Play (`XC_PLAY=1` and the clips there): on-demand pack `:voice_pack`, fetched quietly on an unmetered
+  network when a dialogue screen first asks (`voiceIndex`); APK: in its own assets (`noCompress` webm, MediaPlayer
+  by fd). Dart: `VoicePack.instance.has/play/stop` (+ `variant`, `slow` = time-stretch, never pitch); `play` → false
+  means speak with TTS. `Spk(text, voice: VoiceLine(...))` does that fallback; daily talk passes its lines (a line
+  with an adaptive bridge in front stays TTS). Licence: `content/story/VOICE-LICENSE.md`, `assets/legal/licenses.txt`.
 - **ABI splits & native libs (`XC_ABIS`, `packaging.jniLibs.excludes` in `build.gradle.kts`):** sideload/alpha APKs build
   `arm64-v8a` only (`XC_ABIS=arm64-v8a`); Play AABs build `arm64-v8a,armeabi-v7a` (before v2.0.6: estimated ~105 MB 2-ABI
   AAB, ~89 MB per-device Play download; since v2.0.6 the speech model is an on-demand pack outside that download, new

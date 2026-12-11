@@ -9,6 +9,8 @@ Regular changes to main produce alpha test builds. An explicitly authorized fina
 - Wang Dan is now the learner's name in the conversations, and a few conversations got clearer titles.
 - A hidden review mode lets a Mandarin translator check every chapter line by line (words, conversations, patterns) and send the results back as one text.
 - A guided lesson for every HSK 1–6 chapter: nine short steps from the scene to a chapter quiz, one button at a time, picking up where you left off. Come back a few days later to earn the chapter's 好 seal. The old practice stays below as free practice.
+- Pictures: Huhu's own drawings for about 300 words (on the back of word cards and in the word peek), a scene for every chapter, and the cast. Google Play fetches them once as a small extra download; the APK outside Play carries them inside. Without them the app shows the hanzi as before.
+- Chapter dialogues get their own voices: each character in the story speaks with one steady, natural voice, downloaded once as a separate pack. Until it is there, the phone's voice reads them as before.
 
 ## v2.0.6
 

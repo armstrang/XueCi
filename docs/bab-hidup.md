@@ -111,7 +111,10 @@ questions may feed the quiz's story item.
   big hanzi / nothing while the art pack is missing. The art workstream fills it.
 - `lib/app/voice_pack.dart`: `VoicePack.instance.play(String talkId, int turn, {String part = 'zh'})` →
   `Future<bool>`; false = not available, the caller speaks with the phone's TTS as now. `has(talkId, turn)`.
-  The voice workstream fills it.
+  The voice workstream fills it. Clip names: `<talkId>-<turn>-zh|ex` (turn 4 = the closing line); a line with a
+  `{slot}` has one clip per variant, so pass `variant:` (`DailySession.variantIx`), else `play` answers false. Also
+  `prepare()` (ask once when a dialogue screen opens), `slow:` (time-stretched, same pitch), and
+  `Spk(text, voice: VoiceLine(talkId, turn, part:, variant:))` for a speaker button with the TTS fallback built in.
 
 ## Delivery
 

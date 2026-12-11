@@ -73,13 +73,30 @@ android {
         }
     }
 
-    // The offline speech model (mobile/tool/fetch_sherpa.py puts it in asr_pack/src/main/assets/sherpa/asr/).
+    // The offline speech model (mobile/tool/fetch_sherpa.py puts it in asr_pack/src/main/assets/sherpa/asr/) and the
+    // pictures (mobile/tool/make_art.py --render puts them in art_pack/src/main/assets/art/).
     if (System.getenv("XC_PLAY") == "1") {
-        // Google Play: an on-demand asset pack, downloaded the first time a speaking screen opens (AsrPack.kt)
+        // Google Play: on-demand asset packs, downloaded the first time a speaking screen opens (AsrPack.kt) or a
+        // picture is wanted (ArtPack.kt)
         assetPacks.add(":asr_pack")
+        if (file("../art_pack/src/main/assets/art/index.txt").exists()) assetPacks.add(":art_pack")
     } else {
-        // the APK shared outside Play: one file that works offline, the model inside the app's own assets
+        // the APK shared outside Play: one file that works offline, the model and the pictures in its own assets
         sourceSets.getByName("main").assets.srcDir("../asr_pack/src/main/assets")
+        sourceSets.getByName("main").assets.srcDir("../art_pack/src/main/assets")
+    }
+
+    // v2.1: the chapter dialogue voices (CI unpacks voice-pack-v1.zip into voice_pack/src/main/assets/voice/ when the
+    // release asset exists). Play: their own on-demand pack; the APK: inside its own assets, like the speech model.
+    val voiceClips = file("../voice_pack/src/main/assets/voice/index.json").exists()
+    if (System.getenv("XC_PLAY") == "1") {
+        if (voiceClips) assetPacks.add(":voice_pack")
+    } else {
+        sourceSets.getByName("main").assets.srcDir("../voice_pack/src/main/assets")
+    }
+    // MediaPlayer opens a clip in the APK's assets by file descriptor: it must be stored uncompressed
+    androidResources {
+        noCompress += "webm"
     }
 
     packaging {

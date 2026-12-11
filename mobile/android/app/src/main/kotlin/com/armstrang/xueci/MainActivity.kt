@@ -86,6 +86,11 @@ class MainActivity : FlutterActivity() {
     }
 
     private val asrPack: AsrPack by lazy { AsrPack(applicationContext) }
+    private val artPack: ArtPack by lazy { ArtPack(applicationContext) }
+
+    /** v2.1: the chapter dialogue voices (Play pack voice_pack, or the APK's own assets) */
+    private val voicePack: VoicePack by lazy { VoicePack(applicationContext) }
+    private var voiceUsed = false
 
     private val neuralAsr: NeuralAsr by lazy {
         NeuralAsr(applicationContext, asrPack) { ev -> invokeUi("listenEv", ev) }
@@ -224,6 +229,7 @@ class MainActivity : FlutterActivity() {
                     val pitch = (call.argument<Number>("pitch")?.toFloat() ?: 1.0f)
                     listener.unmuteNow()
                     talkRecording.pause()
+                    if (voiceUsed) voicePack.stop()
                     speech.speak(text, rate, pitch, call.argument<String>("id"))
                     result.success(null)
                 }
@@ -235,6 +241,7 @@ class MainActivity : FlutterActivity() {
                     val pitch = (call.argument<Number>("pitch")?.toFloat() ?: 1.0f)
                     listener.unmuteNow()
                     talkRecording.pause()
+                    if (voiceUsed) voicePack.stop()
                     speech.speakSegments(segments, rate, pauseMs, pitch, call.argument<String>("id"))
                     result.success(null)
                 }
@@ -266,6 +273,7 @@ class MainActivity : FlutterActivity() {
                 }
                 "stopSpeaking" -> {
                     speech.stop()
+                    if (voiceUsed) voicePack.stop()
                     result.success(null)
                 }
                 "openTtsSettings" -> result.success(openTtsSettings())
@@ -316,6 +324,10 @@ class MainActivity : FlutterActivity() {
                     }
                 }
                 "asrPrepare" -> neuralAsr.prepare(this, { ev -> invokeUi("asrEv", ev) }) { r -> result.success(r) }
+                // Huhu's own pictures (ArtPack.kt): where they are, one picture from the APK's assets, the Play pack
+                "artLocate" -> result.success(artPack.locate())
+                "artRead" -> artPack.read(call.arguments as? String ?: "") { bytes -> result.success(bytes) }
+                "artFetch" -> artPack.fetch { r -> result.success(r) }
                 "micGranted" -> result.success(micGranted())
                 "listenStart" -> {
                     val args = call.arguments as? Map<*, *>
@@ -324,6 +336,7 @@ class MainActivity : FlutterActivity() {
                     listenHotwords = (args?.get("hotwords") as? List<*>)?.mapNotNull { it as? String } ?: emptyList()
                     // Stop any active TTS or BCT recording before opening the speech recognizer.
                     speech.stop()
+                    if (voiceUsed) voicePack.stop()
                     talkRecording.stop()
                     talkRecording.pause()
                     if (micGranted()) {
@@ -345,6 +358,16 @@ class MainActivity : FlutterActivity() {
                     }
                 }
                 "talkDownloadOnDevice" -> result.success(listener.triggerOnDeviceDownload())
+                "voiceIndex" -> { voiceUsed = true; result.success(voicePack.index()) }
+                "voicePlay" -> {
+                    voiceUsed = true
+                    listener.unmuteNow()
+                    speech.stop()
+                    talkRecording.pause()
+                    val name = call.argument<String>("name") ?: ""
+                    voicePack.play(name, call.argument<Boolean>("slow") == true) { ok -> result.success(ok) }
+                }
+                "voiceStop" -> { if (voiceUsed) voicePack.stop(); result.success(null) }
                 "talkRecord" -> {
                     if (micGranted()) recordTalk(result)
                     else if (talkMicResult == null) {
@@ -671,6 +694,7 @@ class MainActivity : FlutterActivity() {
 
     override fun onPause() {
         speech.stop()
+        if (voiceUsed) voicePack.stop()
         neuralAsr.cancelLive()
         listener.end()
         talkRecording.stop()
@@ -684,6 +708,7 @@ class MainActivity : FlutterActivity() {
         backupFile.release()
         driveSync.release()
         talkRecording.release()
+        if (voiceUsed) voicePack.release()
         neuralAsr.release()
         listener.release()
         uiSound.release()
