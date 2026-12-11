@@ -9,3 +9,7 @@
 
 Voices (Josh, 11 Dec 2026): Kokoro speaker id @ speed — 王丹 76 @0.95, 刘晓露 8 @0.95, 苏海蜜 85 @1.0, 郑西莫 68 @0.9,
 艾娜 23 @1.0. Who speaks which dialogue: `voices.tsv` (PENDING-JOSH).
+
+Credits shown in the app (About → Licences, `mobile/assets/legal/licenses.txt`) and in `NOTICE` at the repo root: Kokoro-82M v1.1-zh by hexgrad
+(Apache 2.0, Mandarin training data provided by LongMaoData) and sherpa-onnx (Apache 2.0). Every voice used (cast, 室友 and
+role voices in `make_voice.py`) is a Mandarin speaker of the package (ids 3–102); ids 0–2, the English speakers, are never used.

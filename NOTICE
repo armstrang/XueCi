@@ -1,0 +1,28 @@
+Huhu Chinese
+Copyright 2026 Armstrang
+
+This product includes third-party software and data. Full licence texts are in
+mobile/assets/legal/licenses.txt, which the app shows under About → Licences.
+
+Chapter dialogue voices
+  The recorded voices of the chapter dialogues (Play asset pack :voice_pack,
+  voice-pack-v5.zip) were generated with:
+  - Kokoro-82M v1.1-zh by hexgrad
+    https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh
+    Licensed under the Apache License, Version 2.0.
+    Its Mandarin training data was provided by LongMaoData.
+    Only its Mandarin speakers are used. The model itself is not distributed;
+    only the generated audio clips are.
+  - sherpa-onnx (k2-fsa), model package kokoro-multi-lang-v1_1
+    https://github.com/k2-fsa/sherpa-onnx
+    Licensed under the Apache License, Version 2.0.
+
+Offline speech recognition
+  - sherpa-onnx Android runtime, Copyright 2022-2026 Xiaomi Corporation / k2-fsa
+    https://github.com/k2-fsa/sherpa-onnx
+    Licensed under the Apache License, Version 2.0.
+  - sherpa-onnx-streaming-zipformer-multi-zh-hans-int8-2023-12-13
+    Licensed under the Apache License, Version 2.0.
+
+You may obtain a copy of the Apache License, Version 2.0 at
+    http://www.apache.org/licenses/LICENSE-2.0
