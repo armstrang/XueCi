@@ -3,6 +3,8 @@
 What it makes: one clip per spoken line of every HSK 1–6 chapter dialogue in content/speak/daily_talk.json (ids
 h<level>-NN, both dialogues of each chapter; the BCT missions ba-/bb- keep the phone's TTS):
   <talkId>-<turn>-zh.webm      the counterpart's line (turn 0..3; turn 4 = the closing line)
+  <talkId>-<turn>-re<k>.webm   the counterpart's answer to the learner's k-th other right answer (a `pick` line in
+                               content/lesson/<level>.txt, on the chapter's first dialogue)
   (the learner's own lines, `ex`, are 你's: no clip. The learner hears them by the phone's TTS or their own
   recording; voice-pack-v1 had them in 王丹's voice, voice-pack-v2 drops them.)
 A line with a {slot} gets one clip per variant instead: <talkId>-<turn>-<part>-<variant>.webm (variant 0, 1, …,
@@ -58,6 +60,7 @@ ME_TOKEN = re.compile(r'\{(ME|TA|GUO)\}')
 CHAPTER_TALK = re.compile(r'^h[1-6]-\d\d$')
 SLOT = re.compile(r'\{(\w+)\}')
 SENTENCE = re.compile(r'[^。！？]+[。！？]?')
+PACK = 'voice-pack-v2.zip'  # v2: no 你 (ex) clips, 王丹 is the friend, re<k> clips for the role-play picks
 CLOSE_TURN = 4  # the closing line is turn 4 (after the four turns)
 
 SR = 24000             # Kokoro's sample rate; the clips keep it
@@ -134,6 +137,29 @@ def read_map():
     return m
 
 
+_PICKS = None
+
+
+def picks():
+    """{first dialogue id of a chapter: [(turn, k, back zh)]} from content/lesson (make_lesson.build)"""
+    global _PICKS
+    if _PICKS is None:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import make_lesson
+        data, _ = make_lesson.build()
+        chs = make_lesson.chapters()
+        _PICKS = {}
+        for cid, b in data['ch'].items():
+            talk = (chs.get(cid) or [None])[0]
+            seen = {}
+            for p in b.get('pick', []):
+                k = seen.get(p['t'], 0)
+                seen[p['t']] = k + 1
+                if talk and k < 2:
+                    _PICKS.setdefault(talk, []).append((p['t'], k, p['back']['zh']))
+    return _PICKS
+
+
 def clips(talks, vmap):
     """[(name, text, cast id)] for every spoken line"""
     out = []
@@ -145,6 +171,10 @@ def clips(talks, vmap):
             if learner in CAST_VOICE:          # 你 (ni) has no voice
                 lines.append((i, 'ex', tu['ex'], learner))
         lines.append((CLOSE_TURN, 'zh', t['close']['zh'], other))
+        # how the other person answers each other right answer the learner can pick in the role-play
+        # (content/lesson pick lines; k = the pick's place among its turn's picks, as Lesson.choicesFor numbers them)
+        for turn, k, text in picks().get(t['id'], []):
+            lines.append((turn, f're{k}', text, other))
         for turn, part, text, who in lines:
             base = f"{t['id']}-{turn}-{part}"
             if SLOT.search(text):
@@ -365,7 +395,7 @@ def make_zip(out, talks, vmap):
     want = {n: (t, w) for n, t, w in clips(talks, vmap)}
     names = sorted(n for n, c in index.items() if n in want and (c['text'], c['voice']) == want[n]
                    and os.path.exists(os.path.join(out, n + '.webm')))
-    path = os.path.join(os.path.dirname(os.path.abspath(out)), 'voice-pack-v1.zip')
+    path = os.path.join(os.path.dirname(os.path.abspath(out)), PACK)
     with zipfile.ZipFile(path, 'w', zipfile.ZIP_STORED) as z:
         z.writestr('index.json', json.dumps({'v': 1, 'clips': names}, separators=(',', ':')))
         for n in names:
@@ -379,7 +409,7 @@ def main():
     ap.add_argument('--map', action='store_true')
     ap.add_argument('--gen', action='store_true')
     ap.add_argument('--report', help='print the summary of an output folder')
-    ap.add_argument('--zip', help='pack an output folder as voice-pack-v1.zip next to it')
+    ap.add_argument('--zip', help='pack an output folder as %s next to it' % PACK)
     ap.add_argument('--tts')
     ap.add_argument('--asr')
     ap.add_argument('--out')

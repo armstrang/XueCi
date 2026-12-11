@@ -670,11 +670,13 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   git file limit) and publishes it as a GitHub Release asset (`XueCiMandarin-alpha.apk`) on `main`.
 - **Chapter dialogue voices (v2.1 "Bab Hidup", `mobile/tool/make_voice.py`, `VoicePack.kt`, `lib/app/voice_pack.dart`):**
   Kokoro v1.1-zh clips ("versi 2", Josh 11 Dec 2026) for every line of the HSK 1–6 chapter dialogues (`h1-01`…`h6-40`
-  in `content/speak/daily_talk.json`; BCT `ba-`/`bb-` keep TTS): `<talkId>-<turn>-zh|ex[-<variant>].webm` (turn 4 = the
+  in `content/speak/daily_talk.json`; BCT `ba-`/`bb-` keep TTS): `<talkId>-<turn>-zh[-<variant>].webm` for the other
+  person's lines and `<talkId>-<turn>-re<k>.webm` for their answer to the learner's k-th role-play pick (`pick` lines);
+  你's own lines (`ex`) get no clip since voice-pack-v2 (phone TTS or the learner's own recording); turn 4 = the
   closing line; a `{slot}` line has one clip per variant, `DailySession.variantIx`), Opus mono 24 kbps WebM. Who speaks:
   `content/story/voices.tsv` (PENDING-JOSH; `make_voice.py --map` rules, `--check` and `test/voice_pack_test.dart`
   check it). Clips are **not in git**: made with `make_voice.py --gen` (sherpa-onnx, read back by the zipformer, see
-  its docstring), packed by `--zip` as `voice-pack-v1.zip`, which Josh uploads as a release asset; CI
+  its docstring), packed by `--zip` as `voice-pack-v2.zip`, which Josh uploads as a release asset; CI
   (`tool/fetch_voice_pack.sh`, never fails) unpacks it into `mobile/android/voice_pack/src/main/assets/voice/`
   (gitignored). Play (`XC_PLAY=1` and the clips there): on-demand pack `:voice_pack`, fetched quietly on an unmetered
   network when a dialogue screen first asks (`voiceIndex`); APK: in its own assets (`noCompress` webm, MediaPlayer

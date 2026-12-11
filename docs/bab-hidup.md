@@ -128,7 +128,9 @@ questions may feed the quiz's story item.
 ## Delivery
 
 - Pictures: Play on-demand pack `:art_pack` (like `:asr_pack`), sideload APK keeps them in its own assets.
-- Chapter dialogue voices (Kokoro v1.1-zh, "versi 2", Josh 11 Dec 2026): Play on-demand pack `:voice_pack`.
+- Chapter dialogue voices (Kokoro v1.1-zh, "versi 2", Josh 11 Dec 2026): Play on-demand pack `:voice_pack`, release
+  asset `voice-pack-v2.zip` (since 你: no `ex` clips, 王丹 voices the friend, `re<k>` clips answer the role-play picks;
+  `voice-pack-v1.zip` belongs to bab-hidup and must not be used with this branch).
 - Nothing here is built, merged or released until Josh says so.
 
 ## Pending Josh (defaults used, marked in code/content with `PENDING-JOSH`)
