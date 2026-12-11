@@ -2,7 +2,7 @@
 
 Regular changes to main produce alpha test builds. An explicitly authorized final release publishes the signed APK to GitHub and prepares a Play-signed bundle.
 
-## v2.1.0 (in progress)
+## v2.0.6
 
 - Every chapter now practises only the grammar patterns that its own conversations really use, and each conversation was checked so every chapter has at least one. Patterns no conversation uses yet stay in the grammar book. Chapters you already finished stay finished.
 - Clearer names: the map is now the Chapter Map, the level test is Change level, and a finished chapter says Done. Each name is explained once, in one line, the first time you see it.
@@ -13,12 +13,11 @@ Regular changes to main produce alpha test builds. An explicitly authorized fina
 - A guided lesson for every HSK 1–6 chapter: nine short steps from the scene to a chapter quiz, one button at a time, picking up where you left off. Come back a few days later to earn the chapter's 好 seal. The old practice stays below as free practice.
 - Pictures: Huhu's own drawings for about 300 words (on the back of word cards and in the word peek), a scene for every chapter, and the cast. Google Play fetches them once as a small extra download; the APK outside Play carries them inside. Without them the app shows the hanzi as before.
 - Chapter dialogues get their own voices: each character in the story speaks with one steady, natural voice, downloaded once as a separate pack. Until it is there, the phone's voice reads them as before.
-- Groundwork for graded readings: every HSK 4–6 chapter now has a short story with the familiar characters, pinyin, a translation and three comprehension questions, each bringing new words of its level (the lesson screen that shows them comes later).
+- Graded readings: every HSK 4–6 chapter has a short story with the familiar characters, pinyin, a translation and three comprehension questions, each bringing new words of its level. It is part of the guided lesson.
 - Sharp Ear has two new modes: Tone Pairs (hear a two-syllable word, pick its tones from the 20 pairs, then say it; your weak pairs come back first) and Dictation (hear a line from a chapter's dialogue, then type its pinyin or put its hanzi in order, marked syllable by syllable).
 - BCT speaking practice scores more honestly: a question, a refusal, a plan given up, a hedge or someone else's words no longer count as the right answer, while right answers, also your own wording, still pass.
-
-## v2.0.6
-
+- Every chapter was checked line by line: each line is said by the person the chapter shows, strangers such as a doctor or a clerk keep their own voices, the story stays the same from HSK 1 to HSK 6, and in Thai every speaker uses the polite words that fit their gender and yours.
+- About → Licences now credits the voice model used for the chapter dialogues.
 - A lighter install from Google Play: the offline speech model is no longer part of the app download. Google Play fetches it once, the first time you open a speaking screen, and shows how far it is. Until then, and if it can't be fetched, the phone's own recognizer listens.
 - The model is now read straight from where it is kept, so it no longer takes a second copy on your phone. The copy older versions unpacked (about 73 MB) is removed after the update.
 - Fewer crashes around speaking practice: the speech model now loads only when a speaking screen opens, not when the app starts, and it is never freed while it is still listening or checking a recording.
