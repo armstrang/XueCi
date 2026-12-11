@@ -54,7 +54,12 @@ CAST_VOICE = {
     'suhaimi': (85, 1.0),
     'zhengximo': (68, 0.9),
     'aina': (23, 1.0),
+    # 你's flatmate (室友): unnamed, the same gender as 你, so every line has a male and a female clip
+    # (<name>-m, <name>-f). PENDING-JOSH: the two voices (not one of the cast's).
+    'shiyou-m': (60, 1.0),
+    'shiyou-f': (40, 1.0),
 }
+SAME_GENDER = 'shiyou'  # a counterpart heard with 你's gender: voices.tsv names it, the clips get -m / -f
 LEARNER = 'ni'          # 你: the learner's own lines get no clip
 ME_TOKEN = re.compile(r'\{(ME|TA|GUO)\}')
 CHAPTER_TALK = re.compile(r'^h[1-6]-\d\d$')
@@ -90,11 +95,11 @@ MALE = re.compile(r'\b(he|him|man|male|boy|father|dad|uncle)\b', re.I)
 def role_voice(role_en, alt):
     """The counterpart's cast voice for a role text (PENDING-JOSH: rules proposed, Josh reviews voices.tsv).
     manager/boss-like → 郑西莫; a friend, neighbour, acquaintance or a classmate/colleague (no woman stated) → 王丹,
-    the learner's close friend, so he is heard most; a woman peer → 刘晓露; roommate → 苏海蜜; everyone else (staff,
+    the learner's close friend, so he is heard most; a woman peer → 刘晓露; roommate → 室友 (你's flatmate, same gender as 你); everyone else (staff,
     clerks, service) → 刘晓露 / 艾娜 alternating.
     alt is a running counter for the alternation; returns (cast id, new alt)."""
     if re.search(r'roommate', role_en, re.I):
-        return 'suhaimi', alt
+        return SAME_GENDER, alt
     if PEER.search(role_en) and not BOSS.search(role_en.replace('lead of', '')):
         return ('liuxiaolu' if FEMALE.search(role_en) else 'wangdan'), alt
     if BOSS.search(role_en):
@@ -177,12 +182,18 @@ def clips(talks, vmap):
             lines.append((turn, f're{k}', text, other))
         for turn, part, text, who in lines:
             base = f"{t['id']}-{turn}-{part}"
+            named = []
             if SLOT.search(text):
                 for v, var in enumerate(t.get('vars') or []):
                     filled = SLOT.sub(lambda m, var=var: var.get(m.group(1), {}).get('zh', m.group(0)), text)
-                    out.append((f'{base}-{v}', filled, who))
+                    named.append((f'{base}-{v}', filled))
             else:
-                out.append((base, text, who))
+                named.append((base, text))
+            for name, said in named:
+                if who == SAME_GENDER:
+                    out += [(f'{name}-{g}', said, f'{who}-{g}') for g in ('m', 'f')]
+                else:
+                    out.append((name, said, who))
     return out
 
 
@@ -195,7 +206,7 @@ def check(talks, vmap):
         other, learner = vmap[t['id']]
         if learner != LEARNER:
             errs.append(f"{t['id']}: the learner must be '{LEARNER}' (你), not '{learner}'")
-        if other not in CAST_VOICE:
+        if other not in CAST_VOICE and other != SAME_GENDER:
             errs.append(f"{t['id']}: unknown cast voice '{other}'")
     for tid in vmap:
         if tid not in {t['id'] for t in talks}:

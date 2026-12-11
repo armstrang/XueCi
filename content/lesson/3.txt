@@ -1,7 +1,7 @@
 # PENDING-JOSH: Josh reviews HSK 1 (and later 2–3) text in review mode before release.
 # Guided lessons, HSK 3 (one block per chapter of the Syllabus Map; format: docs/bab-hidup.md).
 # Story: the second year. 你 studies and starts a part-time office job (刘晓露 joins the same office later);
-# 你 still shares a flat with 苏海蜜, 王丹 is the closest friend and 艾娜 is still the friend from class.
+# 你 shares a flat with a flatmate (室友, no name, same gender as 你; 苏海蜜 is a friend from the food club), 王丹 is the closest friend and 艾娜 is still the friend from class.
 # Mandarin stays inside HSK 1–3 (names of the cast and the block's allow: words aside).
 
 ## h3-01
@@ -83,7 +83,7 @@ story: 你们换到哪天吃饭？ | Nǐmen huàn dào nǎ tiān chīfàn? | Mak
 
 ## h3-04
 scene: h3-04
-cast: ni suhaimi
+cast: ni shiyou
 narr: Kamu sedang di kantor saat kurir menelepon: paketmu sudah sampai, tapi di rumah tidak ada orang. | You're at the office when the courier calls: your package has arrived, but nobody is home. | คุณอยู่ที่บริษัทตอนที่คนส่งของโทรมา บอกว่าพัสดุของคุณมาถึงแล้ว แต่ที่บ้านไม่มีใครอยู่ | Bạn đang ở công ty thì người giao hàng gọi: bưu kiện của bạn đã tới, nhưng ở nhà không có ai.
 task: Minta kurir menaruh barangnya di depan pintu. | Ask the courier to leave it at the door. | ขอให้คนส่งของวางของไว้หน้าประตู | Nhờ người giao hàng để đồ trước cửa.
 try: 请把东西放在门口。 | Qǐng bǎ dōngxi fàng zài ménkǒu. | Tolong taruh barangnya di depan pintu. | Please leave it at the door. | ช่วยวางของไว้หน้าประตูนะครับ | Anh để đồ trước cửa giúp tôi nhé.
@@ -94,10 +94,10 @@ spot: 自行车 | 0.84 0.66
 spot: 手机 | 0.70 0.44
 spot: 楼 | 0.20 0.20
 pat: 3-054
-make: Minta 苏海蜜 menaruh barangnya di kamarmu. | Ask 苏海蜜 to put the things in your room. | ขอให้ 苏海蜜 วางของไว้ในห้องของคุณ | Nhờ 苏海蜜 để đồ trong phòng bạn. | 请把东西放在我的房间里。 ; 你把东西放在我房间里吧。
+make: Minta teman serumahmu menaruh barangnya di kamarmu. | Ask your flatmate to put the things in your room. | ขอให้เพื่อนร่วมห้องวางของไว้ในห้องของคุณ | Nhờ bạn cùng nhà để đồ trong phòng bạn. | 请把东西放在我的房间里。 ; 你把东西放在我房间里吧。
 make: Bilang PR-mu sudah selesai kamu kerjakan. | Say you've finished your homework. | บอกว่าคุณทำการบ้านเสร็จแล้ว | Nói bạn đã làm xong bài tập. | 我把作业写完了。 ; 我已经把作业写完了。
 trap: avoid | 我放东西在门口。 | 我把东西放在门口。 | Kita bilang "taruh barang di depan pintu", tapi bahasa Mandarin memakai 把: 把 + barang + 放在 + tempat. | English says "put the thing at the door", but Chinese uses 把: 把 + thing + 放在 + place. | ภาษาไทยพูดว่า "วางของไว้หน้าประตู" แต่ภาษาจีนใช้ 把: 把 + ของ + 放在 + ที่ | Tiếng Việt nói "để đồ trước cửa", nhưng tiếng Trung dùng 把: 把 + đồ + 放在 + nơi chốn.
-msg: suhaimi | 门口有你的东西，我帮你拿进来了。 | Ménkǒu yǒu nǐ de dōngxi, wǒ bāng nǐ ná jìnlai le. | Ada barangmu di depan pintu, sudah kubawa masuk. | Your package was at the door. I brought it in for you. | มีของของนายอยู่หน้าประตู เราช่วยยกเข้ามาให้แล้ว | Trước cửa có đồ của bạn, mình mang vào giúp rồi.
+msg: shiyou | 门口有你的东西，我帮你拿进来了。 | Ménkǒu yǒu nǐ de dōngxi, wǒ bāng nǐ ná jìnlai le. | Ada barangmu di depan pintu, sudah kubawa masuk. | Your package was at the door. I brought it in for you. | มีของของนายอยู่หน้าประตู เราช่วยยกเข้ามาให้แล้ว | Trước cửa có đồ của bạn, mình mang vào giúp rồi.
 reply: 太谢谢你了！里面是我妈妈给我买的书。 | Tài xièxie nǐ le! Lǐmian shì wǒ māma gěi wǒ mǎi de shū. | Makasih banyak! Isinya buku yang dibelikan ibuku. | Thanks so much! It's books my mom bought me. | ขอบใจมาก ข้างในเป็นหนังสือที่แม่ซื้อให้เรา | Cảm ơn bạn nhiều! Bên trong là sách mẹ mình mua cho mình.
 rkw: 谢谢 里面 书
 new: 我把你的东西放在你的桌子上了。 | Wǒ bǎ nǐ de dōngxi fàng zài nǐ de zhuōzi shang le. | Barangmu kutaruh di atas mejamu. | I put your things on your desk. | เราวางของของนายไว้บนโต๊ะนายแล้วนะ | Mình để đồ của bạn trên bàn bạn rồi đấy.
@@ -263,8 +263,8 @@ story: 你为什么想上周末班？ | Nǐ wèishénme xiǎng shàng zhōumò b
 
 ## h3-11
 scene: h3-11
-cast: ni suhaimi
-narr: 苏海蜜 pulang dan melihat mangkuk kotor di meja dapur. Akhir pekan ini ia juga mau mengundang teman-teman ke rumah. | 苏海蜜 comes home to dirty bowls on the kitchen table. He also wants to invite friends over this weekend. | 苏海蜜 กลับมาเห็นชามสกปรกบนโต๊ะในครัว สุดสัปดาห์นี้เขายังอยากชวนเพื่อนๆ มาที่บ้านด้วย | 苏海蜜 về nhà thấy bát bẩn trên bàn bếp. Cuối tuần này cậu còn muốn mời bạn bè đến nhà.
+cast: ni shiyou
+narr: Teman serumahmu pulang dan melihat mangkuk kotor di meja dapur. Akhir pekan ini ia juga mau mengundang teman-teman ke rumah. | Your flatmate comes home to dirty bowls on the kitchen table. They also want to invite friends over this weekend. | เพื่อนร่วมห้องกลับมาเห็นชามสกปรกบนโต๊ะในครัว สุดสัปดาห์นี้ยังอยากชวนเพื่อนๆ มาที่ห้องด้วย | Bạn cùng nhà về thấy bát bẩn trên bàn bếp. Cuối tuần này bạn ấy còn muốn mời bạn bè đến nhà.
 task: Tawarkan bantuan untuk menyiapkan acaranya. | Offer to help get things ready. | เสนอช่วยเตรียมงาน | Đề nghị giúp chuẩn bị.
 try: 需要我帮忙吗？ | Xūyào wǒ bāngmáng ma? | Perlu aku bantu? | Need a hand? | ให้เราช่วยไหม | Cần mình giúp không?
 kw: 需要 帮忙
@@ -275,17 +275,17 @@ spot: 水果 | 0.66 0.58
 spot: 啤酒 | 0.24 0.56
 spot: 桌子 | 0.48 0.76
 pat: 3-005
-make: Bilang ke 苏海蜜: kemarin dia sudah sangat membantumu. | Tell 苏海蜜 he was a big help yesterday. | บอก 苏海蜜 ว่าเมื่อวานเขาช่วยคุณได้มาก | Nói với 苏海蜜 là hôm qua cậu ấy đã giúp bạn rất nhiều. | 你昨天帮了我很大的忙。 ; 昨天你帮了我一个大忙。
+make: Bilang ke teman serumahmu: kemarin dia sudah sangat membantumu. | Tell your flatmate they were a big help yesterday. | บอกเพื่อนร่วมห้องว่าเมื่อวานช่วยคุณได้มาก | Nói với bạn cùng nhà là hôm qua bạn ấy đã giúp bạn rất nhiều. | 你昨天帮了我很大的忙。 ; 昨天你帮了我一个大忙。
 make: Tanya dia: bisa bantu aku sedikit? | Ask him: can you do me a favour? | ถามเขาว่า ช่วยเราหน่อยได้ไหม | Hỏi cậu ấy: bạn giúp mình một việc được không? | 你能帮我一个忙吗？ ; 你能帮我个忙吗？ ; 能帮我一个忙吗？
 trap: overgen | 我帮忙你。 | 我帮你。 | 帮忙 tidak bisa langsung diikuti orang. Bilang 帮你 atau 帮你的忙. | 帮忙 can't take a person right after it. Say 帮你 or 帮你的忙. | 帮忙 ตามด้วยคนทันทีไม่ได้ ให้พูดว่า 帮你 หรือ 帮你的忙 | Sau 帮忙 không đặt người ngay được. Nói 帮你 hoặc 帮你的忙.
-msg: suhaimi | 桌子上的碗是你昨天用的吧？ | Zhuōzi shang de wǎn shì nǐ zuótiān yòng de ba? | Mangkuk di meja itu bekasmu kemarin, kan? | The bowls on the table are the ones you used yesterday, right? | ชามบนโต๊ะเป็นของที่นายใช้เมื่อวานใช่ไหม | Mấy cái bát trên bàn là bạn dùng hôm qua phải không?
+msg: shiyou | 桌子上的碗是你昨天用的吧？ | Zhuōzi shang de wǎn shì nǐ zuótiān yòng de ba? | Mangkuk di meja itu bekasmu kemarin, kan? | The bowls on the table are the ones you used yesterday, right? | ชามบนโต๊ะเป็นของที่นายใช้เมื่อวานใช่ไหม | Mấy cái bát trên bàn là bạn dùng hôm qua phải không?
 reply: 对不起，我忘了洗，现在马上去洗。 | Duìbuqǐ, wǒ wàng le xǐ, xiànzài mǎshàng qù xǐ. | Maaf, aku lupa cuci. Sekarang juga aku cuci. | Sorry, I forgot to wash them. I'll do it right now. | ขอโทษ เราลืมล้าง เดี๋ยวไปล้างเลย | Xin lỗi, mình quên rửa, giờ mình đi rửa ngay.
 rkw: 忘 洗 马上
 new: 没关系，我没有生气。你能帮我买一些水果吗？买完放进冰箱就行。 | Méi guānxi, wǒ méiyǒu shēngqì. Nǐ néng bāng wǒ mǎi yìxiē shuǐguǒ ma? Mǎi wán fàng jìn bīngxiāng jiù xíng. | Nggak apa-apa, aku nggak marah. Bisa bantu beliin buah? Habis beli, taruh aja di kulkas. | No worries, I'm not angry. Could you buy some fruit for me? Just put it in the fridge after. | ไม่เป็นไร เราไม่ได้โกรธ ช่วยซื้อผลไม้ให้หน่อยได้ไหม ซื้อแล้วใส่ตู้เย็นไว้ก็พอ | Không sao, mình không giận đâu. Bạn mua giúp mình ít hoa quả được không? Mua xong để vào tủ lạnh là được.
 nkw: 生气 帮 冰箱
 pair: 帮忙 帮 帮助
 pair: 碗 盘子
-story: 苏海蜜生气了吗？ | Sū Hǎimì shēngqì le ma? | Apakah 苏海蜜 marah? | Is 苏海蜜 angry? | 苏海蜜 โกรธไหม | 苏海蜜 có giận không? | A=生气了 | B=没有生气 | C=有点儿生气 | B
+story: 室友生气了吗？ | Shìyǒu shēngqì le ma? | Apakah teman serumahmu marah? | Is your flatmate angry? | เพื่อนร่วมห้องโกรธไหม | Bạn cùng nhà có giận không? | A=生气了 | B=没有生气 | C=有点儿生气 | B
 
 ## h3-12
 scene: h3-12
@@ -340,8 +340,8 @@ story: 你们怎么去？ | Nǐmen zěnme qù? | Kalian pergi naik apa? | How ar
 
 ## h3-14
 scene: h3-14
-cast: ni suhaimi
-narr: Sudah dua hari tidak ada air panas di apartemenmu dan 苏海蜜. Hari ini tukang datang memperbaikinya. | There's been no hot water in your and 苏海蜜's flat for two days. Today a repairman comes. | ห้องของคุณกับ 苏海蜜 ไม่มีน้ำร้อนมาสองวันแล้ว วันนี้ช่างมาซ่อม | Căn hộ của bạn và 苏海蜜 mất nước nóng hai ngày rồi. Hôm nay thợ đến sửa.
+cast: ni shiyou
+narr: Sudah dua hari tidak ada air panas di apartemenmu. Hari ini tukang datang memperbaikinya. | There's been no hot water in your flat for two days. Today a repairman comes. | ห้องของคุณไม่มีน้ำร้อนมาสองวันแล้ว วันนี้ช่างมาซ่อม | Căn hộ của bạn mất nước nóng hai ngày rồi. Hôm nay thợ đến sửa.
 task: Bilang ke tukang: akhirnya ada air panas! | Tell the repairman: hot water at last! | บอกช่างว่า ในที่สุดก็มีน้ำร้อนแล้ว | Nói với thợ: cuối cùng cũng có nước nóng rồi!
 try: 终于有热水了！ | Zhōngyú yǒu rè shuǐ le! | Akhirnya ada air panas! | Hot water at last! | ในที่สุดก็มีน้ำร้อนแล้วครับ | Cuối cùng cũng có nước nóng rồi!
 kw: 终于 热 水
@@ -355,7 +355,7 @@ pat: 3-019
 make: Kamu menunggu sejam, busnya akhirnya datang. | You waited an hour, and the bus finally came. | คุณรอมาชั่วโมงหนึ่ง ในที่สุดรถเมล์ก็มา | Bạn đợi một tiếng, cuối cùng xe buýt cũng đến. | 公交车终于来了。 ; 我等了一个小时，公交车终于来了。 ; 车终于来了。
 make: PR-mu akhirnya selesai. | Your homework is finally done. | การบ้านของคุณเสร็จเสียที | Bài tập của bạn cuối cùng cũng xong. | 我终于写完作业了。 ; 作业终于写完了。 ; 我终于把作业写完了。
 trap: choice | 最后有热水了！ | 终于有热水了！ | "Akhirnya!" setelah lama menunggu = 终于. 最后 artinya "yang terakhir / di akhir urutan". | "At last!" after a long wait is 终于. 最后 means "last / at the end of a sequence". | "ในที่สุด!" หลังรอนานใช้ 终于 ส่วน 最后 แปลว่า "สุดท้าย" ตามลำดับ | "Cuối cùng cũng…!" sau khi chờ lâu là 终于; 最后 là "sau cùng" theo thứ tự.
-msg: suhaimi | 热水有了吗？我今天晚上想洗澡。 | Rè shuǐ yǒu le ma? Wǒ jīntiān wǎnshang xiǎng xǐzǎo. | Air panasnya sudah ada? Malam ini aku mau mandi. | Is there hot water now? I want a shower tonight. | น้ำร้อนมาแล้วยัง คืนนี้เราอยากอาบน้ำ | Có nước nóng chưa? Tối nay mình muốn tắm.
+msg: shiyou | 热水有了吗？我今天晚上想洗澡。 | Rè shuǐ yǒu le ma? Wǒ jīntiān wǎnshang xiǎng xǐzǎo. | Air panasnya sudah ada? Malam ini aku mau mandi. | Is there hot water now? I want a shower tonight. | น้ำร้อนมาแล้วยัง คืนนี้เราอยากอาบน้ำ | Có nước nóng chưa? Tối nay mình muốn tắm.
 reply: 有了！你回来就可以洗澡了。 | Yǒu le! Nǐ huílai jiù kěyǐ xǐzǎo le. | Sudah! Begitu pulang kamu bisa langsung mandi. | Yes! You can shower as soon as you're back. | มีแล้ว กลับมาก็อาบน้ำได้เลย | Có rồi! Bạn về là tắm được ngay.
 rkw: 回来 洗澡
 new: 我下个月还要来检查一次，那时候你在家吗？ | Wǒ xià ge yuè hái yào lái jiǎnchá yí cì, nà shíhou nǐ zài jiā ma? | Bulan depan saya datang lagi untuk mengecek. Waktu itu Anda di rumah? | I'll come back next month to check it again. Will you be home then? | เดือนหน้าผมจะมาตรวจอีกครั้ง ตอนนั้นคุณอยู่บ้านไหม | Tháng sau tôi còn đến kiểm tra một lần nữa, lúc đó bạn có ở nhà không?

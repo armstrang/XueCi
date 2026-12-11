@@ -39,6 +39,7 @@ const castNames = {
   'suhaimi': '苏海蜜',
   'zhengximo': '郑西莫',
   'aina': '艾娜',
+  'shiyou': '室友', // 你's flatmate, unnamed, the same gender as 你
 };
 
 /// a cast member's name as shown: 你 (or 你：Name) for the learner, else the fixed name

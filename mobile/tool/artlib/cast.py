@@ -50,9 +50,13 @@ NI_LOOKS = {
 }
 CAST.update(NI_LOOKS)
 NI = tuple(NI_LOOKS)
+# 你's unnamed flatmate (室友, content/story/cast.txt): the same gender as 你, so one plain look each
+CAST["shiyou-m"] = dict(CAST["man"], name="室友")
+CAST["shiyou-f"] = dict(CAST["woman"], name="室友")
+SHIYOU = ("shiyou-m", "shiyou-f")
 
 HAIR_AS = {"dad": "man", "mom": "woman", "gpa": "elder", "gma": "teacher", "teenb": "doctor", "teeng": "woman",
-           "boy": "kid", "girl": "girlhair"}
+           "boy": "kid", "girl": "girlhair", "shiyou-m": "man", "shiyou-f": "woman"}
 NAMED = ("wangdan", "liuxiaolu", "suhaimi", "zhengximo", "aina")
 
 HEAD_Y = -86  # head centre

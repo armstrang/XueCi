@@ -10,7 +10,8 @@ from .places import PLACES, SW, SH
 from .wordbase import W
 
 # chapter id: place, cast ("key:arm:mood", first = the learner's role), default things (word pictures)
-# PENDING-JOSH: the cast per chapter follows the proposed roles in docs/bab-hidup.md.
+# PENDING-JOSH: the cast per chapter follows the proposed roles in docs/bab-hidup.md. 你's flatmate (室友) has
+# 你's gender, so a scene never draws them: in a flat chapter the flatmate stays out of the picture.
 CHAPTERS = {
     "h1-01": ("classroom", "wangdan:wave:happy aina:wave:smile liuxiaolu:down:smile", "书 本子"),
     "h1-02": ("restaurant", "wangdan:point:talk waiter:hold:smile suhaimi:down:happy", "茶 饺子 包子"),
@@ -42,10 +43,10 @@ CHAPTERS = {
     "h3-08": ("cafe", "liuxiaolu:point:talk wangdan:down:smile", "书 电影"),
     "h3-09": ("station", "aina:point:worry clerk:down:smile", "包 手机"),
     "h3-10": ("classroom", "wangdan:point:talk teacher:hold:smile", "课本 笔"),
-    "h3-11": ("home", "suhaimi:wave:happy wangdan:down:smile", "床 钥匙"),
+    "h3-11": ("home", "", "床 钥匙"),
     "h3-12": ("airport", "wangdan:point:worry clerk:down:talk", "手机 机票"),
     "h3-13": ("home", "liuxiaolu:point:talk aina:down:happy wangdan:down:smile", "地图 照片"),
-    "h3-14": ("home", "suhaimi:point:worry man:hold:smile", "空调 水"),
+    "h3-14": ("home", "man:hold:smile", "空调 水"),
     "h3-15": ("clothes_shop", "liuxiaolu:hold:talk clerk:down:smile", "衣服 裙子"),
     "h3-16": ("bedroom", "wangdan:down:sleep", "钟 牛奶"),
     "h4-01": ("shop", "aina:point:worry clerk:down:talk", "箱子 手机"),
@@ -76,7 +77,7 @@ CHAPTERS = {
     "h5-06": ("classroom", "aina:point:talk teacher:down:smile", "电脑 课本"),
     "h5-07": ("home", "wangdan:point:talk woman:down:smile", "钥匙 纸"),
     "h5-08": ("park", "liuxiaolu:wave:happy suhaimi:point:talk aina:down:happy", "花 饮料"),
-    "h5-09": ("shop", "aina:phone:talk suhaimi:hold:smile", "手机 包"),
+    "h5-09": ("shop", "wangdan:phone:talk", "手机 包"),
     "h5-10": ("park", "wangdan:down:smile suhaimi:cheer:happy", "自行车 水"),
     "h5-11": ("meeting", "zhengximo:point:talk wangdan:down:worry", "纸 笔记本"),
     "h5-12": ("meeting", "liuxiaolu:point:talk wangdan:point:talk aina:down:smile", "电脑 咖啡"),

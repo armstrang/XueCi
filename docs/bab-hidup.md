@@ -54,9 +54,13 @@ Main character: 你, the learner (profile: gender 他/她, optional Chinese name
 Lines and narration use tokens filled at load: `{ME}` name (blank → 小明/小美, PENDING-JOSH), `{TA}` 他/她, `{GUO}` country.
 你 has no voice in the pack: the learner says those lines (and may record them). Each block's `cast:` starts with `ni`.
 Roles (proposal, pending Josh): 王丹 the close friend 你 meets first in class and who appears most, 刘晓露 classmate then teammate,
-苏海蜜 roommate, 郑西莫 manager (HSK 4–6, BCT), 艾娜 student from Indonesia (makes typical Indonesian-speaker mistakes).
+苏海蜜 a senior from the campus food club who welcomes 你 on day one, later a travel buddy and business partner
+(Josh: not 你's roommate), 郑西莫 manager (HSK 4–6, BCT), 艾娜 student from Indonesia (makes typical Indonesian-speaker mistakes).
 Arc: HSK 1–2 arrival + class, HSK 3 study + part-time job, HSK 4 internship at 郑西莫's office, HSK 5 work + travel,
 HSK 6 leads a project (you, 你; 王丹 moves to Jakarta at the end). Other roles stay unnamed (teacher, waiter…).
+你's flatmate is 室友 (cast id `shiyou`): unnamed and always the same gender as 你, so it fits a male and a female 你.
+The app draws them as `shiyou-m`/`shiyou-f` and the voice pack has both a male and a female clip of each line
+(`<clip>-m`, `<clip>-f`; voices.tsv says `shiyou`); scenes leave the flatmate out of the picture.
 
 ### `content/lesson/<level>.txt` (one file per level, one block per chapter)
 

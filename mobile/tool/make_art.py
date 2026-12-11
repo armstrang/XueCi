@@ -27,7 +27,7 @@ PACK = os.path.join(ROOT, 'mobile', 'android', 'art_pack', 'src', 'main', 'asset
 LESSON = os.path.join(ROOT, 'content', 'lesson')
 
 from artlib import words_food, words_things, words_world, words_people, words_do  # noqa: E402,F401 (registers)
-from artlib.cast import person, face, huhu, NAMED, NI, CAST  # noqa: E402
+from artlib.cast import person, face, huhu, NAMED, NI, SHIYOU, CAST  # noqa: E402
 from artlib.ink import svg, fmt, tr  # noqa: E402
 from artlib.scenes import CHAPTERS, compose  # noqa: E402
 from artlib.wordbase import W  # noqa: E402
@@ -112,6 +112,9 @@ def sources():
         rows.append((k, '你', f'cast/{k}.svg'))
         files[f'cast/{k}-full.svg'] = svg(person(k, 50, 116, 1.0), 100, 120)
         rows.append((k + '-full', '你', f'cast/{k}-full.svg'))
+    for k in SHIYOU:  # 你's unnamed flatmate, one round avatar per gender
+        files[f'cast/{k}.svg'] = avatar(k)
+        rows.append((k, '室友', f'cast/{k}.svg'))
     files['cast/ni-board.svg'] = ni_board()
     rows.append(('ni-board', '你', 'cast/ni-board.svg'))
     files['cast/board.svg'] = cast_board()

@@ -1,6 +1,6 @@
 # HSK 6 graded readings ("cerita pendek bab"), one per chapter (format: docs/bab-hidup.md).
 # Written for Bab Hidup (Claude, Dec 2026). Arc: 王丹 leads a low-carbon project at 郑西莫's company with
-# 刘晓露 and 艾娜; 苏海蜜 is his roommate. Words up to HSK 6 only (cast names aside).
+# 刘晓露 and 艾娜; 苏海蜜 is an old friend from the campus food club. Words up to HSK 6 only (cast names aside).
 # new: the HSK 6 words each text brings that no chapter dialogue says (each listed in one story only).
 # PENDING-JOSH: the story arc and the texts are a proposal for review.
 

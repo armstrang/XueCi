@@ -8,7 +8,7 @@ import 'package:xueci/app/daily_talk.dart';
 import 'package:xueci/app/native.dart';
 import 'package:xueci/app/voice_pack.dart';
 
-const _cast = {'ni', 'wangdan', 'liuxiaolu', 'suhaimi', 'zhengximo', 'aina'};
+const _cast = {'ni', 'wangdan', 'liuxiaolu', 'suhaimi', 'zhengximo', 'aina', 'shiyou'};
 final _chapterTalk = RegExp(r'^h[1-6]-\d\d$');
 
 List<Map<String, dynamic>> _talks() => [
@@ -20,6 +20,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   tearDown(() {
     VoicePack.debugClips = null;
+    VoicePack.gender = () => '';
     Native.callTest = null;
   });
 
@@ -47,6 +48,18 @@ void main() {
     expect(await VoicePack.instance.play('h1-01', 3, variant: 1), isTrue);
     expect(await VoicePack.instance.play('h1-01', 1), isFalse);
     expect(asked, ['h1-01-0-ex', 'h1-01-3-zh-1']);
+  });
+
+  test('the flatmate (室友) is heard with 你\'s gender', () {
+    VoicePack.debugClips = {'h3-28-0-zh-m', 'h3-28-0-zh-f', 'h3-28-2-zh-1-m', 'h3-28-2-zh-1-f'};
+    VoicePack.gender = () => 'f';
+    expect(VoicePack.instance.clipFor('h3-28', 0), 'h3-28-0-zh-f');
+    expect(VoicePack.instance.clipFor('h3-28', 2, variant: 1), 'h3-28-2-zh-1-f');
+    VoicePack.gender = () => 'm';
+    expect(VoicePack.instance.clipFor('h3-28', 0), 'h3-28-0-zh-m');
+    VoicePack.gender = () => ''; // no profile yet: the male clip
+    expect(VoicePack.instance.clipFor('h3-28', 2, variant: 1), 'h3-28-2-zh-1-m');
+    expect(VoicePack.instance.has('h3-28', 1), isFalse);
   });
 
   test('a dialogue session marks the lines a clip can say', () {

@@ -1,7 +1,8 @@
 /// Recorded (generated "versi 2") voices for the chapter dialogues, delivered in the Play pack `:voice_pack`
 /// (docs/bab-hidup.md, VoicePack.kt, mobile/tool/make_voice.py). One clip per line of every HSK 1–6 chapter dialogue:
 /// `<talkId>-<turn>-<part>` (turn 0..3, 4 = the closing line; part 'zh' = the counterpart's line, 'ex' = the model
-/// answer), and `…-<variant>` for a line with a {slot} (one clip per variant of the dialogue).
+/// answer), and `…-<variant>` for a line with a {slot} (one clip per variant of the dialogue). A line spoken by
+/// someone of 你's own gender (the unnamed flatmate 室友) has two clips, `…-m` and `…-f`; the one for [gender] plays.
 /// When a clip is not there (pack not downloaded yet, a line that changed, tests), [play] answers false and the
 /// caller speaks with the phone's TTS, as before. Clips are never pitch-shifted; slow = time-stretched.
 library;
@@ -24,6 +25,9 @@ class VoicePack {
 
   Set<String> get _known => debugClips ?? _clips ?? const {};
 
+  /// 你's gender, 'm' or 'f' (set at boot from the profile; '' = none chosen yet, the male clip then)
+  static String Function() gender = () => '';
+
   /// Asks the phone which clips it has (cheap; once it answered with an index it is not asked again). On a Play
   /// install without the pack this also lets the phone start a quiet download for a later visit.
   Future<void> prepare() {
@@ -44,8 +48,11 @@ class VoicePack {
   String? clipFor(String talkId, int turn, {String part = 'zh', int? variant}) {
     final base = '$talkId-$turn-$part';
     final known = _known;
-    if (variant != null && known.contains('$base-$variant')) return '$base-$variant';
-    return known.contains(base) ? base : null;
+    final g = gender() == 'f' ? 'f' : 'm';
+    for (final n in [if (variant != null) ...['$base-$variant-$g', '$base-$variant'], '$base-$g', base]) {
+      if (known.contains(n)) return n;
+    }
+    return null;
   }
 
   /// whether a clip exists for this dialogue line ([part] 'zh' = the line, 'ex' = the model answer; [variant] = the

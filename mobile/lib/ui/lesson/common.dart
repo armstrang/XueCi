@@ -191,6 +191,13 @@ class Avatar extends StatelessWidget {
   final String id;
   final double size;
   const Avatar(this.id, {super.key, this.size = 40});
+
+  /// 你 has their own look; the flatmate (室友) is drawn with 你's gender
+  static String _art(String id) => switch (id) {
+        'ni' => Me.filler(app).art,
+        'shiyou' => 'shiyou-${Me.filler(app).g}',
+        _ => id,
+      };
   @override
   Widget build(BuildContext context) {
     final p = Th.of(context).p;
@@ -206,7 +213,7 @@ class Avatar extends StatelessWidget {
             alignment: Alignment.center,
             child: Text(name.isEmpty ? '' : name.substring(0, 1), style: F.s(size * .45, family: F.hz, c: p.sky.onPc)),
           ),
-          ClipOval(child: ArtImg.person(id == 'ni' ? Me.filler(app).art : id, size: size)),
+          ClipOval(child: ArtImg.person(_art(id), size: size)),
         ],
       ),
     );

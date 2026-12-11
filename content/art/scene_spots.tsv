@@ -124,8 +124,6 @@ h3-10	wangdan	0.217	0.555	person
 h3-10	teacher	0.783	0.555	person
 h3-11	床	0.458	0.746	thing
 h3-11	钥匙	0.55	0.746	thing
-h3-11	suhaimi	0.194	0.555	person
-h3-11	wangdan	0.75	0.555	person
 h3-12	手机	0.139	0.55	thing
 h3-12	机票	0.625	0.833	thing
 h3-12	wangdan	0.417	0.555	person
@@ -137,8 +135,7 @@ h3-13	aina	0.472	0.555	person
 h3-13	wangdan	0.75	0.555	person
 h3-14	空调	0.458	0.746	thing
 h3-14	水	0.55	0.746	thing
-h3-14	suhaimi	0.194	0.555	person
-h3-14	man	0.75	0.555	person
+h3-14	man	0.472	0.555	person
 h3-15	衣服	0.628	0.808	thing
 h3-15	裙子	0.083	0.808	thing
 h3-15	liuxiaolu	0.222	0.555	person
@@ -261,8 +258,7 @@ h5-08	suhaimi	0.556	0.588	person
 h5-08	aina	0.806	0.588	person
 h5-09	手机	0.45	0.708	thing
 h5-09	包	0.556	0.708	thing
-h5-09	aina	0.194	0.555	person
-h5-09	suhaimi	0.806	0.555	person
+h5-09	wangdan	0.5	0.555	person
 h5-10	自行车	0.156	0.867	thing
 h5-10	水	0.433	0.85	thing
 h5-10	wangdan	0.306	0.588	person

@@ -29,6 +29,7 @@ import 'bct_rank.dart';
 import 'daily_talk.dart';
 import 'lesson/data.dart' show LessonBook;
 import 'me.dart';
+import 'voice_pack.dart';
 import 'drive_sync.dart';
 import 'ear.dart';
 import 'grammar.dart';
@@ -148,6 +149,7 @@ class App extends ChangeNotifier {
     final lv = store.get('xc_lvl', null);
     final gate = lv is Map && jsTruthy(lv['gate']);
     final a = App._(store, vocab, texts, bundle, pref, lang);
+    VoicePack.gender = () => Me.filler(a).g; // the flatmate (室友) is heard with 你's gender
     if (gate) await a._openBand();
     store.migrate({...vocab.data.map((d) => d.id), ...a._bandIdsCache});
     a.lm = LM(store, vocab, random: random, clock: clock, tzOffset: tzOffset);
