@@ -51,9 +51,9 @@ allow: 印尼
 ## h6-03
 scene: h6-03
 cast: ni liuxiaolu wangdan zhengximo
-narr: Dalam proyekmu, desainer 刘晓露 ingin memoles detail, sementara pengembang 小周 ingin rilis sesuai jadwal. Keduanya bersitegang. | On your project, the designer 刘晓露 wants to polish details while the developer 小周 wants to release on schedule. They're at a standoff. | ในโปรเจกต์ของคุณ ฝ่ายออกแบบอย่าง 刘晓露 อยากเก็บรายละเอียด แต่นักพัฒนา 小周 อยากออกตามกำหนด ทั้งคู่ไม่ยอมกัน | Trong dự án của bạn, nhà thiết kế 刘晓露 muốn trau chuốt chi tiết, còn lập trình viên 小周 muốn phát hành đúng hạn. Hai bên giằng co.
+narr: Dalam proyekmu, desainer 刘晓露 ingin memoles detail, sementara pengembang 艾娜 ingin rilis sesuai jadwal. Keduanya bersitegang. | On your project, the designer 刘晓露 wants to polish details while the developer 艾娜 wants to release on schedule. They're at a standoff. | ในโปรเจกต์ของคุณ ฝ่ายออกแบบอย่าง 刘晓露 อยากเก็บรายละเอียด แต่นักพัฒนา 艾娜 อยากออกตามกำหนด ทั้งคู่ไม่ยอมกัน | Trong dự án của bạn, nhà thiết kế 刘晓露 muốn trau chuốt chi tiết, còn lập trình viên 艾娜 muốn phát hành đúng hạn. Hai bên giằng co.
 task: Sebagai ketua proyek, tengahi keduanya dan kemukakan usulmu. | As project lead, mediate between them and put forward your proposal. | ในฐานะหัวหน้าโครงการ ไกล่เกลี่ยทั้งสองฝ่าย แล้วเสนอทางออกของคุณ | Là trưởng dự án, hãy hòa giải hai bên và đưa ra đề xuất của bạn.
-try: 刘晓露一向重视细节，小周一向按时完成任务，两个人都没有错。我建议先改好影响核心体验的细节，其余的放到下个版本。 | Liú Xiǎolù yíxiàng zhòngshì xìjié, Xiǎo Zhōu yíxiàng ànshí wánchéng rènwu, liǎng gè rén dōu méiyǒu cuò. Wǒ jiànyì xiān gǎi hǎo yǐngxiǎng héxīn tǐyàn de xìjié, qíyú de fàngdào xià gè bǎnběn. | 刘晓露 selalu teliti soal detail, 小周 selalu menyelesaikan tugas tepat waktu; keduanya tidak salah. Usul saya: perbaiki dulu detail yang memengaruhi pengalaman inti, sisanya masuk versi berikutnya. | 刘晓露 has always cared about details and 小周 has always finished tasks on time; neither is wrong. I suggest we first fix the details that affect the core experience and leave the rest for the next version. | 刘晓露 ใส่ใจรายละเอียดมาตลอด 小周 ก็ทำงานเสร็จตรงเวลามาตลอด ทั้งสองคนไม่ผิดครับ ผมเสนอให้แก้รายละเอียดที่กระทบประสบการณ์หลักก่อน ที่เหลือไว้เวอร์ชันหน้าครับ | 刘晓露 xưa nay coi trọng chi tiết, 小周 xưa nay hoàn thành nhiệm vụ đúng hạn, cả hai đều không sai. Tôi đề nghị trước hết sửa những chi tiết ảnh hưởng đến trải nghiệm cốt lõi, phần còn lại để sang phiên bản sau.
+try: 刘晓露一向重视细节，艾娜一向按时完成任务，两个人都没有错。我建议先改好影响核心体验的细节，其余的放到下个版本。 | Liú Xiǎolù yíxiàng zhòngshì xìjié, Ài Nà yíxiàng ànshí wánchéng rènwu, liǎng gè rén dōu méiyǒu cuò. Wǒ jiànyì xiān gǎi hǎo yǐngxiǎng héxīn tǐyàn de xìjié, qíyú de fàngdào xià gè bǎnběn. | 刘晓露 selalu teliti soal detail, 艾娜 selalu menyelesaikan tugas tepat waktu; keduanya tidak salah. Usul saya: perbaiki dulu detail yang memengaruhi pengalaman inti, sisanya masuk versi berikutnya. | 刘晓露 has always cared about details and 艾娜 has always finished tasks on time; neither is wrong. I suggest we first fix the details that affect the core experience and leave the rest for the next version. | 刘晓露 ใส่ใจรายละเอียดมาตลอด 艾娜 ก็ทำงานเสร็จตรงเวลามาตลอด ทั้งสองคนไม่ผิดครับ ผมเสนอให้แก้รายละเอียดที่กระทบประสบการณ์หลักก่อน ที่เหลือไว้เวอร์ชันหน้าครับ | 刘晓露 xưa nay coi trọng chi tiết, 艾娜 xưa nay hoàn thành nhiệm vụ đúng hạn, cả hai đều không sai. Tôi đề nghị trước hết sửa những chi tiết ảnh hưởng đến trải nghiệm cốt lõi, phần còn lại để sang phiên bản sau.
 kw: 一向 细节 版本
 spot: 黑板 | 0.20 0.30
 spot: 电脑 | 0.45 0.55
@@ -69,7 +69,6 @@ nkw: 原因 方案
 pair: 协调 调整
 pair: 尊重 尊敬
 story: 你建议其余的细节怎么办？ | Nǐ jiànyì qíyú de xìjié zěnmebàn? | Apa usul kamu untuk detail lainnya? | What do you suggest for the remaining details? | คุณเสนอให้ทำอย่างไรกับรายละเอียดที่เหลือ | Bạn đề nghị xử lý các chi tiết còn lại thế nào? | A=全部取消 | B=放到下个版本 | C=让刘晓露自己改 | B
-allow: 小周
 
 ## h6-04
 scene: h6-04
