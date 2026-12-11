@@ -96,7 +96,7 @@ jobs:
       - name: Fetch offline speech runtime & models
         run: python3 mobile/tool/fetch_sherpa.py >> ci-out/assets.txt 2>&1
 
-      # v2.1 chapter dialogue voices: only when the release asset voice-pack-v4.zip exists (PENDING-JOSH: Josh uploads
+      # v2.1 chapter dialogue voices: only when the release asset voice-pack-v5.zip exists (PENDING-JOSH: Josh uploads
       # it); never fails the build, without it the dialogues keep the phone's TTS
       - name: Fetch chapter dialogue voices (optional)
         continue-on-error: true

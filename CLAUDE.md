@@ -678,7 +678,7 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   check it): a friend, classmate, flatmate or the manager is that cast member; a stranger (doctor, clerk, landlord…)
   is an unnamed role `role:<hanzi>:<m|f>` with a voice outside the cast (`make_voice.py ROLE_VOICES`), shown by its
   hanzi and no picture (`castLabel`/`roleName`, lesson.json `talks`, `Lesson.talkWhoFor`). Clips are **not in git**: made with `make_voice.py --gen` (sherpa-onnx, read back by the zipformer, see
-  its docstring), packed by `--zip` as `voice-pack-v4.zip` (v3: each dialogue in the voice of the person its chapter shows), which Josh uploads as a release asset; CI
+  its docstring), packed by `--zip` as `voice-pack-v5.zip` (v3: each dialogue in the voice of the person its chapter shows), which Josh uploads as a release asset; CI
   (`tool/fetch_voice_pack.sh`, never fails) unpacks it into `mobile/android/voice_pack/src/main/assets/voice/`
   (gitignored). Play (`XC_PLAY=1` and the clips there): on-demand pack `:voice_pack`, fetched quietly on an unmetered
   network when a dialogue screen first asks (`voiceIndex`); APK: in its own assets (`noCompress` webm, MediaPlayer
