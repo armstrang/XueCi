@@ -3,6 +3,7 @@
 // the 好 seal comes only after the revisit, a lesson opens where it was left, and the marks travel in backups.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -189,11 +190,30 @@ void main() {
     expect(q.score, 75);
     final r = again.first;
     q.answer(first, pick: r.ans, text: r.kind == QKind.order ? r.whole : (r.task?.model.zh ?? ''));
-    expect(q.score, (6 * 100 + ChapterQuiz.redoWorth * 100) ~/ 8);
+    expect(q.score, 75, reason: 'a redo answer never lifts the score toward the 80 % seal');
     // the close shows the quiz per part: every question counted once, right in the end = 7 of 8
     final parts = q.byPart;
     expect(parts.fold<int>(0, (s, p) => s + p.$2), first);
     expect(parts.fold<int>(0, (s, p) => s + p.$1), first - 1);
+  });
+
+  test('written story options come in a new order each time, the right one still right', () {
+    final ch = (jsonDecode(File('assets/data/lesson.json').readAsStringSync()) as Map)['ch'] as Map;
+    final at = <int>{};
+    var n = 0;
+    for (final e in ch.entries.where((e) => '${e.key}'.startsWith('h1-'))) {
+      final b = LAsk.of((e.value as Map)['story']);
+      if (b == null) continue;
+      n++;
+      for (var seed = 1; seed <= 6; seed++) {
+        final (o, i) = ChapterQuiz.shuffleOpts(b.opts, b.ans, math.Random(seed));
+        expect(o[i], b.opts[b.ans]);
+        expect(o.toSet(), b.opts.toSet());
+        at.add(i);
+      }
+    }
+    expect(n, 10);
+    expect(at.length, 3, reason: 'the answer is not always where the file has it');
   });
 
   test('the grading table gives the right FSRS grades, never Easy', () async {

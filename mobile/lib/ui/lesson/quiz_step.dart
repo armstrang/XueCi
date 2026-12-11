@@ -1,5 +1,5 @@
 /// Step 7 验 (and the revisit's short quiz): the chapter quiz (app/chapter_quiz.dart) one question at a time, then
-/// the wrong ones once more in another form; [onDone] gets the score counted after that round.
+/// the wrong ones once more in another form; [onDone] gets the quiz (its score counts first tries only).
 library;
 
 import 'package:flutter/material.dart';

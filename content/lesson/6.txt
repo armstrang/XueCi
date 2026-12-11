@@ -229,7 +229,7 @@ new: 如果你要带一个旅行团去古镇，你会怎么设计行程，才能
 nkw: 人数 本地
 pair: 观光 旅游
 pair: 和谐 和平
-story: 你为什么支持限制游客人数？ | Nǐ wèishénme zhīchí xiànzhì yóukè rénshù? | Kenapa kamu mendukung pembatasan wisatawan? | Why do you support capping tourist numbers? | ทำไมคุณจึงสนับสนุนการจำกัดจำนวนนักท่องเที่ยว | Vì sao bạn ủng hộ giới hạn số du khách? | A=想让门票更贵 | B=为了保持原始的风景 | C=他不喜欢游客 | B
+story: 你为什么支持限制游客人数？ | Nǐ wèishénme zhīchí xiànzhì yóukè rénshù? | Kenapa kamu mendukung pembatasan wisatawan? | Why do you support capping tourist numbers? | ทำไมคุณจึงสนับสนุนการจำกัดจำนวนนักท่องเที่ยว | Vì sao bạn ủng hộ giới hạn số du khách? | A=想让门票更贵 | B=为了保持原始的风景 | C=你不喜欢游客 | B
 
 ## h6-10
 scene: h6-10

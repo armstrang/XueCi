@@ -3,7 +3,7 @@
 /// gets a question (sound or tone, a character, a word, the pattern), and at least two have no options to pick
 /// from (pieces in order, a typed or spoken answer). Wrong options come from the chapter's traps, its `pair:` lines
 /// and look-alike words (same sound, a shared character, the learner's own confusions), never from random words of
-/// the level. Wrong answers come back at the end in another form; the score is counted after that.
+/// the level. Wrong answers come back at the end in another form to learn from; the score counts first tries only.
 /// The revisit (回) uses a short quiz of five on the chapter's weakest words.
 /// This is not the general quiz tile (Latihan/Simulasi), which stays as it is.
 library;
@@ -94,8 +94,9 @@ class ChapterQuiz {
   /// options shown for a choice
   static const optsMost = 4, optsLeast = 2;
 
-  /// a question right only on the second try counts half (PENDING-JOSH)
-  static const redoWorth = .5;
+  /// a question right only on the redo round adds nothing to the score: the seal's 80 % is first-try answers only
+  /// (audit, Dec 2026; was a half, which let an 8-question quiz pass with 3 wrong)
+  static const redoWorth = 0.0;
 
   ChapterQuiz._(this.l, this.a, this._r, this.items);
 
@@ -148,6 +149,16 @@ class ChapterQuiz {
   /// [right] among wrong ones (as many as there are, up to 3), shuffled; returns options and the right index
   (List<String>, int) _mix(String right, List<String> wrong) {
     final o = [right, ...wrong.where((x) => x != right).take(optsMost - 1)]..shuffle(_r);
+    return (o, o.indexOf(right));
+  }
+
+  /// written options in a new order (the files keep the right answer mostly on B); returns options and the right index
+  (List<String>, int) _shuffle(List<String> opts, int ans) => shuffleOpts(opts, ans, _r);
+
+  static (List<String>, int) shuffleOpts(List<String> opts, int ans, math.Random r) {
+    if (ans < 0 || ans >= opts.length) return (opts, ans);
+    final right = opts[ans];
+    final o = [...opts]..shuffle(r);
     return (o, o.indexOf(right));
   }
 
@@ -283,11 +294,13 @@ class ChapterQuiz {
     final st = l.story;
     if (st != null && st.qs.length > skip) {
       final k = st.qs[skip];
-      return QItem(QKind.story, ask: k.q.zh, sub: k.q.trIn(a.lang), opts: k.opts, ans: k.ans, q: 'm');
+      final (o, i) = _shuffle(k.opts, k.ans);
+      return QItem(QKind.story, ask: k.q.zh, sub: k.q.trIn(a.lang), opts: o, ans: i, q: 'm');
     }
     final b = l.block.story;
     if (b != null && skip == 0) {
-      return QItem(QKind.story, ask: b.q.zh, sub: b.q.trIn(a.lang), opts: b.opts, ans: b.ans, q: 'm');
+      final (o, i) = _shuffle(b.opts, b.ans);
+      return QItem(QKind.story, ask: b.q.zh, sub: b.q.trIn(a.lang), opts: o, ans: i, q: 'm');
     }
     final qs = [for (final d in l.dialogue) if (!d.learner && d.part == 'zh') d];
     if (qs.isEmpty) return null;
@@ -421,7 +434,7 @@ class ChapterQuiz {
     return out;
   }
 
-  /// the score after the redo round, 0–100: right the first time counts 1, right on the second try half
+  /// the score, 0–100: right the first time counts 1; the redo round only teaches (see [redoWorth])
   int get score {
     final n = first.length;
     if (n == 0) return 0;

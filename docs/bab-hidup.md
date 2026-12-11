@@ -19,7 +19,7 @@ change, the secret, human app text, our own look, no other app named anywhere, f
 | 8 | 结 | Close | quiz result per element (sound, character, word, pattern), words used/grown, when they come back, try-first vs now |
 | – | 回 | Revisit | 2–4 days later, ±4 min: one scene without help, one role, one reply, a 5-question quiz; seal 好 needs ≥80 % here |
 
-Seal 好 (chapter mastered) = quiz ≥ 80 % (after missed questions were redone) **and** revisit quiz ≥ 80 % **and** the
+Seal 好 (chapter mastered) = quiz ≥ 80 % on first tries (missed questions come back once to learn from, they add nothing) **and** revisit quiz ≥ 80 % **and** the
 other rules of the doc's 5.1A (words, patterns used on 2 days, speaking ≥ 70 once without help). The next chapter
 opens after step 8 (never blocked). Old marks `note['sy']` keep working; the old three pillars stay as "Latihan bebas".
 

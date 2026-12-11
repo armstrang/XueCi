@@ -28,7 +28,7 @@ new: 你好！她是谁？你们是同学吗？ | Nǐ hǎo! Tā shì shéi? Nǐm
 nkw: 是 同学
 pair: 汉语 汉字
 pair: 认识 知道
-story: 你学习汉语几个月了？ | Nǐ xuéxí Hànyǔ jǐ ge yuè le? | Sudah berapa bulan kamu belajar bahasa Mandarin? | How many months have you been studying Chinese? | คุณเรียนภาษาจีนมากี่เดือนแล้ว | Bạn học tiếng Trung được mấy tháng rồi? | A=三个月 | B=六个月 | C=十个月 | B
+story: 王丹想和你做什么？ | Wáng Dān xiǎng hé nǐ zuò shénme? | 王丹 mau melakukan apa bersamamu? | What does 王丹 want to do with you? | 王丹 อยากทำอะไรกับคุณ | 王丹 muốn làm gì cùng bạn? | A=看电影 | B=学习汉语 | C=吃饭 | B
 pick: 2 | 我学习汉语一年了。 | Wǒ xuéxí Hànyǔ yì nián le. | Saya sudah belajar bahasa Mandarin satu tahun. | I have been studying Chinese for a year. | ผมเรียนภาษาจีนมาหนึ่งปีแล้วครับ | Tôi học tiếng Trung được một năm rồi. | 一年了？你的汉语很好！ | Yì nián le? Nǐ de Hànyǔ hěn hǎo! | Satu tahun? Bahasa Mandarinmu bagus! | A year? Your Chinese is good! | หนึ่งปีแล้วเหรอ ภาษาจีนของคุณดีมากครับ | Một năm rồi à? Tiếng Trung của bạn tốt lắm!
 pick: 2 | 我学习汉语三个星期了。 | Wǒ xuéxí Hànyǔ sān gè xīngqī le. | Saya baru belajar bahasa Mandarin tiga minggu. | I have been studying Chinese for three weeks. | ผมเรียนภาษาจีนมาสามสัปดาห์แล้วครับ | Tôi học tiếng Trung được ba tuần rồi. | 三个星期？没关系，我们都是同学！ | Sān gè xīngqī? Méi guānxi, wǒmen dōu shì tóngxué! | Tiga minggu? Tidak apa-apa, kita teman sekelas! | Three weeks? No worries, we are classmates! | สามสัปดาห์เหรอ ไม่เป็นไรครับ เราเป็นเพื่อนร่วมชั้นกัน | Ba tuần à? Không sao, chúng ta là bạn cùng lớp mà!
 
@@ -56,7 +56,7 @@ new: 这儿的饺子很好吃，你想吃吗？我们再要一些吧！ | Zhèr 
 nkw: 要 吃
 pair: 想 要
 pair: 包子 饺子
-story: 你要喝什么？ | Nǐ yào hē shénme? | Kamu mau minum apa? | What do you want to drink? | คุณอยากดื่มอะไร | Bạn muốn uống gì? | A=茶 | B=牛奶 | C=水 | A
+story: 谁请你吃饭？ | Shéi qǐng nǐ chīfàn? | Siapa yang mengajakmu makan? | Who takes you out to eat? | ใครชวนคุณไปกินข้าว | Ai mời bạn đi ăn? | A=王丹 | B=艾娜 | C=苏海蜜 | C
 pick: 1 | 我想喝一杯水。 | Wǒ xiǎng hē yì bēi shuǐ. | Saya mau minum segelas air. | I would like a glass of water. | ผมขอน้ำเปล่าหนึ่งแก้วครับ | Tôi muốn uống một cốc nước. | 好的，一杯水。 | Hǎo de, yì bēi shuǐ. | Baik, segelas air. | Sure, a glass of water. | ได้ครับ น้ำหนึ่งแก้วครับ | Vâng, một cốc nước.
 pick: 1 | 请给我一杯热茶。 | Qǐng gěi wǒ yì bēi rè chá. | Tolong beri saya segelas teh panas. | A cup of hot tea, please. | ขอชาร้อนหนึ่งแก้วครับ | Cho tôi một cốc trà nóng. | 好的，一杯热茶。 | Hǎo de, yì bēi rè chá. | Baik, segelas teh panas. | Sure, a cup of hot tea. | ได้ครับ ชาร้อนหนึ่งแก้วครับ | Vâng, một cốc trà nóng.
 
@@ -195,7 +195,7 @@ rkw: 想 坐 出租车
 new: 星期天我们去饭店吃饭，你想坐出租车去吗？ | Xīngqītiān wǒmen qù fàndiàn chī fàn, nǐ xiǎng zuò chūzūchē qù ma? | Hari Minggu kita makan di restoran. Kamu mau naik taksi ke sana? | We're eating out on Sunday. Do you want to take a taxi there? | วันอาทิตย์เราไปกินข้าวที่ร้านกัน นายอยากนั่งแท็กซี่ไปไหม | Chủ nhật mình đi ăn nhà hàng, bạn muốn đi taxi không?
 nkw: 想 坐
 pair: 坐 做
-story: 你想去哪儿？ | Nǐ xiǎng qù nǎr? | Kamu mau ke mana? | Where do you want to go? | คุณอยากไปที่ไหน | Bạn muốn đi đâu? | A=学校 | B=医院 | C=饭店 | A
+story: 去那儿多少钱？ | Qù nàr duōshao qián? | Berapa ongkos ke sana? | How much does it cost to go there? | ไปที่นั่นราคาเท่าไร | Đi đến đó bao nhiêu tiền? | A=两块 | B=四块 | C=十块 | B
 pick: 0 | 我去学校。 | Wǒ qù xuéxiào. | Ke sekolah. | To the school. | ไปโรงเรียนครับ | Tôi đi đến trường. | 去学校，是吧？ | Qù xuéxiào, shì ba? | Ke sekolah, ya? | To the school, right? | ไปโรงเรียนใช่ไหมคะ | Đi đến trường phải không?
 pick: 0 | 我去医院。 | Wǒ qù yīyuàn. | Ke rumah sakit. | To the hospital. | ไปโรงพยาบาลครับ | Tôi đi bệnh viện. | 去医院？你没事吧？ | Qù yīyuàn? Nǐ méi shì ba? | Ke rumah sakit? Kamu tidak apa-apa? | The hospital? Are you okay? | ไปโรงพยาบาลเหรอคะ ไม่เป็นอะไรใช่ไหมคะ | Đi bệnh viện à? Bạn không sao chứ?
 

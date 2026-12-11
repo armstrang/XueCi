@@ -25,7 +25,7 @@ new: {ME}，你上个月在网上买的洗衣机怎么了？听说它突然停�
 nkw: 免费 修理 师傅
 pair: 合适 适合
 pair: 换 还
-story: 你为什么回到商店？ | Nǐ wèishénme huídào shāngdiàn? | Kenapa kamu kembali ke toko? | Why do you go back to the shop? | ทำไมคุณจึงกลับไปที่ร้าน | Vì sao bạn quay lại cửa hàng? | A=鞋有点小 | B=鞋的颜色不好看 | C=他想买新衣服 | A
+story: 你为什么回到商店？ | Nǐ wèishénme huídào shāngdiàn? | Kenapa kamu kembali ke toko? | Why do you go back to the shop? | ทำไมคุณจึงกลับไปที่ร้าน | Vì sao bạn quay lại cửa hàng? | A=鞋有点小 | B=鞋的颜色不好看 | C=想买新衣服 | A
 
 ## h4-02
 scene: h4-02
@@ -127,7 +127,7 @@ new: 导游说山里下午可能下雨，你带伞或者外套了吗？ | Dǎoy�
 nkw: 外套 伞
 pair: 旅行 旅游
 pair: 订 定
-story: 你为什么想去成都？ | Nǐ wèishénme xiǎng qù Chéngdū? | Kenapa kamu ingin ke 成都? | Why do you want to go to 成都? | ทำไมคุณอยากไป 成都 | Vì sao bạn muốn đi 成都? | A=机票很便宜 | B=能看熊猫，也能吃好吃的 | C=他的家在那儿 | B
+story: 你为什么想去成都？ | Nǐ wèishénme xiǎng qù Chéngdū? | Kenapa kamu ingin ke 成都? | Why do you want to go to 成都? | ทำไมคุณอยากไป 成都 | Vì sao bạn muốn đi 成都? | A=机票很便宜 | B=能看熊猫，也能吃好吃的 | C=你的家在那儿 | B
 allow: 成都
 
 ## h4-06
@@ -504,4 +504,4 @@ new: 我的电脑最近特别慢，打开一个文件要等很久，你能帮我
 nkw: 文件 整理
 pair: 公斤 斤
 pair: 数字 数量
-story: 你为什么选这台电脑？ | Nǐ wèishénme xuǎn zhè tái diànnǎo? | Kenapa kamu memilih komputer ini? | Why do you choose this computer? | ทำไมคุณจึงเลือกคอมพิวเตอร์เครื่องนี้ | Vì sao bạn chọn chiếc máy tính này? | A=颜色好看 | B=又轻又便宜 | C=郑西莫让他选 | B
+story: 你为什么选这台电脑？ | Nǐ wèishénme xuǎn zhè tái diànnǎo? | Kenapa kamu memilih komputer ini? | Why do you choose this computer? | ทำไมคุณจึงเลือกคอมพิวเตอร์เครื่องนี้ | Vì sao bạn chọn chiếc máy tính này? | A=颜色好看 | B=又轻又便宜 | C=郑西莫让你选 | B

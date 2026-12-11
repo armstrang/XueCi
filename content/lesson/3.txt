@@ -388,7 +388,7 @@ new: 要是您爸爸穿了不合适，一个星期里都可以来换。 | Yàosh
 nkw: 要是 合适 换
 pair: 要是 如果
 pair: 合适 舒服
-story: 你给谁买大衣？ | Nǐ gěi shéi mǎi dàyī? | Kamu membeli mantel untuk siapa? | Who are you buying the coat for? | คุณซื้อเสื้อโค้ตให้ใคร | Bạn mua áo khoác cho ai? | A=他爸爸 | B=他自己 | C=苏海蜜 | A
+story: 你给谁买大衣？ | Nǐ gěi shéi mǎi dàyī? | Kamu membeli mantel untuk siapa? | Who are you buying the coat for? | คุณซื้อเสื้อโค้ตให้ใคร | Bạn mua áo khoác cho ai? | A=你爸爸 | B=你自己 | C=苏海蜜 | A
 allow: 要是
 
 ## h3-16
