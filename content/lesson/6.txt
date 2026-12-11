@@ -23,7 +23,7 @@ new: 我在犹豫要不要换电动车，可是我住的老小区没地方充电
 nkw: 充电 补贴
 pair: 政策 措施
 pair: 优先 首先
-story: 你认为谁对环保有责任？ | Nǐ rènwéi shuí duì huánbǎo yǒu zérèn? | Menurut kamu, siapa yang bertanggung jawab atas lingkungan? | According to you, who is responsible for the environment? | คุณคิดว่าใครมีความรับผิดชอบต่อสิ่งแวดล้อม | Theo bạn, ai có trách nhiệm bảo vệ môi trường? | A=只有政府 | B=企业与消费者 | C=只有年轻人 | B
+story: 刘晓露买电动车最担心什么？ | Liú Xiǎolù mǎi diàndòngchē zuì dānxīn shénme? | Apa yang paling dikhawatirkan 刘晓露 soal membeli mobil listrik? | What worries 刘晓露 most about buying an electric car? | 刘晓露 กังวลเรื่องอะไรที่สุดเรื่องการซื้อรถยนต์ไฟฟ้า | 刘晓露 lo nhất điều gì khi mua xe điện? | A=车的颜色不好看 | B=开车太慢 | C=小区里没有地方充电 | C
 
 ## h6-02
 scene: h6-02
@@ -68,7 +68,7 @@ new: 如果下个月的版本还是赶不完，你会怎么向我汇报？ | Rú
 nkw: 原因 方案
 pair: 协调 调整
 pair: 尊重 尊敬
-story: 你建议其余的细节怎么办？ | Nǐ jiànyì qíyú de xìjié zěnmebàn? | Apa usul kamu untuk detail lainnya? | What do you suggest for the remaining details? | คุณเสนอให้ทำอย่างไรกับรายละเอียดที่เหลือ | Bạn đề nghị xử lý các chi tiết còn lại thế nào? | A=全部取消 | B=放到下个版本 | C=让刘晓露自己改 | B
+story: 郑西莫觉得艾娜是什么样的人？ | Zhèng Xīmò juéde Àinà shì shénme yàng de rén? | Menurut 郑西莫, 艾娜 orang yang seperti apa? | What kind of person does 郑西莫 think 艾娜 is? | 郑西莫 คิดว่า 艾娜 เป็นคนแบบไหน | 郑西莫 thấy 艾娜 là người thế nào? | A=不太认真 | B=一向很认真，可能有点敏感 | C=很爱开玩笑 | B
 
 ## h6-04
 scene: h6-04
@@ -90,7 +90,7 @@ new: 你每天大概花多少时间刷手机？有没有给自己定一个时间
 nkw: 限制 小时
 pair: 透露 透明
 pair: 隐私 秘密
-story: 你认为应用应该怎么做？ | Nǐ rènwéi yìngyòng yīnggāi zěnme zuò? | Menurut kamu, aplikasi seharusnya bagaimana? | What do you think apps should do? | คุณคิดว่าแอปควรทำอย่างไร | Bạn cho rằng ứng dụng nên làm gì? | A=收集越多数据越好 | B=只收集必要的数据 | C=不让用户选择 | B
+story: 客服让你马上做什么？ | Kèfú ràng nǐ mǎshàng zuò shénme? | Layanan pelanggan memintamu segera melakukan apa? | What does customer service ask you to do right away? | ฝ่ายบริการลูกค้าให้คุณทำอะไรทันที | Bộ phận chăm sóc khách hàng bảo bạn làm gì ngay? | A=修改密码 | B=说出短信里的数字 | C=换一个新手机 | A
 
 ## h6-05
 scene: h6-05
@@ -112,7 +112,7 @@ new: 你打算推出会员系列，这需要多少成本？你预期多久能看
 nkw: 成本 预期
 pair: 模仿 模拟
 pair: 取代 代替
-story: 你认为应该怎么应对？ | Nǐ rènwéi yīnggāi zěnme yìngduì? | Menurut kamu, bagaimana cara menghadapinya? | How do you think they should respond? | คุณคิดว่าควรรับมืออย่างไร | Bạn cho rằng nên ứng phó thế nào? | A=把价格降一半 | B=把服务和体验做得更好 | C=也抄他们的产品 | B
+story: 郑西莫让你先写什么，周五一起看？ | Zhèng Xīmò ràng nǐ xiān xiě shénme, zhōuwǔ yìqǐ kàn? | 郑西莫 memintamu menulis apa dulu untuk dilihat bersama hari Jumat? | What does 郑西莫 ask you to write first, to look at together on Friday? | 郑西莫 ให้คุณเขียนอะไรก่อน เพื่อดูด้วยกันวันศุกร์ | 郑西莫 bảo bạn viết gì trước để thứ Sáu cùng xem? | A=一封道歉信 | B=新产品的广告 | C=一份详细的计划 | C
 
 ## h6-06
 scene: h6-06
@@ -135,7 +135,7 @@ new: 如果市里征求市民意见，你最想提哪一条建议？ | Rúguǒ s
 nkw: 单车 地铁站
 pair: 公共 公开
 pair: 便捷 便利
-story: 你认为应该优先发展什么？ | Nǐ rènwéi yīnggāi yōuxiān fāzhǎn shénme? | Menurut kamu, apa yang harus diutamakan? | What do you think should come first? | คุณคิดว่าควรพัฒนาอะไรก่อน | Bạn cho rằng nên ưu tiên phát triển gì? | A=修更多马路 | B=公共交通 | C=自己的汽车 | B
+story: 记者说新的地铁线开通多久了？ | Jìzhě shuō xīn de dìtiě xiàn kāitōng duō jiǔ le? | Kata wartawan, sudah berapa lama jalur kereta bawah tanah yang baru beroperasi? | According to the reporter, how long has the new metro line been open? | นักข่าวบอกว่ารถไฟใต้ดินสายใหม่เปิดมานานเท่าไรแล้ว | Phóng viên nói tuyến tàu điện ngầm mới đã mở được bao lâu? | A=一个星期 | B=一个月 | C=一年 | B
 
 ## h6-07
 scene: h6-07
@@ -160,7 +160,7 @@ new: 下个月公司要办一个面向青少年的展览，你觉得用什么形
 nkw: 亲自 视频
 pair: 继承 继续
 pair: 传统 传承
-story: 你认为数字化会带来什么？ | Nǐ rènwéi shùzìhuà huì dàilái shénme? | Menurut kamu, apa dampak digitalisasi? | What do you think digitalisation brings? | คุณคิดว่าการทำให้เป็นดิจิทัลจะนำมาซึ่งอะไร | Bạn cho rằng số hóa mang lại điều gì? | A=会让传统消失 | B=让更多人想亲自试试 | C=没有任何影响 | B
+story: 师傅剪那张纸用了多长时间？ | Shīfu jiǎn nà zhāng zhǐ yòng le duō cháng shíjiān? | Berapa lama sang master menggunting kertas itu? | How long did the master spend cutting that piece? | ช่างใช้เวลาตัดกระดาษแผ่นนั้นนานเท่าไร | Bà nghệ nhân cắt tờ giấy đó mất bao lâu? | A=整整两天 | B=两个小时 | C=一个月 | A
 
 ## h6-08
 scene: h6-08
@@ -182,7 +182,7 @@ new: 你觉得我做市场的背景，在产品经理这个新岗位上有什么
 nkw: 用户 优势
 pair: 通过 经过
 pair: 兼职 业余
-story: 你认为最理想的发展方式是什么？ | Nǐ rènwéi zuì lǐxiǎng de fāzhǎn fāngshì shì shénme? | Menurut kamu, jalur perkembangan apa yang paling ideal? | What do you think is the ideal way to develop? | คุณคิดว่าวิธีพัฒนาที่ดีที่สุดคืออะไร | Bạn cho rằng cách phát triển lý tưởng nhất là gì? | A=只学一种技能 | B=先在一个领域打好基础，再扩展 | C=经常换工作 | B
+story: 面试官说什么时候给答复？ | Miànshìguān shuō shénme shíhou gěi dáfù? | Kapan pewawancara bilang akan memberi jawaban? | When does the interviewer say they'll reply? | ผู้สัมภาษณ์บอกว่าจะให้คำตอบเมื่อไร | Người phỏng vấn nói khi nào sẽ trả lời? | A=明天 | B=下个月 | C=下周 | C
 
 ## h6-09
 scene: h6-09
@@ -207,7 +207,7 @@ new: 如果你要带一个旅行团去古镇，你会怎么设计行程，才能
 nkw: 人数 本地
 pair: 观光 旅游
 pair: 和谐 和平
-story: 你为什么支持限制游客人数？ | Nǐ wèishénme zhīchí xiànzhì yóukè rénshù? | Kenapa kamu mendukung pembatasan wisatawan? | Why do you support capping tourist numbers? | ทำไมคุณจึงสนับสนุนการจำกัดจำนวนนักท่องเที่ยว | Vì sao bạn ủng hộ giới hạn số du khách? | A=想让门票更贵 | B=为了保持原始的风景 | C=你不喜欢游客 | B
+story: 村里正在讨论什么？ | Cūn lǐ zhèngzài tǎolùn shénme? | Apa yang sedang dibahas di desa itu? | What is the village discussing? | หมู่บ้านกำลังหารือเรื่องอะไร | Trong làng đang bàn về chuyện gì? | A=修一条新路 | B=限制每天的游客人数 | C=开一家大酒店 | B
 
 ## h6-10
 scene: h6-10
@@ -251,7 +251,7 @@ new: 你对刚开始学中文的同学有什么建议？ | Nǐ duì gāng kāish
 nkw: 开口 错
 pair: 当初 当时
 pair: 回顾 回忆
-story: 你认为学中文最大的困难是什么？ | Nǐ rènwéi xué Zhōngwén zuì dà de kùnnan shì shénme? | Menurut kamu, apa kesulitan terbesar belajar Mandarin? | What do you say was the biggest difficulty in learning Chinese? | คุณคิดว่าความยากที่สุดของการเรียนภาษาจีนคืออะไร | Theo bạn, khó khăn lớn nhất khi học tiếng Trung là gì? | A=汉字 | B=声调 | C=语法 | B
+story: 这篇采访什么时候在学校的报纸上发表？ | Zhè piān cǎifǎng shénme shíhou zài xuéxiào de bàozhǐ shàng fābiǎo? | Kapan wawancara ini terbit di koran kampus? | When will this interview appear in the school paper? | บทสัมภาษณ์นี้จะลงหนังสือพิมพ์ของมหาวิทยาลัยเมื่อไร | Bài phỏng vấn này khi nào đăng trên báo trường? | A=今天下午 | B=下个月 | C=下周一 | C
 
 ## h6-12
 scene: h6-12
@@ -274,7 +274,7 @@ new: 你们的咖啡机我才用了一周就坏了，我在网上发了评论，
 nkw: 检测 抱歉
 pair: 危机 危险
 pair: 承诺 答应
-story: 你认为第一步绝对不能做什么？ | Nǐ rènwéi dì yī bù juéduì bù néng zuò shénme? | Menurut kamu, apa yang sama sekali tidak boleh dilakukan di langkah pertama? | What do you say must never be done as a first step? | คุณคิดว่าขั้นแรกห้ามทำอะไรเด็ดขาด | Bạn cho rằng bước đầu tiên tuyệt đối không được làm gì? | A=道歉 | B=删帖 | C=退换 | B
+story: 顾客的机器出了什么问题？ | Gùkè de jīqì chū le shénme wèntí? | Mesin pelanggan itu bermasalah apa? | What went wrong with the customer's machine? | เครื่องของลูกค้ามีปัญหาอะไร | Máy của khách hàng bị làm sao? | A=开机五分钟就自动关了 | B=声音特别大 | C=颜色跟照片不一样 | A
 
 ## h6-13
 scene: h6-13
@@ -296,7 +296,7 @@ new: 你觉得怎样才能让低碳生活从少数人的选择，变成大家的
 nkw: 方便 省钱
 pair: 看待 对待
 pair: 机遇 机会
-story: 你认为单靠什么是不够的？ | Nǐ rènwéi dān kào shénme shì búgòu de? | Menurut kamu, mengandalkan apa saja tidak cukup? | What do you say isn't enough on its own? | คุณคิดว่าพึ่งอะไรอย่างเดียวไม่พอ | Bạn cho rằng chỉ dựa vào cái gì là không đủ? | A=补贴 | B=贷款 | C=技术 | A
+story: 贷款以前，银行需要什么材料？ | Dàikuǎn yǐqián, yínháng xūyào shénme cáiliào? | Sebelum memberi pinjaman, bank butuh dokumen apa? | Before the loan, what documents does the bank need? | ก่อนปล่อยกู้ ธนาคารต้องการเอกสารอะไร | Trước khi cho vay, ngân hàng cần tài liệu gì? | A=员工的名单 | B=工厂最近三年的财务报告 | C=新设备的照片 | B
 
 ## h6-14
 scene: h6-14
@@ -318,7 +318,7 @@ new: 很多用户根本不看隐私协议就点同意，我们怎样才算真正
 nkw: 简单 清楚
 pair: 采集 收集
 pair: 决策 决定
-story: 你认为用户数据可以卖给保险公司吗？ | Nǐ rènwéi yònghù shùjù kěyǐ mài gěi bǎoxiǎn gōngsī ma? | Menurut kamu, bolehkah data pengguna dijual ke perusahaan asuransi? | Do you think user data can be sold to an insurer? | คุณคิดว่าขายข้อมูลผู้ใช้ให้บริษัทประกันได้ไหม | Bạn có cho rằng dữ liệu người dùng được bán cho công ty bảo hiểm không? | A=可以 | B=去掉名字就可以 | C=不可以 | C
+story: 参加研究的人每个月要做什么？ | Cānjiā yánjiū de rén měi gè yuè yào zuò shénme? | Orang yang ikut penelitian harus melakukan apa setiap bulan? | What do people in the study have to do every month? | คนที่เข้าร่วมงานวิจัยต้องทำอะไรทุกเดือน | Người tham gia nghiên cứu mỗi tháng phải làm gì? | A=来医院住一天 | B=填一份简单的问卷 | C=交一笔研究费 | B
 
 ## h6-15
 scene: h6-15
@@ -340,7 +340,7 @@ new: 如果真的收拥堵费，你觉得这笔钱应该用在哪里？ | Rúgu�
 nkw: 公共交通 公布
 pair: 处罚 惩罚
 pair: 前提 条件
-story: 你支持收拥堵费的前提是什么？ | Nǐ zhīchí shōu yōngdǔfèi de qiántí shì shénme? | Apa syarat kamu untuk mendukung biaya kemacetan? | What is your condition for supporting the congestion charge? | คุณสนับสนุนค่ารถติดโดยมีเงื่อนไขอะไร | Điều kiện để bạn ủng hộ thu phí ùn tắc là gì? | A=先把地铁和停车场配齐 | B=只在周末收 | C=只对外地车收 | A
+story: 警察为什么这次不罚款？ | Jǐngchá wèishénme zhè cì bù fákuǎn? | Kenapa polisi tidak memberi denda kali ini? | Why doesn't the police officer give a fine this time? | ทำไมครั้งนี้ตำรวจไม่ปรับ | Vì sao lần này cảnh sát không phạt tiền? | A=因为是第一次 | B=因为车很小 | C=因为今天是周末 | A
 
 ## h6-16
 scene: h6-16
@@ -362,7 +362,7 @@ new: 完全不买我做不到。你觉得我应该怎么控制自己？ | Wánqu
 nkw: 规则 季度
 pair: 理性 合理
 pair: 冲动 激动
-story: 你认为年轻人的消费怎么样？ | Nǐ rènwéi niánqīng rén de xiāofèi zěnmeyàng? | Menurut kamu, bagaimana pola konsumsi anak muda? | What do you think of young people's spending? | คุณคิดว่าการใช้จ่ายของคนหนุ่มสาวเป็นอย่างไร | Bạn nhận xét thế nào về tiêu dùng của giới trẻ? | A=很矛盾 | B=并不矛盾 | C=太浪费了 | B
+story: 苏海蜜的限量球鞋差不多花了多少钱？ | Sū Hǎimì de xiànliàng qiúxié chàbuduō huā le duōshao qián? | Kira-kira berapa harga sepatu edisi terbatas 苏海蜜? | Roughly how much did 苏海蜜's limited-edition sneakers cost? | รองเท้ารุ่นลิมิเต็ดของ 苏海蜜 ราคาประมาณเท่าไร | Đôi giày bản giới hạn của 苏海蜜 tốn khoảng bao nhiêu tiền? | A=一百块 | B=一年的工资 | C=两个月的工资 | C
 
 ## h6-17
 scene: h6-17
@@ -384,7 +384,7 @@ new: 你愿意作为居民代表，下周在讨论会上发言吗？ | Nǐ yuàn
 nkw: 邻居 意见
 pair: 维护 维修
 pair: 秩序 顺序
-story: 你主张先建什么？ | Nǐ zhǔzhāng xiān jiàn shénme? | Kamu mengusulkan apa yang dibangun lebih dulu? | What do you propose building first? | คุณเสนอให้สร้างอะไรก่อน | Bạn chủ trương xây gì trước? | A=停车场 | B=小公园 | C=商场 | B
+story: 公园的讨论会定在什么时候？ | Gōngyuán de tǎolùn huì dìng zài shénme shíhou? | Kapan diskusi soal taman itu diadakan? | When is the meeting about the park? | การประชุมหารือเรื่องสวนกำหนดไว้เมื่อไร | Buổi thảo luận về công viên được định vào lúc nào? | A=下周六上午 | B=明天晚上 | C=下个月一号 | A
 
 ## h6-18
 scene: h6-18
@@ -409,7 +409,7 @@ new: 心情不好的时候，你有什么具体的办法让情绪好起来？ | 
 nkw: 写 散步
 pair: 焦虑 着急
 pair: 踏实 实在
-story: 你现在怎么衡量自己？ | Nǐ xiànzài zěnme héngliáng zìjǐ? | Bagaimana kamu sekarang mengukur dirimu? | How do you measure yourself now? | ตอนนี้คุณวัดตัวเองอย่างไร | Bây giờ bạn đánh giá bản thân thế nào? | A=跟同事比 | B=不再拿别人的时间表衡量自己 | C=看收入多少 | B
+story: 今晚回去以后，苏海蜜打算做什么？ | Jīnwǎn huíqu yǐhòu, Sū Hǎimì dǎsuàn zuò shénme? | Apa rencana 苏海蜜 setelah pulang malam ini? | What does 苏海蜜 plan to do after getting home tonight? | คืนนี้กลับไปแล้ว 苏海蜜 ตั้งใจจะทำอะไร | Tối nay về nhà, 苏海蜜 định làm gì? | A=继续加班写报告 | B=早点关机，好好睡一觉 | C=出去看电影 | B
 
 ## h6-19
 scene: h6-19
@@ -431,7 +431,7 @@ new: 实习结束以后，表现好的学生有机会留下来工作吗？你的
 nkw: 考核 优秀
 pair: 名额 名单
 pair: 考察 考核
-story: 你建议论文什么时候发表？ | Nǐ jiànyì lùnwén shénme shíhou fābiǎo? | Menurut usul kamu, kapan makalah diterbitkan? | When do you suggest publishing the papers? | คุณเสนอให้ตีพิมพ์บทความเมื่อไร | Bạn đề nghị công bố bài báo khi nào? | A=马上发表 | B=先申请专利再发表 | C=永远不发表 | B
+story: 学院下个月会把什么发给你？ | Xuéyuàn xià gè yuè huì bǎ shénme fā gěi nǐ? | Bulan depan fakultas akan mengirimkan apa kepadamu? | What will the college send you next month? | เดือนหน้าคณะจะส่งอะไรให้คุณ | Tháng sau học viện sẽ gửi cho bạn cái gì? | A=学生的成绩单 | B=考试题 | C=合作协议 | C
 
 ## h6-20
 scene: h6-20
@@ -456,5 +456,5 @@ new: 在雅加达，同事请我去家里吃饭的时候，有什么习俗我应
 nkw: 习俗 注意
 pair: 融入 融合
 pair: 孤独 寂寞
-story: 你觉得生活在两种文化之间是什么？ | Nǐ juéde shēnghuó zài liǎng zhǒng wénhuà zhījiān shì shénme? | Menurut kamu, hidup di antara dua budaya itu apa? | What do you think living between two cultures is? | คุณคิดว่าการใช้ชีวิตระหว่างสองวัฒนธรรมคืออะไร | Bạn cho rằng sống giữa hai nền văn hóa là gì? | A=一种礼物 | B=一种压力 | C=一个错误 | A
+story: 新同事在饭桌上闹了什么误会？ | Xīn tóngshì zài fànzhuō shàng nào le shénme wùhuì? | Salah paham apa yang dialami rekan kerja baru di meja makan? | What misunderstanding did the new colleague have at the dinner table? | เพื่อนร่วมงานใหม่เข้าใจผิดเรื่องอะไรที่โต๊ะอาหาร | Đồng nghiệp mới đã hiểu lầm gì trên bàn ăn? | A=同事给她夹菜，她说不用了 | B=她点的菜太多了 | C=她忘了带钱 | A
 allow: 雅加达 迷茫

@@ -124,7 +124,7 @@ new: 你有一百块吗？可以给我吗？我明天给你。 | Nǐ yǒu yìbǎ
 nkw: 给 你
 pair: 给 送
 pair: 告诉 说
-story: 你想换多少钱？ | Nǐ xiǎng huàn duōshao qián? | Kamu mau tukar berapa? | How much do you want to change? | คุณอยากแลกเงินเท่าไหร่ | Bạn muốn đổi bao nhiêu tiền? | A=一百 | B=三百 | C=五百 | B
+story: 她请你做什么？ | Tā qǐng nǐ zuò shénme? | Petugas itu memintamu melakukan apa? | What does the clerk ask you to do? | พนักงานขอให้คุณทำอะไร | Nhân viên nhờ bạn làm gì? | A=明天再来 | B=给她打电话 | C=写名字，看看钱对不对 | C
 allow: 换
 
 ## h2-06

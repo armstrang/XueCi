@@ -1,11 +1,11 @@
 # Words above their chapter's level that the chapter dialogues already said when the content checker came
 # (Dec 2026). mobile/tool/check_content.py fails on any word not listed here; shrink this list by
 # rewriting a line within its level. dialogue id <TAB> words
-h1-01	一起 以后 印 练习 长
+h1-01	一起 以后 练习 长
 h1-02	光临 冰 欢迎 牛 碗 稍 等 肉 辣 还是 面 饮料 马上
 h1-03	一共 价格 先 光临 斤 次 甜 还是
 h1-04	一起 不好意思 空 见面 门口
-h1-05	一切 一起 友好 同事 已经 或 棒 祝 起来 还是 顺利
+h1-05	一切 一起 友好 已经 或 棒 祝 起来 还是 顺利
 h1-07	伞 凉快 出去 可能 外面 季节 带 愉快 把 最 最好 祝 秋天
 h1-09	一起 主意 十分 地铁 就 打算 钟 门口 附近 餐厅
 h1-15	游泳 经常 跑步 运动

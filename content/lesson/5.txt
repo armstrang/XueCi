@@ -141,7 +141,7 @@ new: 工作这么忙，你打算每天什么时候学？时间够吗？ | Gōngz
 nkw: 下班 小时
 pair: 掌握 把握
 pair: 技能 技术
-story: 你担心什么？ | Nǐ dānxīn shénme? | Apa yang kamu khawatirkan? | What are you worried about? | คุณกังวลเรื่องอะไร | Bạn lo lắng điều gì? | A=学费太贵 | B=工作太忙，跟不上 | C=老师不好 | B
+story: 开课七天以后退课，能退多少学费？ | Kāikè qī tiān yǐhòu tuì kè, néng tuì duōshao xuéfèi? | Kalau berhenti setelah kelas berjalan tujuh hari, berapa uang kursus yang kembali? | If you drop out more than seven days after the course starts, how much of the fee comes back? | ถ้าเลิกเรียนหลังเปิดคอร์สไปเจ็ดวัน จะได้ค่าเรียนคืนเท่าไร | Nếu bỏ học sau bảy ngày kể từ khi khai giảng, được hoàn bao nhiêu học phí? | A=全部退 | B=没上的课退一半 | C=一分也不退 | B
 
 ## h5-07
 scene: h5-07
@@ -237,13 +237,13 @@ new: 下周一请你把现在的任务都列出来，按紧急程度排列好，
 nkw: 任务 紧急
 pair: 紧急 着急
 pair: 情绪 心情
-story: 你想什么时候请假？ | Nǐ xiǎng shénme shíhou qǐngjià? | Kapan kamu ingin cuti? | When do you want to take leave? | คุณอยากลาเมื่อไร | Bạn muốn xin nghỉ khi nào? | A=明天 | B=这个项目结束以后 | C=下个月一号 | B
+story: 郑西莫让你下周开始做什么？ | Zhèng Xīmò ràng nǐ xià zhōu kāishǐ zuò shénme? | 郑西莫 memintamu melakukan apa mulai minggu depan? | What does 郑西莫 ask you to do from next week? | 郑西莫 ให้คุณทำอะไรตั้งแต่สัปดาห์หน้า | 郑西莫 bảo bạn bắt đầu làm gì từ tuần sau? | A=每天早上七点上班 | B=周末也来公司 | C=把手上的任务都列出来 | C
 allow: 除非
 
 ## h5-11
 scene: h5-11
 cast: ni liuxiaolu zhengximo
-narr: Akhir tahun, kamu baru saja presentasi laporan tahunan. Kamu minta pendapat jujur dari 刘晓露. | It's year end, and you've just presented your annual report. You ask 刘晓露 for honest feedback. | ปลายปี คุณเพิ่งนำเสนอรายงานประจำปีเสร็จ คุณขอความเห็นตรง ๆ จาก 刘晓露 | Cuối năm, bạn vừa thuyết trình báo cáo năm. Bạn xin 刘晓露 góp ý thẳng thắn.
+narr: Akhir tahun, kamu dan 刘晓露 sama-sama baru presentasi laporan tahunan. Kalian saling minta pendapat jujur. | It's year end, and you and 刘晓露 have both just presented your annual reports. You ask each other for honest feedback. | ปลายปี คุณกับ 刘晓露 เพิ่งนำเสนอรายงานประจำปีเสร็จทั้งคู่ เลยขอความเห็นตรง ๆ จากกันและกัน | Cuối năm, bạn và 刘晓露 đều vừa thuyết trình báo cáo năm. Hai bạn xin nhau góp ý thẳng thắn.
 task: Tanyakan pendapat 刘晓露 tentang bagian mana dari presentasimu yang kurang. | Ask 刘晓露 which part of your talk wasn't good enough. | ถามความเห็น 刘晓露 ว่าส่วนไหนของการนำเสนอยังไม่ดีพอ | Hỏi ý kiến 刘晓露 xem phần nào trong bài thuyết trình của bạn chưa tốt.
 try: 你觉得我今天讲得怎么样？请直接说。讲数据的那部分，我是不是说得太快了？ | Nǐ juéde wǒ jīntiān jiǎng de zěnmeyàng? Qǐng zhíjiē shuō. Jiǎng shùjù de nà bùfen, wǒ shì bu shì shuō de tài kuài le? | Menurutmu presentasi saya hari ini bagaimana? Bilang saja terus terang. Bagian data, apakah saya bicara terlalu cepat? | How do you think my talk went today? Be direct. In the data part, did I speak too fast? | เธอคิดว่าวันนี้ผมพูดเป็นยังไงบ้าง พูดตรง ๆ ได้เลยครับ ตอนพูดเรื่องข้อมูล ผมพูดเร็วเกินไปหรือเปล่าครับ | Cậu thấy hôm nay tôi trình bày thế nào? Cứ nói thẳng. Phần số liệu, có phải tôi nói nhanh quá không?
 kw: 讲得 数据 快
@@ -260,7 +260,7 @@ new: 明年你更希望往专业方向发展，还是尝试带两三位新人？
 nkw: 尝试 新人
 pair: 成果 结果
 pair: 提升 提高
-story: 你担心报告的哪个部分？ | Nǐ dānxīn bàogào de nǎge bùfen? | Kamu khawatir soal bagian mana dari presentasinya? | Which part of the talk are you worried about? | คุณกังวลเรื่องส่วนไหนของการนำเสนอ | Bạn lo về phần nào của bài báo cáo? | A=最开始的例子 | B=讲数据的部分 | C=回答问题的部分 | B
+story: 郑西莫会把你的想法写进哪里？ | Zhèng Xīmò huì bǎ nǐ de xiǎngfǎ xiě jìn nǎlǐ? | Ke mana 郑西莫 akan menuliskan gagasanmu? | Where will 郑西莫 write down your ideas? | 郑西莫 จะเขียนความคิดของคุณลงในอะไร | 郑西莫 sẽ ghi ý kiến của bạn vào đâu? | A=明年的培养计划 | B=公司的新闻 | C=新的合同 | A
 
 ## h5-12
 scene: h5-12
@@ -285,7 +285,7 @@ new: 听说你下周开始在家办公？那周二的团队会议你还来吗？
 nkw: 会议 安排
 pair: 依据 根据
 pair: 及时 准时
-story: 你想每周在家办公几天？ | Nǐ xiǎng měi zhōu zài jiā bàngōng jǐ tiān? | Kamu ingin kerja dari rumah berapa hari seminggu? | How many days a week do you want to work from home? | คุณอยากทำงานที่บ้านสัปดาห์ละกี่วัน | Bạn muốn làm việc ở nhà mấy ngày mỗi tuần? | A=一天 | B=两天 | C=五天 | B
+story: 郑西莫说在家办公可以先试多长时间？ | Zhèng Xīmò shuō zài jiā bàngōng kěyǐ xiān shì duō cháng shíjiān? | 郑西莫 bilang kerja dari rumah bisa dicoba berapa lama dulu? | How long does 郑西莫 say working from home can be tried first? | 郑西莫 บอกว่าลองทำงานที่บ้านก่อนได้นานเท่าไร | 郑西莫 nói làm việc tại nhà có thể thử trước bao lâu? | A=一个星期 | B=半年 | C=一个月 | C
 
 ## h5-13
 scene: h5-13
@@ -329,7 +329,7 @@ new: 你帮我算一下：每个月还三千，三年一共要还多少？ | Nǐ
 nkw: 一共 万
 pair: 存款 存
 pair: 计算 算
-story: 你想先留出几个月的生活费？ | Nǐ xiǎng xiān liúchū jǐ gè yuè de shēnghuó fèi? | Kamu ingin menyisihkan biaya hidup berapa bulan dulu? | How many months of living costs do you want to set aside first? | คุณอยากกันค่าครองชีพไว้กี่เดือนก่อน | Bạn muốn để riêng chi phí sinh hoạt mấy tháng trước? | A=三个月 | B=六个月 | C=十二个月 | B
+story: 银行的人提醒你投资以前一定要看什么？ | Yínháng de rén tíxǐng nǐ tóuzī yǐqián yídìng yào kàn shénme? | Petugas bank mengingatkanmu untuk membaca apa sebelum berinvestasi? | What does the bank adviser remind you to read before investing? | พนักงานธนาคารเตือนให้คุณอ่านอะไรก่อนลงทุน | Nhân viên ngân hàng nhắc bạn phải xem gì trước khi đầu tư? | A=朋友的建议 | B=网上的新闻 | C=产品说明书 | C
 
 ## h5-15
 scene: h5-15
@@ -376,7 +376,7 @@ new: 如果我想考一个专业证书，你觉得应该给自己多长时间准
 nkw: 证书 年
 pair: 偶尔 偶然
 pair: 代替 替
-story: 你觉得机器翻译有什么问题？ | Nǐ juéde jīqì fānyì yǒu shénme wèntí? | Menurut kamu, apa masalah terjemahan mesin? | What problem do you see with machine translation? | คุณคิดว่าเครื่องแปลมีปัญหาอะไร | Bạn thấy máy dịch có vấn đề gì? | A=太慢了 | B=偶尔会出错 | C=太贵了 | B
+story: 苏海蜜觉得以后应该怎么做？ | Sū Hǎimì juéde yǐhòu yīnggāi zěnme zuò? | Menurut 苏海蜜, sebaiknya bagaimana ke depannya? | What does 苏海蜜 decide to do from now on? | 苏海蜜 คิดว่าต่อไปควรทำอย่างไร | 苏海蜜 thấy sau này nên làm thế nào? | A=边学边用新工具 | B=马上换工作 | C=再也不用人工智能 | A
 
 ## h5-17
 scene: h5-17
@@ -451,12 +451,12 @@ new: 下个月开始试一试，你愿意帮忙统计每周的用电数据吗？
 nkw: 统计 记录
 pair: 节约 节省
 pair: 统一 一致
-story: 你建议怎么让大家坚持下去？ | Nǐ jiànyì zěnme ràng dàjiā jiānchí xiàqu? | Apa usul kamu supaya semua orang bisa terus bertahan? | What do you suggest to keep everyone going? | คุณเสนอให้ทำอย่างไรเพื่อให้ทุกคนทำต่อไปได้ | Bạn đề xuất làm gì để mọi người duy trì? | A=每个月公布少用了多少个杯子 | B=不让大家点外卖 | C=给大家发钱 | A
+story: 郑西莫说节约下来的钱年底用来做什么？ | Zhèng Xīmò shuō jiéyuē xiàlái de qián niándǐ yònglái zuò shénme? | Kata 郑西莫, uang yang dihemat akan dipakai untuk apa di akhir tahun? | What does 郑西莫 say the money saved will be used for at the end of the year? | 郑西莫 บอกว่าเงินที่ประหยัดได้จะเอาไปทำอะไรตอนปลายปี | 郑西莫 nói tiền tiết kiệm được cuối năm sẽ dùng làm gì? | A=买新电脑 | B=办一个晚会 | C=给大家买水果 | C
 
 ## h5-20
 scene: h5-20
 cast: ni aina zhengximo
-narr: Di akhir pekan kamu membantu kelas dua bahasa untuk anak-anak yang diajar 艾娜. Putra 郑西莫 belajar dua bahasa, dan ia minta saranmu. | At weekends you help at the bilingual class for children that 艾娜 teaches. 郑西莫's son is learning two languages, and he asks you for advice. | ช่วงสุดสัปดาห์คุณไปช่วยชั้นเรียนสองภาษาสำหรับเด็กที่ 艾娜 สอน ลูกชายของ 郑西莫 กำลังเรียนสองภาษา เขาจึงขอคำแนะนำจากคุณ | Cuối tuần bạn phụ giúp lớp song ngữ cho trẻ em do 艾娜 dạy. Con trai của 郑西莫 đang học hai ngôn ngữ, anh ấy xin bạn lời khuyên.
+narr: Di akhir pekan kamu membantu kelas dua bahasa untuk anak-anak yang diajar 艾娜. Putra 郑西莫 ikut kelas itu, dan karena 郑西莫 sedang dinas, kamu mewakilinya di rapat orang tua TK anaknya. | At weekends you help at the bilingual class for children that 艾娜 teaches. 郑西莫's son is in the class, and since 郑西莫 is away on business, you go to his son's kindergarten parents' meeting for him. | ช่วงสุดสัปดาห์คุณไปช่วยชั้นเรียนสองภาษาสำหรับเด็กที่ 艾娜 สอน ลูกชายของ 郑西莫 ก็เรียนอยู่ที่นั่น และเพราะ 郑西莫 ไปทำงานต่างเมือง คุณจึงไปประชุมผู้ปกครองที่อนุบาลแทนเขา | Cuối tuần bạn phụ giúp lớp song ngữ cho trẻ em do 艾娜 dạy. Con trai của 郑西莫 cũng học ở đó, và vì 郑西莫 đi công tác nên bạn đi họp phụ huynh ở trường mẫu giáo thay anh ấy.
 task: Sarankan kepada 郑西莫 cara agar anaknya tetap suka belajar bahasa. | Suggest to 郑西莫 how to keep his child enjoying language learning. | แนะนำ 郑西莫 ถึงวิธีทำให้ลูกของเขายังชอบเรียนภาษา | Gợi ý cho 郑西莫 cách để con anh ấy vẫn thích học ngôn ngữ.
 try: 千万不要每天让孩子背很多单词。您可以把学习变成游戏，每天睡前陪他读十五分钟书。 | Qiānwàn búyào měi tiān ràng háizi bèi hěn duō dāncí. Nín kěyǐ bǎ xuéxí biànchéng yóuxì, měi tiān shuì qián péi tā dú shíwǔ fēnzhōng shū. | Jangan sampai tiap hari menyuruh anak menghafal banyak kosakata. Bapak bisa mengubah belajar menjadi permainan, dan setiap malam sebelum tidur menemaninya membaca lima belas menit. | Don't make a child memorise lots of words every day. You can turn learning into a game and read with him for fifteen minutes before bed every night. | อย่าให้เด็กท่องศัพท์เยอะ ๆ ทุกวันเลยค่ะ คุณเปลี่ยนการเรียนให้เป็นเกม แล้วทุกคืนก่อนนอนอ่านหนังสือกับเขาสิบห้านาทีค่ะ | Đừng ngày nào cũng bắt trẻ học thuộc thật nhiều từ. Anh có thể biến việc học thành trò chơi, mỗi tối trước khi ngủ đọc sách cùng cháu mười lăm phút.
 kw: 背 变成 游戏
@@ -473,4 +473,4 @@ new: 下个月幼儿园有新年晚会，需要家长参加。我该怎么跟孩
 nkw: 参加 准备
 pair: 变 变成
 pair: 兴趣 爱好
-story: 你建议郑西莫怎么做？ | Nǐ jiànyì Zhèng Xīmò zěnme zuò? | Apa saran kamu untuk 郑西莫? | What do you advise 郑西莫 to do? | คุณแนะนำให้ 郑西莫 ทำอย่างไร | Bạn khuyên 郑西莫 làm gì? | A=每天让孩子背单词 | B=把学习变成游戏 | C=让孩子上很多班 | B
+story: 老师说孩子在幼儿园哪方面还不太好？ | Lǎoshī shuō háizi zài yòu'éryuán nǎ fāngmiàn hái bú tài hǎo? | Kata guru, dalam hal apa anak itu masih kurang di TK? | What does the teacher say the child still finds hard at kindergarten? | ครูบอกว่าที่อนุบาลเด็กยังไม่ค่อยดีเรื่องอะไร | Cô giáo nói ở trường mẫu giáo đứa bé còn chưa ổn ở mặt nào? | A=不太愿意跟别的小朋友玩 | B=不好好吃饭 | C=不睡午觉 | A

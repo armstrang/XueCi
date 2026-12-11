@@ -378,7 +378,7 @@ rkw: 饭馆 欢迎
 new: 我们想在聚会上放以前的老照片。你那里有我们当时一起上课的照片吗？ | Wǒmen xiǎng zài jùhuì shàng fàng yǐqián de lǎo zhàopiàn. Nǐ nàlǐ yǒu wǒmen dāngshí yìqǐ shàngkè de zhàopiàn ma? | Kami mau memutar foto-foto lama di reuni. Kamu punya foto waktu kita sekelas dulu? | We want to show old photos at the reunion. Do you have photos from when we were in class together? | เราอยากฉายรูปเก่า ๆ ในงานเลี้ยง เธอมีรูปตอนเราเรียนด้วยกันไหมคะ | Bọn mình muốn chiếu ảnh cũ ở buổi họp lớp. Cậu có ảnh hồi mình học cùng nhau không?
 nkw: 照片 发
 pair: 竟然 突然
-story: 你觉得应该选哪种饭馆？ | Nǐ juéde yīnggāi xuǎn nǎ zhǒng fànguǎn? | Menurut kamu, restoran seperti apa yang sebaiknya dipilih? | What kind of restaurant do you think they should choose? | คุณคิดว่าควรเลือกร้านแบบไหน | Bạn nghĩ nên chọn nhà hàng thế nào? | A=最便宜的 | B=离地铁近、房间大的 | C=在学校里面的 | B
+story: 这次聚会大概有多少同学报名了？ | Zhè cì jùhuì dàgài yǒu duōshao tóngxué bàomíng le? | Kira-kira berapa teman sekelas yang sudah mendaftar reuni ini? | About how many classmates have signed up for the reunion? | งานเลี้ยงรุ่นครั้งนี้มีเพื่อนสมัครมาประมาณกี่คน | Khoảng bao nhiêu bạn học đã đăng ký buổi họp lớp này? | A=十多个 | B=五十多个 | C=二十多个 | C
 
 ## h4-17
 scene: h4-17
@@ -446,7 +446,7 @@ new: 学校说下学期一个房间住两位同学。你对室友有什么要求
 nkw: 互相 口语
 pair: 证明 说明
 pair: 申请 请
-story: 你想再留多长时间？ | Nǐ xiǎng zài liú duōcháng shíjiān? | Kamu ingin tinggal berapa lama lagi? | How much longer do you want to stay? | คุณอยากอยู่ต่ออีกนานเท่าไร | Bạn muốn ở thêm bao lâu? | A=半年 | B=一年 | C=两年 | B
+story: 交完材料以后要等多长时间？ | Jiāo wán cáiliào yǐhòu yào děng duō cháng shíjiān? | Setelah dokumen diserahkan, harus menunggu berapa lama? | After handing in the documents, how long is the wait? | หลังยื่นเอกสารแล้วต้องรอนานเท่าไร | Nộp xong hồ sơ thì phải đợi bao lâu? | A=七个工作日 | B=三个工作日 | C=一个月 | A
 
 ## h4-20
 scene: h4-20
