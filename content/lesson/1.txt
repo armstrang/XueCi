@@ -73,10 +73,7 @@ spot: 苹果 | 0.46 0.56
 spot: 面包 | 0.74 0.44
 spot: 钱 | 0.62 0.72
 spot: 手机 | 0.80 0.64
-pat: 1-046
-make: Kamu mau tahu harga susu itu. | You want to know how much that milk is. | คุณอยากรู้ราคานมกล่องนั้น | Bạn muốn biết giá hộp sữa kia. | 牛奶多少钱？ ; 那个牛奶多少钱？ ; 这个牛奶多少钱？
-make: Kamu belum tahu buah ini. Tanyakan. | You don't know this fruit. Ask what it is. | คุณไม่รู้จักผลไม้นี้ ถามดู | Bạn không biết loại quả này. Hãy hỏi. | 这是什么水果？ ; 这是什么？
-trap: order | 多少钱苹果？ | 苹果多少钱？ | Sebut barangnya dulu, baru 多少钱. | Name the thing first, then 多少钱. | พูดชื่อของก่อน แล้วค่อยตามด้วย 多少钱 | Nói tên món trước, rồi mới đến 多少钱.
+pat: 1-027
 msg: suhaimi | 苹果贵吗？你买了几个？ | Píngguǒ guì ma? Nǐ mǎi le jǐ ge? | Apelnya mahal? Kamu beli berapa? | Are the apples expensive? How many did you get? | แอปเปิลแพงไหม ซื้อมากี่ลูก | Táo có đắt không? Bạn mua mấy quả?
 reply: 不贵，很便宜！我买了六个。 | Bú guì, hěn piányi! Wǒ mǎi le liù ge. | Nggak mahal, murah kok! Aku beli enam. | Not expensive, they're cheap! I got six. | ไม่แพง ถูกมาก เราซื้อมาหกลูก | Không đắt, rẻ lắm! Mình mua sáu quả.
 rkw: 便宜 买 个
@@ -101,10 +98,7 @@ spot: 手机 | 0.60 0.50
 spot: 书 | 0.34 0.64
 spot: 桌子 | 0.46 0.76
 spot: 电脑 | 0.70 0.68
-pat: 1-044
-make: Bilang hari ini hari Rabu. | Say today is Wednesday. | บอกว่าวันนี้วันพุธ | Nói hôm nay là thứ Tư. | 今天星期三。 ; 今天是星期三。
-make: Bilang besok kamu ada kelas jam 9 pagi. | Say you have class at 9 a.m. tomorrow. | บอกว่าพรุ่งนี้คุณมีเรียนเก้าโมงเช้า | Nói mai bạn có tiết lúc chín giờ sáng. | 明天上午九点上课。 ; 我明天上午九点上课。 ; 我明天早上九点上课。
-trap: order | 我们三点下午明天见。 | 我们明天下午三点见。 | Waktu disebut dari besar ke kecil: hari, siang/sore, lalu jam. | Times go from big to small: day, part of the day, then the hour. | บอกเวลาจากใหญ่ไปเล็ก วัน ช่วงเวลา แล้วค่อยชั่วโมง | Thời gian nói từ lớn đến nhỏ: ngày, buổi, rồi đến giờ.
+pat: 1-005
 msg: liuxiaolu | 电影是明天下午三点的。我们两点半见，好吗？ | Diànyǐng shì míngtiān xiàwǔ sān diǎn de. Wǒmen liǎng diǎn bàn jiàn, hǎo ma? | Filmnya besok jam 3 sore. Kita ketemu jam setengah tiga, oke? | The movie's at 3 p.m. tomorrow. Let's meet at 2:30, OK? | หนังฉายพรุ่งนี้บ่ายสามโมงนะ เจอกันบ่ายสองโมงครึ่งได้ไหม | Phim chiếu lúc ba giờ chiều mai. Mình gặp nhau lúc hai rưỡi nhé?
 reply: 好！明天下午两点半见。 | Hǎo! Míngtiān xiàwǔ liǎng diǎn bàn jiàn. | Oke! Sampai besok jam setengah tiga. | OK! See you tomorrow at 2:30. | ได้ เจอกันพรุ่งนี้บ่ายสองโมงครึ่ง | Được! Mai gặp lúc hai rưỡi nhé.
 rkw: 好 半 见
@@ -129,10 +123,7 @@ spot: 哥哥 | 0.50 0.24
 spot: 手机 | 0.62 0.58
 spot: 电视 | 0.84 0.36
 spot: 桌子 | 0.46 0.78
-pat: 1-037
-make: Bilang kamu tidak punya adik laki-laki. | Say you don't have a younger brother. | บอกว่าคุณไม่มีน้องชาย | Nói rằng bạn không có em trai. | 我没有弟弟。
-make: Keluargamu ada lima orang. | There are five people in your family. | ครอบครัวของคุณมีห้าคน | Nhà bạn có năm người. | 我家有五口人。 ; 我们家有五口人。
-trap: choice | 我不有妹妹。 | 我没有妹妹。 | 有 tidak pakai 不: "tidak punya" = 没有. | 有 never takes 不: "don't have" is 没有. | 有 ไม่ใช้กับ 不 "ไม่มี" คือ 没有 | 有 không đi với 不: "không có" là 没有.
+pat: 1-004
 msg: suhaimi | 我哥哥是医生。你爸爸妈妈做什么工作？ | Wǒ gēge shì yīshēng. Nǐ bàba māma zuò shénme gōngzuò? | Kakakku dokter. Ayah ibumu kerja apa? | My brother's a doctor. What do your parents do? | พี่ชายเราเป็นหมอ พ่อแม่นายทำงานอะไร | Anh mình là bác sĩ. Bố mẹ bạn làm nghề gì?
 reply: 我爸爸是老师，我妈妈在公司工作。 | Wǒ bàba shì lǎoshī, wǒ māma zài gōngsī gōngzuò. | Ayahku guru, ibuku kerja di kantor. | My dad's a teacher and my mom works at a company. | พ่อเราเป็นครู แม่เราทำงานที่บริษัท | Bố mình là giáo viên, mẹ mình làm ở công ty.
 rkw: 爸爸 妈妈 工作
@@ -185,10 +176,7 @@ spot: 手机 | 0.38 0.58
 spot: 出租车 | 0.88 0.70
 spot: 椅子 | 0.18 0.80
 spot: 东西 | 0.28 0.72
-pat: 1-003
-make: Bilang kamu mau naik taksi. | Say you want to take a taxi. | บอกว่าคุณอยากนั่งแท็กซี่ | Nói rằng bạn muốn đi taxi. | 我要坐出租车。 ; 我想坐出租车。
-make: Bilang kamu mau pulang jam lima. | Say you want to go home at five. | บอกว่าคุณอยากกลับบ้านตอนห้าโมง | Nói rằng bạn muốn về nhà lúc năm giờ. | 我想五点回家。 ; 我要五点回家。
-trap: choice | 我不要坐出租车。 | 我不想坐出租车。 | "Tidak mau" untuk keinginan = 不想; 不要 terdengar seperti menolak atau melarang. | For "don't want to", say 不想; 不要 sounds like refusing or "don't!". | "ไม่อยาก" ใช้ 不想 ส่วน 不要 ฟังเหมือนปฏิเสธหรือห้าม | "Không muốn" dùng 不想; 不要 nghe như từ chối hoặc ngăn cấm.
+pat: 1-043
 msg: liuxiaolu | 你现在在哪儿？我开车去找你，好吗？ | Nǐ xiànzài zài nǎr? Wǒ kāichē qù zhǎo nǐ, hǎo ma? | Kamu sekarang di mana? Aku jemput naik mobil, ya? | Where are you now? I'll drive over and get you, OK? | ตอนนี้อยู่ไหน ฉันขับรถไปรับดีไหม | Bây giờ bạn ở đâu? Mình lái xe đến đón nhé?
 reply: 谢谢你！我想坐出租车回学校。 | Xièxie nǐ! Wǒ xiǎng zuò chūzūchē huí xuéxiào. | Makasih! Aku mau naik taksi saja ke kampus. | Thanks! I'll just take a taxi back to campus. | ขอบคุณนะ เราจะนั่งแท็กซี่กลับมหาวิทยาลัย | Cảm ơn bạn! Mình muốn đi taxi về trường.
 rkw: 想 坐 出租车
@@ -268,10 +256,7 @@ spot: 书 | 0.34 0.66
 spot: 衣服 | 0.18 0.52
 spot: 桌子 | 0.50 0.78
 spot: 猫 | 0.82 0.80
-pat: 1-022
-make: Ajak 苏海蜜 makan malam. | Suggest dinner to 苏海蜜. | ชวน 苏海蜜 ไปกินข้าวเย็น | Rủ 苏海蜜 đi ăn tối. | 我们去吃晚饭吧。 ; 我们吃晚饭吧。 ; 去吃晚饭吧。
-make: Ajak naik taksi saja. | Suggest taking a taxi. | ชวนนั่งแท็กซี่ไป | Rủ đi taxi. | 我们坐出租车吧。 ; 我们坐出租车去吧。 ; 坐出租车去吧。
-trap: choice | 我们六点见吗？ | 我们六点见吧！ | Untuk mengajak pakai 吧; 吗 hanya untuk bertanya ya atau tidak. | Use 吧 to suggest; 吗 only asks yes or no. | ชวนให้ใช้ 吧 ส่วน 吗 ใช้ถามใช่หรือไม่ | Rủ rê thì dùng 吧; 吗 chỉ để hỏi có hay không.
+pat: 1-010
 msg: aina | 你在哪儿呢？我和刘晓露都在饭店了！ | Nǐ zài nǎr ne? Wǒ hé Liú Xiǎolù dōu zài fàndiàn le! | Kamu di mana sih? Aku sama 刘晓露 sudah di restoran! | Where are you? 刘晓露 and I are already at the restaurant! | นายอยู่ไหนเนี่ย ฉันกับ 刘晓露 มาถึงร้านแล้วนะ | Bạn đang ở đâu thế? Mình với 刘晓露 đến nhà hàng rồi!
 reply: 对不起！我在出租车上，五分钟到。 | Duìbuqǐ! Wǒ zài chūzūchē shang, wǔ fēnzhōng dào. | Maaf! Aku di taksi, lima menit lagi sampai. | Sorry! I'm in a taxi, there in five minutes. | ขอโทษนะ เราอยู่บนแท็กซี่ อีกห้านาทีถึง | Xin lỗi! Mình đang trên taxi, năm phút nữa tới.
 rkw: 在 出租车 分钟

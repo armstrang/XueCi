@@ -17,10 +17,7 @@ spot: 电视 | 0.82 0.28
 spot: 桌子 | 0.66 0.68
 spot: 灯 | 0.16 0.30
 spot: 手机 | 0.40 0.58
-pat: 3-047
-make: Kamu di kamar. Minta resepsionis mengantar peta ke atas. | You're in your room. Ask the front desk to bring a map up. | คุณอยู่ในห้อง ขอให้แผนกต้อนรับเอาแผนที่ขึ้นมาให้ | Bạn ở trong phòng. Nhờ lễ tân mang một tấm bản đồ lên. | 能送一张地图上来吗？ ; 请送一张地图上来。 ; 请把地图送上来。
-make: Kamu di lobi, 刘晓露 masih di kamar atas. Suruh dia turun. | You're in the lobby and 刘晓露 is still upstairs in her room. Tell her to come down. | คุณอยู่ที่ล็อบบี้ 刘晓露 ยังอยู่ในห้องข้างบน บอกให้เธอลงมา | Bạn ở sảnh, 刘晓露 vẫn ở trên phòng. Bảo cô ấy xuống. | 你下来吧。 ; 你快下来吧。 ; 下来吧，我在楼下等你。
-trap: choice | 请把水送上去。 | 请把水送上来。 | Kamu di atas, jadi barangnya datang ke arahmu: 上来. 上去 itu kata staf di bawah. | You're upstairs, so things come toward you: 上来. 上去 is what the staff downstairs say. | คุณอยู่ข้างบน ของจึงขึ้นมาหาคุณ: 上来 ส่วน 上去 เป็นคำของพนักงานข้างล่าง | Bạn ở trên, đồ đi về phía bạn: 上来. 上去 là lời của nhân viên ở dưới.
+pat: 3-078
 msg: liuxiaolu | 我在楼下吃东西，你下来吗？ | Wǒ zài lóu xià chī dōngxi, nǐ xiàlai ma? | Aku lagi makan di bawah, kamu turun nggak? | I'm eating downstairs. Are you coming down? | ฉันกินข้าวอยู่ข้างล่าง นายจะลงมาไหม | Mình đang ăn ở dưới lầu, bạn xuống không?
 reply: 好，我马上下来！ | Hǎo, wǒ mǎshàng xiàlai! | Oke, aku segera turun! | OK, coming right down! | ได้ เดี๋ยวเราลงไปเลย | Ừ, mình xuống ngay!
 rkw: 马上 下来
@@ -43,10 +40,7 @@ spot: 桌子 | 0.56 0.70
 spot: 椅子 | 0.30 0.74
 spot: 水 | 0.76 0.56
 spot: 门 | 0.10 0.32
-pat: 3-051
-make: Bilang obat ini sudah kamu minum tiga hari. | Say you've been taking this medicine for three days. | บอกว่าคุณกินยานี้มาสามวันแล้ว | Nói bạn đã uống thuốc này ba ngày rồi. | 这个药我吃了三天了。 ; 我吃这个药吃了三天了。 ; 这个药我吃了三天。
-make: Kemarin kamu tidur dua belas jam. | Yesterday you slept for twelve hours. | เมื่อวานคุณนอนไปสิบสองชั่วโมง | Hôm qua bạn ngủ mười hai tiếng. | 我昨天睡了十二个小时。 ; 昨天我睡了十二个小时。
-trap: order | 我两天发烧了。 | 我发烧两天了。 | Lamanya ditaruh sesudah kata kerja, tidak di depan seperti "sudah dua hari demam". | The length of time goes after the verb, not before it. | ระยะเวลาวางหลังกริยา ไม่ได้วางข้างหน้า | Khoảng thời gian đặt sau động từ, không đặt trước.
+pat: 3-002
 msg: suhaimi | 医生怎么说？药要吃几天？ | Yīshēng zěnme shuō? Yào yào chī jǐ tiān? | Dokter bilang apa? Obatnya diminum berapa hari? | What did the doctor say? How many days of medicine? | หมอว่าไง ต้องกินยากี่วัน | Bác sĩ nói sao? Thuốc phải uống mấy ngày?
 reply: 只是感冒，药吃三天就好了。 | Zhǐshì gǎnmào, yào chī sān tiān jiù hǎo le. | Cuma flu, minum obat tiga hari pasti sembuh. | Just a cold. Three days of medicine and I'll be fine. | แค่หวัด กินยาสามวันก็หาย | Chỉ cảm thôi, uống thuốc ba ngày là khỏi.
 rkw: 感冒 吃 天
@@ -69,10 +63,7 @@ spot: 桌子 | 0.50 0.72
 spot: 椅子 | 0.18 0.80
 spot: 咖啡 | 0.76 0.64
 spot: 本子 | 0.44 0.66
-pat: 3-048
-make: Makanannya terlalu banyak, kamu tidak sanggup menghabiskannya. | There's too much food; you can't finish it. | อาหารเยอะเกินไป คุณกินไม่หมด | Đồ ăn nhiều quá, bạn ăn không hết. | 太多了，我吃不了。 ; 太多了，我吃不完。 ; 我吃不完。
-make: Tulisan di papan terlalu kecil, kamu tidak bisa melihatnya. | The writing on the board is too small; you can't see it. | ตัวหนังสือบนกระดานเล็กเกินไป คุณมองไม่เห็น | Chữ trên bảng nhỏ quá, bạn nhìn không thấy. | 我看不见。 ; 太小了，我看不见。 ; 黑板上的字我看不见。
-trap: avoid | 明天我不可以去。 | 明天我去不了。 | "Nggak bisa" karena ada halangan (rapat) = 去不了. 不可以 artinya "tidak boleh". | Can't because something is in the way (a meeting): 去不了. 不可以 means "not allowed". | "ไปไม่ได้" เพราะติดธุระ ใช้ 去不了 ส่วน 不可以 แปลว่า "ไม่อนุญาต" | Không đi được vì vướng việc (họp) thì dùng 去不了; 不可以 nghĩa là "không được phép".
+pat: 3-013
 msg: aina | 没关系！那我们换到星期五，怎么样？ | Méi guānxi! Nà wǒmen huàn dào xīngqīwǔ, zěnmeyàng? | Nggak apa-apa! Kita pindah ke Jumat, gimana? | No problem! Shall we move it to Friday? | ไม่เป็นไร งั้นเราเปลี่ยนเป็นวันศุกร์ดีไหม | Không sao! Vậy mình dời sang thứ Sáu nhé, được không?
 reply: 好，星期五中午见，这次我请客！ | Hǎo, xīngqīwǔ zhōngwǔ jiàn, zhè cì wǒ qǐngkè! | Oke, sampai ketemu Jumat siang, kali ini aku yang traktir! | OK, see you Friday at noon. It's my treat this time! | ได้ เจอกันวันศุกร์ตอนเที่ยง ครั้งนี้เราเลี้ยงเอง | Được, trưa thứ Sáu gặp nhé, lần này mình mời!
 rkw: 中午 见 请客
@@ -93,10 +84,7 @@ spot: 箱子 | 0.46 0.74
 spot: 自行车 | 0.84 0.66
 spot: 手机 | 0.70 0.44
 spot: 楼 | 0.20 0.20
-pat: 3-054
-make: Minta teman serumahmu menaruh barangnya di kamarmu. | Ask your flatmate to put the things in your room. | ขอให้เพื่อนร่วมห้องวางของไว้ในห้องของคุณ | Nhờ bạn cùng nhà để đồ trong phòng bạn. | 请把东西放在我的房间里。 ; 你把东西放在我房间里吧。
-make: Bilang PR-mu sudah selesai kamu kerjakan. | Say you've finished your homework. | บอกว่าคุณทำการบ้านเสร็จแล้ว | Nói bạn đã làm xong bài tập. | 我把作业写完了。 ; 我已经把作业写完了。
-trap: avoid | 我放东西在门口。 | 我把东西放在门口。 | Kita bilang "taruh barang di depan pintu", tapi bahasa Mandarin memakai 把: 把 + barang + 放在 + tempat. | English says "put the thing at the door", but Chinese uses 把: 把 + thing + 放在 + place. | ภาษาไทยพูดว่า "วางของไว้หน้าประตู" แต่ภาษาจีนใช้ 把: 把 + ของ + 放在 + ที่ | Tiếng Việt nói "để đồ trước cửa", nhưng tiếng Trung dùng 把: 把 + đồ + 放在 + nơi chốn.
+pat: 3-018
 msg: shiyou | 门口有你的东西，我帮你拿进来了。 | Ménkǒu yǒu nǐ de dōngxi, wǒ bāng nǐ ná jìnlai le. | Ada barangmu di depan pintu, sudah kubawa masuk. | Your package was at the door. I brought it in for you. | มีของของนายอยู่หน้าประตู เราช่วยยกเข้ามาให้แล้ว | Trước cửa có đồ của bạn, mình mang vào giúp rồi.
 reply: 太谢谢你了！里面是我妈妈给我买的书。 | Tài xièxie nǐ le! Lǐmian shì wǒ māma gěi wǒ mǎi de shū. | Makasih banyak! Isinya buku yang dibelikan ibuku. | Thanks so much! It's books my mom bought me. | ขอบใจมาก ข้างในเป็นหนังสือที่แม่ซื้อให้เรา | Cảm ơn bạn nhiều! Bên trong là sách mẹ mình mua cho mình.
 rkw: 谢谢 里面 书
@@ -197,10 +185,7 @@ spot: 电脑 | 0.70 0.50
 spot: 桌子 | 0.50 0.74
 spot: 本子 | 0.58 0.66
 spot: 灯 | 0.52 0.14
-pat: 3-045
-make: Bilang buku yang kamu beli kemarin seru sekali. | Say the book you bought yesterday is really interesting. | บอกว่าหนังสือที่คุณซื้อเมื่อวานน่าสนใจมาก | Nói quyển sách bạn mua hôm qua rất thú vị. | 我昨天买的书很有意思。 ; 昨天我买的书很有意思。
-make: Tanya: masakan yang dia buat enak nggak? | Ask whether the food he cooked is good. | ถามว่าอาหารที่เขาทำอร่อยไหม | Hỏi món anh ấy nấu có ngon không. | 他做的菜好吃吗？ ; 他做的饭好吃吗？
-trap: order | 电影我昨天看的很好看。 | 我昨天看的电影很好看。 | Kita bilang "film yang kutonton", tapi di bahasa Mandarin penjelasnya di depan: 我看的 + 电影. | English says "the film I saw", but Chinese puts the description first: 我看的 + 电影. | ภาษาไทยพูด "หนังที่เราดู" แต่ภาษาจีนเอาส่วนขยายไว้หน้า: 我看的 + 电影 | Tiếng Việt nói "phim mình xem", nhưng tiếng Trung đặt phần bổ nghĩa lên trước: 我看的 + 电影.
+pat: 3-047
 msg: liuxiaolu | 那个电影在哪儿能看到？我也想看。 | Nàge diànyǐng zài nǎr néng kàn dào? Wǒ yě xiǎng kàn. | Film itu bisa ditonton di mana? Aku juga mau nonton. | Where can I watch that film? I want to see it too. | หนังเรื่องนั้นดูได้ที่ไหน ฉันก็อยากดู | Phim đó xem ở đâu được? Mình cũng muốn xem.
 reply: 网上就能看，还有中文的字。 | Wǎngshang jiù néng kàn, hái yǒu Zhōngwén de zì. | Bisa ditonton online, ada teks Mandarinnya juga. | You can watch it online, and it has Chinese text too. | ดูออนไลน์ได้เลย มีซับภาษาจีนด้วย | Xem trên mạng được, còn có chữ tiếng Trung nữa.
 rkw: 网上 看 中文
@@ -248,10 +233,7 @@ spot: 筷子 | 0.66 0.70
 spot: 鸡蛋 | 0.30 0.62
 spot: 冰箱 | 0.86 0.36
 spot: 桌子 | 0.50 0.78
-pat: 3-012
-make: Bilang ujian hari ini agak susah. | Say today's test was fairly hard. | บอกว่าการสอบวันนี้ค่อนข้างยาก | Nói bài thi hôm nay khá khó. | 今天的考试比较难。 ; 今天的考试还比较难。
-make: Kemarin dingin, hari ini lebih dingin lagi. | Yesterday was cold, and today is even colder. | เมื่อวานหนาว วันนี้หนาวกว่าอีก | Hôm qua lạnh, hôm nay còn lạnh hơn. | 今天比昨天更冷。 ; 今天比昨天还冷。
-trap: overgen | 周末比平时比较方便。 | 周末比平时更方便。 | Dalam kalimat 比, jangan pakai 比较; pakai 更 atau 还. | In a 比 sentence, don't use 比较; use 更 or 还. | ในประโยค 比 ห้ามใช้ 比较 ให้ใช้ 更 หรือ 还 | Trong câu có 比, không dùng 比较; dùng 更 hoặc 还.
+pat: 3-008
 msg: suhaimi | 我也想上周末班！我们星期六一起去吧。 | Wǒ yě xiǎng shàng zhōumò bān! Wǒmen xīngqīliù yìqǐ qù ba. | Aku juga mau ikut kelas akhir pekan! Sabtu kita pergi bareng yuk. | I want to do the weekend class too! Let's go together on Saturday. | เราก็อยากเรียนคลาสวันเสาร์อาทิตย์ วันเสาร์ไปด้วยกันนะ | Mình cũng muốn học lớp cuối tuần! Thứ Bảy mình đi cùng nhé.
 reply: 好啊！平时上班比较忙，周末就方便多了。 | Hǎo a! Píngshí shàngbān bǐjiào máng, zhōumò jiù fāngbiàn duō le. | Oke! Hari kerja aku agak sibuk, akhir pekan jauh lebih enak. | Sure! Weekdays are pretty busy at work; weekends are much easier. | ได้เลย วันธรรมดาทำงานค่อนข้างยุ่ง เสาร์อาทิตย์สะดวกกว่าเยอะ | Được đó! Ngày thường đi làm khá bận, cuối tuần tiện hơn nhiều.
 rkw: 平时 比较 忙
@@ -274,10 +256,7 @@ spot: 冰箱 | 0.86 0.36
 spot: 水果 | 0.66 0.58
 spot: 啤酒 | 0.24 0.56
 spot: 桌子 | 0.48 0.76
-pat: 3-005
-make: Bilang ke teman serumahmu: kemarin dia sudah sangat membantumu. | Tell your flatmate they were a big help yesterday. | บอกเพื่อนร่วมห้องว่าเมื่อวานช่วยคุณได้มาก | Nói với bạn cùng nhà là hôm qua bạn ấy đã giúp bạn rất nhiều. | 你昨天帮了我很大的忙。 ; 昨天你帮了我一个大忙。
-make: Tanya dia: bisa bantu aku sedikit? | Ask him: can you do me a favour? | ถามเขาว่า ช่วยเราหน่อยได้ไหม | Hỏi cậu ấy: bạn giúp mình một việc được không? | 你能帮我一个忙吗？ ; 你能帮我个忙吗？ ; 能帮我一个忙吗？
-trap: overgen | 我帮忙你。 | 我帮你。 | 帮忙 tidak bisa langsung diikuti orang. Bilang 帮你 atau 帮你的忙. | 帮忙 can't take a person right after it. Say 帮你 or 帮你的忙. | 帮忙 ตามด้วยคนทันทีไม่ได้ ให้พูดว่า 帮你 หรือ 帮你的忙 | Sau 帮忙 không đặt người ngay được. Nói 帮你 hoặc 帮你的忙.
+pat: 3-054
 msg: shiyou | 桌子上的碗是你昨天用的吧？ | Zhuōzi shang de wǎn shì nǐ zuótiān yòng de ba? | Mangkuk di meja itu bekasmu kemarin, kan? | The bowls on the table are the ones you used yesterday, right? | ชามบนโต๊ะเป็นของที่นายใช้เมื่อวานใช่ไหม | Mấy cái bát trên bàn là bạn dùng hôm qua phải không?
 reply: 对不起，我忘了洗，现在马上去洗。 | Duìbuqǐ, wǒ wàng le xǐ, xiànzài mǎshàng qù xǐ. | Maaf, aku lupa cuci. Sekarang juga aku cuci. | Sorry, I forgot to wash them. I'll do it right now. | ขอโทษ เราลืมล้าง เดี๋ยวไปล้างเลย | Xin lỗi, mình quên rửa, giờ mình đi rửa ngay.
 rkw: 忘 洗 马上
@@ -351,10 +330,7 @@ spot: 门 | 0.12 0.44
 spot: 手机 | 0.76 0.64
 spot: 椅子 | 0.84 0.78
 spot: 箱子 | 0.30 0.80
-pat: 3-019
-make: Kamu menunggu sejam, busnya akhirnya datang. | You waited an hour, and the bus finally came. | คุณรอมาชั่วโมงหนึ่ง ในที่สุดรถเมล์ก็มา | Bạn đợi một tiếng, cuối cùng xe buýt cũng đến. | 公交车终于来了。 ; 我等了一个小时，公交车终于来了。 ; 车终于来了。
-make: PR-mu akhirnya selesai. | Your homework is finally done. | การบ้านของคุณเสร็จเสียที | Bài tập của bạn cuối cùng cũng xong. | 我终于写完作业了。 ; 作业终于写完了。 ; 我终于把作业写完了。
-trap: choice | 最后有热水了！ | 终于有热水了！ | "Akhirnya!" setelah lama menunggu = 终于. 最后 artinya "yang terakhir / di akhir urutan". | "At last!" after a long wait is 终于. 最后 means "last / at the end of a sequence". | "ในที่สุด!" หลังรอนานใช้ 终于 ส่วน 最后 แปลว่า "สุดท้าย" ตามลำดับ | "Cuối cùng cũng…!" sau khi chờ lâu là 终于; 最后 là "sau cùng" theo thứ tự.
+pat: 3-011
 msg: shiyou | 热水有了吗？我今天晚上想洗澡。 | Rè shuǐ yǒu le ma? Wǒ jīntiān wǎnshang xiǎng xǐzǎo. | Air panasnya sudah ada? Malam ini aku mau mandi. | Is there hot water now? I want a shower tonight. | น้ำร้อนมาแล้วยัง คืนนี้เราอยากอาบน้ำ | Có nước nóng chưa? Tối nay mình muốn tắm.
 reply: 有了！你回来就可以洗澡了。 | Yǒu le! Nǐ huílai jiù kěyǐ xǐzǎo le. | Sudah! Begitu pulang kamu bisa langsung mandi. | Yes! You can shower as soon as you're back. | มีแล้ว กลับมาก็อาบน้ำได้เลย | Có rồi! Bạn về là tắm được ngay.
 rkw: 回来 洗澡
