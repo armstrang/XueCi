@@ -110,7 +110,7 @@ h4-32 | role:客服:m | ni | Online shop assistant
 h4-33 | zhengximo | ni | Internship mentor
 h4-34 | role:客服:m | ni | Bank hotline agent
 h4-35 | liuxiaolu | ni | Close friend
-h4-36 | suhaimi | ni | Old classmate
+h4-36 | role:老朋友:f | ni | Old friend from the cooking group
 h4-37 | role:客户:m | ni | Client
 h4-38 | role:售票员:m | ni | Cinema ticket seller
 h4-39 | role:老师:f | ni | International office staff
@@ -121,7 +121,7 @@ h5-03 | wangdan | ni | International colleague
 h5-04 | liuxiaolu | ni | Tech friend
 h5-05 | zhengximo | ni | Teammate
 h5-06 | liuxiaolu | ni | University friend
-h5-07 | role:房东:f | ni | Landlord
+h5-07 | role:房东:m | ni | Landlord of the bigger flat
 h5-08 | aina | ni | Event organizer
 h5-09 | shiyou | ni | Discussion partner
 h5-10 | zhengximo | ni | Close friend
