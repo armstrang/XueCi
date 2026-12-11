@@ -27,7 +27,7 @@ PACK = os.path.join(ROOT, 'mobile', 'android', 'art_pack', 'src', 'main', 'asset
 LESSON = os.path.join(ROOT, 'content', 'lesson')
 
 from artlib import words_food, words_things, words_world, words_people, words_do  # noqa: E402,F401 (registers)
-from artlib.cast import person, face, huhu, NAMED, CAST  # noqa: E402
+from artlib.cast import person, face, huhu, NAMED, NI, CAST  # noqa: E402
 from artlib.ink import svg, fmt, tr  # noqa: E402
 from artlib.scenes import CHAPTERS, compose  # noqa: E402
 from artlib.wordbase import W  # noqa: E402
@@ -85,6 +85,12 @@ def cast_board():
     return svg(tr(body, 0, -BOARD_TOP), BOARD_W, BOARD_H)
 
 
+def ni_board():
+    """你's eight looks in a row (for Josh to look at)"""
+    body = ''.join(person(k, 32 + i * 48, 214, .85) for i, k in enumerate(NI))
+    return svg(tr(body, 0, -BOARD_TOP), BOARD_W, BOARD_H)
+
+
 def avatar(k):
     """a round-ready head-and-shoulders square (ArtImg.person)"""
     if k == 'huhu':
@@ -101,6 +107,13 @@ def sources():
         if k != 'huhu':
             files[f'cast/{k}-full.svg'] = svg(person(k, 50, 116, 1.0, arm='wave' if k == 'suhaimi' else 'down'), 100, 120)
             rows.append((k + '-full', CAST[k]['name'], f'cast/{k}-full.svg'))
+    for k in NI:  # 你's looks: the round avatar and the full figure
+        files[f'cast/{k}.svg'] = avatar(k)
+        rows.append((k, '你', f'cast/{k}.svg'))
+        files[f'cast/{k}-full.svg'] = svg(person(k, 50, 116, 1.0), 100, 120)
+        rows.append((k + '-full', '你', f'cast/{k}-full.svg'))
+    files['cast/ni-board.svg'] = ni_board()
+    rows.append(('ni-board', '你', 'cast/ni-board.svg'))
     files['cast/board.svg'] = cast_board()
     rows.append(('board', '', 'cast/board.svg'))
     spots = lesson_spots()

@@ -36,6 +36,21 @@ CAST.update({
     "boy": dict(name="", skin="#F0C39C", hair="#2A2220", top=ORANGE, bottom=INDIGO, shoe=SEAL, h=.62),
     "girl": dict(name="", skin="#E7B48A", hair="#3A2A24", top=PINK, bottom=INDIGO, shoe=SEAL, h=.6),
 })
+# 你 (the learner): a faceless ink figure, four looks per gender (Me.art = ni-<g><look>); the learner picks one.
+# Skin tones and clothes differ on purpose and stay apart from the named five. PENDING-JOSH: the eight looks.
+NI_LOOKS = {
+    "ni-m0": dict(name="你", skin="#E8BE98", hair="#2A2220", top="#6E8B74", bottom="#3B3533", shoe=INK, h=1.0),
+    "ni-m1": dict(name="你", skin="#C68E64", hair="#1E1714", top=OCHRE, bottom=INDIGO, shoe=WHITE, h=1.02),
+    "ni-m2": dict(name="你", skin="#F2CDA8", hair="#4A2E22", top="#7C93B0", bottom="#4A3F3A", shoe=INK, h=.99),
+    "ni-m3": dict(name="你", skin="#9A6342", hair="#1E1714", top=GREY, bottom="#3B3533", shoe=SEAL, h=1.03),
+    "ni-f0": dict(name="你", skin="#EDC4A0", hair="#2A2220", top="#C77D6A", bottom="#4A3F3A", shoe=INK, h=.95),
+    "ni-f1": dict(name="你", skin="#B97A50", hair="#1E1714", top="#7A8F6E", bottom=INDIGO, shoe=WHITE, h=.94),
+    "ni-f2": dict(name="你", skin="#F0C8A0", hair="#5A3A2A", top=INDIGO, bottom="#5A4D46", shoe=SEAL, h=.93),
+    "ni-f3": dict(name="你", skin="#D9A57C", hair="#8E6F86", top="#E9E2D6", bottom="#4A3F3A", shoe=INK, h=.95),
+}
+CAST.update(NI_LOOKS)
+NI = tuple(NI_LOOKS)
+
 HAIR_AS = {"dad": "man", "mom": "woman", "gpa": "elder", "gma": "teacher", "teenb": "doctor", "teeng": "woman",
            "boy": "kid", "girl": "girlhair"}
 NAMED = ("wangdan", "liuxiaolu", "suhaimi", "zhengximo", "aina")
@@ -46,6 +61,16 @@ HEAD_R = 11.5
 
 def _hair_back(k, c):
     k = HAIR_AS.get(k, k)
+    if k == "ni-m3":       # hood behind the neck
+        return path("M-16 -75Q-17 -65 0 -65Q17 -65 16 -75", "#5E5753")
+    if k == "ni-f0":       # long straight hair
+        return path("M-13 -88Q-14 -102 0 -102Q14 -102 13 -88L15 -62Q0 -58 -15 -62Z", c)
+    if k == "ni-f1":       # high ponytail
+        return path("M8 -97Q19 -101 20 -90Q21 -80 17 -72Q13 -80 13 -88Q12 -94 8 -97Z", c, 1.6)
+    if k == "ni-f2":       # chin-length bob
+        return path("M-14 -88Q-14.5 -103 0 -103Q14.5 -103 14 -88L14.5 -78Q14 -75 10 -76L-10 -76Q-14 -75 -14.5 -78Z", c)
+    if k == "ni-f3":       # headscarf over the head and shoulders
+        return path("M-15.5 -86Q-15.5 -105 0 -105Q15.5 -105 15.5 -86L18 -68Q0 -61 -18 -68Z", c)
     if k == "girlhair":   # two little bunches
         return circ(-12, -92, 5, c, 1.6) + circ(12, -92, 5, c, 1.6)
     if k == "liuxiaolu":   # long hair behind the head, gathered low
@@ -63,6 +88,25 @@ def _hair_back(k, c):
 
 def _hair_front(k, c):
     k = HAIR_AS.get(k, k)
+    if k == "ni-m0":       # short, even
+        return path("M-12 -87Q-11 -100 0 -100Q11 -100 12 -87Q6 -93 0 -93Q-6 -93 -12 -87Z", c)
+    if k == "ni-m1":       # close crop
+        return path("M-12 -88Q-10 -99 0 -99Q10 -99 12 -88Q8 -93 0 -93Q-8 -93 -12 -88Z", c)
+    if k == "ni-m2":       # long fringe swept to the right
+        return path("M-12 -86Q-13 -101 0 -101Q13 -101 12 -84Q8 -90 4 -92Q-4 -95 -12 -86Z", c)
+    if k == "ni-m3":       # knit cap
+        return (path("M-12.5 -89Q-12 -103 0 -103Q12 -103 12.5 -89Z", SEAL)
+                + line("M-12.5 -89H12.5", 3.2, "#8C3B2E") + circ(0, -104, 3, SEAL, 1.4))
+    if k == "ni-f0":       # fringe
+        return path("M-12 -87Q-11 -100 0 -100Q11 -100 12 -87Q4 -93 -12 -87Z", c)
+    if k == "ni-f1":       # swept back, a band at the top
+        return path("M-12 -88Q-11 -100 0 -100Q11 -100 12 -88Q6 -95 0 -95Q-6 -95 -12 -88Z", c) + \
+            rect(8, -99, 5, 3.4, SUN, 1, 1.1)
+    if k == "ni-f2":       # side parting and a small clip
+        return path("M-13 -88Q-12 -100 0 -100Q12 -100 13 -86Q6 -95 -3 -94Q-8 -93 -13 -88Z", c) + \
+            rect(6, -96, 5, 2.6, JADE, 1, 1)
+    if k == "ni-f3":       # the scarf frames the face
+        return path("M-12.6 -86Q-12.5 -101 0 -101Q12.5 -101 12.6 -86Q7 -96.5 0 -96.5Q-7 -96.5 -12.6 -86Z", c)
     if k == "girlhair":
         return path("M-12 -87Q-11 -100 0 -100Q11 -100 12 -87Q4 -95 -12 -87Z", c)
     if k == "wangdan":     # side parting: a sweep from the left
@@ -93,6 +137,8 @@ def _hair_front(k, c):
 
 
 def _face(k, mood):
+    if k.startswith("ni-"):  # 你 has no face: the learner is behind it
+        return ""
     if mood in ("sleep", "laugh"):   # closed eyes
         s = line("M-6 -85Q-4.2 -83 -2.4 -85M2.4 -85Q4.2 -83 6 -85", 1.3) if mood == "sleep" else \
             line("M-6 -84Q-4.2 -86.5 -2.4 -84M2.4 -84Q4.2 -86.5 6 -84", 1.3)
