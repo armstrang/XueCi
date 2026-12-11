@@ -1,0 +1,46 @@
+name: Content check
+
+# The content rules of v2.1 (Ultra Prompt doc 10): chapter dialogues within their level, every chapter's patterns
+# used in its dialogues, no duplicate dialogue titles, every core word with four meanings, licences for the
+# pictures, no secret word in public content. Runs only mobile/tool/check_content.py: it builds nothing.
+on:
+  pull_request:
+    paths:
+      - 'content/**'
+      - 'mobile/tool/check_content.py'
+      - 'mobile/tool/make_syllabus_core.py'
+      - 'mobile/tool/make_grammar.py'
+      - 'mobile/lib/app/syllabus.dart'
+      - 'mobile/lib/app/syllabus_core.g.dart'
+      - 'mobile/lib/app/syllabus_talk2.g.dart'
+      - '.github/workflows/content-check.yml'
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'content/**'
+      - 'mobile/tool/check_content.py'
+      - 'mobile/tool/make_syllabus_core.py'
+      - 'mobile/tool/make_grammar.py'
+      - 'mobile/lib/app/syllabus.dart'
+      - 'mobile/lib/app/syllabus_core.g.dart'
+      - 'mobile/lib/app/syllabus_talk2.g.dart'
+      - '.github/workflows/content-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install jieba
+        run: pip install jieba
+
+      - name: Check the content
+        run: python3 mobile/tool/check_content.py

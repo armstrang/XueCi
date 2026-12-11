@@ -51,8 +51,8 @@ def data():
     return out
 
 
-# readings the cut gets wrong in these lines: a name, the ordinal 一 of a floor
-bm.FIX.update({'xiǎolín': 'Xiǎo Lín', 'yì lóu': 'yī lóu'})
+# readings the cut gets wrong in these lines: names (王丹, the learner of content/story/cast.txt), the ordinal 一 of a floor
+bm.FIX.update({'xiǎolín': 'Xiǎo Lín', 'yì lóu': 'yī lóu', 'wáng dān': 'Wáng Dān', 'Wáng dān': 'Wáng Dān'})
 
 
 def py(s, cap=True):

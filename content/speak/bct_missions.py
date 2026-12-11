@@ -175,7 +175,7 @@ sc('ba-06', 2,
    [['当天', 'hari itu juga', 'the same day', 'วันเดียวกัน', 'ngay trong ngày'], ['第二天', 'keesokan harinya', 'the next day', 'วันรุ่งขึ้น', 'ngày hôm sau']])
 
 sc('ba-07', 2,
-   ['Minta tolong rekan kerja', 'Asking a colleague for help', 'ขอให้เพื่อนร่วมงานช่วย', 'Nhờ đồng nghiệp giúp'],
+   ['Minta rekan menerjemahkan laporan', 'Asking a coworker to translate a report', 'ขอให้เพื่อนร่วมงานช่วยแปลรายงาน', 'Nhờ đồng nghiệp dịch báo cáo'],
    ['Rekan satu tim', 'Teammate', 'เพื่อนร่วมทีม', 'Đồng nghiệp cùng nhóm'],
    [
        (['小李，你现在忙吗？能帮我一下吗？', 'Xiao Li, sedang sibuk? Bisa bantu sebentar?', 'Xiao Li, are you busy? Could you help me for a moment?', 'เสี่ยวหลี่ ตอนนี้ยุ่งไหม ช่วยฉันหน่อยได้ไหม', 'Tiểu Lý, bây giờ bạn bận không? Giúp mình một chút được không?'],

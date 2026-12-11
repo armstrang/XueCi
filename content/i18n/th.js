@@ -1643,6 +1643,14 @@ Object.assign(I18N.th, {
   bxFailMsg: 'ไม่เป็นไร ตั้งวันสอบครั้งต่อไปในหน้าสอบ BCT ได้',
 });
 
+// --- bab-hidup: p0 ---
+Object.assign(I18N.th, {
+  // one-line explanations of the interface's plain names, each shown once (lib/app/term_help.dart)
+  termMap: "แผนที่บท: ทุกบทในระดับของคุณ เรียงตั้งแต่ต้นจนจบ",
+  termJump: "เปลี่ยนระดับ: แบบทดสอบสั้นๆ ที่พาคุณไปยังระดับที่เหมาะ ถ้าคุณเก่งขึ้นจากนอกแอป",
+  termDone: "เสร็จแล้ว: คุณได้คำ ไวยากรณ์ และบทสนทนาของบทนั้นแล้ว",
+});
+
 /*<seal>*/
 Object.assign(I18N.th, {
   realmM: [

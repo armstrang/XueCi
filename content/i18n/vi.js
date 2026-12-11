@@ -1643,6 +1643,14 @@ Object.assign(I18N.vi, {
   bxFailMsg: 'Không sao. Đặt ngày thi tiếp theo trong phần thi BCT.',
 });
 
+// --- bab-hidup: p0 ---
+Object.assign(I18N.vi, {
+  // one-line explanations of the interface's plain names, each shown once (lib/app/term_help.dart)
+  termMap: "Bản đồ bài: mọi bài trong cấp của bạn, theo thứ tự.",
+  termJump: "Đổi cấp: bài kiểm tra ngắn đưa bạn đến đúng cấp nếu bạn đã tiến bộ ngoài ứng dụng.",
+  termDone: "Đã xong: bạn đã nắm từ, mẫu câu và hội thoại của bài đó.",
+});
+
 /*<seal>*/
 Object.assign(I18N.vi, {
   realmM: [

@@ -1662,6 +1662,14 @@ Object.assign(I18N.id, {
   bxFailMsg: 'Tidak apa-apa. Atur tanggal ujian berikutnya di Ujian BCT.',
 });
 
+// --- bab-hidup: p0 ---
+Object.assign(I18N.id, {
+  // one-line explanations of the interface's plain names, each shown once (lib/app/term_help.dart)
+  termMap: "Peta Bab: semua bab di levelmu, urut dari awal sampai akhir.",
+  termJump: "Pindah level: tes singkat untuk pindah ke level yang pas kalau kemampuanmu naik di luar aplikasi.",
+  termDone: "Selesai: kata, pola, dan dialog bab itu sudah kamu kuasai.",
+});
+
 /*<seal>*/
 Object.assign(I18N.id, {
   realmM: [

@@ -1663,6 +1663,14 @@ Object.assign(I18N.en, {
   bxFailMsg: 'That is fine. Set your next exam date in BCT Tests.',
 });
 
+// --- bab-hidup: p0 ---
+Object.assign(I18N.en, {
+  // one-line explanations of the interface's plain names, each shown once (lib/app/term_help.dart)
+  termMap: "Chapter Map: every chapter of your level, in order.",
+  termJump: "Change level: a short test that moves you to the right level if you grew outside the app.",
+  termDone: "Done: you have the chapter's words, patterns and dialogues.",
+});
+
 /*<seal>*/
 Object.assign(I18N.en, {
   realmM: [

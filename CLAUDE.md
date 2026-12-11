@@ -539,6 +539,14 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   ~0.7 s after the end (a crash is repaired at the next start); ring/notification streams are left alone on purpose
   (they share the ringer on many phones). Unverified on Josh's phone until he tests an alpha.
 
+## Content checks (v2.1, bab-hidup p0)
+
+- `python3 mobile/tool/check_content.py` (needs `jieba`; CI: `.github/workflows/content-check.yml`, PRs and non-main pushes only) checks: chapter dialogues use no word above their level unless `content/review/known_above.tsv` lists it (baseline; `--update-known` rewrites it, only when Josh approves new words), every chapter's grammar points fit its dialogues and the generated map is current, no duplicate talk titles per language, core words have 4 meanings, art manifest has a licence, and no sealed words in public content. Lesson/story blocks (`content/lesson/*.txt`, `content/story/h*.txt`) and `content/story/cast.txt` are checked leniently (fatal only with `--strict`).
+- Grammar placement since v2.1 (`make_syllabus_core.place_said`): a point goes only to a chapter whose dialogue sentences use it (a matching gives each chapter one first); points no dialogue uses stay in the grammar book only. A chapter must have at least one point, or the generator stops. Edit dialogues, never the placement rule.
+- Finished chapters stay finished: `syllabus_core_v2.g.dart` freezes the v2.0 maps (never edit it); `note['sy3']` runs once and adds every chapter that was done under them to `sy.dn`. Backups export `syv: 3`; restoring an older one (`syv` < 3) re-runs that step.
+- `TermHelp` (`term_help.dart`): one-line explanations of Peta Bab, Pindah level and Selesai, each shown once; seen terms live in `note['tm']`.
+- Cast: `content/story/cast.txt` (Wang Dan is the learner; roles `PENDING-JOSH`). Every cast hanzi must be in the font subset.
+
 ## Android release build
 
 - **R8 minification & resource shrinking** (`mobile/android/app/build.gradle.kts`, `mobile/android/gradle.properties`):

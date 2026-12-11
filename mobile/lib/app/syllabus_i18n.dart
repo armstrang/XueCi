@@ -18,10 +18,10 @@ class SyllabusCopy {
   // Navigation & headers
   String get titleHsk => _t('Peta Silabus', 'Syllabus Map', 'แผนที่หลักสูตร', 'Lộ trình học');
   String get titleBct => _t('Kurikulum Bisnis', 'Business Path', 'หลักสูตรธุรกิจ', 'Lộ trình thương mại');
-  String get mapBtn => _t('Peta 3D', '3D Path', 'แผนที่ 3D', 'Bản đồ 3D');
+  String get mapBtn => _t('Peta Bab', 'Chapter Map', 'แผนที่บท', 'Bản đồ bài');
   String get backHome => _t('Beranda', 'Home', 'หน้าหลัก', 'Trang chủ');
   String get stage0Tab => _t('Tahap 0', 'Stage 0', 'ขั้น 0', 'Giai đoạn 0');
-  String get realmJumpBtn => _t('Loncat Ranah', 'Jump Level', 'ข้ามระดับ', 'Nhảy cấp');
+  String get realmJumpBtn => _t('Pindah level', 'Change level', 'เปลี่ยนระดับ', 'Đổi cấp');
   String get freePracticeHead => _t('Latihan Bebas & Kamus', 'Free Practice & Dictionary', 'ฝึกอิสระและพจนานุกรม', 'Luyện tự do & Từ điển');
   String get freePracticeSub => _t('Di luar jalur utama', 'Outside main path', 'นอกเส้นทางหลัก', 'Ngoài lộ trình chính');
 
@@ -209,15 +209,15 @@ class SyllabusCopy {
   String get testOutPromptMeaning => _t('Pilih arti yang tepat:', 'Pick the right meaning:', 'เลือกความหมายที่ถูกต้อง:', 'Chọn nghĩa đúng:');
   String get testOutPromptPinyin => _t('Pilih bacaan Pinyin yang tepat:', 'Pick the right Pinyin:', 'เลือกพินอินที่ถูกต้อง:', 'Chọn Pinyin đúng:');
 
-  String get realmJumpTitle => _t('Uji Loncat Ranah', 'Level Jump Test', 'สอบข้ามระดับ', 'Thi nhảy cấp');
+  String get realmJumpTitle => _t('Tes pindah level', 'Change-level test', 'สอบเปลี่ยนระดับ', 'Thi đổi cấp');
   String get realmJumpDesc => _t(
-    'Khusus jika kemampuan Mandarin-mu meningkat pesat di luar aplikasi. Tes adaptif ini akan menempatkan silabusmu langsung di ranah yang sesuai (jeda 14 hari sekali).',
+    'Khusus jika kemampuan Mandarin-mu meningkat pesat di luar aplikasi. Tes adaptif ini akan menempatkan silabusmu langsung di level yang sesuai (jeda 14 hari sekali).',
     'For learners whose Mandarin grew fast outside the app. This adaptive test places your syllabus at the right level (14-day cooldown).',
     'สำหรับผู้ที่พัฒนาเร็วจากนอกแอป แบบทดสอบนี้จะวางหลักสูตรให้ตรงระดับทันที (เว้นระยะ 14 วัน)',
     'Dành cho người tiến bộ nhanh ngoài ứng dụng. Bài kiểm tra thích ứng đặt lộ trình đúng cấp ngay (chờ 14 ngày).',
   );
   String realmJumpWait(int days) => _t('Tersedia $days hari lagi', 'Available in $days days', 'ใช้ได้อีกครั้งในอีก $days วัน', 'Mở lại sau $days ngày');
-  String get realmJumpGo => _t('Mulai Tes Loncat Ranah', 'Start Level Jump Test', 'เริ่มสอบข้ามระดับ', 'Bắt đầu thi nhảy cấp');
+  String get realmJumpGo => _t('Mulai tes pindah level', 'Start the change-level test', 'เริ่มสอบเปลี่ยนระดับ', 'Bắt đầu thi đổi cấp');
   String get realmExamGateHsk => _t('Ujian Ranah · 圆满', 'Realm Exam · 圆满', 'สอบเลื่อนขั้น · 圆满', 'Thi lên cấp · 圆满');
   String get realmExamGateBct => _t('Ujian Pangkat BCT', 'BCT Rank Exam', 'สอบเลื่อนตำแหน่ง BCT', 'Thi thăng bậc BCT');
   String get realmExamWaitDesc => _t(
@@ -270,10 +270,10 @@ class SyllabusCopy {
   String moduleN(int n) => _t('Modul $n', 'Module $n', 'โมดูล $n', 'Mô-đun $n');
   String lessonN(int n) => _t('Pelajaran 0.$n', 'Lesson 0.$n', 'บทเรียน 0.$n', 'Bài 0.$n');
   String scrollSub(String lvTag, int done, int total) => _t(
-    '$lvTag · $done/$total bab tercap',
-    '$lvTag · $done/$total sealed',
-    '$lvTag · ประทับตรา $done/$total บท',
-    '$lvTag · Đóng dấu $done/$total bài',
+    '$lvTag · $done/$total bab selesai',
+    '$lvTag · $done/$total done',
+    '$lvTag · เสร็จ $done/$total บท',
+    '$lvTag · Xong $done/$total bài',
   );
   String get scrollHint => _t('Geser gulungan', 'Swipe the scroll', 'เลื่อนม้วนภาพ', 'Vuốt cuộn tranh');
   String scrollLabel(String lvTag) => _t(
@@ -283,7 +283,7 @@ class SyllabusCopy {
     'Cuộn tranh $lvTag. Vuốt trái hoặc phải để xem mọi bài.',
   );
   String phaseJump(String name) => _t('Ke $name', 'Go to $name', 'ไปที่ $name', 'Đến $name');
-  String stateSealed() => _t('tercap', 'sealed', 'ประทับตราแล้ว', 'đã đóng dấu');
+  String stateSealed() => _t('selesai', 'done', 'เสร็จแล้ว', 'đã xong');
   String stateActive() => _t('sedang dipelajari', 'in progress', 'กำลังเรียน', 'đang học');
   String stateTestOut() => _t('bisa diuji loncat', 'can be tested out', 'สอบข้ามได้', 'có thể thi nhảy');
   String stateLocked() => _t('terkunci', 'locked', 'ล็อกอยู่', 'đang khóa');

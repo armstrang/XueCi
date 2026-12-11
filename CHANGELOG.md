@@ -2,6 +2,12 @@
 
 Regular changes to main produce alpha test builds. An explicitly authorized final release publishes the signed APK to GitHub and prepares a Play-signed bundle.
 
+## v2.1.0 (in progress)
+
+- Every chapter now practises only the grammar patterns that its own conversations really use, and each conversation was checked so every chapter has at least one. Patterns no conversation uses yet stay in the grammar book. Chapters you already finished stay finished.
+- Clearer names: the map is now the Chapter Map, the level test is Change level, and a finished chapter says Done. Each name is explained once, in one line, the first time you see it.
+- Wang Dan is now the learner's name in the conversations, and a few conversations got clearer titles.
+
 ## v2.0.6
 
 - A lighter install from Google Play: the offline speech model is no longer part of the app download. Google Play fetches it once, the first time you open a speaking screen, and shows how far it is. Until then, and if it can't be fetched, the phone's own recognizer listens.

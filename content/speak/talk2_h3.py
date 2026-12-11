@@ -62,7 +62,7 @@ sc('h3-23', 'h3-03',
    ['Mengubah jam bimbingan dengan guru', 'Moving a meeting with a teacher', 'เลื่อนเวลานัดกับอาจารย์', 'Đổi giờ gặp thầy giáo'],
    ['Guru pembimbing', 'Teacher', 'อาจารย์ที่ปรึกษา', 'Thầy giáo'],
    [
-       (['喂，是小林吗？我们约好今天下午三点在办公室见面，你还记得吧？', 'Halo, Xiao Lin, ya? Kita janjian ketemu di kantor hari ini jam tiga sore, masih ingat kan?', 'Hello, is that Xiao Lin? We agreed to meet in my office at three this afternoon, remember?', 'ฮัลโหล เสี่ยวหลินใช่ไหม เรานัดเจอกันที่ห้องทำงานบ่ายสามโมงวันนี้ ยังจำได้ใช่ไหม', 'Alô, Tiểu Lâm phải không? Chúng ta hẹn gặp ở văn phòng lúc ba giờ chiều nay, em còn nhớ chứ?'],
+       (['喂，是王丹吗？我们约好今天下午三点在办公室见面，你还记得吧？', 'Halo, Wang Dan, ya? Kita janjian ketemu di kantor hari ini jam tiga sore, masih ingat kan?', 'Hello, is that Wang Dan? We agreed to meet in my office at three this afternoon, remember?', 'ฮัลโหล หวังตันใช่ไหม เรานัดเจอกันที่ห้องทำงานบ่ายสามโมงวันนี้ ยังจำได้ใช่ไหม', 'Alô, Vương Đan phải không? Chúng ta hẹn gặp ở văn phòng lúc ba giờ chiều nay, em còn nhớ chứ?'],
         [('老师', 'Pak Guru', 'teacher', 'อาจารย์', 'thầy'), ('作业', 'tugas', 'homework', 'การบ้าน', 'bài tập')],
         '记得|对不起|不好意思|作业|晚一点|来不及|改',
         ['老师，对不起，我的作业还没写完，能不能晚一点见面？', 'Pak, maaf, tugas saya belum selesai. Bisa ketemu sedikit lebih lambat?', 'Sorry, teacher, I have not finished my homework yet. Could we meet a bit later?', 'ขอโทษครับอาจารย์ การบ้านผมยังทำไม่เสร็จ ขอเจอช้าหน่อยได้ไหมครับ', 'Thưa thầy, em xin lỗi, bài tập em chưa làm xong, thầy cho em gặp muộn hơn một chút được không ạ?']),
@@ -131,7 +131,7 @@ sc('h3-25', 'h3-05',
    [['明天上午', 'besok pagi', 'tomorrow morning', 'พรุ่งนี้เช้า', 'vào sáng mai'], ['这个周五', 'Jumat ini', 'this Friday', 'วันศุกร์นี้', 'vào thứ Sáu này']])
 
 sc('h3-26', 'h3-08',
-   ['Meminjam buku di perpustakaan', 'Borrowing books at the library', 'ยืมหนังสือที่ห้องสมุด', 'Mượn sách ở thư viện'],
+   ['Meminjam buku sejarah', 'Borrowing a history book', 'ยืมหนังสือประวัติศาสตร์', 'Mượn sách lịch sử'],
    ['Petugas perpustakaan', 'Librarian', 'บรรณารักษ์', 'Thủ thư'],
    [
        (['你好，欢迎来图书馆。你想借什么书？', 'Halo, selamat datang di perpustakaan. Mau pinjam buku apa?', 'Hello, welcome to the library. What would you like to borrow?', 'สวัสดีค่ะ ยินดีต้อนรับสู่ห้องสมุด อยากยืมหนังสืออะไรคะ', 'Xin chào, chào mừng đến thư viện. Bạn muốn mượn sách gì?'],

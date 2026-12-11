@@ -11,6 +11,7 @@ import '../app/grammar.dart' show GPoint;
 import '../app/syllabus.dart';
 import '../app/syllabus_i18n.dart';
 import '../app/syllabus_content.dart';
+import '../app/term_help.dart';
 import 'daily_talk.dart' show dailyStart;
 import 'focus.dart' show Capsule;
 import 'glass.dart';
@@ -309,6 +310,11 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
     final isBct = app.bctMode;
     final v = isBct ? _bctView(context, p, copy) : (_selectedLv == 0 ? _stage0View(context, p, copy) : _hskView(context, p, copy));
     final hp = (mq.size.width - 640) / 2 > 16 ? (mq.size.width - 640) / 2 : 16.0;
+    // the plain names on this page, each explained once (v2.1)
+    final terms = [
+      if (TermHelp.show(app, TermHelp.jump)) TermHelp.jump,
+      if (v.done > 0 && TermHelp.show(app, TermHelp.done)) TermHelp.done,
+    ];
 
     final chips = isBct
         ? [
@@ -351,6 +357,7 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
               lead: chips,
             ),
           ),
+          for (final t in terms) Padding(padding: EdgeInsets.fromLTRB(hp + 4, 8, hp, 0), child: TermLine(TermHelp.text(app, t))),
           for (final w in v.top) Padding(padding: EdgeInsets.fromLTRB(hp, 8, hp, 0), child: w),
           const SizedBox(height: 10),
           Padding(padding: EdgeInsets.symmetric(horizontal: hp - 8 < 4 ? 4 : hp - 8), child: v.scroll),
@@ -1450,7 +1457,7 @@ class _TestOutSheetState extends State<_TestOutSheet> {
 }
 
 /// Compact 2-way harmony card shared by Soul Sea (识海) and BCT Stats (商海):
-/// displays Syllabus chapter completion + 5-skill balance + 1-tap Peta 3D button.
+/// displays Syllabus chapter completion + 5-skill balance + 1-tap Peta Bab (chapter map) button.
 class SyllabusSoulCard extends StatelessWidget {
   const SyllabusSoulCard({super.key});
 
@@ -1803,6 +1810,25 @@ class _ChapterCard extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// a one-line explanation of a plain name, shown the first time it is on screen ([TermHelp], v2.1)
+class TermLine extends StatelessWidget {
+  final String text;
+  const TermLine(this.text, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Th.of(context).p;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(padding: const EdgeInsets.only(top: 1), child: Icon2(I.star, size: 13, color: p.gold)),
+        const SizedBox(width: 6),
+        Expanded(child: Text(text, style: F.s(12, c: p.soft, h: 1.3))),
+      ],
     );
   }
 }

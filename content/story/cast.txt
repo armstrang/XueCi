@@ -1,0 +1,10 @@
+# The fixed cast of the chapter dialogues, lessons and stories (docs/bab-hidup.md; names and genders by Josh).
+# PENDING-JOSH: the roles below are a proposal (Ultra Prompt doc 5.3); Josh approves or changes them.
+# Everyone else (teacher, waiter, landlord…) stays unnamed, so these five stay the centre.
+# id | hanzi | pinyin | gender m/f | role id | role en | role th | role vi | look (for the art)
+huhu | 虎虎 | Hǔhu | - | narator, anak harimau | narrator, a tiger cub | ผู้เล่าเรื่อง ลูกเสือ | người kể chuyện, hổ con | tiger cub, 王 on forehead
+wangdan | 王丹 | Wáng Dān | m | tokoh utama: pindah ke kota baru untuk kuliah, lalu magang dan bekerja | main character: moves to a new city to study, then interns and works | ตัวเอก ย้ายมาเมืองใหม่เพื่อเรียน แล้วฝึกงานและทำงาน | nhân vật chính: chuyển đến thành phố mới để học, rồi thực tập và đi làm | side-parted hair, round glasses
+liuxiaolu | 刘晓露 | Liú Xiǎolù | f | teman sekelas Wang Dan, lalu rekan satu tim | Wang Dan's classmate, later his teammate | เพื่อนร่วมชั้นของหวังตัน ต่อมาเป็นเพื่อนร่วมทีม | bạn cùng lớp của Vương Đan, sau là đồng đội | low ponytail, purple cardigan
+suhaimi | 苏海蜜 | Sū Hǎimì | m | teman sekamar Wang Dan, suka makan dan jalan-jalan | Wang Dan's roommate, loves food and trips | เพื่อนร่วมห้องของหวังตัน ชอบกินและเที่ยว | bạn cùng phòng của Vương Đan, mê ăn uống và đi chơi | curly hair, orange hoodie
+zhengximo | 郑西莫 | Zhèng Xīmò | m | manajer di kantor tempat Wang Dan magang lalu bekerja | manager at the office where Wang Dan interns, then works | ผู้จัดการที่ออฟฟิศที่หวังตันฝึกงานแล้วทำงาน | quản lý ở văn phòng nơi Vương Đan thực tập rồi làm việc | greying temples, square glasses, dark suit, tie
+aina | 艾娜 | Ài Nà | f | mahasiswi dari Indonesia, teman sekelas | a student from Indonesia, a classmate | นักศึกษาจากอินโดนีเซีย เพื่อนร่วมชั้น | sinh viên đến từ Indonesia, bạn cùng lớp | bob with a yellow headband, jade shirt, tote bag
