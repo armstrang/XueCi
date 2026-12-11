@@ -1733,6 +1733,8 @@ Object.assign(I18N.th, {
   lsRecAgain: 'อัดใหม่',
   lsRecSaved: 'บันทึกเสียงของคุณสำหรับประโยคนี้แล้ว',
   lsPlayMine: 'เล่นบทสนทนาด้วยเสียงของคุณ',
+  meDelVoice: 'ลบเสียงที่ฉันอัดไว้',
+  meDelVoiceDone: 'ลบเสียงที่อัดไว้แล้ว',
   lsPlayStop: 'หยุด',
   lsReplyT: n => `ข้อความจาก ${n}`,
   lsHelp: 'ช่วยหน่อย',

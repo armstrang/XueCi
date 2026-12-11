@@ -208,6 +208,24 @@ class TalkRecording(
         }
     }
 
+    /** Keeps the last recording as a WAV file at [file] (written off the UI thread); false when there is none. */
+    fun keep(file: File, done: (Boolean) -> Unit) {
+        val data = pcm
+        if (data == null) {
+            done(false)
+            return
+        }
+        io.execute {
+            val ok = runCatching {
+                file.parentFile?.mkdirs()
+                val tmp = File(file.parentFile, file.name + ".part")
+                writeWav(tmp, data)
+                check(tmp.renameTo(file) || (file.delete() && tmp.renameTo(file)))
+            }.isSuccess
+            main.post { done(ok) }
+        }
+    }
+
     fun position(): Int = runCatching { player?.currentPosition }.getOrNull() ?: requestedPosition
 
     fun seek(milliseconds: Int) {
@@ -247,11 +265,7 @@ class TalkRecording(
         io.execute {
             val file = try {
                 val f = File.createTempFile(PREFIX, ".wav", appCtx.cacheDir)
-                val header = ByteBuffer.allocate(44).order(ByteOrder.LITTLE_ENDIAN)
-                header.put("RIFF".toByteArray()).putInt(36 + data.size).put("WAVEfmt ".toByteArray())
-                header.putInt(16).putShort(1).putShort(1).putInt(RATE).putInt(RATE * 2).putShort(2).putShort(16)
-                header.put("data".toByteArray()).putInt(data.size)
-                f.outputStream().use { it.write(header.array()); it.write(data) }
+                writeWav(f, data)
                 f
             } catch (_: Exception) {
                 null
@@ -388,6 +402,15 @@ class TalkRecording(
         private const val MAX_SECONDS = 30
         private const val MIN_BYTES = RATE * 2 * 3 / 10 // 300 ms
         private const val PREFIX = "bct-voice-"
+
+        /** 16 kHz mono 16-bit PCM as a WAV file */
+        fun writeWav(f: File, data: ByteArray) {
+            val header = ByteBuffer.allocate(44).order(ByteOrder.LITTLE_ENDIAN)
+            header.put("RIFF".toByteArray()).putInt(36 + data.size).put("WAVEfmt ".toByteArray())
+            header.putInt(16).putShort(1).putShort(1).putInt(RATE).putInt(RATE * 2).putShort(2).putShort(16)
+            header.put("data".toByteArray()).putInt(data.size)
+            f.outputStream().use { it.write(header.array()); it.write(data) }
+        }
 
         /** Eagerly clean orphaned temp files left behind after a crash, off the UI thread. */
         fun cleanupStaleCache(context: Context) {

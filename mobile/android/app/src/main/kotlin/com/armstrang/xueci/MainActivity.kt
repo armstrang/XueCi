@@ -108,6 +108,9 @@ class MainActivity : FlutterActivity() {
         )
     }
 
+    private val ownVoice: OwnVoice by lazy { OwnVoice(applicationContext) }
+    private var ownUsed = false
+
     private val listener: Listen by lazy {
         Listen(this) { ev -> invokeUi("listenEv", ev) }
     }
@@ -364,10 +367,27 @@ class MainActivity : FlutterActivity() {
                     listener.unmuteNow()
                     speech.stop()
                     talkRecording.pause()
+                    if (ownUsed) ownVoice.stop()
                     val name = call.argument<String>("name") ?: ""
                     voicePack.play(name, call.argument<Boolean>("slow") == true) { ok -> result.success(ok) }
                 }
-                "voiceStop" -> { if (voiceUsed) voicePack.stop(); result.success(null) }
+                "voiceStop" -> { if (voiceUsed) voicePack.stop(); if (ownUsed) ownVoice.stop(); result.success(null) }
+                // the learner's own recordings of 你's lines (OwnVoice): keep the last talkRecord, play, list, delete
+                "ownKeep" -> {
+                    ownUsed = true
+                    val f = ownVoice.file(call.arguments as? String ?: "")
+                    if (f == null) result.success(false) else talkRecording.keep(f) { ok -> result.success(ok) }
+                }
+                "ownPlay" -> {
+                    ownUsed = true
+                    listener.unmuteNow()
+                    speech.stop()
+                    talkRecording.pause()
+                    if (voiceUsed) voicePack.stop()
+                    ownVoice.play(call.arguments as? String ?: "") { ok -> result.success(ok) }
+                }
+                "ownList" -> { ownUsed = true; result.success(ownVoice.list()) }
+                "ownDelete" -> { ownUsed = true; ownVoice.delete(call.arguments as? String); result.success(null) }
                 "talkRecord" -> {
                     if (micGranted()) recordTalk(result)
                     else if (talkMicResult == null) {
@@ -695,6 +715,7 @@ class MainActivity : FlutterActivity() {
     override fun onPause() {
         speech.stop()
         if (voiceUsed) voicePack.stop()
+        if (ownUsed) ownVoice.stop()
         neuralAsr.cancelLive()
         listener.end()
         talkRecording.stop()
@@ -709,6 +730,7 @@ class MainActivity : FlutterActivity() {
         driveSync.release()
         talkRecording.release()
         if (voiceUsed) voicePack.release()
+        if (ownUsed) ownVoice.release()
         neuralAsr.release()
         listener.release()
         uiSound.release()

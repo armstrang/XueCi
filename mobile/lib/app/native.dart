@@ -253,6 +253,17 @@ class Native {
       await _call<bool>('voicePlay', {'name': name, 'slow': slow}) ?? false;
   Future<void> voiceStop() => _call('voiceStop');
 
+  // ---- the learner's own recordings of 你's lines (v2.1 你, OwnVoice.kt) ----
+  /// keeps the last [talkRecord] as the line [name]; false when there was none or it could not be written
+  Future<bool> ownKeep(String name) async => await _call<bool>('ownKeep', name) ?? false;
+
+  /// plays the line [name]; true once heard (or stopped), false when there is no such recording
+  Future<bool> ownPlay(String name) async => await _call<bool>('ownPlay', name) ?? false;
+  Future<List<String>> ownList() async => [for (final x in await _call<List<Object?>>('ownList') ?? const []) '$x'];
+
+  /// deletes the line [name], or every recording when null
+  Future<void> ownDelete([String? name]) => _call('ownDelete', name);
+
   Future<bool> talkAudioSupported() async => await _talkCall<bool>('talkAudioSupported') ?? false;
   Future<bool> talkDownloadOnDevice() async => await _talkCall<bool>('talkDownloadOnDevice') ?? false;
   Future<Map<Object?, Object?>?> talkRecord() => _talkCall<Map<Object?, Object?>>('talkRecord');

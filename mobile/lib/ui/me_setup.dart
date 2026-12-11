@@ -9,6 +9,7 @@ import '../app/haptics.dart';
 import '../app/me.dart';
 import 'art_img.dart';
 import 'kit.dart' show SegPill;
+import '../app/own_voice.dart';
 import 'lesson/common.dart' show LCard, LMain;
 import 'glass.dart';
 import 'sheet.dart';
@@ -125,6 +126,23 @@ class _MeSetupState extends State<MeSetup> {
           ),
           const SizedBox(height: 10),
           LMain(label: t.meSave, onTap: _save),
+          // 你's lines recorded in the learner's own voice stay on the phone; one tap deletes them all
+          FutureBuilder<Set<String>>(
+            future: OwnVoice.instance.known(),
+            builder: (context, snap) => (snap.data?.isNotEmpty ?? false)
+                ? Center(
+                    child: TextButton(
+                      onPressed: () async {
+                        await OwnVoice.instance.deleteAll();
+                        if (!context.mounted) return;
+                        ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(t.meDelVoiceDone)));
+                        setState(() {});
+                      },
+                      child: Text(t.meDelVoice),
+                    ),
+                  )
+                : const SizedBox.shrink(),
+          ),
         ],
       ),
     );

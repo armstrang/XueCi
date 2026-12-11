@@ -1753,6 +1753,8 @@ Object.assign(I18N.en, {
   lsRecAgain: 'Record again',
   lsRecSaved: 'Your voice is saved for this line',
   lsPlayMine: 'Play the dialogue with your voice',
+  meDelVoice: 'Delete my voice recordings',
+  meDelVoiceDone: 'Your voice recordings are deleted',
   lsPlayStop: 'Stop',
   lsReplyT: n => `A message from ${n}`,
   lsHelp: 'Help',

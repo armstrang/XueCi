@@ -736,6 +736,8 @@ mixin L10Keys {
   String get mcT => s('mcT');
   String mcWait(Object? a0) => f('mcWait', [a0]);
   String get meCountry => s('meCountry');
+  String get meDelVoice => s('meDelVoice');
+  String get meDelVoiceDone => s('meDelVoiceDone');
   String meEdit(Object? a0) => f('meEdit', [a0]);
   String get meFemale => s('meFemale');
   String get meGender => s('meGender');

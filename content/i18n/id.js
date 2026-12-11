@@ -1752,6 +1752,8 @@ Object.assign(I18N.id, {
   lsRecAgain: 'Rekam ulang',
   lsRecSaved: 'Suaramu tersimpan untuk kalimat ini',
   lsPlayMine: 'Putar dialog dengan suaramu',
+  meDelVoice: 'Hapus rekaman suaraku',
+  meDelVoiceDone: 'Rekaman suaramu sudah dihapus',
   lsPlayStop: 'Hentikan',
   lsReplyT: n => `Pesan dari ${n}`,
   lsHelp: 'Bantu',

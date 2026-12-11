@@ -12,6 +12,9 @@ import 'package:flutter/material.dart';
 import '../../app/app.dart';
 import '../../app/haptics.dart';
 import '../../app/lesson.dart';
+import '../../app/native.dart';
+import '../../app/own_voice.dart';
+import '../../app/voice_pack.dart';
 import '../glass.dart';
 import '../theme.dart';
 import 'common.dart';
@@ -80,6 +83,36 @@ class _RoleStepState extends State<RoleStep> {
       said = text;
       this.score = s;
     });
+  }
+
+  /// the recording name of this turn's line (as picked)
+  String _ownName() {
+    final turn = turns[k];
+    final cs = widget.l.choicesFor(turn);
+    final c = chosen;
+    final at = c == null ? 0 : cs.indexWhere((x) => x.line.zh == c.line.zh);
+    return OwnVoice.nameOf(turn, pick: at <= 0 ? null : at - 1);
+  }
+
+  /// the dialogue so far as played back: the other person's lines, 你's lines as picked (own voice when recorded)
+  List<PlaybackLine> _playback() {
+    final l = widget.l;
+    final last = turns[k].turn;
+    final out = <PlaybackLine>[];
+    for (final x in l.role) {
+      if (x.part == 'close' || x.turn > last) continue;
+      if (!x.learner) {
+        out.add(PlaybackLine(x));
+        continue;
+      }
+      final c = picked[x.turn];
+      final cs = l.choicesFor(x);
+      final at = c == null ? 0 : cs.indexWhere((y) => y.line.zh == c.line.zh);
+      final line = c?.line ?? x;
+      out.add(PlaybackLine(line, own: OwnVoice.nameOf(x, pick: at <= 0 ? null : at - 1)));
+      if (c?.back case final b?) out.add(PlaybackLine(b));
+    }
+    return out;
   }
 
   void _next() {
@@ -181,6 +214,8 @@ class _RoleStepState extends State<RoleStep> {
                         : null,
                     onWord: (w) => lessonTapped(l, w),
                   ),
+                  if (said != null) _OwnRecord(key: ValueKey('own$k'), name: _ownName()),
+                if (said != null && k + 1 >= turns.length) _PlayMine(lines: _playback),
                 LMain(label: t.lsNext, onTap: _next),
               ],
               ],
@@ -190,4 +225,100 @@ class _RoleStepState extends State<RoleStep> {
       ],
     );
   }
+}
+
+/// record 你's line in the learner's own voice (kept on the phone for the dialogue's playback)
+class _OwnRecord extends StatefulWidget {
+  final String name;
+  const _OwnRecord({super.key, required this.name});
+  @override
+  State<_OwnRecord> createState() => _OwnRecordState();
+}
+
+class _OwnRecordState extends State<_OwnRecord> {
+  bool recording = false, saved = false;
+
+  @override
+  void initState() {
+    super.initState();
+    OwnVoice.instance.known().then((k) {
+      if (mounted && k.contains(widget.name)) setState(() => saved = true);
+    });
+  }
+
+  Future<void> _record() async {
+    Hx.tap.play();
+    setState(() => recording = true);
+    final out = await Native.I.talkRecord(); // ends at stop (or after 30 s)
+    final ok = out != null && await OwnVoice.instance.keep(widget.name);
+    await Native.I.talkAudioClear();
+    if (!mounted) return;
+    setState(() {
+      recording = false;
+      saved = saved || ok;
+    });
+    if (ok) Hx.ok.play();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = app.t;
+    final p = Th.of(context).p;
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(saved && !recording ? t.lsRecSaved : '',
+                style: F.s(13.5, c: p.soft, h: 1.3)),
+          ),
+          TextButton.icon(
+            onPressed: recording ? () => Native.I.talkRecordStop() : _record,
+            icon: Icon(recording ? Icons.stop_rounded : Icons.mic_rounded, size: 20),
+            label: Text(recording ? t.lsRecStop : (saved ? t.lsRecAgain : t.lsRec)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// play the dialogue so far: the pack's voices for the others, the learner's own recordings for 你
+class _PlayMine extends StatefulWidget {
+  final List<PlaybackLine> Function() lines;
+  const _PlayMine({required this.lines});
+  @override
+  State<_PlayMine> createState() => _PlayMineState();
+}
+
+class _PlayMineState extends State<_PlayMine> {
+  bool playing = false;
+
+  Future<void> _play() async {
+    if (playing) {
+      setState(() => playing = false);
+      await VoicePack.instance.stop();
+      return;
+    }
+    setState(() => playing = true);
+    await OwnVoice.instance.known();
+    await playBack(widget.lines(), (d) => lessonSay(d.zh, py: d.py), () => !mounted || !playing);
+    if (mounted) setState(() => playing = false);
+  }
+
+  @override
+  void dispose() {
+    if (playing) VoicePack.instance.stop();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.centerLeft,
+    child: TextButton.icon(
+      onPressed: _play,
+      icon: Icon(playing ? Icons.stop_rounded : Icons.play_arrow_rounded, size: 20),
+      label: Text(playing ? app.t.lsPlayStop : app.t.lsPlayMine),
+    ),
+  );
 }

@@ -1733,6 +1733,8 @@ Object.assign(I18N.vi, {
   lsRecAgain: 'Ghi lại',
   lsRecSaved: 'Đã lưu giọng bạn cho câu này',
   lsPlayMine: 'Phát hội thoại bằng giọng bạn',
+  meDelVoice: 'Xóa các bản ghi giọng của tôi',
+  meDelVoiceDone: 'Đã xóa các bản ghi giọng của bạn',
   lsPlayStop: 'Dừng',
   lsReplyT: n => `Tin nhắn từ ${n}`,
   lsHelp: 'Gợi ý',
