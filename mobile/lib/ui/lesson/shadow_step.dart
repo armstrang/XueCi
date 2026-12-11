@@ -66,7 +66,7 @@ class _ShadowStepState extends State<ShadowStep> {
           ),
         for (final d in l.dialogue)
           Bubble(
-            who: d.learner ? l.learner : l.other,
+            who: d.learner ? l.learner : l.talkWho,
             zh: d.zh,
             py: d.py,
             tr: d.tr,

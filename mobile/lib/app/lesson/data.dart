@@ -76,6 +76,10 @@ class LAsk {
 /// one chapter's hand-written block (every field optional)
 class LessonBlock {
   final String? scene;
+
+  /// who speaks the other part of the chapter dialogue (content/story/voices.tsv): the role-play and shadowing show
+  /// them, so the picture matches the voice
+  final String? talk;
   final List<String> cast;
   final Map<String, String> narr, task;
   final LLine? tryLine;
@@ -91,6 +95,7 @@ class LessonBlock {
 
   const LessonBlock({
     this.scene,
+    this.talk,
     this.cast = const [],
     this.narr = const {},
     this.task = const {},
@@ -114,6 +119,7 @@ class LessonBlock {
 
   factory LessonBlock.fromJson(Map j) => LessonBlock(
     scene: j['scene'] is String ? j['scene'] as String : null,
+    talk: j['talk'] is String ? j['talk'] as String : null,
     cast: _strs(j['cast']),
     narr: _tr(j['narr']),
     task: _tr(j['task']),

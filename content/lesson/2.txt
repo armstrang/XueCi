@@ -1,12 +1,12 @@
 # PENDING-JOSH: Josh reviews HSK 1 (and later 2–3) text in review mode before release.
 # Guided lessons, HSK 2 (one block per chapter of the Syllabus Map; format: docs/bab-hidup.md).
-# Story: 王丹's first term goes on: the city, the class, and the four friends (王丹, 苏海蜜, 刘晓露, 艾娜).
+# Story: 你's first term goes on: the city, the class, and the friends (王丹 closest, 苏海蜜, 刘晓露, 艾娜).
 # Mandarin stays inside HSK 1–2 (names of the cast and the block's allow: words aside); try-first tasks stay small.
 
 ## h2-01
 scene: h2-01
-cast: wangdan liuxiaolu
-narr: 王丹 mau ketemu 刘晓露 di stasiun subway, tapi baterai HP-nya habis. Ia bertanya pada orang di jalan. | 王丹 is meeting 刘晓露 at the subway station, but his phone is dead. He asks someone on the street. | 王丹 นัด 刘晓露 ที่สถานีรถไฟใต้ดิน แต่มือถือแบตหมด เขาจึงถามคนบนถนน | 王丹 hẹn 刘晓露 ở ga tàu điện ngầm, nhưng điện thoại hết pin. Cậu hỏi một người trên đường.
+cast: ni liuxiaolu
+narr: Kamu mau ketemu 刘晓露 di stasiun subway, tapi baterai HP-mu habis. Kamu bertanya pada orang di jalan. | You're meeting 刘晓露 at the subway station, but your phone is dead. You ask someone on the street. | คุณนัด 刘晓露 ที่สถานีรถไฟใต้ดิน แต่มือถือแบตหมด คุณจึงถามคนบนถนน | Bạn hẹn 刘晓露 ở ga tàu điện ngầm, nhưng điện thoại hết pin. Bạn hỏi một người trên đường.
 task: Tanya jalan ke stasiun subway. | Ask the way to the subway station. | ถามทางไปสถานีรถไฟใต้ดิน | Hỏi đường đến ga tàu điện ngầm.
 try: 请问，地铁站怎么走？ | Qǐngwèn, dìtiě zhàn zěnme zǒu? | Permisi, ke stasiun subway lewat mana? | Excuse me, how do I get to the subway station? | ขอโทษครับ สถานีรถไฟใต้ดินไปทางไหนครับ | Xin hỏi, ga tàu điện ngầm đi đường nào ạ?
 kw: 地铁 怎么 走
@@ -27,12 +27,12 @@ new: 我们去商场吧。往左走还是往右走？ | Wǒmen qù shāngchǎng 
 nkw: 往 走
 pair: 左 右
 pair: 往 在
-story: 他是第几次来这儿？ | Tā shì dì jǐ cì lái zhèr? | Ini kali keberapa dia datang ke sini? | How many times has he been here? | เขามาที่นี่เป็นครั้งที่เท่าไหร่ | Đây là lần thứ mấy cậu ấy đến đây? | A=第一次 | B=第二次 | C=第三次 | A
+story: 你是第几次来这儿？ | Nǐ shì dì jǐ cì lái zhèr? | Ini kali keberapa kamu datang ke sini? | How many times have you been here? | คุณมาที่นี่เป็นครั้งที่เท่าไหร่ | Đây là lần thứ mấy bạn đến đây? | A=第一次 | B=第二次 | C=第三次 | A
 
 ## h2-02
 scene: h2-02
-cast: wangdan suhaimi
-narr: Libur panjang hampir tiba. 苏海蜜 mengajak 王丹 pulang ke kampungnya naik kereta. 王丹 antre di loket. | The long holiday is coming. 苏海蜜 invites 王丹 to his hometown by train, and 王丹 queues at the ticket window. | ใกล้วันหยุดยาวแล้ว 苏海蜜 ชวน 王丹 นั่งรถไฟไปบ้านเกิดของเขา 王丹 ต่อแถวที่ช่องขายตั๋ว | Sắp đến kỳ nghỉ dài. 苏海蜜 rủ 王丹 đi tàu về quê mình, 王丹 xếp hàng ở quầy vé.
+cast: ni suhaimi
+narr: Libur panjang hampir tiba. 苏海蜜 mengajak kamu pulang ke kampungnya naik kereta. Kamu antre di loket. | The long holiday is coming. 苏海蜜 invites you to his hometown by train, and you queue at the ticket window. | ใกล้วันหยุดยาวแล้ว 苏海蜜 ชวนคุณนั่งรถไฟไปบ้านเกิดของเขา คุณต่อแถวที่ช่องขายตั๋ว | Sắp đến kỳ nghỉ dài. 苏海蜜 rủ bạn đi tàu về quê cậu ấy, bạn xếp hàng ở quầy vé.
 task: Bilang kamu mau tiket yang pagi. | Say you want the morning ticket. | บอกว่าคุณอยากได้ตั๋วรอบเช้า | Nói bạn muốn vé buổi sáng.
 try: 你好，我要上午的票。 | Nǐ hǎo, wǒ yào shàngwǔ de piào. | Halo, aku mau tiket yang pagi. | Hi, I'd like a morning ticket. | สวัสดีครับ ผมเอาตั๋วรอบเช้าครับ | Chào chị, tôi lấy vé buổi sáng.
 kw: 上午 的 票
@@ -52,12 +52,12 @@ rkw: 买 上午 的
 new: 火车上没有吃的，我去买一点儿。你想吃什么？ | Huǒchē shang méiyǒu chī de, wǒ qù mǎi yìdiǎnr. Nǐ xiǎng chī shénme? | Di kereta nggak ada makanan, aku beli dulu. Kamu mau makan apa? | There's no food on the train, so I'll buy some. What do you want? | บนรถไฟไม่มีของกิน เราไปซื้อมาหน่อย นายอยากกินอะไร | Trên tàu không có đồ ăn, mình đi mua một ít. Bạn muốn ăn gì?
 nkw: 想 吃
 pair: 票 机票 门票
-story: 他买了几点的票？ | Tā mǎi le jǐ diǎn de piào? | Dia beli tiket jam berapa? | What time is the ticket he bought? | เขาซื้อตั๋วรอบกี่โมง | Cậu ấy mua vé mấy giờ? | A=上午九点 | B=下午两点 | C=晚上九点 | A
+story: 你买了几点的票？ | Nǐ mǎi le jǐ diǎn de piào? | Kamu beli tiket jam berapa? | What time is the ticket you bought? | คุณซื้อตั๋วรอบกี่โมง | Bạn mua vé mấy giờ? | A=上午九点 | B=下午两点 | C=晚上九点 | A
 
 ## h2-03
 scene: h2-03
-cast: wangdan liuxiaolu aina suhaimi
-narr: Pulang liburan, empat sahabat ini mau makan bersama. 王丹 menelepon restoran untuk pesan meja. | Back from the holiday, the four friends want to eat out. 王丹 calls a restaurant to book a table. | กลับจากวันหยุด เพื่อนสี่คนอยากกินข้าวด้วยกัน 王丹 โทรไปจองโต๊ะที่ร้าน | Nghỉ lễ về, bốn người bạn muốn đi ăn cùng nhau. 王丹 gọi điện đặt bàn ở nhà hàng.
+cast: ni liuxiaolu wangdan aina suhaimi
+narr: Pulang liburan, kamu, 王丹, 刘晓露 dan 艾娜 mau makan bersama. Kamu menelepon restoran untuk pesan meja. | Back from the holiday, you, 王丹, 刘晓露 and 艾娜 want to eat out. You call a restaurant to book a table. | กลับจากวันหยุด คุณ 王丹 刘晓露 และ 艾娜 อยากกินข้าวด้วยกัน คุณโทรไปจองโต๊ะที่ร้าน | Nghỉ lễ về, bạn, 王丹, 刘晓露 và 艾娜 muốn đi ăn cùng nhau. Bạn gọi điện đặt bàn ở nhà hàng.
 task: Bilang kalian berempat. | Say there are four of you. | บอกว่ามากันสี่คน | Nói nhóm bạn có bốn người.
 try: 我们四个人。 | Wǒmen sì ge rén. | Kami berempat. | There are four of us. | เรามากันสี่คนครับ | Chúng tôi bốn người.
 kw: 我们 四 人
@@ -78,12 +78,12 @@ new: 这位是谁？你给我们介绍一下吧！ | Zhè wèi shì shéi? Nǐ g
 nkw: 这位 是
 pair: 位 个
 pair: 姓 叫
-story: 他们晚上几点到？ | Tāmen wǎnshang jǐ diǎn dào? | Malam ini mereka tiba jam berapa? | What time are they arriving this evening? | คืนนี้พวกเขาจะไปถึงกี่โมง | Tối nay mấy giờ họ đến? | A=六点 | B=七点 | C=八点 | B
+story: 你们晚上几点到？ | Nǐmen wǎnshang jǐ diǎn dào? | Malam ini kalian tiba jam berapa? | What time are you arriving this evening? | คืนนี้พวกคุณจะไปถึงกี่โมง | Tối nay mấy giờ các bạn đến? | A=六点 | B=七点 | C=八点 | B
 
 ## h2-04
 scene: h2-04
-cast: wangdan liuxiaolu
-narr: Udara mulai dingin. 刘晓露 menemani 王丹 membeli baju baru di toko dekat kampus. | It's getting cold. 刘晓露 helps 王丹 buy new clothes at a shop near campus. | อากาศเริ่มหนาว 刘晓露 ไปช่วย 王丹 ซื้อเสื้อผ้าใหม่ที่ร้านใกล้มหาวิทยาลัย | Trời bắt đầu lạnh. 刘晓露 đi cùng 王丹 mua quần áo mới ở cửa hàng gần trường.
+cast: ni liuxiaolu
+narr: Udara mulai dingin. 刘晓露 menemani kamu membeli baju baru di toko dekat kampus. | It's getting cold. 刘晓露 helps you buy new clothes at a shop near campus. | อากาศเริ่มหนาว 刘晓露 ไปช่วยคุณซื้อเสื้อผ้าใหม่ที่ร้านใกล้มหาวิทยาลัย | Trời bắt đầu lạnh. 刘晓露 đi cùng bạn mua quần áo mới ở cửa hàng gần trường.
 task: Tanya pendapat 刘晓露 tentang baju ini. | Ask 刘晓露 what she thinks of this top. | ถาม 刘晓露 ว่าเสื้อตัวนี้เป็นยังไง | Hỏi 刘晓露 thấy cái áo này thế nào.
 try: 这件衣服怎么样？ | Zhè jiàn yīfu zěnmeyàng? | Baju ini gimana? | What do you think of this top? | เสื้อตัวนี้เป็นยังไง | Cái áo này thế nào?
 kw: 件 衣服 怎么样
@@ -108,8 +108,8 @@ story: 这件衣服今天便宜多少钱？ | Zhè jiàn yīfu jīntiān piányi
 
 ## h2-05
 scene: h2-05
-cast: wangdan aina
-narr: 艾娜 perlu uang tunai. 王丹 menemaninya ke bank, dan ia juga mau menukar uang. | 艾娜 needs cash. 王丹 goes to the bank with her, and he wants to change some money too. | 艾娜 ต้องใช้เงินสด 王丹 ไปธนาคารเป็นเพื่อน และเขาก็จะแลกเงินด้วย | 艾娜 cần tiền mặt. 王丹 đi ngân hàng cùng cô ấy, cậu cũng muốn đổi tiền.
+cast: ni aina
+narr: 艾娜 perlu uang tunai. Kamu menemaninya ke bank, dan kamu juga mau menukar uang. | 艾娜 needs cash. You go to the bank with her, and you want to change some money too. | 艾娜 ต้องใช้เงินสด คุณไปธนาคารเป็นเพื่อน และคุณก็จะแลกเงินด้วย | 艾娜 cần tiền mặt. Bạn đi ngân hàng cùng cô ấy, bạn cũng muốn đổi tiền.
 task: Bilang ke petugas: kamu mau tukar uang. | Tell the clerk you'd like to change money. | บอกพนักงานว่าคุณอยากแลกเงิน | Nói với nhân viên rằng bạn muốn đổi tiền.
 try: 你好，我想换钱。 | Nǐ hǎo, wǒ xiǎng huàn qián. | Halo, aku mau tukar uang. | Hi, I'd like to change some money. | สวัสดีครับ ผมอยากแลกเงินครับ | Chào chị, tôi muốn đổi tiền.
 kw: 想 换 钱
@@ -130,13 +130,13 @@ new: 你有一百块吗？可以给我吗？我明天给你。 | Nǐ yǒu yìbǎ
 nkw: 给 你
 pair: 给 送
 pair: 告诉 说
-story: 他想换多少钱？ | Tā xiǎng huàn duōshao qián? | Dia mau tukar berapa? | How much does he want to change? | เขาอยากแลกเงินเท่าไหร่ | Cậu ấy muốn đổi bao nhiêu tiền? | A=一百 | B=三百 | C=五百 | B
+story: 你想换多少钱？ | Nǐ xiǎng huàn duōshao qián? | Kamu mau tukar berapa? | How much do you want to change? | คุณอยากแลกเงินเท่าไหร่ | Bạn muốn đổi bao nhiêu tiền? | A=一百 | B=三百 | C=五百 | B
 allow: 换
 
 ## h2-06
 scene: h2-06
-cast: wangdan suhaimi
-narr: 苏海蜜 masuk angin dan sakit kepala. 王丹 pergi ke apotek untuk membelikan obat. | 苏海蜜 has a cold and a headache. 王丹 goes to the pharmacy to get him some medicine. | 苏海蜜 เป็นหวัดและปวดหัว 王丹 จึงไปร้านขายยาเพื่อซื้อยาให้ | 苏海蜜 bị cảm và đau đầu. 王丹 ra hiệu thuốc mua thuốc cho cậu ấy.
+cast: ni suhaimi
+narr: 苏海蜜 masuk angin dan sakit kepala. Kamu pergi ke apotek untuk membelikan obat. | 苏海蜜 has a cold and a headache. You go to the pharmacy to get him some medicine. | 苏海蜜 เป็นหวัดและปวดหัว คุณจึงไปร้านขายยาเพื่อซื้อยาให้ | 苏海蜜 bị cảm và đau đầu. Bạn ra hiệu thuốc mua thuốc cho cậu ấy.
 task: Bilang temanmu sakit kepala. | Say your friend has a headache. | บอกว่าเพื่อนของคุณปวดหัว | Nói bạn của bạn bị đau đầu.
 try: 我朋友头疼。 | Wǒ péngyou tóu téng. | Temanku sakit kepala. | My friend has a headache. | เพื่อนผมปวดหัวครับ | Bạn tôi bị đau đầu.
 kw: 朋友 头 疼
@@ -161,8 +161,8 @@ story: 这个药一天吃几次？ | Zhège yào yì tiān chī jǐ cì? | Obat 
 
 ## h2-07
 scene: h2-07
-cast: wangdan aina
-narr: Rambut 王丹 sudah panjang. 艾娜 mengajaknya ke salon dekat kampus, lalu potongannya selesai. | 王丹's hair has grown long. 艾娜 takes him to a salon near campus, and now the cut is done. | ผมของ 王丹 ยาวแล้ว 艾娜 พาไปร้านตัดผมใกล้มหาวิทยาลัย ตอนนี้ตัดเสร็จแล้ว | Tóc 王丹 đã dài. 艾娜 dẫn cậu đến tiệm cắt tóc gần trường, giờ đã cắt xong.
+cast: ni aina
+narr: Rambutmu sudah panjang. 艾娜 mengajakmu ke salon dekat kampus, lalu potongannya selesai. | Your hair has grown long. 艾娜 takes you to a salon near campus, and now the cut is done. | ผมของคุณยาวแล้ว 艾娜 พาไปร้านตัดผมใกล้มหาวิทยาลัย ตอนนี้ตัดเสร็จแล้ว | Tóc bạn đã dài. 艾娜 dẫn bạn đến tiệm cắt tóc gần trường, giờ đã cắt xong.
 task: Bilang kamu mau lihat dulu hasilnya. | Say you'd like to have a look first. | บอกว่าขอดูผลก่อน | Nói bạn muốn xem thử trước.
 try: 好，我看看！ | Hǎo, wǒ kànkan! | Oke, aku lihat dulu! | OK, let me take a look! | ได้ครับ ขอผมดูหน่อย | Được, để tôi xem thử!
 kw: 好 看看
@@ -188,8 +188,8 @@ allow: 头发
 
 ## h2-08
 scene: h2-08
-cast: wangdan suhaimi
-narr: Sudah sembuh, 苏海蜜 ingin lebih sehat. Ia mengajak 王丹 mendaftar di pusat olahraga. | Feeling better, 苏海蜜 wants to get fit. He takes 王丹 to sign up at a sports centre. | หายป่วยแล้ว 苏海蜜 อยากแข็งแรงขึ้น เขาชวน 王丹 ไปสมัครที่ศูนย์กีฬา | Khỏi bệnh rồi, 苏海蜜 muốn khỏe hơn. Cậu rủ 王丹 đăng ký ở trung tâm thể thao.
+cast: ni suhaimi wangdan
+narr: Sudah sembuh, 苏海蜜 ingin lebih sehat. Ia mengajakmu dan 王丹 mendaftar di pusat olahraga. | Feeling better, 苏海蜜 wants to get fit. He takes you and 王丹 to sign up at a sports centre. | หายป่วยแล้ว 苏海蜜 อยากแข็งแรงขึ้น เขาชวนคุณกับ 王丹 ไปสมัครที่ศูนย์กีฬา | Khỏi bệnh rồi, 苏海蜜 muốn khỏe hơn. Cậu rủ bạn và 王丹 đăng ký ở trung tâm thể thao.
 task: Bilang kamu bisa berenang. | Say you can swim. | บอกว่าคุณว่ายน้ำเป็น | Nói bạn biết bơi.
 try: 我会游泳。 | Wǒ huì yóuyǒng. | Aku bisa berenang. | I can swim. | ผมว่ายน้ำเป็นครับ | Mình biết bơi.
 kw: 会 游泳
@@ -213,8 +213,8 @@ story: 一个月多少钱？ | Yí ge yuè duōshao qián? | Sebulan berapa? | H
 
 ## h2-09
 scene: h2-09
-cast: wangdan liuxiaolu
-narr: Ujian pertama selesai. 刘晓露 mengajak 王丹 nonton film Sabtu malam, dan kini mereka memilih kursi. | The first exams are over. 刘晓露 invites 王丹 to a movie on Saturday night, and now they're picking seats. | สอบครั้งแรกเสร็จแล้ว 刘晓露 ชวน 王丹 ไปดูหนังคืนวันเสาร์ ตอนนี้กำลังเลือกที่นั่ง | Kỳ thi đầu tiên đã xong. 刘晓露 rủ 王丹 xem phim tối thứ Bảy, giờ hai người đang chọn ghế.
+cast: ni liuxiaolu wangdan
+narr: Ujian pertama selesai. 刘晓露 mengajakmu nonton film Sabtu malam, dan kini kalian memilih kursi. | The first exams are over. 刘晓露 invites you to a movie on Saturday night, and now you're picking seats. | สอบครั้งแรกเสร็จแล้ว 刘晓露 ชวนคุณไปดูหนังคืนวันเสาร์ ตอนนี้กำลังเลือกที่นั่ง | Kỳ thi đầu tiên đã xong. 刘晓露 rủ bạn xem phim tối thứ Bảy, giờ hai người đang chọn ghế.
 task: Tanya dia mau duduk di depan atau di belakang. | Ask whether she wants to sit at the front or the back. | ถามว่าเธออยากนั่งข้างหน้าหรือข้างหลัง | Hỏi cô ấy muốn ngồi phía trước hay phía sau.
 try: 你想坐前面还是后面？ | Nǐ xiǎng zuò qiánmian háishi hòumian? | Kamu mau duduk di depan atau belakang? | Do you want to sit at the front or the back? | อยากนั่งข้างหน้าหรือข้างหลัง | Bạn muốn ngồi phía trước hay phía sau?
 kw: 前面 还是 后面
@@ -240,8 +240,8 @@ allow: 或者
 
 ## h2-10
 scene: h2-10
-cast: wangdan aina
-narr: 王丹 dan 艾娜 belajar di kafe. Di jalan pulang, 王丹 sadar tasnya tertinggal. Ia kembali ke kafe. | 王丹 and 艾娜 study at a café. On the way home, 王丹 realises he left his bag behind, so he goes back. | 王丹 กับ 艾娜 อ่านหนังสือที่ร้านกาแฟ ระหว่างทางกลับ 王丹 นึกได้ว่าลืมกระเป๋าไว้ จึงกลับไปที่ร้าน | 王丹 và 艾娜 học ở quán cà phê. Trên đường về, 王丹 phát hiện mình để quên túi nên quay lại quán.
+cast: ni aina
+narr: Kamu dan 艾娜 belajar di kafe. Di jalan pulang, kamu sadar tasmu tertinggal. Kamu kembali ke kafe. | You and 艾娜 study at a café. On the way home, you realise you left your bag behind, so you go back. | คุณกับ 艾娜 อ่านหนังสือที่ร้านกาแฟ ระหว่างทางกลับ คุณนึกได้ว่าลืมกระเป๋าไว้ จึงกลับไปที่ร้าน | Bạn và 艾娜 học ở quán cà phê. Trên đường về, bạn phát hiện mình để quên túi nên quay lại quán.
 task: Bilang ke pegawai: tasmu ketinggalan di sini. | Tell the staff you left your bag here. | บอกพนักงานว่าคุณลืมกระเป๋าไว้ที่นี่ | Nói với nhân viên rằng bạn để quên túi ở đây.
 try: 你好，我的包忘在这儿了。 | Nǐ hǎo, wǒ de bāo wàng zài zhèr le. | Halo, tasku ketinggalan di sini. | Hi, I left my bag here. | สวัสดีครับ ผมลืมกระเป๋าไว้ที่นี่ครับ | Chào chị, tôi để quên túi ở đây.
 kw: 包 忘
@@ -261,4 +261,4 @@ rkw: 找到 都 就
 new: 你的手机呢？你看看，是不是也忘在这儿了？ | Nǐ de shǒujī ne? Nǐ kànkan, shì bu shì yě wàng zài zhèr le? | HP-mu mana? Coba cek, jangan-jangan ketinggalan juga? | Where's your phone? Check whether you left that here too. | มือถือนายล่ะ ดูสิ ลืมไว้ที่นี่ด้วยหรือเปล่า | Điện thoại của bạn đâu? Xem thử có phải cũng quên ở đây không?
 nkw: 在
 pair: 回来 回去
-story: 他的东西是什么颜色的？ | Tā de dōngxi shì shénme yánsè de? | Barangnya warna apa? | What colour is his lost item? | ของของเขาสีอะไร | Đồ của cậu ấy màu gì? | A=黑色 | B=白色 | C=红色 | A
+story: 你的东西是什么颜色的？ | Nǐ de dōngxi shì shénme yánsè de? | Barangmu warna apa? | What colour is your lost item? | ของของคุณสีอะไร | Đồ của bạn màu gì? | A=黑色 | B=白色 | C=红色 | A

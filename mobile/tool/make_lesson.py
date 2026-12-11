@@ -23,6 +23,7 @@ GRAMMAR = os.path.join(ROOT, 'content', 'grammar')
 DAILY = os.path.join(ROOT, 'content', 'speak', 'daily_talk.json')
 CHARSET = os.path.join(ROOT, 'mobile', 'assets', 'fonts', 'charset.txt')
 CAST = os.path.join(ROOT, 'content', 'story', 'cast.txt')
+VOICES = os.path.join(ROOT, 'content', 'story', 'voices.tsv')
 SYLLABUS = os.path.join(ROOT, 'mobile', 'lib', 'app', 'syllabus.dart')
 TALK2 = os.path.join(ROOT, 'mobile', 'lib', 'app', 'syllabus_talk2.g.dart')
 
@@ -242,6 +243,17 @@ def fits(pt, s):
     return pt['m'] is None or bool(pt['m'].search(s))
 
 
+def dialogue_voices():
+    """dialogue id → the cast id who speaks the other part (content/story/voices.tsv)"""
+    out = {}
+    if os.path.exists(VOICES):
+        for line in open(VOICES, encoding='utf8'):
+            if line.strip() and not line.startswith('#'):
+                p = [x.strip() for x in line.split('|')]
+                out[p[0]] = p[1]
+    return out
+
+
 def cast_ids():
     if not os.path.exists(CAST):
         return dict(CONTRACT_CAST)
@@ -387,8 +399,16 @@ def build(src=SRC):
         CHAR_LEVEL.update(char_levels(lex))
         ctx = (lex, max(len(h) for h in lex), chapters(), dialogue_lines(), grammar_points(), cast_ids(),
                set(open(CHARSET, encoding='utf8').read()), secret_words())
+        voices, chs = dialogue_voices(), ctx[2]
         for cid in sorted(blocks):
             check(cid, blocks[cid], ctx, problems)
+            # who speaks the chapter dialogue's other part (role-play and shadowing show them)
+            talk = voices.get((chs.get(cid) or [''])[0])
+            if talk:
+                blocks[cid]['talk'] = talk
+            c = blocks[cid].get('cast') or []
+            if c and c[0] != 'ni':
+                problems.append('%s: the cast starts with ni (你, the learner)' % cid)
     return {'v': 1, 'ch': {k: blocks[k] for k in sorted(blocks)}}, problems
 
 

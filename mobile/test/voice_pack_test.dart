@@ -8,7 +8,7 @@ import 'package:xueci/app/daily_talk.dart';
 import 'package:xueci/app/native.dart';
 import 'package:xueci/app/voice_pack.dart';
 
-const _cast = {'wangdan', 'liuxiaolu', 'suhaimi', 'zhengximo', 'aina'};
+const _cast = {'ni', 'wangdan', 'liuxiaolu', 'suhaimi', 'zhengximo', 'aina'};
 final _chapterTalk = RegExp(r'^h[1-6]-\d\d$');
 
 List<Map<String, dynamic>> _talks() => [

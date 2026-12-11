@@ -1,195 +1,195 @@
 # Who speaks each chapter dialogue (made by mobile/tool/make_voice.py --map, then edited by hand).
-# PENDING-JOSH: the counterpart voices follow role rules; Josh checks and changes any line.
+# PENDING-JOSH: the counterpart voices follow role rules; Josh checks and changes any line. The learner is 你 (ni).
 # talkId | counterpart cast id | learner cast id | role (en, for reading only)
-h1-01 | liuxiaolu | wangdan | New classmate
-h1-02 | aina | wangdan | Restaurant server
-h1-03 | liuxiaolu | wangdan | Shopkeeper
-h1-04 | suhaimi | wangdan | School friend
-h1-05 | suhaimi | wangdan | New acquaintance
-h1-06 | aina | wangdan | Cafe barista
-h1-07 | suhaimi | wangdan | Neighbor
-h1-08 | liuxiaolu | wangdan | Bookstore clerk
-h1-09 | suhaimi | wangdan | Close friend
-h1-10 | suhaimi | wangdan | New friend
-h1-11 | aina | wangdan | Cafe barista
-h1-12 | liuxiaolu | wangdan | Classmate
-h1-13 | suhaimi | wangdan | New friend
-h1-14 | aina | wangdan | Fruit vendor
-h1-15 | suhaimi | wangdan | College friend
-h1-16 | liuxiaolu | wangdan | Restaurant server
-h1-17 | aina | wangdan | Classmate
-h1-18 | liuxiaolu | wangdan | Mall information staff
-h1-19 | aina | wangdan | Station staff
-h1-20 | liuxiaolu | wangdan | Desk mate
-h2-01 | aina | wangdan | Passerby
-h2-02 | liuxiaolu | wangdan | Taxi driver
-h2-03 | aina | wangdan | Ticket clerk
-h2-04 | liuxiaolu | wangdan | Restaurant host
-h2-05 | aina | wangdan | Coworker
-h2-06 | liuxiaolu | wangdan | Sales assistant
-h2-07 | aina | wangdan | Market vendor
-h2-08 | liuxiaolu | wangdan | Librarian
-h2-09 | aina | wangdan | Hairstylist
-h2-10 | liuxiaolu | wangdan | Gym receptionist
-h2-11 | aina | wangdan | Hairstylist
-h2-12 | liuxiaolu | wangdan | Bank teller
-h2-13 | aina | wangdan | Mobile shop clerk
-h2-14 | liuxiaolu | wangdan | Parcel station attendant
-h2-15 | suhaimi | wangdan | Close friend
-h2-16 | aina | wangdan | Hotel receptionist
-h2-17 | liuxiaolu | wangdan | Cafe staff
-h2-18 | aina | wangdan | Pharmacist
-h2-19 | suhaimi | wangdan | Invited friend
-h2-20 | liuxiaolu | wangdan | Local at bus stop
-h3-01 | aina | wangdan | Hotel receptionist
-h3-02 | zhengximo | wangdan | Clinic doctor
-h3-03 | suhaimi | wangdan | Old friend
-h3-04 | liuxiaolu | wangdan | Courier clerk
-h3-05 | aina | wangdan | Office colleague
-h3-06 | liuxiaolu | wangdan | Repair technician
-h3-07 | suhaimi | wangdan | Best friend
-h3-08 | suhaimi | wangdan | Club friend
-h3-09 | aina | wangdan | Station staff
-h3-10 | liuxiaolu | wangdan | Course advisor
-h3-11 | aina | wangdan | Gym consultant
-h3-12 | liuxiaolu | wangdan | Phone repair technician
-h3-13 | suhaimi | wangdan | Prospective roommate
-h3-14 | aina | wangdan | Airline counter agent
-h3-15 | liuxiaolu | wangdan | Bakery staff
-h3-16 | suhaimi | wangdan | Travel buddy
-h3-17 | zhengximo | wangdan | Landlord
-h3-18 | aina | wangdan | Clothing store clerk
-h3-19 | liuxiaolu | wangdan | Cooking class instructor
-h3-20 | aina | wangdan | Colleague
-h3-21 | liuxiaolu | wangdan | Front desk clerk
-h3-22 | aina | wangdan | Pharmacist
-h3-23 | liuxiaolu | wangdan | Teacher
-h3-24 | aina | wangdan | Courier
-h3-25 | liuxiaolu | wangdan | Colleague with a sick child
-h3-26 | aina | wangdan | Librarian
-h3-27 | liuxiaolu | wangdan | Taxi company operator
-h3-28 | suhaimi | wangdan | Roommate
-h3-29 | aina | wangdan | Airport staff
-h3-30 | liuxiaolu | wangdan | Tourist information staff
-h3-31 | aina | wangdan | Repairman
-h3-32 | liuxiaolu | wangdan | Shop assistant
-h4-01 | aina | wangdan | Customer service
-h4-02 | zhengximo | wangdan | HR interviewer
-h4-03 | liuxiaolu | wangdan | Rental agent
-h4-04 | aina | wangdan | Bank teller
-h4-05 | suhaimi | wangdan | Travel buddy
-h4-06 | liuxiaolu | wangdan | Airline agent
-h4-07 | aina | wangdan | Delivery support
-h4-08 | suhaimi | wangdan | Workout friend
-h4-09 | zhengximo | wangdan | Team manager
-h4-10 | liuxiaolu | wangdan | Study partner
-h4-11 | zhengximo | wangdan | Landlord
-h4-12 | aina | wangdan | Online store support
-h4-13 | zhengximo | wangdan | HR interviewer
-h4-14 | liuxiaolu | wangdan | Bank account specialist
-h4-15 | zhengximo | wangdan | Clinic doctor
-h4-16 | aina | wangdan | Reunion organizer
-h4-17 | zhengximo | wangdan | Team manager
-h4-18 | suhaimi | wangdan | Book club friend
-h4-19 | zhengximo | wangdan | Immigration officer
-h4-20 | liuxiaolu | wangdan | Computer store advisor
-h4-21 | aina | wangdan | After-sales service agent
-h4-22 | zhengximo | wangdan | HR manager
-h4-23 | zhengximo | wangdan | Landlord
-h4-24 | liuxiaolu | wangdan | Cashier
-h4-25 | aina | wangdan | Tour guide
-h4-26 | liuxiaolu | wangdan | Baggage service agent
-h4-27 | aina | wangdan | Restaurant staff
-h4-28 | suhaimi | wangdan | Running neighbour
-h4-29 | zhengximo | wangdan | Department manager
-h4-30 | liuxiaolu | wangdan | Chinese teacher
-h4-31 | zhengximo | wangdan | Landlord
-h4-32 | aina | wangdan | Online shop assistant
-h4-33 | zhengximo | wangdan | Internship mentor
-h4-34 | liuxiaolu | wangdan | Bank hotline agent
-h4-35 | suhaimi | wangdan | Close friend
-h4-36 | aina | wangdan | Old classmate
-h4-37 | liuxiaolu | wangdan | Client
-h4-38 | aina | wangdan | Cinema ticket seller
-h4-39 | liuxiaolu | wangdan | International office staff
-h4-40 | suhaimi | wangdan | Tech-savvy friend
-h5-01 | zhengximo | wangdan | Project lead
-h5-02 | zhengximo | wangdan | Service supervisor
-h5-03 | aina | wangdan | International colleague
-h5-04 | suhaimi | wangdan | Tech friend
-h5-05 | liuxiaolu | wangdan | Teammate
-h5-06 | suhaimi | wangdan | University friend
-h5-07 | zhengximo | wangdan | Landlord
-h5-08 | aina | wangdan | Event organizer
-h5-09 | liuxiaolu | wangdan | Discussion partner
-h5-10 | suhaimi | wangdan | Close friend
-h5-11 | zhengximo | wangdan | Department director
-h5-12 | aina | wangdan | Senior colleague
-h5-13 | liuxiaolu | wangdan | Partner team PM
-h5-14 | aina | wangdan | Financial advisor
-h5-15 | liuxiaolu | wangdan | Community coordinator
-h5-16 | aina | wangdan | Tech discussion partner
-h5-17 | suhaimi | wangdan | Upstairs neighbor
-h5-18 | liuxiaolu | wangdan | Prospective business partner
-h5-19 | zhengximo | wangdan | Office operations lead
-h5-20 | aina | wangdan | Fellow parent
-h5-21 | liuxiaolu | wangdan | Client representative
-h5-22 | zhengximo | wangdan | Hotel manager
-h5-23 | aina | wangdan | Chinese colleague
-h5-24 | liuxiaolu | wangdan | IT colleague
-h5-25 | zhengximo | wangdan | Department manager
-h5-26 | aina | wangdan | Course adviser
-h5-27 | zhengximo | wangdan | Shop owner (landlord)
-h5-28 | liuxiaolu | wangdan | Event coordinator
-h5-29 | suhaimi | wangdan | Roommate
-h5-30 | zhengximo | wangdan | Line manager
-h5-31 | aina | wangdan | Colleague
-h5-32 | zhengximo | wangdan | Department manager
-h5-33 | zhengximo | wangdan | Lead of the other team
-h5-34 | zhengximo | wangdan | Bank officer
-h5-35 | liuxiaolu | wangdan | Resident
-h5-36 | aina | wangdan | Career counsellor
-h5-37 | suhaimi | wangdan | Neighbour
-h5-38 | zhengximo | wangdan | Investor
-h5-39 | liuxiaolu | wangdan | Office admin colleague
-h5-40 | aina | wangdan | Kindergarten teacher
-h6-01 | liuxiaolu | wangdan | Forum moderator
-h6-02 | zhengximo | wangdan | Business analyst
-h6-03 | aina | wangdan | Senior colleague
-h6-04 | liuxiaolu | wangdan | Podcast host
-h6-05 | aina | wangdan | Startup co-founder
-h6-06 | zhengximo | wangdan | Urban planner
-h6-07 | zhengximo | wangdan | Museum curator
-h6-08 | zhengximo | wangdan | Career mentor
-h6-09 | liuxiaolu | wangdan | Tourism researcher
-h6-10 | aina | wangdan | Well-being coach
-h6-11 | liuxiaolu | wangdan | Culture journalist
-h6-12 | zhengximo | wangdan | PR director
-h6-13 | aina | wangdan | Forum moderator
-h6-14 | liuxiaolu | wangdan | Privacy & security reviewer
-h6-15 | zhengximo | wangdan | Urban planner
-h6-16 | zhengximo | wangdan | Market research analyst
-h6-17 | zhengximo | wangdan | Neighborhood council chair
-h6-18 | suhaimi | wangdan | Old friend
-h6-19 | zhengximo | wangdan | Lab director professor
-h6-20 | aina | wangdan | Podcast host
-h6-21 | suhaimi | wangdan | Friend
-h6-22 | zhengximo | wangdan | Bank wealth manager
-h6-23 | zhengximo | wangdan | Department manager
-h6-24 | liuxiaolu | wangdan | Platform security agent
-h6-25 | aina | wangdan | Co-founder
-h6-26 | liuxiaolu | wangdan | Reporter
-h6-27 | zhengximo | wangdan | Paper-cutting master
-h6-28 | zhengximo | wangdan | Interviewer
-h6-29 | zhengximo | wangdan | Guesthouse owner
-h6-30 | aina | wangdan | Counsellor
-h6-31 | liuxiaolu | wangdan | Campus newspaper reporter
-h6-32 | aina | wangdan | Angry customer
-h6-33 | zhengximo | wangdan | Bank relationship manager
-h6-34 | zhengximo | wangdan | Doctor
-h6-35 | zhengximo | wangdan | Traffic police officer
-h6-36 | suhaimi | wangdan | Friend
-h6-37 | liuxiaolu | wangdan | Community worker
-h6-38 | aina | wangdan | Old schoolmate
-h6-39 | zhengximo | wangdan | University professor
-h6-40 | liuxiaolu | wangdan | New foreign colleague
+h1-01 | wangdan | ni | New classmate
+h1-02 | aina | ni | Restaurant server
+h1-03 | liuxiaolu | ni | Shopkeeper
+h1-04 | wangdan | ni | School friend
+h1-05 | wangdan | ni | New acquaintance
+h1-06 | aina | ni | Cafe barista
+h1-07 | wangdan | ni | Neighbor
+h1-08 | liuxiaolu | ni | Bookstore clerk
+h1-09 | wangdan | ni | Close friend
+h1-10 | wangdan | ni | New friend
+h1-11 | aina | ni | Cafe barista
+h1-12 | wangdan | ni | Classmate
+h1-13 | wangdan | ni | New friend
+h1-14 | aina | ni | Fruit vendor
+h1-15 | wangdan | ni | College friend
+h1-16 | liuxiaolu | ni | Restaurant server
+h1-17 | wangdan | ni | Classmate
+h1-18 | liuxiaolu | ni | Mall information staff
+h1-19 | aina | ni | Station staff
+h1-20 | wangdan | ni | Desk mate
+h2-01 | aina | ni | Passerby
+h2-02 | liuxiaolu | ni | Taxi driver
+h2-03 | aina | ni | Ticket clerk
+h2-04 | liuxiaolu | ni | Restaurant host
+h2-05 | wangdan | ni | Coworker
+h2-06 | liuxiaolu | ni | Sales assistant
+h2-07 | aina | ni | Market vendor
+h2-08 | liuxiaolu | ni | Librarian
+h2-09 | aina | ni | Hairstylist
+h2-10 | liuxiaolu | ni | Gym receptionist
+h2-11 | aina | ni | Hairstylist
+h2-12 | liuxiaolu | ni | Bank teller
+h2-13 | aina | ni | Mobile shop clerk
+h2-14 | liuxiaolu | ni | Parcel station attendant
+h2-15 | wangdan | ni | Close friend
+h2-16 | aina | ni | Hotel receptionist
+h2-17 | liuxiaolu | ni | Cafe staff
+h2-18 | aina | ni | Pharmacist
+h2-19 | wangdan | ni | Invited friend
+h2-20 | liuxiaolu | ni | Local at bus stop
+h3-01 | aina | ni | Hotel receptionist
+h3-02 | zhengximo | ni | Clinic doctor
+h3-03 | wangdan | ni | Old friend
+h3-04 | liuxiaolu | ni | Courier clerk
+h3-05 | wangdan | ni | Office colleague
+h3-06 | liuxiaolu | ni | Repair technician
+h3-07 | wangdan | ni | Best friend
+h3-08 | wangdan | ni | Club friend
+h3-09 | aina | ni | Station staff
+h3-10 | liuxiaolu | ni | Course advisor
+h3-11 | aina | ni | Gym consultant
+h3-12 | liuxiaolu | ni | Phone repair technician
+h3-13 | suhaimi | ni | Prospective roommate
+h3-14 | aina | ni | Airline counter agent
+h3-15 | liuxiaolu | ni | Bakery staff
+h3-16 | wangdan | ni | Travel buddy
+h3-17 | zhengximo | ni | Landlord
+h3-18 | aina | ni | Clothing store clerk
+h3-19 | liuxiaolu | ni | Cooking class instructor
+h3-20 | wangdan | ni | Colleague
+h3-21 | liuxiaolu | ni | Front desk clerk
+h3-22 | aina | ni | Pharmacist
+h3-23 | liuxiaolu | ni | Teacher
+h3-24 | aina | ni | Courier
+h3-25 | wangdan | ni | Colleague with a sick child
+h3-26 | aina | ni | Librarian
+h3-27 | liuxiaolu | ni | Taxi company operator
+h3-28 | suhaimi | ni | Roommate
+h3-29 | aina | ni | Airport staff
+h3-30 | liuxiaolu | ni | Tourist information staff
+h3-31 | aina | ni | Repairman
+h3-32 | liuxiaolu | ni | Shop assistant
+h4-01 | aina | ni | Customer service
+h4-02 | zhengximo | ni | HR interviewer
+h4-03 | liuxiaolu | ni | Rental agent
+h4-04 | aina | ni | Bank teller
+h4-05 | wangdan | ni | Travel buddy
+h4-06 | liuxiaolu | ni | Airline agent
+h4-07 | aina | ni | Delivery support
+h4-08 | wangdan | ni | Workout friend
+h4-09 | zhengximo | ni | Team manager
+h4-10 | wangdan | ni | Study partner
+h4-11 | zhengximo | ni | Landlord
+h4-12 | aina | ni | Online store support
+h4-13 | zhengximo | ni | HR interviewer
+h4-14 | liuxiaolu | ni | Bank account specialist
+h4-15 | zhengximo | ni | Clinic doctor
+h4-16 | aina | ni | Reunion organizer
+h4-17 | zhengximo | ni | Team manager
+h4-18 | wangdan | ni | Book club friend
+h4-19 | zhengximo | ni | Immigration officer
+h4-20 | liuxiaolu | ni | Computer store advisor
+h4-21 | aina | ni | After-sales service agent
+h4-22 | zhengximo | ni | HR manager
+h4-23 | zhengximo | ni | Landlord
+h4-24 | liuxiaolu | ni | Cashier
+h4-25 | aina | ni | Tour guide
+h4-26 | liuxiaolu | ni | Baggage service agent
+h4-27 | aina | ni | Restaurant staff
+h4-28 | wangdan | ni | Running neighbour
+h4-29 | zhengximo | ni | Department manager
+h4-30 | liuxiaolu | ni | Chinese teacher
+h4-31 | zhengximo | ni | Landlord
+h4-32 | aina | ni | Online shop assistant
+h4-33 | zhengximo | ni | Internship mentor
+h4-34 | liuxiaolu | ni | Bank hotline agent
+h4-35 | wangdan | ni | Close friend
+h4-36 | wangdan | ni | Old classmate
+h4-37 | liuxiaolu | ni | Client
+h4-38 | aina | ni | Cinema ticket seller
+h4-39 | liuxiaolu | ni | International office staff
+h4-40 | wangdan | ni | Tech-savvy friend
+h5-01 | zhengximo | ni | Project lead
+h5-02 | zhengximo | ni | Service supervisor
+h5-03 | wangdan | ni | International colleague
+h5-04 | wangdan | ni | Tech friend
+h5-05 | wangdan | ni | Teammate
+h5-06 | wangdan | ni | University friend
+h5-07 | zhengximo | ni | Landlord
+h5-08 | aina | ni | Event organizer
+h5-09 | wangdan | ni | Discussion partner
+h5-10 | wangdan | ni | Close friend
+h5-11 | zhengximo | ni | Department director
+h5-12 | wangdan | ni | Senior colleague
+h5-13 | wangdan | ni | Partner team PM
+h5-14 | aina | ni | Financial advisor
+h5-15 | liuxiaolu | ni | Community coordinator
+h5-16 | wangdan | ni | Tech discussion partner
+h5-17 | wangdan | ni | Upstairs neighbor
+h5-18 | wangdan | ni | Prospective business partner
+h5-19 | zhengximo | ni | Office operations lead
+h5-20 | aina | ni | Fellow parent
+h5-21 | liuxiaolu | ni | Client representative
+h5-22 | zhengximo | ni | Hotel manager
+h5-23 | wangdan | ni | Chinese colleague
+h5-24 | wangdan | ni | IT colleague
+h5-25 | zhengximo | ni | Department manager
+h5-26 | aina | ni | Course adviser
+h5-27 | zhengximo | ni | Shop owner (landlord)
+h5-28 | liuxiaolu | ni | Event coordinator
+h5-29 | suhaimi | ni | Roommate
+h5-30 | zhengximo | ni | Line manager
+h5-31 | wangdan | ni | Colleague
+h5-32 | zhengximo | ni | Department manager
+h5-33 | zhengximo | ni | Lead of the other team
+h5-34 | zhengximo | ni | Bank officer
+h5-35 | liuxiaolu | ni | Resident
+h5-36 | aina | ni | Career counsellor
+h5-37 | wangdan | ni | Neighbour
+h5-38 | zhengximo | ni | Investor
+h5-39 | wangdan | ni | Office admin colleague
+h5-40 | aina | ni | Kindergarten teacher
+h6-01 | liuxiaolu | ni | Forum moderator
+h6-02 | zhengximo | ni | Business analyst
+h6-03 | wangdan | ni | Senior colleague
+h6-04 | liuxiaolu | ni | Podcast host
+h6-05 | aina | ni | Startup co-founder
+h6-06 | zhengximo | ni | Urban planner
+h6-07 | zhengximo | ni | Museum curator
+h6-08 | zhengximo | ni | Career mentor
+h6-09 | liuxiaolu | ni | Tourism researcher
+h6-10 | aina | ni | Well-being coach
+h6-11 | liuxiaolu | ni | Culture journalist
+h6-12 | zhengximo | ni | PR director
+h6-13 | aina | ni | Forum moderator
+h6-14 | liuxiaolu | ni | Privacy & security reviewer
+h6-15 | zhengximo | ni | Urban planner
+h6-16 | zhengximo | ni | Market research analyst
+h6-17 | zhengximo | ni | Neighborhood council chair
+h6-18 | wangdan | ni | Old friend
+h6-19 | zhengximo | ni | Lab director professor
+h6-20 | aina | ni | Podcast host
+h6-21 | wangdan | ni | Friend
+h6-22 | zhengximo | ni | Bank wealth manager
+h6-23 | zhengximo | ni | Department manager
+h6-24 | liuxiaolu | ni | Platform security agent
+h6-25 | aina | ni | Co-founder
+h6-26 | liuxiaolu | ni | Reporter
+h6-27 | zhengximo | ni | Paper-cutting master
+h6-28 | zhengximo | ni | Interviewer
+h6-29 | zhengximo | ni | Guesthouse owner
+h6-30 | aina | ni | Counsellor
+h6-31 | liuxiaolu | ni | Campus newspaper reporter
+h6-32 | aina | ni | Angry customer
+h6-33 | zhengximo | ni | Bank relationship manager
+h6-34 | zhengximo | ni | Doctor
+h6-35 | zhengximo | ni | Traffic police officer
+h6-36 | wangdan | ni | Friend
+h6-37 | liuxiaolu | ni | Community worker
+h6-38 | wangdan | ni | Old schoolmate
+h6-39 | zhengximo | ni | University professor
+h6-40 | wangdan | ni | New foreign colleague

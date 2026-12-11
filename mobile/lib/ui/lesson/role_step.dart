@@ -96,7 +96,7 @@ class _RoleStepState extends State<RoleStep> {
         StepHead(l.revisit ? revisitSeals[1] : lessonSeals[4], t.lsRoleT(castLabel(app, l.learner)), sub: t.lsRoleSub),
         for (final x in shown.sublist(from))
           Bubble(
-            who: x.learner ? l.learner : l.other,
+            who: x.learner ? l.learner : l.talkWho,
             zh: x.zh,
             py: x.py,
             tr: x.tr,

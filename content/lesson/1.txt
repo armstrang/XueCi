@@ -1,14 +1,15 @@
 # PENDING-JOSH: Josh reviews HSK 1 (and later 2–3) text in review mode before release.
 # Guided lessons, HSK 1 (one block per chapter of the Syllabus Map; format: docs/bab-hidup.md).
-# Story: 王丹 arrives in a new city, rooms with 苏海蜜 and meets 艾娜 and 刘晓露 in class.
+# Story: 你 (the learner: cast `ni`, name/gender/country from the profile via {ME} {TA} {GUO}) arrives in a new city as a student,
+# meets 王丹 (close friend) in class, rooms with 苏海蜜 and meets 艾娜 and 刘晓露. 你 has no voice; the learner says those lines.
 # Mandarin stays inside the HSK 1 list (names of the cast aside); try-first tasks are one small sentence.
 
 ## h1-01
 scene: h1-01
-cast: wangdan aina liuxiaolu
-narr: Hari pertama kuliah di kota baru. 王丹 duduk di sebelah mahasiswi yang belum ia kenal. | First day of classes in a new city. 王丹 sits next to a student he hasn't met yet. | วันแรกของการเรียนในเมืองใหม่ 王丹 นั่งข้างนักศึกษาหญิงที่เขายังไม่รู้จัก | Ngày đầu đi học ở thành phố mới. 王丹 ngồi cạnh một nữ sinh chưa quen.
+cast: ni wangdan aina liuxiaolu
+narr: Hari pertama kuliah di kota baru. Kamu duduk di sebelah mahasiswa yang belum kamu kenal: 王丹. | First day of classes in a new city. You sit next to a student you haven't met yet: 王丹. | วันแรกของการเรียนในเมืองใหม่ คุณนั่งข้างนักศึกษาที่ยังไม่รู้จัก ชื่อ 王丹 | Ngày đầu đi học ở thành phố mới. Bạn ngồi cạnh một sinh viên chưa quen: 王丹.
 task: Sapa dia dan sebutkan namamu. | Say hello and tell her your name. | ทักทายเธอแล้วบอกชื่อของคุณ | Chào cô ấy và nói tên của bạn.
-try: 你好！我叫王丹。 | Nǐ hǎo! Wǒ jiào Wáng Dān. | Halo! Namaku 王丹. | Hi! My name is 王丹. | สวัสดีครับ ผมชื่อ 王丹 | Chào bạn! Mình tên là 王丹.
+try: 你好！我叫{ME}。 | Nǐ hǎo! Wǒ jiào {ME}. | Halo! Namaku {ME}. | Hi! My name is {ME}. | สวัสดีครับ ผมชื่อ {ME} | Chào bạn! Mình tên là {ME}.
 kw: 你好 叫
 spot: 老师 | 0.18 0.30
 spot: 汉字 | 0.50 0.14
@@ -20,19 +21,19 @@ pat: 1-036
 make: Kamu mahasiswa. Katakan itu. | You're a university student. Say so. | คุณเป็นนักศึกษามหาวิทยาลัย บอกเขาสิ | Bạn là sinh viên đại học. Hãy nói vậy. | 我是大学生。 ; 我是学生。
 make: Kenalkan 艾娜 kepada 刘晓露. | Introduce 艾娜 to 刘晓露. | แนะนำ 艾娜 ให้ 刘晓露 รู้จัก | Giới thiệu 艾娜 với 刘晓露. | 她是艾娜。 ; 这是艾娜。 ; 这是我朋友艾娜。 ; 她是我朋友艾娜。
 trap: overgen | 我是很高兴。 | 我很高兴。 | 是 tidak dipakai di depan kata sifat: cukup 我很高兴. | 是 doesn't go before an adjective: just say 我很高兴. | ไม่ใช้ 是 หน้าคำคุณศัพท์ พูดแค่ 我很高兴 | Không dùng 是 trước tính từ, chỉ cần nói 我很高兴.
-msg: aina | 王丹，你好！明天你上课吗？ | Wáng Dān, nǐ hǎo! Míngtiān nǐ shàngkè ma? | Halo, 王丹! Besok kamu ada kelas? | Hi 王丹! Do you have class tomorrow? | สวัสดี 王丹 พรุ่งนี้มีเรียนไหม | Chào 王丹! Mai bạn có học không?
+msg: aina | {ME}，你好！明天你上课吗？ | {ME}, nǐ hǎo! Míngtiān nǐ shàngkè ma? | Halo, {ME}! Besok kamu ada kelas? | Hi {ME}! Do you have class tomorrow? | สวัสดี {ME} พรุ่งนี้มีเรียนไหม | Chào {ME}! Mai bạn có học không?
 reply: 你好，艾娜！我明天上课，明天见！ | Nǐ hǎo, Ài Nà! Wǒ míngtiān shàngkè, míngtiān jiàn! | Halo, 艾娜! Besok aku ada kelas, sampai besok! | Hi 艾娜! I have class tomorrow, see you then! | สวัสดี 艾娜 พรุ่งนี้ผมมีเรียน เจอกันพรุ่งนี้นะ | Chào 艾娜! Mai mình có học, mai gặp nhé!
 rkw: 明天 上课 见
 new: 你好！她是谁？你们是同学吗？ | Nǐ hǎo! Tā shì shéi? Nǐmen shì tóngxué ma? | Halo! Dia siapa? Kalian teman sekelas? | Hi! Who's she? Are you two classmates? | สวัสดี เธอคนนี้คือใคร พวกคุณเป็นเพื่อนร่วมชั้นกันเหรอ | Chào bạn! Cô ấy là ai? Hai bạn học cùng lớp à?
 nkw: 是 同学
 pair: 汉语 汉字
 pair: 认识 知道
-story: 他学习汉语几个月了？ | Tā xuéxí Hànyǔ jǐ ge yuè le? | Sudah berapa bulan dia belajar bahasa Mandarin? | How many months has he been studying Chinese? | เขาเรียนภาษาจีนมากี่เดือนแล้ว | Cậu ấy học tiếng Trung được mấy tháng rồi? | A=三个月 | B=六个月 | C=十个月 | B
+story: 你学习汉语几个月了？ | Nǐ xuéxí Hànyǔ jǐ ge yuè le? | Sudah berapa bulan kamu belajar bahasa Mandarin? | How many months have you been studying Chinese? | คุณเรียนภาษาจีนมากี่เดือนแล้ว | Bạn học tiếng Trung được mấy tháng rồi? | A=三个月 | B=六个月 | C=十个月 | B
 
 ## h1-02
 scene: h1-02
-cast: wangdan suhaimi
-narr: Malam pertama di kota ini. 王丹 makan malam dengan teman sekamarnya, 苏海蜜, di warung mi dekat kampus. | First night in town. 王丹 has dinner with his roommate 苏海蜜 at a noodle place near campus. | คืนแรกในเมืองนี้ 王丹 กินข้าวเย็นกับ 苏海蜜 รูมเมตของเขา ที่ร้านบะหมี่ใกล้มหาวิทยาลัย | Tối đầu tiên ở thành phố này. 王丹 ăn tối với bạn cùng phòng 苏海蜜 ở quán mì gần trường.
+cast: ni suhaimi
+narr: Malam pertama di kota ini. Kamu makan malam dengan teman sekamarmu, 苏海蜜, di warung mi dekat kampus. | First night in town. You have dinner with your roommate 苏海蜜 at a noodle place near campus. | คืนแรกในเมืองนี้ คุณกินข้าวเย็นกับ 苏海蜜 รูมเมตของคุณ ที่ร้านบะหมี่ใกล้มหาวิทยาลัย | Tối đầu tiên ở thành phố này. Bạn ăn tối với bạn cùng phòng 苏海蜜 ở quán mì gần trường.
 task: Pesan mi. Boleh campur bahasa. | Order some noodles. Mixing languages is fine. | สั่งบะหมี่ ใช้หลายภาษาปนกันก็ได้ | Gọi mì. Trộn ngôn ngữ cũng được.
 try: 你好，请给我面条儿，谢谢。 | Nǐ hǎo, qǐng gěi wǒ miàntiáor, xièxie. | Halo, tolong mi-nya satu, makasih. | Hi, noodles for me, please. Thanks. | สวัสดีครับ ขอบะหมี่ครับ ขอบคุณครับ | Chào anh, cho tôi mì nhé, cảm ơn.
 kw: 请 给 面条儿
@@ -53,12 +54,12 @@ new: 这儿的饺子很好吃，你想吃吗？我们再要一些吧！ | Zhèr 
 nkw: 要 吃
 pair: 想 要
 pair: 包子 饺子
-story: 他要喝什么？ | Tā yào hē shénme? | Dia mau minum apa? | What does he want to drink? | เขาอยากดื่มอะไร | Cậu ấy muốn uống gì? | A=茶 | B=牛奶 | C=水 | A
+story: 你要喝什么？ | Nǐ yào hē shénme? | Kamu mau minum apa? | What do you want to drink? | คุณอยากดื่มอะไร | Bạn muốn uống gì? | A=茶 | B=牛奶 | C=水 | A
 
 ## h1-03
 scene: h1-03
-cast: wangdan suhaimi
-narr: 苏海蜜 titip beli buah. 王丹 mampir ke toko buah di depan asrama. | 苏海蜜 asked for some fruit, so 王丹 stops at the fruit shop by the dorm. | 苏海蜜 ฝากซื้อผลไม้ 王丹 เลยแวะร้านผลไม้หน้าหอพัก | 苏海蜜 nhờ mua trái cây, 王丹 ghé cửa hàng trái cây trước ký túc xá.
+cast: ni suhaimi
+narr: 苏海蜜 titip beli buah. Kamu mampir ke toko buah di depan asrama. | 苏海蜜 asked for some fruit, so you stop at the fruit shop by the dorm. | 苏海蜜 ฝากซื้อผลไม้ คุณเลยแวะร้านผลไม้หน้าหอพัก | 苏海蜜 nhờ mua trái cây, bạn ghé cửa hàng trái cây trước ký túc xá.
 task: Tanya harga apelnya. | Ask how much the apples are. | ถามราคาแอปเปิล | Hỏi giá táo.
 try: 苹果多少钱？ | Píngguǒ duōshao qián? | Apelnya berapa? | How much are the apples? | แอปเปิลราคาเท่าไหร่ครับ | Táo bao nhiêu tiền?
 kw: 苹果 多少 钱
@@ -83,8 +84,8 @@ story: 苹果多少钱？ | Píngguǒ duōshao qián? | Apelnya berapa harganya?
 
 ## h1-04
 scene: h1-04
-cast: wangdan liuxiaolu
-narr: Kelas selesai. 刘晓露, teman sekelas, mengajak 王丹 nonton film besok. | Class is over. 刘晓露, a classmate, asks 王丹 to see a movie tomorrow. | เลิกเรียนแล้ว 刘晓露 เพื่อนร่วมชั้น ชวน 王丹 ไปดูหนังพรุ่งนี้ | Tan học. 刘晓露, bạn cùng lớp, rủ 王丹 mai đi xem phim.
+cast: ni liuxiaolu wangdan
+narr: Kelas selesai. 刘晓露, teman sekelas, mengajak kamu dan 王丹 nonton film besok. | Class is over. 刘晓露, a classmate, asks you and 王丹 to see a movie tomorrow. | เลิกเรียนแล้ว 刘晓露 เพื่อนร่วมชั้น ชวนคุณกับ 王丹 ไปดูหนังพรุ่งนี้ | Tan học. 刘晓露, bạn cùng lớp, rủ bạn và 王丹 mai đi xem phim.
 task: Bilang kamu bisa besok jam 3 sore. | Say tomorrow at 3 p.m. works for you. | บอกว่าพรุ่งนี้บ่ายสามโมงคุณว่าง | Nói rằng ba giờ chiều mai bạn đi được.
 try: 好，明天下午三点见！ | Hǎo, míngtiān xiàwǔ sān diǎn jiàn! | Oke, sampai besok jam 3 sore! | OK, see you tomorrow at 3 p.m.! | ได้ครับ เจอกันพรุ่งนี้บ่ายสามโมง | Được, mai ba giờ chiều gặp nhé!
 kw: 明天 下午 点
@@ -105,11 +106,11 @@ new: 现在几点了？我们今天下午还有课吗？ | Xiànzài jǐ diǎn l
 nkw: 点 课
 pair: 上午 中午 下午
 pair: 半 一半
-story: 他们明天几点见？ | Tāmen míngtiān jǐ diǎn jiàn? | Besok mereka ketemu jam berapa? | What time are they meeting tomorrow? | พรุ่งนี้พวกเขาเจอกันกี่โมง | Mai họ gặp nhau lúc mấy giờ? | A=上午十点半 | B=下午三点 | C=下午两点 | B
+story: 你们明天几点见？ | Nǐmen míngtiān jǐ diǎn jiàn? | Besok kalian ketemu jam berapa? | What time are you meeting tomorrow? | พรุ่งนี้พวกคุณเจอกันกี่โมง | Mai các bạn gặp nhau lúc mấy giờ? | A=上午十点半 | B=下午三点 | C=下午两点 | B
 
 ## h1-05
 scene: h1-05
-cast: wangdan suhaimi
+cast: ni suhaimi wangdan
 narr: Di kamar, 苏海蜜 menunjukkan foto keluarganya yang tergantung di dinding. | In their room, 苏海蜜 shows the family photo on his wall. | ในห้องพัก 苏海蜜 ชี้ให้ดูรูปครอบครัวที่แขวนอยู่บนผนัง | Trong phòng, 苏海蜜 chỉ cho xem bức ảnh gia đình treo trên tường.
 task: Bilang kamu punya satu kakak perempuan. | Say you have one older sister. | บอกว่าคุณมีพี่สาวหนึ่งคน | Nói rằng bạn có một chị gái.
 try: 我有一个姐姐。 | Wǒ yǒu yí ge jiějie. | Aku punya satu kakak perempuan. | I have one older sister. | ผมมีพี่สาวหนึ่งคน | Mình có một chị gái.
@@ -131,12 +132,12 @@ new: 这是我妹妹，她也是大学生。你家有几口人？ | Zhè shì w�
 nkw: 家 有
 pair: 哥哥 弟弟
 pair: 姐姐 妹妹
-story: 他家有几口人？ | Tā jiā yǒu jǐ kǒu rén? | Keluarganya ada berapa orang? | How many people are in his family? | ครอบครัวเขามีกี่คน | Nhà cậu ấy có mấy người? | A=三口 | B=四口 | C=五口 | B
+story: 你家有几口人？ | Nǐ jiā yǒu jǐ kǒu rén? | Keluargamu ada berapa orang? | How many people are in your family? | ครอบครัวคุณมีกี่คน | Nhà bạn có mấy người? | A=三口 | B=四口 | C=五口 | B
 
 ## h1-06
 scene: h1-06
-cast: wangdan aina
-narr: Akhir pekan, 王丹 dan 艾娜 pergi ke mal besar. Mereka mencari toko buku. | On the weekend, 王丹 and 艾娜 go to a big mall. They're looking for the bookshop. | สุดสัปดาห์ 王丹 กับ 艾娜 ไปห้างใหญ่ พวกเขากำลังหาร้านหนังสือ | Cuối tuần, 王丹 và 艾娜 đến trung tâm thương mại lớn. Họ đang tìm hiệu sách.
+cast: ni aina
+narr: Akhir pekan, kamu dan 艾娜 pergi ke mal besar. Kalian mencari toko buku. | On the weekend, you and 艾娜 go to a big mall. You're looking for the bookshop. | สุดสัปดาห์ คุณกับ 艾娜 ไปห้างใหญ่ กำลังหาร้านหนังสือ | Cuối tuần, bạn và 艾娜 đến trung tâm thương mại lớn. Hai bạn đang tìm hiệu sách.
 task: Tanya di mana toko bukunya. | Ask where the bookshop is. | ถามว่าร้านหนังสืออยู่ที่ไหน | Hỏi hiệu sách ở đâu.
 try: 请问，书店在哪儿？ | Qǐngwèn, shūdiàn zài nǎr? | Permisi, toko bukunya di mana? | Excuse me, where's the bookshop? | ขอโทษครับ ร้านหนังสืออยู่ที่ไหน | Xin hỏi, hiệu sách ở đâu?
 kw: 书店 在 哪儿
@@ -157,12 +158,12 @@ new: 我想吃饭。这里有饭店吗？在哪儿？ | Wǒ xiǎng chī fàn. Zh
 nkw: 在
 pair: 这边 那边
 pair: 哪儿 那儿
-story: 王丹和艾娜想去哪儿？ | Wáng Dān hé Ài Nà xiǎng qù nǎr? | 王丹 dan 艾娜 mau ke mana? | Where do 王丹 and 艾娜 want to go? | 王丹 กับ 艾娜 อยากไปที่ไหน | 王丹 và 艾娜 muốn đi đâu? | A=书店 | B=医院 | C=学校 | A
+story: 你和艾娜想去哪儿？ | Nǐ hé Ài Nà xiǎng qù nǎr? | Kamu dan 艾娜 mau ke mana? | Where do you and 艾娜 want to go? | คุณกับ 艾娜 อยากไปที่ไหน | Bạn và 艾娜 muốn đi đâu? | A=书店 | B=医院 | C=学校 | A
 
 ## h1-07
 scene: h1-07
-cast: wangdan liuxiaolu
-narr: Selesai belanja, 王丹 mau pulang ke kampus naik kereta. Ia antre di loket stasiun. | After shopping, 王丹 wants to take the train back to campus. He queues at the station counter. | ซื้อของเสร็จ 王丹 จะนั่งรถไฟกลับมหาวิทยาลัย เขาต่อแถวที่ช่องขายตั๋ว | Mua sắm xong, 王丹 muốn đi tàu về trường. Cậu xếp hàng ở quầy vé.
+cast: ni liuxiaolu
+narr: Selesai belanja, kamu mau pulang ke kampus naik kereta. Kamu antre di loket stasiun. | After shopping, you want to take the train back to campus. You queue at the station counter. | ซื้อของเสร็จ คุณจะนั่งรถไฟกลับมหาวิทยาลัย คุณต่อแถวที่ช่องขายตั๋ว | Mua sắm xong, bạn muốn đi tàu về trường. Bạn xếp hàng ở quầy vé.
 task: Bilang ke petugas kamu mau pulang ke kampus. | Tell the clerk you want to go back to campus. | บอกพนักงานว่าคุณจะกลับมหาวิทยาลัย | Nói với nhân viên rằng bạn muốn về trường.
 try: 你好，我要回学校。 | Nǐ hǎo, wǒ yào huí xuéxiào. | Halo, aku mau pulang ke kampus. | Hi, I need to get back to campus. | สวัสดีครับ ผมจะกลับมหาวิทยาลัยครับ | Chào chị, tôi muốn về trường.
 kw: 要 回 学校
@@ -182,11 +183,11 @@ rkw: 想 坐 出租车
 new: 星期天我们去饭店吃饭，你想坐出租车去吗？ | Xīngqītiān wǒmen qù fàndiàn chī fàn, nǐ xiǎng zuò chūzūchē qù ma? | Hari Minggu kita makan di restoran. Kamu mau naik taksi ke sana? | We're eating out on Sunday. Do you want to take a taxi there? | วันอาทิตย์เราไปกินข้าวที่ร้านกัน นายอยากนั่งแท็กซี่ไปไหม | Chủ nhật mình đi ăn nhà hàng, bạn muốn đi taxi không?
 nkw: 想 坐
 pair: 坐 做
-story: 王丹想去哪儿？ | Wáng Dān xiǎng qù nǎr? | 王丹 mau ke mana? | Where does 王丹 want to go? | 王丹 อยากไปที่ไหน | 王丹 muốn đi đâu? | A=学校 | B=医院 | C=饭店 | A
+story: 你想去哪儿？ | Nǐ xiǎng qù nǎr? | Kamu mau ke mana? | Where do you want to go? | คุณอยากไปที่ไหน | Bạn muốn đi đâu? | A=学校 | B=医院 | C=饭店 | A
 
 ## h1-08
 scene: h1-08
-cast: wangdan suhaimi
+cast: ni suhaimi wangdan
 narr: Pagi di asrama. Di luar hujan, dan 苏海蜜 bertanya soal cuaca. | Morning at the dorm. It's raining outside, and 苏海蜜 asks about the weather. | เช้าที่หอพัก ข้างนอกฝนตก 苏海蜜 ถามเรื่องอากาศ | Buổi sáng ở ký túc xá. Bên ngoài trời mưa, 苏海蜜 hỏi về thời tiết.
 task: Bilang hari ini agak dingin. | Say it's a bit cold today. | บอกว่าวันนี้หนาวนิดหน่อย | Nói hôm nay hơi lạnh.
 try: 今天有点儿冷。 | Jīntiān yǒudiǎnr lěng. | Hari ini agak dingin. | It's a bit cold today. | วันนี้หนาวนิดหน่อยนะ | Hôm nay hơi lạnh.
@@ -212,8 +213,8 @@ story: 下午天气怎么样？ | Xiàwǔ tiānqì zěnmeyàng? | Sore nanti cua
 
 ## h1-09
 scene: h1-09
-cast: wangdan liuxiaolu
-narr: Sebelum kelas, 刘晓露 bertanya apa yang biasa 王丹 lakukan di akhir pekan. | Before class, 刘晓露 asks 王丹 what he usually does on weekends. | ก่อนเข้าเรียน 刘晓露 ถาม 王丹 ว่าวันหยุดปกติทำอะไร | Trước giờ học, 刘晓露 hỏi 王丹 cuối tuần thường làm gì.
+cast: ni liuxiaolu wangdan
+narr: Sebelum kelas, 刘晓露 bertanya apa yang biasa kamu lakukan di akhir pekan. | Before class, 刘晓露 asks what you usually do on weekends. | ก่อนเข้าเรียน 刘晓露 ถามคุณว่าวันหยุดปกติทำอะไร | Trước giờ học, 刘晓露 hỏi bạn cuối tuần thường làm gì.
 task: Bilang kamu suka nonton film dan nyanyi. | Say you like watching movies and singing. | บอกว่าคุณชอบดูหนังและร้องเพลง | Nói bạn thích xem phim và hát.
 try: 我喜欢看电影和唱歌。 | Wǒ xǐhuan kàn diànyǐng hé chàng gē. | Aku suka nonton film dan nyanyi. | I like watching movies and singing. | ผมชอบดูหนังกับร้องเพลง | Mình thích xem phim và hát.
 kw: 喜欢 电影 和
@@ -234,12 +235,12 @@ new: 你喜欢什么歌？你会唱中文歌吗？ | Nǐ xǐhuan shénme gē? N�
 nkw: 喜欢 歌
 pair: 看 看见
 pair: 听 听见
-story: 他们星期天几点见？ | Tāmen xīngqītiān jǐ diǎn jiàn? | Hari Minggu mereka ketemu jam berapa? | What time are they meeting on Sunday? | วันอาทิตย์พวกเขาเจอกันกี่โมง | Chủ nhật họ gặp nhau lúc mấy giờ? | A=上午九点 | B=上午十点 | C=下午九点 | A
+story: 你们星期天几点见？ | Nǐmen xīngqītiān jǐ diǎn jiàn? | Hari Minggu kalian ketemu jam berapa? | What time are you meeting on Sunday? | วันอาทิตย์พวกคุณเจอกันกี่โมง | Chủ nhật các bạn gặp nhau lúc mấy giờ? | A=上午九点 | B=上午十点 | C=下午九点 | A
 
 ## h1-10
 scene: h1-10
-cast: wangdan aina
-narr: Sebulan sudah 王丹 di kota ini. Malam ini 艾娜 menelepon: dia mau makan malam bareng teman-teman. | 王丹 has been in town for a month. Tonight 艾娜 calls: she wants to have dinner with their friends. | 王丹 อยู่เมืองนี้มาได้เดือนหนึ่งแล้ว คืนนี้ 艾娜 โทรมา เธออยากกินข้าวเย็นกับเพื่อนๆ | 王丹 đã ở thành phố này được một tháng. Tối nay 艾娜 gọi điện: cô ấy muốn ăn tối cùng các bạn.
+cast: ni aina wangdan
+narr: Sudah sebulan kamu di kota ini, dan 王丹 kini sahabatmu. Malam ini 艾娜 menelepon: dia mau makan malam bareng teman-teman. | You've been in town for a month, and 王丹 is now your close friend. Tonight 艾娜 calls: she wants to have dinner with everyone. | คุณอยู่เมืองนี้มาได้เดือนหนึ่งแล้ว และ 王丹 ก็กลายเป็นเพื่อนสนิท คืนนี้ 艾娜 โทรมา เธออยากกินข้าวเย็นกับเพื่อนๆ | Bạn đã ở thành phố này được một tháng, và 王丹 giờ là bạn thân. Tối nay 艾娜 gọi điện: cô ấy muốn ăn tối cùng mọi người.
 task: Ajak ketemu jam enam. | Suggest meeting at six. | ชวนเจอกันตอนหกโมง | Rủ gặp nhau lúc sáu giờ.
 try: 我们六点见吧！ | Wǒmen liù diǎn jiàn ba! | Kita ketemu jam enam yuk! | Let's meet at six! | เจอกันหกโมงนะครับ | Mình gặp nhau lúc sáu giờ nhé!
 kw: 点 见 吧
@@ -259,4 +260,4 @@ rkw: 在 出租车 分钟
 new: 明天星期六，我们去看电影，好吗？你几点可以？ | Míngtiān xīngqīliù, wǒmen qù kàn diànyǐng, hǎo ma? Nǐ jǐ diǎn kěyǐ? | Besok Sabtu, kita nonton yuk? Kamu bisa jam berapa? | Tomorrow's Saturday. Shall we see a movie? What time are you free? | พรุ่งนี้วันเสาร์ ไปดูหนังกันไหม นายว่างกี่โมง | Mai là thứ Bảy, mình đi xem phim nhé? Bạn rảnh lúc mấy giờ?
 nkw: 点 吧
 pair: 吗 吧 呢
-story: 他们几点见？ | Tāmen jǐ diǎn jiàn? | Mereka ketemu jam berapa? | What time do they meet? | พวกเขาเจอกันกี่โมง | Họ gặp nhau lúc mấy giờ? | A=五点 | B=六点 | C=七点 | B
+story: 你们几点见？ | Nǐmen jǐ diǎn jiàn? | Kalian ketemu jam berapa? | What time do you meet? | พวกคุณเจอกันกี่โมง | Các bạn gặp nhau lúc mấy giờ? | A=五点 | B=六点 | C=七点 | B

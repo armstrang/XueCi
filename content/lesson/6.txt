@@ -1,11 +1,11 @@
 # PENDING-JOSH: Josh reviews this text in review mode before release.
-# Guided lessons, HSK 6 (format: docs/bab-hidup.md). Arc: 王丹 leads projects, speaks at forums and argues positions; at the end he leaves to lead a project abroad.
-# Names stay in hanzi inside the translations. Thai: 王丹/苏海蜜/郑西莫 ผม/ครับ, 刘晓露/艾娜 ฉัน/ค่ะ.
+# Guided lessons, HSK 6 (format: docs/bab-hidup.md). Arc: 你 leads projects, speaks at forums and argues positions; at the end 王丹 moves to Jakarta to run the project 你 started.
+# Names stay in hanzi inside the translations. Thai: 你 ผม/ครับ (PENDING-JOSH: female learners), 王丹/苏海蜜/郑西莫 ผม/ครับ, 刘晓露/艾娜 ฉัน/ค่ะ.
 
 ## h6-01
 scene: h6-01
-cast: wangdan liuxiaolu suhaimi
-narr: Program kantor hijau yang dipimpin 王丹 berhasil, dan ia diundang bicara di forum kota tentang gaya hidup rendah karbon. | The green office programme 王丹 led was a success, and he's invited to speak at a city forum on low-carbon living. | โครงการออฟฟิศสีเขียวที่ 王丹 เป็นผู้นำประสบความสำเร็จ เขาได้รับเชิญไปพูดในเวทีของเมืองเรื่องการใช้ชีวิตแบบคาร์บอนต่ำ | Chương trình văn phòng xanh do 王丹 dẫn dắt rất thành công, cậu ấy được mời phát biểu ở diễn đàn thành phố về lối sống ít carbon.
+cast: ni liuxiaolu suhaimi
+narr: Program kantor hijau yang kamu pimpin berhasil, dan kamu diundang bicara di forum kota tentang gaya hidup rendah karbon. | The green office programme you led was a success, and you're invited to speak at a city forum on low-carbon living. | โครงการออฟฟิศสีเขียวที่คุณเป็นผู้นำประสบความสำเร็จ คุณได้รับเชิญไปพูดในเวทีของเมืองเรื่องการใช้ชีวิตแบบคาร์บอนต่ำ | Chương trình văn phòng xanh do bạn dẫn dắt rất thành công, bạn được mời phát biểu ở diễn đàn thành phố về lối sống ít carbon.
 task: Moderator bertanya siapa yang bertanggung jawab atas mahalnya produk ramah lingkungan. Kemukakan pendapatmu dengan tegas. | The moderator asks who is responsible for green products being expensive. State your position firmly. | ผู้ดำเนินรายการถามว่าใครควรรับผิดชอบที่สินค้าเพื่อสิ่งแวดล้อมราคาแพง แสดงจุดยืนของคุณให้ชัดเจน | Người dẫn hỏi ai chịu trách nhiệm về việc sản phẩm xanh giá cao. Hãy nêu rõ quan điểm của bạn.
 try: 我认为环保不能只靠个人自觉。企业与消费者都有责任：企业应该通过技术降低成本，消费者则用自己的选择来投票。 | Wǒ rènwéi huánbǎo bù néng zhǐ kào gèrén zìjué. Qǐyè yǔ xiāofèizhě dōu yǒu zérèn: qǐyè yīnggāi tōngguò jìshù jiàngdī chéngběn, xiāofèizhě zé yòng zìjǐ de xuǎnzé lái tóupiào. | Menurut saya, menjaga lingkungan tidak bisa hanya mengandalkan kesadaran pribadi. Perusahaan dan konsumen sama-sama bertanggung jawab: perusahaan menekan biaya lewat teknologi, konsumen memberi suara lewat pilihannya. | I believe environmental protection can't rely on personal awareness alone. Companies and consumers share the responsibility: companies should cut costs through technology, and consumers vote with their choices. | ผมคิดว่าการรักษาสิ่งแวดล้อมจะพึ่งแค่จิตสำนึกส่วนตัวไม่ได้ ทั้งบริษัทและผู้บริโภคต่างมีความรับผิดชอบ บริษัทควรใช้เทคโนโลยีลดต้นทุน ส่วนผู้บริโภคก็ใช้การเลือกซื้อเป็นการลงคะแนนครับ | Tôi cho rằng bảo vệ môi trường không thể chỉ dựa vào ý thức cá nhân. Doanh nghiệp và người tiêu dùng đều có trách nhiệm: doanh nghiệp nên dùng công nghệ để hạ giá thành, còn người tiêu dùng thì bỏ phiếu bằng lựa chọn của mình.
 kw: 企业 与 消费者 责任
@@ -26,12 +26,12 @@ new: 我在犹豫要不要换电动车，可是我住的老小区没地方充电
 nkw: 充电 补贴
 pair: 政策 措施
 pair: 优先 首先
-story: 王丹认为谁对环保有责任？ | Wáng Dān rènwéi shuí duì huánbǎo yǒu zérèn? | Menurut 王丹, siapa yang bertanggung jawab atas lingkungan? | According to 王丹, who is responsible for the environment? | 王丹 คิดว่าใครมีความรับผิดชอบต่อสิ่งแวดล้อม | Theo 王丹, ai có trách nhiệm bảo vệ môi trường? | A=只有政府 | B=企业与消费者 | C=只有年轻人 | B
+story: 你认为谁对环保有责任？ | Nǐ rènwéi shuí duì huánbǎo yǒu zérèn? | Menurut kamu, siapa yang bertanggung jawab atas lingkungan? | According to you, who is responsible for the environment? | คุณคิดว่าใครมีความรับผิดชอบต่อสิ่งแวดล้อม | Theo bạn, ai có trách nhiệm bảo vệ môi trường? | A=只有政府 | B=企业与消费者 | C=只有年轻人 | B
 
 ## h6-02
 scene: h6-02
-cast: wangdan aina zhengximo
-narr: Perusahaan ingin masuk ke pasar Asia Tenggara, dimulai dari Indonesia. 王丹 memimpin proyek ini, dan 艾娜 bergabung di timnya. | The company wants to enter Southeast Asia, starting with Indonesia. 王丹 leads the project, and 艾娜 joins his team. | บริษัทต้องการบุกตลาดเอเชียตะวันออกเฉียงใต้ โดยเริ่มจากอินโดนีเซีย 王丹 เป็นผู้นำโครงการ และ 艾娜 เข้าร่วมทีม | Công ty muốn vào thị trường Đông Nam Á, bắt đầu từ Indonesia. 王丹 dẫn dắt dự án, 艾娜 tham gia nhóm của cậu ấy.
+cast: ni aina wangdan zhengximo
+narr: Perusahaan ingin masuk ke pasar Asia Tenggara, dimulai dari Indonesia. Kamu memimpin proyek ini, dan 艾娜 serta 王丹 bergabung di timmu. | The company wants to enter Southeast Asia, starting with Indonesia. You lead the project, and 艾娜 and 王丹 join your team. | บริษัทต้องการบุกตลาดเอเชียตะวันออกเฉียงใต้ โดยเริ่มจากอินโดนีเซีย คุณเป็นผู้นำโครงการ และ 艾娜 กับ 王丹 เข้าร่วมทีม | Công ty muốn vào thị trường Đông Nam Á, bắt đầu từ Indonesia. Bạn dẫn dắt dự án, 艾娜 và 王丹 tham gia nhóm của bạn.
 task: Ada yang bilang lokalisasi cukup dengan menerjemahkan aplikasi. Bantah pendapat itu. | Someone says localisation just means translating the app. Argue against that. | มีคนบอกว่าการทำให้เป็นท้องถิ่นแค่แปลแอปก็พอ จงโต้แย้งความเห็นนี้ | Có người nói bản địa hóa chỉ cần dịch ứng dụng là đủ. Hãy phản bác quan điểm đó.
 try: 我认为本地化不只是翻译语言，更要贴合当地的支付方式和文化习惯，否则产品很难真正被接受。 | Wǒ rènwéi běndìhuà bù zhǐshì fānyì yǔyán, gèng yào tiēhé dāngdì de zhīfù fāngshì hé wénhuà xíguàn, fǒuzé chǎnpǐn hěn nán zhēnzhèng bèi jiēshòu. | Menurut saya, lokalisasi bukan sekadar menerjemahkan bahasa, tapi harus menyesuaikan cara pembayaran dan kebiasaan budaya setempat; kalau tidak, produknya sulit benar-benar diterima. | I believe localisation isn't just translating the language; it must fit local payment methods and cultural habits, or the product will hardly be accepted. | ผมคิดว่าการทำให้เป็นท้องถิ่นไม่ใช่แค่แปลภาษา แต่ต้องเข้ากับวิธีชำระเงินและวัฒนธรรมของท้องถิ่นด้วย ไม่อย่างนั้นสินค้าจะยากที่คนจะยอมรับจริง ๆ ครับ | Tôi cho rằng bản địa hóa không chỉ là dịch ngôn ngữ, mà còn phải phù hợp với cách thanh toán và thói quen văn hóa địa phương, nếu không sản phẩm khó thật sự được chấp nhận.
 kw: 本地化 支付 文化
@@ -56,8 +56,8 @@ allow: 印尼
 
 ## h6-03
 scene: h6-03
-cast: wangdan liuxiaolu zhengximo
-narr: Dalam proyek 王丹, desainer 刘晓露 ingin memoles detail, sementara pengembang 小周 ingin rilis sesuai jadwal. Keduanya bersitegang. | On 王丹's project, the designer 刘晓露 wants to polish details while the developer 小周 wants to release on schedule. They're at a standoff. | ในโปรเจกต์ของ 王丹 ฝ่ายออกแบบอย่าง 刘晓露 อยากเก็บรายละเอียด แต่นักพัฒนา 小周 อยากออกตามกำหนด ทั้งคู่ไม่ยอมกัน | Trong dự án của 王丹, nhà thiết kế 刘晓露 muốn trau chuốt chi tiết, còn lập trình viên 小周 muốn phát hành đúng hạn. Hai bên giằng co.
+cast: ni liuxiaolu wangdan zhengximo
+narr: Dalam proyekmu, desainer 刘晓露 ingin memoles detail, sementara pengembang 小周 ingin rilis sesuai jadwal. Keduanya bersitegang. | On your project, the designer 刘晓露 wants to polish details while the developer 小周 wants to release on schedule. They're at a standoff. | ในโปรเจกต์ของคุณ ฝ่ายออกแบบอย่าง 刘晓露 อยากเก็บรายละเอียด แต่นักพัฒนา 小周 อยากออกตามกำหนด ทั้งคู่ไม่ยอมกัน | Trong dự án của bạn, nhà thiết kế 刘晓露 muốn trau chuốt chi tiết, còn lập trình viên 小周 muốn phát hành đúng hạn. Hai bên giằng co.
 task: Sebagai ketua proyek, tengahi keduanya dan kemukakan usulmu. | As project lead, mediate between them and put forward your proposal. | ในฐานะหัวหน้าโครงการ ไกล่เกลี่ยทั้งสองฝ่าย แล้วเสนอทางออกของคุณ | Là trưởng dự án, hãy hòa giải hai bên và đưa ra đề xuất của bạn.
 try: 刘晓露一向重视细节，小周一向按时完成任务，两个人都没有错。我建议先改好影响核心体验的细节，其余的放到下个版本。 | Liú Xiǎolù yíxiàng zhòngshì xìjié, Xiǎo Zhōu yíxiàng ànshí wánchéng rènwu, liǎng gè rén dōu méiyǒu cuò. Wǒ jiànyì xiān gǎi hǎo yǐngxiǎng héxīn tǐyàn de xìjié, qíyú de fàngdào xià gè bǎnběn. | 刘晓露 selalu teliti soal detail, 小周 selalu menyelesaikan tugas tepat waktu; keduanya tidak salah. Usul saya: perbaiki dulu detail yang memengaruhi pengalaman inti, sisanya masuk versi berikutnya. | 刘晓露 has always cared about details and 小周 has always finished tasks on time; neither is wrong. I suggest we first fix the details that affect the core experience and leave the rest for the next version. | 刘晓露 ใส่ใจรายละเอียดมาตลอด 小周 ก็ทำงานเสร็จตรงเวลามาตลอด ทั้งสองคนไม่ผิดครับ ผมเสนอให้แก้รายละเอียดที่กระทบประสบการณ์หลักก่อน ที่เหลือไว้เวอร์ชันหน้าครับ | 刘晓露 xưa nay coi trọng chi tiết, 小周 xưa nay hoàn thành nhiệm vụ đúng hạn, cả hai đều không sai. Tôi đề nghị trước hết sửa những chi tiết ảnh hưởng đến trải nghiệm cốt lõi, phần còn lại để sang phiên bản sau.
 kw: 一向 细节 版本
@@ -77,13 +77,13 @@ new: 如果下个月的版本还是赶不完，你会怎么向我汇报？ | Rú
 nkw: 原因 方案
 pair: 协调 调整
 pair: 尊重 尊敬
-story: 王丹建议其余的细节怎么办？ | Wáng Dān jiànyì qíyú de xìjié zěnmebàn? | Apa usul 王丹 untuk detail lainnya? | What does 王丹 suggest for the remaining details? | 王丹 เสนอให้ทำอย่างไรกับรายละเอียดที่เหลือ | 王丹 đề nghị xử lý các chi tiết còn lại thế nào? | A=全部取消 | B=放到下个版本 | C=让刘晓露自己改 | B
+story: 你建议其余的细节怎么办？ | Nǐ jiànyì qíyú de xìjié zěnmebàn? | Apa usul kamu untuk detail lainnya? | What do you suggest for the remaining details? | คุณเสนอให้ทำอย่างไรกับรายละเอียดที่เหลือ | Bạn đề nghị xử lý các chi tiết còn lại thế nào? | A=全部取消 | B=放到下个版本 | C=让刘晓露自己改 | B
 allow: 小周
 
 ## h6-04
 scene: h6-04
-cast: wangdan suhaimi liuxiaolu
-narr: 王丹 diundang ke sebuah podcast untuk membahas privasi data. Pembawa acara bertanya apakah aplikasi terlalu banyak mengumpulkan data. | 王丹 is invited onto a podcast about data privacy. The host asks whether apps collect too much data. | 王丹 ได้รับเชิญไปพอดแคสต์เรื่องความเป็นส่วนตัวของข้อมูล พิธีกรถามว่าแอปเก็บข้อมูลมากเกินไปหรือไม่ | 王丹 được mời lên podcast bàn về quyền riêng tư dữ liệu. Người dẫn hỏi các ứng dụng có thu thập quá nhiều dữ liệu không.
+cast: ni suhaimi liuxiaolu
+narr: Kamu diundang ke sebuah podcast untuk membahas privasi data. Pembawa acara bertanya apakah aplikasi terlalu banyak mengumpulkan data. | You're invited onto a podcast about data privacy. The host asks whether apps collect too much data. | คุณได้รับเชิญไปพอดแคสต์เรื่องความเป็นส่วนตัวของข้อมูล พิธีกรถามว่าแอปเก็บข้อมูลมากเกินไปหรือไม่ | Bạn được mời lên podcast bàn về quyền riêng tư dữ liệu. Người dẫn hỏi các ứng dụng có thu thập quá nhiều dữ liệu không.
 task: Kemukakan pendapatmu: apa yang seharusnya dilakukan aplikasi terhadap data pengguna? | State your view: what should apps do with users' data? | แสดงความเห็นของคุณ: แอปควรทำอย่างไรกับข้อมูลของผู้ใช้ | Nêu quan điểm của bạn: ứng dụng nên làm gì với dữ liệu người dùng?
 try: 本人认为，应用只应该收集必要的数据，同时把选择权透明地交还用户，而不是让大家随手点“同意”。 | Běnrén rènwéi, yìngyòng zhǐ yīnggāi shōují bìyào de shùjù, tóngshí bǎ xuǎnzéquán tòumíng de jiāohuán yònghù, ér bú shì ràng dàjiā suíshǒu diǎn "tóngyì". | Menurut saya pribadi, aplikasi seharusnya hanya mengumpulkan data yang perlu, dan dengan terbuka mengembalikan hak memilih kepada pengguna, bukan membuat orang asal klik "setuju". | Personally, I believe apps should collect only the data they need and transparently hand the choice back to users, instead of letting people click "agree" without thinking. | ส่วนตัวผมคิดว่าแอปควรเก็บเฉพาะข้อมูลที่จำเป็น และคืนสิทธิ์ในการเลือกให้ผู้ใช้อย่างโปร่งใส ไม่ใช่ปล่อยให้ทุกคนกด "ยอมรับ" ไปเรื่อย ๆ ครับ | Bản thân tôi cho rằng ứng dụng chỉ nên thu thập dữ liệu cần thiết, đồng thời minh bạch trao lại quyền lựa chọn cho người dùng, chứ không phải để mọi người tiện tay bấm "đồng ý".
 kw: 本人 必要 透明
@@ -103,12 +103,12 @@ new: 你每天大概花多少时间刷手机？有没有给自己定一个时间
 nkw: 限制 小时
 pair: 透露 透明
 pair: 隐私 秘密
-story: 王丹认为应用应该怎么做？ | Wáng Dān rènwéi yìngyòng yīnggāi zěnme zuò? | Menurut 王丹, aplikasi seharusnya bagaimana? | What does 王丹 think apps should do? | 王丹 คิดว่าแอปควรทำอย่างไร | 王丹 cho rằng ứng dụng nên làm gì? | A=收集越多数据越好 | B=只收集必要的数据 | C=不让用户选择 | B
+story: 你认为应用应该怎么做？ | Nǐ rènwéi yìngyòng yīnggāi zěnme zuò? | Menurut kamu, aplikasi seharusnya bagaimana? | What do you think apps should do? | คุณคิดว่าแอปควรทำอย่างไร | Bạn cho rằng ứng dụng nên làm gì? | A=收集越多数据越好 | B=只收集必要的数据 | C=不让用户选择 | B
 
 ## h6-05
 scene: h6-05
-cast: wangdan zhengximo
-narr: Sebuah perusahaan besar meluncurkan produk yang hampir sama dengan produk tim 王丹, dengan harga setengahnya. Semua orang cemas. | A big company launches a product almost identical to 王丹's team's, at half the price. Everyone is worried. | บริษัทใหญ่แห่งหนึ่งออกสินค้าที่แทบจะเหมือนของทีม 王丹 ในราคาครึ่งเดียว ทุกคนกังวล | Một công ty lớn tung ra sản phẩm gần giống hệt của nhóm 王丹, giá chỉ bằng một nửa. Ai cũng lo lắng.
+cast: ni zhengximo
+narr: Sebuah perusahaan besar meluncurkan produk yang hampir sama dengan produk timmu, dengan harga setengahnya. Semua orang cemas. | A big company launches a product almost identical to your team's, at half the price. Everyone is worried. | บริษัทใหญ่แห่งหนึ่งออกสินค้าที่แทบจะเหมือนของทีมคุณ ในราคาครึ่งเดียว ทุกคนกังวล | Một công ty lớn tung ra sản phẩm gần giống hệt của nhóm bạn, giá chỉ bằng một nửa. Ai cũng lo lắng.
 task: Pertahankan pendapatmu: jangan ikut perang harga. | Defend your view: don't join a price war. | ปกป้องจุดยืนของคุณ: อย่าเข้าร่วมสงครามราคา | Bảo vệ quan điểm của bạn: đừng lao vào cuộc chiến giá cả.
 try: 我们没必要跟他们比价格，而要把服务和体验做得更好。功能可以抄，老用户的信任是抄不走的。 | Wǒmen méi bìyào gēn tāmen bǐ jiàgé, ér yào bǎ fúwù hé tǐyàn zuò de gèng hǎo. Gōngnéng kěyǐ chāo, lǎo yònghù de xìnrèn shì chāo bù zǒu de. | Kita tidak perlu bersaing harga dengan mereka, melainkan harus membuat layanan dan pengalaman lebih baik. Fitur bisa ditiru, tapi kepercayaan pengguna lama tidak bisa ditiru. | We don't need to compete on price with them; rather, we should make our service and experience better. Features can be copied, but our loyal users' trust can't. | เราไม่จำเป็นต้องแข่งราคากับเขา แต่ควรทำบริการและประสบการณ์ให้ดีขึ้น ฟีเจอร์ลอกได้ แต่ความไว้ใจของผู้ใช้เก่าลอกไม่ได้ครับ | Chúng ta không cần đọ giá với họ, mà phải làm dịch vụ và trải nghiệm tốt hơn. Tính năng có thể sao chép, nhưng lòng tin của người dùng cũ thì không chép được.
 kw: 而 体验 信任
@@ -128,12 +128,12 @@ new: 你打算推出会员系列，这需要多少成本？你预期多久能看
 nkw: 成本 预期
 pair: 模仿 模拟
 pair: 取代 代替
-story: 王丹认为应该怎么应对？ | Wáng Dān rènwéi yīnggāi zěnme yìngduì? | Menurut 王丹, bagaimana cara menghadapinya? | How does 王丹 think they should respond? | 王丹 คิดว่าควรรับมืออย่างไร | 王丹 cho rằng nên ứng phó thế nào? | A=把价格降一半 | B=把服务和体验做得更好 | C=也抄他们的产品 | B
+story: 你认为应该怎么应对？ | Nǐ rènwéi yīnggāi zěnme yìngduì? | Menurut kamu, bagaimana cara menghadapinya? | How do you think they should respond? | คุณคิดว่าควรรับมืออย่างไร | Bạn cho rằng nên ứng phó thế nào? | A=把价格降一半 | B=把服务和体验做得更好 | C=也抄他们的产品 | B
 
 ## h6-06
 scene: h6-06
-cast: wangdan suhaimi liuxiaolu
-narr: Jalur kereta bawah tanah baru sudah sebulan beroperasi. Seorang wartawan TV kota mewawancarai 王丹 di stasiun. | The new metro line has been running for a month. A city TV reporter interviews 王丹 at the station. | รถไฟใต้ดินสายใหม่เปิดมาได้หนึ่งเดือนแล้ว นักข่าวทีวีของเมืองสัมภาษณ์ 王丹 ที่สถานี | Tuyến tàu điện ngầm mới đã chạy được một tháng. Phóng viên đài truyền hình thành phố phỏng vấn 王丹 ở nhà ga.
+cast: ni suhaimi liuxiaolu
+narr: Jalur kereta bawah tanah baru sudah sebulan beroperasi. Seorang wartawan TV kota mewawancaraimu di stasiun. | The new metro line has been running for a month. A city TV reporter interviews you at the station. | รถไฟใต้ดินสายใหม่เปิดมาได้หนึ่งเดือนแล้ว นักข่าวทีวีของเมืองสัมภาษณ์คุณที่สถานี | Tuyến tàu điện ngầm mới đã chạy được một tháng. Phóng viên đài truyền hình thành phố phỏng vấn bạn ở nhà ga.
 task: Wartawan bertanya: kota sebaiknya memperbanyak jalan atau memperbaiki transportasi umum? Kemukakan pendapatmu. | The reporter asks: should the city build more roads or improve public transport? Give your view. | นักข่าวถามว่าเมืองควรสร้างถนนเพิ่มหรือพัฒนาขนส่งสาธารณะ แสดงความเห็นของคุณ | Phóng viên hỏi: thành phố nên làm thêm đường hay cải thiện giao thông công cộng? Nêu quan điểm của bạn.
 try: 我认为应该优先发展公共交通，而不是不停地修马路。在我所生活的城区，地铁开通以后，出行便捷多了。 | Wǒ rènwéi yīnggāi yōuxiān fāzhǎn gōnggòng jiāotōng, ér bú shì bù tíng de xiū mǎlù. Zài wǒ suǒ shēnghuó de chéngqū, dìtiě kāitōng yǐhòu, chūxíng biànjié duō le. | Menurut saya transportasi umum harus diutamakan, bukan terus-menerus membangun jalan. Di distrik tempat saya tinggal, sejak MRT beroperasi, bepergian jauh lebih praktis. | I think public transport should come first, rather than endlessly building roads. In the district where I live, getting around has become much easier since the metro opened. | ผมคิดว่าควรพัฒนาขนส่งสาธารณะก่อน ไม่ใช่เอาแต่สร้างถนน ในเขตที่ผมอยู่ พอรถไฟใต้ดินเปิด การเดินทางก็สะดวกขึ้นมากครับ | Tôi cho rằng nên ưu tiên phát triển giao thông công cộng, chứ không phải cứ làm đường mãi. Ở quận nơi tôi sống, từ khi có tàu điện ngầm, đi lại tiện hơn nhiều.
 kw: 优先 所 便捷
@@ -154,12 +154,12 @@ new: 如果市里征求市民意见，你最想提哪一条建议？ | Rúguǒ s
 nkw: 单车 地铁站
 pair: 公共 公开
 pair: 便捷 便利
-story: 王丹认为应该优先发展什么？ | Wáng Dān rènwéi yīnggāi yōuxiān fāzhǎn shénme? | Menurut 王丹, apa yang harus diutamakan? | What does 王丹 think should come first? | 王丹 คิดว่าควรพัฒนาอะไรก่อน | 王丹 cho rằng nên ưu tiên phát triển gì? | A=修更多马路 | B=公共交通 | C=自己的汽车 | B
+story: 你认为应该优先发展什么？ | Nǐ rènwéi yīnggāi yōuxiān fāzhǎn shénme? | Menurut kamu, apa yang harus diutamakan? | What do you think should come first? | คุณคิดว่าควรพัฒนาอะไรก่อน | Bạn cho rằng nên ưu tiên phát triển gì? | A=修更多马路 | B=公共交通 | C=自己的汽车 | B
 
 ## h6-07
 scene: h6-07
-cast: wangdan aina liuxiaolu
-narr: Di festival budaya, 王丹 dan 艾娜 belajar menggunting kertas dari seorang seniman tua. Ada yang bilang video daring membuat orang malas datang langsung. | At a culture festival, 王丹 and 艾娜 learn paper cutting from an old artist. Some say online videos make people too lazy to come in person. | ในงานเทศกาลวัฒนธรรม 王丹 กับ 艾娜 เรียนตัดกระดาษจากศิลปินสูงอายุ มีคนบอกว่าวิดีโอออนไลน์ทำให้คนขี้เกียจมาดูของจริง | Ở lễ hội văn hóa, 王丹 và 艾娜 học cắt giấy từ một nghệ nhân lớn tuổi. Có người nói video trực tuyến khiến người ta lười đến tận nơi.
+cast: ni aina liuxiaolu
+narr: Di festival budaya, kamu dan 艾娜 belajar menggunting kertas dari seorang seniman tua. Ada yang bilang video daring membuat orang malas datang langsung. | At a culture festival, you and 艾娜 learn paper cutting from an old artist. Some say online videos make people too lazy to come in person. | ในงานเทศกาลวัฒนธรรม คุณกับ 艾娜 เรียนตัดกระดาษจากศิลปินสูงอายุ มีคนบอกว่าวิดีโอออนไลน์ทำให้คนขี้เกียจมาดูของจริง | Ở lễ hội văn hóa, bạn và 艾娜 học cắt giấy từ một nghệ nhân lớn tuổi. Có người nói video trực tuyến khiến người ta lười đến tận nơi.
 task: Bantah pendapat bahwa digitalisasi melemahkan budaya tradisional. | Argue against the view that digitalisation weakens traditional culture. | โต้แย้งความเห็นที่ว่าการทำให้เป็นดิจิทัลทำให้วัฒนธรรมดั้งเดิมอ่อนแอลง | Phản bác ý kiến cho rằng số hóa làm suy yếu văn hóa truyền thống.
 try: 我不同意数字化会让传统消失。就算看了网上的视频，很多人也还是想来现场，亲自试一试。 | Wǒ bù tóngyì shùzìhuà huì ràng chuántǒng xiāoshī. Jiùsuàn kàn le wǎngshàng de shìpín, hěn duō rén yě háishi xiǎng lái xiànchǎng, qīnzì shì yí shì. | Saya tidak setuju digitalisasi membuat tradisi hilang. Meski sudah menonton video daring, banyak orang tetap ingin datang langsung dan mencoba dengan tangan sendiri. | I don't agree that digitalisation makes tradition disappear. Even after watching videos online, many people still want to come in person and try it with their own hands. | ผมไม่เห็นด้วยว่าการทำให้เป็นดิจิทัลจะทำให้ประเพณีหายไป ถึงจะดูวิดีโอออนไลน์แล้ว หลายคนก็ยังอยากมาที่งานแล้วลองทำด้วยมือตัวเองครับ | Tôi không đồng ý rằng số hóa làm truyền thống biến mất. Dù đã xem video trên mạng, nhiều người vẫn muốn đến tận nơi, tự tay thử một lần.
 kw: 就算 也 亲自
@@ -179,12 +179,12 @@ new: 下个月公司要办一个面向青少年的展览，你觉得用什么形
 nkw: 亲自 视频
 pair: 继承 继续
 pair: 传统 传承
-story: 王丹认为数字化会带来什么？ | Wáng Dān rènwéi shùzìhuà huì dàilái shénme? | Menurut 王丹, apa dampak digitalisasi? | What does 王丹 think digitalisation brings? | 王丹 คิดว่าการทำให้เป็นดิจิทัลจะนำมาซึ่งอะไร | 王丹 cho rằng số hóa mang lại điều gì? | A=会让传统消失 | B=让更多人想亲自试试 | C=没有任何影响 | B
+story: 你认为数字化会带来什么？ | Nǐ rènwéi shùzìhuà huì dàilái shénme? | Menurut kamu, apa dampak digitalisasi? | What do you think digitalisation brings? | คุณคิดว่าการทำให้เป็นดิจิทัลจะนำมาซึ่งอะไร | Bạn cho rằng số hóa mang lại điều gì? | A=会让传统消失 | B=让更多人想亲自试试 | C=没有任何影响 | B
 
 ## h6-08
 scene: h6-08
-cast: wangdan liuxiaolu
-narr: 刘晓露 ditawari posisi manajer produk di kota lain dan bimbang. Ia bertanya kepada 王丹: lebih baik spesialis atau generalis? | 刘晓露 has been offered a product manager role in another city and is torn. She asks 王丹: is it better to be a specialist or a generalist? | 刘晓露 ได้รับข้อเสนอให้เป็นผู้จัดการผลิตภัณฑ์ในอีกเมืองหนึ่งและกำลังลังเล เธอถาม 王丹 ว่าเป็นผู้เชี่ยวชาญเฉพาะด้านหรือรอบด้านดีกว่า | 刘晓露 được mời làm quản lý sản phẩm ở thành phố khác và đang phân vân. Cô ấy hỏi 王丹: nên làm chuyên gia hay người đa năng?
+cast: ni liuxiaolu
+narr: 刘晓露 ditawari posisi manajer produk di kota lain dan bimbang. Ia bertanya kepadamu: lebih baik spesialis atau generalis? | 刘晓露 has been offered a product manager role in another city and is torn. She asks you: is it better to be a specialist or a generalist? | 刘晓露 ได้รับข้อเสนอให้เป็นผู้จัดการผลิตภัณฑ์ในอีกเมืองหนึ่งและกำลังลังเล เธอถามคุณว่าเป็นผู้เชี่ยวชาญเฉพาะด้านหรือรอบด้านดีกว่า | 刘晓露 được mời làm quản lý sản phẩm ở thành phố khác và đang phân vân. Cô ấy hỏi bạn: nên làm chuyên gia hay người đa năng?
 task: Kemukakan pendapatmu tentang jalur karier yang paling ideal. | Give your view on the most ideal career path. | แสดงความเห็นของคุณเรื่องเส้นทางอาชีพที่เหมาะที่สุด | Nêu quan điểm của bạn về con đường sự nghiệp lý tưởng nhất.
 try: 我认为最理想的是先在一个核心领域打好基础，再通过业余小项目扩展相关技能，确定可行以后再正式转行。 | Wǒ rènwéi zuì lǐxiǎng de shì xiān zài yí gè héxīn lǐngyù dǎ hǎo jīchǔ, zài tōngguò yèyú xiǎo xiàngmù kuòzhǎn xiāngguān jìnéng, quèdìng kěxíng yǐhòu zài zhèngshì zhuǎnháng. | Menurut saya yang paling ideal adalah membangun dasar yang kuat dulu di satu bidang inti, lalu lewat proyek sampingan kecil memperluas keterampilan terkait, setelah terbukti layak baru resmi beralih. | I think the ideal is to first build a solid base in one core field, then expand related skills through small side projects, and only make the switch once it's proven to work. | ผมคิดว่าดีที่สุดคือวางพื้นฐานให้แน่นในสาขาหลักสาขาหนึ่งก่อน แล้วค่อยขยายทักษะที่เกี่ยวข้องผ่านโปรเจกต์เล็ก ๆ ยามว่าง พอแน่ใจว่าเป็นไปได้ค่อยเปลี่ยนสายงานจริงจังครับ | Tôi cho rằng lý tưởng nhất là trước hết xây nền tảng vững ở một lĩnh vực cốt lõi, rồi thông qua các dự án nhỏ ngoài giờ mở rộng kỹ năng liên quan, khi chắc chắn khả thi mới chính thức chuyển hướng.
 kw: 通过 领域 基础
@@ -204,12 +204,12 @@ new: 你觉得我做市场的背景，在产品经理这个新岗位上有什么
 nkw: 用户 优势
 pair: 通过 经过
 pair: 兼职 业余
-story: 王丹认为最理想的发展方式是什么？ | Wáng Dān rènwéi zuì lǐxiǎng de fāzhǎn fāngshì shì shénme? | Menurut 王丹, jalur perkembangan apa yang paling ideal? | What does 王丹 think is the ideal way to develop? | 王丹 คิดว่าวิธีพัฒนาที่ดีที่สุดคืออะไร | 王丹 cho rằng cách phát triển lý tưởng nhất là gì? | A=只学一种技能 | B=先在一个领域打好基础，再扩展 | C=经常换工作 | B
+story: 你认为最理想的发展方式是什么？ | Nǐ rènwéi zuì lǐxiǎng de fāzhǎn fāngshì shì shénme? | Menurut kamu, jalur perkembangan apa yang paling ideal? | What do you think is the ideal way to develop? | คุณคิดว่าวิธีพัฒนาที่ดีที่สุดคืออะไร | Bạn cho rằng cách phát triển lý tưởng nhất là gì? | A=只学一种技能 | B=先在一个领域打好基础，再扩展 | C=经常换工作 | B
 
 ## h6-09
 scene: h6-09
-cast: wangdan suhaimi
-narr: 王丹 ikut tur kecil 苏海蜜 ke sebuah desa pegunungan. Desa itu sedang membahas pembatasan jumlah wisatawan harian. | 王丹 joins one of 苏海蜜's small tours to a mountain village. The village is debating a daily cap on tourists. | 王丹 ไปทัวร์กลุ่มเล็กของ 苏海蜜 ที่หมู่บ้านบนเขาแห่งหนึ่ง หมู่บ้านกำลังหารือเรื่องจำกัดจำนวนนักท่องเที่ยวต่อวัน | 王丹 tham gia một tour nhỏ của 苏海蜜 đến một ngôi làng trên núi. Làng đang bàn việc giới hạn số du khách mỗi ngày.
+cast: ni suhaimi wangdan
+narr: Kamu dan 王丹 ikut tur kecil 苏海蜜 ke sebuah desa pegunungan. Desa itu sedang membahas pembatasan jumlah wisatawan harian. | You and 王丹 join one of 苏海蜜's small tours to a mountain village. The village is debating a daily cap on tourists. | คุณกับ 王丹 ไปทัวร์กลุ่มเล็กของ 苏海蜜 ที่หมู่บ้านบนเขาแห่งหนึ่ง หมู่บ้านกำลังหารือเรื่องจำกัดจำนวนนักท่องเที่ยวต่อวัน | Bạn và 王丹 tham gia một tour nhỏ của 苏海蜜 đến một ngôi làng trên núi. Làng đang bàn việc giới hạn số du khách mỗi ngày.
 task: Pemilik penginapan bertanya pendapatmu sebagai tamu tentang pembatasan wisatawan. Kemukakan posisimu. | The guesthouse owner asks your view, as a guest, on capping visitors. State your position. | เจ้าของที่พักถามความเห็นของคุณในฐานะแขกเรื่องจำกัดนักท่องเที่ยว แสดงจุดยืนของคุณ | Chủ nhà nghỉ hỏi ý kiến bạn, với tư cách khách, về việc giới hạn du khách. Hãy nêu lập trường của bạn.
 try: 我支持限制每天的游客人数。提前预约可能麻烦一点，但能让村子慢下来，保持这里原始的风景。 | Wǒ zhīchí xiànzhì měi tiān de yóukè rénshù. Tíqián yùyuē kěnéng máfan yì diǎn, dàn néng ràng cūnzi màn xiàlai, bǎochí zhèlǐ yuánshǐ de fēngjǐng. | Saya mendukung pembatasan jumlah wisatawan per hari. Reservasi di muka mungkin agak repot, tapi bisa membuat desa lebih tenang dan menjaga pemandangan aslinya. | I support capping daily visitor numbers. Booking ahead may be a bit of a hassle, but it lets the village slow down and keeps the scenery here unspoiled. | ผมสนับสนุนให้จำกัดจำนวนนักท่องเที่ยวต่อวันครับ จองล่วงหน้าอาจยุ่งยากหน่อย แต่จะทำให้หมู่บ้านช้าลง และรักษาทิวทัศน์ดั้งเดิมไว้ได้ครับ | Tôi ủng hộ giới hạn số du khách mỗi ngày. Đặt trước có thể hơi phiền, nhưng giúp ngôi làng chậm lại, giữ được phong cảnh nguyên sơ ở đây.
 kw: 限制 预约 慢下来
@@ -229,12 +229,12 @@ new: 如果你要带一个旅行团去古镇，你会怎么设计行程，才能
 nkw: 人数 本地
 pair: 观光 旅游
 pair: 和谐 和平
-story: 王丹为什么支持限制游客人数？ | Wáng Dān wèishénme zhīchí xiànzhì yóukè rénshù? | Kenapa 王丹 mendukung pembatasan wisatawan? | Why does 王丹 support capping tourist numbers? | ทำไม 王丹 จึงสนับสนุนการจำกัดจำนวนนักท่องเที่ยว | Vì sao 王丹 ủng hộ giới hạn số du khách? | A=想让门票更贵 | B=为了保持原始的风景 | C=他不喜欢游客 | B
+story: 你为什么支持限制游客人数？ | Nǐ wèishénme zhīchí xiànzhì yóukè rénshù? | Kenapa kamu mendukung pembatasan wisatawan? | Why do you support capping tourist numbers? | ทำไมคุณจึงสนับสนุนการจำกัดจำนวนนักท่องเที่ยว | Vì sao bạn ủng hộ giới hạn số du khách? | A=想让门票更贵 | B=为了保持原始的风景 | C=他不喜欢游客 | B
 
 ## h6-10
 scene: h6-10
-cast: wangdan liuxiaolu
-narr: Sejak pindah ke posisi baru, 刘晓露 susah tidur selama tiga bulan. Ia menelepon 王丹 larut malam. | Since moving to her new role, 刘晓露 has slept badly for three months. She calls 王丹 late at night. | ตั้งแต่ย้ายไปตำแหน่งใหม่ 刘晓露 นอนไม่หลับมาสามเดือน เธอโทรหา 王丹 ตอนดึก | Từ khi chuyển sang vị trí mới, 刘晓露 mất ngủ suốt ba tháng. Cô ấy gọi cho 王丹 lúc khuya.
+cast: ni liuxiaolu
+narr: Sejak pindah ke posisi baru, 刘晓露 susah tidur selama tiga bulan. Ia meneleponmu larut malam. | Since moving to her new role, 刘晓露 has slept badly for three months. She calls you late at night. | ตั้งแต่ย้ายไปตำแหน่งใหม่ 刘晓露 นอนไม่หลับมาสามเดือน เธอโทรหาคุณตอนดึก | Từ khi chuyển sang vị trí mới, 刘晓露 mất ngủ suốt ba tháng. Cô ấy gọi cho bạn lúc khuya.
 task: Yakinkan 刘晓露 bahwa istirahat bukan membuang waktu. | Convince 刘晓露 that resting isn't a waste of time. | ทำให้ 刘晓露 เชื่อว่าการพักผ่อนไม่ใช่การเสียเวลา | Thuyết phục 刘晓露 rằng nghỉ ngơi không phải lãng phí thời gian.
 try: 你明明已经很累了，却还舍不得睡。我觉得休息不是浪费时间，而是为了走得更远。 | Nǐ míngmíng yǐjīng hěn lèi le, què hái shěbude shuì. Wǒ juéde xiūxi bú shì làngfèi shíjiān, ér shì wèile zǒu de gèng yuǎn. | Kamu jelas-jelas sudah sangat capek, tapi tetap tidak rela tidur. Menurutku istirahat bukan buang waktu, justru supaya bisa melangkah lebih jauh. | You're obviously exhausted, yet you still can't bring yourself to sleep. I think rest isn't a waste of time; it's what lets you go further. | เธอก็เหนื่อยมากอยู่แล้วชัด ๆ แต่ยังไม่ยอมนอน ผมคิดว่าการพักผ่อนไม่ใช่การเสียเวลา แต่เพื่อจะได้ไปได้ไกลขึ้นครับ | Cậu rõ ràng đã rất mệt rồi, vậy mà vẫn không nỡ ngủ. Tôi nghĩ nghỉ ngơi không phải lãng phí thời gian, mà là để đi được xa hơn.
 kw: 明明 舍不得 休息
@@ -258,9 +258,9 @@ story: 刘晓露最近有什么问题？ | Liú Xiǎolù zuìjìn yǒu shénme w
 
 ## h6-11
 scene: h6-11
-cast: aina wangdan
-narr: 艾娜 lulus HSK 6 setelah tiga tahun belajar. Wartawan koran kampus mewawancarainya. | 艾娜 passed HSK 6 after three years of study. The campus newspaper interviews her. | 艾娜 สอบผ่าน HSK 6 หลังเรียนมาสามปี นักข่าวหนังสือพิมพ์มหาวิทยาลัยมาสัมภาษณ์เธอ | 艾娜 thi đỗ HSK 6 sau ba năm học. Phóng viên báo trường phỏng vấn cô ấy.
-task: Kamu berperan sebagai 艾娜. Ceritakan kesulitan terbesarmu dan bagaimana kamu bertahan. | You play 艾娜. Tell them your biggest difficulty and how you kept going. | คุณรับบทเป็น 艾娜 เล่าความยากที่สุดที่เจอ และคุณผ่านมันมาได้อย่างไร | Bạn vào vai 艾娜. Kể khó khăn lớn nhất của bạn và bạn đã kiên trì thế nào.
+cast: ni wangdan aina
+narr: Seperti 艾娜, kamu lulus HSK 6 setelah bertahun-tahun belajar. Wartawan koran kampus mewawancaraimu. | Like 艾娜, you passed HSK 6 after years of study. The campus newspaper interviews you. | คุณสอบผ่าน HSK 6 หลังเรียนมาหลายปี เหมือนกับ 艾娜 นักข่าวหนังสือพิมพ์มหาวิทยาลัยมาสัมภาษณ์คุณ | Giống 艾娜, bạn thi đỗ HSK 6 sau nhiều năm học. Phóng viên báo trường phỏng vấn bạn.
+task: Ceritakan kesulitan terbesarmu dan bagaimana kamu bertahan. | Tell them your biggest difficulty and how you kept going. | เล่าความยากที่สุดที่เจอ และคุณผ่านมันมาได้อย่างไร | Kể khó khăn lớn nhất của bạn và bạn đã kiên trì thế nào.
 try: 最大的困难是声调。我每天跟着中文歌练，错了就改，不怕别人笑，就这样坚持下来了。 | Zuì dà de kùnnan shì shēngdiào. Wǒ měi tiān gēn zhe Zhōngwén gē liàn, cuò le jiù gǎi, bú pà biérén xiào, jiù zhèyàng jiānchí xiàlai le. | Kesulitan terbesar adalah nada. Tiap hari aku berlatih mengikuti lagu Mandarin, kalau salah langsung kuperbaiki, tidak takut ditertawakan, dan begitulah aku bisa bertahan. | The biggest difficulty was the tones. I practised every day along with Chinese songs, corrected myself when I got it wrong, didn't mind people laughing, and that's how I kept going. | ความยากที่สุดคือวรรณยุกต์ค่ะ ฉันฝึกตามเพลงจีนทุกวัน ผิดก็แก้ ไม่กลัวคนอื่นหัวเราะ แล้วก็ผ่านมาได้แบบนี้ค่ะ | Khó khăn lớn nhất là thanh điệu. Mỗi ngày mình luyện theo bài hát tiếng Trung, sai thì sửa, không sợ người khác cười, cứ thế mà kiên trì được.
 kw: 声调 坚持下来
 spot: 话筒 | 0.40 0.50
@@ -279,13 +279,13 @@ new: 你对刚开始学中文的同学有什么建议？ | Nǐ duì gāng kāish
 nkw: 开口 错
 pair: 当初 当时
 pair: 回顾 回忆
-story: 艾娜认为学中文最大的困难是什么？ | Ài Nà rènwéi xué Zhōngwén zuì dà de kùnnan shì shénme? | Menurut 艾娜, apa kesulitan terbesar belajar Mandarin? | What does 艾娜 say was the biggest difficulty in learning Chinese? | 艾娜 คิดว่าความยากที่สุดของการเรียนภาษาจีนคืออะไร | Theo 艾娜, khó khăn lớn nhất khi học tiếng Trung là gì? | A=汉字 | B=声调 | C=语法 | B
+story: 你认为学中文最大的困难是什么？ | Nǐ rènwéi xué Zhōngwén zuì dà de kùnnan shì shénme? | Menurut kamu, apa kesulitan terbesar belajar Mandarin? | What do you say was the biggest difficulty in learning Chinese? | คุณคิดว่าความยากที่สุดของการเรียนภาษาจีนคืออะไร | Theo bạn, khó khăn lớn nhất khi học tiếng Trung là gì? | A=汉字 | B=声调 | C=语法 | B
 
 ## h6-12
 scene: h6-12
 allow: 删帖
-cast: wangdan zhengximo
-narr: Sebuah unggahan tentang mesin kopi produksi tim 王丹 yang bocor menjadi viral, dibaca lebih dari seratus ribu orang. | A post about a leaking coffee machine from 王丹's team has gone viral, read by over 100,000 people. | โพสต์เรื่องเครื่องชงกาแฟรั่วจากทีมของ 王丹 กลายเป็นไวรัล มีคนอ่านกว่าแสนคน | Một bài đăng về máy pha cà phê bị rò rỉ của nhóm 王丹 lan truyền mạnh, hơn một trăm nghìn người đã đọc.
+cast: ni zhengximo
+narr: Sebuah unggahan tentang mesin kopi produksi timmu yang bocor menjadi viral, dibaca lebih dari seratus ribu orang. | A post about a leaking coffee machine from your team has gone viral, read by over 100,000 people. | โพสต์เรื่องเครื่องชงกาแฟรั่วจากทีมของคุณกลายเป็นไวรัล มีคนอ่านกว่าแสนคน | Một bài đăng về máy pha cà phê bị rò rỉ của nhóm bạn lan truyền mạnh, hơn một trăm nghìn người đã đọc.
 task: Ada yang mengusulkan menghapus unggahan itu. Kemukakan dengan tegas apa yang harus dilakukan. | Someone suggests deleting the post. State firmly what should be done. | มีคนเสนอให้ลบโพสต์นั้น แสดงจุดยืนอย่างชัดเจนว่าควรทำอะไร | Có người đề nghị xóa bài đăng. Hãy khẳng định rõ ràng nên làm gì.
 try: 我认为绝对不能删帖。我们应该公开问题批次，真诚道歉，主动提出退换，这样事情才不至于越闹越大。 | Wǒ rènwéi juéduì bù néng shān tiě. Wǒmen yīnggāi gōngkāi wèntí pīcì, zhēnchéng dàoqiàn, zhǔdòng tíchū tuìhuàn, zhèyàng shìqing cái búzhìyú yuè nào yuè dà. | Menurut saya unggahan itu sama sekali tidak boleh dihapus. Kita harus mengumumkan batch yang bermasalah, minta maaf dengan tulus, dan menawarkan tukar atau kembalikan; dengan begitu masalahnya tidak sampai makin besar. | I believe we must never delete the post. We should publish the faulty batch, apologise sincerely and offer returns, so things don't spiral out of control. | ผมคิดว่าห้ามลบโพสต์เด็ดขาด เราควรเปิดเผยล็อตที่มีปัญหา ขอโทษอย่างจริงใจ และเสนอเปลี่ยนคืนสินค้าเอง แบบนี้เรื่องถึงจะไม่บานปลายครับ | Tôi cho rằng tuyệt đối không được xóa bài. Chúng ta nên công khai lô hàng có vấn đề, thành thật xin lỗi, chủ động đề nghị đổi trả, như vậy sự việc mới không đến mức càng lúc càng lớn.
 kw: 不至于 道歉 公开
@@ -305,12 +305,12 @@ new: 你们的咖啡机我才用了一周就坏了，我在网上发了评论，
 nkw: 检测 抱歉
 pair: 危机 危险
 pair: 承诺 答应
-story: 王丹认为第一步绝对不能做什么？ | Wáng Dān rènwéi dì yī bù juéduì bù néng zuò shénme? | Menurut 王丹, apa yang sama sekali tidak boleh dilakukan di langkah pertama? | What does 王丹 say must never be done as a first step? | 王丹 คิดว่าขั้นแรกห้ามทำอะไรเด็ดขาด | 王丹 cho rằng bước đầu tiên tuyệt đối không được làm gì? | A=道歉 | B=删帖 | C=退换 | B
+story: 你认为第一步绝对不能做什么？ | Nǐ rènwéi dì yī bù juéduì bù néng zuò shénme? | Menurut kamu, apa yang sama sekali tidak boleh dilakukan di langkah pertama? | What do you say must never be done as a first step? | คุณคิดว่าขั้นแรกห้ามทำอะไรเด็ดขาด | Bạn cho rằng bước đầu tiên tuyệt đối không được làm gì? | A=道歉 | B=删帖 | C=退换 | B
 
 ## h6-13
 scene: h6-13
-cast: wangdan zhengximo liuxiaolu
-narr: 王丹 berbicara di forum ekonomi hijau kota. Moderator bertanya bagaimana pemerintah bisa mendorong perusahaan kecil mengurangi emisi. | 王丹 speaks at a city green-economy forum. The moderator asks how the government can push small firms to cut emissions. | 王丹 พูดในเวทีเศรษฐกิจสีเขียวของเมือง ผู้ดำเนินรายการถามว่ารัฐบาลจะผลักดันให้บริษัทเล็กลดการปล่อยมลพิษได้อย่างไร | 王丹 phát biểu tại diễn đàn kinh tế xanh của thành phố. Người dẫn hỏi chính phủ có thể thúc đẩy doanh nghiệp nhỏ giảm phát thải thế nào.
+cast: ni zhengximo liuxiaolu
+narr: Kamu berbicara di forum ekonomi hijau kota. Moderator bertanya bagaimana pemerintah bisa mendorong perusahaan kecil mengurangi emisi. | You speak at a city green-economy forum. The moderator asks how the government can push small firms to cut emissions. | คุณพูดในเวทีเศรษฐกิจสีเขียวของเมือง ผู้ดำเนินรายการถามว่ารัฐบาลจะผลักดันให้บริษัทเล็กลดการปล่อยมลพิษได้อย่างไร | Bạn phát biểu tại diễn đàn kinh tế xanh của thành phố. Người dẫn hỏi chính phủ có thể thúc đẩy doanh nghiệp nhỏ giảm phát thải thế nào.
 task: Kemukakan pendapatmu: apakah subsidi saja sudah cukup? | Give your view: are subsidies alone enough? | แสดงความเห็นของคุณ: เงินอุดหนุนอย่างเดียวพอหรือไม่ | Nêu quan điểm của bạn: chỉ trợ cấp thôi có đủ không?
 try: 对于资金有限的中小企业而言，单靠补贴是不够的。政府可以通过低息贷款和优先采购，让减排做得好的企业更有优势。 | Duìyú zījīn yǒuxiàn de zhōngxiǎo qǐyè éryán, dān kào bǔtiē shì búgòu de. Zhèngfǔ kěyǐ tōngguò dīxī dàikuǎn hé yōuxiān cǎigòu, ràng jiǎnpái zuò de hǎo de qǐyè gèng yǒu yōushì. | Bagi perusahaan kecil dan menengah yang dananya terbatas, mengandalkan subsidi saja tidak cukup. Pemerintah bisa memberi pinjaman berbunga rendah dan prioritas pengadaan, supaya perusahaan yang berhasil mengurangi emisi lebih unggul. | For small and medium firms with limited funds, subsidies alone aren't enough. The government can use low-interest loans and priority purchasing to give firms that cut emissions well an advantage. | สำหรับบริษัทขนาดกลางและเล็กที่มีทุนจำกัด การพึ่งเงินอุดหนุนอย่างเดียวไม่พอ รัฐบาลสามารถใช้เงินกู้ดอกเบี้ยต่ำและการจัดซื้อแบบให้สิทธิ์ก่อน ทำให้บริษัทที่ลดมลพิษได้ดีมีความได้เปรียบครับ | Đối với doanh nghiệp vừa và nhỏ có vốn hạn chế, chỉ dựa vào trợ cấp là không đủ. Chính phủ có thể dùng khoản vay lãi suất thấp và ưu tiên mua sắm công, để doanh nghiệp giảm phát thải tốt có lợi thế hơn.
 kw: 对于 而言 补贴
@@ -330,12 +330,12 @@ new: 你觉得怎样才能让低碳生活从少数人的选择，变成大家的
 nkw: 方便 省钱
 pair: 看待 对待
 pair: 机遇 机会
-story: 王丹认为单靠什么是不够的？ | Wáng Dān rènwéi dān kào shénme shì búgòu de? | Menurut 王丹, mengandalkan apa saja tidak cukup? | What does 王丹 say isn't enough on its own? | 王丹 คิดว่าพึ่งอะไรอย่างเดียวไม่พอ | 王丹 cho rằng chỉ dựa vào cái gì là không đủ? | A=补贴 | B=贷款 | C=技术 | A
+story: 你认为单靠什么是不够的？ | Nǐ rènwéi dān kào shénme shì búgòu de? | Menurut kamu, mengandalkan apa saja tidak cukup? | What do you say isn't enough on its own? | คุณคิดว่าพึ่งอะไรอย่างเดียวไม่พอ | Bạn cho rằng chỉ dựa vào cái gì là không đủ? | A=补贴 | B=贷款 | C=技术 | A
 
 ## h6-14
 scene: h6-14
-cast: wangdan zhengximo liuxiaolu
-narr: Tim 王丹 sedang membuat aplikasi kesehatan. Sebuah perusahaan asuransi ingin membeli data statistik pengguna yang namanya sudah dihapus. | 王丹's team is building a health app. An insurance company wants to buy users' statistics with names removed. | ทีมของ 王丹 กำลังทำแอปสุขภาพ บริษัทประกันแห่งหนึ่งอยากซื้อข้อมูลสถิติของผู้ใช้ที่ลบชื่อออกแล้ว | Nhóm của 王丹 đang làm ứng dụng sức khỏe. Một công ty bảo hiểm muốn mua dữ liệu thống kê người dùng đã xóa tên.
+cast: ni zhengximo liuxiaolu
+narr: Timmu sedang membuat aplikasi kesehatan. Sebuah perusahaan asuransi ingin membeli data statistik pengguna yang namanya sudah dihapus. | Your team is building a health app. An insurance company wants to buy users' statistics with names removed. | ทีมของคุณกำลังทำแอปสุขภาพ บริษัทประกันแห่งหนึ่งอยากซื้อข้อมูลสถิติของผู้ใช้ที่ลบชื่อออกแล้ว | Nhóm của bạn đang làm ứng dụng sức khỏe. Một công ty bảo hiểm muốn mua dữ liệu thống kê người dùng đã xóa tên.
 task: Kemukakan batas yang menurutmu tidak boleh dilanggar. | State the line you believe must not be crossed. | แสดงเส้นที่คุณเชื่อว่าห้ามข้าม | Nêu ranh giới mà bạn cho rằng không được vượt qua.
 try: 我坚持一个原则：用户的数据只能用于为用户本人提供服务，不能卖给保险公司，就算去掉了名字也不行。 | Wǒ jiānchí yí gè yuánzé: yònghù de shùjù zhǐnéng yòngyú wèi yònghù běnrén tígōng fúwù, bù néng mài gěi bǎoxiǎn gōngsī, jiùsuàn qùdiào le míngzi yě bùxíng. | Saya memegang satu prinsip: data pengguna hanya boleh dipakai untuk melayani pengguna itu sendiri, tidak boleh dijual ke perusahaan asuransi, meskipun namanya sudah dihapus. | I hold one principle: users' data can only be used to serve the users themselves. It can't be sold to an insurer, even with names removed. | ผมยึดหลักการข้อหนึ่งไว้ ข้อมูลผู้ใช้ใช้ได้เพื่อให้บริการผู้ใช้คนนั้นเท่านั้น ขายให้บริษัทประกันไม่ได้ ถึงจะลบชื่อแล้วก็ไม่ได้ครับ | Tôi kiên định một nguyên tắc: dữ liệu người dùng chỉ được dùng để phục vụ chính người dùng đó, không được bán cho công ty bảo hiểm, dù đã xóa tên cũng không được.
 kw: 原则 用于 本人
@@ -355,12 +355,12 @@ new: 很多用户根本不看隐私协议就点同意，我们怎样才算真正
 nkw: 简单 清楚
 pair: 采集 收集
 pair: 决策 决定
-story: 王丹认为用户数据可以卖给保险公司吗？ | Wáng Dān rènwéi yònghù shùjù kěyǐ mài gěi bǎoxiǎn gōngsī ma? | Menurut 王丹, bolehkah data pengguna dijual ke perusahaan asuransi? | Does 王丹 think user data can be sold to an insurer? | 王丹 คิดว่าขายข้อมูลผู้ใช้ให้บริษัทประกันได้ไหม | 王丹 có cho rằng dữ liệu người dùng được bán cho công ty bảo hiểm không? | A=可以 | B=去掉名字就可以 | C=不可以 | C
+story: 你认为用户数据可以卖给保险公司吗？ | Nǐ rènwéi yònghù shùjù kěyǐ mài gěi bǎoxiǎn gōngsī ma? | Menurut kamu, bolehkah data pengguna dijual ke perusahaan asuransi? | Do you think user data can be sold to an insurer? | คุณคิดว่าขายข้อมูลผู้ใช้ให้บริษัทประกันได้ไหม | Bạn có cho rằng dữ liệu người dùng được bán cho công ty bảo hiểm không? | A=可以 | B=去掉名字就可以 | C=不可以 | C
 
 ## h6-15
 scene: h6-15
-cast: wangdan suhaimi liuxiaolu
-narr: Kota sedang meminta pendapat warga soal biaya kemacetan di pusat kota. 王丹 hadir di dengar pendapat publik. | The city is consulting residents on a congestion charge for the centre. 王丹 attends the public hearing. | เมืองกำลังรับฟังความเห็นประชาชนเรื่องเก็บค่าธรรมเนียมรถติดในใจกลางเมือง 王丹 ไปร่วมการรับฟังความเห็นสาธารณะ | Thành phố đang lấy ý kiến người dân về phí ùn tắc ở trung tâm. 王丹 tham dự buổi điều trần công khai.
+cast: ni suhaimi liuxiaolu
+narr: Kota sedang meminta pendapat warga soal biaya kemacetan di pusat kota. Kamu hadir di dengar pendapat publik. | The city is consulting residents on a congestion charge for the centre. You attend the public hearing. | เมืองกำลังรับฟังความเห็นประชาชนเรื่องเก็บค่าธรรมเนียมรถติดในใจกลางเมือง คุณไปร่วมการรับฟังความเห็นสาธารณะ | Thành phố đang lấy ý kiến người dân về phí ùn tắc ở trung tâm. Bạn tham dự buổi điều trần công khai.
 task: Kemukakan posisimu: mendukung atau menolak, dan dengan syarat apa. | State your position: for or against, and on what condition. | แสดงจุดยืนของคุณ: เห็นด้วยหรือคัดค้าน และมีเงื่อนไขอะไร | Nêu lập trường của bạn: ủng hộ hay phản đối, với điều kiện gì.
 try: 我有条件地支持收拥堵费，前提是先把地铁和换乘停车场配齐。不能只靠限制而没有替代方案。 | Wǒ yǒu tiáojiàn de zhīchí shōu yōngdǔfèi, qiántí shì xiān bǎ dìtiě hé huànchéng tíngchēchǎng pèi qí. Bù néng zhǐ kào xiànzhì ér méiyǒu tìdài fāng'àn. | Saya mendukung biaya kemacetan dengan syarat: MRT dan tempat parkir transit harus dilengkapi dulu. Tidak bisa hanya membatasi tanpa memberi alternatif. | I support a congestion charge on one condition: the metro and park-and-ride car parks must be in place first. We can't just restrict without offering an alternative. | ผมสนับสนุนการเก็บค่ารถติดแบบมีเงื่อนไข คือต้องทำรถไฟใต้ดินและลานจอดรถเปลี่ยนต่อให้พร้อมก่อน จะจำกัดอย่างเดียวโดยไม่มีทางเลือกอื่นไม่ได้ครับ | Tôi ủng hộ có điều kiện việc thu phí ùn tắc, tiền đề là phải hoàn thiện tàu điện ngầm và bãi đỗ xe trung chuyển trước. Không thể chỉ hạn chế mà không có phương án thay thế.
 kw: 前提 而 替代
@@ -380,12 +380,12 @@ new: 如果真的收拥堵费，你觉得这笔钱应该用在哪里？ | Rúgu�
 nkw: 公共交通 公布
 pair: 处罚 惩罚
 pair: 前提 条件
-story: 王丹支持收拥堵费的前提是什么？ | Wáng Dān zhīchí shōu yōngdǔfèi de qiántí shì shénme? | Apa syarat 王丹 untuk mendukung biaya kemacetan? | What is 王丹's condition for supporting the congestion charge? | 王丹 สนับสนุนค่ารถติดโดยมีเงื่อนไขอะไร | Điều kiện để 王丹 ủng hộ thu phí ùn tắc là gì? | A=先把地铁和停车场配齐 | B=只在周末收 | C=只对外地车收 | A
+story: 你支持收拥堵费的前提是什么？ | Nǐ zhīchí shōu yōngdǔfèi de qiántí shì shénme? | Apa syarat kamu untuk mendukung biaya kemacetan? | What is your condition for supporting the congestion charge? | คุณสนับสนุนค่ารถติดโดยมีเงื่อนไขอะไร | Điều kiện để bạn ủng hộ thu phí ùn tắc là gì? | A=先把地铁和停车场配齐 | B=只在周末收 | C=只对外地车收 | A
 
 ## h6-16
 scene: h6-16
-cast: wangdan suhaimi
-narr: 王丹 menyiapkan laporan tentang tren konsumsi anak muda. Pada saat yang sama, 苏海蜜 baru saja membeli sepatu edisi terbatas. | 王丹 is preparing a report on young people's spending trends. Meanwhile, 苏海蜜 has just bought limited-edition trainers. | 王丹 กำลังเตรียมรายงานเรื่องเทรนด์การใช้จ่ายของคนหนุ่มสาว ขณะเดียวกัน 苏海蜜 ก็เพิ่งซื้อรองเท้าลิมิเต็ดอิดิชัน | 王丹 đang chuẩn bị báo cáo về xu hướng tiêu dùng của giới trẻ. Cùng lúc đó, 苏海蜜 vừa mua một đôi giày phiên bản giới hạn.
+cast: ni suhaimi
+narr: Kamu menyiapkan laporan tentang tren konsumsi anak muda. Pada saat yang sama, 苏海蜜 baru saja membeli sepatu edisi terbatas. | You're preparing a report on young people's spending trends. Meanwhile, 苏海蜜 has just bought limited-edition trainers. | คุณกำลังเตรียมรายงานเรื่องเทรนด์การใช้จ่ายของคนหนุ่มสาว ขณะเดียวกัน 苏海蜜 ก็เพิ่งซื้อรองเท้าลิมิเต็ดอิดิชัน | Bạn đang chuẩn bị báo cáo về xu hướng tiêu dùng của giới trẻ. Cùng lúc đó, 苏海蜜 vừa mua một đôi giày phiên bản giới hạn.
 task: Ada yang bilang konsumsi anak muda itu kontradiktif. Kemukakan pendapatmu. | Some say young people's spending is contradictory. Give your view. | มีคนบอกว่าการใช้จ่ายของคนหนุ่มสาวขัดแย้งกันเอง แสดงความเห็นของคุณ | Có người nói tiêu dùng của giới trẻ rất mâu thuẫn. Nêu quan điểm của bạn.
 try: 一方面，年轻人日常消费越来越讲究性价比；另一方面，又愿意为带来快乐的体验花钱。我认为这并不矛盾。 | Yì fāngmiàn, niánqīng rén rìcháng xiāofèi yuè lái yuè jiǎngjiu xìngjiàbǐ; lìng yì fāngmiàn, yòu yuànyì wèi dàilái kuàilè de tǐyàn huāqián. Wǒ rènwéi zhè bìng bù máodùn. | Di satu sisi, anak muda makin memperhitungkan nilai uang dalam belanja sehari-hari; di sisi lain, mereka mau mengeluarkan uang untuk pengalaman yang membawa kebahagiaan. Menurut saya ini sama sekali tidak kontradiktif. | On the one hand, young people are increasingly value-conscious in daily spending; on the other, they're willing to pay for experiences that bring joy. I don't think that's contradictory at all. | ด้านหนึ่ง คนหนุ่มสาวใส่ใจความคุ้มค่าในการใช้จ่ายประจำวันมากขึ้น อีกด้านหนึ่งก็ยอมจ่ายเพื่อประสบการณ์ที่ทำให้มีความสุข ผมคิดว่าเรื่องนี้ไม่ได้ขัดแย้งกันเลยครับ | Một mặt, người trẻ ngày càng coi trọng giá trị đồng tiền trong chi tiêu hằng ngày; mặt khác, họ lại sẵn sàng chi tiền cho những trải nghiệm mang lại niềm vui. Tôi cho rằng điều này không hề mâu thuẫn.
 kw: 一方面 另一方面 矛盾
@@ -405,12 +405,12 @@ new: 完全不买我做不到。你觉得我应该怎么控制自己？ | Wánqu
 nkw: 规则 季度
 pair: 理性 合理
 pair: 冲动 激动
-story: 王丹认为年轻人的消费怎么样？ | Wáng Dān rènwéi niánqīng rén de xiāofèi zěnmeyàng? | Menurut 王丹, bagaimana pola konsumsi anak muda? | What does 王丹 think of young people's spending? | 王丹 คิดว่าการใช้จ่ายของคนหนุ่มสาวเป็นอย่างไร | 王丹 nhận xét thế nào về tiêu dùng của giới trẻ? | A=很矛盾 | B=并不矛盾 | C=太浪费了 | B
+story: 你认为年轻人的消费怎么样？ | Nǐ rènwéi niánqīng rén de xiāofèi zěnmeyàng? | Menurut kamu, bagaimana pola konsumsi anak muda? | What do you think of young people's spending? | คุณคิดว่าการใช้จ่ายของคนหนุ่มสาวเป็นอย่างไร | Bạn nhận xét thế nào về tiêu dùng của giới trẻ? | A=很矛盾 | B=并不矛盾 | C=太浪费了 | B
 
 ## h6-17
 scene: h6-17
-cast: wangdan aina
-narr: Ada lahan kosong di kompleks 王丹. Sebagian warga ingin lahan parkir, sebagian lagi ingin taman kecil. 王丹 jadi wakil warga. | There's an empty plot on 王丹's estate. Some residents want a car park, others a small park. 王丹 is the residents' representative. | ในหมู่บ้านของ 王丹 มีที่ดินว่างอยู่ผืนหนึ่ง ชาวบ้านบางส่วนอยากได้ลานจอดรถ บางส่วนอยากได้สวนเล็ก ๆ 王丹 เป็นตัวแทนชาวบ้าน | Khu nhà của 王丹 có một bãi đất trống. Một số cư dân muốn làm bãi đỗ xe, số khác muốn công viên nhỏ. 王丹 là đại diện cư dân.
+cast: ni aina
+narr: Ada lahan kosong di kompleksmu. Sebagian warga ingin lahan parkir, sebagian lagi ingin taman kecil. Kamu jadi wakil warga. | There's an empty plot on your estate. Some residents want a car park, others a small park. You're the residents' representative. | ในหมู่บ้านของคุณมีที่ดินว่างอยู่ผืนหนึ่ง ชาวบ้านบางส่วนอยากได้ลานจอดรถ บางส่วนอยากได้สวนเล็ก ๆ คุณเป็นตัวแทนชาวบ้าน | Khu nhà của bạn có một bãi đất trống. Một số cư dân muốn làm bãi đỗ xe, số khác muốn công viên nhỏ. Bạn là đại diện cư dân.
 task: Kemukakan usulmu dan alasannya di rapat warga. | Put forward your proposal and your reasons at the residents' meeting. | เสนอความคิดของคุณพร้อมเหตุผลในที่ประชุมชาวบ้าน | Đưa ra đề xuất và lý do của bạn tại cuộc họp cư dân.
 try: 我主张优先建一个小公园，同时在边上划出少量车位，否则老人和孩子就没有地方活动了。 | Wǒ zhǔzhāng yōuxiān jiàn yí gè xiǎo gōngyuán, tóngshí zài biān shàng huàchū shǎoliàng chēwèi, fǒuzé lǎorén hé háizi jiù méiyǒu dìfang huódòng le. | Saya mengusulkan taman kecil diutamakan, sambil menyisihkan sedikit tempat parkir di pinggirnya; kalau tidak, para lansia dan anak-anak tidak punya tempat beraktivitas. | I propose building a small park first while marking out a few parking spaces along the edge; otherwise the elderly and children will have nowhere to go. | ผมเสนอให้สร้างสวนเล็ก ๆ ก่อน และแบ่งที่จอดรถจำนวนหนึ่งไว้ด้านข้าง ไม่อย่างนั้นผู้สูงอายุกับเด็ก ๆ จะไม่มีที่ทำกิจกรรมครับ | Tôi chủ trương ưu tiên xây một công viên nhỏ, đồng thời vạch ra một ít chỗ đỗ xe ở bên rìa, nếu không người già và trẻ em sẽ không có chỗ sinh hoạt.
 kw: 主张 否则 车位
@@ -430,12 +430,12 @@ new: 你愿意作为居民代表，下周在讨论会上发言吗？ | Nǐ yuàn
 nkw: 邻居 意见
 pair: 维护 维修
 pair: 秩序 顺序
-story: 王丹主张先建什么？ | Wáng Dān zhǔzhāng xiān jiàn shénme? | 王丹 mengusulkan apa yang dibangun lebih dulu? | What does 王丹 propose building first? | 王丹 เสนอให้สร้างอะไรก่อน | 王丹 chủ trương xây gì trước? | A=停车场 | B=小公园 | C=商场 | B
+story: 你主张先建什么？ | Nǐ zhǔzhāng xiān jiàn shénme? | Kamu mengusulkan apa yang dibangun lebih dulu? | What do you propose building first? | คุณเสนอให้สร้างอะไรก่อน | Bạn chủ trương xây gì trước? | A=停车场 | B=小公园 | C=商场 | B
 
 ## h6-18
 scene: h6-18
-cast: wangdan suhaimi
-narr: Dua tahun terakhir karier 王丹 berkembang pesat, tapi ia justru tampak lebih tenang. 苏海蜜 bertanya rahasianya. | 王丹's career has grown fast these two years, yet he seems calmer than ever. 苏海蜜 asks his secret. | สองปีมานี้อาชีพการงานของ 王丹 เติบโตเร็ว แต่เขากลับดูสงบกว่าเดิม 苏海蜜 ถามเคล็ดลับ | Hai năm nay sự nghiệp của 王丹 phát triển nhanh, nhưng cậu ấy lại trông điềm tĩnh hơn. 苏海蜜 hỏi bí quyết.
+cast: ni suhaimi wangdan
+narr: Dua tahun terakhir kariermu berkembang pesat, tapi kamu justru tampak lebih tenang. 苏海蜜 bertanya rahasiamu. | Your career has grown fast these two years, yet you seem calmer than ever. 苏海蜜 asks your secret. | สองปีมานี้อาชีพการงานของคุณเติบโตเร็ว แต่คุณกลับดูสงบกว่าเดิม 苏海蜜 ถามเคล็ดลับ | Hai năm nay sự nghiệp của bạn phát triển nhanh, nhưng bạn lại trông điềm tĩnh hơn. 苏海蜜 hỏi bí quyết.
 task: Jelaskan pandanganmu tentang keseimbangan kerja dan hidup. | Explain your view of work-life balance. | อธิบายมุมมองของคุณเรื่องความสมดุลระหว่างงานกับชีวิต | Giải thích quan điểm của bạn về cân bằng công việc và cuộc sống.
 try: 工作越忙，我反而越注意休息。我不再拿别人的时间表来衡量自己，心里轻松了很多。 | Gōngzuò yuè máng, wǒ fǎn'ér yuè zhùyì xiūxi. Wǒ bú zài ná biérén de shíjiānbiǎo lái héngliáng zìjǐ, xīnli qīngsōng le hěn duō. | Makin sibuk bekerja, saya justru makin memperhatikan istirahat. Saya tidak lagi mengukur diri dengan jadwal orang lain, jadi hati jauh lebih ringan. | The busier work gets, the more I actually pay attention to rest. I no longer measure myself by other people's timelines, and I feel much lighter inside. | ยิ่งงานยุ่ง ผมกลับยิ่งใส่ใจการพักผ่อน ผมเลิกเอาตารางชีวิตของคนอื่นมาวัดตัวเอง ใจก็เบาลงมากครับ | Công việc càng bận, tôi lại càng chú ý nghỉ ngơi. Tôi không còn lấy thời gian biểu của người khác để đo bản thân, nên trong lòng nhẹ nhõm hơn nhiều.
 kw: 反而 衡量
@@ -455,12 +455,12 @@ new: 心情不好的时候，你有什么具体的办法让情绪好起来？ | 
 nkw: 写 散步
 pair: 焦虑 着急
 pair: 踏实 实在
-story: 王丹现在怎么衡量自己？ | Wáng Dān xiànzài zěnme héngliáng zìjǐ? | Bagaimana 王丹 sekarang mengukur dirinya? | How does 王丹 measure himself now? | ตอนนี้ 王丹 วัดตัวเองอย่างไร | Bây giờ 王丹 đánh giá bản thân thế nào? | A=跟同事比 | B=不再拿别人的时间表衡量自己 | C=看收入多少 | B
+story: 你现在怎么衡量自己？ | Nǐ xiànzài zěnme héngliáng zìjǐ? | Bagaimana kamu sekarang mengukur dirimu? | How do you measure yourself now? | ตอนนี้คุณวัดตัวเองอย่างไร | Bây giờ bạn đánh giá bản thân thế nào? | A=跟同事比 | B=不再拿别人的时间表衡量自己 | C=看收入多少 | B
 
 ## h6-19
 scene: h6-19
-cast: wangdan zhengximo
-narr: Perusahaan ingin bekerja sama dengan laboratorium universitas. 王丹 memimpin negosiasi dengan sang profesor. | The company wants to work with a university lab. 王丹 leads the talks with the professor. | บริษัทต้องการร่วมมือกับห้องปฏิบัติการของมหาวิทยาลัย 王丹 เป็นผู้นำการเจรจากับศาสตราจารย์ | Công ty muốn hợp tác với phòng thí nghiệm của một trường đại học. 王丹 dẫn dắt cuộc đàm phán với giáo sư.
+cast: ni zhengximo
+narr: Perusahaan ingin bekerja sama dengan laboratorium universitas. Kamu memimpin negosiasi dengan sang profesor. | The company wants to work with a university lab. You lead the talks with the professor. | บริษัทต้องการร่วมมือกับห้องปฏิบัติการของมหาวิทยาลัย คุณเป็นผู้นำการเจรจากับศาสตราจารย์ | Công ty muốn hợp tác với phòng thí nghiệm của một trường đại học. Bạn dẫn dắt cuộc đàm phán với giáo sư.
 task: Profesor ingin cepat menerbitkan makalah, perusahaan ingin menjaga rahasia. Usulkan jalan keluar yang adil. | The professor wants to publish papers quickly; the company wants confidentiality. Propose a fair solution. | ศาสตราจารย์อยากตีพิมพ์บทความเร็ว แต่บริษัทอยากรักษาความลับ เสนอทางออกที่ยุติธรรม | Giáo sư muốn sớm công bố bài báo, công ty muốn giữ bí mật. Hãy đề xuất giải pháp công bằng.
 try: 我们很希望与贵实验室长期合作。关于论文，我建议先申请专利再发表，这样对学术和商业双方都有好处。 | Wǒmen hěn xīwàng yǔ guì shíyànshì chángqī hézuò. Guānyú lùnwén, wǒ jiànyì xiān shēnqǐng zhuānlì zài fābiǎo, zhèyàng duì xuéshù hé shāngyè shuāngfāng dōu yǒu hǎochu. | Kami sangat berharap bisa bekerja sama jangka panjang dengan laboratorium Bapak. Soal makalah, saya usul paten diajukan dulu baru diterbitkan; dengan begitu akademik dan bisnis sama-sama diuntungkan. | We very much hope to work with your lab long-term. On the papers, I suggest applying for patents first and publishing afterwards, so academia and business both win. | เราหวังว่าจะได้ร่วมมือกับห้องปฏิบัติการของท่านในระยะยาว เรื่องบทความ ผมเสนอให้ยื่นจดสิทธิบัตรก่อนแล้วค่อยตีพิมพ์ แบบนี้ทั้งฝ่ายวิชาการและธุรกิจจะได้ประโยชน์ทั้งคู่ครับ | Chúng tôi rất mong được hợp tác lâu dài với phòng thí nghiệm của quý vị. Về bài báo, tôi đề nghị đăng ký bằng sáng chế trước rồi mới công bố, như vậy học thuật và thương mại cùng có lợi.
 kw: 与 专利 发表
@@ -480,13 +480,13 @@ new: 实习结束以后，表现好的学生有机会留下来工作吗？你的
 nkw: 考核 优秀
 pair: 名额 名单
 pair: 考察 考核
-story: 王丹建议论文什么时候发表？ | Wáng Dān jiànyì lùnwén shénme shíhou fābiǎo? | Menurut usul 王丹, kapan makalah diterbitkan? | When does 王丹 suggest publishing the papers? | 王丹 เสนอให้ตีพิมพ์บทความเมื่อไร | 王丹 đề nghị công bố bài báo khi nào? | A=马上发表 | B=先申请专利再发表 | C=永远不发表 | B
+story: 你建议论文什么时候发表？ | Nǐ jiànyì lùnwén shénme shíhou fābiǎo? | Menurut usul kamu, kapan makalah diterbitkan? | When do you suggest publishing the papers? | คุณเสนอให้ตีพิมพ์บทความเมื่อไร | Bạn đề nghị công bố bài báo khi nào? | A=马上发表 | B=先申请专利再发表 | C=永远不发表 | B
 
 ## h6-20
 scene: h6-20
-cast: aina wangdan
-narr: 王丹 akan pindah ke Jakarta untuk memimpin proyek di sana. Sebelum berangkat, ia menemani 艾娜 diwawancarai sebuah podcast tentang hidup di antara dua budaya. | 王丹 is moving to Jakarta to lead the project there. Before leaving, he goes with 艾娜 to a podcast interview about living between two cultures. | 王丹 กำลังจะย้ายไปจาการ์ตาเพื่อเป็นผู้นำโครงการที่นั่น ก่อนไปเขาไปเป็นเพื่อน 艾娜 ที่ถูกสัมภาษณ์ในพอดแคสต์เรื่องการใช้ชีวิตระหว่างสองวัฒนธรรม | 王丹 sắp chuyển đến Jakarta để dẫn dắt dự án ở đó. Trước khi đi, cậu ấy đi cùng 艾娜 đến buổi phỏng vấn podcast về cuộc sống giữa hai nền văn hóa.
-task: Kamu berperan sebagai 艾娜. Pembawa acara bertanya apakah hidup di antara dua budaya membuatmu jadi "orang luar" di keduanya. Kemukakan pandanganmu. | You play 艾娜. The host asks whether living between two cultures makes you an outsider in both. Give your view. | คุณรับบทเป็น 艾娜 พิธีกรถามว่าการใช้ชีวิตระหว่างสองวัฒนธรรมทำให้คุณเป็น "คนนอก" ของทั้งสองฝั่งหรือไม่ แสดงมุมมองของคุณ | Bạn vào vai 艾娜. Người dẫn hỏi sống giữa hai nền văn hóa có khiến bạn thành "người ngoài" ở cả hai bên không. Nêu quan điểm của bạn.
+cast: ni wangdan aina
+narr: 王丹 akan pindah ke Jakarta untuk menjalankan proyek yang kamu mulai. Sebelum ia berangkat, kamu diundang ke sebuah podcast tentang hidup di antara dua budaya, dan ia ikut menemanimu. | 王丹 is moving to Jakarta to run the project you started. Before he leaves, you're invited onto a podcast about living between two cultures, and he comes along. | 王丹 กำลังจะย้ายไปจาการ์ตาเพื่อดูแลโครงการที่คุณเริ่มไว้ ก่อนเขาไป คุณได้รับเชิญไปพอดแคสต์เรื่องการใช้ชีวิตระหว่างสองวัฒนธรรม และเขามาเป็นเพื่อน | 王丹 sắp chuyển đến Jakarta để điều hành dự án bạn khởi xướng. Trước khi cậu ấy đi, bạn được mời lên podcast về cuộc sống giữa hai nền văn hóa, và cậu ấy đi cùng.
+task: Pembawa acara bertanya apakah hidup di antara dua budaya membuatmu jadi "orang luar" di keduanya. Kemukakan pandanganmu. | The host asks whether living between two cultures makes you an outsider in both. Give your view. | พิธีกรถามว่าการใช้ชีวิตระหว่างสองวัฒนธรรมทำให้คุณเป็น "คนนอก" ของทั้งสองฝั่งหรือไม่ แสดงมุมมองของคุณ | Người dẫn hỏi sống giữa hai nền văn hóa có khiến bạn thành "người ngoài" ở cả hai bên không. Nêu quan điểm của bạn.
 try: 我曾经也很迷茫，但现在我觉得这是一种礼物：我既了解母语文化，又理解中国的习惯，这有利于我成为连接两种文化的桥梁。 | Wǒ céngjīng yě hěn mímáng, dàn xiànzài wǒ juéde zhè shì yì zhǒng lǐwù: wǒ jì liǎojiě mǔyǔ wénhuà, yòu lǐjiě Zhōngguó de xíguàn, zhè yǒulì yú wǒ chéngwéi liánjiē liǎng zhǒng wénhuà de qiáoliáng. | Dulu saya juga pernah bingung, tapi sekarang saya merasa ini sebuah hadiah: saya mengenal budaya bahasa ibu saya, sekaligus memahami kebiasaan Tiongkok, dan itu membantu saya menjadi jembatan antara dua budaya. | I used to feel lost too, but now I see it as a gift: I know my mother-tongue culture and understand Chinese ways, and that helps me become a bridge between two cultures. | ฉันก็เคยสับสน แต่ตอนนี้ฉันรู้สึกว่ามันเป็นของขวัญอย่างหนึ่ง ฉันทั้งรู้จักวัฒนธรรมภาษาแม่ และเข้าใจธรรมเนียมจีน ซึ่งช่วยให้ฉันเป็นสะพานเชื่อมสองวัฒนธรรมได้ค่ะ | Mình từng rất mơ hồ, nhưng giờ mình thấy đây là một món quà: mình vừa hiểu văn hóa tiếng mẹ đẻ, vừa hiểu thói quen của Trung Quốc, điều đó giúp mình trở thành cây cầu nối hai nền văn hóa.
 kw: 母语 有利 桥梁
 spot: 话筒 | 0.45 0.45
@@ -505,5 +505,5 @@ new: 在雅加达，同事请我去家里吃饭的时候，有什么习俗我应
 nkw: 习俗 注意
 pair: 融入 融合
 pair: 孤独 寂寞
-story: 艾娜觉得生活在两种文化之间是什么？ | Ài Nà juéde shēnghuó zài liǎng zhǒng wénhuà zhījiān shì shénme? | Menurut 艾娜, hidup di antara dua budaya itu apa? | What does 艾娜 think living between two cultures is? | 艾娜 คิดว่าการใช้ชีวิตระหว่างสองวัฒนธรรมคืออะไร | 艾娜 cho rằng sống giữa hai nền văn hóa là gì? | A=一种礼物 | B=一种压力 | C=一个错误 | A
+story: 你觉得生活在两种文化之间是什么？ | Nǐ juéde shēnghuó zài liǎng zhǒng wénhuà zhījiān shì shénme? | Menurut kamu, hidup di antara dua budaya itu apa? | What do you think living between two cultures is? | คุณคิดว่าการใช้ชีวิตระหว่างสองวัฒนธรรมคืออะไร | Bạn cho rằng sống giữa hai nền văn hóa là gì? | A=一种礼物 | B=一种压力 | C=一个错误 | A
 allow: 雅加达 迷茫

@@ -167,6 +167,12 @@ class Lesson {
   String get learner => 'ni';
   String get other => cast.firstWhere((c) => c != 'ni', orElse: () => 'wangdan');
 
+  /// who speaks the other part of the dialogue (the voice pack's voice), for the role-play and shadowing
+  String get talkWho => block.talk ?? other;
+
+  /// who sent the step-5 message
+  String get msgWho => block.msg?.who ?? other;
+
   /// a step with nothing to do is passed over (no new words, no pattern)
   bool skips(int step) => switch (LStep.values[step]) {
     LStep.words => newWords.isEmpty,

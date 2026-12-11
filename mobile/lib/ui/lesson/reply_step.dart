@@ -21,7 +21,10 @@ class ReplyBody extends StatefulWidget {
   final Lesson l;
   final OpenTask task;
   final VoidCallback onNext;
-  const ReplyBody({super.key, required this.l, required this.task, required this.onNext});
+
+  /// who says the prompt (the lesson's other person when not given)
+  final String? who;
+  const ReplyBody({super.key, required this.l, required this.task, required this.onNext, this.who});
   @override
   State<ReplyBody> createState() => _ReplyBodyState();
 }
@@ -73,7 +76,7 @@ class _ReplyBodyState extends State<ReplyBody> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Bubble(
-          who: l.other,
+          who: widget.who ?? l.other,
           zh: task.prompt.zh,
           py: task.prompt.py,
           tr: task.prompt.trIn(app.lang),
@@ -126,8 +129,8 @@ class ReplyStep extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        StepHead(l.revisit ? revisitSeals[2] : lessonSeals[5], t.lsReplyT(castLabel(app, l.other))),
-        ReplyBody(l: l, task: l.reply, onNext: onNext),
+        StepHead(l.revisit ? revisitSeals[2] : lessonSeals[5], t.lsReplyT(castLabel(app, l.msgWho))),
+        ReplyBody(l: l, task: l.reply, onNext: onNext, who: l.msgWho),
       ],
     );
   }

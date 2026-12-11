@@ -3,19 +3,22 @@
 What it makes: one clip per spoken line of every HSK 1–6 chapter dialogue in content/speak/daily_talk.json (ids
 h<level>-NN, both dialogues of each chapter; the BCT missions ba-/bb- keep the phone's TTS):
   <talkId>-<turn>-zh.webm      the counterpart's line (turn 0..3; turn 4 = the closing line)
-  <talkId>-<turn>-ex.webm      the model answer the learner may say (turn 0..3)
+  (the learner's own lines, `ex`, are 你's: no clip. The learner hears them by the phone's TTS or their own
+  recording; voice-pack-v1 had them in 王丹's voice, voice-pack-v2 drops them.)
 A line with a {slot} gets one clip per variant instead: <talkId>-<turn>-<part>-<variant>.webm (variant 0, 1, …,
 the order of `vars` in the json, the same index DailySession picks).
 Audio: Opus mono 24 kbps in WebM, 24 kHz. Each sentence is spoken on its own (it keeps its own rise and fall), ends
 trimmed, 0.32 s between sentences, highpass 70 Hz, loudness −18 LUFS. Never pitch-shifted.
 
 Who speaks: content/story/voices.tsv (talkId | counterpart cast id | learner cast id), made by `--map` from each
-dialogue's role with the rules in `role_voice` below (PENDING-JOSH: Josh reviews the mapping).
+dialogue's role with the rules in `role_voice` below (PENDING-JOSH: Josh reviews the mapping). The learner is always
+`ni` (你, the person using the app, Josh Dec 2026), who has no voice; a counterpart line must not hold a 你 token
+({ME} {TA} {GUO}), since the pack cannot know the learner's name or country.
 
 Usage (repo root):
   python3 mobile/tool/make_voice.py --check          every chapter dialogue line has a mapped voice (no deps)
   python3 mobile/tool/make_voice.py --map            (re)write content/story/voices.tsv from the role rules
-  python3 mobile/tool/make_voice.py --zip <out dir>  pack <out dir> as <out dir>/../voice-pack-v1.zip (index.json +
+  python3 mobile/tool/make_voice.py --zip <out dir>  pack <out dir> as <out dir>/../voice-pack-v2.zip (index.json +
       clips/*.webm, stored): the release asset CI unpacks into the Play pack (mobile/tool/fetch_voice_pack.sh)
   nice -n 19 python3 mobile/tool/make_voice.py --gen --tts <kokoro dir> --asr <zipformer dir> --out <dir>
       [--threads 2] [--only h1-01,h1-02]
@@ -50,7 +53,8 @@ CAST_VOICE = {
     'zhengximo': (68, 0.9),
     'aina': (23, 1.0),
 }
-LEARNER = 'wangdan'
+LEARNER = 'ni'          # 你: the learner's own lines get no clip
+ME_TOKEN = re.compile(r'\{(ME|TA|GUO)\}')
 CHAPTER_TALK = re.compile(r'^h[1-6]-\d\d$')
 SLOT = re.compile(r'\{(\w+)\}')
 SENTENCE = re.compile(r'[^。！？]+[。！？]?')
@@ -82,19 +86,18 @@ MALE = re.compile(r'\b(he|him|man|male|boy|father|dad|uncle)\b', re.I)
 
 def role_voice(role_en, alt):
     """The counterpart's cast voice for a role text (PENDING-JOSH: rules proposed, Josh reviews voices.tsv).
-    manager/boss-like → 郑西莫; classmate/colleague → 刘晓露 or 艾娜 (gender when stated, else alternating);
-    roommate/friend/neighbour → 苏海蜜; everyone else (staff, clerks, service) → 刘晓露 / 艾娜 alternating.
+    manager/boss-like → 郑西莫; a friend, neighbour, acquaintance or a classmate/colleague (no woman stated) → 王丹,
+    the learner's close friend, so he is heard most; a woman peer → 刘晓露; roommate → 苏海蜜; everyone else (staff,
+    clerks, service) → 刘晓露 / 艾娜 alternating.
     alt is a running counter for the alternation; returns (cast id, new alt)."""
+    if re.search(r'roommate', role_en, re.I):
+        return 'suhaimi', alt
     if PEER.search(role_en) and not BOSS.search(role_en.replace('lead of', '')):
-        if FEMALE.search(role_en):
-            return 'liuxiaolu', alt
-        if MALE.search(role_en):
-            return 'suhaimi', alt
-        return ('liuxiaolu', 'aina')[alt % 2], alt + 1
+        return ('liuxiaolu' if FEMALE.search(role_en) else 'wangdan'), alt
     if BOSS.search(role_en):
         return 'zhengximo', alt
     if FRIEND.search(role_en):
-        return 'suhaimi', alt
+        return ('liuxiaolu' if FEMALE.search(role_en) else 'wangdan'), alt
     return ('liuxiaolu', 'aina')[alt % 2], alt + 1
 
 
@@ -139,7 +142,8 @@ def clips(talks, vmap):
         lines = []
         for i, tu in enumerate(t['turns']):
             lines.append((i, 'zh', tu['zh'], other))
-            lines.append((i, 'ex', tu['ex'], learner))
+            if learner in CAST_VOICE:          # 你 (ni) has no voice
+                lines.append((i, 'ex', tu['ex'], learner))
         lines.append((CLOSE_TURN, 'zh', t['close']['zh'], other))
         for turn, part, text, who in lines:
             base = f"{t['id']}-{turn}-{part}"
@@ -158,15 +162,19 @@ def check(talks, vmap):
         if t['id'] not in vmap:
             errs.append(f"{t['id']}: no voice in voices.tsv")
             continue
-        for who in vmap[t['id']]:
-            if who not in CAST_VOICE:
-                errs.append(f"{t['id']}: unknown cast voice '{who}'")
+        other, learner = vmap[t['id']]
+        if learner != LEARNER:
+            errs.append(f"{t['id']}: the learner must be '{LEARNER}' (你), not '{learner}'")
+        if other not in CAST_VOICE:
+            errs.append(f"{t['id']}: unknown cast voice '{other}'")
     for tid in vmap:
         if tid not in {t['id'] for t in talks}:
             errs.append(f'{tid}: in voices.tsv but not a chapter dialogue')
     if not errs:
         for name, text, _ in clips(talks, vmap):
-            if SLOT.search(text):
+            if ME_TOKEN.search(text):
+                errs.append(f'{name}: a 你 token in a voiced line: {text}')
+            elif SLOT.search(text):
                 errs.append(f'{name}: slot left unfilled: {text}')
             if not re.search(r'[一-鿿]', text):
                 errs.append(f'{name}: nothing to say')

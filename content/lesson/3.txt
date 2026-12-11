@@ -1,13 +1,13 @@
 # PENDING-JOSH: Josh reviews HSK 1 (and later 2–3) text in review mode before release.
 # Guided lessons, HSK 3 (one block per chapter of the Syllabus Map; format: docs/bab-hidup.md).
-# Story: the second year. 王丹 studies and starts a part-time office job (刘晓露 joins the same office later);
-# he still shares a flat with 苏海蜜, and 艾娜 is still the friend from class.
+# Story: the second year. 你 studies and starts a part-time office job (刘晓露 joins the same office later);
+# 你 still shares a flat with 苏海蜜, 王丹 is the closest friend and 艾娜 is still the friend from class.
 # Mandarin stays inside HSK 1–3 (names of the cast and the block's allow: words aside).
 
 ## h3-01
 scene: h3-01
-cast: wangdan liuxiaolu
-narr: 王丹 dan 刘晓露 ikut lomba pidato bahasa Mandarin di kota lain. Malamnya di hotel, di kamar 王丹 tidak ada air minum. | 王丹 and 刘晓露 are in another city for a Chinese speech contest. That night at the hotel, 王丹's room has no drinking water. | 王丹 กับ 刘晓露 ไปแข่งพูดภาษาจีนที่เมืองอื่น คืนนั้นที่โรงแรม ห้องของ 王丹 ไม่มีน้ำดื่ม | 王丹 và 刘晓露 đi thi hùng biện tiếng Trung ở thành phố khác. Tối đó ở khách sạn, phòng của 王丹 không có nước uống.
+cast: ni liuxiaolu
+narr: Kamu dan 刘晓露 ikut lomba pidato bahasa Mandarin di kota lain. Malamnya di hotel, di kamarmu tidak ada air minum. | You and 刘晓露 are in another city for a Chinese speech contest. That night at the hotel, your room has no drinking water. | คุณกับ 刘晓露 ไปแข่งพูดภาษาจีนที่เมืองอื่น คืนนั้นที่โรงแรม ห้องของคุณไม่มีน้ำดื่ม | Bạn và 刘晓露 đi thi hùng biện tiếng Trung ở thành phố khác. Tối đó ở khách sạn, phòng của bạn không có nước uống.
 task: Telepon resepsionis: kamarmu tidak ada air, minta diantar ke atas. | Call the front desk: there's no water in your room, ask them to bring some up. | โทรหาแผนกต้อนรับ บอกว่าห้องไม่มีน้ำ ขอให้เอาขึ้นมาให้ | Gọi lễ tân: phòng bạn không có nước, nhờ họ mang lên.
 try: 你好，我房间里没有水，能送一点儿上来吗？ | Nǐ hǎo, wǒ fángjiān li méiyǒu shuǐ, néng sòng yìdiǎnr shànglai ma? | Halo, di kamarku nggak ada air, bisa antar sedikit ke atas? | Hi, there's no water in my room. Could you bring some up? | สวัสดีครับ ในห้องผมไม่มีน้ำ ช่วยเอาขึ้นมาให้หน่อยได้ไหมครับ | Chào chị, phòng tôi không có nước, chị mang lên cho tôi một ít được không?
 kw: 房间 水 送 上来
@@ -28,12 +28,12 @@ new: 明天比赛以后，我们出去走走吧。 | Míngtiān bǐsài yǐhòu,
 nkw: 比赛 以后 出去
 pair: 上来 上去
 pair: 下来 下去
-story: 王丹的房间里没有什么？ | Wáng Dān de fángjiān li méiyǒu shénme? | Di kamar 王丹 tidak ada apa? | What is missing in 王丹's room? | ในห้องของ 王丹 ไม่มีอะไร | Trong phòng của 王丹 không có gì? | A=水 | B=电视 | C=电话 | A
+story: 你的房间里没有什么？ | Nǐ de fángjiān li méiyǒu shénme? | Di kamar kamu tidak ada apa? | What is missing in your room? | ในห้องของคุณไม่มีอะไร | Trong phòng của bạn không có gì? | A=水 | B=电视 | C=电话 | A
 
 ## h3-02
 scene: h3-02
-cast: wangdan suhaimi
-narr: Pulang dari lomba, 王丹 demam. 苏海蜜 mengantarnya ke dokter. | Back from the contest, 王丹 has a fever. 苏海蜜 takes him to the doctor. | กลับจากการแข่ง 王丹 มีไข้ 苏海蜜 พาเขาไปหาหมอ | Thi về, 王丹 bị sốt. 苏海蜜 đưa cậu đi khám bác sĩ.
+cast: ni suhaimi
+narr: Pulang dari lomba, kamu demam. 苏海蜜 mengantarmu ke dokter. | Back from the contest, you have a fever. 苏海蜜 takes you to the doctor. | กลับจากการแข่ง คุณมีไข้ 苏海蜜 พาคุณไปหาหมอ | Thi về, bạn bị sốt. 苏海蜜 đưa bạn đi khám bác sĩ.
 task: Bilang ke dokter kamu sudah demam dua hari. | Tell the doctor you've had a fever for two days. | บอกหมอว่าคุณมีไข้มาสองวันแล้ว | Nói với bác sĩ là bạn sốt hai ngày rồi.
 try: 医生，我发烧两天了。 | Yīshēng, wǒ fāshāo liǎng tiān le. | Dok, aku sudah demam dua hari. | Doctor, I've had a fever for two days. | คุณหมอครับ ผมมีไข้มาสองวันแล้วครับ | Bác sĩ ơi, tôi sốt hai ngày rồi.
 kw: 医生 发烧 天
@@ -54,12 +54,12 @@ new: 你先回家休息吧，我去给你买药。 | Nǐ xiān huí jiā xiūxi 
 nkw: 先 休息 药
 pair: 发烧 感冒
 pair: 次 天
-story: 王丹发烧几天了？ | Wáng Dān fāshāo jǐ tiān le? | 王丹 sudah demam berapa hari? | How long has 王丹 had a fever? | 王丹 มีไข้มากี่วันแล้ว | 王丹 sốt mấy ngày rồi? | A=一天 | B=两天 | C=三天 | B
+story: 你发烧几天了？ | Nǐ fāshāo jǐ tiān le? | Kamu sudah demam berapa hari? | How long have you had a fever? | คุณมีไข้มากี่วันแล้ว | Bạn sốt mấy ngày rồi? | A=一天 | B=两天 | C=三天 | B
 
 ## h3-03
 scene: h3-03
-cast: wangdan aina
-narr: 王丹 mulai kerja paruh waktu di sebuah kantor. Besok ia janji makan siang dengan 艾娜, tapi tiba-tiba ada rapat. | 王丹 has started a part-time job at an office. He has lunch plans with 艾娜 tomorrow, but a meeting comes up. | 王丹 เริ่มทำงานพาร์ตไทม์ที่บริษัทแห่งหนึ่ง พรุ่งนี้เขานัดกินข้าวกลางวันกับ 艾娜 แต่จู่ๆ ก็มีประชุม | 王丹 bắt đầu làm thêm ở một công ty. Mai cậu hẹn ăn trưa với 艾娜, nhưng tự nhiên có cuộc họp.
+cast: ni aina wangdan
+narr: Kamu mulai kerja paruh waktu di sebuah kantor. Besok kamu janji makan siang dengan 艾娜, tapi tiba-tiba ada rapat. | You've started a part-time job at an office. You have lunch plans with 艾娜 tomorrow, but a meeting comes up. | คุณเริ่มทำงานพาร์ตไทม์ที่บริษัทแห่งหนึ่ง พรุ่งนี้นัดกินข้าวกลางวันกับ 艾娜 ไว้ แต่จู่ๆ ก็มีประชุม | Bạn bắt đầu làm thêm ở một công ty. Mai bạn hẹn ăn trưa với 艾娜, nhưng tự nhiên có cuộc họp.
 task: Bilang ke 艾娜: besok kamu tidak bisa datang. | Tell 艾娜 you can't make it tomorrow. | บอก 艾娜 ว่าพรุ่งนี้คุณไปไม่ได้ | Nói với 艾娜 là mai bạn không đi được.
 try: 对不起，明天我去不了。 | Duìbuqǐ, míngtiān wǒ qù bu liǎo. | Maaf, besok aku nggak bisa datang. | Sorry, I can't make it tomorrow. | ขอโทษนะ พรุ่งนี้เราไปไม่ได้ | Xin lỗi, mai mình không đi được.
 kw: 对不起 明天 去
@@ -79,12 +79,12 @@ rkw: 中午 见 请客
 new: 星期五你下班以后给我打电话吧。 | Xīngqīwǔ nǐ xiàbān yǐhòu gěi wǒ dǎ diànhuà ba. | Jumat, habis pulang kerja telepon aku ya. | On Friday, give me a call after work. | วันศุกร์เลิกงานแล้วโทรหาฉันนะ | Thứ Sáu tan làm thì gọi cho mình nhé.
 nkw: 下班 以后 打电话
 pair: 可以 能 会
-story: 他们换到哪天吃饭？ | Tāmen huàn dào nǎ tiān chīfàn? | Makan siangnya pindah ke hari apa? | Which day did they move lunch to? | พวกเขาเลื่อนไปกินข้าววันไหน | Họ dời bữa ăn sang ngày nào? | A=星期三 | B=星期五 | C=星期天 | B
+story: 你们换到哪天吃饭？ | Nǐmen huàn dào nǎ tiān chīfàn? | Makan siangnya pindah ke hari apa? | Which day did you move lunch to? | พวกคุณเลื่อนไปกินข้าววันไหน | Các bạn dời bữa ăn sang ngày nào? | A=星期三 | B=星期五 | C=星期天 | B
 
 ## h3-04
 scene: h3-04
-cast: wangdan suhaimi
-narr: 王丹 sedang di kantor saat kurir menelepon: paketnya sudah sampai, tapi di rumah tidak ada orang. | 王丹 is at the office when the courier calls: his package has arrived, but nobody is home. | 王丹 อยู่ที่บริษัทตอนที่คนส่งของโทรมา บอกว่าพัสดุมาถึงแล้ว แต่ที่บ้านไม่มีใครอยู่ | 王丹 đang ở công ty thì người giao hàng gọi: bưu kiện đã tới, nhưng ở nhà không có ai.
+cast: ni suhaimi
+narr: Kamu sedang di kantor saat kurir menelepon: paketmu sudah sampai, tapi di rumah tidak ada orang. | You're at the office when the courier calls: your package has arrived, but nobody is home. | คุณอยู่ที่บริษัทตอนที่คนส่งของโทรมา บอกว่าพัสดุของคุณมาถึงแล้ว แต่ที่บ้านไม่มีใครอยู่ | Bạn đang ở công ty thì người giao hàng gọi: bưu kiện của bạn đã tới, nhưng ở nhà không có ai.
 task: Minta kurir menaruh barangnya di depan pintu. | Ask the courier to leave it at the door. | ขอให้คนส่งของวางของไว้หน้าประตู | Nhờ người giao hàng để đồ trước cửa.
 try: 请把东西放在门口。 | Qǐng bǎ dōngxi fàng zài ménkǒu. | Tolong taruh barangnya di depan pintu. | Please leave it at the door. | ช่วยวางของไว้หน้าประตูนะครับ | Anh để đồ trước cửa giúp tôi nhé.
 kw: 把 东西 放 门口
@@ -103,12 +103,12 @@ rkw: 谢谢 里面 书
 new: 我把你的东西放在你的桌子上了。 | Wǒ bǎ nǐ de dōngxi fàng zài nǐ de zhuōzi shang le. | Barangmu kutaruh di atas mejamu. | I put your things on your desk. | เราวางของของนายไว้บนโต๊ะนายแล้วนะ | Mình để đồ của bạn trên bàn bạn rồi đấy.
 nkw: 把 放 桌子
 pair: 拿 带 送
-story: 东西现在在哪儿？ | Dōngxi xiànzài zài nǎr? | Barangnya sekarang di mana? | Where are the things now? | ตอนนี้ของอยู่ที่ไหน | Đồ bây giờ ở đâu? | A=门口 | B=王丹的桌子上 | C=公司里 | B
+story: 东西现在在哪儿？ | Dōngxi xiànzài zài nǎr? | Barangnya sekarang di mana? | Where are the things now? | ตอนนี้ของอยู่ที่ไหน | Đồ bây giờ ở đâu? | A=门口 | B=你的桌子上 | C=公司里 | B
 
 ## h3-05
 scene: h3-05
-cast: wangdan liuxiaolu
-narr: Sekarang 刘晓露 juga kerja paruh waktu di kantor yang sama. Ada email untuk rapat jam dua, tapi 王丹 tidak bisa membukanya. | 刘晓露 now works part-time at the same office. There's an email for the two o'clock meeting, but 王丹 can't open it. | ตอนนี้ 刘晓露 ก็ทำงานพาร์ตไทม์ที่บริษัทเดียวกัน มีอีเมลสำหรับประชุมบ่ายสองโมง แต่ 王丹 เปิดไม่ได้ | Giờ 刘晓露 cũng làm thêm ở cùng công ty. Có một email cho cuộc họp lúc hai giờ, nhưng 王丹 không mở được.
+cast: ni liuxiaolu wangdan
+narr: Sekarang 刘晓露 juga kerja paruh waktu di kantor yang sama. Ada email untuk rapat jam dua, tapi kamu tidak bisa membukanya. | 刘晓露 now works part-time at the same office. There's an email for the two o'clock meeting, but you can't open it. | ตอนนี้ 刘晓露 ก็ทำงานพาร์ตไทม์ที่บริษัทเดียวกัน มีอีเมลสำหรับประชุมบ่ายสองโมง แต่คุณเปิดไม่ได้ | Giờ 刘晓露 cũng làm thêm ở cùng công ty. Có một email cho cuộc họp lúc hai giờ, nhưng bạn không mở được.
 task: Minta tolong 刘晓露: email ini tidak bisa kamu buka. | Ask 刘晓露 for help: you can't open this email. | ขอให้ 刘晓露 ช่วย คุณเปิดอีเมลนี้ไม่ได้ | Nhờ 刘晓露 giúp: bạn không mở được email này.
 try: 你能帮我看一下吗？这个邮件我打不开。 | Nǐ néng bāng wǒ kàn yíxià ma? Zhège yóujiàn wǒ dǎ bu kāi. | Bisa bantu lihat sebentar? Email ini nggak bisa kubuka. | Can you take a look? I can't open this email. | ช่วยดูให้หน่อยได้ไหม เราเปิดอีเมลนี้ไม่ได้ | Bạn xem giúp mình một chút được không? Email này mình mở không được.
 kw: 帮 邮件 打不开
@@ -133,8 +133,8 @@ story: 下午的会在几楼？ | Xiàwǔ de huì zài jǐ lóu? | Rapat sore di
 
 ## h3-06
 scene: h3-06
-cast: wangdan suhaimi
-narr: Pulang kerja, HP 王丹 jatuh dan layarnya rusak. Ia membawanya ke tukang servis HP. | On the way home from work, 王丹 drops his phone and breaks the screen. He takes it to a repair shop. | ระหว่างทางกลับจากที่ทำงาน 王丹 ทำมือถือตกจนจอเสีย เขาเอาไปร้านซ่อมมือถือ | Trên đường đi làm về, 王丹 làm rơi điện thoại, hỏng màn hình. Cậu mang đến tiệm sửa điện thoại.
+cast: ni suhaimi wangdan
+narr: Pulang kerja, HP-mu jatuh dan layarnya rusak. 王丹 menemanimu ke tukang servis HP. | On the way home from work, you drop your phone and break the screen. 王丹 goes with you to a repair shop. | ระหว่างทางกลับจากที่ทำงาน คุณทำมือถือตกจนจอเสีย 王丹 พาคุณไปร้านซ่อมมือถือ | Trên đường đi làm về, bạn làm rơi điện thoại, hỏng màn hình. 王丹 đi cùng bạn đến tiệm sửa điện thoại.
 task: Tanya berapa lama sampai HP-nya beres. | Ask how long the repair will take. | ถามว่าซ่อมเสร็จต้องใช้เวลานานเท่าไร | Hỏi sửa xong mất bao lâu.
 try: 修好需要多长时间？ | Xiū hǎo xūyào duō cháng shíjiān? | Sampai beres butuh berapa lama? | How long will it take to fix? | ซ่อมเสร็จต้องใช้เวลานานแค่ไหนครับ | Sửa xong mất bao lâu ạ?
 kw: 修 需要 时间
@@ -160,8 +160,8 @@ allow: 修
 
 ## h3-07
 scene: h3-07
-cast: wangdan aina
-narr: Minggu depan 苏海蜜 ulang tahun. 王丹 dan 艾娜 keliling toko cari hadiah, tapi belum ketemu yang pas. | 苏海蜜's birthday is next week. 王丹 and 艾娜 go round the shops for a present, but haven't found the right one yet. | สัปดาห์หน้าเป็นวันเกิดของ 苏海蜜 王丹 กับ 艾娜 เดินหาของขวัญหลายร้าน แต่ยังไม่เจอที่ถูกใจ | Tuần sau là sinh nhật 苏海蜜. 王丹 và 艾娜 đi mấy cửa hàng tìm quà mà vẫn chưa tìm được món ưng ý.
+cast: ni aina wangdan
+narr: Minggu depan 苏海蜜 ulang tahun. Kamu dan 艾娜 keliling toko cari hadiah, tapi belum ketemu yang pas. | 苏海蜜's birthday is next week. You and 艾娜 go round the shops for a present, but haven't found the right one yet. | สัปดาห์หน้าเป็นวันเกิดของ 苏海蜜 คุณกับ 艾娜 เดินหาของขวัญหลายร้าน แต่ยังไม่เจอที่ถูกใจ | Tuần sau là sinh nhật 苏海蜜. Bạn và 艾娜 đi mấy cửa hàng tìm quà mà vẫn chưa tìm được món ưng ý.
 task: Bilang ke 艾娜: kamu belum dapat hadiahnya. | Tell 艾娜 you still haven't got a present. | บอก 艾娜 ว่าคุณยังซื้อของขวัญไม่ได้ | Nói với 艾娜 là bạn vẫn chưa mua được quà.
 try: 我还没有买到礼物。 | Wǒ hái méiyǒu mǎi dào lǐwù. | Aku belum dapat hadiahnya. | I still haven't got a present. | เรายังซื้อของขวัญไม่ได้เลย | Mình vẫn chưa mua được quà.
 kw: 还 买 礼物
@@ -182,12 +182,12 @@ new: 我们再给他写一张生日卡吧！ | Wǒmen zài gěi tā xiě yì zh�
 nkw: 写 生日 卡
 pair: 买 卖
 pair: 送 给
-story: 他们想送苏海蜜什么？ | Tāmen xiǎng sòng Sū Hǎimì shénme? | Mereka mau kasih 苏海蜜 apa? | What do they want to give 苏海蜜? | พวกเขาอยากให้อะไร 苏海蜜 | Họ muốn tặng 苏海蜜 cái gì? | A=茶 | B=蛋糕 | C=衣服 | A
+story: 你们想送苏海蜜什么？ | Nǐmen xiǎng sòng Sū Hǎimì shénme? | Kalian mau kasih 苏海蜜 apa? | What do you want to give 苏海蜜? | พวกคุณอยากให้อะไร 苏海蜜 | Các bạn muốn tặng 苏海蜜 cái gì? | A=茶 | B=蛋糕 | C=衣服 | A
 
 ## h3-08
 scene: h3-08
-cast: wangdan liuxiaolu
-narr: Semalam 王丹 nonton sebuah film Tiongkok. Di perpustakaan, 刘晓露 bertanya soal film itu. | Last night 王丹 watched a Chinese film. At the library, 刘晓露 asks him about it. | เมื่อคืน 王丹 ดูหนังจีนเรื่องหนึ่ง ที่ห้องสมุด 刘晓露 ถามเขาเรื่องหนังเรื่องนั้น | Tối qua 王丹 xem một bộ phim Trung Quốc. Ở thư viện, 刘晓露 hỏi cậu về bộ phim.
+cast: ni liuxiaolu wangdan
+narr: Semalam kamu nonton sebuah film Tiongkok. Di perpustakaan, 刘晓露 bertanya soal film itu. | Last night you watched a Chinese film. At the library, 刘晓露 asks you about it. | เมื่อคืนคุณดูหนังจีนเรื่องหนึ่ง ที่ห้องสมุด 刘晓露 ถามคุณเรื่องหนังเรื่องนั้น | Tối qua bạn xem một bộ phim Trung Quốc. Ở thư viện, 刘晓露 hỏi bạn về bộ phim.
 task: Bilang film yang kamu tonton kemarin bagus sekali. | Say the film you saw yesterday was really good. | บอกว่าหนังที่คุณดูเมื่อวานสนุกมาก | Nói phim bạn xem hôm qua rất hay.
 try: 我昨天看的电影很好看。 | Wǒ zuótiān kàn de diànyǐng hěn hǎokàn. | Film yang kutonton kemarin bagus banget. | The film I saw yesterday was great. | หนังที่เราดูเมื่อวานสนุกมาก | Phim mình xem hôm qua hay lắm.
 kw: 昨天 看 的 电影
@@ -212,8 +212,8 @@ story: 刘晓露想做什么？ | Liú Xiǎolù xiǎng zuò shénme? | 刘晓露
 
 ## h3-09
 scene: h3-09
-cast: wangdan aina
-narr: 艾娜 lupa HP-nya di taksi. Bahasa Mandarinnya belum lancar, jadi 王丹 menelepon perusahaan taksi untuknya. | 艾娜 left her phone in a taxi. Her Chinese isn't fluent yet, so 王丹 calls the taxi company for her. | 艾娜 ลืมมือถือไว้บนแท็กซี่ ภาษาจีนของเธอยังไม่คล่อง 王丹 จึงโทรหาบริษัทแท็กซี่ให้ | 艾娜 để quên điện thoại trên taxi. Tiếng Trung của cô ấy chưa trôi chảy nên 王丹 gọi cho hãng taxi giúp.
+cast: ni aina
+narr: 艾娜 lupa HP-nya di taksi. Bahasa Mandarinnya belum lancar, jadi kamu menelepon perusahaan taksi untuknya. | 艾娜 left her phone in a taxi. Her Chinese isn't fluent yet, so you call the taxi company for her. | 艾娜 ลืมมือถือไว้บนแท็กซี่ ภาษาจีนของเธอยังไม่คล่อง คุณจึงโทรหาบริษัทแท็กซี่ให้ | 艾娜 để quên điện thoại trên taxi. Tiếng Trung của cô ấy chưa trôi chảy nên bạn gọi cho hãng taxi giúp.
 task: Bilang kamu mau sopirnya mengantar HP itu ke sini. | Say you'd like the driver to bring the phone over. | บอกว่าคุณอยากให้คนขับเอามือถือมาส่ง | Nói bạn muốn tài xế mang điện thoại tới đây.
 try: 我想让司机送过来。 | Wǒ xiǎng ràng sījī sòng guòlai. | Aku mau sopirnya antar ke sini. | I'd like the driver to bring it over. | ผมอยากให้คนขับเอามาส่งครับ | Tôi muốn nhờ tài xế mang tới đây.
 kw: 让 司机 送
@@ -237,8 +237,8 @@ story: 艾娜的手机在哪儿？ | Ài Nà de shǒujī zài nǎr? | HP 艾娜 
 
 ## h3-10
 scene: h3-10
-cast: wangdan suhaimi
-narr: 王丹 mau ikut kelas masak bersama 苏海蜜. Hari kerja ia sibuk, jadi ia bertanya soal kelas akhir pekan. | 王丹 wants to take a cooking class with 苏海蜜. He's busy on weekdays, so he asks about the weekend class. | 王丹 อยากเรียนทำอาหารกับ 苏海蜜 วันธรรมดาเขายุ่ง จึงถามเรื่องคลาสวันเสาร์อาทิตย์ | 王丹 muốn học nấu ăn cùng 苏海蜜. Ngày thường cậu bận nên hỏi về lớp cuối tuần.
+cast: ni suhaimi
+narr: Kamu mau ikut kelas masak bersama 苏海蜜. Hari kerja kamu sibuk, jadi kamu bertanya soal kelas akhir pekan. | You want to take a cooking class with 苏海蜜. You're busy on weekdays, so you ask about the weekend class. | คุณอยากเรียนทำอาหารกับ 苏海蜜 วันธรรมดาคุณยุ่ง จึงถามเรื่องคลาสวันเสาร์อาทิตย์ | Bạn muốn học nấu ăn cùng 苏海蜜. Ngày thường bạn bận nên hỏi về lớp cuối tuần.
 task: Bilang kelas akhir pekan lebih cocok buatmu. | Say the weekend class suits you better. | บอกว่าคลาสวันเสาร์อาทิตย์สะดวกกับคุณมากกว่า | Nói lớp cuối tuần tiện cho bạn hơn.
 try: 周末班对我更方便。 | Zhōumò bān duì wǒ gèng fāngbiàn. | Kelas akhir pekan lebih cocok buatku. | The weekend class works better for me. | คลาสวันเสาร์อาทิตย์สะดวกกับผมมากกว่าครับ | Lớp cuối tuần tiện cho tôi hơn.
 kw: 周末 更 方便
@@ -259,11 +259,11 @@ new: 听说第一次课做中国菜，我们做完一起吃！ | Tīngshuō dì 
 nkw: 听说 做 菜
 pair: 比较 更
 pair: 平时 周末
-story: 王丹为什么想上周末班？ | Wáng Dān wèishénme xiǎng shàng zhōumò bān? | Kenapa 王丹 mau ikut kelas akhir pekan? | Why does 王丹 want the weekend class? | ทำไม 王丹 อยากเรียนคลาสวันเสาร์อาทิตย์ | Vì sao 王丹 muốn học lớp cuối tuần? | A=平时上班比较忙 | B=周末班比较便宜 | C=周末的老师更好 | A
+story: 你为什么想上周末班？ | Nǐ wèishénme xiǎng shàng zhōumò bān? | Kenapa kamu mau ikut kelas akhir pekan? | Why do you want the weekend class? | ทำไมคุณอยากเรียนคลาสวันเสาร์อาทิตย์ | Vì sao bạn muốn học lớp cuối tuần? | A=平时上班比较忙 | B=周末班比较便宜 | C=周末的老师更好 | A
 
 ## h3-11
 scene: h3-11
-cast: wangdan suhaimi
+cast: ni suhaimi
 narr: 苏海蜜 pulang dan melihat mangkuk kotor di meja dapur. Akhir pekan ini ia juga mau mengundang teman-teman ke rumah. | 苏海蜜 comes home to dirty bowls on the kitchen table. He also wants to invite friends over this weekend. | 苏海蜜 กลับมาเห็นชามสกปรกบนโต๊ะในครัว สุดสัปดาห์นี้เขายังอยากชวนเพื่อนๆ มาที่บ้านด้วย | 苏海蜜 về nhà thấy bát bẩn trên bàn bếp. Cuối tuần này cậu còn muốn mời bạn bè đến nhà.
 task: Tawarkan bantuan untuk menyiapkan acaranya. | Offer to help get things ready. | เสนอช่วยเตรียมงาน | Đề nghị giúp chuẩn bị.
 try: 需要我帮忙吗？ | Xūyào wǒ bāngmáng ma? | Perlu aku bantu? | Need a hand? | ให้เราช่วยไหม | Cần mình giúp không?
@@ -289,8 +289,8 @@ story: 苏海蜜生气了吗？ | Sū Hǎimì shēngqì le ma? | Apakah 苏海�
 
 ## h3-12
 scene: h3-12
-cast: wangdan suhaimi
-narr: Libur musim dingin! 王丹 mau pulang naik pesawat, tapi hari ini ada urusan mendadak. Ia pergi ke loket maskapai. | Winter break! 王丹 is flying home, but something has come up today. He goes to the airline counter. | ปิดเทอมฤดูหนาวแล้ว 王丹 จะบินกลับบ้าน แต่วันนี้มีธุระด่วน เขาจึงไปที่เคาน์เตอร์สายการบิน | Nghỉ đông rồi! 王丹 định bay về nhà, nhưng hôm nay có việc đột xuất. Cậu ra quầy hãng hàng không.
+cast: ni suhaimi
+narr: Libur musim dingin! Kamu mau pulang ke {GUO} naik pesawat, tapi hari ini ada urusan mendadak. Kamu pergi ke loket maskapai. | Winter break! You're flying home to {GUO}, but something has come up today. You go to the airline counter. | ปิดเทอมฤดูหนาวแล้ว คุณจะบินกลับ{GUO} แต่วันนี้มีธุระด่วน คุณจึงไปที่เคาน์เตอร์สายการบิน | Nghỉ đông rồi! Bạn định bay về {GUO}, nhưng hôm nay có việc đột xuất. Bạn ra quầy hãng hàng không.
 task: Bilang kamu mau ganti tiket hari ini ke besok. | Say you want to change today's ticket to tomorrow. | บอกว่าคุณอยากเปลี่ยนตั๋ววันนี้เป็นพรุ่งนี้ | Nói bạn muốn đổi vé hôm nay sang ngày mai.
 try: 我想把今天的机票换到明天。 | Wǒ xiǎng bǎ jīntiān de jīpiào huàn dào míngtiān. | Aku mau ganti tiket pesawat hari ini ke besok. | I'd like to change today's ticket to tomorrow. | ผมอยากเปลี่ยนตั๋วเครื่องบินวันนี้เป็นพรุ่งนี้ครับ | Tôi muốn đổi vé máy bay hôm nay sang ngày mai.
 kw: 机票 换 明天
@@ -311,12 +311,12 @@ new: 已经为您换好了。明天请早两个小时到机场。 | Yǐjīng wè
 nkw: 为 换 机场
 pair: 为 给
 pair: 起飞 到
-story: 王丹的飞机换到了什么时候？ | Wáng Dān de fēijī huàn dào le shénme shíhou? | Penerbangan 王丹 pindah ke kapan? | When was 王丹's flight moved to? | เที่ยวบินของ 王丹 เปลี่ยนเป็นเมื่อไร | Chuyến bay của 王丹 đổi sang lúc nào? | A=今天晚上 | B=明天上午 | C=明天下午 | B
+story: 你的飞机换到了什么时候？ | Nǐ de fēijī huàn dào le shénme shíhou? | Penerbangan kamu pindah ke kapan? | When was your flight moved to? | เที่ยวบินของคุณเปลี่ยนเป็นเมื่อไร | Chuyến bay của bạn đổi sang lúc nào? | A=今天晚上 | B=明天上午 | C=明天下午 | B
 
 ## h3-13
 scene: h3-13
-cast: wangdan liuxiaolu aina suhaimi
-narr: Bulan depan ada libur tiga hari. Empat sahabat ini berencana jalan-jalan ke sebuah kota tua. | There's a three-day holiday next month. The four friends are planning a trip to an old town. | เดือนหน้ามีวันหยุดสามวัน เพื่อนสี่คนวางแผนไปเที่ยวเมืองเก่า | Tháng sau được nghỉ ba ngày. Bốn người bạn lên kế hoạch đi chơi một phố cổ.
+cast: ni liuxiaolu wangdan aina suhaimi
+narr: Bulan depan ada libur tiga hari. Kamu, 王丹, 刘晓露 dan 苏海蜜 berencana jalan-jalan ke sebuah kota tua. | There's a three-day holiday next month. You, 王丹, 刘晓露 and 苏海蜜 are planning a trip to an old town. | เดือนหน้ามีวันหยุดสามวัน คุณ 王丹 刘晓露 และ 苏海蜜 วางแผนไปเที่ยวเมืองเก่า | Tháng sau được nghỉ ba ngày. Bạn, 王丹, 刘晓露 và 苏海蜜 lên kế hoạch đi chơi một phố cổ.
 task: Usulkan kalian naik kereta cepat ke sana. | Suggest taking the high-speed train there. | เสนอให้นั่งรถไฟความเร็วสูงไป | Đề xuất đi tàu cao tốc tới đó.
 try: 我们坐高铁去吧！ | Wǒmen zuò gāotiě qù ba! | Kita naik kereta cepat aja yuk! | Let's take the high-speed train! | เรานั่งรถไฟความเร็วสูงไปกันเถอะ | Mình đi tàu cao tốc đi!
 kw: 坐 高铁 去
@@ -336,12 +336,12 @@ rkw: 小时 就 快
 new: 到了以后我们去爬山吧，山上特别漂亮。 | Dào le yǐhòu wǒmen qù pá shān ba, shān shang tèbié piàoliang. | Sampai di sana kita naik gunung yuk, di atas indah banget. | When we get there, let's climb the mountain. It's beautiful up there. | ไปถึงแล้วไปปีนเขากันนะ บนเขาสวยมาก | Tới nơi mình đi leo núi nhé, trên núi đẹp lắm.
 nkw: 以后 爬 山
 pair: 坐 骑 开
-story: 他们怎么去？ | Tāmen zěnme qù? | Mereka pergi naik apa? | How are they getting there? | พวกเขาไปด้วยอะไร | Họ đi bằng gì? | A=坐飞机 | B=坐高铁 | C=开车 | B
+story: 你们怎么去？ | Nǐmen zěnme qù? | Kalian pergi naik apa? | How are you getting there? | พวกคุณไปด้วยอะไร | Các bạn đi bằng gì? | A=坐飞机 | B=坐高铁 | C=开车 | B
 
 ## h3-14
 scene: h3-14
-cast: wangdan suhaimi
-narr: Sudah dua hari tidak ada air panas di apartemen 王丹 dan 苏海蜜. Hari ini tukang datang memperbaikinya. | There's been no hot water in 王丹 and 苏海蜜's flat for two days. Today a repairman comes. | ห้องของ 王丹 กับ 苏海蜜 ไม่มีน้ำร้อนมาสองวันแล้ว วันนี้ช่างมาซ่อม | Căn hộ của 王丹 và 苏海蜜 mất nước nóng hai ngày rồi. Hôm nay thợ đến sửa.
+cast: ni suhaimi
+narr: Sudah dua hari tidak ada air panas di apartemenmu dan 苏海蜜. Hari ini tukang datang memperbaikinya. | There's been no hot water in your and 苏海蜜's flat for two days. Today a repairman comes. | ห้องของคุณกับ 苏海蜜 ไม่มีน้ำร้อนมาสองวันแล้ว วันนี้ช่างมาซ่อม | Căn hộ của bạn và 苏海蜜 mất nước nóng hai ngày rồi. Hôm nay thợ đến sửa.
 task: Bilang ke tukang: akhirnya ada air panas! | Tell the repairman: hot water at last! | บอกช่างว่า ในที่สุดก็มีน้ำร้อนแล้ว | Nói với thợ: cuối cùng cũng có nước nóng rồi!
 try: 终于有热水了！ | Zhōngyú yǒu rè shuǐ le! | Akhirnya ada air panas! | Hot water at last! | ในที่สุดก็มีน้ำร้อนแล้วครับ | Cuối cùng cũng có nước nóng rồi!
 kw: 终于 热 水
@@ -362,12 +362,12 @@ new: 我下个月还要来检查一次，那时候你在家吗？ | Wǒ xià ge 
 nkw: 检查 次
 pair: 终于 最后
 pair: 热 冷
-story: 他们家几天没有热水了？ | Tāmen jiā jǐ tiān méiyǒu rè shuǐ le? | Sudah berapa hari mereka tidak punya air panas? | How many days have they had no hot water? | ที่บ้านพวกเขาไม่มีน้ำร้อนมากี่วันแล้ว | Nhà họ mất nước nóng mấy ngày rồi? | A=一天 | B=两天 | C=一个星期 | B
+story: 你们家几天没有热水了？ | Nǐmen jiā jǐ tiān méiyǒu rè shuǐ le? | Sudah berapa hari kalian tidak punya air panas? | How many days have you had no hot water? | ที่บ้านพวกคุณไม่มีน้ำร้อนมากี่วันแล้ว | Nhà các bạn mất nước nóng mấy ngày rồi? | A=一天 | B=两天 | C=一个星期 | B
 
 ## h3-15
 scene: h3-15
-cast: wangdan liuxiaolu
-narr: Ayah 王丹 mau datang berkunjung, dan kota ini sedang dingin. 王丹 dan 刘晓露 ke toko baju untuk membelikan ayahnya mantel. | 王丹's dad is coming to visit, and it's cold in the city. 王丹 and 刘晓露 go to a clothes shop to buy his dad a coat. | พ่อของ 王丹 จะมาเยี่ยม และเมืองนี้กำลังหนาว 王丹 กับ 刘晓露 ไปร้านเสื้อผ้าเพื่อซื้อเสื้อโค้ตให้พ่อ | Bố của 王丹 sắp đến thăm, mà thành phố đang lạnh. 王丹 và 刘晓露 đến cửa hàng quần áo mua áo khoác cho bố cậu.
+cast: ni liuxiaolu
+narr: Ayahmu mau datang berkunjung, dan kota ini sedang dingin. Kamu dan 刘晓露 ke toko baju untuk membelikan ayahmu mantel. | Your dad is coming to visit, and it's cold in the city. You and 刘晓露 go to a clothes shop to buy him a coat. | พ่อของคุณจะมาเยี่ยม และเมืองนี้กำลังหนาว คุณกับ 刘晓露 ไปร้านเสื้อผ้าเพื่อซื้อเสื้อโค้ตให้พ่อ | Bố của bạn sắp đến thăm, mà thành phố đang lạnh. Bạn và 刘晓露 đến cửa hàng quần áo mua áo khoác cho bố.
 task: Tanya: kalau tidak pas, boleh ditukar? | Ask: if it doesn't fit, can it be exchanged? | ถามว่า ถ้าไม่พอดี เปลี่ยนได้ไหม | Hỏi: nếu không vừa thì đổi được không?
 try: 要是不合适，可以换吗？ | Yàoshi bù héshì, kěyǐ huàn ma? | Kalau nggak pas, boleh ditukar? | If it doesn't fit, can I exchange it? | ถ้าไม่พอดี เปลี่ยนได้ไหมครับ | Nếu không vừa thì đổi được không?
 kw: 要是 合适 换
@@ -388,13 +388,13 @@ new: 要是您爸爸穿了不合适，一个星期里都可以来换。 | Yàosh
 nkw: 要是 合适 换
 pair: 要是 如果
 pair: 合适 舒服
-story: 王丹给谁买大衣？ | Wáng Dān gěi shéi mǎi dàyī? | 王丹 membeli mantel untuk siapa? | Who is 王丹 buying the coat for? | 王丹 ซื้อเสื้อโค้ตให้ใคร | 王丹 mua áo khoác cho ai? | A=他爸爸 | B=他自己 | C=苏海蜜 | A
+story: 你给谁买大衣？ | Nǐ gěi shéi mǎi dàyī? | Kamu membeli mantel untuk siapa? | Who are you buying the coat for? | คุณซื้อเสื้อโค้ตให้ใคร | Bạn mua áo khoác cho ai? | A=他爸爸 | B=他自己 | C=苏海蜜 | A
 allow: 要是
 
 ## h3-16
 scene: h3-16
-cast: wangdan liuxiaolu
-narr: Akhir tahun ajaran. Di kantor, 刘晓露 bilang 王丹 kelihatan segar. Tapi 刘晓露 sendiri tampak kurang tidur. | It's the end of the school year. At the office, 刘晓露 says 王丹 looks well, but she looks short of sleep herself. | ปลายปีการศึกษา ที่ออฟฟิศ 刘晓露 บอกว่า 王丹 ดูสดชื่น แต่ตัวเธอเองดูนอนไม่พอ | Cuối năm học. Ở công ty, 刘晓露 khen 王丹 trông khỏe khoắn, nhưng chính cô ấy lại trông thiếu ngủ.
+cast: ni liuxiaolu wangdan
+narr: Akhir tahun ajaran. Di kantor, 刘晓露 bilang kamu kelihatan segar. Tapi 刘晓露 sendiri tampak kurang tidur. | It's the end of the school year. At the office, 刘晓露 says you look well, but she looks short of sleep herself. | ปลายปีการศึกษา ที่ออฟฟิศ 刘晓露 บอกว่าคุณดูสดชื่น แต่ตัวเธอเองดูนอนไม่พอ | Cuối năm học. Ở công ty, 刘晓露 khen bạn trông khỏe khoắn, nhưng chính cô ấy lại trông thiếu ngủ.
 task: Bilang ke 刘晓露: hari ini dia kelihatan capek. | Tell 刘晓露 she looks tired today. | บอก 刘晓露 ว่าวันนี้เธอดูเหนื่อย | Nói với 刘晓露 là hôm nay trông bạn mệt.
 try: 你今天看起来很累。 | Nǐ jīntiān kàn qǐlai hěn lèi. | Kamu hari ini kelihatan capek. | You look tired today. | วันนี้เธอดูเหนื่อยนะ | Hôm nay trông bạn mệt đấy.
 kw: 看起来 累

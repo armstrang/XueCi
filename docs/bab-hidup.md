@@ -43,16 +43,20 @@ typed/spoken right = Good `f`/`s`, wrong = Again on that skill.
 ```
 # id | hanzi | pinyin | gender m/f | role id | role en | role th | role vi | look (for the art)
 huhu | 虎虎 | Hǔhu | - | narator, anak harimau | narrator, a tiger cub | ผู้เล่าเรื่อง ลูกเสือ | người kể chuyện, hổ con | tiger cub, 王 on forehead
+ni | 你 | nǐ | - | tokoh utama = pengguna | ... | faceless ink figure, four looks per gender (art ni-m0…ni-f3)
 wangdan | 王丹 | Wáng Dān | m | ... | ... | ... | ... | side-parted hair, round glasses
 liuxiaolu | 刘晓露 | Liú Xiǎolù | f | ... | low ponytail, purple cardigan
 suhaimi | 苏海蜜 | Sū Hǎimì | m | ... | curly hair, orange hoodie
 zhengximo | 郑西莫 | Zhèng Xīmò | m | ... | greying temples, square glasses, dark suit, tie
 aina | 艾娜 | Ài Nà | f | ... | bob with a yellow headband, jade shirt, tote bag
 ```
-Roles (proposal, pending Josh): 王丹 main (new in town, studies, interns, works), 刘晓露 classmate then teammate,
+Main character: 你, the learner (profile: gender 他/她, optional Chinese name, home country, ink look; mobile/lib/app/me.dart).
+Lines and narration use tokens filled at load: `{ME}` name (blank → 小明/小美, PENDING-JOSH), `{TA}` 他/她, `{GUO}` country.
+你 has no voice in the pack: the learner says those lines (and may record them). Each block's `cast:` starts with `ni`.
+Roles (proposal, pending Josh): 王丹 the close friend 你 meets first in class and who appears most, 刘晓露 classmate then teammate,
 苏海蜜 roommate, 郑西莫 manager (HSK 4–6, BCT), 艾娜 student from Indonesia (makes typical Indonesian-speaker mistakes).
 Arc: HSK 1–2 arrival + class, HSK 3 study + part-time job, HSK 4 internship at 郑西莫's office, HSK 5 work + travel,
-HSK 6 leads a project. Other roles stay unnamed (teacher, waiter…).
+HSK 6 leads a project (you, 你; 王丹 moves to Jakarta at the end). Other roles stay unnamed (teacher, waiter…).
 
 ### `content/lesson/<level>.txt` (one file per level, one block per chapter)
 
@@ -63,7 +67,8 @@ cast.txt and `allow:` words; no secret word.
 ```
 ## h3-05                                    chapter id (= SyllabusChapter.id)
 scene: h3-05                                scene art id (content/art/scenes/<id>.svg); default = chapter id
-cast: wangdan liuxiaolu                     who appears (first = the learner's role in step 4)
+cast: ni wangdan liuxiaolu                  who appears (first is always ni, the learner; the role-play partner is the
+                                            dialogue's counterpart voice in content/story/voices.tsv)
 narr: id | en | th | vi                     Huhu's setup, 1–2 short sentences, learner's language
 task: id | en | th | vi                     step 0 task ("Printer macet. Minta tolong 刘晓露.")
 try: 汉字 | pinyin | id | en | th | vi        a natural model answer for the task (shown in step 8)
