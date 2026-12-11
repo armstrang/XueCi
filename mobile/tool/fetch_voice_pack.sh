@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # CI: put the chapter dialogue voices (v2.1) into mobile/android/voice_pack/src/main/assets/voice/ when the repository
-# has a release asset named voice-pack-v2.zip (index.json + clips/*.webm, made by mobile/tool/make_voice.py --zip).
+# has a release asset named voice-pack-v3.zip (index.json + clips/*.webm, made by mobile/tool/make_voice.py --zip).
 # PENDING-JOSH: Josh uploads that zip to a release by hand; until then this prints a note and the app speaks the
 # dialogues with the phone's TTS. Never fails the build: every problem ends in a warning and an empty folder.
 # Needs GH_TOKEN and GITHUB_REPOSITORY (set by Actions).
 set -u
-ASSET=voice-pack-v2.zip
+ASSET=voice-pack-v3.zip
 DEST=mobile/android/voice_pack/src/main/assets/voice
 SUMMARY=${GITHUB_STEP_SUMMARY:-/dev/stdout}
 rm -rf "$DEST"

@@ -20,7 +20,7 @@ dialogue's role with the rules in `role_voice` below (PENDING-JOSH: Josh reviews
 Usage (repo root):
   python3 mobile/tool/make_voice.py --check          every chapter dialogue line has a mapped voice (no deps)
   python3 mobile/tool/make_voice.py --map            (re)write content/story/voices.tsv from the role rules
-  python3 mobile/tool/make_voice.py --zip <out dir>  pack <out dir> as <out dir>/../voice-pack-v2.zip (index.json +
+  python3 mobile/tool/make_voice.py --zip <out dir>  pack <out dir> as <out dir>/../voice-pack-v3.zip (index.json +
       clips/*.webm, stored): the release asset CI unpacks into the Play pack (mobile/tool/fetch_voice_pack.sh)
   nice -n 19 python3 mobile/tool/make_voice.py --gen --tts <kokoro dir> --asr <zipformer dir> --out <dir>
       [--threads 2] [--only h1-01,h1-02]
@@ -65,7 +65,7 @@ ME_TOKEN = re.compile(r'\{(ME|TA|GUO)\}')
 CHAPTER_TALK = re.compile(r'^h[1-6]-\d\d$')
 SLOT = re.compile(r'\{(\w+)\}')
 SENTENCE = re.compile(r'[^。！？]+[。！？]?')
-PACK = 'voice-pack-v2.zip'  # v2: no 你 (ex) clips, 王丹 is the friend, re<k> clips for the role-play picks
+PACK = 'voice-pack-v3.zip'  # v3: each dialogue voiced by the person its chapter shows (audit fix); v2 had no 你 clips, re<k> picks
 CLOSE_TURN = 4  # the closing line is turn 4 (after the four turns)
 
 SR = 24000             # Kokoro's sample rate; the clips keep it
