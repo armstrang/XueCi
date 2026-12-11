@@ -50,7 +50,7 @@ trap: order | 我两天发烧了。 | 我发烧两天了。 | Lamanya ditaruh se
 msg: suhaimi | 医生怎么说？药要吃几天？ | Yīshēng zěnme shuō? Yào yào chī jǐ tiān? | Dokter bilang apa? Obatnya diminum berapa hari? | What did the doctor say? How many days of medicine? | หมอว่าไง ต้องกินยากี่วัน | Bác sĩ nói sao? Thuốc phải uống mấy ngày?
 reply: 只是感冒，药吃三天就好了。 | Zhǐshì gǎnmào, yào chī sān tiān jiù hǎo le. | Cuma flu, minum obat tiga hari pasti sembuh. | Just a cold. Three days of medicine and I'll be fine. | แค่หวัด กินยาสามวันก็หาย | Chỉ cảm thôi, uống thuốc ba ngày là khỏi.
 rkw: 感冒 吃 天
-new: 你先回家休息吧，我去给你买药。 | Nǐ xiān huí jiā xiūxi ba, wǒ qù gěi nǐ mǎi yào. | Kamu pulang istirahat dulu, aku yang belikan obatnya. | You go home and rest first. I'll get your medicine. | นายกลับบ้านไปพักก่อน เดี๋ยวเราไปซื้อยาให้ | Bạn về nhà nghỉ trước đi, mình đi mua thuốc cho bạn.
+new: 你先回家休息吧，我去给你买药。 | Nǐ xiān huí jiā xiūxi ba, wǒ qù gěi nǐ mǎi yào. | Kamu pulang istirahat dulu, aku yang belikan obatnya. | You go home and rest first. I'll get your medicine. | {NAI}กลับบ้านไปพักก่อน เดี๋ยวเราไปซื้อยาให้ | Bạn về nhà nghỉ trước đi, mình đi mua thuốc cho bạn.
 nkw: 先 休息 药
 pair: 发烧 感冒
 pair: 次 天
@@ -148,7 +148,7 @@ pat: 3-004
 make: Tanya: dari sini ke bandara butuh berapa lama? | Ask how long it takes from here to the airport. | ถามว่าจากที่นี่ไปสนามบินต้องใช้เวลานานเท่าไร | Hỏi từ đây ra sân bay mất bao lâu. | 到机场需要多长时间？ ; 从这儿到机场需要多长时间？ ; 去机场需要多长时间？
 make: Bilang kamu butuh HP baru. | Say you need a new phone. | บอกว่าคุณต้องการมือถือเครื่องใหม่ | Nói bạn cần một chiếc điện thoại mới. | 我需要一个新的手机。 ; 我需要买一个新的手机。
 trap: order | 多长时间需要修好？ | 修好需要多长时间？ | Pekerjaannya (修好) disebut dulu, baru 需要多长时间. | Name the job first (修好), then 需要多长时间. | พูดถึงงาน (修好) ก่อน แล้วค่อย 需要多长时间 | Nói việc trước (修好), rồi mới đến 需要多长时间.
-msg: suhaimi | 手机修好了吗？我给你打电话，你都没有接。 | Shǒujī xiū hǎo le ma? Wǒ gěi nǐ dǎ diànhuà, nǐ dōu méiyǒu jiē. | HP-mu sudah beres? Aku telepon, kamu nggak angkat. | Is your phone fixed? I called and you didn't pick up. | มือถือซ่อมเสร็จหรือยัง เราโทรไปนายก็ไม่รับ | Điện thoại sửa xong chưa? Mình gọi mà bạn không nghe.
+msg: suhaimi | 手机修好了吗？我给你打电话，你都没有接。 | Shǒujī xiū hǎo le ma? Wǒ gěi nǐ dǎ diànhuà, nǐ dōu méiyǒu jiē. | HP-mu sudah beres? Aku telepon, kamu nggak angkat. | Is your phone fixed? I called and you didn't pick up. | มือถือซ่อมเสร็จหรือยัง เราโทรไป{NAI}ก็ไม่รับ | Điện thoại sửa xong chưa? Mình gọi mà bạn không nghe.
 reply: 修好了，刚拿到。花了一个小时。 | Xiū hǎo le, gāng ná dào. Huā le yí ge xiǎoshí. | Sudah, baru aja kuambil. Butuh satu jam. | It's fixed, I just picked it up. It took an hour. | ซ่อมเสร็จแล้ว เพิ่งไปรับมา ใช้เวลาชั่วโมงนึง | Sửa xong rồi, mình vừa lấy về. Mất một tiếng.
 rkw: 修 刚 小时
 new: 下次你要小心一点儿，修手机很贵的！ | Xià cì nǐ yào xiǎoxīn yìdiǎnr, xiū shǒujī hěn guì de! | Lain kali hati-hati ya, servis HP mahal lho! | Be more careful next time. Phone repairs are expensive! | ครั้งหน้าระวังหน่อยนะ ซ่อมมือถือแพงนะ | Lần sau bạn cẩn thận hơn nhé, sửa điện thoại đắt lắm đấy!

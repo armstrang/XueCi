@@ -169,8 +169,8 @@ nkw: 在
 pair: 这边 那边
 pair: 哪儿 那儿
 story: 你和艾娜想去哪儿？ | Nǐ hé Ài Nà xiǎng qù nǎr? | Kamu dan 艾娜 mau ke mana? | Where do you and 艾娜 want to go? | คุณกับ 艾娜 อยากไปที่ไหน | Bạn và 艾娜 muốn đi đâu? | A=书店 | B=医院 | C=学校 | A
-pick: 2 | 去，请问怎么去？ | Qù, qǐngwèn zěnme qù? | Iya, ke sana lewat mana? | Yes, how do I get there? | ไป{KRAP} ไปยังไง{KRAPQ} | Có, đi thế nào ạ? | 你听我说。 | Nǐ tīng wǒ shuō. | Dengar ya, aku jelaskan. | Listen, I will explain. | ฟังนะครับ เดี๋ยวบอกให้ครับ | Bạn nghe tôi nói nhé.
-pick: 2 | 对，我要回家。 | Duì, wǒ yào huí jiā. | Ya, saya mau pulang. | Yes, I am going home. | ใช่{KRAP} {PHOM}จะกลับบ้าน{KRAP} | Đúng, tôi sẽ về nhà. | 好的，我也回家。 | Hǎo de, wǒ yě huí jiā. | Oke, aku juga mau pulang. | Okay, I am going home too. | ได้ครับ ผมก็จะกลับบ้านเหมือนกันครับ | Được, tôi cũng về nhà.
+pick: 2 | 去，请问怎么去？ | Qù, qǐngwèn zěnme qù? | Iya, ke sana lewat mana? | Yes, how do I get there? | ไป{KRAP} ไปยังไง{KRAPQ} | Có, đi thế nào ạ? | 你听我说。 | Nǐ tīng wǒ shuō. | Dengar ya, aku jelaskan. | Listen, I will explain. | ฟังนะคะ เดี๋ยวบอกให้ค่ะ | Bạn nghe tôi nói nhé.
+pick: 2 | 对，我要回家。 | Duì, wǒ yào huí jiā. | Ya, saya mau pulang. | Yes, I am going home. | ใช่{KRAP} {PHOM}จะกลับบ้าน{KRAP} | Đúng, tôi sẽ về nhà. | 好的，我也回家。 | Hǎo de, wǒ yě huí jiā. | Oke, aku juga mau pulang. | Okay, I am going home too. | ได้ค่ะ ฉันก็จะกลับบ้านเหมือนกันค่ะ | Được, tôi cũng về nhà.
 
 ## h1-07
 scene: h1-07
@@ -196,8 +196,8 @@ new: 星期天我们去饭店吃饭，你想坐出租车去吗？ | Xīngqītiā
 nkw: 想 坐
 pair: 坐 做
 story: 去那儿多少钱？ | Qù nàr duōshao qián? | Berapa ongkos ke sana? | How much does it cost to go there? | ไปที่นั่นราคาเท่าไร | Đi đến đó bao nhiêu tiền? | A=两块 | B=四块 | C=十块 | B
-pick: 0 | 我去学校。 | Wǒ qù xuéxiào. | Ke sekolah. | To the school. | ไปโรงเรียน{KRAP} | Tôi đi đến trường. | 去学校，是吧？ | Qù xuéxiào, shì ba? | Ke sekolah, ya? | To the school, right? | ไปโรงเรียนใช่ไหมคะ | Đi đến trường phải không?
-pick: 0 | 我去医院。 | Wǒ qù yīyuàn. | Ke rumah sakit. | To the hospital. | ไปโรงพยาบาล{KRAP} | Tôi đi bệnh viện. | 去医院？你没事吧？ | Qù yīyuàn? Nǐ méi shì ba? | Ke rumah sakit? Kamu tidak apa-apa? | The hospital? Are you okay? | ไปโรงพยาบาลเหรอคะ ไม่เป็นอะไรใช่ไหมคะ | Đi bệnh viện à? Bạn không sao chứ?
+pick: 0 | 我去学校。 | Wǒ qù xuéxiào. | Ke sekolah. | To the school. | ไปโรงเรียน{KRAP} | Tôi đi đến trường. | 去学校，是吧？ | Qù xuéxiào, shì ba? | Ke sekolah, ya? | To the school, right? | ไปโรงเรียนใช่ไหมครับ | Đi đến trường phải không?
+pick: 0 | 我去医院。 | Wǒ qù yīyuàn. | Ke rumah sakit. | To the hospital. | ไปโรงพยาบาล{KRAP} | Tôi đi bệnh viện. | 去医院？你没事吧？ | Qù yīyuàn? Nǐ méi shì ba? | Ke rumah sakit? Kamu tidak apa-apa? | The hospital? Are you okay? | ไปโรงพยาบาลเหรอครับ ไม่เป็นอะไรใช่ไหมครับ | Đi bệnh viện à? Bạn không sao chứ?
 
 ## h1-08
 scene: h1-08
@@ -224,8 +224,8 @@ nkw: 天气 会
 pair: 一点儿 有点儿
 pair: 很 太
 story: 下午天气怎么样？ | Xiàwǔ tiānqì zěnmeyàng? | Sore nanti cuacanya bagaimana? | What will the weather be like this afternoon? | บ่ายนี้อากาศจะเป็นยังไง | Chiều nay thời tiết thế nào? | A=会下雨 | B=会下雪 | C=很热 | A
-pick: 0 | 今天天气不太好，有点儿冷。 | Jīntiān tiānqì bú tài hǎo, yǒudiǎnr lěng. | Cuaca hari ini kurang bagus, agak dingin. | The weather is not great today, a bit cold. | วันนี้อากาศไม่ค่อยดี{KRAP} หนาวนิดหน่อย | Hôm nay thời tiết không đẹp lắm, hơi lạnh. | 是吗？谢谢你。 | Shì ma? Xièxie nǐ. | Oh ya? Makasih. | Really? Thanks. | จริงเหรอ ขอบคุณนะครับ | Vậy à? Cảm ơn bạn.
-pick: 0 | 今天很热！ | Jīntiān hěn rè! | Hari ini panas sekali! | It is really hot today! | วันนี้ร้อนมาก{KRAP} | Hôm nay nóng lắm! | 太热了！我要多喝水。 | Tài rè le! Wǒ yào duō hē shuǐ. | Panas sekali! Aku harus banyak minum. | So hot! I need to drink lots of water. | ร้อนมาก ผมต้องดื่มน้ำเยอะๆ ครับ | Nóng quá! Tôi phải uống nhiều nước.
+pick: 0 | 今天天气不太好，有点儿冷。 | Jīntiān tiānqì bú tài hǎo, yǒudiǎnr lěng. | Cuaca hari ini kurang bagus, agak dingin. | The weather is not great today, a bit cold. | วันนี้อากาศไม่ค่อยดี{KRAP} หนาวนิดหน่อย | Hôm nay thời tiết không đẹp lắm, hơi lạnh. | 是吗？谢谢你。 | Shì ma? Xièxie nǐ. | Oh ya? Makasih. | Really? Thanks. | จริงเหรอ ขอบคุณนะคะ | Vậy à? Cảm ơn bạn.
+pick: 0 | 今天很热！ | Jīntiān hěn rè! | Hari ini panas sekali! | It is really hot today! | วันนี้ร้อนมาก{KRAP} | Hôm nay nóng lắm! | 太热了！我要多喝水。 | Tài rè le! Wǒ yào duō hē shuǐ. | Panas sekali! Aku harus banyak minum. | So hot! I need to drink lots of water. | ร้อนมาก ฉันต้องดื่มน้ำเยอะๆ ค่ะ | Nóng quá! Tôi phải uống nhiều nước.
 
 ## h1-09
 scene: h1-09
@@ -279,6 +279,6 @@ new: 明天星期六，我们去看电影，好吗？你几点可以？ | Míngt
 nkw: 点 吧
 pair: 吗 吧 呢
 story: 你们几点见？ | Nǐmen jǐ diǎn jiàn? | Kalian ketemu jam berapa? | What time do you meet? | พวกคุณเจอกันกี่โมง | Các bạn gặp nhau lúc mấy giờ? | A=五点 | B=六点 | C=七点 | B
-pick: 1 | 我们去吃中国菜吧。 | Wǒmen qù chī Zhōngguó cài ba. | Ayo makan masakan Tiongkok. | Let us have Chinese food. | ไปกินอาหารจีนกันเถอะ{KRAP} | Chúng ta đi ăn món Trung Quốc nhé. | 好，我也想吃中国菜！ | Hǎo, wǒ yě xiǎng chī Zhōngguó cài! | Oke, aku juga mau makan masakan Tiongkok! | Okay, I want Chinese food too! | ได้ ผมก็อยากกินอาหารจีนครับ | Được, tôi cũng muốn ăn món Trung Quốc!
-pick: 1 | 我们去学校里的饭店吧。 | Wǒmen qù xuéxiào lǐ de fàndiàn ba. | Ayo ke restoran di dalam kampus. | Let us go to the restaurant at the school. | ไปร้านอาหารในมหาวิทยาลัยกันเถอะ{KRAP} | Chúng ta đến nhà hàng trong trường nhé. | 那个饭店的菜很好吃！ | Nàge fàndiàn de cài hěn hǎochī! | Masakan di restoran itu enak! | That restaurant's food is tasty! | ร้านนั้นอาหารอร่อยมากครับ | Món ăn ở nhà hàng đó ngon lắm!
+pick: 1 | 我们去吃中国菜吧。 | Wǒmen qù chī Zhōngguó cài ba. | Ayo makan masakan Tiongkok. | Let us have Chinese food. | ไปกินอาหารจีนกันเถอะ{KRAP} | Chúng ta đi ăn món Trung Quốc nhé. | 好，我也想吃中国菜！ | Hǎo, wǒ yě xiǎng chī Zhōngguó cài! | Oke, aku juga mau makan masakan Tiongkok! | Okay, I want Chinese food too! | ได้ ฉันก็อยากกินอาหารจีนค่ะ | Được, tôi cũng muốn ăn món Trung Quốc!
+pick: 1 | 我们去学校里的饭店吧。 | Wǒmen qù xuéxiào lǐ de fàndiàn ba. | Ayo ke restoran di dalam kampus. | Let us go to the restaurant at the school. | ไปร้านอาหารในมหาวิทยาลัยกันเถอะ{KRAP} | Chúng ta đến nhà hàng trong trường nhé. | 那个饭店的菜很好吃！ | Nàge fàndiàn de cài hěn hǎochī! | Masakan di restoran itu enak! | That restaurant's food is tasty! | ร้านนั้นอาหารอร่อยมากค่ะ | Món ăn ở nhà hàng đó ngon lắm!
 
