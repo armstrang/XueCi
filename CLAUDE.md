@@ -635,6 +635,10 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
     from `libsherpa-onnx-jni.so` (`NeuralAsr.kt`).
   - Play Asset Delivery (`com.google.android.play:asset-delivery`, `AsrPack.kt`) ships its own consumer rules; no
     extra keep rule was added.
+  - Play In-App Review (`com.google.android.play:review`, method `askReview` in `MainActivity`) ships its own consumer
+    rules. Asked once ever, ~1.8 s after the first 好 seal at a chapter revisit (`_askReviewOnce` in `ui/lesson.dart`,
+    `note['ar'] = 1`). No reward, no question first, nothing filtered: Play decides whether the sheet shows, and the app
+    never learns what the person did (Josh, Dec 2026, marketing audit: ethical review asks only).
 - **Reading R8 failures:** locally inspect `mobile/build/app/outputs/mapping/release/missing_rules.txt` after a failed
   release build; in CI check the `"Build signed APK"` step of `.github/workflows/build-apk.yml` or `build.txt` on branch
   `ci-out/main` (pushed by `.github/workflows/flutter.yml`).

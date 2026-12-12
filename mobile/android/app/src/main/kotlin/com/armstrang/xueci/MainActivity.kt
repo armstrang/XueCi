@@ -29,6 +29,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.webkit.WebViewAssetLoader
+import com.google.android.play.core.review.ReviewManagerFactory
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -227,6 +228,22 @@ class MainActivity : FlutterActivity() {
                     result.success(null)
                 }
                 "legacy" -> readLegacy { result.success(it) }
+                // Google Play's in-app review sheet. Play decides whether it shows (quota, not from Play):
+                // the answer only says the flow ended, never what the person did, so nothing is rewarded or filtered.
+                "askReview" -> {
+                    try {
+                        val rm = ReviewManagerFactory.create(applicationContext)
+                        rm.requestReviewFlow().addOnCompleteListener { req ->
+                            if (!req.isSuccessful || isFinishing) {
+                                result.success(false)
+                            } else {
+                                rm.launchReviewFlow(this, req.result).addOnCompleteListener { result.success(true) }
+                            }
+                        }
+                    } catch (_: Exception) {
+                        result.success(false)
+                    }
+                }
                 "ready" -> {
                     ready = true
                     uiSound.warmUp()

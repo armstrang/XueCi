@@ -12,6 +12,7 @@ import '../app/app.dart';
 import '../app/chapter_quiz.dart';
 import '../app/lesson.dart';
 import '../app/me.dart';
+import '../app/native.dart';
 import '../app/syllabus.dart';
 import '../data/words.dart';
 import 'focus.dart';
@@ -159,10 +160,22 @@ class _LessonScreenState extends State<LessonScreen> {
     parts = q.byPart;
     if (revisit) {
       sealed = LessonMarks.revisitDone(app, x.ch, quizPct: quizPct, speakAvg: x.evidence.speakAvg, patternId: x.pattern?.id);
+      if (sealed) _askReviewOnce();
     } else {
       LessonMarks.finish(app, x.ch.id, quizPct: quizPct, speakAvg: x.evidence.speakAvg);
     }
     _next();
+  }
+
+  /// after the first 好 seal ever: Google Play's review sheet, once, a moment after the close step shows.
+  /// No reward, no question first, nothing filtered; note['ar'] = 1 so it is never asked again.
+  void _askReviewOnce() {
+    if (app.note['ar'] == 1) return;
+    app.note['ar'] = 1;
+    app.saveNote();
+    Future.delayed(const Duration(milliseconds: 1800), () {
+      if (mounted) Native.I.askReview();
+    });
   }
 
   Widget _step(Lesson x) => switch (steps[at]) {

@@ -139,6 +139,8 @@ dependencies {
     implementation("com.android.billingclient:billing:8.0.0")
     implementation("com.google.android.gms:play-services-auth:21.3.0")
     implementation("com.google.android.play:asset-delivery:2.3.0")
+    // Google Play in-app review (a one-time ask after the first 好 seal; Play decides whether it shows)
+    implementation("com.google.android.play:review:2.0.2")
     // Fetched during CI (or locally via `python3 mobile/tool/fetch_sherpa.py`).
     val sherpaAar = file("libs/sherpa-onnx.aar")
     if (sherpaAar.exists()) {

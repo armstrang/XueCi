@@ -117,6 +117,9 @@ class Native {
   /// v14: draw the home-screen widgets again (their skies were just painted)
   Future<void> refreshWidgets() => _call<void>('refreshWidgets');
 
+  /// Google Play's in-app review sheet (Play decides whether it shows; the answer never says what the person did)
+  Future<bool> askReview() async => await _call<bool>('askReview') ?? false;
+
   Future<Map<String, String>?> legacy() async {
     final s = await _call<String>('legacy');
     if (s == null || s.isEmpty) return null;
