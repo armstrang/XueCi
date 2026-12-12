@@ -113,6 +113,9 @@ class App extends ChangeNotifier {
       }
     }
     store.open(legacy: leg, adopt: adopt, preloaded: saved);
+    // v2.0.7: the big progress values (answer log, word memories) are parsed in the background while the word list
+    // loads, not on the screen's thread when the engine starts
+    final preFut = store.predecode(const ['xc_logA', 'xc_log', 'xc_mem', 'mm_stats']);
 
     final pref0 = store.get('mm_lang', 'auto');
     final pref = pref0 is String && (pref0 == 'auto' || langs.contains(pref0)) ? pref0 : 'auto';
@@ -121,21 +124,25 @@ class App extends ChangeNotifier {
     final startInBct = uiRaw is Map && uiRaw['sm'] == 'bct';
 
     // Load i18n bundles, core vocab, active language meanings concurrently; parse heavy JSON off UI isolate.
-    final i18nFuts = [for (final l in langs) bundle.loadString('assets/i18n/$l.json')];
+    // the interface texts of all four languages (the language list shows each one's own name): parsed together on a
+    // background isolate (v2.0.7)
+    final i18nFut = Future.wait([for (final l in langs) bundle.loadString('assets/i18n/$l.json')]).then(
+      (raw) => Isolate.run(() => [for (final s in raw) json.decode(s) as Map]),
+    );
     final coreFut = bundle.loadString('assets/data/core.json').then((s) => Isolate.run(() => json.decode(s) as Map));
     final langFut = bundle.loadString('assets/data/$lang.json').then((s) => Isolate.run(() => json.decode(s) as Map));
     final bctFut = (!lazyExtras || startInBct)
         ? BctBank.load(bundle).then<BctBank?>((v) => v, onError: (_) => null)
         : Future<BctBank?>.value(null);
     final results = await Future.wait([
-      Future.wait(i18nFuts),
+      i18nFut,
       coreFut,
       langFut,
       bctFut,
     ]);
-    final i18nRaw = results[0] as List<String>;
+    final i18nMaps = results[0] as List<Map>;
     final texts = <String, L10>{
-      for (var i = 0; i < langs.length; i++) langs[i]: L10.fromJson(langs[i], i18nRaw[i]),
+      for (var i = 0; i < langs.length; i++) langs[i]: L10(langs[i], i18nMaps[i].cast<String, dynamic>()),
     };
 
     final core = results[1] as Map;
@@ -151,6 +158,7 @@ class App extends ChangeNotifier {
     final a = App._(store, vocab, texts, bundle, pref, lang);
     VoicePack.gender = () => Me.filler(a).g; // the flatmate (室友) is heard with 你's gender
     if (gate) await a._openBand();
+    await preFut;
     store.migrate({...vocab.data.map((d) => d.id), ...a._bandIdsCache});
     a.lm = LM(store, vocab, random: random, clock: clock, tzOffset: tzOffset);
     a.lm.bct = results[3] as BctBank?;

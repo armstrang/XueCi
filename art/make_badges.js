@@ -1,4 +1,5 @@
-// Renders art/badges.html into mobile/assets/badges/<id>.png (288 px, transparent) and art/badges-preview.png (the
+// Renders art/badges.html into mobile/assets/badges/<id>.webp (288 px, transparent; drawn as PNG, then turned into a
+// lossless WebP by art/png_to_webp.py) and art/badges-preview.png (the
 // sheet to look at). Run: node art/make_badges.js  (Playwright's Chromium; the brush font comes from Google Fonts)
 const {chromium} = require('playwright');
 const path = require('path');
@@ -24,5 +25,6 @@ const fs = require('fs');
   await s.waitForTimeout(300);
   await s.screenshot({path: path.join(__dirname, 'badges-preview.png'), fullPage: true});
   await b.close();
+  require('child_process').execFileSync('python3', [path.join(__dirname, 'png_to_webp.py'), out], {stdio: 'inherit'});
   console.log(ids.length, 'badges written');
 })();

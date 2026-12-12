@@ -29,7 +29,7 @@ void main() {
   test('every reward has its picture, its line and four languages', () {
     for (final d in [...rwDefs, ...rwPatron]) {
       expect(rwQuotes[d.quote], isNotNull, reason: d.id);
-      expect(File('assets/badges/${d.id}.png').existsSync(), isTrue, reason: d.id);
+      expect(File('assets/badges/${d.id}.webp').existsSync(), isTrue, reason: d.id);
       for (final s in [d.name.$1, d.name.$2, d.name.$3, d.name.$4, d.cond.$1, d.cond.$2, d.cond.$3, d.cond.$4]) {
         expect(s.trim(), isNotEmpty, reason: d.id);
       }

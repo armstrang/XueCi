@@ -348,10 +348,10 @@ class LM {
     if (logR.length >= 2000) {
       final all = [...logA, ...logR];
       logA = all.length > 28000 ? all.sublist(all.length - 28000) : all;
-      ls.set('xc_logA', logA.map((x) => x.toJson()).toList());
+      ls.put('xc_logA', encodeLog(logA));
       logR = [];
     }
-    ls.set('xc_log', logR.map((x) => x.toJson()).toList());
+    ls.put('xc_log', encodeLog(logR));
     _logCache = null;
     if (e.g > 1) _medCache.remove(e.q);
   }
@@ -359,7 +359,7 @@ class LM {
   void flush() {
     _saveT?.cancel();
     _saveT = null;
-    ls.set('xc_mem', mem.map((k, v) => MapEntry(k, v.toJson())));
+    ls.put('xc_mem', encodeMem(mem));
   }
 
   void _saveMem() {
@@ -367,7 +367,7 @@ class LM {
     _saveT = Timer(const Duration(milliseconds: 300), flush);
   }
 
-  void saveStats() => ls.set('mm_stats', stats);
+  void saveStats() => ls.put('mm_stats', encodeNumRows(stats));
 
   /// when the app goes to the background
   void pause() {
@@ -597,12 +597,12 @@ class LM {
     }
     if (logR.length > l.rLen && logA.length == l.aLen) {
       logR = logR.sublist(0, l.rLen);
-      ls.set('xc_log', logR.map((x) => x.toJson()).toList());
+      ls.put('xc_log', encodeLog(logR));
       _logCache = null;
     } else if (logR.isEmpty && logA.isNotEmpty && logA.last.id == l.id) {
       // The entry rolled over into logA when logR reached 2000: pop it cleanly from logA.
       logA.removeLast();
-      ls.set('xc_logA', logA.map((x) => x.toJson()).toList());
+      ls.put('xc_logA', encodeLog(logA));
       _logCache = null;
     }
     _medCache.clear();
@@ -3791,8 +3791,8 @@ class LM {
     _confMap = null;
     _medCache.clear();
     _last = null;
-    ls.set('xc_logA', logA.map((x) => x.toJson()).toList());
-    ls.set('xc_log', logR.map((x) => x.toJson()).toList());
+    ls.put('xc_logA', encodeLog(logA));
+    ls.put('xc_log', encodeLog(logR));
   }
 
   void clearLog() {

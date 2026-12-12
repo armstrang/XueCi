@@ -2277,7 +2277,7 @@ class SceneImg extends StatelessWidget {
   const SceneImg(this.name, {super.key, required this.color});
   @override
   Widget build(BuildContext context) => Image.asset(
-    'assets/scenes/$name.png',
+    'assets/scenes/$name.webp',
     color: color,
     colorBlendMode: BlendMode.srcIn,
     fit: BoxFit.contain,

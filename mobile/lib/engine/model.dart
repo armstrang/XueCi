@@ -147,3 +147,116 @@ class Item {
     return c;
   }
 }
+
+// ---------------------------------------------------------------- saving without re-encoding (v2.0.7)
+// Every answer saves xc_log and, a moment later, xc_mem. Encoding the whole log and every word's memory again each
+// time took tens of milliseconds for long-time learners, right while the next card moves in. These helpers keep each
+// entry's JSON and encode only entries that are new or changed. The text is exactly what jsJson of the whole value
+// gives (model_enc_test checks it), so the saved files do not change.
+
+final _logEnc = Expando<String>('logEnc');
+
+/// jsJson(log.map((e) => e.toJson()).toList()), reusing each entry's text (a LogE never changes)
+String encodeLog(List<LogE> log) {
+  if (log.isEmpty) return '[]';
+  final b = StringBuffer('[');
+  for (var i = 0; i < log.length; i++) {
+    if (i > 0) b.write(',');
+    final e = log[i];
+    b.write(_logEnc[e] ??= jsJson(e.toJson()));
+  }
+  b.write(']');
+  return b.toString();
+}
+
+/// what a Mem held when its text was made: the text is reused while every field is still the same
+class _MemEnc {
+  final List<double> w;
+  final int i;
+  final int? L, p, k;
+  final List<double>? m, f, s;
+  final String text;
+  _MemEnc(Mem e, this.text)
+    : w = List.of(e.w),
+      i = e.i,
+      L = e.L,
+      p = e.p,
+      k = e.k,
+      m = e.m == null ? null : List.of(e.m!),
+      f = e.f == null ? null : List.of(e.f!),
+      s = e.s == null ? null : List.of(e.s!);
+
+  static bool _eq(List<double>? a, List<double>? b) {
+    if (a == null || b == null) return a == null && b == null;
+    if (a.length != b.length) return false;
+    for (var j = 0; j < a.length; j++) {
+      if (a[j] != b[j]) return false; // NaN never equals: such an entry is simply encoded again
+    }
+    return true;
+  }
+
+  bool same(Mem e) =>
+      i == e.i && L == e.L && p == e.p && k == e.k && _eq(w, e.w) && _eq(m, e.m) && _eq(f, e.f) && _eq(s, e.s);
+}
+
+final _memEnc = Expando<_MemEnc>('memEnc');
+
+/// jsJson(mem.map((k, v) => MapEntry(k, v.toJson()))), encoding again only the words whose memory changed
+String encodeMem(Map<String, Mem> mem) {
+  if (mem.isEmpty) return '{}';
+  final b = StringBuffer('{');
+  var first = true;
+  mem.forEach((id, e) {
+    if (!first) b.write(',');
+    first = false;
+    var c = _memEnc[e];
+    if (c == null || !c.same(e)) {
+      c = _MemEnc(e, jsJson(e.toJson()));
+      _memEnc[e] = c;
+    }
+    b
+      ..write(jsJson(id))
+      ..write(':')
+      ..write(c.text);
+  });
+  b.write('}');
+  return b.toString();
+}
+
+class _NumsEnc {
+  final List<num> v;
+  final String text;
+  _NumsEnc(List<num> src, this.text) : v = List.of(src);
+  bool same(List<num> e) {
+    if (e.length != v.length) return false;
+    for (var j = 0; j < v.length; j++) {
+      final a = v[j], b = e[j];
+      if (a != b || (a is int) != (b is int)) return false; // 1 and 1.0 can print differently
+    }
+    return true;
+  }
+}
+
+final _numsEnc = Expando<_NumsEnc>('numsEnc');
+
+/// jsJson(stats) for mm_stats (word id → a short list of numbers), encoding again only the rows that changed
+String encodeNumRows(Map<String, List<num>> rows) {
+  if (rows.isEmpty) return '{}';
+  final b = StringBuffer('{');
+  var first = true;
+  rows.forEach((id, e) {
+    if (!first) b.write(',');
+    first = false;
+    var c = _numsEnc[e];
+    if (c == null || !c.same(e)) {
+      c = _NumsEnc(e, jsJson(e));
+      _numsEnc[e] = c;
+    }
+    b
+      ..write(jsJson(id))
+      ..write(':')
+      ..write(c.text);
+  });
+  b.write('}');
+  return b.toString();
+}

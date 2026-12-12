@@ -47,6 +47,9 @@ import kotlin.math.sqrt
  * One lock ([recognizerLock]) guards getting, using and freeing the native recognizer (v2.0.6 force-close
  * fix). Every user holds a use ([acquire] / [putBack]); [unloadRecognizer] (memory pressure) and [release]
  * (activity destroyed) never free the model while a session uses it: the last user frees it instead.
+ *
+ * v2.0.7: the model (well over 100 MB in memory) is also freed [IDLE_MS] after its last use, so it does not stay
+ * loaded while the learner is on cards or lists; the next speaking screen or microphone tap loads it again.
  */
 class NeuralAsr(
     context: Context,
@@ -75,6 +78,7 @@ class NeuralAsr(
     private val liveSeq = AtomicInteger(0)
     private val fileSeq = AtomicInteger(0)
     @Volatile private var activeLive: LiveSession? = null
+    private val idleFree = Runnable { freeIfIdle() }
 
     /** The model is on the phone and has not failed to load: the app's own recognizer can listen now. */
     fun isBundled(): Boolean = !initFailed && !released && pack.locate() != null
@@ -464,6 +468,7 @@ class NeuralAsr(
 
     fun release() {
         released = true
+        main.removeCallbacks(idleFree)
         cancelLive()
         cancelFileTranscription()
         Thread({
@@ -486,6 +491,7 @@ class NeuralAsr(
      * load or the app is closing. Every non-null answer must be followed by one [putBack].
      */
     private fun acquire(): OnlineRecognizer? {
+        main.removeCallbacks(idleFree)
         synchronized(recognizerLock) {
             if (released || initFailed) return null
             recognizer?.let {
@@ -509,7 +515,21 @@ class NeuralAsr(
         synchronized(recognizerLock) {
             if (users > 0) users--
             if (users == 0 && (freeWhenIdle || released)) freeLocked()
+            if (users == 0 && recognizer != null) {
+                main.removeCallbacks(idleFree)
+                main.postDelayed(idleFree, IDLE_MS)
+            }
         }
+    }
+
+    /** [IDLE_MS] after the last use: frees the model when nobody took it again meanwhile (never blocks main). */
+    private fun freeIfIdle() {
+        if (released || recognizer == null) return
+        Thread({
+            synchronized(recognizerLock) {
+                if (users == 0) freeLocked()
+            }
+        }, "xueci-neural-asr-idle").start()
     }
 
     /** Builds the recognizer (holding [recognizerLock]); a failure is final for this run of the app. */
@@ -615,5 +635,7 @@ class NeuralAsr(
         private const val TAIL_SILENCE_SAMPLES = 8000 // 500 ms
         private const val DC_BLOCK_R = 0.995f
         private const val MAX_HOTWORDS = 30
+        /** how long the model stays loaded after its last use (v2.0.7) */
+        private const val IDLE_MS = 90_000L
     }
 }

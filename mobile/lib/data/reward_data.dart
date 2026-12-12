@@ -3,7 +3,7 @@
 /// medals 勋章 with Huhu in a costume, titles 称号 (words to wear), the five streak treasures 灵宝 and the unit seals 印;
 /// apart from them, the donors' 护法 badge and titles (rwPatron).
 /// Each carries a classical line (the audited list "Kutipan 36 pusaka", Dec 2026) in Chinese with its meaning.
-/// Texts are in the four study languages: (id, en, th, vi). The pictures are `assets/badges/<id>.png` (art/badges.html).
+/// Texts are in the four study languages: (id, en, th, vi). The pictures are `assets/badges/<id>.webp` (art/badges.html).
 library;
 
 typedef Tr = (String, String, String, String);

@@ -267,9 +267,44 @@ class Store {
   Iterable<String> get keys => _mem.keys;
   Map<String, Object> info() => {'mode': mode, 'from': from, 'schema': schema, 'keys': _mem.length};
 
+  /// v2.0.7: big progress values decoded in the background during boot ([predecode]); each is handed out once, by
+  /// the first [get] of its key, and only while the stored text is still the one that was decoded
+  final Map<String, (String, Object?)> _pre = {};
+
+  /// Decodes the values of [keys] on a background isolate, so the first [get] of each (the engine's start) does not
+  /// parse them on the screen's thread. Values that fail to parse are left to [get], which treats them as before.
+  Future<void> predecode(Iterable<String> keys) async {
+    final raw = <String, String>{
+      for (final k in keys)
+        if (_mem[k] case final v? when v.length > 4096) k: v,
+    };
+    if (raw.isEmpty) return;
+    try {
+      final out = await Isolate.run(() {
+        final m = <String, Object?>{};
+        raw.forEach((k, v) {
+          try {
+            m[k] = jsonOrNullStrict(v);
+          } on FormatException {
+            // left to get(), which falls back the same way it always did
+          }
+        });
+        return m;
+      });
+      out.forEach((k, v) {
+        final r = raw[k];
+        if (r != null && identical(_mem[k], r)) _pre[k] = (r, v);
+      });
+    } catch (_) {
+      // no isolate (tests on some hosts): get() decodes as before
+    }
+  }
+
   Object? get(String k, [Object? fallback]) {
     final v = _mem[k];
     if (v == null) return fallback;
+    final pre = _pre.remove(k);
+    if (pre != null && identical(pre.$1, v)) return pre.$2;
     try {
       return jsonOrNullStrict(v);
     } on FormatException {

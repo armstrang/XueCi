@@ -404,7 +404,7 @@ Future<Uint8List> drawRecap(Recap w, String period) async {
     text(t.wrRwT, tx(28, FontWeight.w700, _ink.withValues(alpha: .8)), 80, y + 30);
     for (var i = 0; i < got.length; i++) {
       try {
-        final data = await rootBundle.load('assets/badges/${got[i]}.png');
+        final data = await rootBundle.load('assets/badges/${got[i]}.webp');
         final codec = await ui.instantiateImageCodec(data.buffer.asUint8List(), targetWidth: 150, targetHeight: 150);
         final img = (await codec.getNextFrame()).image;
         g.drawImage(img, Offset(80.0 + i * 170, y + 48), Paint()..filterQuality = FilterQuality.medium);

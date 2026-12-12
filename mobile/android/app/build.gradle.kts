@@ -113,6 +113,10 @@ android {
             }
             excludes += "**/libsherpa-onnx-c-api.so"
             excludes += "**/libsherpa-onnx-cxx-api.so"
+            // v2.0.7: the APK shared outside Play keeps its native libraries compressed (download about 30 MB
+            // smaller; Android unpacks them once at install). Play delivers its own compressed split, so the bundle
+            // keeps the default (stored, loaded straight from the APK).
+            if (System.getenv("XC_PLAY") != "1") useLegacyPackaging = true
         }
     }
 

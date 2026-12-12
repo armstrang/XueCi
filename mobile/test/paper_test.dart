@@ -105,7 +105,7 @@ void main() {
           case 'tf':
             for (final q in u.qs) {
               expect(['√', '×'], contains(q.ans), reason: u.id);
-              expect(File('assets/scenes/${q.img}.png').existsSync(), isTrue, reason: '${u.id}: ${q.img}');
+              expect(File('assets/scenes/${q.img}.webp').existsSync(), isTrue, reason: '${u.id}: ${q.img}');
             }
           case 'mt':
             // four texts; a text may answer twice, each answers at least once
@@ -143,7 +143,7 @@ void main() {
             }
         }
         for (final o in u.img) {
-          expect(File('assets/scenes/${o.z}.png').existsSync(), isTrue, reason: '${u.id}: ${o.z}');
+          expect(File('assets/scenes/${o.z}.webp').existsSync(), isTrue, reason: '${u.id}: ${o.z}');
         }
         if (l <= 2) {
           for (final x in u.say) {

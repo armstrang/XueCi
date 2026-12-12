@@ -2,6 +2,14 @@
 
 Regular changes to main produce alpha test builds. An explicitly authorized final release publishes the signed APK to GitHub and prepares a Play-signed bundle.
 
+## v2.0.7
+
+- Smoother practice for long-time learners: saving an answer no longer rewrites your whole history each time, so the next card moves in without a stutter. Your saved progress stays exactly the same.
+- The app opens a little faster: your answer history and the interface texts are read in the background while the word list loads.
+- Less memory: the offline speech model is set aside about a minute and a half after you last spoke, so it no longer stays in memory while you work on cards or lists. The next speaking screen loads it again.
+- Kinder to your battery: the smoothest screen refresh is used while you touch the screen and for a moment after, and the phone picks its own rate on a still screen.
+- A smaller download: badges and question pictures take less than half the space with exactly the same look, and the APK shared outside Google Play is about 30 MB smaller to download.
+
 ## v2.0.6
 
 - Every chapter now practises only the grammar patterns that its own conversations really use, and each conversation was checked so every chapter has at least one. Patterns no conversation uses yet stay in the grammar book. Chapters you already finished stay finished.

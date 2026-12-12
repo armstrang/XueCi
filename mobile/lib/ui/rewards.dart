@@ -32,7 +32,7 @@ class RwBadge extends StatelessWidget {
     // a donor's title not opened yet shows the scroll alone (its gold sunburst would read as a plain disc)
     final file = locked && id != rwPatronBadge && rwById[id]?.kind == RwKind.patron ? 'pLocked' : id;
     final img = Image.asset(
-      'assets/badges/$file.png',
+      'assets/badges/$file.webp',
       width: size,
       height: size,
       filterQuality: FilterQuality.medium,

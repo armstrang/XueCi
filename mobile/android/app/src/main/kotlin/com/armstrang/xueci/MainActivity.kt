@@ -17,6 +17,7 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.speech.RecognizerIntent
 import android.speech.tts.TextToSpeech
+import android.view.MotionEvent
 import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -139,33 +140,55 @@ class MainActivity : FlutterActivity() {
 
     private fun don(): Donate = donate ?: Donate(this).also { donate = it }
 
-    /** Request the highest supported display refresh rate (90/120 Hz) at native resolution, or default when Battery Saver is active. */
-    private fun enableHighRefreshRate() {
+    // v2.0.7: the high refresh rate (90/120 Hz) is asked for only while the learner touches the screen and for a
+    // moment after (flings, springs, page moves), and for the opening; on a still screen the system picks the rate
+    // again, which saves battery on phones that would otherwise keep the panel at its highest rate. Battery Saver:
+    // never asked for.
+    private var hiModeId = 0 // the display mode asked for now (0 = the system's choice)
+    private var bestModeId = -1 // the fastest mode at the current resolution, -1 = not looked up yet
+    private val calmRefresh = Runnable { askDisplayMode(0) }
+
+    private fun askDisplayMode(id: Int) {
         runCatching {
-            val pm = getSystemService(POWER_SERVICE) as? PowerManager
-            if (pm?.isPowerSaveMode == true) {
-                val lp = window.attributes
-                if (lp.preferredDisplayModeId != 0) {
-                    lp.preferredDisplayModeId = 0
-                    window.attributes = lp
-                }
-                return
-            }
-            val disp = if (Build.VERSION.SDK_INT >= 30) display else {
-                @Suppress("DEPRECATION")
-                windowManager.defaultDisplay
-            }
-            if (disp == null) return
-            val cur = disp.mode ?: return
-            val best = disp.supportedModes
-                .filter { it.physicalWidth == cur.physicalWidth && it.physicalHeight == cur.physicalHeight }
-                .maxByOrNull { it.refreshRate } ?: return
-            if (best.modeId != cur.modeId && best.refreshRate > cur.refreshRate + 1f) {
-                val lp = window.attributes
-                lp.preferredDisplayModeId = best.modeId
+            val lp = window.attributes
+            if (lp.preferredDisplayModeId != id) {
+                lp.preferredDisplayModeId = id
                 window.attributes = lp
             }
+            hiModeId = id
         }
+    }
+
+    /** the fastest display mode at the native resolution, or 0 when the panel has nothing above 60 Hz */
+    private fun fastestMode(): Int = runCatching {
+        val disp = (if (Build.VERSION.SDK_INT >= 30) display else {
+            @Suppress("DEPRECATION")
+            windowManager.defaultDisplay
+        }) ?: return@runCatching 0
+        val cur = disp.mode ?: return@runCatching 0
+        val best = disp.supportedModes
+            .filter { it.physicalWidth == cur.physicalWidth && it.physicalHeight == cur.physicalHeight }
+            .maxByOrNull { it.refreshRate }
+        if (best != null && best.refreshRate > 61f) best.modeId else 0
+    }.getOrDefault(0)
+
+    /** Asks for the high refresh rate for [holdMs] from now (each call extends it). */
+    private fun boostRefresh(holdMs: Long) {
+        main.removeCallbacks(calmRefresh)
+        val pm = getSystemService(POWER_SERVICE) as? PowerManager
+        if (pm?.isPowerSaveMode == true) {
+            if (hiModeId != 0) askDisplayMode(0)
+            return
+        }
+        if (bestModeId < 0) bestModeId = fastestMode()
+        if (bestModeId == 0) return
+        if (hiModeId != bestModeId) askDisplayMode(bestModeId)
+        main.postDelayed(calmRefresh, holdMs)
+    }
+
+    override fun dispatchTouchEvent(ev: MotionEvent?): Boolean {
+        boostRefresh(REFRESH_HOLD_TOUCH_MS)
+        return super.dispatchTouchEvent(ev)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -177,7 +200,7 @@ class MainActivity : FlutterActivity() {
             }
         }
         super.onCreate(savedInstanceState)
-        enableHighRefreshRate()
+        boostRefresh(REFRESH_HOLD_OPEN_MS)
         volumeControlStream = AudioManager.STREAM_MUSIC
         widgetWord = intent?.getStringExtra(XueciWordWidget.EXTRA_WORD)
         handleBackupViewIntent(intent)
@@ -699,7 +722,8 @@ class MainActivity : FlutterActivity() {
 
     override fun onResume() {
         super.onResume()
-        enableHighRefreshRate()
+        bestModeId = -1 // the display may have changed (folding phones, external screens)
+        boostRefresh(REFRESH_HOLD_OPEN_MS)
         Reminder.schedule(this)
         speech.refresh()
         if (!neuralAsr.isBundled()) listener.probeOnDeviceSupport()
@@ -751,5 +775,7 @@ class MainActivity : FlutterActivity() {
         private const val REQ_DRIVE_SIGNIN = 7306
         private const val REQ_DRIVE_CONSENT = 7307
         private const val NOTIF_REQUEST = 7
+        private const val REFRESH_HOLD_TOUCH_MS = 3_000L // after the last touch: flings and springs settle
+        private const val REFRESH_HOLD_OPEN_MS = 5_000L // the opening and the first screen
     }
 }

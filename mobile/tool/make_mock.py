@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The HSK simulation bank: content/mock/<level>.txt → assets/data/mock.json, plus the pictures it names
-(assets/scenes/<name>.png).
+(assets/scenes/<name>.webp).
 
 The papers follow 汉考国际, 新版HSK（1–6级）考试结构与样题 (2025-12, in force 13 Dec 2026). A bank file is a list of
 blocks; each block is one screen of the paper (a group of questions that share a recording, a text, pictures or a
@@ -431,13 +431,21 @@ def shuffle_letters(u):
             q['ans'] = to[q['ans']]
 
 
+def _to_webp(png):
+    """the PNG Chromium drew → a lossless WebP with the same pixels (art/png_to_webp.py)"""
+    sys.path.insert(0, os.path.join(ROOT, 'art'))
+    from png_to_webp import convert
+    convert(png)
+
+
 def render_scenes(names, scenes, prune=False):
-    """each picture as a 256 px white-on-transparent PNG (tinted in the app); [prune] removes pictures no bank uses"""
+    """each picture as a 256 px white-on-transparent lossless WebP (tinted in the app; drawn as PNG, then turned into
+    WebP, v2.0.7); [prune] removes pictures no bank uses"""
     os.makedirs(OUT_SCENES, exist_ok=True)
-    todo = [n for n in sorted(names) if not os.path.exists(os.path.join(OUT_SCENES, n + '.png'))]
+    todo = [n for n in sorted(names) if not os.path.exists(os.path.join(OUT_SCENES, n + '.webp'))]
     if prune:
         for f in os.listdir(OUT_SCENES):
-            if f.endswith('.png') and f[:-4] not in names:
+            if f.endswith('.webp') and f[:-5] not in names:
                 os.remove(os.path.join(OUT_SCENES, f))
     if not todo:
         return 0
@@ -452,7 +460,9 @@ def render_scenes(names, scenes, prune=False):
                 f'<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 32 32" style="color:#fff">{body}</svg>'
                 '</body></html>'
             )
-            pg.locator('svg').screenshot(path=os.path.join(OUT_SCENES, n + '.png'), omit_background=True)
+            png = os.path.join(OUT_SCENES, n + '.png')
+            pg.locator('svg').screenshot(path=png, omit_background=True)
+            _to_webp(png)
         b.close()
     return len(todo)
 
