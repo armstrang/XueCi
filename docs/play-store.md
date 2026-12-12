@@ -1,12 +1,17 @@
 # Rencana rilis Huhu Chinese (dulu XueCi Mandarin) di Google Play
 
+Status 12 Desember 2026: versi terbaru **v2.0.7** (tag di `main`). v2.0.6 menambah pelajaran berpandu, tokoh 你, suara dialog
+(paket suara on-demand lewat Play) dan rekaman suara sendiri di role-play; kebijakan privasi diperbarui 12 Des 2026 untuk keduanya.
+Yang masih menunggu Josh: konten bertanda PENDING-JOSH (teks pelajaran HSK 1–6, cerita h4–h6, `cast.txt`, `voices.tsv`,
+daftar negara) sudah ikut rilis tapi belum ia periksa; cek di Play Console apakah Data safety masih "tidak mengumpulkan data".
+
 Status 7 Desember 2026: aplikasi bernama **Huhu Chinese** (paket tetap `com.armstrang.xueci`); rilis stabil v1.15 sudah
 terbit, v2.0 (Josh: "perubahan total") dibangun dari `main` dengan `[release final 2.0]` (APK di GitHub, AAB terenkripsi ke branch `aab-out`).
 Langkah AAB di `build-apk.yml` gagal kalau secret `XC_UPLOAD_*` kosong, jadi rilis yang lulus berarti kuncinya terpasang.
 Donasi 护法 (Google Play Billing, konsumable sekali bayar) memberi penghargaan tampilan saja; Data safety tetap
 "tidak mengumpulkan data" dari aplikasi, pembayaran diproses Google Play.
 
-Status per 20 Oktober 2026: akun Play Console, GitHub Pages, email kontak, 12 tester dan uji di HP sudah siap (Josh). Aplikasi (Flutter) sedang diuji sebagai **1.0-alpha** (pre-release `v1.0-alpha-N` di
+Status per 20 Oktober 2026 (riwayat): akun Play Console, GitHub Pages, email kontak, 12 tester dan uji di HP sudah siap (Josh). Saat itu aplikasi (Flutter) diuji sebagai 1.0-alpha (pre-release `v1.0-alpha-N` di
 GitHub Releases). Centang item di bawah saat selesai.
 
 ## 1. Keputusan
@@ -16,9 +21,12 @@ GitHub Releases). Centang item di bawah saat selesai.
   **minimal 12 tester selama 14 hari berturut-turut** sebelum boleh rilis ke publik. Kumpulkan calon tester dari sekarang.
 - [x] **Model bisnis: gratis, tanpa iklan** (Josh, 19 Okt 2026). Pembelian sekali bayar "Pendukung" yang tidak mengunci
   materi belajar bisa dipertimbangkan setelah akun Play aktif.
-- [x] **Izin `INTERNET` tetap ada** untuk jaga-jaga (Josh, 19 Okt 2026). Aplikasi tidak memakainya, jadi Data safety
-  tetap "tidak mengumpulkan data".
-- [x] **Login Google / sinkron Drive: tidak dibuat** (Josh, Okt 2026). Kode cadangan + Android Auto Backup sudah cukup.
+- [x] **Izin `INTERNET` tetap ada** (Josh, 19 Okt 2026). Sekarang dipakai hanya untuk donasi lewat Google Play, sinkron
+  Google Drive bila pengguna menyalakannya, dan unduhan paket Play (model suara, gambar, suara dialog). Tidak ada server
+  Huhu Chinese, jadi Data safety tetap "tidak mengumpulkan data".
+- [x] **Sinkron Google Drive: dibuat, opsional** (keputusan Okt 2026 "tidak dibuat" sudah diganti). Mati sampai pengguna
+  menyalakannya di layar Cadangan; izin `drive.appdata` saja, file cadangan ke folder aplikasi tersembunyi di Drive
+  pengguna sendiri. Kode cadangan + Android Auto Backup tetap ada.
 - [ ] **APK di GitHub tetap dibagikan setelah ada versi Play?** Mulai 30 September 2026 Indonesia mewajibkan aplikasi
   didaftarkan oleh developer terverifikasi (cek detailnya di Android Developer Console). Kalau APK GitHub tetap
   dibagikan, daftarkan nama paketnya juga.
@@ -43,13 +51,16 @@ GitHub Releases). Centang item di bawah saat selesai.
 
 - [x] Target SDK 36 (Android 16), edge-to-edge, splash screen.
 - [x] Android App Bundle (.aab) dibuat CI bersama APK.
-- [x] Font dibundel, aplikasi sepenuhnya offline; kebijakan privasi di `docs/privacy/index.html` (ID + EN).
+- [x] Font dibundel, belajar berjalan offline (kecuali donasi, sinkron Drive opsional, dan unduhan paket Play); kebijakan
+  privasi di `docs/privacy/index.html` (ID + EN, terakhir diperbarui 12 Des 2026).
 - [x] Kontras teks diuji otomatis di setiap layar dan tema.
 - [x] **Uji di HP sungguhan** (alpha, Josh 20 Okt 2026): pindah progres dari versi sebelumnya, tampilan dan kelancaran, notifikasi
   pengingat (jam yang dipilih, diam setelah latihan, tetap ada setelah restart), widget, berbagi kartu, Android 15/16
   (gesture dan 3 tombol, keyboard, lanskap).
 - [x] **GitHub Pages** untuk kebijakan privasi: repo → **Settings → Pages** → *Deploy from a branch* → `main`, folder
   `/docs`. Alamatnya: **https://armstrang.github.io/XueCi/privacy/** (diisi di Play Console).
+- [x] **Lisensi suara Kokoro** (dicek ulang 12 Des 2026): model card Kokoro-82M-v1.1-zh menyatakan Apache-2.0, data Mandarin
+  diberikan LongMaoData; kredit ada di `NOTICE` dan Tentang → Lisensi. Rincian: `content/story/VOICE-LICENSE.md`.
 - [x] **Lisensi data.** `harukicoder/hsk30`: tabel level MIT, korpus CC BY 4.0. Daftar kata kita berasal dari tabel level
   (MIT): teks lisensinya ada di aplikasi (Bantuan → Tentang → Lisensi, bersama lisensi font OFL) dan di
   `content/LICENSE-hsk30.txt`.
@@ -58,7 +69,7 @@ GitHub Releases). Centang item di bawah saat selesai.
 
 Teks ada di `store/listing.md`.
 
-- [x] Nama aplikasi: **Huhu Chinese: Mandarin & HSK** (sebelumnya Huhulingo, sebelum itu XueCi Mandarin); deskripsi singkat dan lengkap (ID + EN).
+- [x] Nama aplikasi: **Huhu Chinese: Mandarin & HSK** (judul yang tayang di Play sekarang berbeda; market-analyst sedang menyeragamkan) (sebelumnya Huhulingo, sebelum itu XueCi Mandarin); deskripsi singkat dan lengkap (ID + EN).
 - [x] Ikon 512×512: `art/play-icon-512.png`.
 - [x] Feature graphic 1024×500 (`store/feature-*.png`) dan 12 screenshot HP 1080×1920 per bahasa (`store/shots/`).
 - [x] Email kontak di Play Console (wajib, tampil di halaman toko).
