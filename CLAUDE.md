@@ -65,9 +65,13 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   as the brand colour (the icon, store graphics, the main accent). The jade themes `giok`/`giokm` are fine: one theme
   among seven, not the brand.
 - Package **`com.armstrang.xueci`** never changes. `versionCode`: release 2000 + run, test builds 1000 + run (the earlier
-  version used 100 + run). Signing: `keystore/xueci.jks` (alias `merdeka`, same certificate as the earlier version so
-  updates install over it; public, so test builds only). The Play bundle uses the upload key from the secrets
-  `XC_UPLOAD_*` when `XC_PLAY=1`; Josh creates that key himself.
+  version used 100 + run). Signing: no key ever goes in the repo. The APK on GitHub (release and alpha) is signed with
+  the sideload key from the secrets `XC_SIGN_*`, made once by the manual workflow `make-sideload-key.yml` (Dec 2026; it
+  replaced the public `keystore/xueci.jks`, which stays in the git history and must never be used again). Without
+  those secrets build-apk.yml stops and flutter.yml builds no alpha APK; local builds use the debug key. Never replace
+  the sideload key unless Josh says so: GitHub APK users would have to reinstall. The first release after the key change
+  carries the "Unreleased" note in `CHANGELOG.md` (GitHub APK users reinstall once, after a backup; Play users are not
+  affected). The Play bundle uses the upload key from the secrets `XC_UPLOAD_*` when `XC_PLAY=1`; Josh creates that key himself.
 - Privacy policy (`docs/privacy/index.html`, ID + EN): update it whenever data behaviour or permissions change. Terms of
   service: `docs/terms/index.html` (ID + EN; Josh declared **trader** status on Play, Nov 2026, so each app links its
   terms; Play shows his contact details, the app and the sites still only GitHub Issues). Contact
@@ -711,7 +715,9 @@ After a change: `python3 mobile/tool/make_assets.py` (if `content/` changed) →
   its output (summary, logs, screenshots, `xueci-dev.apk`) goes to branch `ci-out/main`
   (`git fetch origin "+refs/heads/ci-out/main:refs/remotes/origin/ci-out/main"`). When everything passes, the APK is
   published as pre-release **`v1.0-alpha-N`** (N = highest + 1 and at least 73: alpha-1…72 were deleted on 8 Dec 2026, versionName 1.0.0-alpha.N, `XueCiMandarin-alpha.apk`,
-  never latest; the first was plain `v1.0-alpha`). `[skip ci]` in a commit message = no build, no alpha.
+  never latest; the first was plain `v1.0-alpha`). `[no alpha]` in a commit message = checks only (assets, analyze,
+  tests), no APK and no alpha: use it for code changes. `[skip ci]` = nothing runs, not even the tests: only for
+  changes outside the app code (docs, store text). All workflows pin Flutter **3.47.7**, the same as the cloud SDK.
 - `.github/workflows/build-apk.yml`: the official release, triggered manually or with an explicitly authorized `[release final X.Y]` commit on main (APK + Play bundle,
   release `vX.Y`, notes from `CHANGELOG.md`; since v1.4 the release carries the APK only: the Play bundle is
   encrypted for `.github/aab-public.pem` (AES-256 + RSA-OAEP key), cut into 90 MB parts `XueCiMandarin.aab.enc.00`, `.01`… (GitHub's 100 MB file limit; `cat` them in order before `openssl enc -d`) and force-pushed alone to branch `aab-out`; the

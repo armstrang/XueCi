@@ -1,0 +1,73 @@
+name: Make sideload key
+
+# Makes the key that signs the APK shared on GitHub (release and alpha builds) and stores it straight into the
+# repository secrets XC_SIGN_KEYSTORE_B64, XC_SIGN_STORE_PASSWORD, XC_SIGN_KEY_ALIAS and XC_SIGN_KEY_PASSWORD. The key and
+# its random password are never printed, committed or uploaded, and nobody sees them: GitHub keeps secrets write-only.
+# Run by hand, once (Josh, from a phone): Actions -> Make sideload key -> Run workflow. It needs the secret
+# XC_KEY_MAKER_TOKEN, a fine-grained token for this repository only with "Secrets: Read and write", because the
+# workflow's own token cannot write secrets; delete the token and that secret afterwards.
+# Android only installs an update signed with the same key, so the run refuses to replace a key that already exists
+# unless "replace" is ticked (every user of the GitHub APK would then have to reinstall again).
+on:
+  workflow_dispatch:
+    inputs:
+      replace:
+        description: Replace the sideload key that already exists (GitHub APK users must reinstall again)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  key:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Check the token and any existing key
+        env:
+          GH_TOKEN: ${{ secrets.XC_KEY_MAKER_TOKEN }}
+          REPLACE: ${{ inputs.replace }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error title=Missing token::Add the secret XC_KEY_MAKER_TOKEN (fine-grained token, this repository only, Secrets: Read and write)"
+            exit 1
+          fi
+          names=$(gh api "repos/$GITHUB_REPOSITORY/actions/secrets?per_page=100" --jq '.secrets[].name') || {
+            echo "::error title=Token refused::XC_KEY_MAKER_TOKEN cannot read this repository's secrets (it needs Secrets: Read and write)"
+            exit 1
+          }
+          if echo "$names" | grep -qx XC_SIGN_KEYSTORE_B64 && [ "$REPLACE" != "true" ]; then
+            echo "::error title=A sideload key already exists::Nothing changed. Tick replace only if every GitHub APK user should reinstall again"
+            exit 1
+          fi
+
+      - name: Make the key and store it in the secrets
+        env:
+          GH_TOKEN: ${{ secrets.XC_KEY_MAKER_TOKEN }}
+        run: |
+          umask 077
+          PASS=$(openssl rand -hex 24)
+          echo "::add-mask::$PASS"
+          export PASS
+          KS="$RUNNER_TEMP/sideload.jks"
+          keytool -genkeypair -keystore "$KS" -storetype PKCS12 -alias huhu -keyalg RSA -keysize 4096 -validity 10000 \
+            -dname "CN=Huhu Chinese" -storepass:env PASS -keypass:env PASS -noprompt > /dev/null
+          base64 -w0 "$KS" | gh secret set XC_SIGN_KEYSTORE_B64 --repo "$GITHUB_REPOSITORY"
+          printf '%s' "$PASS" | gh secret set XC_SIGN_STORE_PASSWORD --repo "$GITHUB_REPOSITORY"
+          printf '%s' "$PASS" | gh secret set XC_SIGN_KEY_PASSWORD --repo "$GITHUB_REPOSITORY"
+          printf '%s' huhu | gh secret set XC_SIGN_KEY_ALIAS --repo "$GITHUB_REPOSITORY"
+          # the certificate fingerprint is public (every APK carries it); it lets anyone check an APK came from this key
+          fp=$(keytool -list -v -keystore "$KS" -storepass:env PASS -alias huhu | sed -n 's/^[[:space:]]*SHA256: //p')
+          rm -f "$KS"
+          {
+            echo "Sideload key stored in the secrets XC_SIGN_*."
+            echo
+            echo "Certificate SHA-256: \`$fp\`"
+            echo
+            echo "Now delete the secret XC_KEY_MAKER_TOKEN and the token itself."
+          } >> "$GITHUB_STEP_SUMMARY"

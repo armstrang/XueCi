@@ -33,7 +33,15 @@ GitHub Releases). Centang item di bawah saat selesai.
 
 ## 2. Kunci tanda tangan
 
-`keystore/xueci.jks` dan kata sandinya ada di repo publik, jadi hanya untuk APK uji di GitHub. Untuk Play:
+APK di GitHub (rilis dan alpha) ditandatangani **kunci sideload** dari secret `XC_SIGN_*`, dibuat sekali lewat workflow
+manual **Make sideload key** (Des 2026). Kunci lama `keystore/xueci.jks` beserta sandinya dulu ada di repo publik, jadi
+sudah dihapus dan tidak dipakai lagi (masih ada di riwayat git). Akibatnya pengguna APK GitHub perlu buat cadangan,
+copot aplikasi lama, lalu pasang versi baru sekali saja; pengguna Play tidak terpengaruh.
+
+- [ ] **Kunci sideload dibuat** (Josh, dari HP): langkahnya ada di kepala file
+  `.github/workflows/make-sideload-key.yml`. Sebelum ini selesai, build-apk.yml berhenti dan alpha tidak dibuat.
+
+Untuk Play:
 
 - [x] **Upload key dibuat** (20 Okt 2026, oleh Claude karena Josh tidak punya komputer; file `.jks` + kata sandi
   disimpan Josh, tidak ada di repo). Cara manual, kalau suatu saat perlu kunci baru: **buat upload key** di komputer sendiri (jangan di repo, jangan kirim ke siapa pun), simpan baik-baik:

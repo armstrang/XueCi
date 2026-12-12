@@ -44,6 +44,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.47.7  # the same Flutter as the cloud SDK (flutter-sdk.yml) and Claude's sessions
           cache: true
 
       # v1.N from run 19 of this workflow. versionCode = 2000 + run: above every earlier build (100 + run) and every test
@@ -117,15 +118,29 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: bash mobile/tool/fetch_voice_pack.sh
 
+      # The APK shared on GitHub is signed with the sideload key from the secrets XC_SIGN_* (made once by the
+      # "Make sideload key" workflow); there is no fallback key, so a release without the secrets stops here.
       - name: Build signed APK
         working-directory: mobile
+        env:
+          SIGN_B64: ${{ secrets.XC_SIGN_KEYSTORE_B64 }}
+          XC_SIGN_STORE_PASSWORD: ${{ secrets.XC_SIGN_STORE_PASSWORD }}
+          XC_SIGN_KEY_ALIAS: ${{ secrets.XC_SIGN_KEY_ALIAS }}
+          XC_SIGN_KEY_PASSWORD: ${{ secrets.XC_SIGN_KEY_PASSWORD }}
         run: |
+          if [ -z "$SIGN_B64" ] || [ -z "$XC_SIGN_STORE_PASSWORD" ] || [ -z "$XC_SIGN_KEY_ALIAS" ] || [ -z "$XC_SIGN_KEY_PASSWORD" ]; then
+            echo "::error title=Missing sideload key::The secrets XC_SIGN_* are required for the APK (run the Make sideload key workflow once)"
+            exit 1
+          fi
+          echo "$SIGN_B64" | base64 -d > "$RUNNER_TEMP/sideload.jks"
+          export XC_SIGN_KEYSTORE="$RUNNER_TEMP/sideload.jks"
           XC_ABIS=arm64-v8a flutter build apk --release --target-platform android-arm64 --build-number=$CODE --build-name=$VER
           cp build/app/outputs/flutter-apk/app-release.apk ../XueCiMandarin.apk
           # the APK shared outside Play is one file: the speech model must be inside it
           unzip -l ../XueCiMandarin.apk | grep -q 'assets/sherpa/asr/tokens.txt' || { echo "::error title=Speech model missing::The APK has no assets/sherpa/asr"; exit 1; }
           echo "APK: $(du -m ../XueCiMandarin.apk | cut -f1) MB" >> "$GITHUB_STEP_SUMMARY"
           echo "Pictures in the APK: $(unzip -l ../XueCiMandarin.apk | grep -c 'assets/art/.*\.webp' || true)" >> "$GITHUB_STEP_SUMMARY"
+          rm -f "$RUNNER_TEMP/sideload.jks"
 
       # Google Play bundle, signed with the upload key from the repository secrets when they are set
       - name: Build Play bundle (AAB)

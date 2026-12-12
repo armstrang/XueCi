@@ -6,12 +6,18 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// v2.0 installs over v1.x: the same application ID, the same key and a higher versionCode (CI passes
-// --build-number). Google Play: the app bundle is signed with an upload key that never enters this public repo; CI
-// writes it from the secret XC_UPLOAD_KEYSTORE_B64 and passes its path and passwords as environment variables.
-// Without them (forks, local builds) the bundle falls back to the old sideload key (don't upload that one).
+// Signing keys never enter this public repo. CI writes each key from a repository secret into a temporary file and
+// passes its path and passwords as environment variables:
+// - sideload key (the APK on GitHub, release and alpha builds): XC_SIGN_KEYSTORE + XC_SIGN_STORE_PASSWORD,
+//   XC_SIGN_KEY_ALIAS, XC_SIGN_KEY_PASSWORD, from the secrets XC_SIGN_* (made by the "Make sideload key" workflow).
+//   Android only accepts an update signed with the same key, so this key never changes once set.
+// - Google Play upload key (the app bundle, XC_PLAY=1): XC_UPLOAD_KEYSTORE + XC_UPLOAD_*, from the secrets XC_UPLOAD_*.
+// Without them (forks, local builds) the app is signed with the machine's own debug key: fine for trying it, never
+// for sharing. The old public key keystore/xueci.jks was retired in Dec 2026 (it stays in the git history).
 val upStore: String? = System.getenv("XC_UPLOAD_KEYSTORE")
 val hasUpload = upStore != null && File(upStore).exists()
+val signStore: String? = System.getenv("XC_SIGN_KEYSTORE")
+val hasSign = signStore != null && File(signStore).exists()
 
 val xcAbis: List<String> = (project.findProperty("XC_ABIS") as? String ?: System.getenv("XC_ABIS"))
     ?.split(",")
@@ -41,12 +47,13 @@ android {
     }
 
     signingConfigs {
-        // One fixed key for every sideload build: Android only accepts an update signed with the same key.
-        create("merdeka") {
-            storeFile = rootProject.file("../../keystore/xueci.jks")
-            storePassword = "merdekamandarin"
-            keyAlias = "merdeka"
-            keyPassword = "merdekamandarin"
+        if (hasSign) {
+            create("sideload") {
+                storeFile = File(signStore!!)
+                storePassword = System.getenv("XC_SIGN_STORE_PASSWORD")
+                keyAlias = System.getenv("XC_SIGN_KEY_ALIAS")
+                keyPassword = System.getenv("XC_SIGN_KEY_PASSWORD")
+            }
         }
         if (hasUpload) {
             create("upload") {
@@ -66,10 +73,16 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            signingConfig = signingConfigs.getByName(if (System.getenv("XC_PLAY") == "1" && hasUpload) "upload" else "merdeka")
+            signingConfig = signingConfigs.getByName(
+                when {
+                    System.getenv("XC_PLAY") == "1" && hasUpload -> "upload"
+                    hasSign -> "sideload"
+                    else -> "debug"
+                },
+            )
         }
         debug {
-            signingConfig = signingConfigs.getByName("merdeka")
+            if (hasSign) signingConfig = signingConfigs.getByName("sideload")
         }
     }
 

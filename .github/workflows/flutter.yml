@@ -5,6 +5,9 @@ name: Flutter
 # of a run cannot be read from Claude's cloud sessions but a branch can. When every check passes, the APK also goes to
 # a new pre-release v1.0-alpha-N (N counts up: v1.0-alpha-1, -2, …; never marked latest) so testers can download it.
 # The official v1.0 comes from main (build-apk.yml) only when Josh says so.
+# A commit message with [no alpha] runs the checks (assets, analyzer, tests) without building an APK or an alpha; use it
+# for code changes that should not reach testers yet. [skip ci] skips the checks too.
+# The alpha APK is signed with the sideload key from the secrets XC_SIGN_*; until they exist no alpha APK is built.
 on:
   push:
     branches: [main]
@@ -17,6 +20,8 @@ jobs:
   build:
     if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[release final ') }}
     runs-on: ubuntu-latest
+    env:
+      ALPHA_BUILD: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[no alpha]') }}
     steps:
       - uses: actions/checkout@v5
 
@@ -36,6 +41,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.47.7  # the same Flutter as the cloud SDK (flutter-sdk.yml) and Claude's sessions
           cache: true
 
       - name: Prepare output folder
@@ -78,6 +84,7 @@ jobs:
       # the next alpha number: one more than the highest v1.0-alpha-N published so far, and never below 73
       # (Josh, 8 Dec 2026: the alphas up to 72 were deleted; numbers are not used twice)
       - name: Alpha number
+        if: env.ALPHA_BUILD == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -86,6 +93,7 @@ jobs:
           echo "ALPHA=$(( last + 1 ))" >> "$GITHUB_ENV"
 
       - name: Cache offline speech models
+        if: env.ALPHA_BUILD == 'true'
         uses: actions/cache@v4
         with:
           path: |
@@ -94,11 +102,13 @@ jobs:
           key: sherpa-${{ hashFiles('mobile/tool/fetch_sherpa.py') }}
 
       - name: Fetch offline speech runtime & models
+        if: env.ALPHA_BUILD == 'true'
         run: python3 mobile/tool/fetch_sherpa.py >> ci-out/assets.txt 2>&1
 
       # v2.1 chapter dialogue voices: only when the release asset voice-pack-v5.zip exists (PENDING-JOSH: Josh uploads
       # it); never fails the build, without it the dialogues keep the phone's TTS
       - name: Fetch chapter dialogue voices (optional)
+        if: env.ALPHA_BUILD == 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -106,10 +116,22 @@ jobs:
 
       - name: Build APK
         id: apk
-        if: hashFiles('mobile/pubspec.yaml') != ''
+        if: env.ALPHA_BUILD == 'true' && hashFiles('mobile/pubspec.yaml') != ''
         continue-on-error: true
         working-directory: mobile
+        env:
+          SIGN_B64: ${{ secrets.XC_SIGN_KEYSTORE_B64 }}
+          XC_SIGN_STORE_PASSWORD: ${{ secrets.XC_SIGN_STORE_PASSWORD }}
+          XC_SIGN_KEY_ALIAS: ${{ secrets.XC_SIGN_KEY_ALIAS }}
+          XC_SIGN_KEY_PASSWORD: ${{ secrets.XC_SIGN_KEY_PASSWORD }}
         run: |
+          if [ -z "$SIGN_B64" ] || [ -z "$XC_SIGN_STORE_PASSWORD" ] || [ -z "$XC_SIGN_KEY_ALIAS" ] || [ -z "$XC_SIGN_KEY_PASSWORD" ]; then
+            echo "::warning title=No alpha APK::The secrets XC_SIGN_* are not set yet (Make sideload key workflow), so no APK is built"
+            echo "No alpha APK: the sideload key secrets XC_SIGN_* are not set yet." > ../ci-out/build.txt
+            exit 0
+          fi
+          echo "$SIGN_B64" | base64 -d > "$RUNNER_TEMP/sideload.jks"
+          export XC_SIGN_KEYSTORE="$RUNNER_TEMP/sideload.jks"
           rc=0
           XC_ABIS=arm64-v8a flutter build apk --release --target-platform android-arm64 --build-number=$((1000 + GITHUB_RUN_NUMBER)) --build-name=1.0.0-alpha.${ALPHA} > ../ci-out/build.txt 2>&1 || rc=$?
           if [ -f build/app/outputs/mapping/release/missing_rules.txt ]; then
@@ -156,7 +178,10 @@ jobs:
             fi
             rm -rf /tmp/so_check
           fi
-          cp build/app/outputs/flutter-apk/app-release.apk ../XueCiMandarin-alpha.apk 2>/dev/null || true
+          rm -f "$RUNNER_TEMP/sideload.jks"
+          if cp build/app/outputs/flutter-apk/app-release.apk ../XueCiMandarin-alpha.apk 2>/dev/null; then
+            echo "built=true" >> "$GITHUB_OUTPUT"
+          fi
           exit $rc
 
       - name: Summary
@@ -189,7 +214,7 @@ jobs:
       # the alpha for testers: only from main and only when everything passed
       - name: Alpha notes
         id: alpha
-        if: github.ref_name == 'main' && steps.analyze.outcome == 'success' && steps.test.outcome == 'success' && steps.apk.outcome == 'success'
+        if: github.ref_name == 'main' && steps.analyze.outcome == 'success' && steps.test.outcome == 'success' && steps.apk.outcome == 'success' && steps.apk.outputs.built == 'true'
         run: |
           test -f XueCiMandarin-alpha.apk
           {

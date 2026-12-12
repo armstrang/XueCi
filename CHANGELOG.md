@@ -2,6 +2,12 @@
 
 Regular changes to main produce alpha test builds. An explicitly authorized final release publishes the signed APK to GitHub and prepares a Play-signed bundle.
 
+## Unreleased
+
+Carry this into the next version's section, then remove this heading.
+
+- If you installed Huhu Chinese from the APK on GitHub: this version is signed with a new key, so it cannot install over the app you have. Save a backup file first (Backup & Sync), uninstall the old app, install this one and open your backup. You only need to do this once. The app from Google Play updates as usual.
+
 ## v2.0.7
 
 - Smoother practice for long-time learners: saving an answer no longer rewrites your whole history each time, so the next card moves in without a stutter. Your saved progress stays exactly the same.
