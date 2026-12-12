@@ -1,5 +1,6 @@
 // v2.0.7: the answer log, word memories and mm_stats are saved by re-using each entry's JSON. The text must stay
 // exactly what jsJson of the whole value gives, also after entries change in place, are replaced or removed.
+import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
@@ -95,5 +96,63 @@ void main() {
     await s.predecode(['mm_stats']);
     s.put('mm_stats', '{"a":[1,0,1]}');
     expect(s.get('mm_stats', null), {'a': [1, 0, 1]});
+  });
+
+  // v2.0.8 (audit, finding 11): a field added to Mem must also go into _MemEnc, or a change to only that field is
+  // never saved. This catches a forgotten one: every field the constructor takes must be written by toJson and
+  // compared by _MemEnc.same, and changing any one field alone must change what encodeMem writes.
+  test('every Mem field is written by toJson and noticed by the encodeMem cache', () {
+    final src = File('lib/engine/model.dart').readAsStringSync();
+    final ctor = RegExp(r'Mem\(\{([^}]*)\}\)').firstMatch(src)!.group(1)!;
+    final fields = {
+      for (final m in RegExp(r'(?:this\.|List<double>\?\s+)(\w+)').allMatches(ctor)) m.group(1)!,
+    };
+    const known = {'w', 'i', 'L', 'p', 'k', 'm', 'f', 's'};
+    expect(fields, known, reason: 'Mem changed: add the new field to _MemEnc (its copy and same) and to this test');
+    final same = RegExp(r'bool same\(Mem e\) =>([^;]*);').firstMatch(src)!.group(1)!;
+    for (final f in fields) {
+      expect(same, contains('e.$f'), reason: '_MemEnc.same does not compare $f');
+    }
+
+    Mem full() => Mem(w: [1, 2, 3], i: 5, L: 1, p: 1, k: 7, m: [1, 2, 3, 4, 5], f: [2, 3, 4, 5, 6], s: [3, 4, 5, 6, 7]);
+    expect(full().toJson().keys.toSet(), known);
+    for (final key in known) {
+      for (final inPlace in [true, false]) {
+        final e = full();
+        final m = {'x': e};
+        final before = encodeMem(m);
+        expect(before, memWhole(m));
+        final v = e.toJson()[key];
+        if (v is List<double>) {
+          if (inPlace) {
+            v[0] += 1; // the same list, changed inside
+          } else {
+            final l = [for (final x in v) x + 1];
+            switch (key) {
+              case 'w':
+                e.w = l;
+              default:
+                e.setSk(key, l);
+            }
+          }
+        } else {
+          switch (key) {
+            case 'i':
+              e.i += 1;
+            case 'L':
+              e.L = 2;
+            case 'p':
+              e.p = null;
+            case 'k':
+              e.k = 8;
+            default:
+              fail('no way to change $key here: add it to this test');
+          }
+        }
+        final after = encodeMem(m);
+        expect(after, isNot(before), reason: 'a change to only $key was not encoded again');
+        expect(after, memWhole(m), reason: key);
+      }
+    }
   });
 }
