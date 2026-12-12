@@ -45,26 +45,36 @@ class MemoryBackend implements KvBackend {
 
 final _keyOk = RegExp(r'^[A-Za-z0-9_.-]+$');
 
-void _writeBatchSync(String dirPath, Map<String, String?> changes) {
+/// Writes a batch the slow way: every value to its own temp file `<key>.json.<seq>.tmp`, flushed to disk. The temp
+/// name carries the batch number, so two writers never share a temp file (v2.0.8: a background batch and the
+/// pause flush used the same `<key>.json.tmp`, and their contents could mix). Runs on the background isolate.
+void _writeTemps(String dirPath, int seq, Map<String, String?> changes) {
   final dir = Directory(dirPath);
   if (!dir.existsSync()) dir.createSync(recursive: true);
   changes.forEach((k, v) {
-    if (!_keyOk.hasMatch(k)) return;
-    final f = File('$dirPath/$k.json');
-    if (v == null) {
-      if (f.existsSync()) f.deleteSync();
-      return;
-    }
-    final tmp = File('$dirPath/$k.json.tmp');
-    tmp.writeAsStringSync(v, flush: true);
-    tmp.renameSync(f.path);
+    if (v == null || !_keyOk.hasMatch(k)) return;
+    File('$dirPath/$k.json.$seq.tmp').writeAsStringSync(v, flush: true);
   });
 }
 
 /// one file per key: `<dir>/<key>.json` (keys are plain names like xc_mem)
+///
+/// Every batch gets a number. The slow part of a background batch (writing and flushing its temp files) runs on
+/// another isolate, but the renames that make it visible run back on this isolate, where they cannot interleave with
+/// [write]. A key that a later batch already wrote is not renamed again, so an older batch never replaces a newer
+/// value, whichever finishes first.
 class FileBackend implements KvBackend {
   final Directory dir;
   FileBackend(this.dir);
+
+  int _seq = 0;
+
+  /// per key: the number of the last batch whose value is on disk
+  final Map<String, int> _onDisk = {};
+
+  /// tests only: awaited after a background batch wrote its temp files and before they are renamed, so a test can
+  /// run a pause flush in exactly that moment
+  Future<void> Function()? beforeSettle;
 
   @override
   bool get prefersAsync => true;
@@ -74,7 +84,15 @@ class FileBackend implements KvBackend {
     final out = <String, String>{};
     if (!dir.existsSync()) dir.createSync(recursive: true);
     for (final f in dir.listSync()) {
-      if (f is! File || !f.path.endsWith('.json')) continue;
+      if (f is! File) continue;
+      if (f.path.endsWith('.tmp')) {
+        // left by a write the app did not live to finish: the .json beside it still holds the last saved value
+        try {
+          f.deleteSync();
+        } catch (_) {}
+        continue;
+      }
+      if (!f.path.endsWith('.json')) continue;
       final name = f.uri.pathSegments.last;
       final k = name.substring(0, name.length - 5);
       try {
@@ -84,14 +102,56 @@ class FileBackend implements KvBackend {
     return out;
   }
 
-  @override
-  void write(Map<String, String?> changes) => _writeBatchSync(dir.path, changes);
+  void _settle(int seq, Map<String, String?> changes) {
+    final path = dir.path;
+    changes.forEach((k, v) {
+      if (!_keyOk.hasMatch(k)) return;
+      final tmp = File('$path/$k.json.$seq.tmp');
+      if ((_onDisk[k] ?? 0) > seq) {
+        // a later batch already wrote this key: drop this older value
+        if (tmp.existsSync()) tmp.deleteSync();
+        return;
+      }
+      final f = File('$path/$k.json');
+      if (v == null) {
+        if (f.existsSync()) f.deleteSync();
+      } else {
+        tmp.renameSync(f.path);
+      }
+      _onDisk[k] = seq;
+    });
+  }
 
   @override
-  Future<void> writeAsync(Map<String, String?> changes) {
+  void write(Map<String, String?> changes) {
+    final seq = ++_seq;
+    _writeTemps(dir.path, seq, changes);
+    _settle(seq, changes);
+  }
+
+  @override
+  Future<void> writeAsync(Map<String, String?> changes) async {
+    final seq = ++_seq;
     final path = dir.path;
     final copy = Map<String, String?>.of(changes);
-    return Isolate.run(() => _writeBatchSync(path, copy));
+    try {
+      await Isolate.run(() => _writeTemps(path, seq, copy));
+    } catch (_) {
+      _dropTemps(seq, copy);
+      rethrow;
+    }
+    final hook = beforeSettle;
+    if (hook != null) await hook();
+    _settle(seq, copy);
+  }
+
+  void _dropTemps(int seq, Map<String, String?> changes) {
+    for (final k in changes.keys) {
+      try {
+        final tmp = File('${dir.path}/$k.json.$seq.tmp');
+        if (tmp.existsSync()) tmp.deleteSync();
+      } catch (_) {}
+    }
   }
 }
 
@@ -103,6 +163,10 @@ class Store {
   Timer? _flushTimer;
   bool _writing = false;
   bool _queued = false;
+
+  /// the keys of the background batch being written now (not on disk yet)
+  Set<String> _inflight = const {};
+  Future<void>? _inflightDone;
   int from = schema;
   String mode = 'file';
   int _fails = 0;
@@ -222,6 +286,9 @@ class Store {
     _writing = true;
     final ch = {for (final k in _dirty) k: _mem[k]};
     _dirty.clear();
+    _inflight = ch.keys.toSet();
+    final done = Completer<void>();
+    _inflightDone = done.future;
     try {
       await backend.writeAsync(ch);
       _fails = 0;
@@ -235,19 +302,33 @@ class Store {
       }
     } finally {
       _writing = false;
+      _inflight = const {};
+      _inflightDone = null;
+      done.complete();
       if (_dirty.isNotEmpty && mode != 'memory' && _flushTimer == null) {
         _scheduleFlush();
       }
     }
   }
 
-  /// Immediate synchronous flush (used on lifecycle pause/background, migration, and tests).
+  bool get writing => _writing;
+
+  /// Completes once no background write is running (tests, and anyone who must know the disk is up to date).
+  Future<void> idle() async {
+    while (_inflightDone != null) {
+      await _inflightDone;
+    }
+  }
+
+  /// Immediate synchronous flush (used on lifecycle pause/background, migration, and tests). The keys of a background
+  /// batch still being written are written again here with their current values: that batch is not on disk yet, and
+  /// the backend drops its older values for keys this flush wrote ([FileBackend]), so nothing waits on it.
   void flush() {
     _flushTimer?.cancel();
     _flushTimer = null;
     _queued = false;
-    if (_dirty.isEmpty || mode == 'memory') return;
-    final ch = {for (final k in _dirty) k: _mem[k]};
+    if ((_dirty.isEmpty && _inflight.isEmpty) || mode == 'memory') return;
+    final ch = {for (final k in {..._dirty, ..._inflight}) k: _mem[k]};
     _dirty.clear();
     try {
       backend.write(ch);
