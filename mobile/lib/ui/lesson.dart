@@ -160,7 +160,7 @@ class _LessonScreenState extends State<LessonScreen> {
     parts = q.byPart;
     if (revisit) {
       sealed = LessonMarks.revisitDone(app, x.ch, quizPct: quizPct, speakAvg: x.evidence.speakAvg, patternId: x.pattern?.id);
-      if (sealed) _askReviewOnce();
+      if (sealed == true) _askReviewOnce();
     } else {
       LessonMarks.finish(app, x.ch.id, quizPct: quizPct, speakAvg: x.evidence.speakAvg);
     }
