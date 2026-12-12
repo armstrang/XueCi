@@ -265,5 +265,29 @@ class SpeakingCopy {
 
   String get bkUndoTitle => _t('Batalkan Restore Terakhir', 'Undo Last Restore', 'ยกเลิกการกู้คืนล่าสุด', 'Hoàn tác lần khôi phục gần nhất');
   String bkUndoSub(String date) => _t('Kembalikan ke snapshot pengaman sebelum restore ($date)', 'Revert to safety snapshot saved before restore ($date)', 'ย้อนกลับไปยังจุดปลอดภัยก่อนกู้คืน ($date)', 'Quay về bản chụp an toàn trước khi khôi phục ($date)');
+  /// v2.0.8: the progress folder could not be read at the start (the app runs in memory only)
+  String get storeUnreadable => _t(
+    'Progresmu tidak bisa dibaca saat ini. Latihan hari ini tidak tersimpan. Tutup aplikasi lalu buka lagi.',
+    'Your progress can’t be read right now. Today’s practice won’t be saved. Close the app and open it again.',
+    'ตอนนี้อ่านความคืบหน้าของคุณไม่ได้ การฝึกวันนี้จะไม่ถูกบันทึก ปิดแอปแล้วเปิดใหม่อีกครั้ง',
+    'Hiện không đọc được tiến độ của bạn. Bài luyện hôm nay sẽ không được lưu. Hãy đóng ứng dụng rồi mở lại.',
+  );
+
+  /// v2.0.8: the safety copy before a restore could not be saved to the phone (it is kept until the app closes)
+  String get bkUndoNotSaved => _t(
+    'Salinan untuk membatalkan pemulihan tidak tersimpan di HP. Pembatalan hanya bisa selama aplikasi belum ditutup.',
+    'The copy for undoing this restore couldn’t be saved on the phone. You can undo only until the app is closed.',
+    'บันทึกสำเนาสำหรับย้อนการกู้คืนลงเครื่องไม่ได้ คุณย้อนกลับได้เฉพาะก่อนปิดแอปเท่านั้น',
+    'Không lưu được bản sao để hoàn tác lần khôi phục này trên điện thoại. Bạn chỉ hoàn tác được khi chưa đóng ứng dụng.',
+  );
+
+  /// v2.0.8: a restore stopped half-way and the progress from before it was put back
+  String get bkRolledBack => _t(
+    'Cadangan ini tidak bisa dipulihkan. Progresmu tetap seperti sebelumnya.',
+    'This backup couldn’t be restored. Your progress is as it was.',
+    'กู้คืนข้อมูลสำรองนี้ไม่ได้ ความคืบหน้าของคุณยังเหมือนเดิม',
+    'Không khôi phục được bản sao lưu này. Tiến độ của bạn vẫn như cũ.',
+  );
+
   String get bkUndoDone => _t('Berhasil dikembalikan ke kondisi sebelum restore.', 'Reverted to state before last restore.', 'ย้อนกลับสู่สถานะก่อนกู้คืนแล้ว', 'Đã hoàn tác về trạng thái trước khi khôi phục.');
 }

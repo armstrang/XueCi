@@ -9,6 +9,7 @@ library;
 
 import 'dart:convert';
 import 'dart:io' show File, RawZLibFilter, ZLibCodec;
+import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -23,6 +24,7 @@ import 'hskk.dart';
 import 'lesson/marks.dart' show LessonMarks;
 import 'mastery.dart';
 import 'native.dart';
+import 'speaking_i18n.dart' show SpeakingCopy;
 import 'speech.dart' show spkLevels;
 import 'syllabus.dart' show SyllabusEngine;
 import 'tone_pairs.dart' show cleanTonePairs, mergeTonePairs, setTonePairs;
@@ -40,19 +42,32 @@ const int _maxDecompressedBytes = 16 * 1024 * 1024; // 16 MB safety cap against 
 const List<int> _huhuMagic = [0x48, 0x55, 0x48, 0x55, 0x32, 0x0A]; // "HUHU2\n"
 final _rawEnc = ZLibCodec(raw: true, level: 9);
 
-List<int> _decodeBounded(List<int> compressed) {
+/// Inflates a backup, refusing more than [_maxDecompressedBytes]. The bytes are gathered in a [BytesBuilder] (one
+/// byte each; a growing `List<int>` took 8 bytes per byte, over 128 MB for a big backup).
+Uint8List _decodeBounded(List<int> compressed) {
   final filter = RawZLibFilter.inflateFilter(raw: true);
-  final out = <int>[];
+  final out = BytesBuilder(copy: false);
   filter.process(compressed, 0, compressed.length);
   while (true) {
     final chunk = filter.processed(flush: true);
     if (chunk == null) break;
-    out.addAll(chunk);
+    out.add(chunk);
     if (out.length > _maxDecompressedBytes) {
       throw const FormatException('Backup payload exceeds size limit');
     }
   }
-  return out;
+  return out.takeBytes();
+}
+
+/// The JSON inside a backup ([deflated]: raw deflate, else plain UTF-8), read on a background isolate (v2.0.8) so
+/// a big backup neither stalls the screen nor holds its decompressed copy on the screen's thread.
+Future<Object?> _readJson(List<int> data, {required bool deflated}) async {
+  Object? work() => json.decode(utf8.decode(deflated ? _decodeBounded(data) : data));
+  try {
+    return await Isolate.run(work);
+  } on IsolateSpawnException {
+    return work(); // no isolate on this host: read it here, as before
+  }
 }
 
 Map<String, Object?> _buildPayload(App a, {required bool includeLogs}) {
@@ -123,8 +138,11 @@ Map<String, Object?> _buildPayload(App a, {required bool includeLogs}) {
 String makeCode(App a) => 'XUECI1:${_b64(_rawEnc.encode(utf8.encode(jsJson(_buildPayload(a, includeLogs: false)))))}';
 
 /// Compact compressed binary `.huhulingo` payload (includes full answer logs by default).
-Uint8List makeBackupBytes(App a, {bool includeLogs = true}) {
-  final compressed = _rawEnc.encode(utf8.encode(jsJson(_buildPayload(a, includeLogs: includeLogs))));
+Uint8List makeBackupBytes(App a, {bool includeLogs = true}) =>
+    _bytesOf(jsJson(_buildPayload(a, includeLogs: includeLogs)));
+
+Uint8List _bytesOf(String payloadJson) {
+  final compressed = _rawEnc.encode(utf8.encode(payloadJson));
   final out = Uint8List(_huhuMagic.length + compressed.length);
   out.setRange(0, _huhuMagic.length, _huhuMagic);
   out.setRange(_huhuMagic.length, out.length, compressed);
@@ -357,8 +375,7 @@ Future<Restore?> readBackupBytes(App a, Uint8List bytes) async {
   if (bytes.isEmpty || bytes.length > _maxDecompressedBytes) return null;
   if (_hasMagic(bytes)) {
     try {
-      final u = _decodeBounded(bytes.sublist(_huhuMagic.length));
-      final o = json.decode(utf8.decode(u));
+      final o = await _readJson(Uint8List.sublistView(bytes, _huhuMagic.length), deflated: true);
       return await _parsePayloadMap(a, o);
     } catch (_) {
       return null;
@@ -377,13 +394,10 @@ Future<Restore?> readCode(App a, String text) async {
   final m = RegExp(r'XUECI([01]):([A-Za-z0-9_-]+)').firstMatch(text.replaceAll(RegExp(r'\s+'), ''));
   if (m == null) return null;
   try {
-    var u = _unb64(m.group(2)!);
-    if (m.group(1) == '1') {
-      u = _decodeBounded(u);
-    } else if (u.length > _maxDecompressedBytes) {
-      return null;
-    }
-    final o = json.decode(utf8.decode(u));
+    final u = _unb64(m.group(2)!);
+    final deflated = m.group(1) == '1';
+    if (!deflated && u.length > _maxDecompressedBytes) return null;
+    final o = await _readJson(u, deflated: deflated);
     return await _parsePayloadMap(a, o);
   } catch (_) {
     return null;
@@ -401,19 +415,25 @@ Future<File?> _undoFile() async {
   return File('$dir/$_undoFileName');
 }
 
-/// Captures a local safety snapshot before applying any restore so the user can revert with one tap.
-Future<void> saveUndoSnapshot(App a) async {
-  final bytes = makeBackupBytes(a, includeLogs: true);
+/// Captures a local safety snapshot before applying any restore so the user can revert with one tap. False when it
+/// could not be saved to the phone (it is still kept in memory, so Undo works until the app is closed).
+Future<bool> saveUndoSnapshot(App a, {Uint8List? bytes}) async {
+  final snap = bytes ?? makeBackupBytes(a, includeLogs: true);
   final at = a.nowMs();
-  _memUndoBytes = bytes;
+  _memUndoBytes = snap;
   _memUndoAt = at;
   try {
     final f = await _undoFile();
-    if (f != null) {
-      await f.writeAsBytes(bytes, flush: true);
-    }
-  } catch (_) {}
+    if (f == null) return false;
+    await f.writeAsBytes(snap, flush: true);
+    return true;
+  } catch (_) {
+    return false;
+  }
 }
+
+/// v2.0.8: whether the last [applyRestore] could not save its Undo copy to the phone (the backup sheet says so)
+bool undoNotSaved = false;
 
 /// Returns the timestamp (ms) of the available pre-restore undo snapshot, or null if none exists.
 Future<int?> undoSnapshotAt() async {
@@ -478,11 +498,24 @@ Future<bool> applyRestore(
   }
   // this phone's own Syllabus marks follow the two-dialogue rules before anything of the backup arrives
   if (b.sy != null) SyllabusEngine.beforeRestore(a);
-  if (saveUndo) await saveUndoSnapshot(a);
-  if (mode == RestoreMode.merge) {
-    return _applyMerge(a, b);
+  // v2.0.8: the restore writes part after part. When one part fails on odd data, everything goes back to this
+  // copy of the progress from just before, so the phone never keeps half old, half new progress.
+  final before = jsJson(_buildPayload(a, includeLogs: true));
+  undoNotSaved = false;
+  if (saveUndo) undoNotSaved = !await saveUndoSnapshot(a, bytes: _bytesOf(before));
+  try {
+    if (mode == RestoreMode.merge) {
+      return await _applyMerge(a, b);
+    }
+    return await _applyReplace(a, b);
+  } catch (_) {
+    try {
+      final back = await _parsePayloadMap(a, json.decode(before));
+      if (back != null) await _applyReplace(a, back);
+    } catch (_) {}
+    a.toast(SpeakingCopy(a.lang).bkRolledBack, 5000);
+    return false;
   }
-  return _applyReplace(a, b);
 }
 
 Future<bool> _applyReplace(App a, Restore b) async {

@@ -95,13 +95,22 @@ class App extends ChangeNotifier {
       be = dir != null ? FileBackend(Directory('$dir/store')) : MemoryBackend();
     }
     final store = Store(be);
-    final saved = be.loadAll();
+    // v2.0.8: when the progress folder cannot be read, the app still opens, in memory only (nothing is written, so
+    // the progress on the phone is never replaced by an empty start), and says so once it is up
+    Map<String, String> saved;
+    var unreadable = false;
+    try {
+      saved = be.loadAll();
+    } catch (_) {
+      saved = {};
+      unreadable = true;
+    }
     var leg = legacy;
     // v1.x's progress moves once. When reading it failed (not "nothing there"), the next starts try again, and it
     // still wins as long as hardly anything was practised in between.
     final retry = saved['xc_legacy'] == '1';
     var adopt = false;
-    if (leg == null && backend == null && (!saved.containsKey('xc_schema') || retry)) {
+    if (!unreadable && leg == null && backend == null && (!saved.containsKey('xc_schema') || retry)) {
       leg = await Native.I.legacy();
       if (leg != null && leg.containsKey('!')) {
         leg = null;
@@ -113,6 +122,7 @@ class App extends ChangeNotifier {
       }
     }
     store.open(legacy: leg, adopt: adopt, preloaded: saved);
+    if (unreadable) store.mode = 'memory';
     // v2.0.7: the big progress values (answer log, word memories) are parsed in the background while the word list
     // loads, not on the screen's thread when the engine starts
     final preFut = store.predecode(const ['xc_logA', 'xc_log', 'xc_mem', 'mm_stats']);
@@ -421,6 +431,7 @@ class App extends ChangeNotifier {
 
   Future<void> _init() async {
     store.onPersistError = () => toast(t.dataFail, 4000);
+    if (store.mode == 'memory') toast(SpeakingCopy(lang).storeUnreadable, 8000);
     final ui = store.get('hsk16_ui', {});
     if (ui is Map) {
       final l = ui['level'];
@@ -1347,6 +1358,16 @@ class App extends ChangeNotifier {
     d['n'] = donN + k;
     store.set('xc_dn', d);
     notifyListeners();
+  }
+
+  /// v2.0.8: once per start of the app, a while after it opened: a donation whose payment went through after the
+  /// app had answered "error" is consumed and counted now (Donate.kt), not only when the donation sheet opens again
+  Future<void> donSweep() async {
+    final n = await Native.I.donSweep();
+    if (n > 0) {
+      donAdd(n);
+      rewardsCheck();
+    }
   }
 
   final Set<int> _donShown = {};

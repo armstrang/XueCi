@@ -358,6 +358,7 @@ class MainActivity : FlutterActivity() {
                     don().products((0 until a.length()).map { a.getString(it) }) { main.post { result.success(it) } }
                 }
                 "donBuy" -> don().buy(call.arguments as String) { main.post { result.success(it) } }
+                "donSweep" -> don().sweepOnOpen { main.post { result.success(it) } }
                 "canListen" -> {
                     if (neuralAsr.isBundled() || canListen() || listener.available()) {
                         result.success(true)

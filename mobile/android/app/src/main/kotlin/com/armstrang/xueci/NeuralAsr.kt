@@ -59,7 +59,9 @@ class NeuralAsr(
     private class LiveSession(val id: Int, val onDone: (String?) -> Unit) {
         val stopping = AtomicBoolean(false)
         val cancelled = AtomicBoolean(false)
-        @Volatile var finished = false
+        // set once, atomically: cancelLive on the main thread and the audio thread may both try to finish a session,
+        // and a second result.success() would crash the app ("Reply already submitted")
+        val finished = AtomicBoolean(false)
     }
 
     private val appCtx = context.applicationContext
@@ -69,7 +71,8 @@ class NeuralAsr(
     }
 
     @Volatile private var recognizer: OnlineRecognizer? = null
-    @Volatile private var initFailed = false
+    @Volatile private var initFailed = false // final for this run of the app: the model never loads
+    private var loadFails = 0 // guarded by recognizerLock: failed loads in this run of the app
     @Volatile private var released = false
 
     private val recognizerLock = Any()
@@ -532,7 +535,11 @@ class NeuralAsr(
         }, "xueci-neural-asr-idle").start()
     }
 
-    /** Builds the recognizer (holding [recognizerLock]); a failure is final for this run of the app. */
+    /**
+     * Builds the recognizer (holding [recognizerLock]). A failed load can be passing (too little memory at that
+     * moment, which is likelier since the model is freed after [IDLE_MS] and loaded again more often), so the next
+     * speaking session tries again; after [MAX_LOAD_FAILS] failures in one run of the app it stops trying.
+     */
     private fun build(model: AsrPack.Model): OnlineRecognizer? = try {
         val threads = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 4)
         val config = OnlineRecognizerConfig(
@@ -562,7 +569,8 @@ class NeuralAsr(
         )
         OnlineRecognizer(assetManager = model.assets, config = config)
     } catch (_: Throwable) {
-        initFailed = true
+        loadFails++
+        if (loadFails >= MAX_LOAD_FAILS) initFailed = true
         null
     }
 
@@ -603,8 +611,7 @@ class NeuralAsr(
     }
 
     private fun finishLive(session: LiveSession, answer: String?) {
-        if (session.finished) return
-        session.finished = true
+        if (!session.finished.compareAndSet(false, true)) return
         if (activeLive === session) activeLive = null
         main.post { session.onDone(answer) }
     }
@@ -637,5 +644,7 @@ class NeuralAsr(
         private const val MAX_HOTWORDS = 30
         /** how long the model stays loaded after its last use (v2.0.7) */
         private const val IDLE_MS = 90_000L
+        /** failed model loads in one run of the app before the app's own recognizer is given up until a restart */
+        private const val MAX_LOAD_FAILS = 3
     }
 }

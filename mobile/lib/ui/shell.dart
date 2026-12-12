@@ -84,6 +84,8 @@ class _XueCiAppState extends State<XueCiApp> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     wireSheets();
+    // a donation paid while the app showed an error is counted a while after the start, off the opening's frames
+    if (!App.underTest) Future<void>.delayed(const Duration(seconds: 8), app.donSweep);
   }
 
   @override

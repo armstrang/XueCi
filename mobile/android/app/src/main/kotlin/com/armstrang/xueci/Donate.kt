@@ -99,6 +99,20 @@ class Donate(private val activity: Activity) : PurchasesUpdatedListener {
         }
     }
 
+    /**
+     * Run when the app opens (v2.0.8): a payment can go through after the app already answered "error" (the billing
+     * connection dropped while Play's payment screen was open). Such a purchase is consumed and counted here, not
+     * only the next time the donation sheet is opened, and before Play refunds an unprocessed purchase after 3 days.
+     * Off Google Play the connection fails and the answer is 0.
+     */
+    fun sweepOnOpen(done: (Int) -> Unit) = connect { ok ->
+        if (!ok) {
+            done(0)
+            return@connect
+        }
+        sweep(done)
+    }
+
     /** purchases finished while the app was away (or still unconsumed): consumed now, counted */
     private fun sweep(done: (Int) -> Unit) {
         val params = QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.INAPP).build()

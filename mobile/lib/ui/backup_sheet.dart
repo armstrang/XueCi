@@ -222,7 +222,13 @@ class _BackupState extends State<_Backup> {
     setState(() => _busy = false);
     if (ok) {
       nav.pop();
-      app.toast(mode == RestoreMode.merge ? c.bkMergedOk : app.t.bkDone);
+      final done = mode == RestoreMode.merge ? c.bkMergedOk : app.t.bkDone;
+      // v2.0.8: a failed Undo copy is said, not swallowed
+      if (undoNotSaved) {
+        app.toast('$done${done.endsWith('.') ? '' : '.'} ${c.bkUndoNotSaved}', 6000);
+      } else {
+        app.toast(done);
+      }
     }
   }
 

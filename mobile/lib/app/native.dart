@@ -352,6 +352,9 @@ class Native {
 
   Future<String> donBuy(String id) async => await _call<String>('donBuy', id) ?? 'error';
 
+  /// v2.0.8: donations paid while the app thought they failed, consumed now (Donate.sweepOnOpen); 0 off Google Play
+  Future<int> donSweep() async => await _call<int>('donSweep') ?? 0;
+
   List<String> sysLangs() => PlatformDispatcher.instance.locales.map((l) => l.toLanguageTag()).toList();
 
   bool get isAndroid => !off && !kIsWeb && Platform.isAndroid;
