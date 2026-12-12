@@ -1057,7 +1057,8 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
       onCta: canGo
           ? () {
               Navigator.of(context).pop();
-              SyllabusEngine.recordRealmJump(app);
+              // the wait is recorded by the placement test when it really begins (ui/tests.dart)
+              app.realmJumpPending = true;
               app.go('placement');
             }
           : null,

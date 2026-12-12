@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import '../app/app.dart';
 import '../app/haptics.dart';
 import '../app/runner.dart';
+import '../app/syllabus.dart' show SyllabusEngine;
 import '../engine/learn.dart';
 import '../engine/model.dart';
 import '../i18n/l10.dart';
@@ -454,7 +455,10 @@ class _PlacementScreenState extends State<PlacementScreen> {
     if (o == 'first' || o == 'retake') {
       app.lm.ptTts = app.ttsOK;
       _pt = app.lm.ptStart();
+      // the Syllabus Map's change-level test: its 14-day wait starts now, not when its button was tapped
+      if (app.realmJumpPending) SyllabusEngine.recordRealmJump(app);
     }
+    app.realmJumpPending = false;
     setState(() {});
   }
 

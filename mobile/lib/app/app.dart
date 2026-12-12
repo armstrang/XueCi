@@ -1194,12 +1194,28 @@ class App extends ChangeNotifier {
   /// the screen each open screen was reached from (cleared on a tab root)
   final cameFrom = <String, String>{};
 
+  /// the Syllabus Map's change-level test was asked for: its 14-day wait starts only when the placement test really
+  /// begins (Josh, Dec 2026: backing out of it no longer costs 14 days)
+  bool realmJumpPending = false;
+
   /// v14 · cepat (Josh: "back from inside BCT A/B lands on Home"): back returns where the screen was opened from
   String backTarget() {
     if (screen == 'stats') return prevScreen;
     final f = cameFrom[screen];
     if (f != null && f != screen && f != 'stats') return f;
     return 'home';
+  }
+
+  /// [s] is on the way back from [from]: the screen it was opened from, or that screen's own opener, and so on
+  bool _openedFrom(String from, String s) {
+    var c = from;
+    for (var i = 0; i < 16; i++) {
+      final f = cameFrom[c];
+      if (f == null || f == c) return false;
+      if (f == s) return true;
+      c = f;
+    }
+    return false;
   }
 
   void go(String s) {
@@ -1222,13 +1238,16 @@ class App extends ChangeNotifier {
     }
     if (s != 'talk') talkActive = false;
     if (s != 'dailytalk') dailyTalkActive = false;
+    if (s != 'placement') realmJumpPending = false;
     runner.reset();
     menuOpen = false;
-    // where back leads: a screen opened from another (not a tab root) returns to it
+    // where back leads: a screen opened from another (not a tab root) returns to it. Going back to a screen this one
+    // was opened from (by back or a button) keeps where that screen came from: overwriting it made the two screens
+    // point at each other, and back then ran between them for ever (Josh, Dec 2026: Peta Bab ↔ placement test)
     if (s != screen) {
       if (_roots.contains(s)) {
         cameFrom.clear();
-      } else {
+      } else if (!_openedFrom(screen, s)) {
         cameFrom[s] = screen;
       }
     }
