@@ -38,3 +38,10 @@
 -keepclasseswithmembernames,includedescriptorclasses class * {
     native <methods>;
 }
+
+# v2.0.6 force-close fix: Play asset delivery brings in WorkManager, which starts with the app (androidx.startup) and
+# makes its Room database by reflection (WorkDatabase_Impl). R8 full mode drops a constructor nothing calls directly,
+# and Room 2.5's own keep rule names no constructor, so the app closed on every start. Keep the constructors that
+# Room and WorkManager create by name.
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+-keep class * extends androidx.work.InputMerger { <init>(); }
